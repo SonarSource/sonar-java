@@ -146,6 +146,10 @@ final class JSema implements Sema {
     return caches.typeRevision;
   }
 
+  boolean typesLoaded() {
+    return caches.typesLoaded;
+  }
+
   void invalidateTypeCaches() {
     caches.typeRevision++;
     caches.subtypeCache.clear();
