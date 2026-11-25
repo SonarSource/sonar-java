@@ -80,6 +80,17 @@ final class JSema implements Sema {
   private record SubtypeKey(JType sub, JType sup) {
   }
 
+  enum PackagePresence {
+    PRESENT, ABSENT, UNKNOWN;
+
+    static PackagePresence of(@Nullable Boolean present) {
+      if (present == null) {
+        return UNKNOWN;
+      }
+      return present ? PRESENT : ABSENT;
+    }
+  }
+
   private static final class Caches {
     private final Map<String, JType> rawTypes = new HashMap<>();
     private final BinaryNames binaryNames = new BinaryNames();
@@ -87,6 +98,7 @@ final class JSema implements Sema {
     private final Set<JProblem> undefinedTypes = new HashSet<>();
     private final Map<SubtypeKey, Boolean> subtypeCache = new HashMap<>();
     private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
+    private Function<String, PackagePresence> packageLoader = name -> PackagePresence.UNKNOWN;
     private int typeRevision;
     private boolean noLibraries;
     private boolean typesLoaded;
@@ -220,6 +232,11 @@ final class JSema implements Sema {
   /** Whether the document of this file declares the symbol {@code id}. */
   boolean inDocument(String id) {
     return dumpSymbols.containsKey(id);
+  }
+
+  /** Asks whether a package is declared. */
+  void loadPackages(Function<String, PackagePresence> loader) {
+    caches.packageLoader = loader;
   }
 
   /**
@@ -407,6 +424,16 @@ final class JSema implements Sema {
       ingestTypes(typeLoader.apply(Set.of(fqn)));
     }
     return typeInfos.containsKey(fqn);
+  }
+
+  /** Whether a type of the package {@code name} is known, which is how a package shows itself. */
+  boolean knowsPackage(String name) {
+    PackagePresence declared = caches.typesLoaded ? caches.packageLoader.apply(name) : PackagePresence.UNKNOWN;
+    if (declared != null && declared != PackagePresence.UNKNOWN) {
+      return declared == PackagePresence.PRESENT;
+    }
+    String prefix = sourceName(name) + ".";
+    return typeInfos.keySet().stream().anyMatch(type -> type.startsWith(prefix) && type.indexOf('.', prefix.length()) < 0);
   }
 
   Symbol packageSymbol(String name) {
