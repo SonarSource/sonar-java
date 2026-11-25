@@ -49,15 +49,17 @@ class ReplayRecorderTest {
   @Test
   void record_every_sample() throws Exception {
     JsonObject types = new JsonObject();
+    JsonObject packages = new JsonObject();
     List<String> samples = Replays.samples();
     for (String sample : samples) {
-      recordSample(sample, types);
+      recordSample(sample, types, packages);
     }
     Replays.writeSorted(Replays.TYPES, types);
+    Replays.writeSorted(Replays.PACKAGES, packages);
     assertThat(samples).isNotEmpty();
   }
 
-  private void recordSample(String sample, JsonObject types) throws Exception {
+  private void recordSample(String sample, JsonObject types, JsonObject packages) throws Exception {
     Path directory;
     String fileName;
     List<String> analyzed;
@@ -84,6 +86,10 @@ class ReplayRecorderTest {
         JsonObject answer = JsonParser.parseString(new String(answer(client, names), StandardCharsets.UTF_8)).getAsJsonObject();
         answer.entrySet().forEach(entry -> types.add(entry.getKey(), entry.getValue()));
         return answer;
+      }, name -> {
+        Boolean exists = hasPackage(client, name);
+        packages.addProperty(name, exists);
+        return JSema.PackagePresence.of(exists);
       }, true, Replays.javaVersion(sample));
       TreeDescription.describe(result.get());
     }
@@ -98,6 +104,14 @@ class ReplayRecorderTest {
   private static byte[] answer(SemSitterClient client, java.util.Set<String> names) {
     try {
       return client.getTypes(names);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  private static Boolean hasPackage(SemSitterClient client, String name) {
+    try {
+      return client.hasPackage(List.of(name)).get(name);
     } catch (IOException e) {
       throw new UncheckedIOException(e);
     }

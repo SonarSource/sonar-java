@@ -48,7 +48,8 @@ import org.sonarsource.semsitter.wire.Document;
 
 /**
  * Recorded SemSitter server answers. Each sample {@code replay/X.java} has the document the server answered for it in
- * {@code replay/X.textproto.gz}. The type declarations of all samples are shared in {@code replay/types.json.gz}.
+ * {@code replay/X.textproto.gz}. The type declarations and package answers of all samples are shared in
+ * {@code replay/types.json.gz} and {@code replay/packages.json}.
  */
 final class Replays {
 
@@ -56,6 +57,7 @@ final class Replays {
   private static final Pattern VERSIONED = Pattern.compile("java(\\d+)/.*");
   static final Path DIRECTORY = Path.of("src", "test", "resources", "org", "sonar", "java", "semsitter", "replay");
   static final Path TYPES = DIRECTORY.resolve("types.json.gz");
+  static final Path PACKAGES = DIRECTORY.resolve("packages.json");
   static final Path PROJECT = Path.of("..", "java-frontend", "src", "main", "java");
 
   private static final String PROJECT_PREFIX = "project/";
