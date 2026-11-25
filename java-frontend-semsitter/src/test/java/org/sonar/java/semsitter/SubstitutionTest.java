@@ -18,6 +18,8 @@ package org.sonar.java.semsitter;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.sonar.java.model.InternalSyntaxToken;
+import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.plugins.java.api.semantic.Type;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -168,6 +170,23 @@ class SubstitutionTest {
     assertThat(substitution.lookupGenericMember(variableParameter)).isNotNull();
     assertThat(substitution.lookupGenericMember(local)).isNotNull();
     assertThat(substitution.lookupGenericMember(other)).isNull();
+  }
+
+  @Test
+  void preserves_arguments_unwraps_arrays_and_resolves_type_variable_bounds() {
+    JType rawList = fixtures.type(LIST);
+    JType stringList = fixtures.type(LIST, fixtures.string());
+    assertThat(substitution.preservesArguments(JType.array(fixtures.sema, rawList), JType.array(fixtures.sema, stringList))).isFalse();
+    assertThat(substitution.preservesArguments(JType.array(fixtures.sema, stringList), JType.array(fixtures.sema, stringList))).isTrue();
+
+    JType boundedVar = JType.typeVar(fixtures.sema, "L", "lib.Box::L");
+    JTypeSymbol varSymbol = (JTypeSymbol) fixtures.sema.memberFactory().typeParameter("lib.Box::L");
+    IdentifierTreeImpl boundTree = new IdentifierTreeImpl(new InternalSyntaxToken(1, 0, "List", List.of(), false));
+    boundTree.setSymbolType(stringList);
+    varSymbol.boundTrees(List.of(boundTree));
+    assertThat(substitution.preservesArguments(boundedVar, stringList)).isTrue();
+    assertThat(substitution.preservesArguments(boundedVar, fixtures.type(LIST, fixtures.integer()))).isFalse();
+    assertThat(substitution.preservesArguments(JType.capture(fixtures.sema, stringList), stringList)).isTrue();
   }
 
   private Type withExplicit(List<Type> explicit, List<String> variables, String base, List<Type> arguments) {
