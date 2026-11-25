@@ -37,6 +37,8 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 final class FactTypes {
 
   private static final String OBJECT = "java.lang.Object";
+  private static final String TERM = "java::";
+  private static final String HASHED_TERM = TERM + "{";
   private final JSema sema;
   private final Map<String, Symbol> placeholders = new HashMap<>();
   private final Map<String, List<Type>> descriptorParameters = new HashMap<>();
@@ -140,7 +142,18 @@ final class FactTypes {
     return values;
   }
 
-  Type typeFromName(String name) {
+  /**
+   * The type a fact names: a class, a primitive, a type variable item or an array of those. An array term is spelled
+   * {@code java::byte[]} over its element; a hashed term, {@code java::{...}}, spells no element and stays unknown.
+   */
+  Type typeFromName(String id) {
+    if (id.startsWith(HASHED_TERM)) {
+      return JType.unknown(sema);
+    }
+    String name = id.startsWith(TERM) ? id.substring(TERM.length()) : id;
+    if (name.endsWith(SemaFacts.ARRAY_SUFFIX)) {
+      return JType.array(sema, sema.asJType(typeFromName(name.substring(0, name.length() - SemaFacts.ARRAY_SUFFIX.length()))));
+    }
     if (SemaFacts.isTypeParameterId(name)) {
       if (sema.resolve(name) instanceof JTypeSymbol variable && variable.isTypeParameter()) {
         if (variable.type().isUnknown()) {
@@ -158,9 +171,6 @@ final class FactTypes {
     String erased = erase(name);
     if (JSema.PRIMITIVES.contains(erased)) {
       return sema.primitiveType(erased);
-    }
-    if (erased.endsWith(SemaFacts.ARRAY_SUFFIX)) {
-      return JType.array(sema, sema.asJType(typeFromName(erased.substring(0, erased.length() - SemaFacts.ARRAY_SUFFIX.length()))));
     }
     return sema.getClassType(erased);
   }
