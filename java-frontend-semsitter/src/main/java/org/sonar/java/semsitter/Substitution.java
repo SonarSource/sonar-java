@@ -16,6 +16,7 @@
  */
 package org.sonar.java.semsitter;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -280,6 +281,10 @@ final class Substitution {
     JsonObject info = sema.typeInfos.get(sema.sourceName(declaring.erasure().fullyQualifiedName()));
     int position = info == null ? -1 : strings(info, TYPE_VARS).indexOf(text(returned, "id"));
     return position < 0 ? null : position;
+  }
+
+  static boolean isArgumentOf(JsonObject entry, int position) {
+    return entry.get("path") instanceof JsonArray path && path.size() == 1 && path.get(0).isJsonPrimitive() && ("<" + position + ">").equals(path.get(0).getAsString());
   }
 
   List<String> parameterVariables(JMethodSymbol method) {
