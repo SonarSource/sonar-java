@@ -84,14 +84,20 @@ final class SemSitterTranslator extends TranslatorPart {
   }
 
   static JParseResult translate(Document document, DocumentTranslator.ServerLoaders loaders, boolean noLibraries, int javaVersion) {
-    return translate(document, loaders::types, noLibraries, javaVersion);
+    return translate(document, loaders::types, name -> JSema.PackagePresence.of(loaders.hasPackage(name)), noLibraries, javaVersion);
   }
 
   static JParseResult translate(Document document, Function<Set<String>, JsonObject> types, boolean noLibraries, int javaVersion) {
+    return translate(document, types, name -> JSema.PackagePresence.UNKNOWN, noLibraries, javaVersion);
+  }
+
+  static JParseResult translate(Document document, Function<Set<String>, JsonObject> types, Function<String, JSema.PackagePresence> packages, boolean noLibraries,
+    int javaVersion) {
     JSema sema = new JSema();
     sema.noLibraries(noLibraries);
     sema.ingestDocument(document);
     sema.loadTypes(types);
+    sema.loadPackages(packages);
     return JParseResult.success(translate(sema, document, javaVersion));
   }
 
@@ -118,6 +124,7 @@ final class SemSitterTranslator extends TranslatorPart {
     translator.state.deferred.forEach(Runnable::run);
     unit.setSemanticModel(sema, sema.undefinedTypes(), () -> {});
     setParents(unit);
+    CompilerWarnings.addTo(unit);
     EffectivelyFinalVariables.mark(unit);
     return unit;
   }
