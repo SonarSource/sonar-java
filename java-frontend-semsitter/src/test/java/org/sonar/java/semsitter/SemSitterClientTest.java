@@ -49,7 +49,7 @@ class SemSitterClientTest {
 
   @Test
   void requests_are_answered_in_order() throws IOException {
-    try (SemSitterClient client = fakeServer("2.1.0")) {
+    try (SemSitterClient client = fakeServer()) {
       client.setSettings(Map.of("jvm.libraries", List.of("a.jar", "b.jar")));
       assertThat(client.fullGen(List.of("p/A.java", "p/B.java"))).isEqualTo(2);
       assertThat(client.getFile("p/A.java", 1).getPath()).isEqualTo("p/A.java");
@@ -61,7 +61,7 @@ class SemSitterClientTest {
 
   @Test
   void server_error_fails_the_request_only() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0")) {
+    try (SemSitterClient client = fakeServer()) {
       assertThatThrownBy(() -> client.getFile("p/Nope.java", 0))
         .isInstanceOf(IOException.class)
         .hasMessage("SemSitter server: no such file p/Nope.java");
@@ -71,7 +71,7 @@ class SemSitterClientTest {
 
   @Test
   void deeply_nested_document_is_read() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0")) {
+    try (SemSitterClient client = fakeServer()) {
       Node node = client.getFile("p/Deep.java", 0).getTree();
       int depth = 0;
       while (node.getChildrenCount() > 0) {
@@ -85,7 +85,7 @@ class SemSitterClientTest {
 
   @Test
   void too_deeply_nested_document_is_an_io_error() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0")) {
+    try (SemSitterClient client = fakeServer()) {
       assertThatThrownBy(() -> client.getFile("p/TooDeep.java", 0)).isInstanceOf(IOException.class);
       assertThat(client.getFile("p/A.java", 0).getPath()).isEqualTo("p/A.java");
     }
@@ -93,7 +93,7 @@ class SemSitterClientTest {
 
   @Test
   void truncated_payload_is_an_io_error() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0", "--truncate")) {
+    try (SemSitterClient client = fakeServer("--truncate")) {
       assertThatThrownBy(() -> client.getFile("p/A.java", 0))
         .isInstanceOf(IOException.class)
         .hasMessageMatching("SemSitter server sent \\d+ of \\d+ payload bytes");
@@ -101,15 +101,8 @@ class SemSitterClientTest {
   }
 
   @Test
-  void other_protocol_major_is_rejected() {
-    assertThatThrownBy(() -> fakeServer("1.8.0"))
-      .isInstanceOf(IOException.class)
-      .hasMessage("Unsupported SemSitter protocol 1.8.0");
-  }
-
-  @Test
   void answer_to_another_request_is_rejected() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0", "--wrong-id")) {
+    try (SemSitterClient client = fakeServer("--wrong-id")) {
       assertThatThrownBy(() -> client.getFile("p/A.java", 0))
         .isInstanceOf(IOException.class)
         .hasMessage("SemSitter server answered request 0 instead of 2");
@@ -118,7 +111,7 @@ class SemSitterClientTest {
 
   @Test
   void malformed_answer_is_an_io_error() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0", "--garbage")) {
+    try (SemSitterClient client = fakeServer("--garbage")) {
       assertThatThrownBy(() -> client.getFile("p/A.java", 0))
         .isInstanceOf(IOException.class)
         .hasMessageStartingWith("SemSitter server sent a malformed answer");
@@ -128,14 +121,14 @@ class SemSitterClientTest {
   @Test
   @Timeout(5)
   void close_does_not_wait_for_the_quit_answer() throws IOException {
-    SemSitterClient client = fakeServer("2.0.0", "--silent-quit");
+    SemSitterClient client = fakeServer("--silent-quit");
     client.close();
     assertThatThrownBy(() -> client.fullGen(List.of())).isInstanceOf(IOException.class);
   }
 
   @Test
   void server_exit_fails_the_next_request() throws IOException {
-    try (SemSitterClient client = fakeServer("2.0.0", "--exit-after-hello")) {
+    try (SemSitterClient client = fakeServer("--exit-after-hello")) {
       assertThatThrownBy(() -> client.fullGen(List.of())).isInstanceOf(IOException.class);
     }
   }
