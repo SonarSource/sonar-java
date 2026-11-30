@@ -43,8 +43,6 @@ import org.sonarsource.semsitter.wire.Document;
  */
 public final class SemSitterClient implements SemSitterApi {
 
-  static final String PROTOCOL_MAJOR = "2";
-
   /** Deeper documents are rejected with an {@link IOException} before parsing them could overflow the stack. */
   static final int MAX_TREE_DEPTH = 1_000;
 
@@ -63,7 +61,7 @@ public final class SemSitterClient implements SemSitterApi {
   }
 
   /**
-   * Starts the server on the sources of {@code projectRoot} and checks that it speaks this protocol.
+   * Starts the server on the sources of {@code projectRoot} and waits for it to answer {@code hello}.
    */
   public static SemSitterClient start(Path executable, Path projectRoot) throws IOException {
     return start(command(List.of(executable.toAbsolutePath().toString()), projectRoot));
@@ -73,10 +71,7 @@ public final class SemSitterClient implements SemSitterApi {
     Process process = new ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.INHERIT).start();
     SemSitterClient client = new SemSitterClient(process);
     try {
-      String protocol = client.send(request("hello")).get("protocol").getAsString();
-      if (!protocol.startsWith(PROTOCOL_MAJOR + ".")) {
-        throw new IOException("Unsupported SemSitter protocol " + protocol);
-      }
+      client.send(request("hello"));
     } catch (IOException | RuntimeException e) {
       client.close();
       throw e;

@@ -32,9 +32,8 @@ import org.sonarsource.semsitter.wire.Document;
 import org.sonarsource.semsitter.wire.Node;
 
 /**
- * Stand-in for the SemSitter server, run as a separate process by the tests. The first argument is the protocol
- * version it announces. {@code --exit-after-hello} stops after the handshake and {@code --wrong-id} answers
- * {@code get-file} with another id. {@code --garbage} answers {@code get-file} with a line that is not a JSON object
+ * Stand-in for the SemSitter server, run as a separate process by the tests. {@code --exit-after-hello} stops after the
+ * handshake and {@code --wrong-id} answers {@code get-file} with another id. {@code --garbage} answers {@code get-file} with a line that is not a JSON object
  * and {@code --silent-quit} never answers {@code quit}, exiting only when its input closes.
  * {@code --truncate} announces one payload byte more than it sends, then exits. A
  * requested path ending with {@code Deep.java} gets a tree nested {@link #DEEP_TREE_DEPTH} levels deep, one ending
@@ -71,7 +70,7 @@ public final class FakeServer {
       JsonObject header = new JsonObject();
       header.addProperty("id", args.contains("--wrong-id") && "get-file".equals(request.get("cmd").getAsString()) ? 0 : request.get("id").getAsInt());
       header.addProperty("ok", true);
-      byte[] payload = answer(request, header, args.get(0));
+      byte[] payload = answer(request, header);
       boolean truncated = payload.length > 0 && args.contains("--truncate");
       if (payload.length > 0) {
         header.addProperty("payload_bytes", truncated ? payload.length + 1 : payload.length);
@@ -86,9 +85,8 @@ public final class FakeServer {
     }
   }
 
-  private static byte[] answer(JsonObject request, JsonObject header, String protocol) {
+  private static byte[] answer(JsonObject request, JsonObject header) {
     switch (request.get("cmd").getAsString()) {
-      case "hello" -> header.addProperty("protocol", protocol);
       case "set-settings" -> header.add("settings", request.get("settings"));
       case "full-gen" -> header.addProperty("files", request.has("files") ? request.getAsJsonArray("files").size() : 0);
       case "get-file" -> {
