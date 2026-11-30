@@ -26,6 +26,8 @@ Learn more about Java analysis on the [Sonar website](https://www.sonarsource.co
 
 <!-- sonar-marketing:end -->
 
+<!-- Temporary README change for a draft pull request workflow test. Remove before merging. -->
+
 Features
 --------
 
