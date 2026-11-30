@@ -59,69 +59,6 @@ class JParserProvidersTest {
   }
 
   @Test
-  void default_frontend_is_used_without_providers() {
-    JParser parser = JParserProviders.create(List.of(), JParser.Mode.BATCH, VERSION, List.of(), false, true);
-
-    assertThat(parser).isInstanceOf(JDTParser.class);
-  }
-
-  @Test
-  void default_frontend_is_used_when_no_provider_is_enabled() {
-    StubProvider disabled = new StubProvider(false);
-
-    JParser parser = JParserProviders.create(List.of(disabled), JParser.Mode.FILE_BY_FILE, VERSION, List.of(), false, true);
-
-    assertThat(parser).isInstanceOf(JDTParser.class);
-    assertThat(disabled.created).isFalse();
-  }
-
-  @Test
-  void enabled_provider_creates_the_parser_with_the_requested_arguments() {
-    StubProvider disabled = new StubProvider(false);
-    StubProvider enabled = new StubProvider(true);
-    List<File> classpath = List.of(new File("a.jar"));
-
-    JParser parser = JParserProviders.create(List.of(disabled, enabled), JParser.Mode.FILE_BY_FILE, VERSION, classpath, true, true);
-
-    assertThat(parser).isSameAs(enabled.parser);
-    assertThat(enabled.mode).isEqualTo(JParser.Mode.FILE_BY_FILE);
-    assertThat(enabled.javaVersion).isSameAs(VERSION);
-    assertThat(enabled.classpath).isEqualTo(classpath);
-    assertThat(enabled.ignoreUnnamedModule).isTrue();
-    assertThat(disabled.created).isFalse();
-  }
-
-  @Test
-  void several_enabled_providers_fail_the_analysis() {
-    List<JParserProvider> providers = List.of(new StubProvider(true), new StubProvider(true));
-
-    assertThatThrownBy(() -> JParserProviders.create(providers, JParser.Mode.BATCH, VERSION, List.of(), false, true))
-      .isInstanceOf(IllegalStateException.class)
-      .hasMessageStartingWith("Several parser providers are enabled but at most one is allowed: ")
-      .hasMessageContaining("JParserProvidersTest$StubProvider");
-  }
-
-  @Test
-  void an_enabled_provider_that_cannot_create_its_parser_fails_instead_of_falling_back() {
-    StubProvider broken = new StubProvider(true);
-    broken.failure = new IllegalStateException("no executable");
-    List<JParserProvider> providers = List.of(broken);
-
-    assertThatThrownBy(() -> JParserProviders.create(providers, JParser.Mode.BATCH, VERSION, List.of(), false, true))
-      .isInstanceOf(IllegalStateException.class).hasMessage("no executable");
-  }
-
-  @Test
-  void a_provider_that_cannot_tell_whether_it_is_enabled_fails_instead_of_falling_back() {
-    StubProvider broken = new StubProvider(true);
-    broken.enabledFailure = new IllegalStateException("flag service down");
-    List<JParserProvider> providers = List.of(broken);
-
-    assertThatThrownBy(() -> JParserProviders.create(providers, JParser.Mode.BATCH, VERSION, List.of(), false, true))
-      .hasMessage("flag service down");
-  }
-
-  @Test
   void every_discovered_provider_is_configured() {
     JParserProviders.configure(settings(Map.of("beta.enabled", "true")));
     assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isEqualTo(new CreatedParser("beta", JParser.Mode.BATCH, VERSION, List.of(), false));
@@ -148,57 +85,36 @@ class JParserProvidersTest {
 
   @Test
   void default_frontend_is_used_when_no_discovered_provider_is_enabled() {
-    JParserProviders.configure(new MapSettings().asConfig());
+    JParserProviders.configure(settings(Map.of()));
 
     assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
   }
 
-  private static final class StubProvider implements JParserProvider {
-    private final boolean enabled;
-    private final JParser parser = (files, canceled, progress, action) -> {
-    };
-    private RuntimeException failure;
-    private RuntimeException enabledFailure;
-    private Configuration configuration;
-    private boolean created;
-    private JParser.Mode mode;
-    private JavaVersion javaVersion;
-    private List<File> classpath;
-    private boolean ignoreUnnamedModule;
+  @Test
+  void several_enabled_providers_fail_the_analysis() {
+    JParserProviders.configure(settings(Map.of("alpha.enabled", "true", "beta.enabled", "true")));
 
-    private StubProvider(boolean enabled) {
-      this.enabled = enabled;
-    }
+    assertThatThrownBy(() -> JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessageStartingWith("Several parser providers are enabled but at most one is allowed: ")
+      .hasMessageContaining("RegisteredParserProviders$Alpha")
+      .hasMessageContaining("RegisteredParserProviders$Beta");
+  }
 
-    @Override
-    public void configure(Configuration configuration) {
-      this.configuration = configuration;
-      if (failure != null) {
-        throw failure;
-      }
-    }
+  @Test
+  void an_enabled_provider_that_cannot_create_its_parser_fails_instead_of_falling_back() {
+    JParserProviders.configure(settings(Map.of("alpha.enabled", "true", "alpha.fail", "create")));
 
-    @Override
-    public boolean isEnabled() {
-      if (enabledFailure != null) {
-        throw enabledFailure;
-      }
-      return enabled;
-    }
+    assertThatThrownBy(() -> JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isInstanceOf(IllegalStateException.class).hasMessage("alpha fails at create");
+  }
 
-    @Override
-    public JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
-      boolean shouldUseJdkReleaseOption) {
-      if (failure != null) {
-        throw failure;
-      }
-      created = true;
-      this.mode = mode;
-      this.javaVersion = javaVersion;
-      this.classpath = classpath;
-      this.ignoreUnnamedModule = shouldIgnoreUnnamedModuleForSplitPackage;
-      return parser;
-    }
+  @Test
+  void a_provider_that_cannot_tell_whether_it_is_enabled_fails_instead_of_falling_back() {
+    JParserProviders.configure(settings(Map.of("alpha.fail", "enabled")));
+
+    assertThatThrownBy(() -> JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .hasMessage("alpha fails at enabled");
   }
 
   private static Configuration settings(Map<String, String> properties) {
