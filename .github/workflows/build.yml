@@ -362,6 +362,7 @@ jobs:
           secrets: |
             development/kv/data/next url | SONAR_HOST_URL;
             development/kv/data/next token | SONAR_TOKEN;
+      - uses: ./.github/actions/check-docs
       - uses: SonarSource/ci-github-actions/build-maven@v2
         with:
           repox-url: https://repox-internal.dev.sonar.build
@@ -371,6 +372,9 @@ jobs:
           use-develocity: ${{ env.USE_DEVELOCITY }}
           develocity-url: ${{ env.DEVELOCITY_URL }}
           scanner-java-opts: '-Xmx2g'
+          maven-args: >-
+            -Dsonar.python.coverage.reportPaths=${{ runner.temp }}/docs-coverage.xml
+            -Dsonar.coverage.exclusions=.github/scripts/test_check_docs.py
         env:
           SONAR_HOST_URL: ${{ fromJSON(steps.secrets.outputs.vault).SONAR_HOST_URL }}
           SONAR_TOKEN: ${{ fromJSON(steps.secrets.outputs.vault).SONAR_TOKEN }}

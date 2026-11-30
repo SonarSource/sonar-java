@@ -1,0 +1,4 @@
+coverage==7.18.0
+markdown-it-py==4.0.0
+mdurl==0.1.2
+PyYAML==6.0.3
