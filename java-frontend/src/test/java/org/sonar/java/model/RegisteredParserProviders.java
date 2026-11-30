@@ -50,6 +50,7 @@ public final class RegisteredParserProviders {
   public record CreatedParser(String provider, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean ignoreUnnamedModule) implements JParser {
     @Override
     public void parse(Iterable<InputFile> inputFiles, BooleanSupplier isCanceled, AnalysisProgress analysisProgress, BiConsumer<InputFile, JParseResult> action) {
+      throw new UnsupportedOperationException();
     }
   }
 
