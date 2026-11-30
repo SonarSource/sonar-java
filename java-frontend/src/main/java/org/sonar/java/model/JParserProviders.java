@@ -55,7 +55,7 @@ public final class JParserProviders {
     return create(CONFIGURED.get(), mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
   }
 
-  static JParser create(List<JParserProvider> providers, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath,
+  private static JParser create(List<JParserProvider> providers, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath,
     boolean shouldIgnoreUnnamedModuleForSplitPackage, boolean shouldUseJdkReleaseOption) {
     List<JParserProvider> enabled = providers.stream().filter(JParserProvider::isEnabled).toList();
     if (enabled.size() > 1) {
