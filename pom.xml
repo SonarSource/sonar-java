@@ -341,11 +341,6 @@
         <version>2.15.0</version>
         <scope>compile</scope>
       </dependency>
-      <dependency>
-        <groupId>org.sonarsource.semsitter</groupId>
-        <artifactId>analyzer-wire</artifactId>
-        <version>2.0.0.90994</version>
-      </dependency>
       <!-- staxmate is used by java-surefire -->
       <dependency>
         <groupId>com.fasterxml.staxmate</groupId>
