@@ -352,6 +352,27 @@
     <pluginManagement>
       <plugins>
         <plugin>
+          <groupId>com.gradle</groupId>
+          <artifactId>develocity-maven-extension</artifactId>
+          <version>2.6.1</version>
+          <configuration>
+            <develocity xmlns="https://www.gradle.com/develocity-maven-project">
+              <normalization>
+                <runtimeClassPath>
+                  <metaInf>
+                    <ignoredAttributes>
+                      <ignore>Implementation-Build</ignore>
+                      <ignore>Implementation-Version</ignore>
+                      <ignore>Version</ignore>
+                      <ignore>Build-Time</ignore>
+                    </ignoredAttributes>
+                  </metaInf>
+                </runtimeClassPath>
+              </normalization>
+            </develocity>
+          </configuration>
+        </plugin>
+        <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>license-maven-plugin</artifactId>
           <configuration>
