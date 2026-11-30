@@ -20,14 +20,16 @@ import java.io.File;
 import java.util.List;
 import java.util.ServiceLoader;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.jdt.JDTParser;
 import org.sonar.plugins.java.api.JavaVersion;
 
 /**
- * Chooses the frontend that parses the files: the first enabled {@link JParserProvider}, or the ECJ based frontend when
- * none is enabled. The frontends are independent: a provider that fails to load, to configure or to create its parser
- * fails the analysis instead of handing the files to another frontend.
+ * Chooses the frontend that parses the files: the one enabled {@link JParserProvider}, or the ECJ based frontend when
+ * none is enabled. Several enabled providers fail the analysis, since the discovery order is not a priority. The
+ * frontends are independent: a provider that fails to load, to configure or to create its parser fails the analysis
+ * instead of handing the files to another frontend.
  */
 public final class JParserProviders {
 
@@ -55,11 +57,14 @@ public final class JParserProviders {
 
   static JParser create(List<JParserProvider> providers, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath,
     boolean shouldIgnoreUnnamedModuleForSplitPackage, boolean shouldUseJdkReleaseOption) {
-    for (JParserProvider provider : providers) {
-      if (provider.isEnabled()) {
-        return provider.create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
-      }
+    List<JParserProvider> enabled = providers.stream().filter(JParserProvider::isEnabled).toList();
+    if (enabled.size() > 1) {
+      String names = enabled.stream().map(provider -> provider.getClass().getName()).collect(Collectors.joining(", "));
+      throw new IllegalStateException("Several parser providers are enabled but at most one is allowed: " + names);
     }
-    return JDTParser.create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
+    if (enabled.isEmpty()) {
+      return JDTParser.create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
+    }
+    return enabled.getFirst().create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
   }
 }

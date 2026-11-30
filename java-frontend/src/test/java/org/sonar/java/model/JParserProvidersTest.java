@@ -76,13 +76,12 @@ class JParserProvidersTest {
   }
 
   @Test
-  void first_enabled_provider_creates_the_parser_with_the_requested_arguments() {
+  void enabled_provider_creates_the_parser_with_the_requested_arguments() {
     StubProvider disabled = new StubProvider(false);
     StubProvider enabled = new StubProvider(true);
-    StubProvider later = new StubProvider(true);
     List<File> classpath = List.of(new File("a.jar"));
 
-    JParser parser = JParserProviders.create(List.of(disabled, enabled, later), JParser.Mode.FILE_BY_FILE, VERSION, classpath, true, true);
+    JParser parser = JParserProviders.create(List.of(disabled, enabled), JParser.Mode.FILE_BY_FILE, VERSION, classpath, true, true);
 
     assertThat(parser).isSameAs(enabled.parser);
     assertThat(enabled.mode).isEqualTo(JParser.Mode.FILE_BY_FILE);
@@ -90,7 +89,16 @@ class JParserProvidersTest {
     assertThat(enabled.classpath).isEqualTo(classpath);
     assertThat(enabled.ignoreUnnamedModule).isTrue();
     assertThat(disabled.created).isFalse();
-    assertThat(later.created).isFalse();
+  }
+
+  @Test
+  void several_enabled_providers_fail_the_analysis() {
+    List<JParserProvider> providers = List.of(new StubProvider(true), new StubProvider(true));
+
+    assertThatThrownBy(() -> JParserProviders.create(providers, JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessageStartingWith("Several parser providers are enabled but at most one is allowed: ")
+      .hasMessageContaining("JParserProvidersTest$StubProvider");
   }
 
   @Test
