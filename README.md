@@ -95,7 +95,7 @@ To build the plugin and run its unit tests, execute this command from the projec
     mvn clean install
 
 ### Note that
-Running unit tests within the IDE might incur in some issues because of the way the project is built with Maven.
+Running unit tests within the IDE might cause issues because of the way the project is built with Maven.
 If you see something like this:
 	
 	java.lang.SecurityException: class ... signer information does not match signer information of other classes in the same package
