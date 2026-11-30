@@ -43,7 +43,7 @@ public final class JParserProviders {
     CONFIGURED.set(configure(discovered, configuration));
   }
 
-  static List<JParserProvider> configure(List<JParserProvider> providers, Configuration configuration) {
+  private static List<JParserProvider> configure(List<JParserProvider> providers, Configuration configuration) {
     providers.forEach(provider -> provider.configure(configuration));
     return providers;
   }
