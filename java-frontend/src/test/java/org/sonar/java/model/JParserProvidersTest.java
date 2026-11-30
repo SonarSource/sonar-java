@@ -114,24 +114,28 @@ class JParserProvidersTest {
   }
 
   @Test
-  void every_provider_is_configured() {
-    StubProvider first = new StubProvider(true);
-    StubProvider second = new StubProvider(false);
-    Configuration configuration = new MapSettings().asConfig();
+  void every_discovered_provider_is_configured() {
+    JParserProviders.configure(settings(Map.of("beta.enabled", "true")));
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isEqualTo(new CreatedParser("beta", JParser.Mode.BATCH, VERSION, List.of(), false));
 
-    assertThat(JParserProviders.configure(List.of(first, second), configuration)).containsExactly(first, second);
-    assertThat(first.configuration).isSameAs(configuration);
-    assertThat(second.configuration).isSameAs(configuration);
+    JParserProviders.configure(settings(Map.of("alpha.enabled", "true")));
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isEqualTo(new CreatedParser("alpha", JParser.Mode.BATCH, VERSION, List.of(), false));
   }
 
   @Test
   void a_provider_that_cannot_be_configured_fails_the_analysis() {
-    StubProvider failing = new StubProvider(true);
-    failing.failure = new IllegalArgumentException("bad settings");
-    List<JParserProvider> providers = List.of(failing);
-    Configuration configuration = new MapSettings().asConfig();
+    Configuration configuration = settings(Map.of("alpha.fail", "configure"));
 
-    assertThatThrownBy(() -> JParserProviders.configure(providers, configuration)).hasMessage("bad settings");
+    assertThatThrownBy(() -> JParserProviders.configure(configuration)).hasMessage("alpha fails at configure");
+  }
+
+  @Test
+  void configuring_again_forgets_the_previous_analysis() {
+    JParserProviders.configure(settings(Map.of("alpha.enabled", "true")));
+
+    JParserProviders.configure(settings(Map.of()));
+
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
   }
 
   @Test
