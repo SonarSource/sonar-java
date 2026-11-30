@@ -19,7 +19,6 @@ package org.sonar.java.model;
 import java.io.File;
 import java.util.List;
 import java.util.ServiceLoader;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.jdt.JDTParser;
@@ -33,7 +32,7 @@ import org.sonar.plugins.java.api.JavaVersion;
  */
 public final class JParserProviders {
 
-  private static final AtomicReference<List<JParserProvider>> CONFIGURED = new AtomicReference<>(List.of());
+  private static List<JParserProvider> configured = List.of();
 
   private JParserProviders() {
   }
@@ -42,7 +41,7 @@ public final class JParserProviders {
   public static void configure(Configuration configuration) {
     List<JParserProvider> discovered = ServiceLoader.load(JParserProvider.class, JParserProviders.class.getClassLoader())
       .stream().map(ServiceLoader.Provider::get).toList();
-    CONFIGURED.set(configure(discovered, configuration));
+    configured = configure(discovered, configuration);
   }
 
   private static List<JParserProvider> configure(List<JParserProvider> providers, Configuration configuration) {
@@ -52,7 +51,7 @@ public final class JParserProviders {
 
   static JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
     boolean shouldUseJdkReleaseOption) {
-    return create(CONFIGURED.get(), mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
+    return create(configured, mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
   }
 
   private static JParser create(List<JParserProvider> providers, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath,
