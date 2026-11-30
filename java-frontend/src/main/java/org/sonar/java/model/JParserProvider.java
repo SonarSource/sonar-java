@@ -31,7 +31,7 @@ public interface JParserProvider {
   /** Called once at the start of each analysis, before any parser is created. */
   void configure(Configuration configuration);
 
-  /** Whether the parsers of this provider must be used for the analysis in progress. */
+  /** Whether the parsers of this provider must be used for the analysis in progress. At most one provider may be enabled at a time. */
   boolean isEnabled();
 
   JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
