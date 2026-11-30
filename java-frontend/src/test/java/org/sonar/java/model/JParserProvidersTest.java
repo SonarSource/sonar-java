@@ -139,7 +139,7 @@ class JParserProvidersTest {
   }
 
   @Test
-  void default_frontend_parses_when_no_installed_provider_accepted_the_configuration() {
+  void default_frontend_is_used_when_no_discovered_provider_is_enabled() {
     JParserProviders.configure(new MapSettings().asConfig());
 
     assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
