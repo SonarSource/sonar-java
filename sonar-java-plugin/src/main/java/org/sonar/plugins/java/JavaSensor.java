@@ -130,7 +130,7 @@ public class JavaSensor implements Sensor {
     telemetry.aggregateAsFlag(JAVA_IS_AUTOSCAN, sonarComponents.isAutoScan());
 
     if (!sonarComponents.isSonarLintContext()) {
-      JParserProviders.configure(context.config());
+      JParserProviders.configure(context.config(), context.runtime());
     }
 
     JavaFrontend frontend = new JavaFrontend(javaVersion,

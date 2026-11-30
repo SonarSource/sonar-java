@@ -16,15 +16,20 @@
  */
 package org.sonar.java.model;
 
+import com.sonarsource.scanner.engine.sensor.test.fixtures.TestSonarRuntime;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.sonar.api.SonarEdition;
+import org.sonar.api.SonarQubeSide;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.model.RegisteredParserProviders.CreatedParser;
 import org.sonar.plugins.java.api.JavaVersion;
+import org.sonar.api.utils.Version;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -115,6 +120,21 @@ class JParserProvidersTest {
 
     assertThatThrownBy(() -> JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
       .hasMessage("alpha fails at enabled");
+  }
+
+  @Test
+  void providers_are_told_the_product_that_runs_the_analysis() {
+    Configuration configuration = settings(Map.of("alpha.enabledOnCloud", "true"));
+
+    JParserProviders.configure(configuration, runtime(SonarEdition.SONARCLOUD));
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isEqualTo(new CreatedParser("alpha", JParser.Mode.BATCH, VERSION, List.of(), false));
+
+    JParserProviders.configure(configuration, runtime(SonarEdition.COMMUNITY));
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
+  }
+
+  private static SonarRuntime runtime(SonarEdition edition) {
+    return TestSonarRuntime.forSonarQube(Version.create(10, 0), SonarQubeSide.SCANNER, edition);
   }
 
   private static Configuration settings(Map<String, String> properties) {

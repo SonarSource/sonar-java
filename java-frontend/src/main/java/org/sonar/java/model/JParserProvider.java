@@ -18,6 +18,7 @@ package org.sonar.java.model;
 
 import java.io.File;
 import java.util.List;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.config.Configuration;
 import org.sonar.plugins.java.api.JavaVersion;
 
@@ -30,6 +31,11 @@ public interface JParserProvider {
 
   /** Called once at the start of each analysis, before any parser is created. */
   void configure(Configuration configuration);
+
+  /** Same as {@link #configure(Configuration)}, for a provider that depends on the product running the analysis. */
+  default void configure(Configuration configuration, SonarRuntime runtime) {
+    configure(configuration);
+  }
 
   /** Whether the parsers of this provider must be used for the analysis in progress. At most one provider may be enabled at a time. */
   boolean isEnabled();

@@ -19,7 +19,9 @@ package org.sonar.java.model;
 import java.io.File;
 import java.util.List;
 import java.util.ServiceLoader;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.jdt.JDTParser;
 import org.sonar.plugins.java.api.JavaVersion;
@@ -39,14 +41,19 @@ public final class JParserProviders {
 
   /** Loads and configures fresh providers for the current analysis. Nothing is loaded where no analysis configures them. */
   public static void configure(Configuration configuration) {
-    List<JParserProvider> discovered = ServiceLoader.load(JParserProvider.class, JParserProviders.class.getClassLoader())
-      .stream().map(ServiceLoader.Provider::get).toList();
-    configured = configure(discovered, configuration);
+    configureWith(provider -> provider.configure(configuration));
   }
 
-  private static List<JParserProvider> configure(List<JParserProvider> providers, Configuration configuration) {
-    providers.forEach(provider -> provider.configure(configuration));
-    return providers;
+  /** Same as {@link #configure(Configuration)}, telling the providers which product runs the analysis. */
+  public static void configure(Configuration configuration, SonarRuntime runtime) {
+    configureWith(provider -> provider.configure(configuration, runtime));
+  }
+
+  private static void configureWith(Consumer<JParserProvider> configuration) {
+    List<JParserProvider> discovered = ServiceLoader.load(JParserProvider.class, JParserProviders.class.getClassLoader())
+      .stream().map(ServiceLoader.Provider::get).toList();
+    discovered.forEach(configuration);
+    configured = discovered;
   }
 
   static JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
