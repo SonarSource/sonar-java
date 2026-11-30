@@ -18,9 +18,12 @@ package org.sonar.java.model;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.jdt.JDTParser;
+import org.sonar.java.model.RegisteredParserProviders.CreatedParser;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
 
@@ -30,6 +33,30 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class JParserProvidersTest {
 
   private static final JavaVersion VERSION = new JavaVersionImpl(17);
+
+  @AfterEach
+  void forgetTheAnalysis() {
+    JParserProviders.configure(settings(Map.of()));
+  }
+
+  @Test
+  void discovered_provider_creates_the_parser_with_the_requested_arguments() {
+    List<File> classpath = List.of(new File("a.jar"));
+    JParserProviders.configure(settings(Map.of("alpha.enabled", "true")));
+
+    JParser parser = JParserProviders.create(JParser.Mode.FILE_BY_FILE, VERSION, classpath, true, true);
+
+    assertThat(parser).isEqualTo(new CreatedParser("alpha", JParser.Mode.FILE_BY_FILE, VERSION, classpath, true));
+  }
+
+  @Test
+  void discovered_provider_that_is_not_enabled_is_skipped_for_a_later_one() {
+    JParserProviders.configure(settings(Map.of("alpha.enabled", "false", "beta.enabled", "true")));
+
+    JParser parser = JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true);
+
+    assertThat(parser).isEqualTo(new CreatedParser("beta", JParser.Mode.BATCH, VERSION, List.of(), false));
+  }
 
   @Test
   void default_frontend_is_used_without_providers() {
@@ -160,5 +187,11 @@ class JParserProvidersTest {
       this.ignoreUnnamedModule = shouldIgnoreUnnamedModuleForSplitPackage;
       return parser;
     }
+  }
+
+  private static Configuration settings(Map<String, String> properties) {
+    MapSettings settings = new MapSettings();
+    properties.forEach(settings::setProperty);
+    return settings.asConfig();
   }
 }
