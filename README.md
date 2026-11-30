@@ -79,7 +79,7 @@ Would you like to work on this project full-time? We are hiring! Check out https
 Testing
 -------
 
-To run tests locally follow these instructions.
+To run tests locally, follow these instructions.
 
 ### Java versions
 
