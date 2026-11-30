@@ -20,7 +20,9 @@ runs:
         COVERAGE_FILE: ${{ runner.temp }}/docs-coverage
       run: |
         python="$RUNNER_TEMP/docs-venv/bin/python"
-        "$python" -m coverage run --source=.github/scripts -m unittest discover -s .github/scripts -p test_check_docs.py
-        "$python" -m coverage run --append --source=.github/scripts .github/scripts/check_docs.py
-        "$python" -m coverage report --fail-under=90
-        "$python" -m coverage xml -o "$RUNNER_TEMP/docs-coverage.xml"
+        docs_status=0
+        "$python" -m coverage run --source=.github/scripts -m unittest discover -s .github/scripts -p test_check_docs.py || docs_status=1
+        "$python" -m coverage run --append --source=.github/scripts .github/scripts/check_docs.py || docs_status=1
+        "$python" -m coverage report --fail-under=90 || docs_status=1
+        "$python" -m coverage xml -o "$RUNNER_TEMP/docs-coverage.xml" || docs_status=1
+        exit "$docs_status"
