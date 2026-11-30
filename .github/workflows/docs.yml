@@ -9,10 +9,11 @@ permissions:
 jobs:
   docs:
     name: Documentation checks
-    runs-on: sonar-xs-public
+    runs-on: sonar-xs
     timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: 1
+      BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
