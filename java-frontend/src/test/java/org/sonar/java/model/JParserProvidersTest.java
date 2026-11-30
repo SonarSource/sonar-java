@@ -72,7 +72,7 @@ class JParserProvidersTest {
     JParser parser = JParserProviders.create(List.of(disabled), JParser.Mode.FILE_BY_FILE, VERSION, List.of(), false, true);
 
     assertThat(parser).isInstanceOf(JDTParser.class);
-    assertThat(disabled.created).isZero();
+    assertThat(disabled.created).isFalse();
   }
 
   @Test
@@ -89,8 +89,8 @@ class JParserProvidersTest {
     assertThat(enabled.javaVersion).isSameAs(VERSION);
     assertThat(enabled.classpath).isEqualTo(classpath);
     assertThat(enabled.ignoreUnnamedModule).isTrue();
-    assertThat(disabled.created).isZero();
-    assertThat(later.created).isZero();
+    assertThat(disabled.created).isFalse();
+    assertThat(later.created).isFalse();
   }
 
   @Test
@@ -152,7 +152,7 @@ class JParserProvidersTest {
     private RuntimeException failure;
     private RuntimeException enabledFailure;
     private Configuration configuration;
-    private int created;
+    private boolean created;
     private JParser.Mode mode;
     private JavaVersion javaVersion;
     private List<File> classpath;
@@ -184,7 +184,7 @@ class JParserProvidersTest {
       if (failure != null) {
         throw failure;
       }
-      created++;
+      created = true;
       this.mode = mode;
       this.javaVersion = javaVersion;
       this.classpath = classpath;
