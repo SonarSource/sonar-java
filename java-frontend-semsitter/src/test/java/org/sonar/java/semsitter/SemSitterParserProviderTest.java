@@ -34,6 +34,7 @@ class SemSitterParserProviderTest {
 
   private static final String ENABLED = SemSitterFlag.ENABLED_PROPERTY;
   private static final String EXECUTABLE = SemSitterParserProvider.EXECUTABLE_PROPERTY;
+  private static final String FULL_SOURCES = SemSitterFullSources.PROPERTY;
 
   private final DocumentTranslator translator = (document, loaders, noLibraries, javaVersion) -> {
     throw new UnsupportedOperationException();
@@ -119,6 +120,38 @@ class SemSitterParserProviderTest {
     provider.configure(settings(Map.of()));
 
     assertThat(provider.isEnabled()).isFalse();
+  }
+
+  @Test
+  void full_sources_without_the_semsitter_frontend_fail_the_analysis() {
+    SemSitterParserProvider provider = provider(Map.of());
+    Configuration offByDefault = settings(Map.of(FULL_SOURCES, "src/main/java"));
+    Configuration explicitlyOff = settings(Map.of(FULL_SOURCES, "src/main/java", ENABLED, "false", EXECUTABLE, "/bin/semsitter"));
+
+    assertThatThrownBy(() -> provider.configure(offByDefault)).isInstanceOf(IllegalStateException.class).hasMessageContaining(FULL_SOURCES);
+    assertThatThrownBy(() -> provider.configure(explicitlyOff)).isInstanceOf(IllegalStateException.class).hasMessageContaining(FULL_SOURCES);
+    assertThat(provider.isEnabled()).isFalse();
+  }
+
+  @Test
+  void full_sources_with_the_semsitter_frontend_are_accepted() {
+    SemSitterParserProvider provider = provider(Map.of());
+
+    provider.configure(settings(Map.of(FULL_SOURCES, "src/main/java, src/test/java", EXECUTABLE, "/bin/semsitter", ENABLED, "true")));
+
+    assertThat(provider.isEnabled()).isTrue();
+  }
+
+  @Test
+  void configuring_again_forgets_the_full_sources() {
+    SemSitterParserProvider provider = provider(Map.of());
+    provider.configure(settings(Map.of(FULL_SOURCES, "src", EXECUTABLE, "/bin/semsitter", ENABLED, "true")));
+    assertThat(provider.fullSources()).containsExactly("src");
+
+    provider.configure(settings(Map.of(EXECUTABLE, "/bin/semsitter", ENABLED, "true")));
+
+    assertThat(provider.isEnabled()).isTrue();
+    assertThat(provider.fullSources()).isEmpty();
   }
 
   @Test
