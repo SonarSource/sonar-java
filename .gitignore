@@ -18,6 +18,9 @@ dependency-reduced-pom.xml
 .factorypath
 .vscode/
 
+# --- VS
+.vs/
+
 # ---- Sonar Scanners
 .scannerwork
 .sonar
