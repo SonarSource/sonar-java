@@ -21,7 +21,7 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>jdt-package</artifactId>
-      <version>1.11.0.12340</version>
+      <version>1.12.0.12389</version>
     </dependency>
 
     <dependency>
