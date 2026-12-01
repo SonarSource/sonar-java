@@ -89,6 +89,60 @@ class SemSitterParserTest {
   }
 
   @Test
+  void full_sources_feed_the_server_graph_while_only_the_analyzed_file_is_parsed() throws Exception {
+    InputFile analyzed = file("src/p/A.java");
+    Files.createDirectories(project.resolve("src/p"));
+    Files.createDirectories(project.resolve("src/q"));
+    Files.writeString(project.resolve("src/p/B.java"), "class B {}");
+    Files.writeString(project.resolve("src/q/C.java"), "class C {}");
+    Files.writeString(project.resolve("src/q/notes.txt"), "text");
+    Path[] startedOn = new Path[1];
+
+    new SemSitterParser(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), root -> {
+      startedOn[0] = root;
+      return server;
+    }, this::translate, project.resolve("no-jdk"), List.of("src"))
+      .parse(List.of(analyzed), () -> false, new AnalysisProgress(1), this::collect);
+
+    assertThat(realPath(startedOn[0])).isEqualTo(realPath(project.resolve("src")));
+    assertThat(server.scanned).containsExactly("p/A.java", "p/B.java", "q/C.java");
+    assertThat(server.requests).containsExactly("set-settings", "full-gen", "get-file p/A.java");
+    assertThat(results.keySet()).containsExactly("A.java");
+  }
+
+  @Test
+  void full_sources_above_the_analyzed_file_move_the_server_root_up() throws Exception {
+    InputFile analyzed = file("src/main/java/p/A.java");
+    Files.createDirectories(project.resolve("src/test/java"));
+    Files.writeString(project.resolve("src/test/java/ATest.java"), "class ATest {}");
+    Path[] startedOn = new Path[1];
+
+    new SemSitterParser(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), root -> {
+      startedOn[0] = root;
+      return server;
+    }, this::translate, project.resolve("no-jdk"), List.of("src/test/java"))
+      .parse(List.of(analyzed), () -> false, new AnalysisProgress(1), this::collect);
+
+    assertThat(realPath(startedOn[0])).isEqualTo(realPath(project.resolve("src")));
+    assertThat(server.scanned).containsExactly("main/java/p/A.java", "test/java/ATest.java");
+    assertThat(server.requests).containsOnlyOnce("get-file main/java/p/A.java");
+  }
+
+  @Test
+  void a_missing_full_sources_entry_fails_before_any_server_starts() {
+    AtomicInteger starts = new AtomicInteger();
+    SemSitterParser parser = new SemSitterParser(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), root -> {
+      starts.incrementAndGet();
+      return server;
+    }, this::translate, project.resolve("no-jdk"), List.of("missing"));
+    List<InputFile> files = List.of(file("A.java"));
+    AnalysisProgress progress = new AnalysisProgress(1);
+
+    assertThatThrownBy(() -> parser.parse(files, () -> false, progress, this::collect)).isInstanceOf(IllegalStateException.class).hasMessageContaining("missing");
+    assertThat(starts).hasValue(0);
+  }
+
+  @Test
   void files_are_parsed_in_the_order_the_server_scans_them() {
     InputFile z = file("Z.java");
     InputFile a = file("A.java");
