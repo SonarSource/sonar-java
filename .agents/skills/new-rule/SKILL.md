@@ -61,9 +61,9 @@ Stop and resolve gaps before Step 1.
 
 Push the branch, named with your GitHub username convention (e.g. `<username>/short-kebab-description`), and open the PR.
 
-**Single Jira ticket (mandatory):** the RSpec and the rule implementation share the **same** SONARJAVA ticket. Do **not** create a second ticket, and do **not** put the Jira key in commits.
+**Single Jira ticket (mandatory):** the RSpec and the rule implementation share the **same** JAVA ticket. Do **not** create a second ticket, and do **not** put the Jira key in commits.
 
-1. Open the analyzer PR with title exactly: `SONARJAVA-XXXX Implement rule SXXXX - <rule title>`, reusing the RSpec ticket key as prefix (rule id and title from RSpec).
+1. Open the analyzer PR with title exactly: `JAVA-XXXX Implement rule SXXXX - <rule title>`, reusing the RSpec ticket key as prefix (rule id and title from RSpec).
 2. Do not invent a ticket key — take it from the RSpec PR or branch.
 
 Do not stop here.
