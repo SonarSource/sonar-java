@@ -32,8 +32,9 @@ import org.sonar.plugins.java.api.JavaVersion;
 /**
  * Offers the SemSitter frontend when {@link SemSitterFlag} is on, that is when SonarQube Cloud sent
  * {@value SemSitterFlag#ENABLED_PROPERTY}. An analysis that asks for the SemSitter frontend gets it or fails: a flag that is
- * on without a known SemSitter executable fails the analysis, and never leaves it to another frontend. Once chosen, the
- * SemSitter frontend never hands files to another frontend.
+ * on without a known SemSitter executable fails the analysis, and never leaves it to another frontend. So does
+ * {@value SemSitterFullSources#PROPERTY} when the frontend is not in use. Once chosen, the SemSitter frontend never hands files
+ * to another frontend.
  */
 public final class SemSitterParserProvider implements JParserProvider {
 
@@ -45,6 +46,7 @@ public final class SemSitterParserProvider implements JParserProvider {
   private final UnaryOperator<String> environment;
   private final DocumentTranslator translator;
   private volatile boolean enabled;
+  private final AtomicReference<List<String>> fullSources = new AtomicReference<>(List.of());
   private final AtomicReference<Path> executable = new AtomicReference<>();
 
   public SemSitterParserProvider() {
@@ -60,15 +62,30 @@ public final class SemSitterParserProvider implements JParserProvider {
   public void configure(Configuration configuration) {
     enabled = false;
     executable.set(null);
+    fullSources.set(List.of());
+    List<String> entries = SemSitterFullSources.entries(configuration);
     if (!SemSitterFlag.isEnabled(configuration)) {
+      rejectFullSources(entries);
       return;
     }
     String path = configuredExecutable(configuration).orElseThrow(() -> new IllegalStateException(
       "The SemSitter frontend is turned on by " + SemSitterFlag.ENABLED_PROPERTY + " but no SemSitter executable is known: set "
         + EXECUTABLE_PROPERTY + " or the environment variable " + EXECUTABLE_ENVIRONMENT));
     executable.set(Path.of(path));
+    fullSources.set(entries);
     enabled = true;
     LOG.info("The Java analyzer will use the SemSitter frontend with the server {}.", path);
+  }
+
+  List<String> fullSources() {
+    return fullSources.get();
+  }
+
+  private static void rejectFullSources(List<String> entries) {
+    if (!entries.isEmpty()) {
+      throw new IllegalStateException(SemSitterFullSources.PROPERTY + " is set but the SemSitter frontend is not in use: only the SemSitter frontend "
+        + "can build its graph from sources other than the analyzed files.");
+    }
   }
 
   /** The non-blank {@value #EXECUTABLE_PROPERTY}, or else the non-blank environment variable {@value #EXECUTABLE_ENVIRONMENT}. */
@@ -86,6 +103,6 @@ public final class SemSitterParserProvider implements JParserProvider {
   public JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
     boolean shouldUseJdkReleaseOption) {
     Path server = executable.get();
-    return new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(server, root), translator);
+    return new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(server, root), translator, fullSources.get());
   }
 }
