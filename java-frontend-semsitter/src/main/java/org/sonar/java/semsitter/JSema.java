@@ -67,20 +67,30 @@ final class JSema implements Sema {
   final DeclaredMembers declaredMembers = new DeclaredMembers();
   final Map<String, JSymbol> symbols = new HashMap<>();
   final Map<String, JTypeSymbol> typesByName = new HashMap<>();
-  private final Map<String, JType> rawTypes = new HashMap<>();
-  private final BinaryNames binaryNames = new BinaryNames();
   final Map<String, Tree> declarations = new HashMap<>();
   final Map<String, List<IdentifierTree>> usages = new HashMap<>();
-  private final Set<String> requestedTypes = new HashSet<>();
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
   private boolean typesLoaded;
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
   /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
   private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "true"));
+
   private static final MemberId NOT_A_MEMBER = new MemberId("", "", null, false, -1, List.of());
 
-  private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
+  private record SubtypeKey(JType sub, JType sup) {
+  }
+
+  private static final class Caches {
+    private final Map<String, JType> rawTypes = new HashMap<>();
+    private final BinaryNames binaryNames = new BinaryNames();
+    private final Set<String> requestedTypes = new HashSet<>();
+    private final Map<SubtypeKey, Boolean> subtypeCache = new HashMap<>();
+    private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
+    private int typeRevision;
+  }
+
+  private final Caches caches = new Caches();
   private final SemaAnnotations annotationFacts = new SemaAnnotations(this);
   private final Substitution substitution = new Substitution(this);
   private final LibraryMembers libraryMembers = new LibraryMembers(this);
@@ -116,9 +126,33 @@ final class JSema implements Sema {
     return factTypes;
   }
 
+  int typeRevision() {
+    return caches.typeRevision;
+  }
+
+  void invalidateTypeCaches() {
+    caches.typeRevision++;
+    caches.subtypeCache.clear();
+  }
+
+  boolean isSubtype(JType sub, Type sup) {
+    if (!(sup instanceof JType target) || sub.kind == JType.Kind.CAPTURE || target.kind == JType.Kind.CAPTURE
+      || sub.kind == JType.Kind.TYPEVAR || target.kind == JType.Kind.TYPEVAR) {
+      return Subtyping.isSubtype(sub, sup, new HashSet<>());
+    }
+    SubtypeKey key = new SubtypeKey(sub, target);
+    Boolean cached = caches.subtypeCache.get(key);
+    if (cached != null) {
+      return cached;
+    }
+    boolean result = Subtyping.isSubtype(sub, target, new HashSet<>());
+    caches.subtypeCache.put(key, result);
+    return result;
+  }
+
   @Nullable
   MemberId parseMember(String id) {
-    MemberId cached = parsedMemberIds.computeIfAbsent(id, key -> {
+    MemberId cached = caches.parsedMemberIds.computeIfAbsent(id, key -> {
       MemberId parsed = SemaFacts.parseMember(key);
       return parsed == null ? NOT_A_MEMBER : parsed;
     });
@@ -137,6 +171,7 @@ final class JSema implements Sema {
    * creating a second symbol.
    */
   void ingestDocument(Document document) {
+    factTypes.invalidateDeclaredVariables();
     for (FactEntry entry : document.getFactsList()) {
       facts.put(entry.getKey(), entry.getValue());
     }
@@ -145,7 +180,7 @@ final class JSema implements Sema {
       if (!id.isEmpty()) {
         dumpSymbols.put(id, element);
         if ("type".equals(element.getKind()) && id.indexOf('<') < 0) {
-          binaryNames.binaryName(erase(id));
+          caches.binaryNames.binaryName(erase(id));
         }
       }
     }
@@ -158,7 +193,7 @@ final class JSema implements Sema {
   }
 
   String sourceName(String fqn) {
-    return binaryNames.sourceName(fqn);
+    return caches.binaryNames.sourceName(fqn);
   }
 
   /** Whether the document of this file declares the symbol {@code id}. */
@@ -176,42 +211,22 @@ final class JSema implements Sema {
       return answer == null ? new JsonObject() : answer;
     };
     Set<String> names = referencedTypeNames();
-    requestedTypes.addAll(names);
+    caches.requestedTypes.addAll(names);
     ingestTypes(typeLoader.apply(names));
     markUndeclared();
   }
 
-  /** A type some symbol names that no answer declares and the file does not declare is unknown, whenever its symbol was created. */
-  private void markUndeclared() {
-    Set<String> missing = new HashSet<>();
-    for (Map.Entry<String, JTypeSymbol> entry : typesByName.entrySet()) {
-      String fqn = entry.getKey();
-      JTypeSymbol symbol = entry.getValue();
-      if (!typeInfos.containsKey(fqn) && !isWellKnown(fqn) && !facts.containsKey(fqn) && !dumpSymbols.containsKey(fqn) && !symbol.isUnknown()
-        && !symbol.isTypeParameter() && SemaFacts.isPlainTypeName(fqn)) {
-        missing.add(fqn);
-      }
-    }
-    Set<String> fresh = new HashSet<>(missing);
-    fresh.removeIf(name -> !requestedTypes.add(name));
-    if (!fresh.isEmpty()) {
-      ingestTypes(typeLoader.apply(fresh));
-    }
-    for (String fqn : missing) {
-      if (!typeInfos.containsKey(fqn)) {
-        typesByName.get(fqn).unknown(true);
-      }
-    }
-  }
-
   void ingestTypes(JsonObject types) {
     typesLoaded = true;
+    boolean changed = false;
     for (Map.Entry<String, JsonElement> entry : types.entrySet()) {
       JsonObject info = entry.getValue().getAsJsonObject();
       if (!FRAMEWORK_TYPES && "framework-db".equals(text(info, "origin"))) {
         continue;
       }
+      changed = true;
       typeInfos.put(entry.getKey(), info);
+      lookup().invalidate(entry.getKey());
       libraryMembers().registerProjectMembers(info);
       JTypeSymbol symbol = typesByName.get(entry.getKey());
       if (symbol == null) {
@@ -222,6 +237,9 @@ final class JSema implements Sema {
         symbols.putIfAbsent(entry.getKey(), symbol);
       }
       memberFactory().applyTypeInfo(symbol, info);
+    }
+    if (changed) {
+      invalidateTypeCaches();
     }
   }
 
@@ -242,6 +260,9 @@ final class JSema implements Sema {
 
   void declare(String id, Tree tree) {
     declarations.put(id, tree);
+    if (symbols.get(id) instanceof JTypeSymbol type) {
+      type.invalidateMembers();
+    }
   }
 
   void use(String id, IdentifierTree tree) {
@@ -305,7 +326,7 @@ final class JSema implements Sema {
     created.type(rawNamed(fqn));
     typesByName.put(fqn, created);
     symbols.putIfAbsent(fqn, created);
-    if (typesLoaded && requestedTypes.add(fqn)) {
+    if (typesLoaded && caches.requestedTypes.add(fqn)) {
       JsonObject loaded = typeLoader.apply(Set.of(fqn));
       if (loaded == null) {
         return created;
@@ -322,7 +343,7 @@ final class JSema implements Sema {
   }
 
   JType primitiveType(String name) {
-    return rawTypes.computeIfAbsent(name, key -> JType.primitive(this, key));
+    return caches.rawTypes.computeIfAbsent(name, key -> JType.primitive(this, key));
   }
 
   JType asJType(Type type) {
@@ -330,13 +351,13 @@ final class JSema implements Sema {
   }
 
   JType rawNamed(String fqn) {
-    return rawTypes.computeIfAbsent(sourceName(fqn), name -> JType.named(this, binaryNames.binaryOf(name), List.of()));
+    return caches.rawTypes.computeIfAbsent(sourceName(fqn), name -> JType.named(this, caches.binaryNames.binaryOf(name), List.of()));
   }
 
   /** Whether the project, the classpath or the JDK declares the type {@code fqn}. */
   boolean declaresType(String name) {
     String fqn = sourceName(name);
-    if (!typeInfos.containsKey(fqn) && typesLoaded && requestedTypes.add(fqn)) {
+    if (!typeInfos.containsKey(fqn) && typesLoaded && caches.requestedTypes.add(fqn)) {
       ingestTypes(typeLoader.apply(Set.of(fqn)));
     }
     return typeInfos.containsKey(fqn);
@@ -355,5 +376,28 @@ final class JSema implements Sema {
     symbols.put(key, pkg);
     pkg.owner(Symbol.ROOT_PACKAGE);
     return pkg;
+  }
+
+  /** A type some symbol names that no answer declares and the file does not declare is unknown, whenever its symbol was created. */
+  private void markUndeclared() {
+    Set<String> missing = new HashSet<>();
+    for (Map.Entry<String, JTypeSymbol> entry : typesByName.entrySet()) {
+      String fqn = entry.getKey();
+      JTypeSymbol symbol = entry.getValue();
+      if (!typeInfos.containsKey(fqn) && !isWellKnown(fqn) && !facts.containsKey(fqn) && !dumpSymbols.containsKey(fqn) && !symbol.isUnknown()
+        && !symbol.isTypeParameter() && SemaFacts.isPlainTypeName(fqn)) {
+        missing.add(fqn);
+      }
+    }
+    Set<String> fresh = new HashSet<>(missing);
+    fresh.removeIf(name -> !caches.requestedTypes.add(name));
+    if (!fresh.isEmpty()) {
+      ingestTypes(typeLoader.apply(fresh));
+    }
+    for (String fqn : missing) {
+      if (!typeInfos.containsKey(fqn)) {
+        typesByName.get(fqn).unknown(true);
+      }
+    }
   }
 }

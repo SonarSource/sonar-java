@@ -40,9 +40,16 @@ final class FactTypes {
 
   private final JSema sema;
   private final Map<String, Symbol> placeholders = new HashMap<>();
+  private final Map<String, List<Type>> descriptorParameters = new HashMap<>();
+  @Nullable
+  private Map<String, List<String>> typeVariablesByOwner;
 
   FactTypes(JSema sema) {
     this.sema = sema;
+  }
+
+  void invalidateDeclaredVariables() {
+    typeVariablesByOwner = null;
   }
 
   JType typeFromFact(JsonObject fact) {
@@ -226,25 +233,39 @@ final class FactTypes {
   }
 
   private List<String> declaredVariables(String owner) {
-    List<String> variables = new ArrayList<>();
-    for (Map.Entry<String, org.sonarsource.semsitter.wire.Symbol> entry : sema.dumpSymbols.entrySet()) {
-      String key = entry.getKey();
-      String prefix = variablePrefix(key, owner);
-      if (prefix != null && key.length() > prefix.length() + 2 && key.endsWith(">") && key.indexOf('<', prefix.length() + 1) < 0
-        && "type".equals(entry.getValue().getKind())) {
-        variables.add(key);
-      }
+    if (typeVariablesByOwner == null) {
+      typeVariablesByOwner = indexDeclaredVariables();
     }
-    return variables;
+    List<String> direct = typeVariablesByOwner.get(owner);
+    String erased = erase(owner);
+    if (erased.equals(owner)) {
+      return direct == null ? List.of() : direct;
+    }
+    List<String> byErased = typeVariablesByOwner.get(erased);
+    if (direct == null) {
+      return byErased == null ? List.of() : byErased;
+    }
+    if (byErased == null) {
+      return direct;
+    }
+    List<String> combined = new ArrayList<>(direct.size() + byErased.size());
+    combined.addAll(direct);
+    combined.addAll(byErased);
+    return combined;
   }
 
-  @Nullable
-  private static String variablePrefix(String key, String owner) {
-    if (key.startsWith(owner + "<")) {
-      return owner;
+  private Map<String, List<String>> indexDeclaredVariables() {
+    Map<String, List<String>> index = new HashMap<>();
+    for (Map.Entry<String, org.sonarsource.semsitter.wire.Symbol> entry : sema.dumpSymbols.entrySet()) {
+      String key = entry.getKey();
+      if ("type".equals(entry.getValue().getKind()) && key.endsWith(">")) {
+        int open = key.lastIndexOf('<');
+        if (open > 0 && key.length() > open + 2) {
+          index.computeIfAbsent(key.substring(0, open), k -> new ArrayList<>()).add(key);
+        }
+      }
     }
-    String erased = erase(owner);
-    return key.startsWith(erased + "<") ? erased : null;
+    return index;
   }
 
   Type typeFromName(String name) {
@@ -278,12 +299,18 @@ final class FactTypes {
   }
 
   List<Type> parameterTypesOf(String descriptor) {
+    List<Type> cached = descriptorParameters.get(descriptor);
+    if (cached != null) {
+      return cached;
+    }
     List<Type> types = new ArrayList<>();
     int[] index = {1};
     while (index[0] < descriptor.length() && descriptor.charAt(index[0]) != ')') {
       types.add(readDescriptor(descriptor, index));
     }
-    return types;
+    List<Type> immutable = List.copyOf(types);
+    descriptorParameters.put(descriptor, immutable);
+    return immutable;
   }
 
   Type readDescriptor(String descriptor, int[] index) {

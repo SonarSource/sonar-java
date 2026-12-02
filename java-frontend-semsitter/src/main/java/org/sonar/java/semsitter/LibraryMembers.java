@@ -73,30 +73,6 @@ final class LibraryMembers {
     }
   }
 
-  private void registerProjectMember(JsonObject member, JsonPrimitive memberId) {
-    List<String> spellings = new ArrayList<>(strings(member, "useIds"));
-    spellings.add(memberId.getAsString());
-    List<DeclaredAnnotation> annotations = sema.annotationFacts().readAnnotations(member);
-    for (String id : spellings) {
-      if (!annotations.isEmpty()) {
-        sema.declaredMembers.libraryAnnotations.put(id, annotations);
-      }
-      sema.annotationFacts().registerParameterAnnotations(id, member);
-      if (member.get(THROWS) instanceof JsonArray) {
-        sema.declaredMembers.projectThrows.put(id, strings(member, THROWS));
-      }
-      if (member.get(VARARGS) instanceof JsonPrimitive varArgs && varArgs.isBoolean()) {
-        sema.declaredMembers.projectVarArgs.put(id, varArgs.getAsBoolean());
-      }
-      if (member.get("facts") instanceof JsonObject memberFact) {
-        sema.declaredMembers.projectMemberFacts.computeIfAbsent(id, key -> fact(memberFact));
-      }
-      if (member.get("declaredType") instanceof JsonObject declared && (declared.get("args") instanceof JsonArray || "typevar".equals(text(declared, "kind")))) {
-        sema.declaredMembers.projectFieldTypes.putIfAbsent(id, declared);
-      }
-    }
-  }
-
   JSymbol memberFromTypeInfo(JTypeSymbol owner, JsonObject member) {
     if (member.has("id") && !member.get("id").isJsonNull()) {
       return projectMember(member);
@@ -112,6 +88,101 @@ final class LibraryMembers {
       return newField(owner, id, name, descriptor, member);
     }
     return newMethod(owner, id, name, descriptor, member);
+  }
+
+  void createDumpSymbol(String id) {
+    if (sema.symbols.containsKey(id)) {
+      return;
+    }
+    org.sonarsource.semsitter.wire.Symbol dump = sema.dumpSymbols.get(id);
+    String kind = dump.getKind();
+    String name = dump.getName();
+    if ("label".equals(kind)) {
+      return;
+    }
+    JSymbol symbol;
+    if ("type".equals(kind) && id.indexOf('<') >= 0) {
+      symbol = new JTypeSymbol(sema, id, name, true);
+    } else if ("type".equals(kind)) {
+      symbol = new JTypeSymbol(sema, id, simpleName(erase(id)), false);
+      sema.typesByName.putIfAbsent(erase(id), (JTypeSymbol) symbol);
+    } else if ("method".equals(kind) || "constructor".equals(kind)) {
+      symbol = new JMethodSymbol(sema, id, "constructor".equals(kind) ? SemaFacts.CONSTRUCTOR_NAME : name);
+    } else {
+      symbol = new JVariableSymbol(sema, id, name, kind);
+    }
+    sema.symbols.put(id, symbol);
+  }
+
+  void linkDumpSymbol(String id) {
+    JSymbol symbol = sema.symbols.get(id);
+    org.sonarsource.semsitter.wire.Symbol dump = sema.dumpSymbols.get(id);
+    if (symbol == null) {
+      return;
+    }
+    Fact fact = sema.facts.get(id);
+    String ownerId = linkedOwnerId(symbol, dump, fact);
+    linkOwner(symbol, id, ownerId);
+    if (fact != null) {
+      sema.memberFactory().applyFact(symbol, fact);
+    }
+    if ((symbol.isMethodSymbol() || symbol.isVariableSymbol()) && (fact == null || !"IN_PROJECT".equals(fact.getTier()))) {
+      applyLibraryMember(symbol, id);
+    }
+    applyDeclaredType(symbol, dump, fact);
+    if (symbol instanceof JMethodSymbol method) {
+      sema.memberFactory().fillMethod(method, fact, id);
+      implicitEnumMethod(method, id, ownerId, dump);
+    } else if (symbol instanceof JTypeSymbol typeSymbol && typeSymbol.isTypeParameter()) {
+      symbol.type(JType.typeVar(sema, symbol.name(), id));
+    } else if (symbol.isTypeSymbol()) {
+      symbol.type(sema.rawNamed(erase(id)));
+    }
+  }
+
+  /** The constant the served type information gives a field of another source file, if any. */
+  @Nullable
+  Object servedConstant(JVariableSymbol field) {
+    String id = field.id;
+    int hash = id == null ? -1 : id.indexOf('#');
+    if (hash < 0 || !sema.declaresType(erase(id.substring(0, hash)))) {
+      return null;
+    }
+    String constant = sema.declaredMembers.projectConstants.get(id);
+    return constant == null ? null : constantOf(field.type(), constant);
+  }
+
+  private void registerProjectMember(JsonObject member, JsonPrimitive memberId) {
+    List<String> spellings = new ArrayList<>(strings(member, "useIds"));
+    spellings.add(memberId.getAsString());
+    List<DeclaredAnnotation> annotations = sema.annotationFacts().readAnnotations(member);
+    for (String id : spellings) {
+      registerProjectSpelling(id, member, annotations);
+    }
+  }
+
+  private void registerProjectSpelling(String id, JsonObject member, List<DeclaredAnnotation> annotations) {
+    if (!annotations.isEmpty()) {
+      sema.declaredMembers.libraryAnnotations.put(id, annotations);
+    }
+    sema.annotationFacts().registerParameterAnnotations(id, member);
+    if (member.get(THROWS) instanceof JsonArray) {
+      sema.declaredMembers.projectThrows.put(id, strings(member, THROWS));
+    }
+    if (member.get(VARARGS) instanceof JsonPrimitive varArgs && varArgs.isBoolean()) {
+      sema.declaredMembers.projectVarArgs.put(id, varArgs.getAsBoolean());
+    }
+    if (member.get("facts") instanceof JsonObject memberFact) {
+      sema.declaredMembers.projectMemberFacts.computeIfAbsent(id, key -> fact(memberFact));
+    }
+    if (member.get("declaredType") instanceof JsonObject declared
+      && (declared.get("args") instanceof JsonArray || "typevar".equals(text(declared, "kind")))) {
+      sema.declaredMembers.projectFieldTypes.putIfAbsent(id, declared);
+    }
+    String constant = text(member, CONSTANT);
+    if (constant != null) {
+      sema.declaredMembers.projectConstants.put(id, constant);
+    }
   }
 
   private JSymbol projectMember(JsonObject member) {
@@ -192,62 +263,16 @@ final class LibraryMembers {
     }
   }
 
-  void createDumpSymbol(String id) {
-    if (sema.symbols.containsKey(id)) {
-      return;
-    }
-    org.sonarsource.semsitter.wire.Symbol dump = sema.dumpSymbols.get(id);
-    String kind = dump.getKind();
-    String name = dump.getName();
-    if ("label".equals(kind)) {
-      return;
-    }
-    JSymbol symbol;
-    if ("type".equals(kind) && id.indexOf('<') >= 0) {
-      symbol = new JTypeSymbol(sema, id, name, true);
-    } else if ("type".equals(kind)) {
-      symbol = new JTypeSymbol(sema, id, simpleName(erase(id)), false);
-      sema.typesByName.putIfAbsent(erase(id), (JTypeSymbol) symbol);
-    } else if ("method".equals(kind) || "constructor".equals(kind)) {
-      symbol = new JMethodSymbol(sema, id, "constructor".equals(kind) ? SemaFacts.CONSTRUCTOR_NAME : name);
-    } else {
-      symbol = new JVariableSymbol(sema, id, name, kind);
-    }
-    sema.symbols.put(id, symbol);
-  }
-
-  void linkDumpSymbol(String id) {
-    JSymbol symbol = sema.symbols.get(id);
-    org.sonarsource.semsitter.wire.Symbol dump = sema.dumpSymbols.get(id);
-    if (symbol == null) {
-      return;
-    }
-    Fact fact = sema.facts.get(id);
-    String ownerId = linkedOwnerId(symbol, dump, fact);
-    linkOwner(symbol, id, ownerId);
-    if (fact != null) {
-      sema.memberFactory().applyFact(symbol, fact);
-    }
-    if ((symbol.isMethodSymbol() || symbol.isVariableSymbol()) && (fact == null || !"IN_PROJECT".equals(fact.getTier()))) {
-      applyLibraryMember(symbol, id);
-    }
-    applyDeclaredType(symbol, dump, fact);
-    if (symbol instanceof JMethodSymbol method) {
-      sema.memberFactory().fillMethod(method, fact, id);
-      implicitEnumMethod(method, id, ownerId, dump);
-    } else if (symbol instanceof JTypeSymbol typeSymbol && typeSymbol.isTypeParameter()) {
-      symbol.type(JType.typeVar(sema, symbol.name(), id));
-    } else if (symbol.isTypeSymbol()) {
-      symbol.type(sema.rawNamed(erase(id)));
-    }
-  }
-
   @Nullable
   private String linkedOwnerId(JSymbol symbol, org.sonarsource.semsitter.wire.Symbol dump, @Nullable Fact fact) {
     String ownerId = text(dump.getOwner());
     String parent = fact == null ? null : text(fact.getParent());
     boolean methodWithoutOwner = ownerId == null && symbol instanceof JMethodSymbol;
-    boolean ownerOutsideDump = ownerId != null && parent != null && !parent.contains(SemaFacts.SCOPE_SEPARATOR) && !sema.facts.containsKey(ownerId) && !sema.dumpSymbols.containsKey(ownerId);
+    boolean ownerOutsideDump = ownerId != null
+      && parent != null
+      && !parent.contains(SemaFacts.SCOPE_SEPARATOR)
+      && !sema.facts.containsKey(ownerId)
+      && !sema.dumpSymbols.containsKey(ownerId);
     return (methodWithoutOwner || ownerOutsideDump) ? parent : ownerId;
   }
 
@@ -270,27 +295,6 @@ final class LibraryMembers {
         symbol.type(sema.primitiveType(declared.get(0)));
       }
     }
-  }
-
-  /** The constant the served type information gives a field of another source file, if any. */
-  @Nullable
-  Object servedConstant(JVariableSymbol field) {
-    String id = field.id;
-    int hash = id == null ? -1 : id.indexOf('#');
-    if (hash < 0 || !sema.declaresType(erase(id.substring(0, hash)))) {
-      return null;
-    }
-    JsonArray members = sema.typeInfos.get(sema.sourceName(erase(id.substring(0, hash)))).getAsJsonArray(JSema.MEMBERS);
-    if (members != null) {
-      for (JsonElement element : members) {
-        JsonObject member = element.getAsJsonObject();
-        String constant = text(member, CONSTANT);
-        if (constant != null && id.equals(text(member, "id"))) {
-          return constantOf(field.type(), constant);
-        }
-      }
-    }
-    return null;
   }
 
   /** The implicit valueOf and values of an enum come without a return type fact: derive it from the owner. */
