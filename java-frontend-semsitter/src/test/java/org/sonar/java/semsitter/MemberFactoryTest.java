@@ -179,6 +179,16 @@ class MemberFactoryTest {
     assertThat(generic.typeParameterCount()).isEqualTo(2);
   }
 
+  @Test
+  void recovered_types_are_unknown_unless_declared() {
+    sema.loadTypes(names -> new JsonObject());
+    sema.ingestTypes(json("{\"p.Known\": {\"kind\": \"class\"}}"));
+
+    assertThat(factory.recoveredType("p.Known").isUnknown()).isFalse();
+    assertThat(factory.recoveredType("p.Unknown").isUnknown()).isTrue();
+    assertThat(new JSema().memberFactory().recoveredType("p.Fresh").isUnknown()).isTrue();
+  }
+
   private void bounded(String id, TypeParameterTree tree) {
     ((JTypeSymbol) factory.typeParameter(id)).boundTrees(tree.bounds());
   }

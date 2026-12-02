@@ -69,6 +69,7 @@ final class JSema implements Sema {
   final Map<String, JTypeSymbol> typesByName = new HashMap<>();
   final Map<String, Tree> declarations = new HashMap<>();
   final Map<String, List<IdentifierTree>> usages = new HashMap<>();
+  private final Set<JProblem> undefinedTypes = new HashSet<>();
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
   private boolean typesLoaded;
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
@@ -88,6 +89,7 @@ final class JSema implements Sema {
     private final Map<SubtypeKey, Boolean> subtypeCache = new HashMap<>();
     private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
     private int typeRevision;
+    private boolean noLibraries;
   }
 
   private final Caches caches = new Caches();
@@ -133,6 +135,7 @@ final class JSema implements Sema {
   void invalidateTypeCaches() {
     caches.typeRevision++;
     caches.subtypeCache.clear();
+    lookup.invalidateFunctionalMethods();
   }
 
   boolean isSubtype(JType sub, Type sup) {
@@ -269,6 +272,30 @@ final class JSema implements Sema {
     usages.computeIfAbsent(id, key -> new ArrayList<>()).add(tree);
   }
 
+  /** Moves a recorded use of a method to another overload. */
+  void moveUse(@Nullable String from, @Nullable String to, IdentifierTree use) {
+    List<IdentifierTree> old = from == null ? null : usages.get(from);
+    if (old != null) {
+      old.remove(use);
+    }
+    if (to != null) {
+      use(to, use);
+    }
+  }
+
+  /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
+  void noLibraries(boolean noLibraries) {
+    caches.noLibraries = noLibraries;
+  }
+
+  boolean noLibraries() {
+    return caches.noLibraries;
+  }
+
+  Set<JProblem> undefinedTypes() {
+    return undefinedTypes;
+  }
+
   @Override
   public Type getClassType(String fullyQualifiedName) {
     if (fullyQualifiedName == null || fullyQualifiedName.isBlank() || SemaFacts.UNKNOWN_TYPE_NAME.equals(fullyQualifiedName)) {
@@ -338,6 +365,7 @@ final class JSema implements Sema {
     }
     if (typesLoaded && !isWellKnown(fqn)) {
       created.unknown(true);
+      undefinedTypes.add(JProblem.undefinedType(fqn));
     }
     return created;
   }
@@ -397,6 +425,7 @@ final class JSema implements Sema {
     for (String fqn : missing) {
       if (!typeInfos.containsKey(fqn)) {
         typesByName.get(fqn).unknown(true);
+        undefinedTypes.add(JProblem.undefinedType(fqn));
       }
     }
   }
