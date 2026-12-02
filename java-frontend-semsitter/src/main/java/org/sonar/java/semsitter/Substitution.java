@@ -31,7 +31,6 @@ final class Substitution {
 
   private static final String TYPE_VARS = "typeVars";
   private static final String PARAM_VARS = "paramVars";
-
   private final JSema sema;
 
   Substitution(JSema sema) {
@@ -52,17 +51,6 @@ final class Substitution {
       return supertype;
     }
     return superType.substitute(typeArgumentsOf(fromType));
-  }
-
-  private Map<String, Type> typeArgumentsOf(JType type) {
-    JsonObject info = sema.typeInfos.get(sema.sourceName(type.erasure().fullyQualifiedName()));
-    List<String> names = info == null ? List.of() : strings(info, TYPE_VARS);
-    List<Type> arguments = type.typeArguments();
-    Map<String, Type> substitution = new HashMap<>();
-    for (int i = 0; i < names.size() && i < arguments.size(); i++) {
-      substitution.put(names.get(i), arguments.get(i));
-    }
-    return substitution;
   }
 
   List<JsonObject> declaredParameters(JMethodSymbol method) {
@@ -103,6 +91,17 @@ final class Substitution {
       }
     }
     return null;
+  }
+
+  private Map<String, Type> typeArgumentsOf(JType type) {
+    JsonObject info = sema.typeInfos.get(sema.sourceName(type.erasure().fullyQualifiedName()));
+    List<String> names = info == null ? List.of() : strings(info, TYPE_VARS);
+    List<Type> arguments = type.typeArguments();
+    Map<String, Type> substitution = new HashMap<>();
+    for (int i = 0; i < names.size() && i < arguments.size(); i++) {
+      substitution.put(names.get(i), arguments.get(i));
+    }
+    return substitution;
   }
 
   /** Whether the parameters match the descriptor's erasures; a type variable, which the symbol cannot name, stands for what the descriptor erases it to. */

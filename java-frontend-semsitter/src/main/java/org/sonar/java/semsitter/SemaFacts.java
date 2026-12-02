@@ -193,28 +193,6 @@ final class SemaFacts {
     return new MemberId(owner, name, params, arityOnly, arity, paramList);
   }
 
-  private static List<String> splitParams(String params) {
-    if (params.isEmpty()) {
-      return List.of();
-    }
-    List<String> result = new ArrayList<>();
-    int depth = 0;
-    int start = 0;
-    for (int i = 0; i < params.length(); i++) {
-      char current = params.charAt(i);
-      if (current == '<') {
-        depth++;
-      } else if (current == '>') {
-        depth--;
-      } else if (current == ',' && depth == 0) {
-        result.add(params.substring(start, i));
-        start = i + 1;
-      }
-    }
-    result.add(params.substring(start));
-    return result;
-  }
-
   static String erase(String id) {
     if (id.indexOf('`') < 0) {
       return id;
@@ -316,5 +294,27 @@ final class SemaFacts {
       }
     }
     return values;
+  }
+
+  private static List<String> splitParams(String params) {
+    if (params.isEmpty()) {
+      return List.of();
+    }
+    List<String> result = new ArrayList<>();
+    int depth = 0;
+    int start = 0;
+    for (int i = 0; i < params.length(); i++) {
+      char current = params.charAt(i);
+      if (current == '<') {
+        depth++;
+      } else if (current == '>') {
+        depth--;
+      } else if (current == ',' && depth == 0) {
+        result.add(params.substring(start, i));
+        start = i + 1;
+      }
+    }
+    result.add(params.substring(start));
+    return result;
   }
 }

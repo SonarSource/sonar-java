@@ -33,18 +33,21 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   private static final String DEFAULT = "default";
   private static final String NATIVE = "native";
   private static final String SYNCHRONIZED = "synchronized";
-
   private List<Type> parameterTypes = List.of();
   private TypeSymbol returnTypeSymbol = TypeSymbol.UNKNOWN_TYPE;
   private boolean varArgs;
   private boolean varArgsKnown;
   private boolean parametrized;
   private final String signature;
+
   @Nullable
   private List<JsonObject> declaredParameters;
+
   private List<MethodSymbol> overridden;
+
   @Nullable
   private List<Type> thrownTypes;
+
   @Nullable
   private String descriptorSignature;
 
@@ -143,49 +146,6 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
     return descriptorSignature;
   }
 
-  private String descriptorSignature() {
-    Symbol owner = owner();
-    if (!(owner instanceof TypeSymbol ownerType) || isUnknown()) {
-      return signature;
-    }
-    StringBuilder out = new StringBuilder(ownerType.type().fullyQualifiedName()).append('#').append(name()).append('(');
-    if (SemaFacts.CONSTRUCTOR_NAME.equals(name()) && ownerType.isEnum()) {
-      out.append("Ljava/lang/String;I");
-    } else if (SemaFacts.CONSTRUCTOR_NAME.equals(name()) && !ownerType.isStatic() && ownerType.owner() instanceof TypeSymbol enclosing) {
-      out.append(descriptor(enclosing.type()));
-    }
-    parameterTypes.forEach(parameter -> out.append(descriptor(parameter)));
-    out.append(')');
-    if (SemaFacts.CONSTRUCTOR_NAME.equals(name())) {
-      out.append('V');
-    } else {
-      out.append(descriptor(returnTypeSymbol.type()));
-    }
-    return out.toString();
-  }
-
-  private static String descriptor(@Nullable Type type) {
-    if (type == null || type.isUnknown()) {
-      return "Ljava/lang/Object;";
-    }
-    Type erased = type.erasure();
-    if (erased.isArray()) {
-      return "[" + descriptor(((Type.ArrayType) erased).elementType());
-    }
-    return switch (erased.fullyQualifiedName()) {
-      case "byte" -> "B";
-      case "char" -> "C";
-      case "double" -> "D";
-      case "float" -> "F";
-      case "int" -> "I";
-      case "long" -> "J";
-      case "short" -> "S";
-      case "boolean" -> "Z";
-      case "void" -> "V";
-      default -> "L" + erased.fullyQualifiedName().replace('.', '/') + ";";
-    };
-  }
-
   @Override
   public boolean isOverridable() {
     return !isUnknown() && !(isPrivate() || isStatic() || isFinal() || owner().isFinal());
@@ -251,5 +211,48 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   @Override
   public boolean isNativeMethod() {
     return !isUnknown() && hasModifier(NATIVE);
+  }
+
+  private String descriptorSignature() {
+    Symbol owner = owner();
+    if (!(owner instanceof TypeSymbol ownerType) || isUnknown()) {
+      return signature;
+    }
+    StringBuilder out = new StringBuilder(ownerType.type().fullyQualifiedName()).append('#').append(name()).append('(');
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(name()) && ownerType.isEnum()) {
+      out.append("Ljava/lang/String;I");
+    } else if (SemaFacts.CONSTRUCTOR_NAME.equals(name()) && !ownerType.isStatic() && ownerType.owner() instanceof TypeSymbol enclosing) {
+      out.append(descriptor(enclosing.type()));
+    }
+    parameterTypes.forEach(parameter -> out.append(descriptor(parameter)));
+    out.append(')');
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(name())) {
+      out.append('V');
+    } else {
+      out.append(descriptor(returnTypeSymbol.type()));
+    }
+    return out.toString();
+  }
+
+  private static String descriptor(@Nullable Type type) {
+    if (type == null || type.isUnknown()) {
+      return "Ljava/lang/Object;";
+    }
+    Type erased = type.erasure();
+    if (erased.isArray()) {
+      return "[" + descriptor(((Type.ArrayType) erased).elementType());
+    }
+    return switch (erased.fullyQualifiedName()) {
+      case "byte" -> "B";
+      case "char" -> "C";
+      case "double" -> "D";
+      case "float" -> "F";
+      case "int" -> "I";
+      case "long" -> "J";
+      case "short" -> "S";
+      case "boolean" -> "Z";
+      case "void" -> "V";
+      default -> "L" + erased.fullyQualifiedName().replace('.', '/') + ";";
+    };
   }
 }

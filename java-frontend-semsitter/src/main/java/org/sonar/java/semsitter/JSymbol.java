@@ -44,8 +44,10 @@ abstract class JSymbol implements Symbol {
 
   final JSema sema;
   final Kind kind;
+
   @Nullable
   final String id;
+
   private final String name;
   private Symbol owner = Symbol.UNKNOWN_SYMBOL;
   private Type type = Type.UNKNOWN;
@@ -189,41 +191,9 @@ abstract class JSymbol implements Symbol {
     return hasModifier("static") || (inInterface() && (isVariableSymbol() || isTypeSymbol())) || enumConstant() || implicitlyStaticType();
   }
 
-  /** A nested or local record, enum or interface is implicitly static. */
-  private boolean implicitlyStaticType() {
-    return isTypeSymbol() && !owner.isPackageSymbol()
-      && (enumSymbol || interfaceSymbol
-        || (declaration() instanceof ClassTree declared && declared.is(Tree.Kind.RECORD, Tree.Kind.ENUM, Tree.Kind.INTERFACE, Tree.Kind.ANNOTATION_TYPE)));
-  }
-
   @Override
   public final boolean isFinal() {
     return hasModifier("final") || (inInterface() && isVariableSymbol()) || enumConstant() || multiCatchParameter();
-  }
-
-  private boolean multiCatchParameter() {
-    return isVariableSymbol() && declaration() instanceof VariableTree variable && variable.type().is(Tree.Kind.UNION_TYPE);
-  }
-
-  /** The accessor a record declares implicitly for each of its components is public. */
-  private boolean implicitRecordAccessor() {
-    return isMethodSymbol() && declaration() == null && owner instanceof JSymbol ownerType && ownerType.declaration() instanceof ClassTree recordTree
-      && recordTree.is(Tree.Kind.RECORD) && recordTree.recordComponents().stream().anyMatch(component -> component.simpleName().name().equals(name));
-  }
-
-  /** Whether this is a member of an interface or annotation type, which gives it implicit modifiers. */
-  private boolean inInterface() {
-    return owner instanceof JSymbol ownerType && ownerType.isTypeSymbol() && ownerType.interfaceSymbol
-      && !(this instanceof JTypeSymbol typeSymbol && typeSymbol.isTypeParameter());
-  }
-
-  private boolean enumConstant() {
-    return isVariableSymbol() && enumSymbol;
-  }
-
-  /** Enum constructors are private whatever they declare. */
-  private boolean enumConstructor() {
-    return isMethodSymbol() && SemaFacts.CONSTRUCTOR_NAME.equals(name) && owner instanceof JSymbol ownerType && ownerType.isTypeSymbol() && ownerType.enumSymbol;
   }
 
   @Override
@@ -306,11 +276,6 @@ abstract class JSymbol implements Symbol {
     return (TypeSymbol) current;
   }
 
-  /** Whether {@code symbol} is declared as a type, resolved or not. */
-  private static boolean isTypeKind(Symbol symbol) {
-    return symbol instanceof JSymbol declared ? (declared.kind == Kind.TYPE) : symbol.isTypeSymbol();
-  }
-
   @Override
   public final List<IdentifierTree> usages() {
     if (id == null) {
@@ -329,5 +294,42 @@ abstract class JSymbol implements Symbol {
   @Override
   public String toString() {
     return id == null ? name : id;
+  }
+
+  /** A nested or local record, enum or interface is implicitly static. */
+  private boolean implicitlyStaticType() {
+    return isTypeSymbol() && !owner.isPackageSymbol()
+      && (enumSymbol || interfaceSymbol
+        || (declaration() instanceof ClassTree declared && declared.is(Tree.Kind.RECORD, Tree.Kind.ENUM, Tree.Kind.INTERFACE, Tree.Kind.ANNOTATION_TYPE)));
+  }
+
+  private boolean multiCatchParameter() {
+    return isVariableSymbol() && declaration() instanceof VariableTree variable && variable.type().is(Tree.Kind.UNION_TYPE);
+  }
+
+  /** The accessor a record declares implicitly for each of its components is public. */
+  private boolean implicitRecordAccessor() {
+    return isMethodSymbol() && declaration() == null && owner instanceof JSymbol ownerType && ownerType.declaration() instanceof ClassTree recordTree
+      && recordTree.is(Tree.Kind.RECORD) && recordTree.recordComponents().stream().anyMatch(component -> component.simpleName().name().equals(name));
+  }
+
+  /** Whether this is a member of an interface or annotation type, which gives it implicit modifiers. */
+  private boolean inInterface() {
+    return owner instanceof JSymbol ownerType && ownerType.isTypeSymbol() && ownerType.interfaceSymbol
+      && !(this instanceof JTypeSymbol typeSymbol && typeSymbol.isTypeParameter());
+  }
+
+  private boolean enumConstant() {
+    return isVariableSymbol() && enumSymbol;
+  }
+
+  /** Enum constructors are private whatever they declare. */
+  private boolean enumConstructor() {
+    return isMethodSymbol() && SemaFacts.CONSTRUCTOR_NAME.equals(name) && owner instanceof JSymbol ownerType && ownerType.isTypeSymbol() && ownerType.enumSymbol;
+  }
+
+  /** Whether {@code symbol} is declared as a type, resolved or not. */
+  private static boolean isTypeKind(Symbol symbol) {
+    return symbol instanceof JSymbol declared ? (declared.kind == Kind.TYPE) : symbol.isTypeSymbol();
   }
 }
