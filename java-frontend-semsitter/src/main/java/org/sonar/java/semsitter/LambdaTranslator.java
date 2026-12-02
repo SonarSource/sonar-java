@@ -21,6 +21,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import javax.annotation.Nullable;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.declaration.VariableTreeImpl;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
@@ -45,6 +46,7 @@ import org.sonar.plugins.java.api.tree.VariableTree;
 
 import static org.sonar.java.semsitter.Bindings.ascribe;
 import static org.sonar.java.semsitter.Bindings.bind;
+import static org.sonar.java.semsitter.Bindings.namesType;
 import static org.sonar.java.semsitter.Bindings.variableType;
 import static org.sonar.java.semsitter.CstNodes.firstOf;
 import static org.sonar.java.semsitter.CstNodes.firstType;
@@ -157,6 +159,22 @@ final class LambdaTranslator extends TranslatorPart {
         // local and anonymous classes have their own methods
       }
     });
+  }
+
+  /**
+   * The type a method reference yields, or null when it is a constructor reference or the method is generic or unknown.
+   * An unbound {@code Type::method} returning a class type variable takes it from the function's first parameter.
+   */
+  @Nullable
+  Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
+    if (!(reference.method().symbol() instanceof JMethodSymbol method) || method.isUnknown() || "new".equals(method.name()) || "<init>".equals(method.name())) {
+      return null;
+    }
+    Type returned = method.returnType().type();
+    if (sema.functionalInference().returnsClassVariable(method) && namesType(reference.expression())) {
+      return sema.functionalInference().unboundReferenceResult(method, function);
+    }
+    return returned == null || returned.isUnknown() || returned.isTypeVar() || returned.isVoid() ? null : returned;
   }
 
   PatternTree pattern(CstNode node) {
