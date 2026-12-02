@@ -43,8 +43,8 @@ final class OverriddenMethods {
     List<MethodSymbol> found = new ArrayList<>();
     Set<String> visited = new HashSet<>();
     if (typeSymbol.isInterface()) {
-      match(found, sema.typeSymbol("java.lang.Object"), null);
-      visited.add("java.lang.Object");
+      match(found, sema.typeSymbol(SemaFacts.OBJECT_TYPE), null);
+      visited.add(SemaFacts.OBJECT_TYPE);
     }
     walk(found, visited, typeSymbol.superClass());
     for (Type iface : typeSymbol.interfaces()) {

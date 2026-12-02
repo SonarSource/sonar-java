@@ -117,7 +117,7 @@ final class LibraryMembers {
 
   private JSymbol projectMember(JsonObject member) {
     JSymbol project = sema.resolve(member.get("id").getAsString());
-    if (sema.annotationFacts().declaredAnnotations(project.id).stream().anyMatch(annotation -> "java.lang.Deprecated".equals(annotation.name()))) {
+    if (sema.annotationFacts().declaredAnnotations(project.id).stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
       project.deprecated(true);
     }
     String constant = text(member, CONSTANT);
@@ -210,7 +210,7 @@ final class LibraryMembers {
       symbol = new JTypeSymbol(sema, id, simpleName(erase(id)), false);
       sema.typesByName.putIfAbsent(erase(id), (JTypeSymbol) symbol);
     } else if ("method".equals(kind) || "constructor".equals(kind)) {
-      symbol = new JMethodSymbol(sema, id, "constructor".equals(kind) ? "<init>" : name);
+      symbol = new JMethodSymbol(sema, id, "constructor".equals(kind) ? SemaFacts.CONSTRUCTOR_NAME : name);
     } else {
       symbol = new JVariableSymbol(sema, id, name, kind);
     }
@@ -248,7 +248,7 @@ final class LibraryMembers {
     String ownerId = text(dump.getOwner());
     String parent = fact == null ? null : text(fact.getParent());
     boolean methodWithoutOwner = ownerId == null && symbol instanceof JMethodSymbol;
-    boolean ownerOutsideDump = ownerId != null && parent != null && !parent.contains("::") && !sema.facts.containsKey(ownerId) && !sema.dumpSymbols.containsKey(ownerId);
+    boolean ownerOutsideDump = ownerId != null && parent != null && !parent.contains(SemaFacts.SCOPE_SEPARATOR) && !sema.facts.containsKey(ownerId) && !sema.dumpSymbols.containsKey(ownerId);
     return (methodWithoutOwner || ownerOutsideDump) ? parent : ownerId;
   }
 

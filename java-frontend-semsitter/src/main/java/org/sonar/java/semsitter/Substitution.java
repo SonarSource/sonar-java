@@ -120,7 +120,7 @@ final class Substitution {
     for (int i = 0; i < parameters.size(); i++) {
       Type parameter = parameters.get(i);
       String name = parameter.erasure().fullyQualifiedName();
-      boolean variable = parameter.isUnknown() || parameter.isTypeVar() || name.contains("::");
+      boolean variable = parameter.isUnknown() || parameter.isTypeVar() || name.contains(SemaFacts.SCOPE_SEPARATOR);
       if (!variable && !name.equals(descriptor.get(i).erasure().fullyQualifiedName())) {
         return false;
       }

@@ -256,8 +256,8 @@ final class FactTypes {
     if (JSema.PRIMITIVES.contains(erased)) {
       return sema.primitiveType(erased);
     }
-    if (erased.endsWith("[]")) {
-      return JType.array(sema, sema.asJType(typeFromName(erased.substring(0, erased.length() - 2))));
+    if (erased.endsWith(SemaFacts.ARRAY_SUFFIX)) {
+      return JType.array(sema, sema.asJType(typeFromName(erased.substring(0, erased.length() - SemaFacts.ARRAY_SUFFIX.length()))));
     }
     return sema.getClassType(erased);
   }
