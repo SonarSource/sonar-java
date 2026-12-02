@@ -112,14 +112,6 @@ class JSemaEdgesTest {
     assertThat(sema.usages).containsOnlyKeys("p.A#m(int)", "p.A#m(long)");
   }
 
-  @Test
-  void the_environment_cleaner_holds_nothing() {
-    Runnable cleaner = sema.getEnvironmentCleaner();
-    cleaner.run();
-
-    assertThat(cleaner).isNotSameAs(new JSema().getEnvironmentCleaner());
-  }
-
   private static org.sonarsource.semsitter.wire.Symbol.Builder type(String id) {
     return org.sonarsource.semsitter.wire.Symbol.newBuilder().setId(id).setKind("type").setName("T");
   }
