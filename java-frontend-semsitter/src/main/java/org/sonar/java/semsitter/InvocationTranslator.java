@@ -18,6 +18,7 @@ package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 import org.sonar.java.ast.parser.ArgumentListTreeImpl;
@@ -130,13 +131,20 @@ final class InvocationTranslator extends TranslatorPart {
       if (method != null) {
         rebindMethod(identifier, method, initialTarget);
       }
+    } else if (identifier.symbol() instanceof Symbol.MethodSymbol bound) {
+      Set<Integer> functions = functionArguments(tree.arguments());
+      Symbol.MethodSymbol preferred = sema.overloads().preferOverload(bound, names().libraryMethod(qualifier, identifier.name(), arguments, functions), arguments, functions);
+      rebindMethod(identifier, preferred, initialTarget);
     }
   }
 
-  /** A method whose arity does not fit, or whose receiver has an undeclared type argument, is dropped. */
+  /** A method whose arity does not fit or whose receiver has an undeclared type argument is dropped, a varargs one becomes its most specific form. */
   private void refineMethodBinding(IdentifierTreeImpl identifier, @Nullable ExpressionTree qualifier, Type receiver, List<Type> arguments, @Nullable String initialTarget) {
     if (identifier.symbol() instanceof JMethodSymbol method && !method.isUnknown() && !MemberLookup.arityMatches(method, arguments.size())) {
       rebindMethod(identifier, Symbol.MethodSymbol.UNKNOWN_METHOD, initialTarget);
+    }
+    if (identifier.symbol() instanceof JMethodSymbol chosen) {
+      rebindMethod(identifier, OverloadRanking.mostSpecificVarArgs(chosen, arguments), initialTarget);
     }
     if (qualifier != null && receiver.isUnknown() && !receiver.symbol().isUnknown()) {
       rebindMethod(identifier, Symbol.MethodSymbol.UNKNOWN_METHOD, initialTarget);

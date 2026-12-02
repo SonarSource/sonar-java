@@ -134,6 +134,10 @@ final class JSema implements Sema {
     return lookup;
   }
 
+  OverloadRanking overloads() {
+    return lookup.overloads();
+  }
+
   FactTypes factTypes() {
     return factTypes;
   }
