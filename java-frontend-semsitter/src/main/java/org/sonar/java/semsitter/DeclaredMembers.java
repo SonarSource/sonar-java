@@ -29,5 +29,6 @@ final class DeclaredMembers {
   final Map<String, Fact> projectMemberFacts = new HashMap<>();
   final Map<String, Boolean> projectVarArgs = new HashMap<>();
   final Map<String, JsonObject> projectFieldTypes = new HashMap<>();
+  final Map<String, String> projectConstants = new HashMap<>();
   final Map<String, Object> annotationDefaults = new HashMap<>();
 }

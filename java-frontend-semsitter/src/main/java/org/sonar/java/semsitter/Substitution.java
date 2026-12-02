@@ -16,8 +16,6 @@
  */
 package org.sonar.java.semsitter;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.HashMap;
 import java.util.List;
@@ -96,15 +94,10 @@ final class Substitution {
     if (!sema.declaresType(ownerFqn)) {
       return null;
     }
-    JsonArray members = sema.typeInfos.get(sema.sourceName(ownerFqn)).getAsJsonArray(JSema.MEMBERS);
-    if (members == null) {
-      return null;
-    }
     List<Type> parameters = method.parameterTypes();
-    for (JsonElement element : members) {
-      JsonObject member = element.getAsJsonObject();
+    for (JsonObject member : sema.lookup().membersNamed(ownerFqn, method.name())) {
       String descriptor = text(member, "desc");
-      if (method.name().equals(text(member, "name")) && descriptor != null && member.has(PARAM_VARS) && member.get(PARAM_VARS).isJsonArray()
+      if (descriptor != null && member.has(PARAM_VARS) && member.get(PARAM_VARS).isJsonArray()
         && sameParameters(parameters, sema.factTypes().parameterTypesOf(descriptor))) {
         return member;
       }

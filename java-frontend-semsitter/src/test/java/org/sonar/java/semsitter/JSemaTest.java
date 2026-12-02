@@ -18,7 +18,10 @@ package org.sonar.java.semsitter;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.sonar.java.model.InternalSyntaxToken;
+import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonarsource.semsitter.wire.Document;
@@ -105,6 +108,45 @@ class JSemaTest {
     Symbol deprecated = sema.resolve("q.B#d");
     assertThat(deprecated.isDeprecated()).isTrue();
     assertThat(deprecated.type().fullyQualifiedName()).isEqualTo("java.lang.String");
+  }
+
+  @Test
+  void generic_project_methods_are_indexed_by_simple_name_and_handle_reentrant_member_resolution() {
+    JSema sema = sema(Document.getDefaultInstance());
+    JsonObject answer = JsonParser.parseString("""
+      {"q.G": {"origin":"project","kind":"class","members":[
+        {"id":"q.G`1#max<``0:java.lang.Comparable<``0>>(``0,``0)","name":"max","desc":"(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable;",
+         "paramVars":["m0","m0"],"facts":{"kind":"method","returns":["java.lang.Comparable"],"params":["java.lang.Comparable","java.lang.Comparable"],
+         "props":{"member_name":["max"],"simple_name":["max"],"modifiers":["static"]}}},
+        {"id":"q.G`1#other(q.G)","name":"other","facts":{"kind":"method","returns":["void"],"params":["q.G"],"props":{"member_name":["other"],"simple_name":["other"]}}}
+      ]},
+      "q.H": {"origin":"project","kind":"class","super":"q.G","members":[]}}
+      """).getAsJsonObject();
+    sema.loadTypes(names -> answer);
+
+    assertThat(sema.lookup().membersNamed("q.G", "max")).hasSize(1);
+    assertThat(sema.resolve("q.H#max<``0:java.lang.Comparable<``0>>(``0,``0)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
+    assertThat(sema.resolve("q.H#max(``0,``0)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
+    JTypeSymbol type = sema.typeSymbol("q.G");
+    assertThat(type.membersNamed("other")).extracting(Symbol::name).containsExactly("other");
+    assertThat(type.membersNamed("other")).extracting(Symbol::name).containsExactly("other");
+  }
+
+  @Test
+  void updating_type_parameter_bounds_invalidates_nested_subtype_cache() {
+    JSema sema = sema(Document.getDefaultInstance());
+    JType typeVar = JType.typeVar(sema, "T", "p.Box::T");
+    JType arrayOfT = JType.array(sema, typeVar);
+    JType number = sema.rawNamed("java.lang.Number");
+    JType arrayOfNumber = JType.array(sema, number);
+    assertThat(arrayOfT.isSubtypeOf(arrayOfNumber)).isFalse();
+
+    JTypeSymbol param = (JTypeSymbol) sema.memberFactory().typeParameter("p.Box::T");
+    IdentifierTreeImpl boundTree = new IdentifierTreeImpl(new InternalSyntaxToken(1, 0, "Number", List.of(), false));
+    boundTree.setSymbolType(number);
+    param.boundTrees(List.of(boundTree));
+
+    assertThat(arrayOfT.isSubtypeOf(arrayOfNumber)).isTrue();
   }
 
   private static JSema sema(Document document) {

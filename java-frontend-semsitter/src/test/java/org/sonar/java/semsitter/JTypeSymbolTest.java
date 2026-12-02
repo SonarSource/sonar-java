@@ -174,4 +174,31 @@ class JTypeSymbolTest {
     assertThat(orphan.outermostClass()).isSameAs(orphan);
     assertThat(sema.typeSymbol("p.Base").outermostClass()).isSameAs(sema.typeSymbol("p.Base"));
   }
+
+  @Test
+  void type_hierarchy_caches_reuse_results_and_invalidate_on_late_ingestion() {
+    JType late = (JType) sema.getClassType("p.LateChild");
+    JType base = (JType) sema.getClassType("p.Base");
+    JType parameterized = JType.named(sema, "p.LateChild", List.of((JType) sema.getClassType("java.lang.String")));
+
+    assertThat(late.isUnknown()).isTrue();
+    assertThat(late.isSubtypeOf(base)).isFalse();
+    assertThat(parameterized.symbol()).isSameAs(parameterized.symbol());
+
+    sema.ingestTypes(JsonParser.parseString("""
+      {"p.LateChild": {"kind": "class", "super": "p.Base", "interfaces": ["p.Iface"], "members": [
+        {"k": "m", "name": "work", "desc": "()V"}
+      ]}}
+      """).getAsJsonObject());
+
+    JTypeSymbol symbol = sema.typeSymbol("p.LateChild");
+    assertThat(late.isUnknown()).isFalse();
+    assertThat(late.isSubtypeOf(base)).isTrue();
+    assertThat(symbol.superClass()).isSameAs(symbol.superClass());
+    assertThat(symbol.interfaces()).isSameAs(symbol.interfaces());
+    assertThat(symbol.superTypes()).isSameAs(symbol.superTypes());
+    assertThat(symbol.superTypes()).extracting(Type::fullyQualifiedName).contains("p.Base", "p.Iface");
+    assertThat(parameterized.symbol().isUnknown()).isFalse();
+    assertThat(sema.lookup().membersNamed("p.LateChild", "work")).hasSize(1);
+  }
 }

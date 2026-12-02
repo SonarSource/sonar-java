@@ -18,7 +18,6 @@ package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -52,6 +51,15 @@ final class JType implements Type.ArrayType {
   final List<JType> intersectionBounds;
   @Nullable
   final JType lower;
+  @Nullable
+  private String cachedName;
+  @Nullable
+  private Boolean cachedParameterized;
+  private boolean cachedUnknown;
+  private int cachedUnknownRevision = -1;
+  @Nullable
+  private JTypeSymbol parameterizedSymbol;
+  private int parameterizedSymbolRevision = -1;
 
   private record Parts(@Nullable JType element, @Nullable String typeVarId, List<JType> intersectionBounds, @Nullable JType lower) {
   }
@@ -188,7 +196,7 @@ final class JType implements Type.ArrayType {
 
   @Override
   public boolean isSubtypeOf(Type superType) {
-    return Subtyping.isSubtype(this, superType, new HashSet<>());
+    return sema.isSubtype(this, superType);
   }
 
   @Override
@@ -274,9 +282,16 @@ final class JType implements Type.ArrayType {
       return element.isUnknown();
     }
     if (kind == Kind.NAMED) {
+      int revision = sema.typeRevision();
+      if (cachedUnknownRevision == revision) {
+        return cachedUnknown;
+      }
       Symbol.TypeSymbol owner = declaredSymbol();
       // the compiler cannot bind a parameterization with an argument nothing declares
-      return owner.isUnknown() || args.stream().anyMatch(JType::isUnknown);
+      boolean result = owner.isUnknown() || args.stream().anyMatch(JType::isUnknown);
+      cachedUnknown = result;
+      cachedUnknownRevision = sema.typeRevision();
+      return result;
     }
     return false;
   }
@@ -293,6 +308,13 @@ final class JType implements Type.ArrayType {
 
   @Override
   public String name() {
+    if (cachedName == null) {
+      cachedName = computeName();
+    }
+    return cachedName;
+  }
+
+  private String computeName() {
     if (kind == Kind.NULL) {
       return SemaFacts.NULL_TYPE_NAME;
     }
@@ -317,7 +339,15 @@ final class JType implements Type.ArrayType {
 
   @Override
   public Symbol.TypeSymbol symbol() {
-    return args.isEmpty() ? declaredSymbol() : sema.typeSymbol(fqn).parameterizedAs(this);
+    if (args.isEmpty()) {
+      return declaredSymbol();
+    }
+    int revision = sema.typeRevision();
+    if (parameterizedSymbol == null || parameterizedSymbolRevision != revision) {
+      parameterizedSymbol = sema.typeSymbol(fqn).parameterizedAs(this);
+      parameterizedSymbolRevision = sema.typeRevision();
+    }
+    return parameterizedSymbol;
   }
 
   Symbol.TypeSymbol declaredSymbol() {
@@ -351,7 +381,10 @@ final class JType implements Type.ArrayType {
 
   @Override
   public boolean isParameterized() {
-    return kind == Kind.NAMED && !args.isEmpty() && !isGenericSelf();
+    if (cachedParameterized == null) {
+      cachedParameterized = kind == Kind.NAMED && !args.isEmpty() && !isGenericSelf();
+    }
+    return cachedParameterized;
   }
 
   /** The type written with its own type parameters is the generic declaration itself, not a parameterization. */
