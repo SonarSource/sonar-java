@@ -38,6 +38,9 @@ final class JType implements Type.ArrayType {
     NAMED, PRIMITIVE, VOID, NULL, ARRAY, TYPEVAR, UNKNOWN, INTERSECTION, CAPTURE, WILDCARD
   }
 
+  /** Marks a parameterization the compiler builds itself; compared by identity. */
+  private static final List<JType> INFERRED = Collections.unmodifiableList(new ArrayList<>());
+
   private static final Set<String> NUMERIC = Set.of("byte", "char", "short", "int", "long", "float", "double");
   final JSema sema;
   final Kind kind;
@@ -89,6 +92,11 @@ final class JType implements Type.ArrayType {
 
   static JType named(JSema sema, String fqn, List<JType> args) {
     return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
+  }
+
+  /** A parameterization the compiler builds itself, like the type of a class literal: its arguments are not checked. */
+  static JType inferred(JSema sema, String fqn, List<JType> args) {
+    return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, INFERRED);
   }
 
   static JType primitive(JSema sema, String name) {
@@ -267,7 +275,7 @@ final class JType implements Type.ArrayType {
       }
       Symbol.TypeSymbol owner = declaredSymbol();
       // the compiler cannot bind a parameterization with an argument nothing declares
-      boolean result = owner.isUnknown() || args.stream().anyMatch(JType::isUnknown);
+      boolean result = owner.isUnknown() || (intersectionBounds != INFERRED && args.stream().anyMatch(JType::isUnknown));
       cachedUnknown = result;
       cachedUnknownRevision = sema.typeRevision();
       return result;
