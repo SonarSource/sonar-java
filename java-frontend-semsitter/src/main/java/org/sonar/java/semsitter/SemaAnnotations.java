@@ -19,8 +19,6 @@ package org.sonar.java.semsitter;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +30,6 @@ import org.sonarsource.semsitter.wire.Fact;
 
 import static org.sonar.java.semsitter.SemaFacts.erase;
 import static org.sonar.java.semsitter.SemaFacts.parameterKey;
-import static org.sonar.java.semsitter.SemaFacts.strings;
 import static org.sonar.java.semsitter.SemaFacts.text;
 
 /** Annotations declared on project and library symbols, and their values. */
@@ -53,45 +50,21 @@ final class SemaAnnotations {
     return fact == null ? List.of() : fact.getAnnotationsList().stream().map(name -> new DeclaredAnnotation(erase(name), List.of())).toList();
   }
 
-  /** Annotations written directly on the parameters of a method, as the member's type-annotation facts tell them. */
-  void registerParameterAnnotations(String methodId, JsonObject member) {
-    if (!(member.get("facts") instanceof JsonObject facts && facts.get("props") instanceof JsonObject props)) {
-      return;
-    }
-    for (String encoded : strings(props, "type_annotation_values")) {
-      JsonArray entries = parseArray(encoded);
-      if (entries == null) {
-        continue;
-      }
-      for (JsonElement entry : entries) {
-        if (entry instanceof JsonObject annotation && "param".equals(text(annotation, "on")) && annotation.get("path") instanceof JsonArray path && path.isEmpty()
-          && annotation.get("index") instanceof JsonPrimitive index && text(annotation, "id") != null) {
-          sema.declaredMembers.libraryAnnotations.computeIfAbsent(parameterKey(methodId, index.getAsInt()), key -> new ArrayList<>())
-            .add(new DeclaredAnnotation(text(annotation, "id"), List.of()));
+  /** Annotations written on the parameters of a library or project method. */
+  void registerParameterAnnotations(String methodId, JsonObject info) {
+    if (info.get("parameterAnnotations") instanceof JsonArray parameters) {
+      for (int i = 0; i < parameters.size(); i++) {
+        List<DeclaredAnnotation> onParameter = readAnnotationList(parameters.get(i));
+        if (!onParameter.isEmpty()) {
+          sema.declaredMembers.libraryAnnotations.putIfAbsent(parameterKey(methodId, i), onParameter);
         }
       }
-    }
-  }
-
-  @Nullable
-  private static JsonArray parseArray(String encoded) {
-    try {
-      return JsonParser.parseString(encoded) instanceof JsonArray entries ? entries : null;
-    } catch (JsonParseException e) {
-      return null;
     }
   }
 
   /** Annotations and deprecation a {@code types} answer gives a library type or member. */
   void libraryAnnotations(JSymbol symbol, String id, JsonObject info) {
-    if (info.get("parameterAnnotations") instanceof JsonArray parameters) {
-      for (int i = 0; i < parameters.size(); i++) {
-        List<DeclaredAnnotation> onParameter = readAnnotationList(parameters.get(i));
-        if (!onParameter.isEmpty()) {
-          sema.declaredMembers.libraryAnnotations.putIfAbsent(parameterKey(id, i), onParameter);
-        }
-      }
-    }
+    registerParameterAnnotations(id, info);
     List<DeclaredAnnotation> annotations = readAnnotations(info);
     if (annotations.isEmpty()) {
       return;
