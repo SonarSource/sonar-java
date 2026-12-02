@@ -19,7 +19,10 @@ package org.sonar.java.semsitter;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -34,9 +37,23 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 final class MemberLookup {
 
   private final JSema sema;
+  private final Map<String, Map<String, List<JsonObject>>> membersByTypeName = new HashMap<>();
 
   MemberLookup(JSema sema) {
     this.sema = sema;
+  }
+
+  void invalidate(String typeKey) {
+    membersByTypeName.remove(typeKey);
+  }
+
+  List<JsonObject> membersNamed(String ownerFqn, String name) {
+    String key = sema.sourceName(ownerFqn);
+    JsonObject info = sema.typeInfos.get(key);
+    if (info == null) {
+      return List.of();
+    }
+    return membersByTypeName.computeIfAbsent(key, k -> indexMembers(info)).getOrDefault(name, List.of());
   }
 
   @Nullable
@@ -85,12 +102,13 @@ final class MemberLookup {
     if (!seen.add(ownerFqn)) {
       return null;
     }
-    JsonObject info = sema.typeInfos.get(sema.sourceName(ownerFqn));
-    JsonObject found = matchMembers(info == null ? null : info.getAsJsonArray(JSema.MEMBERS), parsed, match);
+    String name = plainName(parsed.name());
+    JsonObject found = matchMembers(membersNamed(ownerFqn, name), parsed, match);
     if (found != null) {
       return found;
     }
-    if (info == null || SemaFacts.CONSTRUCTOR_NAME.equals(parsed.name())) {
+    JsonObject info = sema.typeInfos.get(sema.sourceName(ownerFqn));
+    if (info == null || SemaFacts.CONSTRUCTOR_NAME.equals(name)) {
       return null;
     }
     for (String parent : parents(info)) {
@@ -102,13 +120,39 @@ final class MemberLookup {
     return null;
   }
 
-  @Nullable
-  private JsonObject matchMembers(@Nullable JsonArray members, MemberId parsed, Match match) {
+  private Map<String, List<JsonObject>> indexMembers(JsonObject info) {
+    JsonArray members = info.getAsJsonArray(JSema.MEMBERS);
     if (members == null) {
-      return null;
+      return Map.of();
     }
+    Map<String, List<JsonObject>> index = new HashMap<>();
     for (JsonElement element : members) {
       JsonObject member = element.getAsJsonObject();
+      String memberName = memberNameOf(member);
+      if (memberName != null) {
+        index.computeIfAbsent(memberName, k -> new ArrayList<>()).add(member);
+      }
+    }
+    return index;
+  }
+
+  @Nullable
+  private String memberNameOf(JsonObject member) {
+    String written = text(member, "name");
+    if (written != null) {
+      return plainName(written);
+    }
+    String id = text(member, "id");
+    if (id != null) {
+      MemberId parsed = sema.parseMember(id);
+      return parsed == null ? null : plainName(parsed.name());
+    }
+    return null;
+  }
+
+  @Nullable
+  private JsonObject matchMembers(List<JsonObject> members, MemberId parsed, Match match) {
+    for (JsonObject member : members) {
       if (matches(member, parsed, match)) {
         return member;
       }
@@ -117,12 +161,14 @@ final class MemberLookup {
   }
 
   private boolean matches(JsonObject member, MemberId parsed, Match match) {
-    if (member.has("id")) {
-      MemberId other = sema.parseMember(member.get("id").getAsString());
-      return other != null && parsed.name().equals(other.name()) && parsed.arity() == other.arity()
+    String parsedName = plainName(parsed.name());
+    String id = text(member, "id");
+    if (id != null) {
+      MemberId other = sema.parseMember(id);
+      return other != null && parsedName.equals(plainName(other.name())) && parsed.arity() == other.arity()
         && (parsed.arityOnly() || other.arityOnly() || Objects.equals(parsed.params(), other.params()));
     }
-    if (!parsed.name().equals(text(member, "name"))) {
+    if (!parsedName.equals(text(member, "name"))) {
       return false;
     }
     boolean method = parsed.params() != null;
@@ -168,6 +214,14 @@ final class MemberLookup {
       }
     }
     return out.toString().replace("...", SemaFacts.ARRAY_SUFFIX).trim();
+  }
+
+  private static String plainName(String name) {
+    if (name.startsWith(SemaFacts.CONSTRUCTOR_NAME)) {
+      return SemaFacts.CONSTRUCTOR_NAME;
+    }
+    int angle = name.indexOf('<');
+    return angle > 0 ? name.substring(0, angle) : name;
   }
 
   enum Match {
