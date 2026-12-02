@@ -675,7 +675,8 @@ class JavaFrontendTest {
     IOException failure = new IOException("Cannot read source for AST conversion");
     doThrow(failure).doCallRealMethod().when(file).contents();
 
-    assertThatThrownBy(() -> scan(settings, SONARQUBE_RUNTIME, List.of(file)))
+    List<InputFile> files = List.of(file);
+    assertThatThrownBy(() -> scan(settings, SONARQUBE_RUNTIME, files))
       .isInstanceOf(AnalysisException.class)
       .hasCause(failure);
     assertThat(logTester.logs(Level.WARN)).noneMatch(message -> message.startsWith("Fallback to file by file analysis"));
