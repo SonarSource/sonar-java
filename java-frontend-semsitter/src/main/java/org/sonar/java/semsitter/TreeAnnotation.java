@@ -72,6 +72,29 @@ final class TreeAnnotation implements AnnotationInstance {
     return values;
   }
 
+  static Object literal(JSema sema, ExpressionTree expression) {
+    if (expression instanceof LiteralTree literal) {
+      return constantValue(literal);
+    }
+    if (expression instanceof AnnotationTree annotation) {
+      return new TreeAnnotation(sema, annotation);
+    }
+    if (expression instanceof NewArrayTree array) {
+      return array.initializers().stream().map(initializer -> literal(sema, initializer)).toArray();
+    }
+    if (expression instanceof MemberSelectExpressionTree select && "class".equals(select.identifier().name())) {
+      return select.expression().symbolType().symbol();
+    }
+    Symbol symbol = symbolOf(expression);
+    if (symbol instanceof Symbol.VariableSymbol variable && !variable.isUnknown()) {
+      return variable.constantValue().orElse(variable.isEnum() ? variable : null);
+    }
+    if (symbol != null && symbol.isUnknown()) {
+      return null;
+    }
+    return expression.asConstant().orElse(null);
+  }
+
   /**
    * The value of the member {@code name}, wrapped in an array when the member is array typed, as the value of an
    * array typed member is always an array no matter how many elements the annotation spells out.
@@ -121,29 +144,6 @@ final class TreeAnnotation implements AnnotationInstance {
     return Double.valueOf(digits);
   }
 
-  static Object literal(JSema sema, ExpressionTree expression) {
-    if (expression instanceof LiteralTree literal) {
-      return constantValue(literal);
-    }
-    if (expression instanceof AnnotationTree annotation) {
-      return new TreeAnnotation(sema, annotation);
-    }
-    if (expression instanceof NewArrayTree array) {
-      return array.initializers().stream().map(initializer -> literal(sema, initializer)).toArray();
-    }
-    if (expression instanceof MemberSelectExpressionTree select && "class".equals(select.identifier().name())) {
-      return select.expression().symbolType().symbol();
-    }
-    Symbol symbol = symbolOf(expression);
-    if (symbol instanceof Symbol.VariableSymbol variable && !variable.isUnknown()) {
-      return variable.constantValue().orElse(variable.isEnum() ? variable : null);
-    }
-    if (symbol != null && symbol.isUnknown()) {
-      return null;
-    }
-    return expression.asConstant().orElse(null);
-  }
-
   @Nullable
   private static Symbol symbolOf(ExpressionTree expression) {
     if (expression instanceof MemberSelectExpressionTree select) {
@@ -154,5 +154,4 @@ final class TreeAnnotation implements AnnotationInstance {
     }
     return null;
   }
-
 }

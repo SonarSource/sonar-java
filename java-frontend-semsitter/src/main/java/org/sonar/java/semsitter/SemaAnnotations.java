@@ -84,6 +84,29 @@ final class SemaAnnotations {
     return annotations;
   }
 
+  @Nullable
+  Object readAnnotationElement(JsonObject value) {
+    Objects.requireNonNull(value);
+    String kind = text(value, "kind");
+    JsonElement raw = value.get("value");
+    if (kind == null) {
+      return null;
+    }
+    return switch (kind) {
+      case "boolean" -> Boolean.valueOf(raw instanceof JsonPrimitive primitive && primitive.getAsBoolean());
+      case "enum" -> sema.lookup().enumConstant(text(value, "type"), text(value, "const"));
+      case "array" -> readAnnotationArray(raw);
+      case "annotation" -> raw instanceof JsonObject annotation ? text(annotation, "name") : null;
+      default -> raw instanceof JsonPrimitive primitive ? readPrimitive(kind, primitive) : null;
+    };
+  }
+
+  /** The default of an annotation element read from a class file. */
+  @Nullable
+  Object annotationDefault(JMethodSymbol method) {
+    return sema.declaredMembers.annotationDefaults.get(method.id);
+  }
+
   private void addOutermostTypeAnnotations(List<DeclaredAnnotation> annotations, JsonArray typed) {
     for (JsonElement element : typed) {
       if (element instanceof JsonObject entry && "type".equals(text(entry, "on")) && entry.get("path") instanceof JsonArray path && path.isEmpty()) {
@@ -133,23 +156,6 @@ final class SemaAnnotations {
   }
 
   @Nullable
-  Object readAnnotationElement(JsonObject value) {
-    Objects.requireNonNull(value);
-    String kind = text(value, "kind");
-    JsonElement raw = value.get("value");
-    if (kind == null) {
-      return null;
-    }
-    return switch (kind) {
-      case "boolean" -> Boolean.valueOf(raw instanceof JsonPrimitive primitive && primitive.getAsBoolean());
-      case "enum" -> sema.lookup().enumConstant(text(value, "type"), text(value, "const"));
-      case "array" -> readAnnotationArray(raw);
-      case "annotation" -> raw instanceof JsonObject annotation ? text(annotation, "name") : null;
-      default -> raw instanceof JsonPrimitive primitive ? readPrimitive(kind, primitive) : null;
-    };
-  }
-
-  @Nullable
   private Object readPrimitive(String kind, JsonPrimitive raw) {
     return switch (kind) {
       case "byte" -> Byte.valueOf(raw.getAsByte());
@@ -174,11 +180,5 @@ final class SemaAnnotations {
       values.add(item.isJsonObject() ? readAnnotationElement(item.getAsJsonObject()) : null);
     }
     return values.toArray();
-  }
-
-  /** The default of an annotation element read from a class file. */
-  @Nullable
-  Object annotationDefault(JMethodSymbol method) {
-    return sema.declaredMembers.annotationDefaults.get(method.id);
   }
 }
