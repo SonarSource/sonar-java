@@ -35,7 +35,6 @@ import static org.sonar.java.semsitter.SemaFacts.constantOf;
 import static org.sonar.java.semsitter.SemaFacts.erase;
 import static org.sonar.java.semsitter.SemaFacts.fact;
 import static org.sonar.java.semsitter.SemaFacts.packageName;
-import static org.sonar.java.semsitter.SemaFacts.parseMember;
 import static org.sonar.java.semsitter.SemaFacts.simpleName;
 import static org.sonar.java.semsitter.SemaFacts.strings;
 import static org.sonar.java.semsitter.SemaFacts.text;
@@ -300,7 +299,7 @@ final class LibraryMembers {
     if (implicit == null || implicit.getValueCase() == FactValue.ValueCase.VALUE_NOT_SET || ownerId == null) {
       return;
     }
-    MemberId parsed = parseMember(id);
+    MemberId parsed = sema.parseMember(id);
     boolean valueOf = "valueOf".equals(parsed.name()) && "java.lang.String".equals(parsed.params());
     boolean values = "values".equals(parsed.name()) && parsed.params() != null && parsed.params().isEmpty();
     if (valueOf || values) {
@@ -312,7 +311,7 @@ final class LibraryMembers {
 
   /** Flags, annotations and thrown types the {@code types} answer gives a library member the dump names. */
   private void applyLibraryMember(JSymbol symbol, String id) {
-    MemberId parsed = parseMember(id);
+    MemberId parsed = sema.parseMember(id);
     if (parsed == null || parsed.arityOnly() || JSema.ARRAY.equals(parsed.owner())) {
       return;
     }

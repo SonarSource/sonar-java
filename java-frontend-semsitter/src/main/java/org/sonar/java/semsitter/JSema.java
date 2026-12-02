@@ -78,7 +78,9 @@ final class JSema implements Sema {
 
   /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
   private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "true"));
+  private static final MemberId NOT_A_MEMBER = new MemberId("", "", null, false, -1, List.of());
 
+  private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
   private final SemaAnnotations annotationFacts = new SemaAnnotations(this);
   private final Substitution substitution = new Substitution(this);
   private final LibraryMembers libraryMembers = new LibraryMembers(this);
@@ -112,6 +114,21 @@ final class JSema implements Sema {
 
   FactTypes factTypes() {
     return factTypes;
+  }
+
+  @Nullable
+  MemberId parseMember(String id) {
+    MemberId cached = parsedMemberIds.computeIfAbsent(id, key -> {
+      MemberId parsed = SemaFacts.parseMember(key);
+      return parsed == null ? NOT_A_MEMBER : parsed;
+    });
+    return cached == NOT_A_MEMBER ? null : cached;
+  }
+
+  @Nullable
+  String memberName(String id) {
+    MemberId parsed = parseMember(id);
+    return parsed == null ? null : parsed.name();
   }
 
   /**

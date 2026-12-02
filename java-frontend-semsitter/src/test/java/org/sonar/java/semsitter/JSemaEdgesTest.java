@@ -91,6 +91,16 @@ class JSemaEdgesTest {
     assertThat(sema.typeSymbol("p.Late")).isSameAs(sema.typeSymbol("p.Late"));
   }
 
+  @Test
+  void parsed_member_ids_are_cached_per_sema() {
+    MemberId first = sema.parseMember("p.A#m(int)");
+
+    assertThat(sema.parseMember("p.A#m(int)")).isSameAs(first);
+    assertThat(sema.memberName("p.A#m(int)")).isEqualTo("m");
+    assertThat(sema.parseMember("p.A")).isNull();
+    assertThat(sema.memberName("p.A")).isNull();
+  }
+
   private static org.sonarsource.semsitter.wire.Symbol.Builder type(String id) {
     return org.sonarsource.semsitter.wire.Symbol.newBuilder().setId(id).setKind("type").setName("T");
   }

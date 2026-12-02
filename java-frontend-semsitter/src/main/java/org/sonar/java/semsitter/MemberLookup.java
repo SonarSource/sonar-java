@@ -28,7 +28,6 @@ import org.sonar.plugins.java.api.semantic.Type;
 
 import static org.sonar.java.semsitter.SemaFacts.erase;
 import static org.sonar.java.semsitter.SemaFacts.parents;
-import static org.sonar.java.semsitter.SemaFacts.parseMember;
 import static org.sonar.java.semsitter.SemaFacts.text;
 
 /** Finds declared methods and fields by name and arguments. */
@@ -119,7 +118,7 @@ final class MemberLookup {
 
   private boolean matches(JsonObject member, MemberId parsed, Match match) {
     if (member.has("id")) {
-      MemberId other = parseMember(member.get("id").getAsString());
+      MemberId other = sema.parseMember(member.get("id").getAsString());
       return other != null && parsed.name().equals(other.name()) && parsed.arity() == other.arity()
         && (parsed.arityOnly() || other.arityOnly() || Objects.equals(parsed.params(), other.params()));
     }

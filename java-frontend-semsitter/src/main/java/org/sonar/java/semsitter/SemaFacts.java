@@ -20,10 +20,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonarsource.semsitter.wire.Fact;
@@ -44,10 +42,6 @@ final class SemaFacts {
 
   private SemaFacts() {
   }
-
-  private static final int MEMBER_IDS_LIMIT = 200_000;
-  private static final Map<String, MemberId> MEMBER_IDS = new ConcurrentHashMap<>();
-  private static final MemberId NOT_A_MEMBER = new MemberId("", "", null, false, -1, List.of());
 
   /** The name a member symbol created from {@code id} gets, or null when the id names no member. */
   @Nullable
@@ -179,22 +173,8 @@ final class SemaFacts {
     return parents;
   }
 
-  /** Member ids repeat across lookups and files, so their parse is kept; the cache is dropped when it grows large. */
   @Nullable
   static MemberId parseMember(String id) {
-    MemberId cached = MEMBER_IDS.get(id);
-    if (cached == null) {
-      cached = parseMemberUncached(id);
-      if (MEMBER_IDS.size() >= MEMBER_IDS_LIMIT) {
-        MEMBER_IDS.clear();
-      }
-      MEMBER_IDS.put(id, cached == null ? NOT_A_MEMBER : cached);
-    }
-    return cached == NOT_A_MEMBER ? null : cached;
-  }
-
-  @Nullable
-  private static MemberId parseMemberUncached(String id) {
     int hash = id.indexOf('#');
     if (hash < 0) {
       return null;
