@@ -31,7 +31,6 @@ import org.sonarsource.semsitter.wire.Fact;
 import static org.sonar.java.semsitter.SemaFacts.erase;
 import static org.sonar.java.semsitter.SemaFacts.flat;
 import static org.sonar.java.semsitter.SemaFacts.isTypeFact;
-import static org.sonar.java.semsitter.SemaFacts.parseMember;
 import static org.sonar.java.semsitter.SemaFacts.prop;
 import static org.sonar.java.semsitter.SemaFacts.strings;
 import static org.sonar.java.semsitter.SemaFacts.text;
@@ -116,7 +115,7 @@ final class MemberFactory {
   }
 
   private JSymbol createMemberOnce(String id) {
-    MemberId parsed = Objects.requireNonNull(parseMember(id));
+    MemberId parsed = Objects.requireNonNull(sema.parseMember(id));
     if (JSema.ARRAY.equals(parsed.owner()) && "length".equals(parsed.name())) {
       return createArrayLength(id);
     }
@@ -223,7 +222,7 @@ final class MemberFactory {
   }
 
   void fillMethod(JMethodSymbol method, @Nullable Fact fact, String id) {
-    MemberId parsed = parseMember(id);
+    MemberId parsed = sema.parseMember(id);
     List<String> returns = fact == null ? List.of() : flat(fact.getReturnsList());
     if (!returns.isEmpty()) {
       method.returnTypeSymbol(sema.factTypes().typeFromName(returns.get(0)).symbol());

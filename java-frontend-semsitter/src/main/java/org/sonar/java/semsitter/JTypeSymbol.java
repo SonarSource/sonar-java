@@ -397,9 +397,9 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   }
 
   /** False only when the fact surely names another member: by its written name, or by the name its id gives. */
-  private static boolean mayBeNamed(JsonObject member, String name) {
+  private boolean mayBeNamed(JsonObject member, String name) {
     if (member.get("id") instanceof JsonPrimitive memberId) {
-      String simple = SemaFacts.memberName(memberId.getAsString());
+      String simple = sema.memberName(memberId.getAsString());
       return simple == null || simple.equals(name) || !isIdentifier(simple);
     }
     return !(member.get("name") instanceof JsonPrimitive written) || name.equals(written.getAsString());
