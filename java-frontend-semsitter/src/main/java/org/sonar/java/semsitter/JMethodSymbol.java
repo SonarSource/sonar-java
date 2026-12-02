@@ -39,19 +39,10 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   private TypeSymbol returnTypeSymbol = TypeSymbol.UNKNOWN_TYPE;
   private boolean varArgs;
   private boolean varArgsKnown;
-  private boolean lambda;
   private boolean parametrized;
   private final String signature;
   @Nullable
-  private Integer returnTypeParameter;
-  private boolean returnsSelf;
-  @Nullable
-  private List<String> parameterVariables;
-  @Nullable
   private List<JsonObject> declaredParameters;
-  private boolean declaredReturnLoaded;
-  @Nullable
-  private JsonObject declaredReturn;
   private List<MethodSymbol> overridden;
   @Nullable
   private List<Type> thrownTypes;
@@ -81,46 +72,8 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
     this.varArgsKnown = known;
   }
 
-  void lambda(boolean lambda) {
-    this.lambda = lambda;
-  }
-
-  boolean isLambda() {
-    return lambda;
-  }
-
-  boolean substitutes(List<Type> parameters, Type returned) {
-    return !returned.equals(returnTypeSymbol.type()) || !parameters.equals(parameterTypes);
-  }
-
   void parametrized(boolean parametrized) {
     this.parametrized = parametrized;
-  }
-
-  void returnTypeParameter(@Nullable Integer returnTypeParameter) {
-    this.returnTypeParameter = returnTypeParameter;
-  }
-
-  @Nullable
-  Integer returnTypeParameter() {
-    return returnTypeParameter;
-  }
-
-  void returnsSelf(boolean returnsSelf) {
-    this.returnsSelf = returnsSelf;
-  }
-
-  boolean returnsSelf() {
-    return returnsSelf;
-  }
-
-  void parameterVariables(List<String> parameterVariables) {
-    this.parameterVariables = parameterVariables;
-  }
-
-  @Nullable
-  List<String> parameterVariables() {
-    return parameterVariables;
   }
 
   void declaredParameters(List<JsonObject> declaredParameters) {
@@ -130,115 +83,6 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   @Nullable
   List<JsonObject> declaredParameters() {
     return declaredParameters;
-  }
-
-  void declaredReturn(@Nullable JsonObject declaredReturn) {
-    this.declaredReturnLoaded = true;
-    this.declaredReturn = declaredReturn;
-  }
-
-  boolean declaredReturnLoaded() {
-    return declaredReturnLoaded;
-  }
-
-  @Nullable
-  JsonObject declaredReturn() {
-    return declaredReturn;
-  }
-
-  /** Whether the declared signature is written with a type variable of this method itself, which makes it a generic method. */
-  private boolean declaresTypeVariable() {
-    if (id == null) {
-      return false;
-    }
-    String prefix = id + "<";
-    if (mentionsVariable(returnTypeSymbol.type(), prefix)) {
-      return true;
-    }
-    return parameterTypes.stream().anyMatch(type -> mentionsVariable(type, prefix));
-  }
-
-  private static boolean mentionsVariable(Type type, String prefix) {
-    if (type.isArray()) {
-      return mentionsVariable(((Type.ArrayType) type).elementType(), prefix);
-    }
-    if (type instanceof JType jType && jType.typeVarId != null && jType.typeVarId.startsWith(prefix)) {
-      return true;
-    }
-    if (type instanceof JType jType && jType.element != null && mentionsVariable(jType.element, prefix)) {
-      return true;
-    }
-    return type.typeArguments().stream().anyMatch(argument -> mentionsVariable(argument, prefix));
-  }
-
-  /**
-   * A per-invocation view with substituted parameter and return types. Equality stays on the SemSitter id,
-   * so the view still denotes the same method as the declaration.
-   */
-  JMethodSymbol withSignature(List<Type> parameterTypes, Type returnType) {
-    return withSignature(id, parameterTypes, returnType);
-  }
-
-  /** The view of the functional method a lambda implements, with an identity of its own: two lambdas are never the same symbol. */
-  JMethodSymbol lambdaView(String lambdaId) {
-    JMethodSymbol view = withSignature(lambdaId, parameterTypes, returnTypeSymbol.type());
-    view.lambda = true;
-    return view;
-  }
-
-  private JMethodSymbol withSignature(@Nullable String viewId, List<Type> parameterTypes, Type returnType) {
-    JMethodSymbol view = new JMethodSymbol(sema, viewId, name());
-    view.owner(owner());
-    view.addModifiers(modifiersCopy());
-    view.parameterTypes = List.copyOf(parameterTypes);
-    view.parameterVariables = parameterVariables;
-    view.declaredParameters = declaredParameters;
-    view.declaredReturnLoaded = declaredReturnLoaded;
-    view.declaredReturn = declaredReturn;
-    view.returnTypeSymbol = returnType.symbol();
-    view.varArgs = varArgs;
-    view.varArgsKnown = varArgsKnown;
-    view.lambda = lambda;
-    view.parametrized = parametrized || declaresTypeVariable();
-    view.returnTypeParameter = returnTypeParameter;
-    view.returnsSelf = returnsSelf;
-    view.thrownTypes = thrownTypes;
-    view.unknown(isUnknown());
-    view.deprecated(isDeprecated());
-    view.descriptorSignature = signature();
-    return view;
-  }
-
-  private List<String> modifiersCopy() {
-    List<String> copy = new ArrayList<>();
-    if (isPublic()) {
-      copy.add("public");
-    }
-    if (isPrivate()) {
-      copy.add("private");
-    }
-    if (isProtected()) {
-      copy.add("protected");
-    }
-    if (isStatic()) {
-      copy.add("static");
-    }
-    if (isFinal()) {
-      copy.add("final");
-    }
-    if (hasModifier("abstract")) {
-      copy.add("abstract");
-    }
-    if (hasModifier(DEFAULT)) {
-      copy.add(DEFAULT);
-    }
-    if (hasModifier(NATIVE)) {
-      copy.add(NATIVE);
-    }
-    if (hasModifier(SYNCHRONIZED)) {
-      copy.add(SYNCHRONIZED);
-    }
-    return copy;
   }
 
   @Override

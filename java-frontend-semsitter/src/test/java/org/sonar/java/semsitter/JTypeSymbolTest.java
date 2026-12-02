@@ -68,7 +68,6 @@ class JTypeSymbolTest {
   @BeforeEach
   void setUp() {
     sema = new JSema();
-    sema.loadPackages(name -> null);
     sema.loadTypes(names -> new JsonObject());
     sema.ingestTypes(JsonParser.parseString(TYPES).getAsJsonObject());
   }

@@ -71,28 +71,19 @@ public final class JSema implements Sema {
   private final BinaryNames binaryNames = new BinaryNames();
   final Map<String, Tree> declarations = new HashMap<>();
   final Map<String, List<IdentifierTree>> usages = new HashMap<>();
-  private final Set<JProblem> undefinedTypes = new HashSet<>();
   private final Set<String> requestedTypes = new HashSet<>();
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
-  private Function<String, Boolean> packageLoader = name -> null;
   boolean typesLoaded;
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
   /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
   private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "true"));
 
-  boolean noLibraries;
-
-  List<Type> explicitTypeArguments = List.of();
-
   private final SemaAnnotations annotationFacts = new SemaAnnotations(this);
-  private final Inference inference = new Inference();
-  private final FunctionalInference functionalInference = new FunctionalInference();
   private final Substitution substitution = new Substitution(this);
   private final LibraryMembers libraryMembers = new LibraryMembers(this);
   private final MemberFactory memberFactory = new MemberFactory(this);
   private final MemberLookup lookup = new MemberLookup(this);
-  private final OverloadRanking overloads = new OverloadRanking();
   private final FactTypes factTypes = new FactTypes(this);
 
   public JSema() {
@@ -101,14 +92,6 @@ public final class JSema implements Sema {
 
   SemaAnnotations annotationFacts() {
     return annotationFacts;
-  }
-
-  Inference inference() {
-    return inference;
-  }
-
-  FunctionalInference functionalInference() {
-    return functionalInference;
   }
 
   Substitution substitution() {
@@ -125,10 +108,6 @@ public final class JSema implements Sema {
 
   MemberLookup lookup() {
     return lookup;
-  }
-
-  OverloadRanking overloads() {
-    return overloads;
   }
 
   FactTypes factTypes() {
@@ -170,11 +149,6 @@ public final class JSema implements Sema {
     return dumpSymbols.containsKey(id);
   }
 
-  /** Asks whether a package is declared, with null when the answer is unknown. */
-  public void loadPackages(Function<String, Boolean> loader) {
-    packageLoader = loader;
-  }
-
   /**
    * Loads the declarations of every type the document references, then keeps {@code loader} to
    * fetch the types reached later, like the return type of a library method.
@@ -209,14 +183,8 @@ public final class JSema implements Sema {
     for (String fqn : missing) {
       if (!typeInfos.containsKey(fqn)) {
         typesByName.get(fqn).unknown(true);
-        undefinedTypes.add(JProblem.undefinedType(fqn));
       }
     }
-  }
-
-  /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
-  public void noLibraries(boolean noLibraries) {
-    this.noLibraries = noLibraries;
   }
 
   public void ingestTypes(JsonObject types) {
@@ -282,10 +250,6 @@ public final class JSema implements Sema {
     return rawNamed(fullyQualifiedName);
   }
 
-  public Set<JProblem> undefinedTypes() {
-    return undefinedTypes;
-  }
-
   JSymbol resolve(@Nullable String id) {
     if (id == null || id.isEmpty()) {
       return unknownSymbol;
@@ -336,20 +300,8 @@ public final class JSema implements Sema {
     }
     if (typesLoaded && !isWellKnown(fqn)) {
       created.unknown(true);
-      undefinedTypes.add(JProblem.undefinedType(fqn));
     }
     return created;
-  }
-
-  /** Moves a recorded use of a method to another overload. */
-  void moveUse(@Nullable String from, @Nullable String to, IdentifierTree use) {
-    List<IdentifierTree> old = from == null ? null : usages.get(from);
-    if (old != null) {
-      old.remove(use);
-    }
-    if (to != null) {
-      use(to, use);
-    }
   }
 
   JType primitiveType(String name) {
@@ -371,16 +323,6 @@ public final class JSema implements Sema {
       ingestTypes(typeLoader.apply(Set.of(fqn)));
     }
     return typeInfos.containsKey(fqn);
-  }
-
-  /** Whether a type of the package {@code name} is known, which is how a package shows itself. */
-  boolean knowsPackage(String name) {
-    Boolean declared = typesLoaded ? packageLoader.apply(name) : null;
-    if (declared != null) {
-      return declared;
-    }
-    String prefix = sourceName(name) + ".";
-    return typeInfos.keySet().stream().anyMatch(type -> type.startsWith(prefix) && type.indexOf('.', prefix.length()) < 0);
   }
 
   Symbol packageSymbol(String name) {

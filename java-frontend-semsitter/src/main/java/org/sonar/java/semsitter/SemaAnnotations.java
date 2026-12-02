@@ -23,26 +23,20 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import javax.annotation.Nullable;
 import org.sonar.java.model.AnnotationValueImpl;
 import org.sonar.plugins.java.api.semantic.SymbolMetadata;
-import org.sonar.plugins.java.api.semantic.Type;
 import org.sonarsource.semsitter.wire.Fact;
 
 import static org.sonar.java.semsitter.SemaFacts.erase;
 import static org.sonar.java.semsitter.SemaFacts.parameterKey;
-import static org.sonar.java.semsitter.SemaFacts.parents;
 import static org.sonar.java.semsitter.SemaFacts.strings;
 import static org.sonar.java.semsitter.SemaFacts.text;
 
 /** Annotations declared on project and library symbols, and their values. */
 final class SemaAnnotations {
-
-  private static final String SUPER = "super";
 
   private final JSema sema;
 
@@ -56,7 +50,7 @@ final class SemaAnnotations {
       return typed;
     }
     Fact fact = sema.facts.get(id);
-    return fact == null ? List.of() : fact.getAnnotationsList().stream().map(name -> new DeclaredAnnotation(erase(name), List.of(), false)).toList();
+    return fact == null ? List.of() : fact.getAnnotationsList().stream().map(name -> new DeclaredAnnotation(erase(name), List.of())).toList();
   }
 
   /** Annotations written directly on the parameters of a method, as the member's type-annotation facts tell them. */
@@ -106,21 +100,6 @@ final class SemaAnnotations {
     if (annotations.stream().anyMatch(annotation -> "java.lang.Deprecated".equals(annotation.name()))) {
       symbol.deprecated(true);
     }
-  }
-
-  /** The annotations of the package {@code name}, from its compiled {@code package-info}. */
-  List<DeclaredAnnotation> packageAnnotations(String name) {
-    if (!sema.typesLoaded) {
-      return List.of();
-    }
-    List<DeclaredAnnotation> cached = sema.declaredMembers.packageAnnotations.get(name);
-    if (cached == null) {
-      String key = name + ".package-info";
-      JsonObject loaded = sema.typeLoader.apply(Set.of(key));
-      cached = loaded.get(key) instanceof JsonObject info ? readAnnotations(info) : List.of();
-      sema.declaredMembers.packageAnnotations.put(name, cached);
-    }
-    return cached;
   }
 
   /** Annotations written on the outermost type of a field or return type are annotations of the member. */
@@ -222,72 +201,6 @@ final class SemaAnnotations {
       values.add(item.isJsonObject() ? readAnnotationElement(item.getAsJsonObject()) : null);
     }
     return values.toArray();
-  }
-
-  /**
-   * The annotations written on type argument {@code position} of the supertype {@code declaring}, in the supertype clause
-   * of {@code owner} or of one of its supertypes ({@code implements StatementCallback<@Nullable Object>}).
-   */
-  List<DeclaredAnnotation> supertypeArgumentAnnotations(Type owner, Type declaring, int position) {
-    return supertypeArgumentAnnotations(
-      sema.sourceName(owner.erasure().fullyQualifiedName()),
-      sema.sourceName(declaring.erasure().fullyQualifiedName()),
-      position,
-      new HashSet<>());
-  }
-
-  List<DeclaredAnnotation> supertypeArgumentAnnotations(String name, String declaring, int position, Set<String> visited) {
-    JsonObject info = sema.typeInfos.get(name);
-    if (info == null || !visited.add(name)) {
-      return List.of();
-    }
-    List<DeclaredAnnotation> written = writtenArgumentAnnotations(info, declaring, position);
-    if (written != null) {
-      return written;
-    }
-    for (String parent : parents(info)) {
-      List<DeclaredAnnotation> found = supertypeArgumentAnnotations(sema.sourceName(erase(parent)), declaring, position, visited);
-      if (!found.isEmpty()) {
-        return found;
-      }
-    }
-    return List.of();
-  }
-
-  /** The annotations the supertype clause of {@code info} writes on type argument {@code position} of {@code declaring}, or null when it writes none. */
-  @Nullable
-  private List<DeclaredAnnotation> writtenArgumentAnnotations(JsonObject info, String declaring, int position) {
-    List<String> interfaces = strings(info, "interfaces");
-    if (interfaces.isEmpty() && "interface".equals(text(info, "kind"))) {
-      interfaces = strings(info, SUPER);
-    }
-    if (!(info.get("typeAnnotations") instanceof JsonArray typed)) {
-      return null;
-    }
-    for (JsonElement element : typed) {
-      if (element instanceof JsonObject entry && Substitution.isArgumentOf(entry, position)) {
-        String parent = annotatedParent(info, entry, interfaces);
-        if (parent != null && sema.sourceName(erase(parent)).equals(declaring)) {
-          JsonArray one = new JsonArray();
-          one.add(entry);
-          return readAnnotationList(one);
-        }
-      }
-    }
-    return null;
-  }
-
-  @Nullable
-  private static String annotatedParent(JsonObject info, JsonObject entry, List<String> interfaces) {
-    JsonElement position = entry.get("index");
-    String on = text(entry, "on");
-    if (SUPER.equals(on)) {
-      return text(info, SUPER);
-    }
-    if ("interface".equals(on) && position instanceof JsonPrimitive index && index.getAsInt() >= 0 && index.getAsInt() < interfaces.size()) {
-      return interfaces.get(index.getAsInt());
-    }
-    return null;
   }
 
   /** The default of an annotation element read from a class file. */
