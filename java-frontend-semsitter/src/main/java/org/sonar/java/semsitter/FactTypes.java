@@ -195,6 +195,11 @@ final class FactTypes {
     return immutable;
   }
 
+  Type returnTypeOf(String descriptor) {
+    int close = descriptor.indexOf(')');
+    return close < 0 || close + 1 >= descriptor.length() ? JType.unknown(sema) : readDescriptor(descriptor, new int[] {close + 1});
+  }
+
   Type readDescriptor(String descriptor, int[] index) {
     int array = 0;
     while (descriptor.charAt(index[0]) == '[') {

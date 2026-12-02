@@ -19,13 +19,16 @@ package org.sonar.java.semsitter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.JLabelSymbol;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.Tree;
 
 /** State shared by the parts that translate one document. */
 final class TranslationState {
@@ -42,6 +45,7 @@ final class TranslationState {
   final FileImports imports = new FileImports();
   final Deque<Map<String, Symbol>> scopes = new ArrayDeque<>();
   final Deque<Type> returnTargets = new ArrayDeque<>();
+  final Set<Tree> rawResults = new HashSet<>();
 
   /** Whether {@code _} declares an unnamed variable (Java 22 and later) instead of a plain name. */
   boolean unnamedVariables = true;
