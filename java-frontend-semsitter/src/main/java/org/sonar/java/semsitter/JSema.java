@@ -83,50 +83,56 @@ public final class JSema implements Sema {
 
   boolean noLibraries;
 
-  private final Runnable environmentCleaner = new EnvironmentCleaner();
-
   List<Type> explicitTypeArguments = List.of();
 
-  private final SemaParts parts = new SemaParts(this);
+  private final SemaAnnotations annotationFacts = new SemaAnnotations(this);
+  private final Inference inference = new Inference();
+  private final FunctionalInference functionalInference = new FunctionalInference();
+  private final Substitution substitution = new Substitution(this);
+  private final LibraryMembers libraryMembers = new LibraryMembers(this);
+  private final MemberFactory memberFactory = new MemberFactory(this);
+  private final MemberLookup lookup = new MemberLookup(this);
+  private final OverloadRanking overloads = new OverloadRanking();
+  private final FactTypes factTypes = new FactTypes(this);
 
   public JSema() {
     unknownSymbol.unknown(true);
   }
 
   SemaAnnotations annotationFacts() {
-    return parts.annotationFacts;
+    return annotationFacts;
   }
 
   Inference inference() {
-    return parts.inference;
+    return inference;
   }
 
   FunctionalInference functionalInference() {
-    return parts.functionalInference;
+    return functionalInference;
   }
 
   Substitution substitution() {
-    return parts.substitution;
+    return substitution;
   }
 
   LibraryMembers libraryMembers() {
-    return parts.libraryMembers;
+    return libraryMembers;
   }
 
   MemberFactory memberFactory() {
-    return parts.memberFactory;
+    return memberFactory;
   }
 
   MemberLookup lookup() {
-    return parts.lookup;
+    return lookup;
   }
 
   OverloadRanking overloads() {
-    return parts.overloads;
+    return overloads;
   }
 
   FactTypes factTypes() {
-    return parts.factTypes;
+    return factTypes;
   }
 
   /**
@@ -276,10 +282,6 @@ public final class JSema implements Sema {
     return rawNamed(fullyQualifiedName);
   }
 
-  public Runnable getEnvironmentCleaner() {
-    return environmentCleaner;
-  }
-
   public Set<JProblem> undefinedTypes() {
     return undefinedTypes;
   }
@@ -394,13 +396,5 @@ public final class JSema implements Sema {
     symbols.put(key, pkg);
     pkg.owner(Symbol.ROOT_PACKAGE);
     return pkg;
-  }
-
-  /** Nothing is held open per file; one instance per sema keeps the cleaners of different files distinct. */
-  private static final class EnvironmentCleaner implements Runnable {
-    @Override
-    public void run() {
-      // no file or jar stays open
-    }
   }
 }
