@@ -80,15 +80,15 @@ final class JType implements Type.ArrayType {
   }
 
   static JType nullType(JSema sema) {
-    return new JType(sema, Kind.NULL, "<nulltype>", List.of(), null, null, List.of());
+    return new JType(sema, Kind.NULL, SemaFacts.NULL_TYPE_NAME, List.of(), null, null, List.of());
   }
 
   static JType unknown(JSema sema) {
-    return new JType(sema, Kind.UNKNOWN, "!Unknown!", List.of(), null, null, List.of());
+    return new JType(sema, Kind.UNKNOWN, SemaFacts.UNKNOWN_TYPE_NAME, List.of(), null, null, List.of());
   }
 
   static JType array(JSema sema, JType element) {
-    return new JType(sema, Kind.ARRAY, element.fullyQualifiedName() + "[]", List.of(), element, null, List.of());
+    return new JType(sema, Kind.ARRAY, element.fullyQualifiedName() + SemaFacts.ARRAY_SUFFIX, List.of(), element, null, List.of());
   }
 
   static JType typeVar(JSema sema, String name, String id) {
@@ -163,7 +163,7 @@ final class JType implements Type.ArrayType {
 
   /** A {@code ? super lower} type argument, which ECJ names after its implicit upper bound {@code Object}. */
   static JType superWildcard(JSema sema, JType lower) {
-    JType object = (JType) sema.getClassType("java.lang.Object");
+    JType object = (JType) sema.getClassType(SemaFacts.OBJECT_TYPE);
     return new JType(sema, Kind.WILDCARD, object.fullyQualifiedName(), List.of(), new Parts(object, null, List.of(), lower));
   }
 
@@ -172,7 +172,7 @@ final class JType implements Type.ArrayType {
   }
 
   static JType intersection(JSema sema, List<JType> bounds) {
-    String name = bounds.stream().map(JType::fullyQualifiedName).sorted().reduce((a, b) -> a + " & " + b).orElse("!Unknown!");
+    String name = bounds.stream().map(JType::fullyQualifiedName).sorted().reduce((a, b) -> a + " & " + b).orElse(SemaFacts.UNKNOWN_TYPE_NAME);
     return new JType(sema, Kind.INTERSECTION, name, List.of(), null, null, List.copyOf(bounds));
   }
 
@@ -294,16 +294,16 @@ final class JType implements Type.ArrayType {
   @Override
   public String name() {
     if (kind == Kind.NULL) {
-      return "<nulltype>";
+      return SemaFacts.NULL_TYPE_NAME;
     }
     if (kind == Kind.ARRAY) {
-      return element.name() + "[]";
+      return element.name() + SemaFacts.ARRAY_SUFFIX;
     }
     if (kind == Kind.WILDCARD) {
       if (lower != null) {
         return "? super " + lower.name();
       }
-      return element.is("java.lang.Object") ? "?" : ("? extends " + element.name());
+      return element.is(SemaFacts.OBJECT_TYPE) ? "?" : ("? extends " + element.name());
     }
     int boundary = Math.max(fqn.lastIndexOf('.'), fqn.lastIndexOf('$'));
     String simple = boundary < 0 ? fqn : fqn.substring(boundary + 1);

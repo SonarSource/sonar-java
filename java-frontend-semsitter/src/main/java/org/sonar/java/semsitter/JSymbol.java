@@ -223,7 +223,7 @@ abstract class JSymbol implements Symbol {
 
   /** Enum constructors are private whatever they declare. */
   private boolean enumConstructor() {
-    return isMethodSymbol() && "<init>".equals(name) && owner instanceof JSymbol ownerType && ownerType.isTypeSymbol() && ownerType.enumSymbol;
+    return isMethodSymbol() && SemaFacts.CONSTRUCTOR_NAME.equals(name) && owner instanceof JSymbol ownerType && ownerType.isTypeSymbol() && ownerType.enumSymbol;
   }
 
   @Override

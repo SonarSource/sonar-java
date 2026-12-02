@@ -41,7 +41,6 @@ final class MemberFactory {
 
   private static final String PUBLIC = "public";
   private static final String FINAL = "final";
-  private static final String CONSTRUCTOR_NAME = "<init>";
   private static final String ANNOTATION = "annotation";
   private static final String INTERFACE = "interface";
   private static final String SUPER = "super";
@@ -55,12 +54,12 @@ final class MemberFactory {
   }
 
   Symbol.TypeSymbol arraySymbol(JType element) {
-    String name = element.fullyQualifiedName() + "[]";
+    String name = element.fullyQualifiedName() + SemaFacts.ARRAY_SUFFIX;
     JTypeSymbol found = sema.typesByName.get(name);
     if (found != null) {
       return found;
     }
-    JTypeSymbol symbol = new JTypeSymbol(sema, name, element.name() + "[]", false);
+    JTypeSymbol symbol = new JTypeSymbol(sema, name, element.name() + SemaFacts.ARRAY_SUFFIX, false);
     symbol.elementFqn(element.fullyQualifiedName());
     symbol.owner(Symbol.ROOT_PACKAGE);
     symbol.type(JType.array(sema, element));
@@ -85,7 +84,7 @@ final class MemberFactory {
     if (id != null && sema.symbols.get(id) instanceof JTypeSymbol parameter && parameter.firstBound() instanceof Type bound && !bound.isUnknown()) {
       return bound;
     }
-    return sema.getClassType("java.lang.Object");
+    return sema.getClassType(SemaFacts.OBJECT_TYPE);
   }
 
   /** Every declared bound of the type variable with this id, or {@code Object} when it has none. */
@@ -93,7 +92,7 @@ final class MemberFactory {
     if (id != null && sema.symbols.get(id) instanceof JTypeSymbol parameter && !parameter.bounds().isEmpty()) {
       return parameter.bounds();
     }
-    return List.of(sema.getClassType("java.lang.Object"));
+    return List.of(sema.getClassType(SemaFacts.OBJECT_TYPE));
   }
 
   JSymbol typeParameter(String id) {
@@ -197,7 +196,7 @@ final class MemberFactory {
     method.owner(parsed.arityOnly() ? Symbol.TypeSymbol.UNKNOWN_TYPE : owner);
     method.unknown(parsed.arityOnly());
     fillMethod(method, factOf(id), id);
-    if (CONSTRUCTOR_NAME.equals(parsed.name()) && factOf(id) == null && noLibraryMember) {
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(parsed.name()) && factOf(id) == null && noLibraryMember) {
       // The implicit default constructor has the access of its class.
       method.addModifiers(List.of(PUBLIC, "protected", "private").stream().filter(owner::hasModifier).toList());
     }
@@ -218,7 +217,7 @@ final class MemberFactory {
   }
 
   private void markDeprecated(JSymbol symbol, String id) {
-    if (sema.annotationFacts().declaredAnnotations(id).stream().anyMatch(annotation -> "java.lang.Deprecated".equals(annotation.name()))) {
+    if (sema.annotationFacts().declaredAnnotations(id).stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
       symbol.deprecated(true);
     }
   }
@@ -230,11 +229,11 @@ final class MemberFactory {
       method.returnTypeSymbol(sema.factTypes().typeFromName(returns.get(0)).symbol());
     }
     fillParameterTypes(method, fact, parsed);
-    if (CONSTRUCTOR_NAME.equals(method.name())) {
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(method.name())) {
       method.returnTypeSymbol(primitiveSymbol("void"));
     }
     fillVarArgs(method, fact, id);
-    method.parametrized(id.replace(CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
+    method.parametrized(id.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
   }
 
   private void fillParameterTypes(JMethodSymbol method, @Nullable Fact fact, @Nullable MemberId parsed) {
@@ -276,7 +275,7 @@ final class MemberFactory {
       symbol.addModifiers(implicitTypeModifiers(kind, text(fact.getParent())));
     }
     for (String annotation : fact.getAnnotationsList()) {
-      if ("java.lang.Deprecated".equals(erase(annotation))) {
+      if (SemaFacts.DEPRECATED_ANNOTATION.equals(erase(annotation))) {
         symbol.deprecated(true);
       }
     }
@@ -350,7 +349,6 @@ final class MemberFactory {
     symbol.unknown(false);
   }
 
-  @Nullable
   /**
    * Local and anonymous classes are identified as members of their enclosing type, with the declaring
    * method embedded in the member name, as in {@code com.acme.Owner#create()$Local$1}. They carry no

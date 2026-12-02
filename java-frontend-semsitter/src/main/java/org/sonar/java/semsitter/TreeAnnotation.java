@@ -47,7 +47,7 @@ final class TreeAnnotation implements AnnotationInstance {
   @Override
   public Symbol.TypeSymbol symbol() {
     Type type = tree.annotationType().symbolType();
-    if (type.isUnknown() && tree.symbolType().isUnknown() && !"!Unknown!".equals(tree.symbolType().fullyQualifiedName())) {
+    if (type.isUnknown() && tree.symbolType().isUnknown() && !SemaFacts.UNKNOWN_TYPE_NAME.equals(tree.symbolType().fullyQualifiedName())) {
       // an unresolved annotation still carries its written name
       type = tree.symbolType();
     }

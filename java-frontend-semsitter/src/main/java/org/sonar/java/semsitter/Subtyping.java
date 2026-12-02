@@ -83,7 +83,7 @@ final class Subtyping {
     if (superType.isArray()) {
       return type.elementType().isSubtypeOf(((Type.ArrayType) superType).elementType());
     }
-    return superType.is("java.lang.Object") || superType.is("java.lang.Cloneable") || superType.is("java.io.Serializable");
+    return superType.is(SemaFacts.OBJECT_TYPE) || superType.is("java.lang.Cloneable") || superType.is("java.io.Serializable");
   }
 
   private static boolean hasSubtypeBound(JType type, Type superType, Set<String> visited) {
@@ -132,7 +132,7 @@ final class Subtyping {
       if (wanted.lower != null) {
         return mine.isWildcard() ? (mine.lower != null && wanted.lower.isSubtypeOf(mine.lower)) : wanted.lower.isSubtypeOf(mine);
       }
-      if (wanted.element.is("java.lang.Object")) {
+      if (wanted.element.is(SemaFacts.OBJECT_TYPE)) {
         return true;
       }
       return mine.isSubtypeOf(wanted.element);

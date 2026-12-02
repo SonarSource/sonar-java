@@ -309,7 +309,7 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
 
   /** A local type has no member facts besides its constructor: its members are those its declaration writes. */
   private void addDeclaredMembers(List<Symbol> resolved) {
-    if (!(declaration() instanceof ClassTree tree) || resolved.stream().anyMatch(member -> !member.name().endsWith("<init>"))) {
+    if (!(declaration() instanceof ClassTree tree) || resolved.stream().anyMatch(member -> !member.name().endsWith(SemaFacts.CONSTRUCTOR_NAME))) {
       return;
     }
     tree.recordComponents().forEach(component -> resolved.add(component.symbol()));
@@ -353,7 +353,7 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   /** A class of this file that declares no constructor still has the default one as a member. */
   private void addImplicitConstructor(List<Symbol> resolved) {
     if (id == null || isUnknown() || isTypeParameter() || isInterface() || declaration() == null
-      || resolved.stream().anyMatch(member -> member.isMethodSymbol() && "<init>".equals(member.name()))) {
+      || resolved.stream().anyMatch(member -> member.isMethodSymbol() && SemaFacts.CONSTRUCTOR_NAME.equals(member.name()))) {
       return;
     }
     Symbol constructor = sema.resolve(id + "#<init>()");

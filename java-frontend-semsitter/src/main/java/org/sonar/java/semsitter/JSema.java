@@ -171,7 +171,7 @@ final class JSema implements Sema {
       String fqn = entry.getKey();
       JTypeSymbol symbol = entry.getValue();
       if (!typeInfos.containsKey(fqn) && !isWellKnown(fqn) && !facts.containsKey(fqn) && !dumpSymbols.containsKey(fqn) && !symbol.isUnknown()
-        && !symbol.isTypeParameter() && !PRIMITIVES.contains(fqn) && fqn.indexOf('<') < 0 && !fqn.endsWith("[]") && !fqn.contains("::")) {
+        && !symbol.isTypeParameter() && SemaFacts.isPlainTypeName(fqn)) {
         missing.add(fqn);
       }
     }
@@ -233,14 +233,14 @@ final class JSema implements Sema {
 
   @Override
   public Type getClassType(String fullyQualifiedName) {
-    if (fullyQualifiedName == null || fullyQualifiedName.isBlank() || "!Unknown!".equals(fullyQualifiedName)) {
+    if (fullyQualifiedName == null || fullyQualifiedName.isBlank() || SemaFacts.UNKNOWN_TYPE_NAME.equals(fullyQualifiedName)) {
       return Type.UNKNOWN;
     }
-    if ("<nulltype>".equals(fullyQualifiedName)) {
+    if (SemaFacts.NULL_TYPE_NAME.equals(fullyQualifiedName)) {
       return JType.nullType(this);
     }
-    if (fullyQualifiedName.endsWith("[]")) {
-      JType element = asJType(getClassType(fullyQualifiedName.substring(0, fullyQualifiedName.length() - 2)));
+    if (fullyQualifiedName.endsWith(SemaFacts.ARRAY_SUFFIX)) {
+      JType element = asJType(getClassType(fullyQualifiedName.substring(0, fullyQualifiedName.length() - SemaFacts.ARRAY_SUFFIX.length())));
       return memberFactory().arraySymbol(element).type();
     }
     if (PRIMITIVES.contains(fullyQualifiedName)) {
