@@ -37,10 +37,10 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 final class FactTypes {
 
   private static final String OBJECT = "java.lang.Object";
-
   private final JSema sema;
   private final Map<String, Symbol> placeholders = new HashMap<>();
   private final Map<String, List<Type>> descriptorParameters = new HashMap<>();
+
   @Nullable
   private Map<String, List<String>> typeVariablesByOwner;
 
@@ -111,64 +111,6 @@ final class FactTypes {
     return namedType(type.getId(), args, false);
   }
 
-  private JType typeVariable(@Nullable String id, Map<String, Type> substitution) {
-    Type substituted = substitution.get(id);
-    if (substituted != null) {
-      return sema.asJType(substituted);
-    }
-    int open = id == null ? -1 : id.lastIndexOf('<');
-    String name = open >= 0 && id.endsWith(">") ? id.substring(open + 1, id.length() - 1) : id;
-    return JType.typeVar(sema, name == null ? "" : name, id);
-  }
-
-  private JType namedType(String id, List<JType> args, boolean captureWildcard) {
-    String erased = erase(id);
-    if (JSema.PRIMITIVES.contains(erased)) {
-      return sema.primitiveType(erased);
-    }
-    if (captureWildcard) {
-      boundCaptures(erased, args);
-    }
-    return JType.named(sema, erased, args);
-  }
-
-  /** An unbounded wildcard argument is captured with the bound its type parameter declares. */
-  private void boundCaptures(String owner, List<JType> arguments) {
-    for (int i = 0; i < arguments.size(); i++) {
-      JType argument = arguments.get(i);
-      if (argument.isCapture() && argument.element != null && argument.element.is(OBJECT)) {
-        JType bound = declaredBound(owner, i);
-        if (bound != null) {
-          arguments.set(i, JType.capture(sema, bound));
-        }
-      }
-    }
-  }
-
-  /** The class bound the {@code index}th type parameter of {@code owner} declares, when it is more than Object. */
-  @Nullable
-  private JType declaredBound(String owner, int index) {
-    JsonObject info = sema.typeInfos.get(sema.sourceName(owner));
-    if (info == null || !(info.get("typeVarBounds") instanceof JsonArray bounds) || bounds.size() <= index
-      || !(bounds.get(index) instanceof JsonArray list) || list.isEmpty() || !(list.get(0) instanceof JsonObject fact)) {
-      return null;
-    }
-    JType bound = typeFromFact(fact);
-    return bound.isUnknown() || bound.is(OBJECT) ? null : bound;
-  }
-
-  private JType wildcardFromFact(JsonObject fact, Map<String, Type> substitution, boolean capture) {
-    JType object = sema.asJType(sema.getClassType(OBJECT));
-    JType upper = fact.get(JSema.EXTENDS) instanceof JsonObject bound ? typeFromFact(bound, substitution) : object;
-    if (capture) {
-      return JType.capture(sema, upper.isUnknown() ? object : upper);
-    }
-    if (fact.get("super") instanceof JsonObject bound) {
-      return JType.superWildcard(sema, typeFromFact(bound, substitution));
-    }
-    return JType.wildcard(sema, upper);
-  }
-
   /** A supertype fact: the loaded raw type, parameterized when the fact has type arguments. */
   Type supertypeFromFact(JsonObject fact) {
     Type raw = sema.getClassType(erase(Objects.requireNonNull(text(fact, "id"))));
@@ -196,76 +138,6 @@ final class FactTypes {
       }
     }
     return values;
-  }
-
-  /**
-   * The type variable a result names as {@code <owner>::``<position>} for a callable, the position-th variable the dump
-   * declares as {@code <owner><name>}, or as {@code <owner>::`<position>} for a class, where the variables of the
-   * enclosing classes come first.
-   */
-  @Nullable
-  private JTypeSymbol typeParameterItem(String name) {
-    int marker = name.lastIndexOf("::`");
-    boolean callable = marker >= 0 && name.startsWith("::``", marker);
-    int digits = -1;
-    if (marker >= 0) {
-      digits = marker + (callable ? 4 : 3);
-    }
-    if (marker <= 0 || name.length() == digits || !name.substring(digits).chars().allMatch(Character::isDigit)) {
-      return null;
-    }
-    String owner = name.substring(0, marker);
-    int position = Integer.parseInt(name.substring(digits));
-    List<String> variables = new ArrayList<>();
-    if (!callable) {
-      for (int nested = owner.indexOf('$'); nested > 0; nested = owner.indexOf('$', nested + 1)) {
-        variables.addAll(declaredVariables(owner.substring(0, nested)));
-      }
-    }
-    variables.addAll(declaredVariables(owner));
-    if (position >= variables.size() || !(sema.resolve(variables.get(position)) instanceof JTypeSymbol variable) || !variable.isTypeParameter()) {
-      return null;
-    }
-    if (variable.type().isUnknown()) {
-      variable.type(JType.typeVar(sema, variable.name(), variables.get(position)));
-    }
-    return variable;
-  }
-
-  private List<String> declaredVariables(String owner) {
-    if (typeVariablesByOwner == null) {
-      typeVariablesByOwner = indexDeclaredVariables();
-    }
-    List<String> direct = typeVariablesByOwner.get(owner);
-    String erased = erase(owner);
-    if (erased.equals(owner)) {
-      return direct == null ? List.of() : direct;
-    }
-    List<String> byErased = typeVariablesByOwner.get(erased);
-    if (direct == null) {
-      return byErased == null ? List.of() : byErased;
-    }
-    if (byErased == null) {
-      return direct;
-    }
-    List<String> combined = new ArrayList<>(direct.size() + byErased.size());
-    combined.addAll(direct);
-    combined.addAll(byErased);
-    return combined;
-  }
-
-  private Map<String, List<String>> indexDeclaredVariables() {
-    Map<String, List<String>> index = new HashMap<>();
-    for (Map.Entry<String, org.sonarsource.semsitter.wire.Symbol> entry : sema.dumpSymbols.entrySet()) {
-      String key = entry.getKey();
-      if ("type".equals(entry.getValue().getKind()) && key.endsWith(">")) {
-        int open = key.lastIndexOf('<');
-        if (open > 0 && key.length() > open + 2) {
-          index.computeIfAbsent(key.substring(0, open), k -> new ArrayList<>()).add(key);
-        }
-      }
-    }
-    return index;
   }
 
   Type typeFromName(String name) {
@@ -344,5 +216,133 @@ final class FactTypes {
       type = JType.array(sema, sema.asJType(type));
     }
     return type;
+  }
+
+  private JType typeVariable(@Nullable String id, Map<String, Type> substitution) {
+    Type substituted = substitution.get(id);
+    if (substituted != null) {
+      return sema.asJType(substituted);
+    }
+    int open = id == null ? -1 : id.lastIndexOf('<');
+    String name = open >= 0 && id.endsWith(">") ? id.substring(open + 1, id.length() - 1) : id;
+    return JType.typeVar(sema, name == null ? "" : name, id);
+  }
+
+  private JType namedType(String id, List<JType> args, boolean captureWildcard) {
+    String erased = erase(id);
+    if (JSema.PRIMITIVES.contains(erased)) {
+      return sema.primitiveType(erased);
+    }
+    if (captureWildcard) {
+      boundCaptures(erased, args);
+    }
+    return JType.named(sema, erased, args);
+  }
+
+  /** An unbounded wildcard argument is captured with the bound its type parameter declares. */
+  private void boundCaptures(String owner, List<JType> arguments) {
+    for (int i = 0; i < arguments.size(); i++) {
+      JType argument = arguments.get(i);
+      if (argument.isCapture() && argument.element != null && argument.element.is(OBJECT)) {
+        JType bound = declaredBound(owner, i);
+        if (bound != null) {
+          arguments.set(i, JType.capture(sema, bound));
+        }
+      }
+    }
+  }
+
+  /** The class bound the {@code index}th type parameter of {@code owner} declares, when it is more than Object. */
+  @Nullable
+  private JType declaredBound(String owner, int index) {
+    JsonObject info = sema.typeInfos.get(sema.sourceName(owner));
+    if (info == null || !(info.get("typeVarBounds") instanceof JsonArray bounds) || bounds.size() <= index
+      || !(bounds.get(index) instanceof JsonArray list) || list.isEmpty() || !(list.get(0) instanceof JsonObject fact)) {
+      return null;
+    }
+    JType bound = typeFromFact(fact);
+    return bound.isUnknown() || bound.is(OBJECT) ? null : bound;
+  }
+
+  private JType wildcardFromFact(JsonObject fact, Map<String, Type> substitution, boolean capture) {
+    JType object = sema.asJType(sema.getClassType(OBJECT));
+    JType upper = fact.get(JSema.EXTENDS) instanceof JsonObject bound ? typeFromFact(bound, substitution) : object;
+    if (capture) {
+      return JType.capture(sema, upper.isUnknown() ? object : upper);
+    }
+    if (fact.get("super") instanceof JsonObject bound) {
+      return JType.superWildcard(sema, typeFromFact(bound, substitution));
+    }
+    return JType.wildcard(sema, upper);
+  }
+
+  /**
+   * The type variable a result names as {@code <owner>::``<position>} for a callable, the position-th variable the dump
+   * declares as {@code <owner><name>}, or as {@code <owner>::`<position>} for a class, where the variables of the
+   * enclosing classes come first.
+   */
+  @Nullable
+  private JTypeSymbol typeParameterItem(String name) {
+    int marker = name.lastIndexOf("::`");
+    boolean callable = marker >= 0 && name.startsWith("::``", marker);
+    int digits = -1;
+    if (marker >= 0) {
+      digits = marker + (callable ? 4 : 3);
+    }
+    if (marker <= 0 || name.length() == digits || !name.substring(digits).chars().allMatch(Character::isDigit)) {
+      return null;
+    }
+    String owner = name.substring(0, marker);
+    int position = Integer.parseInt(name.substring(digits));
+    List<String> variables = new ArrayList<>();
+    if (!callable) {
+      for (int nested = owner.indexOf('$'); nested > 0; nested = owner.indexOf('$', nested + 1)) {
+        variables.addAll(declaredVariables(owner.substring(0, nested)));
+      }
+    }
+    variables.addAll(declaredVariables(owner));
+    if (position >= variables.size() || !(sema.resolve(variables.get(position)) instanceof JTypeSymbol variable) || !variable.isTypeParameter()) {
+      return null;
+    }
+    if (variable.type().isUnknown()) {
+      variable.type(JType.typeVar(sema, variable.name(), variables.get(position)));
+    }
+    return variable;
+  }
+
+  private List<String> declaredVariables(String owner) {
+    if (typeVariablesByOwner == null) {
+      typeVariablesByOwner = indexDeclaredVariables();
+    }
+    List<String> direct = typeVariablesByOwner.get(owner);
+    String erased = erase(owner);
+    if (erased.equals(owner)) {
+      return direct == null ? List.of() : direct;
+    }
+    List<String> byErased = typeVariablesByOwner.get(erased);
+    if (direct == null) {
+      return byErased == null ? List.of() : byErased;
+    }
+    if (byErased == null) {
+      return direct;
+    }
+    List<String> combined = new ArrayList<>(direct.size() + byErased.size());
+    combined.addAll(direct);
+    combined.addAll(byErased);
+    return combined;
+  }
+
+  private Map<String, List<String>> indexDeclaredVariables() {
+    Map<String, List<String>> index = new HashMap<>();
+    for (Map.Entry<String, org.sonarsource.semsitter.wire.Symbol> entry : sema.dumpSymbols.entrySet()) {
+      String key = entry.getKey();
+      if ("type".equals(entry.getValue().getKind()) && key.endsWith(">")) {
+        int open = key.lastIndexOf('<');
+        if (open > 0 && key.length() > open + 2) {
+          index.computeIfAbsent(key.substring(0, open), k -> new ArrayList<>()).add(key);
+        }
+      }
+    }
+    return index;
   }
 }

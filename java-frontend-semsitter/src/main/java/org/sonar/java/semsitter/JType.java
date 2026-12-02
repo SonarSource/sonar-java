@@ -39,26 +39,34 @@ final class JType implements Type.ArrayType {
   }
 
   private static final Set<String> NUMERIC = Set.of("byte", "char", "short", "int", "long", "float", "double");
-
   final JSema sema;
   final Kind kind;
   final String fqn;
   final List<JType> args;
+
   @Nullable
   final JType element;
+
   @Nullable
   final String typeVarId;
+
   final List<JType> intersectionBounds;
+
   @Nullable
   final JType lower;
+
   @Nullable
   private String cachedName;
+
   @Nullable
   private Boolean cachedParameterized;
+
   private boolean cachedUnknown;
   private int cachedUnknownRevision = -1;
+
   @Nullable
   private JTypeSymbol parameterizedSymbol;
+
   private int parameterizedSymbolRevision = -1;
 
   private record Parts(@Nullable JType element, @Nullable String typeVarId, List<JType> intersectionBounds, @Nullable JType lower) {
@@ -126,35 +134,6 @@ final class JType implements Type.ArrayType {
       return substituteArguments(substitution);
     }
     return this;
-  }
-
-  @Nullable
-  private JType typeVarReplacement(Map<String, Type> substitution) {
-    Type found = typeVarId == null ? null : substitution.get(typeVarId);
-    if (found == null) {
-      found = substitution.get(fqn);
-    }
-    return found instanceof JType replaced ? replaced : null;
-  }
-
-  private JType substituteWildcard(Map<String, Type> substitution) {
-    if (lower != null) {
-      JType replaced = lower.substitute(substitution);
-      return replaced == lower ? this : superWildcard(sema, replaced);
-    }
-    JType replaced = element.substitute(substitution);
-    return replaced == element ? this : wildcard(sema, replaced);
-  }
-
-  private JType substituteArguments(Map<String, Type> substitution) {
-    List<JType> replaced = new ArrayList<>();
-    boolean changed = false;
-    for (JType argument : args) {
-      JType next = argument.substitute(substitution);
-      changed |= next != argument;
-      replaced.add(next);
-    }
-    return changed ? named(sema, fqn, replaced) : this;
   }
 
   static JType capture(JSema sema, JType upper) {
@@ -314,24 +293,6 @@ final class JType implements Type.ArrayType {
     return cachedName;
   }
 
-  private String computeName() {
-    if (kind == Kind.NULL) {
-      return SemaFacts.NULL_TYPE_NAME;
-    }
-    if (kind == Kind.ARRAY) {
-      return element.name() + SemaFacts.ARRAY_SUFFIX;
-    }
-    if (kind == Kind.WILDCARD) {
-      if (lower != null) {
-        return "? super " + lower.name();
-      }
-      return element.is(SemaFacts.OBJECT_TYPE) ? "?" : ("? extends " + element.name());
-    }
-    int boundary = Math.max(fqn.lastIndexOf('.'), fqn.lastIndexOf('$'));
-    String simple = boundary < 0 ? fqn : fqn.substring(boundary + 1);
-    return SemaFacts.isAnonymousName(simple) ? "" : simple;
-  }
-
   @Override
   public String toString() {
     return name();
@@ -387,12 +348,6 @@ final class JType implements Type.ArrayType {
     return cachedParameterized;
   }
 
-  /** The type written with its own type parameters is the generic declaration itself, not a parameterization. */
-  private boolean isGenericSelf() {
-    String owner = fqn + "`" + args.size() + "<";
-    return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && argument.typeVarId.startsWith(owner));
-  }
-
   @Override
   public List<Type> typeArguments() {
     return Collections.unmodifiableList(args);
@@ -430,16 +385,69 @@ final class JType implements Type.ArrayType {
     return kind == other.kind && fqn.equals(other.fqn) && args.equals(other.args) && (kind != Kind.ARRAY || Objects.equals(element, other.element)) && sameTypeVariable(other);
   }
 
+  @Override
+  public int hashCode() {
+    return fqn.hashCode();
+  }
+
+  @Nullable
+  private JType typeVarReplacement(Map<String, Type> substitution) {
+    Type found = typeVarId == null ? null : substitution.get(typeVarId);
+    if (found == null) {
+      found = substitution.get(fqn);
+    }
+    return found instanceof JType replaced ? replaced : null;
+  }
+
+  private JType substituteWildcard(Map<String, Type> substitution) {
+    if (lower != null) {
+      JType replaced = lower.substitute(substitution);
+      return replaced == lower ? this : superWildcard(sema, replaced);
+    }
+    JType replaced = element.substitute(substitution);
+    return replaced == element ? this : wildcard(sema, replaced);
+  }
+
+  private JType substituteArguments(Map<String, Type> substitution) {
+    List<JType> replaced = new ArrayList<>();
+    boolean changed = false;
+    for (JType argument : args) {
+      JType next = argument.substitute(substitution);
+      changed |= next != argument;
+      replaced.add(next);
+    }
+    return changed ? named(sema, fqn, replaced) : this;
+  }
+
+  private String computeName() {
+    if (kind == Kind.NULL) {
+      return SemaFacts.NULL_TYPE_NAME;
+    }
+    if (kind == Kind.ARRAY) {
+      return element.name() + SemaFacts.ARRAY_SUFFIX;
+    }
+    if (kind == Kind.WILDCARD) {
+      if (lower != null) {
+        return "? super " + lower.name();
+      }
+      return element.is(SemaFacts.OBJECT_TYPE) ? "?" : ("? extends " + element.name());
+    }
+    int boundary = Math.max(fqn.lastIndexOf('.'), fqn.lastIndexOf('$'));
+    String simple = boundary < 0 ? fqn : fqn.substring(boundary + 1);
+    return SemaFacts.isAnonymousName(simple) ? "" : simple;
+  }
+
+  /** The type written with its own type parameters is the generic declaration itself, not a parameterization. */
+  private boolean isGenericSelf() {
+    String owner = fqn + "`" + args.size() + "<";
+    return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && argument.typeVarId.startsWith(owner));
+  }
+
   /** A type variable a signature names by its simple name is the one of that name the declaration spells with its full id. */
   private boolean sameTypeVariable(JType other) {
     if (Objects.equals(typeVarId, other.typeVarId)) {
       return true;
     }
     return typeVarId != null && other.typeVarId != null && (typeVarId.indexOf('<') < 0 || other.typeVarId.indexOf('<') < 0);
-  }
-
-  @Override
-  public int hashCode() {
-    return fqn.hashCode();
   }
 }

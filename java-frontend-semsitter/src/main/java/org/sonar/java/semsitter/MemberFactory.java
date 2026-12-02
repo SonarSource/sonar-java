@@ -44,7 +44,6 @@ final class MemberFactory {
   private static final String INTERFACE = "interface";
   private static final String SUPER = "super";
   private static final String TYPE_PARAMETERS = "typeParameters";
-
   private final JSema sema;
   private final Set<String> creating = new HashSet<>();
 
@@ -112,6 +111,72 @@ final class MemberFactory {
     } finally {
       creating.remove(id);
     }
+  }
+
+  void fillMethod(JMethodSymbol method, @Nullable Fact fact, String id) {
+    MemberId parsed = sema.parseMember(id);
+    List<String> returns = fact == null ? List.of() : flat(fact.getReturnsList());
+    if (!returns.isEmpty()) {
+      method.returnTypeSymbol(sema.factTypes().typeFromName(returns.get(0)).symbol());
+    }
+    fillParameterTypes(method, fact, parsed);
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(method.name())) {
+      method.returnTypeSymbol(primitiveSymbol("void"));
+    }
+    fillVarArgs(method, fact, id);
+    method.parametrized(id.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
+  }
+
+  void applyFact(JSymbol symbol, Fact fact) {
+    String kind = fact.getKind();
+    if (symbol instanceof JTypeSymbol type) {
+      applyTypeFact(type, fact, kind);
+    }
+    symbol.addModifiers(flat(prop(fact, "modifiers")));
+    if (symbol instanceof JTypeSymbol) {
+      symbol.addModifiers(implicitTypeModifiers(kind, text(fact.getParent())));
+    }
+    for (String annotation : fact.getAnnotationsList()) {
+      if (SemaFacts.DEPRECATED_ANNOTATION.equals(erase(annotation))) {
+        symbol.deprecated(true);
+      }
+    }
+    if (symbol.isVariableSymbol() && ("enum".equals(kind) || "enum_member".equals(kind))) {
+      symbol.enumSymbol(true);
+      symbol.addModifiers(List.of(PUBLIC, JSema.STATIC, FINAL));
+    }
+  }
+
+  void applyTypeInfo(JTypeSymbol symbol, JsonObject info) {
+    JsonObject genericSuper = info.get("superType") instanceof JsonObject superType ? superType : null;
+    String kind = text(info, "kind");
+    boolean interfaceKind = INTERFACE.equals(kind) || ANNOTATION.equals(kind);
+    symbol.interfaceSymbol(interfaceKind);
+    symbol.annotationSymbol(ANNOTATION.equals(kind));
+    symbol.enumSymbol("enum".equals(kind) || "java.lang.Enum".equals(text(info, SUPER)));
+    if (interfaceKind) {
+      List<String> extend = strings(info, SUPER);
+      symbol.interfaceNames(extend.isEmpty() ? strings(info, "interfaces") : extend);
+      symbol.superName(null);
+    } else {
+      symbol.superName(text(info, SUPER));
+      symbol.interfaceNames(strings(info, "interfaces"));
+    }
+    symbol.genericSupertypes(genericSuper, FactTypes.objects(info, "interfaceTypes"));
+    symbol.addModifiers(flat(info, "modifiers"));
+    sema.annotationFacts().libraryAnnotations(symbol, symbol.id == null ? symbol.name() : symbol.id, info);
+    JsonElement typeParameters = info.get(TYPE_PARAMETERS);
+    if (typeParameters != null && !typeParameters.isJsonNull()) {
+      symbol.typeParameterCount(typeParameters.getAsInt());
+    }
+    List<JsonObject> members = new ArrayList<>();
+    if (info.has(JSema.MEMBERS)) {
+      for (JsonElement member : info.getAsJsonArray(JSema.MEMBERS)) {
+        members.add(member.getAsJsonObject());
+      }
+    }
+    symbol.memberFacts(members);
+    symbol.unknown(false);
   }
 
   private JSymbol createMemberOnce(String id) {
@@ -221,20 +286,6 @@ final class MemberFactory {
     }
   }
 
-  void fillMethod(JMethodSymbol method, @Nullable Fact fact, String id) {
-    MemberId parsed = sema.parseMember(id);
-    List<String> returns = fact == null ? List.of() : flat(fact.getReturnsList());
-    if (!returns.isEmpty()) {
-      method.returnTypeSymbol(sema.factTypes().typeFromName(returns.get(0)).symbol());
-    }
-    fillParameterTypes(method, fact, parsed);
-    if (SemaFacts.CONSTRUCTOR_NAME.equals(method.name())) {
-      method.returnTypeSymbol(primitiveSymbol("void"));
-    }
-    fillVarArgs(method, fact, id);
-    method.parametrized(id.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
-  }
-
   private void fillParameterTypes(JMethodSymbol method, @Nullable Fact fact, @Nullable MemberId parsed) {
     List<String> factParams = fact == null ? List.of() : flat(fact.getParamsList());
     if (!factParams.isEmpty() && (parsed == null || parsed.arityOnly() || factParams.size() == parsed.arity())) {
@@ -261,26 +312,6 @@ final class MemberFactory {
     } else if (!declaredParams.isEmpty()) {
       method.varArgs(declaredParams.get(declaredParams.size() - 1).endsWith("..."));
       method.varArgsKnown(true);
-    }
-  }
-
-  void applyFact(JSymbol symbol, Fact fact) {
-    String kind = fact.getKind();
-    if (symbol instanceof JTypeSymbol type) {
-      applyTypeFact(type, fact, kind);
-    }
-    symbol.addModifiers(flat(prop(fact, "modifiers")));
-    if (symbol instanceof JTypeSymbol) {
-      symbol.addModifiers(implicitTypeModifiers(kind, text(fact.getParent())));
-    }
-    for (String annotation : fact.getAnnotationsList()) {
-      if (SemaFacts.DEPRECATED_ANNOTATION.equals(erase(annotation))) {
-        symbol.deprecated(true);
-      }
-    }
-    if (symbol.isVariableSymbol() && ("enum".equals(kind) || "enum_member".equals(kind))) {
-      symbol.enumSymbol(true);
-      symbol.addModifiers(List.of(PUBLIC, JSema.STATIC, FINAL));
     }
   }
 
@@ -314,38 +345,6 @@ final class MemberFactory {
       implied.add(FINAL);
     }
     return implied;
-  }
-
-  void applyTypeInfo(JTypeSymbol symbol, JsonObject info) {
-    JsonObject genericSuper = info.get("superType") instanceof JsonObject superType ? superType : null;
-    String kind = text(info, "kind");
-    boolean interfaceKind = INTERFACE.equals(kind) || ANNOTATION.equals(kind);
-    symbol.interfaceSymbol(interfaceKind);
-    symbol.annotationSymbol(ANNOTATION.equals(kind));
-    symbol.enumSymbol("enum".equals(kind) || "java.lang.Enum".equals(text(info, SUPER)));
-    if (interfaceKind) {
-      List<String> extend = strings(info, SUPER);
-      symbol.interfaceNames(extend.isEmpty() ? strings(info, "interfaces") : extend);
-      symbol.superName(null);
-    } else {
-      symbol.superName(text(info, SUPER));
-      symbol.interfaceNames(strings(info, "interfaces"));
-    }
-    symbol.genericSupertypes(genericSuper, FactTypes.objects(info, "interfaceTypes"));
-    symbol.addModifiers(flat(info, "modifiers"));
-    sema.annotationFacts().libraryAnnotations(symbol, symbol.id == null ? symbol.name() : symbol.id, info);
-    JsonElement typeParameters = info.get(TYPE_PARAMETERS);
-    if (typeParameters != null && !typeParameters.isJsonNull()) {
-      symbol.typeParameterCount(typeParameters.getAsInt());
-    }
-    List<JsonObject> members = new ArrayList<>();
-    if (info.has(JSema.MEMBERS)) {
-      for (JsonElement member : info.getAsJsonArray(JSema.MEMBERS)) {
-        members.add(member.getAsJsonObject());
-      }
-    }
-    symbol.memberFacts(members);
-    symbol.unknown(false);
   }
 
   /**

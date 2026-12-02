@@ -37,8 +37,10 @@ final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
   private final boolean parameter;
   private final boolean local;
   private boolean effectivelyFinal;
+
   @Nullable
   private Object constant;
+
   private boolean constantResolved;
 
   JVariableSymbol(JSema sema, @Nullable String id, String name, String dumpKind) {
@@ -77,6 +79,16 @@ final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
       constantResolved = true;
     }
     return Optional.ofNullable(constant);
+  }
+
+  @Override
+  public boolean isLocalVariable() {
+    return local || owner().isMethodSymbol();
+  }
+
+  @Override
+  public boolean isParameter() {
+    return parameter;
   }
 
   /** A constant is a static final field with a compile time value, typed as its declaration. */
@@ -119,16 +131,6 @@ final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
       }
     }
     return value;
-  }
-
-  @Override
-  public boolean isLocalVariable() {
-    return local || owner().isMethodSymbol();
-  }
-
-  @Override
-  public boolean isParameter() {
-    return parameter;
   }
 
   static class ParameterPlaceholderSymbol extends Symbols.DefaultSymbol implements Symbol.VariableSymbol {
