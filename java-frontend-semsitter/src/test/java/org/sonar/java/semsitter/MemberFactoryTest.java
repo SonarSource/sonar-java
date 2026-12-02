@@ -68,9 +68,17 @@ class MemberFactoryTest {
 
   @Test
   void a_member_being_created_resolves_to_the_unknown_symbol() {
-    sema.memberFactory().creating.add("p.A#m()");
+    JSymbol[] reentrant = new JSymbol[1];
+    sema.loadTypes(names -> {
+      if (names.contains("p.A")) {
+        reentrant[0] = sema.resolve("p.A#m()");
+      }
+      return new JsonObject();
+    });
 
-    assertThat(sema.resolve("p.A#m()")).isSameAs(sema.unknownSymbol);
+    sema.resolve("p.A#m()");
+
+    assertThat(reentrant[0]).isSameAs(sema.unknownSymbol);
     assertThat(sema.resolve("array#clone()").isMethodSymbol()).isTrue();
   }
 
