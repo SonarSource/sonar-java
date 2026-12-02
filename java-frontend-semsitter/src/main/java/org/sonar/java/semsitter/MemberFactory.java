@@ -48,7 +48,7 @@ final class MemberFactory {
   private static final String TYPE_PARAMETERS = "typeParameters";
 
   private final JSema sema;
-  final Set<String> creating = new HashSet<>();
+  private final Set<String> creating = new HashSet<>();
 
   MemberFactory(JSema sema) {
     this.sema = sema;
