@@ -38,7 +38,6 @@ final class JTypeFixtures {
 
   JTypeFixtures(String... types) {
     sema = new JSema();
-    sema.loadPackages(name -> null);
     sema.loadTypes(names -> new JsonObject());
     sema.ingestTypes(JDK.deepCopy());
     for (String json : types) {

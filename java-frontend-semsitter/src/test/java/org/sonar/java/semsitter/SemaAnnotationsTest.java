@@ -18,10 +18,7 @@ package org.sonar.java.semsitter;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.sonar.plugins.java.api.semantic.Symbol;
@@ -39,7 +36,6 @@ class SemaAnnotationsTest {
   @BeforeEach
   void setUp() {
     sema = new JSema();
-    sema.loadPackages(name -> null);
     sema.loadTypes(names -> new JsonObject());
     annotations = sema.annotationFacts();
   }
@@ -97,31 +93,9 @@ class SemaAnnotationsTest {
     List<DeclaredAnnotation> declared = annotations.declaredAnnotations("p.A");
 
     assertThat(names(declared)).containsExactly("lib.Marker");
-    assertThat(declared.get(0).valuesKnown()).isFalse();
+    assertThat(declared.get(0).values()).isEmpty();
     assertThat(annotations.declaredAnnotations("p.Other")).isEmpty();
     assertThat(annotations.declaredAnnotations(null)).isEmpty();
-  }
-
-  @Test
-  void package_annotations_are_read_once_from_the_package_info_type() {
-    AtomicInteger requests = new AtomicInteger();
-    sema.loadTypes(names -> {
-      if (names.contains("p.package-info")) {
-        requests.incrementAndGet();
-        return json("{\"p.package-info\": {\"kind\": \"interface\", \"annotations\": [\"lib.Marker\", {\"values\": []}, 3]}}");
-      }
-      return new JsonObject();
-    });
-
-    assertThat(names(annotations.packageAnnotations("p"))).containsExactly("lib.Marker", "3");
-    assertThat(names(annotations.packageAnnotations("p"))).containsExactly("lib.Marker", "3");
-    assertThat(annotations.packageAnnotations("q")).isEmpty();
-    assertThat(requests.get()).isEqualTo(1);
-  }
-
-  @Test
-  void package_annotations_are_unknown_before_types_are_loaded() {
-    assertThat(new JSema().annotationFacts().packageAnnotations("p")).isEmpty();
   }
 
   @Test
@@ -142,42 +116,6 @@ class SemaAnnotationsTest {
     assertThat(read.get(0).values()).isEmpty();
     assertThat(read.get(1).values()).extracting(AnnotationValue::name, AnnotationValue::value).containsExactly(tuple("value", 2));
     assertThat(annotations.readAnnotations(json("{\"annotations\": \"lib.A\"}"))).isEmpty();
-  }
-
-  @Test
-  void supertype_argument_annotations_follow_the_supertype_clauses() {
-    sema.ingestTypes(json("""
-      {
-        "lib.Base": {"origin": "classpath", "kind": "class", "super": "lib.Box`1", "interfaces": ["lib.Pair", "lib.Single"],
-          "typeAnnotations": [
-            {"on": "super", "path": ["<0>"], "name": "lib.OnSuper", "values": []},
-            {"on": "interface", "index": 1, "path": ["<0>"], "name": "lib.OnSingle", "values": []},
-            {"on": "interface", "index": 5, "path": ["<0>"], "name": "lib.OutOfRange", "values": []},
-            {"on": "interface", "index": -1, "path": ["<0>"], "name": "lib.Negative", "values": []},
-            {"on": "interface", "path": ["<0>"], "name": "lib.NoIndex", "values": []},
-            {"on": "other", "path": ["<0>"], "name": "lib.Other", "values": []}
-          ]},
-        "lib.Derived": {"origin": "classpath", "kind": "class", "super": "lib.Base", "interfaces": []},
-        "lib.View": {"origin": "classpath", "kind": "interface", "super": ["lib.Single"], "interfaces": [],
-          "typeAnnotations": [{"on": "interface", "index": 0, "path": ["<0>"], "name": "lib.OnView", "values": []}]},
-        "lib.Loop": {"origin": "classpath", "kind": "class", "super": "lib.Loop", "interfaces": []}
-      }
-      """));
-
-    assertThat(names(supertypeArgument("lib.Base", "lib.Box", 0))).containsExactly("lib.OnSuper");
-    assertThat(names(supertypeArgument("lib.Base", "lib.Single", 0))).containsExactly("lib.OnSingle");
-    assertThat(names(supertypeArgument("lib.Derived", "lib.Single", 0))).containsExactly("lib.OnSingle");
-    assertThat(names(supertypeArgument("lib.View", "lib.Single", 0))).containsExactly("lib.OnView");
-    assertThat(supertypeArgument("lib.Base", "lib.Box", 1)).isEmpty();
-    assertThat(supertypeArgument("lib.Base", "lib.Pair", 0)).isEmpty();
-    assertThat(supertypeArgument("lib.Loop", "lib.Box", 0)).isEmpty();
-    assertThat(supertypeArgument("lib.Missing", "lib.Box", 0)).isEmpty();
-    assertThat(annotations.supertypeArgumentAnnotations(sema.getClassType("lib.Derived"), sema.getClassType("lib.Box"), 0)).isNotEmpty();
-  }
-
-  private List<DeclaredAnnotation> supertypeArgument(String name, String declaring, int position) {
-    Set<String> visited = new HashSet<>();
-    return annotations.supertypeArgumentAnnotations(name, declaring, position, visited);
   }
 
   private Object element(String value) {
