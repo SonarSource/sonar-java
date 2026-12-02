@@ -76,13 +76,6 @@ class JTypeTest {
   }
 
   @Test
-  void ground_type_of_a_wildcard_is_its_bound() {
-    assertThat(fixtures.string().groundType()).isSameAs(fixtures.string());
-    assertThat(fixtures.extending(fixtures.string()).groundType()).isSameAs(fixtures.string());
-    assertThat(JType.superWildcard(sema, fixtures.integer()).groundType()).isSameAs(fixtures.integer());
-  }
-
-  @Test
   void wrapper_of_a_class_is_null() {
     assertThat(fixtures.string().primitiveWrapperType()).isNull();
     assertThat(fixtures.primitive("int").primitiveWrapperType()).isEqualTo(fixtures.integer());

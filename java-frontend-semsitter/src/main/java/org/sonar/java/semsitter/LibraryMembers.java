@@ -48,7 +48,6 @@ final class LibraryMembers {
   private static final String THROWS = "throws";
   private static final String VARARGS = "varargs";
   private static final String CONSTANT = "constant";
-  private static final String RET_PARAM = "retParam";
   private final JSema sema;
 
   LibraryMembers(JSema sema) {
@@ -167,21 +166,15 @@ final class LibraryMembers {
       method.varArgs(member.get(VARARGS).getAsBoolean());
       method.varArgsKnown(true);
     }
-    if (member.has(RET_PARAM) && !member.get(RET_PARAM).isJsonNull()) {
-      method.returnTypeParameter(member.get(RET_PARAM).getAsInt());
-    }
     if (member.get("retType") instanceof JsonObject retType) {
       applyDeclaredReturn(method, retType);
     }
-    method.returnsSelf(member.has("retSelf") && member.get("retSelf").getAsBoolean());
     registerAnnotationDefault(id, member);
     sema.symbols.put(id, method);
     return method;
   }
 
   private void applyDeclaredReturn(JMethodSymbol method, JsonObject retType) {
-    method.declaredReturn(retType);
-    // a parameterized return keeps its arguments, so the member's return type is the one a call reports
     if (!method.isStatic() && retType.has("args")) {
       JType plain = sema.factTypes().typeFromFact(retType, Map.of(), true);
       if (!plain.isUnknown() && plain.isParameterized()

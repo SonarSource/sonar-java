@@ -134,7 +134,7 @@ final class MemberFactory {
     if (parsed.params() == null) {
       return createFieldLikeMember(id, parsed, owner);
     }
-    return createMethod(id, parsed, owner, ownerName, member == null);
+    return createMethod(id, parsed, owner, member == null);
   }
 
   private JSymbol createArrayLength(String id) {
@@ -165,7 +165,6 @@ final class MemberFactory {
     if (parsed.name().contains("$lambda$")) {
       JMethodSymbol lambda = new JMethodSymbol(sema, id, parsed.name());
       lambda.owner(owner);
-      lambda.lambda(true);
       sema.symbols.put(id, lambda);
       return lambda;
     }
@@ -193,11 +192,10 @@ final class MemberFactory {
     return field;
   }
 
-  private JSymbol createMethod(String id, MemberId parsed, JTypeSymbol owner, String ownerName, boolean noLibraryMember) {
+  private JSymbol createMethod(String id, MemberId parsed, JTypeSymbol owner, boolean noLibraryMember) {
     JMethodSymbol method = new JMethodSymbol(sema, id, parsed.name());
-    boolean undeclaredOwner = sema.noLibraries && noLibraryMember && !sema.declaresType(ownerName);
-    method.owner(parsed.arityOnly() || undeclaredOwner ? Symbol.TypeSymbol.UNKNOWN_TYPE : owner);
-    method.unknown(parsed.arityOnly() || undeclaredOwner);
+    method.owner(parsed.arityOnly() ? Symbol.TypeSymbol.UNKNOWN_TYPE : owner);
+    method.unknown(parsed.arityOnly());
     fillMethod(method, factOf(id), id);
     if (CONSTRUCTOR_NAME.equals(parsed.name()) && factOf(id) == null && noLibraryMember) {
       // The implicit default constructor has the access of its class.
@@ -350,15 +348,6 @@ final class MemberFactory {
     }
     symbol.memberFacts(members);
     symbol.unknown(false);
-  }
-
-  /** The unknown type a written name stands for when nothing declares it. */
-  JTypeSymbol recoveredType(String name) {
-    JTypeSymbol recovered = sema.typeSymbol(name);
-    if (!recovered.isUnknown() && !sema.declaresType(name)) {
-      recovered.unknown(true);
-    }
-    return recovered;
   }
 
   @Nullable

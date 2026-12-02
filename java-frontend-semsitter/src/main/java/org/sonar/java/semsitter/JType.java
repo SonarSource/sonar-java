@@ -39,9 +39,6 @@ final class JType implements Type.ArrayType {
     NAMED, PRIMITIVE, VOID, NULL, ARRAY, TYPEVAR, UNKNOWN, INTERSECTION, CAPTURE, WILDCARD
   }
 
-  /** Marks a parameterization the compiler builds itself; compared by identity. */
-  private static final List<JType> INFERRED = Collections.unmodifiableList(new ArrayList<>());
-
   private static final Set<String> NUMERIC = Set.of("byte", "char", "short", "int", "long", "float", "double");
 
   final JSema sema;
@@ -55,9 +52,6 @@ final class JType implements Type.ArrayType {
   final List<JType> intersectionBounds;
   @Nullable
   final JType lower;
-  /** The parameterized enclosing type of an inner class of a generic class, which gives the inner class's members the outer type arguments. */
-  @Nullable
-  private JType outer;
 
   private record Parts(@Nullable JType element, @Nullable String typeVarId, List<JType> intersectionBounds, @Nullable JType lower) {
   }
@@ -77,25 +71,8 @@ final class JType implements Type.ArrayType {
     this.lower = parts.lower();
   }
 
-  @Nullable
-  JType outer() {
-    return outer;
-  }
-
-  /** A copy of this class type that is an inner class of the parameterized {@code enclosing} type. */
-  JType withOuter(JType enclosing) {
-    JType copy = new JType(sema, kind, fqn, args, new Parts(element, typeVarId, intersectionBounds, lower));
-    copy.outer = enclosing;
-    return copy;
-  }
-
   static JType named(JSema sema, String fqn, List<JType> args) {
     return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
-  }
-
-  /** A parameterization the compiler builds itself, like the type of a class literal: its arguments are not checked. */
-  static JType inferred(JSema sema, String fqn, List<JType> args) {
-    return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, INFERRED);
   }
 
   static JType primitive(JSema sema, String name) {
@@ -192,14 +169,6 @@ final class JType implements Type.ArrayType {
 
   boolean isWildcard() {
     return kind == Kind.WILDCARD;
-  }
-
-  /** The type a lambda sees for this type argument: the bound a wildcard is written with, or the type itself. */
-  JType groundType() {
-    if (kind != Kind.WILDCARD) {
-      return this;
-    }
-    return lower != null ? lower : element;
   }
 
   static JType intersection(JSema sema, List<JType> bounds) {
@@ -307,7 +276,7 @@ final class JType implements Type.ArrayType {
     if (kind == Kind.NAMED) {
       Symbol.TypeSymbol owner = declaredSymbol();
       // the compiler cannot bind a parameterization with an argument nothing declares
-      return owner.isUnknown() || (intersectionBounds != INFERRED && args.stream().anyMatch(JType::isUnknown));
+      return owner.isUnknown() || args.stream().anyMatch(JType::isUnknown);
     }
     return false;
   }
