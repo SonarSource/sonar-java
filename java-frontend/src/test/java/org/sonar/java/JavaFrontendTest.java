@@ -668,6 +668,19 @@ class JavaFrontendTest {
       .hasMessage("Batch Mode failed, analysis of Java Files stopped.");
   }
 
+  @Test
+  void fail_fast_should_not_retry_a_failed_batch_parse_result() throws IOException {
+    MapSettings settings = new MapSettings().setProperty(SonarComponents.FAIL_ON_EXCEPTION_KEY, true);
+    InputFile file = spy(TestUtils.inputFile("src/test/files/metrics/Classes.java"));
+    IOException failure = new IOException("Cannot read source for AST conversion");
+    doThrow(failure).doCallRealMethod().when(file).contents();
+
+    assertThatThrownBy(() -> scan(settings, SONARQUBE_RUNTIME, List.of(file)))
+      .isInstanceOf(AnalysisException.class)
+      .hasCause(failure);
+    assertThat(logTester.logs(Level.WARN)).noneMatch(message -> message.startsWith("Fallback to file by file analysis"));
+  }
+
   /*@Test
   void test_preview_feature_in_max_supported_version_not_enabled_by_default() throws IOException {
     // When the actual version match the maximum supported version (currently 21), we do not enable the preview features flag
