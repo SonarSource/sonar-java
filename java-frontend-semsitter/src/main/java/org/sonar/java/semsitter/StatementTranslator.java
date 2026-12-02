@@ -28,6 +28,7 @@ import org.sonar.java.model.declaration.VariableTreeImpl;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.java.model.expression.MemberSelectExpressionTreeImpl;
 import org.sonar.java.model.expression.MethodInvocationTreeImpl;
+import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.java.model.statement.AssertStatementTreeImpl;
 import org.sonar.java.model.statement.BlockTreeImpl;
 import org.sonar.java.model.statement.BreakStatementTreeImpl;
@@ -333,6 +334,9 @@ final class StatementTranslator extends TranslatorPart {
       if (!"return".equals(child.text()) && !";".equals(child.text())) {
         expression = expressions().expression(child);
       }
+    }
+    if (expression instanceof NewClassTreeImpl newClass && !state.returnTargets.isEmpty()) {
+      expressions().inferDiamond(newClass, state.returnTargets.peek());
     }
     if (expression != null
       && expression.is(Tree.Kind.LAMBDA_EXPRESSION, Tree.Kind.METHOD_REFERENCE, Tree.Kind.METHOD_INVOCATION)

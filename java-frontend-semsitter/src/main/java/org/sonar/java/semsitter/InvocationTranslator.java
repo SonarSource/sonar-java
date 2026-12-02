@@ -23,20 +23,26 @@ import javax.annotation.Nullable;
 import org.sonar.java.ast.parser.ArgumentListTreeImpl;
 import org.sonar.java.ast.parser.InitializerListTreeImpl;
 import org.sonar.java.model.ArrayDimensionTreeImpl;
+import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.declaration.ClassTreeImpl;
 import org.sonar.java.model.expression.ArrayAccessExpressionTreeImpl;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
+import org.sonar.java.model.expression.LambdaExpressionTreeImpl;
 import org.sonar.java.model.expression.MemberSelectExpressionTreeImpl;
 import org.sonar.java.model.expression.MethodInvocationTreeImpl;
+import org.sonar.java.model.expression.MethodReferenceTreeImpl;
 import org.sonar.java.model.expression.NewArrayTreeImpl;
 import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ArrayDimensionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.ParameterizedTypeTree;
+import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 
 import static org.sonar.java.semsitter.Bindings.argumentTypes;
 import static org.sonar.java.semsitter.Bindings.ascribe;
@@ -90,7 +96,7 @@ final class InvocationTranslator extends TranslatorPart {
     bindLibraryOrOverload(tree, identifier, qualifier, arityOnly ? target : null, arguments, initialTarget);
     refineMethodBinding(identifier, qualifier, receiver, arguments, initialTarget);
     if (identifier.symbol() instanceof JMethodSymbol method) {
-      bindResolvedInvocation(tree, identifier, method, receiver, arguments);
+      bindResolvedInvocation(tree, identifier, method, qualifier, receiver, arguments);
     } else if (tree.methodSymbol().isUnknown()) {
       // An unresolved call keeps its written name, as a recovered binding does.
       JMethodSymbol unresolved = new JMethodSymbol(sema, null, identifier.name());
@@ -151,22 +157,63 @@ final class InvocationTranslator extends TranslatorPart {
   }
 
   /** Binds and types an invocation whose method is resolved. */
-  private void bindResolvedInvocation(MethodInvocationTreeImpl tree, IdentifierTreeImpl identifier, JMethodSymbol method,
+  private void bindResolvedInvocation(MethodInvocationTreeImpl tree, IdentifierTreeImpl identifier, JMethodSymbol method, @Nullable ExpressionTree qualifier,
     Type receiver, List<Type> arguments) {
     List<Type> explicit = tree.typeArguments() == null ? List.of() : tree.typeArguments().stream().map(TypeTree::symbolType).toList();
     List<Type> parameters = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.substitution().invocationParameters(method, receiver, arguments));
     expressions().ascribeArguments(method, parameters, tree.arguments());
-    Type returned = method.returnType().type();
+    List<Type> typed = typedArguments(tree, arguments);
+    Type returned = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationReturn(method, receiver, typed));
+    Type erased = qualifier != null && receiver.isRawType() && isWrittenRaw(qualifier) ? sema.inference().rawReturn(method) : null;
+    if (erased != null) {
+      // a member of a raw type has the erasure of its declared type
+      returned = erased;
+      state.rawResults.add(tree);
+    }
     if ("getClass".equals(method.name()) && arguments.isEmpty() && method.owner().type().is(JAVA_LANG_OBJECT)
       && !receiver.isUnknown() && receiver.erasure() instanceof JType erasedReceiver) {
       // the static type of the call is Class<? extends |T|> where T is the static type of the receiver
       returned = JType.named(sema, "java.lang.Class", List.of(JType.wildcard(sema, erasedReceiver)));
     }
-    JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, returned);
+    List<Type> thrownArguments = withCreatedTypes(tree.arguments(), typed);
+    List<Type> thrown = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationThrown(method, receiver, thrownArguments));
+    JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, returned, thrown);
     bindMethod(tree, view);
     bind(identifier, view);
     ascribe(identifier, returned);
     ascribe(tree, returned);
+  }
+
+  /** The argument types, with nested calls typed by their result. */
+  private static List<Type> typedArguments(MethodInvocationTreeImpl tree, List<Type> arguments) {
+    List<Type> typed = new ArrayList<>(arguments);
+    for (int i = 0; i < typed.size(); i++) {
+      if (tree.arguments().get(i).is(Tree.Kind.METHOD_INVOCATION)) {
+        typed.set(i, tree.arguments().get(i).symbolType());
+      }
+    }
+    return typed;
+  }
+
+  /**
+   * The argument types with each supplier of a created object, {@code Type::new} or {@code () -> new Type(..)},
+   * typed as {@code Supplier<Type>}: the type a generic throws clause is inferred from.
+   */
+  private List<Type> withCreatedTypes(List<ExpressionTree> expressions, List<Type> types) {
+    List<Type> result = new ArrayList<>(types);
+    for (int i = 0; i < result.size(); i++) {
+      Type created = null;
+      ExpressionTree argument = expressions.get(i);
+      if (argument instanceof MethodReferenceTreeImpl reference && "new".equals(reference.method().name()) && reference.expression() instanceof TypeTree qualifier) {
+        created = qualifier.symbolType();
+      } else if (argument instanceof LambdaExpressionTreeImpl lambda && lambda.parameters().isEmpty() && lambda.body() instanceof NewClassTreeImpl creation) {
+        created = creation.symbolType();
+      }
+      if (created != null && !created.isUnknown() && created.isClass()) {
+        result.set(i, JType.named(sema, "java.util.function.Supplier", List.of(sema.asJType(created))));
+      }
+    }
+    return result;
   }
 
   ExpressionTree typeExpression(CstNode node) {
@@ -234,11 +281,23 @@ final class InvocationTranslator extends TranslatorPart {
     return false;
   }
 
+  /** A diamond without a target takes the class arguments its constructor arguments fix. */
+  private void inferDiamondFromArguments(NewClassTreeImpl tree, JMethodSymbol constructor) {
+    if (!(tree.identifier() instanceof JavaTree.ParameterizedTypeTreeImpl generic) || !generic.typeArguments().isEmpty()) {
+      return;
+    }
+    Type inferred = sema.inference().inferDiamondFromArguments(constructor, generic.symbolType(), argumentTypes(tree.arguments()));
+    if (inferred.isParameterized()) {
+      ascribe(generic, inferred);
+    }
+  }
+
   /** A generic constructor is seen with the type arguments its call infers for the parameters. */
   private void viewWithInferredParameters(NewClassTreeImpl tree, IdentifierTreeImpl identifier) {
     if (!(identifier.symbol() instanceof JMethodSymbol constructor) || constructor.isUnknown()) {
       return;
     }
+    inferDiamondFromArguments(tree, constructor);
     List<Type> parameters = sema.substitution().invocationParameters(constructor, tree.identifier().symbolType(), argumentTypes(tree.arguments()));
     if (!parameters.equals(constructor.parameterTypes())) {
       JMethodSymbol view = sema.substitution().invocationView(constructor, tree.identifier().symbolType(), parameters, constructor.returnType().type());
@@ -248,6 +307,25 @@ final class InvocationTranslator extends TranslatorPart {
       }
       bind(identifier, view);
     }
+  }
+
+  /** Whether a receiver is raw because of what is written: a variable declared with a raw type, or the erased result of such a call. */
+  private boolean isWrittenRaw(ExpressionTree qualifier) {
+    if (state.rawResults.contains(qualifier)) {
+      return true;
+    }
+    Symbol symbol = Symbol.UNKNOWN_SYMBOL;
+    if (qualifier instanceof IdentifierTree identifier) {
+      symbol = identifier.symbol();
+    } else if (qualifier instanceof MemberSelectExpressionTree select) {
+      symbol = select.identifier().symbol();
+    }
+    if (!symbol.isVariableSymbol() || !(symbol.declaration() instanceof VariableTree variable)) {
+      return false;
+    }
+    TypeTree declared = variable.type();
+    return declared instanceof MemberSelectExpressionTree
+      || (declared instanceof IdentifierTree variableType && !"var".equals(variableType.name()));
   }
 
   NewArrayTreeImpl arrayCreation(CstNode node) {
