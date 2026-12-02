@@ -60,28 +60,24 @@ class SemaAnnotationsTest {
   }
 
   @Test
-  void parameter_annotations_come_from_the_type_annotation_facts_of_a_member() {
+  void parameter_annotations_come_from_the_parameter_annotations_of_a_member() {
     annotations.registerParameterAnnotations("p.A#m(int)", json("""
-      {"facts": {"props": {"type_annotation_values": [
-        "not json [",
-        "{\\"on\\": \\"param\\"}",
-        "[1, {\\"on\\": \\"type\\", \\"path\\": [], \\"index\\": 0, \\"id\\": \\"lib.Wrong\\"},
-          {\\"on\\": \\"param\\", \\"path\\": [\\"<0>\\"], \\"index\\": 0, \\"id\\": \\"lib.Deep\\"},
-          {\\"on\\": \\"param\\", \\"path\\": 1, \\"index\\": 0, \\"id\\": \\"lib.Odd\\"},
-          {\\"on\\": \\"param\\", \\"path\\": [], \\"id\\": \\"lib.NoIndex\\"},
-          {\\"on\\": \\"param\\", \\"path\\": [], \\"index\\": 0},
-          {\\"on\\": \\"param\\", \\"path\\": [], \\"index\\": 1, \\"id\\": \\"lib.Second\\"}]"
-      ]}}}
+      {"parameterAnnotations": [
+        [],
+        [{"name": "lib.Second", "values": [{"name": "value", "kind": "string", "value": "x"}]}]
+      ]}
       """));
 
-    assertThat(names(sema.declaredMembers.libraryAnnotations.get(SemaFacts.parameterKey("p.A#m(int)", 1)))).containsExactly("lib.Second");
+    List<DeclaredAnnotation> registered = sema.declaredMembers.libraryAnnotations.get(SemaFacts.parameterKey("p.A#m(int)", 1));
+    assertThat(names(registered)).containsExactly("lib.Second");
+    assertThat(registered.get(0).values()).extracting(AnnotationValue::name, AnnotationValue::value).containsExactly(tuple("value", "x"));
     assertThat(sema.declaredMembers.libraryAnnotations).hasSize(1);
   }
 
   @Test
-  void members_without_type_annotation_facts_register_nothing() {
+  void members_without_parameter_annotations_register_nothing() {
     annotations.registerParameterAnnotations("p.A#m()", json("{}"));
-    annotations.registerParameterAnnotations("p.A#m()", json("{\"facts\": {}}"));
+    annotations.registerParameterAnnotations("p.A#m()", json("{\"parameterAnnotations\": \"none\"}"));
 
     assertThat(sema.declaredMembers.libraryAnnotations).isEmpty();
   }
