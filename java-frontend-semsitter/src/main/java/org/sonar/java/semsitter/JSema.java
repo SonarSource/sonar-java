@@ -50,7 +50,7 @@ import static org.sonar.java.semsitter.SemaFacts.typeFact;
  * Semantic model of one translated file. Symbols are created from the SemSitter dump and from the
  * {@code types} response (project graph, classpath declarations including the JDK image, embedded JDK table).
  */
-public final class JSema implements Sema {
+final class JSema implements Sema {
 
   static final String ANNOTATIONS = "annotations";
   static final String EXTENDS = "extends";
@@ -73,7 +73,7 @@ public final class JSema implements Sema {
   final Map<String, List<IdentifierTree>> usages = new HashMap<>();
   private final Set<String> requestedTypes = new HashSet<>();
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
-  boolean typesLoaded;
+  private boolean typesLoaded;
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
   /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
@@ -86,7 +86,7 @@ public final class JSema implements Sema {
   private final MemberLookup lookup = new MemberLookup(this);
   private final FactTypes factTypes = new FactTypes(this);
 
-  public JSema() {
+  JSema() {
     unknownSymbol.unknown(true);
   }
 
@@ -119,7 +119,7 @@ public final class JSema implements Sema {
    * erased name are reused, so a later {@link #ingestTypes} call fills them in instead of
    * creating a second symbol.
    */
-  public void ingestDocument(Document document) {
+  void ingestDocument(Document document) {
     for (FactEntry entry : document.getFactsList()) {
       facts.put(entry.getKey(), entry.getValue());
     }
@@ -153,7 +153,7 @@ public final class JSema implements Sema {
    * Loads the declarations of every type the document references, then keeps {@code loader} to
    * fetch the types reached later, like the return type of a library method.
    */
-  public void loadTypes(Function<Set<String>, JsonObject> loader) {
+  void loadTypes(Function<Set<String>, JsonObject> loader) {
     typeLoader = names -> {
       JsonObject answer = loader.apply(names);
       return answer == null ? new JsonObject() : answer;
@@ -187,7 +187,7 @@ public final class JSema implements Sema {
     }
   }
 
-  public void ingestTypes(JsonObject types) {
+  void ingestTypes(JsonObject types) {
     typesLoaded = true;
     for (Map.Entry<String, JsonElement> entry : types.entrySet()) {
       JsonObject info = entry.getValue().getAsJsonObject();
@@ -208,7 +208,7 @@ public final class JSema implements Sema {
     }
   }
 
-  public Set<String> referencedTypeNames() {
+  Set<String> referencedTypeNames() {
     Set<String> names = new HashSet<>();
     for (String id : facts.keySet()) {
       addTypeName(names, id);
@@ -223,11 +223,11 @@ public final class JSema implements Sema {
     return names;
   }
 
-  public void declare(String id, Tree tree) {
+  void declare(String id, Tree tree) {
     declarations.put(id, tree);
   }
 
-  public void use(String id, IdentifierTree tree) {
+  void use(String id, IdentifierTree tree) {
     usages.computeIfAbsent(id, key -> new ArrayList<>()).add(tree);
   }
 
