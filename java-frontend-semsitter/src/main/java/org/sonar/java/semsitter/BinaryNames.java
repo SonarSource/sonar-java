@@ -40,13 +40,16 @@ final class BinaryNames {
     int hash = id.lastIndexOf('#');
     int open = id.indexOf('(', hash);
     int close = open < 0 ? -1 : id.indexOf(')', open);
-    String rest = close < 0 ? "" : LAMBDA_SEGMENTS.matcher(id.substring(close + 1)).replaceFirst("");
+    String afterMethod = close < 0 ? "" : id.substring(close + 1);
+    var lambdaPrefix = LAMBDA_SEGMENTS.matcher(afterMethod);
+    int lambdaEnd = lambdaPrefix.find() ? lambdaPrefix.end() : 0;
+    String rest = afterMethod.substring(lambdaEnd);
     if (hash < 0 || !rest.startsWith("$") || rest.length() == 1) {
       return id;
     }
     int nested = rest.indexOf('$', 1);
     String name = nested < 0 ? rest.substring(1) : rest.substring(1, nested);
-    String localId = id.substring(0, close + 1) + "$" + name;
+    String localId = id.substring(0, close + 1 + lambdaEnd) + "$" + name;
     String local = binaryById.get(localId);
     if (local == null) {
       String enclosing = binaryName(id.substring(0, hash));
@@ -60,7 +63,7 @@ final class BinaryNames {
     }
     String binary = nested < 0 ? local : (local + rest.substring(nested));
     binaryById.put(id, binary);
-    idByBinary.put(binary, id);
+    idByBinary.putIfAbsent(binary, id);
     return binary;
   }
 

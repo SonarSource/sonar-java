@@ -48,6 +48,22 @@ class JSemaEdgesTest {
   }
 
   @Test
+  void local_classes_in_lambdas_do_not_collide_with_enclosing_method_locals() {
+    BinaryNames names = new BinaryNames();
+
+    String inMethod = names.binaryName("p.C#f()$Local");
+    String inLambda = names.binaryName("p.C#f()$lambda$1:2()$Local");
+    String nestedInLambda = names.binaryName("p.C#f()$lambda$1:2()$Local$Inner");
+
+    assertThat(inMethod).isEqualTo("p.C$1Local");
+    assertThat(inLambda).isEqualTo("p.C$2Local");
+    assertThat(nestedInLambda).isEqualTo("p.C$2Local$Inner");
+    assertThat(names.sourceName("p.C$1Local")).isEqualTo("p.C#f()$Local");
+    assertThat(names.sourceName("p.C$2Local")).isEqualTo("p.C#f()$lambda$1:2()$Local");
+    assertThat(names.sourceName("p.C$2Local$Inner")).isEqualTo("p.C#f()$lambda$1:2()$Local$Inner");
+  }
+
+  @Test
   void class_types_by_special_names() {
     assertThat(sema.getClassType("<nulltype>").isNullType()).isTrue();
     assertThat(sema.getClassType("!Unknown![]").fullyQualifiedName()).endsWith("[]");

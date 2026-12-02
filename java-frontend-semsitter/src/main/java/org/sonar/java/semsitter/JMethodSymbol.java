@@ -33,7 +33,6 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   private static final String DEFAULT = "default";
   private static final String NATIVE = "native";
   private static final String SYNCHRONIZED = "synchronized";
-  private static final String CONSTRUCTOR_NAME = "<init>";
 
   private List<Type> parameterTypes = List.of();
   private TypeSymbol returnTypeSymbol = TypeSymbol.UNKNOWN_TYPE;
@@ -150,14 +149,14 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
       return signature;
     }
     StringBuilder out = new StringBuilder(ownerType.type().fullyQualifiedName()).append('#').append(name()).append('(');
-    if (CONSTRUCTOR_NAME.equals(name()) && ownerType.isEnum()) {
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(name()) && ownerType.isEnum()) {
       out.append("Ljava/lang/String;I");
-    } else if (CONSTRUCTOR_NAME.equals(name()) && !ownerType.isStatic() && ownerType.owner() instanceof TypeSymbol enclosing) {
+    } else if (SemaFacts.CONSTRUCTOR_NAME.equals(name()) && !ownerType.isStatic() && ownerType.owner() instanceof TypeSymbol enclosing) {
       out.append(descriptor(enclosing.type()));
     }
     parameterTypes.forEach(parameter -> out.append(descriptor(parameter)));
     out.append(')');
-    if (CONSTRUCTOR_NAME.equals(name())) {
+    if (SemaFacts.CONSTRUCTOR_NAME.equals(name())) {
       out.append('V');
     } else {
       out.append(descriptor(returnTypeSymbol.type()));

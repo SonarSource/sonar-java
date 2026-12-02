@@ -91,7 +91,7 @@ final class MemberLookup {
     if (found != null) {
       return found;
     }
-    if (info == null || "<init>".equals(parsed.name())) {
+    if (info == null || SemaFacts.CONSTRUCTOR_NAME.equals(parsed.name())) {
       return null;
     }
     for (String parent : parents(info)) {
@@ -168,7 +168,7 @@ final class MemberLookup {
         out.append(current == '$' ? '.' : current);
       }
     }
-    return out.toString().replace("...", "[]").trim();
+    return out.toString().replace("...", SemaFacts.ARRAY_SUFFIX).trim();
   }
 
   enum Match {

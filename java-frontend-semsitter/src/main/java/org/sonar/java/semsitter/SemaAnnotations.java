@@ -70,7 +70,7 @@ final class SemaAnnotations {
       return;
     }
     sema.declaredMembers.libraryAnnotations.put(id, annotations);
-    if (annotations.stream().anyMatch(annotation -> "java.lang.Deprecated".equals(annotation.name()))) {
+    if (annotations.stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
       symbol.deprecated(true);
     }
   }

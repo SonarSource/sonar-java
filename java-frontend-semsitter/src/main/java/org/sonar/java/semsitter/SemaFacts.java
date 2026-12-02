@@ -34,6 +34,14 @@ import org.sonarsource.semsitter.wire.TypeRef;
 /** Stateless readers of the facts and member ids served by SemSitter. */
 final class SemaFacts {
 
+  static final String ARRAY_SUFFIX = "[]";
+  static final String SCOPE_SEPARATOR = "::";
+  static final String CONSTRUCTOR_NAME = "<init>";
+  static final String NULL_TYPE_NAME = "<nulltype>";
+  static final String UNKNOWN_TYPE_NAME = "!Unknown!";
+  static final String OBJECT_TYPE = "java.lang.Object";
+  static final String DEPRECATED_ANNOTATION = "java.lang.Deprecated";
+
   private SemaFacts() {
   }
 
@@ -81,7 +89,12 @@ final class SemaFacts {
   }
 
   static boolean isWellKnown(String fqn) {
-    return "java.lang.Object".equals(fqn) || "java.lang.Cloneable".equals(fqn) || "java.io.Serializable".equals(fqn);
+    return OBJECT_TYPE.equals(fqn) || "java.lang.Cloneable".equals(fqn) || "java.io.Serializable".equals(fqn);
+  }
+
+  /** Whether {@code fqn} is a plain class name rather than a primitive, type parameter, array or synthetic scope name. */
+  static boolean isPlainTypeName(String fqn) {
+    return !JSema.PRIMITIVES.contains(fqn) && fqn.indexOf('<') < 0 && !fqn.endsWith(ARRAY_SUFFIX) && !fqn.contains(SCOPE_SEPARATOR);
   }
 
   /** The graph fact a {@code types} answer gives a project member, in the shape a document gives it. */
