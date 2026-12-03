@@ -3,6 +3,7 @@
     <url>https://develocity.sonar.build</url>
   </server>
   <buildCache>
+    <requireClean>#{env['CI'] == null}</requireClean>
     <local>
       <storeEnabled>#{env['CI'] == null}</storeEnabled>
     </local>

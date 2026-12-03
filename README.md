@@ -78,11 +78,11 @@ Would you like to work on this project full-time? We are hiring! Check out https
 Testing
 -------
 
-To run tests locally follow these instructions.
+To run tests locally, follow these instructions.
 
 ### Java versions
 
-You need `Java 26` to compile and run the Unit Tests of the project and `Java 21` run most Integration Tests (ITs).
+You need `Java 26` to compile and run the Unit Tests of the project and `Java 21` to run most Integration Tests (ITs).
 Note that `Java 21` can be used to build and test all modules except under `java-checks-test-sources` (as they require `Java 26`).
 If you are adding or moving rule test samples, see [java-checks-test-sources/README.md](java-checks-test-sources/README.md)
 for guidance on when samples belong in the dedicated test-source modules instead of `java-checks/src/test/files`.
@@ -94,7 +94,7 @@ To build the plugin and run its unit tests, execute this command from the projec
     mvn clean install
 
 ### Note that
-Running unit tests within the IDE might incur in some issues because of the way the project is built with Maven.
+Running unit tests within the IDE might cause issues because of the way the project is built with Maven.
 If you see something like this:
 	
 	java.lang.SecurityException: class ... signer information does not match signer information of other classes in the same package
