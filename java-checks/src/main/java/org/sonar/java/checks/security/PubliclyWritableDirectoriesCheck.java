@@ -38,7 +38,6 @@ import static org.sonar.java.checks.helpers.ExpressionsHelper.getInvokedSymbol;
 public class PubliclyWritableDirectoriesCheck extends IssuableSubscriptionVisitor {
 
   private static final String STRING_TYPE = "java.lang.String";
-  private static final String JAVA_NIO_FILE_FILES = "java.nio.file.Files";
   private static final String JAVA_NIO_FILE_PATHS = "java.nio.file.Paths";
   private static final String JAVA_NIO_FILE_PATH = "java.nio.file.Path";
   private static final String JAVA_IO_FILE = "java.io.File";
@@ -87,18 +86,6 @@ public class PubliclyWritableDirectoriesCheck extends IssuableSubscriptionVisito
     .ofTypes(JAVA_IO_FILE)
     .names("createTempFile")
     .addParametersMatcher(STRING_TYPE, STRING_TYPE)
-    .build();
-
-  private static final MethodMatchers NIO_TEMP_DIR_MATCHER = MethodMatchers.create()
-    .ofTypes(JAVA_NIO_FILE_FILES)
-    .names("createTempDirectory")
-    .withAnyParameters()
-    .build();
-
-  private static final MethodMatchers NIO_TEMP_FILE_MATCHER = MethodMatchers.create()
-    .ofTypes(JAVA_NIO_FILE_FILES)
-    .names("createTempFile")
-    .withAnyParameters()
     .build();
 
   private static final MethodMatchers MAP_GET = MethodMatchers.create()
@@ -150,9 +137,7 @@ public class PubliclyWritableDirectoriesCheck extends IssuableSubscriptionVisito
   }
 
   private static boolean createdInTempDir(MethodInvocationTree mit) {
-    return TEMP_DIR_MATCHER.matches(mit) ||
-      (NIO_TEMP_DIR_MATCHER.matches(mit) && (mit.arguments().size() == 1)) ||
-      (NIO_TEMP_FILE_MATCHER.matches(mit) && (mit.arguments().size() == 2));
+    return TEMP_DIR_MATCHER.matches(mit);
   }
 
   private static boolean isSensitiveFileName(ExpressionTree expressionTree) {

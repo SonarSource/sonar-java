@@ -45,11 +45,12 @@ public class PubliclyWritableDirectories {
     f5.deleteOnExit();
     // Files library: https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html
 
-    Path p1 = Files.createTempDirectory("prefix"); // Noncompliant {{Make sure publicly writable directories are used safely here.}}
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Path p1 = Files.createTempDirectory("prefix"); // Compliant, NIO default permissions are owner-only
     p1.toFile().deleteOnExit();
-    Path p2 = Files.createTempFile("prefix", "suffix"); // Noncompliant {{Make sure publicly writable directories are used safely here.}}
+    Path p2 = Files.createTempFile("prefix", "suffix"); // Compliant, NIO default permissions are owner-only
     p2.toFile().deleteOnExit();
+    File p3 = Files.createTempFile("prefix", "suffix").toFile(); // Compliant
+    p3.deleteOnExit();
 
     // Reading files
     try {
