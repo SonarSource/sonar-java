@@ -25,6 +25,7 @@ import java.util.Map;
 final class FileImports {
   final Map<String, String> singleImports = new HashMap<>();
   final List<String> onDemandImports = new ArrayList<>();
-  final Map<String, String> staticImports = new HashMap<>();
+  /** Every owner a name is statically imported from, in import order: the names of several owners overload each other. */
+  final Map<String, List<String>> staticImports = new HashMap<>();
   final List<String> staticOnDemandImports = new ArrayList<>();
 }

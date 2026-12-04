@@ -125,6 +125,17 @@ final class MemberLookup {
   /** [declaredMethod] where the arguments at {@code functions} are lambdas or method references, which only a functional interface takes. */
   @Nullable
   Symbol.MethodSymbol declaredMethod(String ownerFqn, String name, List<Type> arguments, Set<Integer> functions) {
+    return declaredMethod(ownerFqn, name, arguments, functions, true);
+  }
+
+  /** The method Java would pick for {@code arguments} among those declared by {@code ownerFqn}, without guessing one that is not applicable. */
+  @Nullable
+  Symbol.MethodSymbol applicableMethod(String ownerFqn, String name, List<Type> arguments) {
+    return declaredMethod(ownerFqn, name, arguments, Set.of(), false);
+  }
+
+  @Nullable
+  private Symbol.MethodSymbol declaredMethod(String ownerFqn, String name, List<Type> arguments, Set<Integer> functions, boolean guessSameArity) {
     if (!sema.declaresType(ownerFqn)) {
       return null;
     }
@@ -139,6 +150,9 @@ final class MemberLookup {
       if (!applicable.isEmpty()) {
         return applicable.stream().filter(method -> applicable.stream().allMatch(other -> OverloadRanking.moreSpecific(method, other))).findFirst().orElse(applicable.get(0));
       }
+    }
+    if (!guessSameArity) {
+      return null;
     }
     List<Symbol.MethodSymbol> sameArity = candidates.stream()
       .filter(method -> method.isVarArgsMethod() ? (arguments.size() >= (method.parameterTypes().size() - 1)) : (method.parameterTypes().size() == arguments.size()))

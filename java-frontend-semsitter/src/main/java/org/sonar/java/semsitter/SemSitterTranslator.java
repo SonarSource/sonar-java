@@ -323,7 +323,11 @@ final class SemSitterTranslator extends TranslatorPart {
       if (staticToken == null) {
         state.imports.singleImports.putIfAbsent(select.identifier().name(), dottedName(name));
       } else {
-        state.imports.staticImports.putIfAbsent(select.identifier().name(), dottedName(select.expression()));
+        List<String> owners = state.imports.staticImports.computeIfAbsent(select.identifier().name(), key -> new ArrayList<>());
+        String owner = dottedName(select.expression());
+        if (!owners.contains(owner)) {
+          owners.add(owner);
+        }
       }
     }
     JavaTree.ImportTreeImpl imported = new JavaTree.ImportTreeImpl(token(required(node, "import")), staticToken, optionalToken(node, MODULE), name, token(required(node, ";")));

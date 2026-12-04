@@ -18,6 +18,7 @@ package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
@@ -113,7 +114,10 @@ final class InvocationTranslator extends TranslatorPart {
       boolean declaredHere = state.types.stream().filter(type -> !type.isUnknown())
         .anyMatch(type -> sema.lookup().declaredMethod(type.type().fullyQualifiedName(), identifier.name(), arguments) != null);
       if (!declaredHere) {
-        Symbol.MethodSymbol imported = sema.lookup().declaredMethod(state.imports.staticImports.get(identifier.name()), identifier.name(), arguments);
+        List<String> owners = state.imports.staticImports.get(identifier.name());
+        Symbol.MethodSymbol imported = owners.stream().map(owner -> sema.lookup().applicableMethod(owner, identifier.name(), arguments))
+          .filter(Objects::nonNull).findFirst()
+          .orElseGet(() -> owners.stream().map(owner -> sema.lookup().declaredMethod(owner, identifier.name(), arguments)).filter(Objects::nonNull).findFirst().orElse(null));
         if (imported != null) {
           rebindMethod(identifier, imported, initialTarget);
         }
