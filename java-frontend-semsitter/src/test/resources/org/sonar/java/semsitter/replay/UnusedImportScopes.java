@@ -10,7 +10,6 @@ import java.lang.annotation.Target;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Comparator;
 import java.util.List;
-import scopes.UnusedImportScopes;
 
 class UnusedImportScopes {
 
@@ -20,10 +19,6 @@ class UnusedImportScopes {
 
   interface Holder<@Marked T> {
     T get();
-  }
-
-  UnusedImportScopes self() {
-    return new UnusedImportScopes();
   }
 
   void order(List<String> list, Comparator<String> comparator) {

@@ -28,6 +28,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
@@ -380,10 +381,11 @@ final class CompilerWarnings extends BaseTreeVisitor {
       // The compiler reports no unused import in a module declaration unit.
       return;
     }
-    if (suppressesUnused(unit) || hasUnresolvedNames(unit)) {
+    if (suppressesUnused(unit)) {
       return;
     }
     Set<String> seen = new HashSet<>();
+    Set<String> declared = declaredTypeNames(unit);
     String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
     loadImportedTypes(unit);
     List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier)).toList();
@@ -394,7 +396,8 @@ final class CompilerWarnings extends BaseTreeVisitor {
       String name = dotted(importTree.qualifiedIdentifier());
       String key = (importTree.isStatic() ? "static " : "") + name;
       boolean duplicate = !seen.add(key);
-      if (isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope))) {
+      boolean ownType = !importTree.isStatic() && importTree.qualifiedIdentifier() instanceof MemberSelectExpressionTree select && declared.contains(select.identifier().name());
+      if (!ownType && isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope))) {
         add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
       }
     }
@@ -404,6 +407,12 @@ final class CompilerWarnings extends BaseTreeVisitor {
   private static boolean suppressesUnused(JavaTree.CompilationUnitTreeImpl unit) {
     return unit.types().stream().filter(ClassTree.class::isInstance).map(ClassTree.class::cast).findFirst()
       .map(first -> first.modifiers().annotations().stream().anyMatch(CompilerWarnings::suppressesUnused)).orElse(false);
+  }
+
+  /** The compiler never reports a single-type import of a type the unit itself declares. */
+  private static Set<String> declaredTypeNames(JavaTree.CompilationUnitTreeImpl unit) {
+    return unit.types().stream().filter(ClassTree.class::isInstance).map(ClassTree.class::cast)
+      .map(type -> type.simpleName() == null ? "" : type.simpleName().name()).collect(Collectors.toSet());
   }
 
   private static boolean suppressesUnused(AnnotationTree annotation) {
