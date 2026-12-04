@@ -29,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CancellationException;
@@ -47,9 +48,10 @@ import org.sonarsource.semsitter.wire.Document;
 
 /**
  * The {@link JParser} backed by a SemSitter server. One server serves one call of {@link #parse}: it is started on the
- * common directory of the files, scans them all, and answers one document per file, which the {@link DocumentTranslator}
- * turns into the tree the checks run on. This frontend never hands files to another one: a server that cannot start
- * fails the analysis, and a file the translator does not support yet is reported as a parse error.
+ * common directory of the files and of the {@link SemSitterFullSources full sources}, builds its graph from them all, and
+ * answers one document per analyzed file, which the {@link DocumentTranslator} turns into the tree the checks run on. Without
+ * full sources, the graph is built from the analyzed files only. This frontend never hands files to another one: a server
+ * that cannot start fails the analysis, and a file the translator does not support yet is reported as a parse error.
  */
 public final class SemSitterParser implements JParser {
 
@@ -69,18 +71,30 @@ public final class SemSitterParser implements JParser {
   private final Launcher launcher;
   private final DocumentTranslator translator;
   private final Path javaHome;
+  private final List<String> fullSources;
 
   public SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentTranslator translator) {
-    this(mode, javaVersion, classpath, launcher, translator, Path.of(System.getProperty("java.home")));
+    this(mode, javaVersion, classpath, launcher, translator, List.of());
+  }
+
+  public SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentTranslator translator,
+    List<String> fullSources) {
+    this(mode, javaVersion, classpath, launcher, translator, Path.of(System.getProperty("java.home")), fullSources);
   }
 
   SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentTranslator translator, Path javaHome) {
+    this(mode, javaVersion, classpath, launcher, translator, javaHome, List.of());
+  }
+
+  SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentTranslator translator, Path javaHome,
+    List<String> fullSources) {
     this.mode = mode;
     this.javaVersion = javaVersion;
     this.classpath = classpath;
     this.launcher = launcher;
     this.translator = translator;
     this.javaHome = javaHome;
+    this.fullSources = fullSources;
   }
 
   @Override
@@ -90,10 +104,12 @@ public final class SemSitterParser implements JParser {
     if (files.isEmpty()) {
       return;
     }
-    Path root = ProjectRoot.commonAncestor(files.stream().map(InputFile::path).toList())
+    Set<Path> graphFiles = new LinkedHashSet<>(files.stream().map(file -> file.path().toAbsolutePath().normalize()).toList());
+    graphFiles.addAll(SemSitterFullSources.javaFiles(fullSources, SemSitterFullSources.moduleBaseDirectory(files.getFirst())));
+    Path root = ProjectRoot.commonAncestor(graphFiles)
       .orElseThrow(() -> new IllegalStateException("The files share no directory to start the SemSitter server on."));
     files.sort(Comparator.comparing(file -> ProjectRoot.relative(root, file.path())));
-    scan(open(root, files), files, isCanceled, analysisProgress, action);
+    scan(open(root, graphFiles), files, isCanceled, analysisProgress, action);
   }
 
   private void scan(Session session, List<InputFile> files, BooleanSupplier isCanceled, AnalysisProgress analysisProgress,
@@ -135,12 +151,12 @@ public final class SemSitterParser implements JParser {
     }
   }
 
-  private Session open(Path root, List<InputFile> files) {
+  private Session open(Path root, Set<Path> graphFiles) {
     SemSitterApi api = null;
     try {
       api = launcher.start(root);
       api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome));
-      api.fullGen(files.stream().map(file -> ProjectRoot.relative(root, file.path())).toList());
+      api.fullGen(graphFiles.stream().map(file -> ProjectRoot.relative(root, file)).sorted().toList());
       return new Session(api, root, javaVersion.isNotSet() ? Integer.MAX_VALUE : javaVersion.asInt(), classpath.isEmpty(), translator);
     } catch (IOException | RuntimeException e) {
       if (api != null) {
