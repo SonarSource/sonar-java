@@ -18,10 +18,16 @@ package org.sonar.java.semsitter;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.sonar.java.model.declaration.MethodTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.semantic.SymbolMetadata;
+import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -46,6 +52,7 @@ class OverriddenMethodsTest {
         "typeParameters": 0, "typeVars": [],
         "typeAnnotations": [
           {"on": "interface", "index": 0, "path": ["<0>"], "name": "lib.NonNull", "values": []},
+          {"on": "interface", "index": 0, "path": ["<1>"], "name": "lib.Valid", "values": []},
           {"on": "interface", "index": 0, "path": ["<1>"], "name": "javax.annotation.Nullable", "values": []}
         ],
         "members": [
@@ -104,6 +111,50 @@ class OverriddenMethodsTest {
   }
 
   @Test
+  void the_annotated_type_argument_of_the_supertype_is_the_result_annotation_of_the_overridden_method() {
+    Symbol.MethodSymbol library = method("lib.Converter", "convert");
+    Symbol.MethodSymbol overridden = method("lib.Impl", "convert").overriddenSymbols().get(0);
+
+    SymbolMetadata metadata = overridden.metadata();
+    assertThat(metadata.isAnnotatedWith("lib.Valid")).isTrue();
+    assertThat(metadata.isAnnotatedWith("javax.annotation.Nullable")).isTrue();
+    assertThat(metadata.isAnnotatedWith("lib.NonNull")).isFalse();
+    assertThat(metadata.valuesForAnnotation("javax.annotation.Nullable")).isEmpty();
+    assertThat(metadata.valuesForAnnotation("lib.NonNull")).isNull();
+    assertThat(metadata.symbolAnnotations()).hasSize(2);
+    assertThat(metadata.findAnnotationTree(metadata.annotations().get(0))).isNull();
+    assertThat(metadata.parametersMetadata()).isEmpty();
+    assertThat(metadata.nullabilityData().type()).isEqualTo(SymbolMetadata.NullabilityType.WEAK_NULLABLE);
+    assertThat(metadata.nullabilityData().level()).isEqualTo(SymbolMetadata.NullabilityLevel.METHOD);
+    assertThat(metadata.nullabilityData(SymbolMetadata.NullabilityTarget.METHOD).type()).isEqualTo(SymbolMetadata.NullabilityType.WEAK_NULLABLE);
+    assertThat(overridden.name()).isEqualTo("convert");
+    assertThat(overridden).isEqualTo(library).isEqualTo(overridden);
+  }
+
+  @Test
+  void the_overriding_method_inherits_the_nullability_of_the_written_type_argument() {
+    SymbolMetadata.NullabilityData nullability = method("lib.Impl", "convert").metadata().nullabilityData();
+
+    assertThat(nullability.type()).isEqualTo(SymbolMetadata.NullabilityType.WEAK_NULLABLE);
+    assertThat(nullability.level()).isEqualTo(SymbolMetadata.NullabilityLevel.METHOD);
+  }
+
+  @Test
+  void a_type_argument_annotation_is_found_through_a_supertype() {
+    List<Symbol.MethodSymbol> overridden = method("lib.Sub", "convert", "java.lang.String").overriddenSymbols();
+
+    assertThat(overridden).extracting(method -> method.owner().name()).containsExactly("Impl", "Converter");
+    assertThat(overridden.get(0).metadata().annotations()).isEmpty();
+    assertThat(overridden.get(1).metadata().isAnnotatedWith("lib.Valid")).isTrue();
+    assertThat(overridden.get(1).metadata().isAnnotatedWith("javax.annotation.Nullable")).isTrue();
+    Symbol.MethodSymbol declared = method("lib.Converter", "convert");
+    Symbol.MethodSymbol implOverridden = method("lib.Impl", "convert", "java.lang.String").overriddenSymbols().get(0);
+    assertThat(overridden.get(1)).isEqualTo(declared);
+    assertThat(declared).isEqualTo(overridden.get(1));
+    assertThat(overridden.get(1)).isEqualTo(implOverridden);
+  }
+
+  @Test
   void a_method_without_a_type_variable_result_keeps_its_own_metadata() {
     List<Symbol.MethodSymbol> overridden = method("lib.Impl", "reset").overriddenSymbols();
 
@@ -143,6 +194,129 @@ class OverriddenMethodsTest {
     JMethodSymbol view = declared.withSignature(List.of(sema.getClassType("java.lang.Integer")), sema.getClassType("java.lang.Boolean"));
 
     assertThat(view.overriddenSymbols()).containsExactlyElementsOf(declared.overriddenSymbols());
+  }
+
+  @Test
+  void a_method_type_parameter_shadowing_a_class_type_parameter_does_not_take_its_annotation(@TempDir Path baseDir) throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) Replays.parseWithEcj(baseDir, "Shadow", """
+      @java.lang.annotation.Target(java.lang.annotation.ElementType.TYPE_USE)
+      @interface Nullable {}
+      interface Base<T> {
+        <T> T shadowed();
+        T inherited();
+      }
+      class Sub implements Base<@Nullable String> {
+        public <T> T shadowed() { return null; }
+        public String inherited() { return null; }
+      }
+      """).get();
+    JSema local = new JSema();
+    JsonObject types = JsonParser.parseString("""
+      {
+        "Base": {"origin": "project", "kind": "interface", "modifiers": ["public"], "typeParameters": 1, "typeVars": ["T"], "interfaces": [], "members": []},
+        "Sub": {"origin": "project", "kind": "class", "modifiers": ["public"], "super": "java.lang.Object", "interfaces": ["Base"], "typeParameters": 0, "typeVars": [], "members": []},
+        "java.lang.Object": {"origin": "classpath", "kind": "class", "modifiers": ["public"], "interfaces": [], "members": []},
+        "java.lang.String": {"origin": "classpath", "kind": "class", "modifiers": ["public"], "super": "java.lang.Object", "interfaces": [], "members": []}
+      }
+      """).getAsJsonObject();
+    local.loadTypes(names -> types);
+    ClassTree baseTree = (ClassTree) unit.types().get(1);
+    ClassTree subTree = (ClassTree) unit.types().get(2);
+    MethodTreeImpl baseShadowedTree = (MethodTreeImpl) baseTree.members().get(0);
+    MethodTreeImpl baseInheritedTree = (MethodTreeImpl) baseTree.members().get(1);
+    JTypeSymbol base = local.typeSymbol("Base");
+    local.declare("Base", baseTree);
+    JMethodSymbol baseShadowed = new JMethodSymbol(local, "Base#shadowed()", "shadowed");
+    baseShadowed.owner(base);
+    local.declare("Base#shadowed()", baseShadowedTree);
+    baseShadowedTree.setSymbol(baseShadowed);
+    JMethodSymbol baseInherited = new JMethodSymbol(local, "Base#inherited()", "inherited");
+    baseInherited.owner(base);
+    local.declare("Base#inherited()", baseInheritedTree);
+    baseInheritedTree.setSymbol(baseInherited);
+    JTypeSymbol sub = local.typeSymbol("Sub");
+    local.declare("Sub", subTree);
+    JMethodSymbol subShadowed = new JMethodSymbol(local, "Sub#shadowed()", "shadowed");
+    subShadowed.owner(sub);
+    JMethodSymbol subInherited = new JMethodSymbol(local, "Sub#inherited()", "inherited");
+    subInherited.owner(sub);
+
+    assertThat(subShadowed.overriddenSymbols()).singleElement()
+      .satisfies(method -> assertThat(method.metadata().annotations()).isEmpty());
+    assertThat(subInherited.overriddenSymbols()).singleElement()
+      .satisfies(method -> assertThat(method.metadata().isAnnotatedWith("Nullable")).isTrue());
+  }
+
+  @Test
+  void an_annotated_type_argument_preserves_the_overridden_methods_own_annotations_and_nullability() {
+    JSema local = new JSema();
+    JsonObject types = JsonParser.parseString("""
+      {
+        "lib.Producer": {
+          "origin": "classpath", "kind": "interface", "modifiers": ["public"], "interfaces": [],
+          "typeParameters": 1, "typeVars": ["T"],
+          "annotations": [{"name": "org.jspecify.annotations.NullMarked", "values": []}],
+          "members": [
+            {"k": "m", "name": "produce", "desc": "()Ljava/lang/Object;", "vis": "public", "abstract": true, "static": false,
+             "retParam": 0, "retType": {"id": "T", "kind": "typevar"}, "throws": [],
+             "annotations": [{"name": "java.lang.Deprecated", "values": []}]},
+            {"k": "m", "name": "nullable", "desc": "()Ljava/lang/Object;", "vis": "public", "abstract": true, "static": false,
+             "retParam": 0, "retType": {"id": "T", "kind": "typevar"}, "throws": [],
+             "annotations": [{"name": "javax.annotation.CheckForNull", "values": []}]}
+          ]
+        },
+        "lib.StringProducer": {
+          "origin": "classpath", "kind": "class", "modifiers": ["public"], "super": "java.lang.Object",
+          "interfaces": ["lib.Producer"],
+          "interfaceTypes": [{"id": "lib.Producer", "args": [{"id": "java.lang.String", "args": []}]}],
+          "typeParameters": 0, "typeVars": [],
+          "typeAnnotations": [{"on": "interface", "index": 0, "path": ["<0>"], "name": "lib.Valid", "values": []}],
+          "members": [
+            {"k": "m", "name": "produce", "desc": "()Ljava/lang/String;", "vis": "public", "static": false, "throws": []}
+          ]
+        },
+        "lib.NonNullProducer": {
+          "origin": "classpath", "kind": "class", "modifiers": ["public"], "super": "java.lang.Object",
+          "interfaces": ["lib.Producer"],
+          "interfaceTypes": [{"id": "lib.Producer", "args": [{"id": "java.lang.String", "args": []}]}],
+          "typeParameters": 0, "typeVars": [],
+          "typeAnnotations": [{"on": "interface", "index": 0, "path": ["<0>"], "name": "javax.annotation.Nonnull", "values": []}],
+          "members": [
+            {"k": "m", "name": "nullable", "desc": "()Ljava/lang/String;", "vis": "public", "static": false, "throws": []}
+          ]
+        },
+        "java.lang.Object": {"origin": "classpath", "kind": "class", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+        "java.lang.String": {"origin": "classpath", "kind": "class", "modifiers": ["public", "final"], "super": "java.lang.Object", "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+        "java.lang.Deprecated": {"origin": "classpath", "kind": "annotation", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+        "javax.annotation.CheckForNull": {"origin": "classpath", "kind": "annotation", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+        "javax.annotation.Nonnull": {"origin": "classpath", "kind": "annotation", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+        "lib.Valid": {"origin": "classpath", "kind": "annotation", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+        "org.jspecify.annotations.NullMarked": {"origin": "classpath", "kind": "annotation", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []}
+      }
+      """).getAsJsonObject();
+    local.loadTypes(names -> new JsonObject());
+    local.ingestTypes(types);
+
+    Symbol.MethodSymbol produce = local.getClassType("lib.StringProducer").symbol().lookupSymbols("produce").stream()
+      .map(Symbol.MethodSymbol.class::cast)
+      .findFirst()
+      .orElseThrow();
+    SymbolMetadata overridden = produce.overriddenSymbols().get(0).metadata();
+
+    assertThat(overridden.isAnnotatedWith("java.lang.Deprecated")).isTrue();
+    assertThat(overridden.isAnnotatedWith("lib.Valid")).isTrue();
+    assertThat(overridden.nullabilityData().type()).isEqualTo(SymbolMetadata.NullabilityType.NON_NULL);
+    assertThat(overridden.nullabilityData().level()).isEqualTo(SymbolMetadata.NullabilityLevel.CLASS);
+
+    Symbol.MethodSymbol nullable = local.getClassType("lib.NonNullProducer").symbol().lookupSymbols("nullable").stream()
+      .map(Symbol.MethodSymbol.class::cast)
+      .findFirst()
+      .orElseThrow();
+    SymbolMetadata nullableOverridden = nullable.overriddenSymbols().get(0).metadata();
+
+    assertThat(nullableOverridden.nullabilityData().type()).isEqualTo(SymbolMetadata.NullabilityType.STRONG_NULLABLE);
+    assertThat(nullableOverridden.nullabilityData().level()).isEqualTo(SymbolMetadata.NullabilityLevel.METHOD);
+    assertThat(nullable.metadata().nullabilityData().type()).isEqualTo(SymbolMetadata.NullabilityType.STRONG_NULLABLE);
   }
 
   private Symbol.MethodSymbol method(String type, String name, String... parameters) {
