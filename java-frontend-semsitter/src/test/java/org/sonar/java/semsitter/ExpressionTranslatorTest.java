@@ -20,6 +20,7 @@ import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.AnnotationTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
@@ -27,6 +28,7 @@ import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.NewArrayTree;
+import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeCastTree;
 import org.sonar.plugins.java.api.tree.UnaryExpressionTree;
@@ -125,6 +127,20 @@ class ExpressionTranslatorTest {
     assertThat(values.subList(4, 6)).extracting(value -> ExpressionTranslator.fitsIn(value, shortType)).containsExactly(true, false);
     assertThat(values.subList(6, 8)).extracting(value -> ExpressionTranslator.fitsIn(value, charType)).containsExactly(true, false);
     assertThat(ExpressionTranslator.fitsIn(values.get(8), byteType)).isFalse();
+  }
+
+  @Test
+  void a_wildcard_target_does_not_overwrite_a_diamond_inferred_from_arguments() {
+    CompilationUnitTree unit = translate("Generics");
+    NewClassTreeImpl copied = (NewClassTreeImpl) all(unit, NewClassTree.class).stream()
+      .filter(creation -> creation.firstToken().range().start().line() == 49)
+      .findFirst().orElseThrow();
+    JType before = (JType) copied.symbolType();
+    JType wildcardTarget = JType.named(before.sema, "java.util.List", List.of(JType.wildcard(before.sema, (JType) before.sema.getClassType("java.lang.Object"))));
+
+    new TranslationState(before.sema).parts.expressions.inferDiamond(copied, wildcardTarget);
+
+    assertThat(copied.symbolType()).isEqualTo(before);
   }
 
 }

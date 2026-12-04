@@ -69,9 +69,7 @@ final class JSema implements Sema {
   final Map<String, JTypeSymbol> typesByName = new HashMap<>();
   final Map<String, Tree> declarations = new HashMap<>();
   final Map<String, List<IdentifierTree>> usages = new HashMap<>();
-  private final Set<JProblem> undefinedTypes = new HashSet<>();
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
-  private boolean typesLoaded;
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
   /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
@@ -86,15 +84,19 @@ final class JSema implements Sema {
     private final Map<String, JType> rawTypes = new HashMap<>();
     private final BinaryNames binaryNames = new BinaryNames();
     private final Set<String> requestedTypes = new HashSet<>();
+    private final Set<JProblem> undefinedTypes = new HashSet<>();
     private final Map<SubtypeKey, Boolean> subtypeCache = new HashMap<>();
     private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
     private int typeRevision;
     private boolean noLibraries;
+    private boolean typesLoaded;
   }
 
   private final Caches caches = new Caches();
   private final SemaAnnotations annotationFacts = new SemaAnnotations(this);
   private final Substitution substitution = new Substitution(this);
+  private final Inference inference = new Inference(this);
+  private final FunctionalInference functionalInference = new FunctionalInference(this);
   private final LibraryMembers libraryMembers = new LibraryMembers(this);
   private final MemberFactory memberFactory = new MemberFactory(this);
   private final MemberLookup lookup = new MemberLookup(this);
@@ -110,6 +112,14 @@ final class JSema implements Sema {
 
   Substitution substitution() {
     return substitution;
+  }
+
+  Inference inference() {
+    return inference;
+  }
+
+  FunctionalInference functionalInference() {
+    return functionalInference;
   }
 
   LibraryMembers libraryMembers() {
@@ -220,7 +230,7 @@ final class JSema implements Sema {
   }
 
   void ingestTypes(JsonObject types) {
-    typesLoaded = true;
+    caches.typesLoaded = true;
     boolean changed = false;
     for (Map.Entry<String, JsonElement> entry : types.entrySet()) {
       JsonObject info = entry.getValue().getAsJsonObject();
@@ -293,7 +303,7 @@ final class JSema implements Sema {
   }
 
   Set<JProblem> undefinedTypes() {
-    return undefinedTypes;
+    return caches.undefinedTypes;
   }
 
   @Override
@@ -353,7 +363,7 @@ final class JSema implements Sema {
     created.type(rawNamed(fqn));
     typesByName.put(fqn, created);
     symbols.putIfAbsent(fqn, created);
-    if (typesLoaded && caches.requestedTypes.add(fqn)) {
+    if (caches.typesLoaded && caches.requestedTypes.add(fqn)) {
       JsonObject loaded = typeLoader.apply(Set.of(fqn));
       if (loaded == null) {
         return created;
@@ -363,9 +373,9 @@ final class JSema implements Sema {
         return created;
       }
     }
-    if (typesLoaded && !isWellKnown(fqn)) {
+    if (caches.typesLoaded && !isWellKnown(fqn)) {
       created.unknown(true);
-      undefinedTypes.add(JProblem.undefinedType(fqn));
+      caches.undefinedTypes.add(JProblem.undefinedType(fqn));
     }
     return created;
   }
@@ -385,7 +395,7 @@ final class JSema implements Sema {
   /** Whether the project, the classpath or the JDK declares the type {@code fqn}. */
   boolean declaresType(String name) {
     String fqn = sourceName(name);
-    if (!typeInfos.containsKey(fqn) && typesLoaded && caches.requestedTypes.add(fqn)) {
+    if (!typeInfos.containsKey(fqn) && caches.typesLoaded && caches.requestedTypes.add(fqn)) {
       ingestTypes(typeLoader.apply(Set.of(fqn)));
     }
     return typeInfos.containsKey(fqn);
@@ -425,7 +435,7 @@ final class JSema implements Sema {
     for (String fqn : missing) {
       if (!typeInfos.containsKey(fqn)) {
         typesByName.get(fqn).unknown(true);
-        undefinedTypes.add(JProblem.undefinedType(fqn));
+        caches.undefinedTypes.add(JProblem.undefinedType(fqn));
       }
     }
   }

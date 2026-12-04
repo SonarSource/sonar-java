@@ -68,7 +68,7 @@ final class LambdaTranslator extends TranslatorPart {
     }
     List<Type> substituted = sema.substitution().invocationParameters(functional, target, List.of());
     List<Type> types = lambdaParameterTypes(lambda, functional, substituted);
-    JMethodSymbol shared = sema.substitution().invocationView(functional, target, types, functional.returnType().type());
+    JMethodSymbol shared = sema.substitution().invocationView(functional, target, types, sema.inference().invocationReturn(functional, target, List.of()));
     var arrow = lambda.arrowToken().range().start();
     JMethodSymbol view = shared.lambdaView(functional.id + "$lambda$" + arrow.line() + ":" + arrow.column() + "()");
     lambda.setSymbol(view);

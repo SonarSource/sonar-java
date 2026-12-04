@@ -87,6 +87,17 @@ final class Substitution {
     return type.substitute(substitution);
   }
 
+  /** The supertype of {@code receiver} that declares {@code method}, with the receiver's type arguments applied. */
+  @Nullable
+  Type declaringType(JMethodSymbol method, Type receiver) {
+    Type owner = method.owner().type();
+    if (owner == null || owner.isUnknown()) {
+      return receiver;
+    }
+    Type found = asSuperType(receiver, owner.erasure().fullyQualifiedName(), new HashSet<>());
+    return found == null ? receiver : found;
+  }
+
   /** The method as seen from {@code receiver}, so its owner keeps that parameterization. */
   JMethodSymbol invocationView(JMethodSymbol method, @Nullable Type receiver, List<Type> parameters, Type returned) {
     return invocationView(method, receiver, parameters, returned, null);
@@ -99,8 +110,11 @@ final class Substitution {
     if (thrown != null) {
       view.thrownTypes(thrown);
     }
+    if (!view.isParametrizedMethod() && sema.inference().declaresTypeVariables(method, substituted)) {
+      view.parametrized(true);
+    }
     if (receiver != null && !method.isStatic() && method.owner().type() != null) {
-      Type declaring = asSuperType(receiver, method.owner().type().erasure().fullyQualifiedName(), new HashSet<>());
+      Type declaring = asSuperType(sema.inference().captureWildcards(receiver), method.owner().type().erasure().fullyQualifiedName(), new HashSet<>());
       if (declaring != null && declaring.isParameterized()) {
         view.owner(declaring.symbol());
       }
@@ -148,6 +162,9 @@ final class Substitution {
     JsonObject info = sema.typeInfos.get(sema.sourceName(ownerFqn));
     List<String> names = info == null ? List.of() : strings(info, TYPE_VARS);
     Map<String, Type> substitution = new HashMap<>();
+    if (receiver instanceof JType inner && inner.outer() != null && inner.erasure().fullyQualifiedName().equals(ownerFqn)) {
+      substitution.putAll(enclosingSubstitution(inner.outer()));
+    }
     Type declaring = names.isEmpty() ? null : asSuperType(receiver, ownerFqn, new HashSet<>());
     if (declaring != null && declaring.isParameterized()) {
       List<Type> arguments = declaring.typeArguments();
@@ -156,6 +173,17 @@ final class Substitution {
       }
     }
     return substitution;
+  }
+
+  @Nullable
+  JsonObject declaredReturn(JMethodSymbol method) {
+    if (method.declaredReturnLoaded()) {
+      return method.declaredReturn();
+    }
+    JsonObject member = lookupGenericMember(method);
+    JsonObject retType = member != null && member.get("retType") instanceof JsonObject fact ? fact : null;
+    method.declaredReturn(retType);
+    return retType;
   }
 
   /** The instantiation of {@code targetFqn} reached from {@code from}, which is itself or one of its supertypes. */
@@ -198,6 +226,10 @@ final class Substitution {
       method.declaredParameters(cached);
     }
     return cached;
+  }
+
+  List<Type> explicitTypeArguments() {
+    return explicitTypeArguments;
   }
 
   /** Runs {@code action} with the type arguments an invocation spells out, which fix the type variables of its method. */
@@ -357,5 +389,15 @@ final class Substitution {
       }
     }
     return true;
+  }
+
+  private Map<String, Type> enclosingSubstitution(JType enclosing) {
+    JsonObject info = sema.typeInfos.get(sema.sourceName(enclosing.erasure().fullyQualifiedName()));
+    List<String> names = info == null ? List.of() : strings(info, TYPE_VARS);
+    Map<String, Type> substitution = new HashMap<>();
+    for (int i = 0; i < names.size() && i < enclosing.args.size(); i++) {
+      substitution.put(names.get(i), enclosing.args.get(i));
+    }
+    return substitution;
   }
 }
