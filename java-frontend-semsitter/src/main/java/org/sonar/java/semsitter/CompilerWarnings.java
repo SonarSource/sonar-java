@@ -56,6 +56,7 @@ import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TryStatementTree;
+import org.sonar.plugins.java.api.tree.TypeParameterTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.UnionTypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
@@ -152,6 +153,12 @@ final class CompilerWarnings extends BaseTreeVisitor {
     scan(tree.expression());
     scan(tree.typeArguments());
     scan(tree.method().annotations());
+  }
+
+  @Override
+  public void visitTypeParameter(TypeParameterTree tree) {
+    scan(tree.identifier().annotations());
+    super.visitTypeParameter(tree);
   }
 
   @Override
