@@ -34,6 +34,7 @@ import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.plugins.java.api.diagnostics.ProblemKind;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.AnnotationTree;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
@@ -44,10 +45,12 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.ImportClauseTree;
 import org.sonar.plugins.java.api.tree.ImportTree;
+import org.sonar.plugins.java.api.tree.LiteralTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.ModuleDeclarationTree;
+import org.sonar.plugins.java.api.tree.NewArrayTree;
 import org.sonar.plugins.java.api.tree.PackageDeclarationTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
@@ -367,6 +370,9 @@ final class CompilerWarnings extends BaseTreeVisitor {
       // The compiler reports no unused import in a module declaration unit.
       return;
     }
+    if (suppressesUnused(unit)) {
+      return;
+    }
     Set<String> seen = new HashSet<>();
     String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
     loadImportedTypes(unit);
@@ -382,6 +388,25 @@ final class CompilerWarnings extends BaseTreeVisitor {
         add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
       }
     }
+  }
+
+  /** The compiler honours a suppression of unused code on the first type declaration of the unit for its imports too. */
+  private static boolean suppressesUnused(JavaTree.CompilationUnitTreeImpl unit) {
+    return unit.types().stream().filter(ClassTree.class::isInstance).map(ClassTree.class::cast).findFirst()
+      .map(first -> first.modifiers().annotations().stream().anyMatch(CompilerWarnings::suppressesUnused)).orElse(false);
+  }
+
+  private static boolean suppressesUnused(AnnotationTree annotation) {
+    String name = dotted(annotation.annotationType());
+    if (!"SuppressWarnings".equals(name) && !"java.lang.SuppressWarnings".equals(name)) {
+      return false;
+    }
+    return annotation.arguments().stream().anyMatch(argument -> {
+      ExpressionTree value = argument instanceof AssignmentExpressionTree assignment ? assignment.expression() : (ExpressionTree) argument;
+      List<? extends Tree> literals = value instanceof NewArrayTree array ? array.initializers() : List.of(value);
+      return literals.stream().anyMatch(literal -> literal instanceof LiteralTree string && string.is(Tree.Kind.STRING_LITERAL)
+        && Set.of("\"unused\"", "\"all\"").contains(string.value()));
+    });
   }
 
   /** Loads the imported types first, so that an on-demand import of their package is known to exist. */
