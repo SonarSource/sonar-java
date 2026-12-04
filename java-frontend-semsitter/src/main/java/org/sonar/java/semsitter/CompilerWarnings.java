@@ -505,7 +505,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
     if (!importTree.isStatic()) {
       return denotesType(symbol, dotted, identifier);
     }
-    return isMemberOf(symbol, qualifier.replace('$', '.')) || (symbol.isTypeSymbol() && dottedType(symbol).equals(dotted));
+    return isMemberOf(symbol, qualifier.replace('$', '.')) || denotesType(symbol, dotted, identifier);
   }
 
   /** A static import also brings in the members the named type inherits. */
