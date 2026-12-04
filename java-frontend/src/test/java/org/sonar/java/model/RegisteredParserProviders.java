@@ -20,6 +20,8 @@ import java.io.File;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
+import org.sonar.api.SonarEdition;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.AnalysisProgress;
@@ -28,7 +30,8 @@ import org.sonar.plugins.java.api.JavaVersion;
 /**
  * Parser providers registered through {@code META-INF/services} for the tests of {@link JParserProviders}. A provider is
  * driven by the configuration: {@code <name>.enabled} turns it on and {@code <name>.fail} set to {@code configure},
- * {@code enabled} or {@code create} makes that step throw.
+ * {@code enabled} or {@code create} makes that step throw. {@code <name>.enabledOnCloud} turns it on only when the analysis
+ * is told that it runs on SonarQube Cloud.
  */
 public final class RegisteredParserProviders {
 
@@ -68,6 +71,12 @@ public final class RegisteredParserProviders {
       enabled = configuration.getBoolean(name + ".enabled").orElse(false);
       failure = configuration.get(name + ".fail").orElse("");
       failAt("configure");
+    }
+
+    @Override
+    public void configure(Configuration configuration, SonarRuntime runtime) {
+      configure(configuration);
+      enabled |= configuration.getBoolean(name + ".enabledOnCloud").orElse(false) && runtime.getEdition() == SonarEdition.SONARCLOUD;
     }
 
     @Override

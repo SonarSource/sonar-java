@@ -16,13 +16,19 @@
  */
 package org.sonar.java.semsitter;
 
+import com.sonarsource.scanner.engine.sensor.test.fixtures.TestSonarRuntime;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.UnaryOperator;
 import org.junit.jupiter.api.Test;
+import org.sonar.api.SonarEdition;
+import org.sonar.api.SonarQubeSide;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.config.Configuration;
+import org.sonar.api.utils.Version;
 import org.sonar.java.model.JParser;
 import org.sonar.java.model.JavaVersionImpl;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
@@ -164,9 +170,101 @@ class SemSitterParserProviderTest {
     assertThat(parser).isInstanceOf(SemSitterParser.class);
   }
 
+  @Test
+  void bundled_server_turns_the_frontend_on_even_without_the_flag() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.of(Path.of("bundled")));
+
+    provider.configure(settings(Map.of()), runtime(SonarEdition.SONARCLOUD));
+
+    assertThat(provider.isEnabled()).isTrue();
+  }
+
+  @Test
+  void bundled_server_ignores_the_flag_turned_off() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.of(Path.of("bundled")));
+
+    provider.configure(settings(Map.of(ENABLED, "false")), runtime(SonarEdition.SONARCLOUD));
+
+    assertThat(provider.isEnabled()).isTrue();
+  }
+
+  @Test
+  void full_sources_are_accepted_where_the_bundled_server_turns_the_frontend_on() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.of(Path.of("bundled")));
+
+    provider.configure(settings(Map.of(FULL_SOURCES, "src/main/java")), runtime(SonarEdition.SONARCLOUD));
+
+    assertThat(provider.isEnabled()).isTrue();
+  }
+
+  @Test
+  void full_sources_fail_when_the_runtime_has_no_bundled_server_and_the_flag_is_off() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.empty());
+    Configuration configuration = settings(Map.of(FULL_SOURCES, "src/main/java"));
+    SonarRuntime runtime = runtime(SonarEdition.COMMUNITY);
+
+    assertThatThrownBy(() -> provider.configure(configuration, runtime)).isInstanceOf(IllegalStateException.class).hasMessageContaining(FULL_SOURCES);
+  }
+
+  @Test
+  void configured_executable_wins_over_the_bundled_server() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.of(Path.of("bundled")));
+    provider.configure(settings(Map.of(EXECUTABLE, "/bin/semsitter", ENABLED, "true")), runtime(SonarEdition.SONARCLOUD));
+
+    assertThat(provider.isEnabled()).isTrue();
+    provider.configure(settings(Map.of(EXECUTABLE, "/bin/semsitter", ENABLED, "false")), runtime(SonarEdition.SONARCLOUD));
+    assertThat(provider.isEnabled()).isFalse();
+  }
+
+  @Test
+  void no_bundled_server_and_no_flag_keeps_the_default_frontend() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.empty());
+
+    provider.configure(settings(Map.of()), runtime(SonarEdition.COMMUNITY));
+
+    assertThat(provider.isEnabled()).isFalse();
+  }
+
+  @Test
+  void no_bundled_server_and_flag_on_fails() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.empty());
+    Configuration configuration = settings(Map.of(ENABLED, "true"));
+    SonarRuntime runtime = runtime(SonarEdition.COMMUNITY);
+
+    assertThatThrownBy(() -> provider.configure(configuration, runtime)).isInstanceOf(IllegalStateException.class);
+  }
+
+  @Test
+  void a_runtime_that_cannot_extract_the_bundled_server_fails_the_analysis() {
+    SemSitterParserProvider provider = new SemSitterParserProvider(key -> null, translator, runtime -> {
+      throw new IllegalStateException("no server for this host");
+    });
+    Configuration configuration = settings(Map.of());
+    SonarRuntime runtime = runtime(SonarEdition.SONARCLOUD);
+
+    assertThatThrownBy(() -> provider.configure(configuration, runtime)).hasMessage("no server for this host");
+  }
+
+  @Test
+  void bundled_server_is_not_asked_without_a_runtime() {
+    SemSitterParserProvider provider = provider(Map.of(), Optional.of(Path.of("bundled")));
+
+    provider.configure(settings(Map.of()));
+
+    assertThat(provider.isEnabled()).isFalse();
+  }
+
   private SemSitterParserProvider provider(Map<String, String> environment) {
+    return provider(environment, Optional.empty());
+  }
+
+  private SemSitterParserProvider provider(Map<String, String> environment, Optional<Path> bundled) {
     UnaryOperator<String> lookup = environment::get;
-    return new SemSitterParserProvider(lookup, translator);
+    return new SemSitterParserProvider(lookup, translator, runtime -> bundled);
+  }
+
+  private static SonarRuntime runtime(SonarEdition edition) {
+    return TestSonarRuntime.forSonarQube(Version.create(10, 0), SonarQubeSide.SCANNER, edition);
   }
 
   private static Configuration settings(Map<String, String> properties) {
