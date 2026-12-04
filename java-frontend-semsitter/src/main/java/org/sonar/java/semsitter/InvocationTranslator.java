@@ -162,7 +162,7 @@ final class InvocationTranslator extends TranslatorPart {
     List<Type> explicit = tree.typeArguments() == null ? List.of() : tree.typeArguments().stream().map(TypeTree::symbolType).toList();
     List<Type> parameters = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.substitution().invocationParameters(method, receiver, arguments));
     expressions().ascribeArguments(method, parameters, tree.arguments());
-    List<Type> typed = typedArguments(tree, arguments);
+    List<Type> typed = typedArguments(tree, arguments, parameters);
     Type returned = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationReturn(method, receiver, typed));
     Type erased = qualifier != null && receiver.isRawType() && isWrittenRaw(qualifier) ? sema.inference().rawReturn(method) : null;
     if (erased != null) {
@@ -184,12 +184,23 @@ final class InvocationTranslator extends TranslatorPart {
     ascribe(tree, returned);
   }
 
-  /** The argument types, with nested calls typed by their result. */
-  private static List<Type> typedArguments(MethodInvocationTreeImpl tree, List<Type> arguments) {
+  /** The argument types, with nested calls, method references and expression lambdas typed by their result. */
+  private List<Type> typedArguments(MethodInvocationTreeImpl tree, List<Type> arguments, List<Type> parameters) {
     List<Type> typed = new ArrayList<>(arguments);
     for (int i = 0; i < typed.size(); i++) {
       if (tree.arguments().get(i).is(Tree.Kind.METHOD_INVOCATION)) {
         typed.set(i, tree.arguments().get(i).symbolType());
+      } else if (tree.arguments().get(i) instanceof MethodReferenceTreeImpl reference && i < parameters.size()
+        && lambdas().referenceResult(reference, parameters.get(i)) instanceof Type produced) {
+        Type function = sema.functionalInference().functionProducing(parameters.get(i), produced);
+        if (function != null) {
+          typed.set(i, function);
+        }
+      } else if (tree.arguments().get(i) instanceof LambdaExpressionTreeImpl lambda && lambda.body() instanceof ExpressionTree value && i < parameters.size()) {
+        Type function = sema.functionalInference().functionProducing(parameters.get(i), value.symbolType());
+        if (function != null) {
+          typed.set(i, function);
+        }
       }
     }
     return typed;

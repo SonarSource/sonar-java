@@ -155,12 +155,21 @@ final class ExpressionTranslator extends TranslatorPart {
     if (expression instanceof MethodInvocationTreeImpl call
       && call.methodSymbol() instanceof JMethodSymbol generic
       && !generic.isUnknown()
-      && !call.symbolType().isParameterized()) {
-      Type inferred = sema.inference().targetedReturn(generic, call.symbolType(), target);
+      && (!call.symbolType().isParameterized() || capturesAnArgument(call.symbolType()))) {
+      Type current = capturesAnArgument(call.symbolType()) ? JType.unknown(sema) : call.symbolType();
+      Type inferred = sema.inference().targetedReturn(generic, current, target);
       if (inferred != null) {
         retargetInvocation(call, generic, inferred);
+        List<Type> parameters = sema.functionalInference().targetedParameters(generic, target);
+        if (parameters != null && parameters.size() == generic.parameterTypes().size()) {
+          ascribeArguments(generic, parameters, call.arguments());
+        }
       }
     }
+  }
+
+  private static boolean capturesAnArgument(Type type) {
+    return type.typeArguments().stream().anyMatch(argument -> argument instanceof JType captured && captured.isCapture());
   }
 
   private void ascribeCollectorCall(ExpressionTree expression, Type target) {

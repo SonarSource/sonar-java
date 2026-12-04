@@ -270,6 +270,18 @@ final class Substitution {
     return position < 0 || position >= declaring.typeArguments().size() ? null : declaring.typeArguments().get(position);
   }
 
+  /** The position, among the type variables of {@code declaring}, of the one the library {@code method} returns. */
+  @Nullable
+  Integer returnedClassVariable(JMethodSymbol method, Type declaring) {
+    JsonObject returned = declaredReturn(method);
+    if (returned == null || !"typevar".equals(text(returned, "kind"))) {
+      return null;
+    }
+    JsonObject info = sema.typeInfos.get(sema.sourceName(declaring.erasure().fullyQualifiedName()));
+    int position = info == null ? -1 : strings(info, TYPE_VARS).indexOf(text(returned, "id"));
+    return position < 0 ? null : position;
+  }
+
   List<String> parameterVariables(JMethodSymbol method) {
     List<String> cached = method.parameterVariables();
     if (cached == null) {
