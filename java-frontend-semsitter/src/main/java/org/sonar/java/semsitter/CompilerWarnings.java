@@ -209,12 +209,15 @@ final class CompilerWarnings extends BaseTreeVisitor {
 
   /** Flow analysis is not done for a unit that has unresolved names. */
   private void reportUnreachableCatches(JavaTree.CompilationUnitTreeImpl unit) {
-    String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
-    boolean unresolved = identifiers.stream().anyMatch(identifier -> identifier.symbol().isUnknown() && !isUnnamed(identifier))
-      || unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage));
-    if (!unresolved) {
+    if (!hasUnresolvedNames(unit)) {
       tries.forEach(this::reportUnreachableCatches);
     }
+  }
+
+  private boolean hasUnresolvedNames(JavaTree.CompilationUnitTreeImpl unit) {
+    String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
+    return identifiers.stream().anyMatch(identifier -> identifier.symbol().isUnknown() && !isUnnamed(identifier))
+      || unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage));
   }
 
   private static boolean isUnnamed(IdentifierTree identifier) {
@@ -370,7 +373,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
       // The compiler reports no unused import in a module declaration unit.
       return;
     }
-    if (suppressesUnused(unit)) {
+    if (suppressesUnused(unit) || hasUnresolvedNames(unit)) {
       return;
     }
     Set<String> seen = new HashSet<>();
