@@ -394,7 +394,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
       String name = dotted(importTree.qualifiedIdentifier());
       String key = (importTree.isStatic() ? "static " : "") + name;
       boolean duplicate = !seen.add(key);
-      if (isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope))) {
+      if (isResolvable(importTree, name, currentPackage) && (duplicate || (name.endsWith(".*") && isOwnPackage(importTree, name, currentPackage)) || !isUsed(importTree, name, outOfScope))) {
         add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
       }
     }
