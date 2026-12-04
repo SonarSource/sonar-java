@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.stream.StreamSupport;
@@ -186,6 +187,7 @@ public abstract class JDTParser implements JParser {
 
       ExecutionTimeReport executionTimeReport = new ExecutionTimeReport();
       ProgressMonitor monitor = new ProgressMonitor(isCanceled, analysisProgress);
+      AtomicReference<AnalysisException> callbackAbort = new AtomicReference<>();
       PerformanceMeasure.Duration batchPerformance = PerformanceMeasure.start("ParseAsBatch");
       try {
         ASTParser astParser = jdtAstParser();
@@ -203,7 +205,12 @@ public abstract class JDTParser implements JParser {
             }
             convertDuration.stop();
             PerformanceMeasure.Duration analyzeDuration = PerformanceMeasure.start("Analyze");
-            action.accept(inputFile, result);
+            try {
+              action.accept(inputFile, result);
+            } catch (AnalysisException e) {
+              callbackAbort.set(e);
+              throw e;
+            }
 
             notYetAnalyzedFiles.remove(inputFile);
             executionTimeReport.end();
@@ -214,9 +221,14 @@ public abstract class JDTParser implements JParser {
           String message = String.format("%d/%d files were not analyzed by the batch mode", notYetAnalyzedFiles.size(), sourceFilePaths.size());
           throw new AnalysisException(message);
         }
-      } catch (OperationCanceledException e) {
-        throw e;
       } catch (RuntimeException e) {
+        AnalysisException abort = callbackAbort.get();
+        if (abort != null) {
+          throw abort;
+        }
+        if (e instanceof OperationCanceledException) {
+          throw e;
+        }
         LOG.warn("Unexpected {}: {}", e.getClass().getSimpleName(), e.getMessage());
         if (!notYetAnalyzedFiles.isEmpty()) {
           fallbackToFileByFileMode(notYetAnalyzedFiles.stream().toList(), isCanceled, analysisProgress, action);
