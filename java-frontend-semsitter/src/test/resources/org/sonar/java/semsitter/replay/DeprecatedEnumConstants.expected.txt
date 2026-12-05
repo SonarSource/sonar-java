@@ -1,0 +1,82 @@
+COMPILATION_UNIT @1:1
+ENUM @1:1 class .DeprecatedEnumConstants [t final package enum] : DeprecatedEnumConstants super java.lang.Enum<DeprecatedEnumConstants> interfaces []
+  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [final, package, enum] members [<init>, CURRENT, DEFAULT, OLD, isOld, valueOf, values] lookupToString 0 outermost DeprecatedEnumConstants annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.lang.Comparable] superTypes [java.io.Serializable, java.lang.Comparable<DeprecatedEnumConstants>, java.lang.Enum<DeprecatedEnumConstants>, java.lang.Object, java.lang.constant.Constable] numerical false wrapper false raw false declaring DeprecatedEnumConstants
+MODIFIERS
+TOKEN @1:1
+IDENTIFIER @1:6 id DeprecatedEnumConstants .DeprecatedEnumConstants [t final package enum] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @1:6
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @1:30
+ENUM_CONSTANT @2:3 var DeprecatedEnumConstants.OLD [v static final public enum deprecated] : DeprecatedEnumConstants @java.lang.Deprecated
+  details declared true usages 2 metadata [java.lang.Deprecated()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Deprecated tree false values 0 annotated true] typeArguments [] enclosing DeprecatedEnumConstants flags [static, final, public, deprecated, enum] local false parameter false effectivelyFinal true constant null
+MODIFIERS @2:3
+ANNOTATION @2:3 : java.lang.Deprecated
+TOKEN @2:3
+IDENTIFIER @2:4 id Deprecated java.lang.Deprecated [t public interface] : java.lang.Deprecated @java.lang.annotation.Documented,java.lang.annotation.Retention,java.lang.annotation.Target : java.lang.Deprecated
+TOKEN @2:4
+ARGUMENTS
+NEW_CLASS @3:3 new DeprecatedEnumConstants.<init> [m private] : ? () returns void throws [] sig DeprecatedEnumConstants#<init>(Ljava/lang/String;I)V : ?
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+IDENTIFIER @3:3 id OLD DeprecatedEnumConstants.<init> [m private] : ? () returns void throws [] sig DeprecatedEnumConstants#<init>(Ljava/lang/String;I)V : DeprecatedEnumConstants
+TOKEN @3:3
+ARGUMENTS
+TOKEN @3:6
+ENUM_CONSTANT @4:3 var DeprecatedEnumConstants.CURRENT [v static final public enum] : DeprecatedEnumConstants
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [static, final, public, enum] local false parameter false effectivelyFinal true constant null
+MODIFIERS
+NEW_CLASS @4:3 new DeprecatedEnumConstants.<init> [m private] : ? () returns void throws [] sig DeprecatedEnumConstants#<init>(Ljava/lang/String;I)V : ?
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+IDENTIFIER @4:3 id CURRENT DeprecatedEnumConstants.<init> [m private] : ? () returns void throws [] sig DeprecatedEnumConstants#<init>(Ljava/lang/String;I)V : DeprecatedEnumConstants
+TOKEN @4:3
+ARGUMENTS
+TOKEN @4:10
+VARIABLE @6:3 var DeprecatedEnumConstants.DEFAULT [v static final package] : DeprecatedEnumConstants
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [static, final, package] local false parameter false effectivelyFinal true constant null
+MODIFIERS @6:3
+TOKEN @6:3
+TOKEN @6:10
+IDENTIFIER @6:16 id DeprecatedEnumConstants .DeprecatedEnumConstants [t final package enum] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @6:16
+IDENTIFIER @6:40 id DEFAULT DeprecatedEnumConstants.DEFAULT [v static final package] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @6:40
+TOKEN @6:48
+IDENTIFIER @6:50 id OLD DeprecatedEnumConstants.OLD [v static final public enum deprecated] : DeprecatedEnumConstants @java.lang.Deprecated : DeprecatedEnumConstants
+TOKEN @6:50
+TOKEN @6:53
+METHOD @8:3 method DeprecatedEnumConstants.isOld [m package] : ? (DeprecatedEnumConstants) returns boolean throws [] sig DeprecatedEnumConstants#isOld(LDeprecatedEnumConstants;)Z overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [other] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @8:3 : boolean
+TOKEN @8:3
+IDENTIFIER @8:11 id isOld DeprecatedEnumConstants.isOld [m package] : ? (DeprecatedEnumConstants) returns boolean throws [] sig DeprecatedEnumConstants#isOld(LDeprecatedEnumConstants;)Z : boolean
+TOKEN @8:11
+TOKEN @8:16
+VARIABLE @8:17 var isOld.other [v package] : DeprecatedEnumConstants
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedEnumConstants flags [package] local true parameter true effectivelyFinal true constant null owner isOld DeprecatedEnumConstants#isOld(LDeprecatedEnumConstants;)Z [package] returns boolean parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DeprecatedEnumConstants type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
+MODIFIERS
+IDENTIFIER @8:17 id DeprecatedEnumConstants .DeprecatedEnumConstants [t final package enum] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @8:17
+IDENTIFIER @8:41 id other isOld.other [v package] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @8:41
+TOKEN @8:46
+BLOCK @8:48
+TOKEN @8:48
+RETURN_STATEMENT @9:5
+TOKEN @9:5
+EQUAL_TO @9:12 : boolean
+IDENTIFIER @9:12 id other isOld.other [v package] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @9:12
+TOKEN @9:18
+MEMBER_SELECT @9:21 : DeprecatedEnumConstants
+IDENTIFIER @9:21 id DeprecatedEnumConstants .DeprecatedEnumConstants [t final package enum] : DeprecatedEnumConstants : DeprecatedEnumConstants
+TOKEN @9:21
+TOKEN @9:44
+IDENTIFIER @9:45 id OLD DeprecatedEnumConstants.OLD [v static final public enum deprecated] : DeprecatedEnumConstants @java.lang.Deprecated : DeprecatedEnumConstants
+TOKEN @9:45
+TOKEN @9:48
+TOKEN @10:3
+TOKEN @11:1
+TOKEN @12:1

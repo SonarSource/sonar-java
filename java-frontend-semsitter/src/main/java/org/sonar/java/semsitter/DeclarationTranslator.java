@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import javax.annotation.Nullable;
+import org.sonar.java.ast.parser.QualifiedIdentifierListTreeImpl;
 import org.sonar.java.ast.parser.ArgumentListTreeImpl;
 import org.sonar.java.ast.parser.FormalParametersListTreeImpl;
 import org.sonar.java.ast.parser.TypeParameterListTreeImpl;
@@ -83,12 +84,16 @@ final class DeclarationTranslator extends TranslatorPart {
     Tree.Kind kind = declarationKind(node);
     CstNode body = requiredField(node, "body", null);
     CstNode name = requiredField(node, "name", null);
-    state.types.push(sema.resolveTypeSymbol(name.decl()));
-    // translated before the members so that the bounds of the type parameters are known inside the bodies
+    Symbol.TypeSymbol declaredSymbol = sema.resolveTypeSymbol(name.decl());
+    state.types.push(declaredSymbol);
+    // translated before the members so that the bounds of the type parameters and the supertypes are known inside the bodies
     CstNode typeParameters = field(node, "type_parameters");
     TypeParameterListTreeImpl typeParameterList = typeParameters == null ? null : typeTrees().typeParameters(typeParameters);
     List<Tree> members;
+    Hierarchy hierarchy;
     try {
+      hierarchy = hierarchy(node);
+      bindSupertypes(declaredSymbol, hierarchy.superType(), hierarchy.interfaceTypes(), kind);
       members = membersOf(body);
     } finally {
       state.types.pop();
@@ -114,9 +119,9 @@ final class DeclarationTranslator extends TranslatorPart {
         state.scopes.removeFirst();
       }
     }
-    completeHierarchy(tree, node);
+    completeHierarchy(tree, node, hierarchy);
     bindDeclaration(tree, name, identifier);
-    bindSupertypes(tree, kind);
+    bindRecordComponents(tree, kind);
     return tree;
   }
 
@@ -140,17 +145,25 @@ final class DeclarationTranslator extends TranslatorPart {
     };
   }
 
-  private void completeHierarchy(ClassTreeImpl tree, CstNode node) {
+  private record Hierarchy(@Nullable CstNode superclass, @Nullable TypeTree superType, @Nullable CstNode interfaces, @Nullable QualifiedIdentifierListTreeImpl interfaceTypes) {
+  }
+
+  private Hierarchy hierarchy(CstNode node) {
     CstNode superclass = childKind(node, "superclass");
-    if (superclass != null) {
-      tree.completeSuperclass(token(required(superclass, "extends")), typeTrees().type(firstType(superclass)));
-    }
     CstNode interfaces = childKind(node, "super_interfaces");
     if (interfaces == null) {
       interfaces = childKind(node, "extends_interfaces");
     }
-    if (interfaces != null) {
-      tree.completeInterfaces(firstKeyword(interfaces), typeTrees().separatedTypes(interfaces));
+    return new Hierarchy(superclass, superclass == null ? null : typeTrees().type(firstType(superclass)), interfaces,
+      interfaces == null ? null : typeTrees().separatedTypes(interfaces));
+  }
+
+  private void completeHierarchy(ClassTreeImpl tree, CstNode node, Hierarchy hierarchy) {
+    if (hierarchy.superclass() != null) {
+      tree.completeSuperclass(token(required(hierarchy.superclass(), "extends")), hierarchy.superType());
+    }
+    if (hierarchy.interfaces() != null) {
+      tree.completeInterfaces(firstKeyword(hierarchy.interfaces()), hierarchy.interfaceTypes());
     }
     CstNode permits = childKind(node, "permits");
     if (permits != null) {
@@ -158,7 +171,7 @@ final class DeclarationTranslator extends TranslatorPart {
     }
   }
 
-  private static void bindSupertypes(ClassTreeImpl tree, Tree.Kind kind) {
+  private static void bindRecordComponents(ClassTreeImpl tree, Tree.Kind kind) {
     if (kind == Tree.Kind.RECORD && tree.symbol() instanceof JTypeSymbol recordSymbol) {
       // the components of a record belong to the record, not to its canonical constructor
       tree.recordComponents().stream()
@@ -167,17 +180,19 @@ final class DeclarationTranslator extends TranslatorPart {
         .map(JVariableSymbol.class::cast)
         .forEach(component -> component.owner(recordSymbol));
     }
-    if (tree.symbol() instanceof JTypeSymbol declared) {
-      if (tree.superClass() != null
-        && tree.superClass().symbolType().symbol() instanceof JTypeSymbol parent && parent.id != null && !parent.isUnknown() && !parent.equals(declared)) {
+  }
+
+  private static void bindSupertypes(Symbol.TypeSymbol symbol, @Nullable TypeTree superType, @Nullable QualifiedIdentifierListTreeImpl interfaces, Tree.Kind kind) {
+    if (symbol instanceof JTypeSymbol declared) {
+      if (superType != null
+        && superType.symbolType().symbol() instanceof JTypeSymbol parent && parent.id != null && !parent.isUnknown() && !parent.equals(declared)) {
         declared.superName(parent.id);
       } else if (kind == Tree.Kind.RECORD) {
         declared.superName("java.lang.Record");
       } else if (kind == Tree.Kind.ENUM) {
         declared.superName("java.lang.Enum");
       }
-      declared.declaredSupertypes(tree.superClass() == null ? null : tree.superClass().symbolType(),
-        tree.superInterfaces().stream().map(TypeTree::symbolType).toList());
+      declared.declaredSupertypes(superType == null ? null : superType.symbolType(), (interfaces == null ? List.<TypeTree>of() : interfaces).stream().map(TypeTree::symbolType).toList());
     }
   }
 

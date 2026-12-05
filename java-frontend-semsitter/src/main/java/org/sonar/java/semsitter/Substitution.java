@@ -439,11 +439,30 @@ final class Substitution {
     }
     for (int i = 0; i < to.typeArguments().size(); i++) {
       Type written = to.typeArguments().get(i);
-      if (!(written instanceof JType type && type.isWildcard()) && !written.equals(aligned.typeArguments().get(i))) {
+      Type argument = aligned.typeArguments().get(i);
+      boolean contained = written instanceof JType type && type.isWildcard() ? wildcardContains(type, argument) : written.equals(argument);
+      if (!contained) {
         return false;
       }
     }
     return true;
+  }
+
+  /** Whether {@code argument} lies within the bounds the wildcard {@code written} states. */
+  private static boolean wildcardContains(JType written, Type argument) {
+    if (argument.isUnknown() || written.element == null || written.element.isUnknown()) {
+      return true;
+    }
+    JType lowerBound = written.lower;
+    if (lowerBound != null) {
+      Type ground = argument instanceof JType other && (other.isWildcard() || other.isCapture()) ? other.lower : argument;
+      return ground != null && (lowerBound.isUnknown() || lowerBound.isSubtypeOf(ground));
+    }
+    if (written.element.is("java.lang.Object")) {
+      return true;
+    }
+    Type ground = argument instanceof JType other && (other.isWildcard() || other.isCapture()) ? (other.lower != null ? null : other.element) : argument;
+    return ground != null && ground.isSubtypeOf(written.element);
   }
 
   private boolean preservesVariableArguments(JType from, Type to, Set<String> visitedVars) {

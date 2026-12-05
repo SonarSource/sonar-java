@@ -1,0 +1,346 @@
+COMPILATION_UNIT @1:1
+PACKAGE @1:1
+TOKEN @1:1
+IDENTIFIER @1:9 id scopes .scopes [p package] : ? : ?
+TOKEN @1:9
+TOKEN @1:15
+IMPORT @3:1
+TOKEN @3:1
+TOKEN @3:8
+MEMBER_SELECT @3:15 : ?
+MEMBER_SELECT @3:15 : ?
+MEMBER_SELECT @3:15 : ?
+IDENTIFIER @3:15 id java unknown : ?
+TOKEN @3:15
+TOKEN @3:19
+IDENTIFIER @3:20 id util unknown : ?
+TOKEN @3:20
+TOKEN @3:24
+IDENTIFIER @3:25 id AbstractMap unknown : ?
+TOKEN @3:25
+TOKEN @3:36
+IDENTIFIER @3:37 id SimpleEntry unknown : ?
+TOKEN @3:37
+TOKEN @3:48
+IMPORT @4:1
+TOKEN @4:1
+TOKEN @4:8
+MEMBER_SELECT @4:15 : ?
+MEMBER_SELECT @4:15 : ?
+MEMBER_SELECT @4:15 : ?
+IDENTIFIER @4:15 id java unknown : ?
+TOKEN @4:15
+TOKEN @4:19
+IDENTIFIER @4:20 id util unknown : ?
+TOKEN @4:20
+TOKEN @4:24
+IDENTIFIER @4:25 id Arrays unknown : ?
+TOKEN @4:25
+TOKEN @4:31
+IDENTIFIER @4:32 id sort unknown : ?
+TOKEN @4:32
+TOKEN @4:36
+IMPORT @5:1
+TOKEN @5:1
+TOKEN @5:8
+MEMBER_SELECT @5:15 : ?
+MEMBER_SELECT @5:15 : ?
+MEMBER_SELECT @5:15 : ?
+IDENTIFIER @5:15 id java unknown : ?
+TOKEN @5:15
+TOKEN @5:19
+IDENTIFIER @5:20 id util unknown : ?
+TOKEN @5:20
+TOKEN @5:24
+IDENTIFIER @5:25 id Collections unknown : ?
+TOKEN @5:25
+TOKEN @5:36
+IDENTIFIER @5:37 id sort unknown : ?
+TOKEN @5:37
+TOKEN @5:41
+IMPORT @6:1
+TOKEN @6:1
+TOKEN @6:8
+MEMBER_SELECT @6:15 : ?
+MEMBER_SELECT @6:15 : ?
+MEMBER_SELECT @6:15 : ?
+IDENTIFIER @6:15 id java unknown : ?
+TOKEN @6:15
+TOKEN @6:19
+IDENTIFIER @6:20 id util unknown : ?
+TOKEN @6:20
+TOKEN @6:24
+IDENTIFIER @6:25 id Map unknown : ?
+TOKEN @6:25
+TOKEN @6:28
+IDENTIFIER @6:29 id entry unknown : ?
+TOKEN @6:29
+TOKEN @6:34
+IMPORT @8:1
+TOKEN @8:1
+MEMBER_SELECT @8:8 : ?
+MEMBER_SELECT @8:8 : ?
+MEMBER_SELECT @8:8 : ?
+IDENTIFIER @8:8 id java unknown : ?
+TOKEN @8:8
+TOKEN @8:12
+IDENTIFIER @8:13 id lang unknown : ?
+TOKEN @8:13
+TOKEN @8:17
+IDENTIFIER @8:18 id annotation unknown : ?
+TOKEN @8:18
+TOKEN @8:28
+IDENTIFIER @8:29 id ElementType unknown : ?
+TOKEN @8:29
+TOKEN @8:40
+IMPORT @9:1
+TOKEN @9:1
+MEMBER_SELECT @9:8 : ?
+MEMBER_SELECT @9:8 : ?
+MEMBER_SELECT @9:8 : ?
+IDENTIFIER @9:8 id java unknown : ?
+TOKEN @9:8
+TOKEN @9:12
+IDENTIFIER @9:13 id lang unknown : ?
+TOKEN @9:13
+TOKEN @9:17
+IDENTIFIER @9:18 id annotation unknown : ?
+TOKEN @9:18
+TOKEN @9:28
+IDENTIFIER @9:29 id Target unknown : ?
+TOKEN @9:29
+TOKEN @9:35
+IMPORT @10:1
+TOKEN @10:1
+MEMBER_SELECT @10:8 : ?
+MEMBER_SELECT @10:8 : ?
+MEMBER_SELECT @10:8 : ?
+IDENTIFIER @10:8 id java unknown : ?
+TOKEN @10:8
+TOKEN @10:12
+IDENTIFIER @10:13 id util unknown : ?
+TOKEN @10:13
+TOKEN @10:17
+IDENTIFIER @10:18 id AbstractMap unknown : ?
+TOKEN @10:18
+TOKEN @10:29
+IDENTIFIER @10:30 id SimpleImmutableEntry unknown : ?
+TOKEN @10:30
+TOKEN @10:50
+IMPORT @11:1
+TOKEN @11:1
+MEMBER_SELECT @11:8 : ?
+MEMBER_SELECT @11:8 : ?
+IDENTIFIER @11:8 id java unknown : ?
+TOKEN @11:8
+TOKEN @11:12
+IDENTIFIER @11:13 id util unknown : ?
+TOKEN @11:13
+TOKEN @11:17
+IDENTIFIER @11:18 id Comparator unknown : ?
+TOKEN @11:18
+TOKEN @11:28
+IMPORT @12:1
+TOKEN @12:1
+MEMBER_SELECT @12:8 : ?
+MEMBER_SELECT @12:8 : ?
+IDENTIFIER @12:8 id java unknown : ?
+TOKEN @12:8
+TOKEN @12:12
+IDENTIFIER @12:13 id util unknown : ?
+TOKEN @12:13
+TOKEN @12:17
+IDENTIFIER @12:18 id List unknown : ?
+TOKEN @12:18
+TOKEN @12:22
+CLASS @14:1 class scopes.UnusedImportScopes [t package] : scopes.UnusedImportScopes super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing UnusedImportScopes flags [package] members [<init>, Holder, Marked, more, order, pairs] lookupToString 0 outermost UnusedImportScopes annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring UnusedImportScopes
+MODIFIERS
+TOKEN @14:1
+IDENTIFIER @14:7 id UnusedImportScopes scopes.UnusedImportScopes [t package] : scopes.UnusedImportScopes : scopes.UnusedImportScopes
+TOKEN @14:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @14:26
+ANNOTATION_TYPE @16:3 class UnusedImportScopes.Marked [t static package interface] : scopes.UnusedImportScopes$Marked @java.lang.annotation.Target super java.lang.Object interfaces [java.lang.annotation.Annotation]
+  details declared true usages 1 metadata [java.lang.annotation.Target(value={ElementType.TYPE_PARAMETER})] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [java.lang.annotation.Target tree true values 1 annotated true] typeArguments [] enclosing UnusedImportScopes flags [static, package, interface] members [] lookupToString 0 outermost UnusedImportScopes annotation true subtypeOf [java.lang.Object, java.lang.annotation.Annotation] superTypes [java.lang.Object, java.lang.annotation.Annotation] numerical false wrapper false raw false declaring Marked
+MODIFIERS @16:3
+ANNOTATION @16:3 : java.lang.annotation.Target
+TOKEN @16:3
+IDENTIFIER @16:4 id Target java.lang.annotation.Target [t public interface] : java.lang.annotation.Target @java.lang.annotation.Documented,java.lang.annotation.Retention,java.lang.annotation.Target : java.lang.annotation.Target
+TOKEN @16:4
+ARGUMENTS @16:10
+TOKEN @16:10
+MEMBER_SELECT @16:11 : java.lang.annotation.ElementType
+IDENTIFIER @16:11 id ElementType java.lang.annotation.ElementType [t final public enum] : java.lang.annotation.ElementType : java.lang.annotation.ElementType
+TOKEN @16:11
+TOKEN @16:22
+IDENTIFIER @16:23 id TYPE_PARAMETER ElementType.TYPE_PARAMETER [v static final public enum] : java.lang.annotation.ElementType : java.lang.annotation.ElementType
+TOKEN @16:23
+TOKEN @16:37
+TOKEN @17:3
+TOKEN @17:4
+IDENTIFIER @17:14 id Marked UnusedImportScopes.Marked [t static package interface] : scopes.UnusedImportScopes$Marked @java.lang.annotation.Target : scopes.UnusedImportScopes$Marked
+TOKEN @17:14
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @17:21
+TOKEN @18:3
+INTERFACE @20:3 class UnusedImportScopes.Holder [t static package interface] : scopes.UnusedImportScopes$Holder super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing UnusedImportScopes flags [static, package, interface] members [get] lookupToString 0 outermost UnusedImportScopes annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring Holder
+MODIFIERS
+TOKEN @20:3
+IDENTIFIER @20:13 id Holder UnusedImportScopes.Holder [t static package interface] : scopes.UnusedImportScopes$Holder : scopes.UnusedImportScopes$Holder
+TOKEN @20:13
+TYPE_PARAMETERS @20:19
+TOKEN @20:19
+TYPE_PARAMETER @20:20
+IDENTIFIER @20:20 id T Holder.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+ANNOTATION @20:20 : scopes.UnusedImportScopes$Marked
+TOKEN @20:20
+IDENTIFIER @20:21 id Marked UnusedImportScopes.Marked [t static package interface] : scopes.UnusedImportScopes$Marked @java.lang.annotation.Target : scopes.UnusedImportScopes$Marked
+TOKEN @20:21
+ARGUMENTS
+TOKEN @20:28
+TOKEN @20:29
+LIST
+LIST
+TOKEN @20:31
+METHOD @21:5 method Holder.get [m abstract public] : ? () returns scopes.UnusedImportScopes$Holder::<T> throws [] sig scopes.UnusedImportScopes$Holder#get()Lscopes/UnusedImportScopes$Holder::<T>; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Holder flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @21:5 id T Holder.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @21:5
+IDENTIFIER @21:7 id get Holder.get [m abstract public] : ? () returns scopes.UnusedImportScopes$Holder::<T> throws [] sig scopes.UnusedImportScopes$Holder#get()Lscopes/UnusedImportScopes$Holder::<T>; : scopes.UnusedImportScopes$Holder::<T>
+TOKEN @21:7
+TOKEN @21:10
+TOKEN @21:11
+TOKEN @21:12
+TOKEN @22:3
+METHOD @24:3 method UnusedImportScopes.order [m package] : ? (?,?) returns void throws [] sig scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing UnusedImportScopes flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [list, comparator] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @24:3 : void
+TOKEN @24:3
+IDENTIFIER @24:8 id order UnusedImportScopes.order [m package] : ? (?,?) returns void throws [] sig scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V : void
+TOKEN @24:8
+TOKEN @24:13
+VARIABLE @24:14 var order.list [v package] : java.util.List<java.lang.String>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing UnusedImportScopes flags [package] local true parameter true effectivelyFinal true constant null owner order scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing UnusedImportScopes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @24:14 : java.util.List<java.lang.String>
+IDENTIFIER @24:14 id List java.util.List [t public interface] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @24:14
+TYPE_ARGUMENTS @24:18
+TOKEN @24:18
+IDENTIFIER @24:19 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @24:19
+TOKEN @24:25
+IDENTIFIER @24:27 id list order.list [v package] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @24:27
+TOKEN @24:31
+VARIABLE @24:33 var order.comparator [v package] : java.util.Comparator<java.lang.String>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing UnusedImportScopes flags [package] local true parameter true effectivelyFinal true constant null owner order scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing UnusedImportScopes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @24:33 : java.util.Comparator<java.lang.String>
+IDENTIFIER @24:33 id Comparator java.util.Comparator [t public interface] : java.util.Comparator<java.lang.String> @java.lang.FunctionalInterface : java.util.Comparator<java.lang.String>
+TOKEN @24:33
+TYPE_ARGUMENTS @24:43
+TOKEN @24:43
+IDENTIFIER @24:44 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @24:44
+TOKEN @24:50
+IDENTIFIER @24:52 id comparator order.comparator [v package] : java.util.Comparator<java.lang.String> : java.util.Comparator<java.lang.String>
+TOKEN @24:52
+TOKEN @24:62
+BLOCK @24:64
+TOKEN @24:64
+EXPRESSION_STATEMENT @25:5
+METHOD_INVOCATION @25:5 call Collections.sort [m static public] : ? (java.util.List,java.util.Comparator<java.lang.Object>) returns void throws [] sig java.util.Collections#sort(Ljava/util/List;Ljava/util/Comparator;)V : void
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collections flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [arg0, arg1] parameterMetadata []
+IDENTIFIER @25:5 id sort Collections.sort [m static public] : ? (java.util.List,java.util.Comparator<java.lang.Object>) returns void throws [] sig java.util.Collections#sort(Ljava/util/List;Ljava/util/Comparator;)V : void
+TOKEN @25:5
+ARGUMENTS @25:9
+TOKEN @25:9
+IDENTIFIER @25:10 id list order.list [v package] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @25:10
+TOKEN @25:14
+IDENTIFIER @25:16 id comparator order.comparator [v package] : java.util.Comparator<java.lang.String> : java.util.Comparator<java.lang.String>
+TOKEN @25:16
+TOKEN @25:26
+TOKEN @25:27
+TOKEN @26:3
+METHOD @28:3 method UnusedImportScopes.pairs [m package] : ? () returns java.lang.Object throws [] sig scopes.UnusedImportScopes#pairs()Ljava/lang/Object; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing UnusedImportScopes flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @28:3 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @28:3
+IDENTIFIER @28:10 id pairs UnusedImportScopes.pairs [m package] : ? () returns java.lang.Object throws [] sig scopes.UnusedImportScopes#pairs()Ljava/lang/Object; : java.lang.Object
+TOKEN @28:10
+TOKEN @28:15
+TOKEN @28:16
+BLOCK @28:18
+TOKEN @28:18
+RETURN_STATEMENT @29:5
+TOKEN @29:5
+NEW_CLASS @29:12 new SimpleEntry.<init> [m public] : ? (java.lang.Integer,java.lang.Integer) returns void throws [] sig java.util.AbstractMap$SimpleEntry#<init>(Ljava/lang/Object;Ljava/lang/Object;)V : java.util.AbstractMap$SimpleEntry<java.lang.Integer,java.lang.Integer>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing SimpleEntry flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0, arg1] parameterMetadata []
+TOKEN @29:12
+PARAMETERIZED_TYPE @29:16 : java.util.AbstractMap$SimpleEntry<java.lang.Integer,java.lang.Integer>
+IDENTIFIER @29:16 id SimpleEntry SimpleEntry.<init> [m public] : ? (java.lang.Integer,java.lang.Integer) returns void throws [] sig java.util.AbstractMap$SimpleEntry#<init>(Ljava/lang/Object;Ljava/lang/Object;)V : java.util.AbstractMap$SimpleEntry
+TOKEN @29:16
+TYPE_ARGUMENTS @29:27
+TOKEN @29:27
+TOKEN @29:28
+ARGUMENTS @29:29
+TOKEN @29:29
+INT_LITERAL @29:30 : int = 1
+TOKEN @29:30
+TOKEN @29:31
+INT_LITERAL @29:33 : int = 2
+TOKEN @29:33
+TOKEN @29:34
+TOKEN @29:35
+TOKEN @30:3
+METHOD @32:3 method UnusedImportScopes.more [m package] : ? () returns java.lang.Object throws [] sig scopes.UnusedImportScopes#more()Ljava/lang/Object; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing UnusedImportScopes flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @32:3 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @32:3
+IDENTIFIER @32:10 id more UnusedImportScopes.more [m package] : ? () returns java.lang.Object throws [] sig scopes.UnusedImportScopes#more()Ljava/lang/Object; : java.lang.Object
+TOKEN @32:10
+TOKEN @32:14
+TOKEN @32:15
+BLOCK @32:17
+TOKEN @32:17
+RETURN_STATEMENT @33:5
+TOKEN @33:5
+NEW_CLASS @33:12 new SimpleImmutableEntry.<init> [m public] : ? (java.lang.Integer,java.lang.Integer) returns void throws [] sig java.util.AbstractMap$SimpleImmutableEntry#<init>(Ljava/lang/Object;Ljava/lang/Object;)V : java.util.AbstractMap$SimpleImmutableEntry<java.lang.Integer,java.lang.Integer>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing SimpleImmutableEntry flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0, arg1] parameterMetadata []
+TOKEN @33:12
+PARAMETERIZED_TYPE @33:16 : java.util.AbstractMap$SimpleImmutableEntry<java.lang.Integer,java.lang.Integer>
+IDENTIFIER @33:16 id SimpleImmutableEntry SimpleImmutableEntry.<init> [m public] : ? (java.lang.Integer,java.lang.Integer) returns void throws [] sig java.util.AbstractMap$SimpleImmutableEntry#<init>(Ljava/lang/Object;Ljava/lang/Object;)V : java.util.AbstractMap$SimpleImmutableEntry
+TOKEN @33:16
+TYPE_ARGUMENTS @33:36
+TOKEN @33:36
+TOKEN @33:37
+ARGUMENTS @33:38
+TOKEN @33:38
+INT_LITERAL @33:39 : int = 1
+TOKEN @33:39
+TOKEN @33:40
+INT_LITERAL @33:42 : int = 2
+TOKEN @33:42
+TOKEN @33:43
+TOKEN @33:44
+TOKEN @34:3
+TOKEN @35:1
+TOKEN @36:1
+WARNING UNUSED_IMPORT IMPORT @4:1 The import java.util.Arrays.sort is never used
+WARNING UNUSED_IMPORT IMPORT @6:1 The import java.util.Map.entry is never used
