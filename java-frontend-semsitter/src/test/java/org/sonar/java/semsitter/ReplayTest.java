@@ -32,6 +32,7 @@ import org.sonar.java.model.JParseResult;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
+import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -114,6 +115,21 @@ class ReplayTest {
     });
 
     assertThat(uses).contains("OLD=true").doesNotContain("OLD=false", "CURRENT=true");
+  }
+
+  @Test
+  void a_generic_library_method_is_parametrized() throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) translate("InheritedGenericCalls").get();
+    List<String> calls = new ArrayList<>();
+    unit.accept(new BaseTreeVisitor() {
+      @Override
+      public void visitMethodInvocation(MethodInvocationTree tree) {
+        calls.add(tree.methodSymbol().name() + "=" + tree.methodSymbol().isParametrizedMethod());
+        super.visitMethodInvocation(tree);
+      }
+    });
+
+    assertThat(calls).contains("emptyList=true", "setBlockSize=false");
   }
 
   private static List<String> describe(JParseResult result) {
