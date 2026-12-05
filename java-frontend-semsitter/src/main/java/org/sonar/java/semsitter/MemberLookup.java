@@ -351,6 +351,9 @@ final class MemberLookup {
     }
     if (!SemaFacts.CONSTRUCTOR_NAME.equals(name)) {
       parents(info).forEach(parent -> collectMethods(root, erase(parent), name, seen, found));
+      if (sema.typeSymbol(ownerFqn) instanceof JTypeSymbol declared && declared.superName() != null) {
+        collectMethods(root, erase(declared.superName()), name, seen, found);
+      }
     }
   }
 

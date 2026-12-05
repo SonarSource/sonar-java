@@ -1,0 +1,268 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id Collections unknown : ?
+TOKEN @1:18
+TOKEN @1:29
+IMPORT @2:1
+TOKEN @2:1
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+IDENTIFIER @2:8 id java unknown : ?
+TOKEN @2:8
+TOKEN @2:12
+IDENTIFIER @2:13 id util unknown : ?
+TOKEN @2:13
+TOKEN @2:17
+IDENTIFIER @2:18 id List unknown : ?
+TOKEN @2:18
+TOKEN @2:22
+CLASS @4:1 class .Codec [t abstract package] : Codec super java.lang.Object interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Codec flags [abstract, package] members [<init>, AbstractBuilder] lookupToString 0 outermost Codec annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Codec
+MODIFIERS @4:1
+TOKEN @4:1
+TOKEN @4:10
+IDENTIFIER @4:16 id Codec .Codec [t abstract package] : Codec : Codec
+TOKEN @4:16
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @4:22
+CLASS @5:3 class Codec.AbstractBuilder [t static abstract package] : Codec$AbstractBuilder super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Codec flags [static, abstract, package] members [<init>, asThis, block, setBlockSize] lookupToString 0 outermost Codec annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring AbstractBuilder
+MODIFIERS @5:3
+TOKEN @5:3
+TOKEN @5:12
+TOKEN @5:19
+IDENTIFIER @5:25 id AbstractBuilder Codec.AbstractBuilder [t static abstract package] : Codec$AbstractBuilder : Codec$AbstractBuilder
+TOKEN @5:25
+TYPE_PARAMETERS @5:40
+TOKEN @5:40
+TYPE_PARAMETER @5:41
+IDENTIFIER @5:41 id T AbstractBuilder.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @5:41
+TOKEN @5:42
+TYPE_PARAMETER @5:44
+IDENTIFIER @5:44 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
+TOKEN @5:44
+TOKEN @5:46
+LIST @5:54
+PARAMETERIZED_TYPE @5:54 : Codec$AbstractBuilder
+IDENTIFIER @5:54 id AbstractBuilder Codec.AbstractBuilder [t static abstract package] : Codec$AbstractBuilder : Codec$AbstractBuilder
+TOKEN @5:54
+TYPE_ARGUMENTS @5:69
+TOKEN @5:69
+IDENTIFIER @5:70 id T AbstractBuilder.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @5:70
+TOKEN @5:71
+IDENTIFIER @5:73 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
+TOKEN @5:73
+TOKEN @5:74
+TOKEN @5:75
+LIST
+LIST
+TOKEN @5:77
+VARIABLE @6:5 var AbstractBuilder.block [v private] : int
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [private] local false parameter false effectivelyFinal false constant null
+MODIFIERS @6:5
+TOKEN @6:5
+PRIMITIVE_TYPE @6:13 : int
+TOKEN @6:13
+IDENTIFIER @6:17 id block AbstractBuilder.block [v private] : int : int
+TOKEN @6:17
+TOKEN @6:22
+METHOD @8:5 method AbstractBuilder.setBlockSize [m package] : ? (int) returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [size] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @8:5 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
+TOKEN @8:5
+IDENTIFIER @8:7 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+TOKEN @8:7
+TOKEN @8:19
+VARIABLE @8:20 var setBlockSize.size [v package] : int
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] local true parameter true effectivelyFinal true constant null owner setBlockSize Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; [package] returns Codec$AbstractBuilder::<B> parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing AbstractBuilder type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @8:20 : int
+TOKEN @8:20
+IDENTIFIER @8:24 id size setBlockSize.size [v package] : int : int
+TOKEN @8:24
+TOKEN @8:28
+BLOCK @8:30
+TOKEN @8:30
+EXPRESSION_STATEMENT @9:7
+ASSIGNMENT @9:7 : int
+MEMBER_SELECT @9:7 : int
+IDENTIFIER @9:7 id this AbstractBuilder.this [v final] : Codec$AbstractBuilder : Codec$AbstractBuilder
+TOKEN @9:7
+TOKEN @9:11
+IDENTIFIER @9:12 id block AbstractBuilder.block [v private] : int : int
+TOKEN @9:12
+TOKEN @9:18
+IDENTIFIER @9:20 id size setBlockSize.size [v package] : int : int
+TOKEN @9:20
+TOKEN @9:24
+RETURN_STATEMENT @10:7
+TOKEN @10:7
+METHOD_INVOCATION @10:14 call AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+IDENTIFIER @10:14 id asThis AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+TOKEN @10:14
+ARGUMENTS @10:20
+TOKEN @10:20
+TOKEN @10:21
+TOKEN @10:22
+TOKEN @11:5
+METHOD @13:5 method AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @13:5 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
+TOKEN @13:5
+IDENTIFIER @13:7 id asThis AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+TOKEN @13:7
+TOKEN @13:13
+TOKEN @13:14
+BLOCK @13:16
+TOKEN @13:16
+RETURN_STATEMENT @14:7
+TOKEN @14:7
+TYPE_CAST @14:14 : B erasure Codec$AbstractBuilder
+TOKEN @14:14
+IDENTIFIER @14:15 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
+TOKEN @14:15
+LIST
+TOKEN @14:16
+IDENTIFIER @14:18 id this AbstractBuilder.this [v final] : Codec$AbstractBuilder : Codec$AbstractBuilder
+TOKEN @14:18
+TOKEN @14:22
+TOKEN @15:5
+TOKEN @16:3
+TOKEN @17:1
+CLASS @19:1 class .Base16 [t package] : Base16 super Codec interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Base16 flags [package] members [<init>, Builder, none] lookupToString 0 outermost Base16 annotation false subtypeOf [java.lang.Object] superTypes [Codec, java.lang.Object] numerical false wrapper false raw false declaring Base16
+MODIFIERS
+TOKEN @19:1
+IDENTIFIER @19:7 id Base16 .Base16 [t package] : Base16 : Base16
+TOKEN @19:7
+TYPE_PARAMETERS
+TOKEN @19:14
+IDENTIFIER @19:22 id Codec .Codec [t abstract package] : Codec : Codec
+TOKEN @19:22
+LIST
+LIST
+TOKEN @19:28
+CLASS @20:3 class Base16.Builder [t static package] : Base16$Builder super Codec$AbstractBuilder<Base16,Base16$Builder> interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Base16 flags [static, package] members [<init>, lowerCase] lookupToString 0 outermost Base16 annotation false subtypeOf [java.lang.Object] superTypes [Codec$AbstractBuilder<Base16,Base16$Builder>, java.lang.Object] numerical false wrapper false raw false declaring Builder
+MODIFIERS @20:3
+TOKEN @20:3
+TOKEN @20:10
+IDENTIFIER @20:16 id Builder Base16.Builder [t static package] : Base16$Builder : Base16$Builder
+TOKEN @20:16
+TYPE_PARAMETERS
+TOKEN @20:24
+PARAMETERIZED_TYPE @20:32 : Codec$AbstractBuilder<Base16,Base16$Builder>
+IDENTIFIER @20:32 id AbstractBuilder Codec.AbstractBuilder [t static abstract package] : Codec$AbstractBuilder<Base16,Base16$Builder> : Codec$AbstractBuilder<Base16,Base16$Builder>
+TOKEN @20:32
+TYPE_ARGUMENTS @20:47
+TOKEN @20:47
+IDENTIFIER @20:48 id Base16 .Base16 [t package] : Base16 : Base16
+TOKEN @20:48
+TOKEN @20:54
+IDENTIFIER @20:56 id Builder Base16.Builder [t static package] : Base16$Builder : Base16$Builder
+TOKEN @20:56
+TOKEN @20:63
+LIST
+LIST
+TOKEN @20:65
+CONSTRUCTOR @21:5 method Builder.<init> [m package] : ? () returns void throws [] sig Base16$Builder#<init>()V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Builder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @21:5 id Builder Builder.<init> [m package] : ? () returns void throws [] sig Base16$Builder#<init>()V : void
+TOKEN @21:5
+TOKEN @21:12
+TOKEN @21:13
+BLOCK @21:15
+TOKEN @21:15
+EXPRESSION_STATEMENT @22:7
+METHOD_INVOCATION @22:7 call AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [size] parameterMetadata []
+IDENTIFIER @22:7 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+TOKEN @22:7
+ARGUMENTS @22:19
+TOKEN @22:19
+INT_LITERAL @22:20 : int = 2
+TOKEN @22:20
+TOKEN @22:21
+TOKEN @22:22
+TOKEN @23:5
+METHOD @25:5 method Builder.lowerCase [m package] : ? () returns Base16$Builder throws [] sig Base16$Builder#lowerCase()LBase16$Builder; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Builder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @25:5 id Builder Base16.Builder [t static package] : Base16$Builder : Base16$Builder
+TOKEN @25:5
+IDENTIFIER @25:13 id lowerCase Builder.lowerCase [m package] : ? () returns Base16$Builder throws [] sig Base16$Builder#lowerCase()LBase16$Builder; : Base16$Builder
+TOKEN @25:13
+TOKEN @25:22
+TOKEN @25:23
+BLOCK @25:25
+TOKEN @25:25
+RETURN_STATEMENT @26:7
+TOKEN @26:7
+METHOD_INVOCATION @26:14 call AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [size] parameterMetadata []
+IDENTIFIER @26:14 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+TOKEN @26:14
+ARGUMENTS @26:26
+TOKEN @26:26
+INT_LITERAL @26:27 : int = 1
+TOKEN @26:27
+TOKEN @26:28
+TOKEN @26:29
+TOKEN @27:5
+TOKEN @28:3
+METHOD @30:3 method Base16.none [m package] : ? () returns java.util.List<java.lang.String> throws [] sig Base16#none()Ljava/util/List; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Base16 flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @30:3 : java.util.List<java.lang.String>
+IDENTIFIER @30:3 id List java.util.List [t public interface] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @30:3
+TYPE_ARGUMENTS @30:7
+TOKEN @30:7
+IDENTIFIER @30:8 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @30:8
+TOKEN @30:14
+IDENTIFIER @30:16 id none Base16.none [m package] : ? () returns java.util.List<java.lang.String> throws [] sig Base16#none()Ljava/util/List; : java.util.List<java.lang.String>
+TOKEN @30:16
+TOKEN @30:20
+TOKEN @30:21
+BLOCK @30:23
+TOKEN @30:23
+RETURN_STATEMENT @31:5
+TOKEN @31:5
+METHOD_INVOCATION @31:12 call Collections.emptyList [m static final public] : ? () returns java.util.List<java.lang.String> throws [] sig java.util.Collections#emptyList()Ljava/util/List; : java.util.List<java.lang.String>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collections flags [static, final, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @31:12 : ?
+IDENTIFIER @31:12 id Collections java.util.Collections [t public] : java.util.Collections : java.util.Collections
+TOKEN @31:12
+TOKEN @31:23
+IDENTIFIER @31:24 id emptyList Collections.emptyList [m static final public] : ? () returns java.util.List<java.lang.String> throws [] sig java.util.Collections#emptyList()Ljava/util/List; : java.util.List<java.lang.String>
+TOKEN @31:24
+ARGUMENTS @31:33
+TOKEN @31:33
+TOKEN @31:34
+TOKEN @31:35
+TOKEN @32:3
+TOKEN @33:1
+TOKEN @34:1
