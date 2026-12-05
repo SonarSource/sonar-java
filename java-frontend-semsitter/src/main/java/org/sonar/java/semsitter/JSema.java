@@ -101,6 +101,7 @@ final class JSema implements Sema {
     private Function<String, PackagePresence> packageLoader = name -> PackagePresence.UNKNOWN;
     private int typeRevision;
     private boolean noLibraries;
+    private int release;
     private boolean typesLoaded;
   }
 
@@ -319,6 +320,15 @@ final class JSema implements Sema {
   }
 
   /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
+  void release(int release) {
+    caches.release = release;
+  }
+
+  /** The configured language level, or 0 when the project sets none. */
+  int release() {
+    return caches.release;
+  }
+
   void noLibraries(boolean noLibraries) {
     caches.noLibraries = noLibraries;
   }

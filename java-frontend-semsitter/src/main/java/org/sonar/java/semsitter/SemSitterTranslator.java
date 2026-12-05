@@ -95,6 +95,7 @@ final class SemSitterTranslator extends TranslatorPart {
     int javaVersion) {
     JSema sema = new JSema();
     sema.noLibraries(noLibraries);
+    sema.release(javaVersion);
     sema.ingestDocument(document);
     sema.loadTypes(types);
     sema.loadPackages(packages);
