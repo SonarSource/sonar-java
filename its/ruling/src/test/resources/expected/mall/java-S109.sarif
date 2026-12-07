@@ -809,30 +809,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-portal/src/main/java/com/macro/mall/portal/service/impl/OmsPortalOrderServiceImpl.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 617,
-            "startColumn" : 121,
-            "endLine" : 617,
-            "endColumn" : 124
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 2 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {

@@ -209,30 +209,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "jboss-ejb3-tutorial:interceptor/src/org/jboss/tutorial/interceptor/client/Client.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 41,
-            "startColumn" : 50,
-            "endLine" : 41,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 2000 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -257,30 +233,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "jboss-ejb3-tutorial:interceptor/src/org/jboss/tutorial/interceptor/client/Client.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 46,
-            "startColumn" : 50,
-            "endLine" : 46,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 2000 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -295,30 +247,6 @@
             "startColumn" : 20,
             "endLine" : 48,
             "endColumn" : 24
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "jboss-ejb3-tutorial:interceptor/src/org/jboss/tutorial/interceptor/client/Client.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 51,
-            "startColumn" : 50,
-            "endLine" : 51,
-            "endColumn" : 53
           }
         }
       } ],
@@ -689,30 +617,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "jboss-ejb3-tutorial:service/src/org/jboss/tutorial/service/client/Client.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 52,
-            "startColumn" : 31,
-            "endLine" : 52,
-            "endColumn" : 34
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 50 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -727,30 +631,6 @@
             "startColumn" : 55,
             "endLine" : 79,
             "endColumn" : 57
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "jboss-ejb3-tutorial:service_deployment_descriptor/src/org/jboss/tutorial/service_deployment_descriptor/client/Client.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 43,
-            "startColumn" : 31,
-            "endLine" : 43,
-            "endColumn" : 34
           }
         }
       } ],

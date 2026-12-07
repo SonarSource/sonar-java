@@ -137,54 +137,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/DateGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 166,
-            "startColumn" : 46,
-            "endLine" : 166,
-            "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/DateGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 167,
-            "startColumn" : 46,
-            "endLine" : 167,
-            "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 2048 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -1073,30 +1025,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 395,
-            "startColumn" : 35,
-            "endLine" : 395,
-            "endColumn" : 38
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 200 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -1111,54 +1039,6 @@
             "startColumn" : 51,
             "endLine" : 395,
             "endColumn" : 54
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 543,
-            "startColumn" : 46,
-            "endLine" : 543,
-            "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 544,
-            "startColumn" : 47,
-            "endLine" : 544,
-            "endColumn" : 50
           }
         }
       } ],
@@ -1207,54 +1087,6 @@
             "startColumn" : 47,
             "endLine" : 545,
             "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 549,
-            "startColumn" : 50,
-            "endLine" : 549,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 550,
-            "startColumn" : 51,
-            "endLine" : 550,
-            "endColumn" : 54
           }
         }
       } ],
@@ -1433,30 +1265,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 851,
-            "startColumn" : 56,
-            "endLine" : 851,
-            "endColumn" : 59
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 2 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -1471,30 +1279,6 @@
             "startColumn" : 34,
             "endLine" : 852,
             "endColumn" : 35
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpGenerator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 852,
-            "startColumn" : 57,
-            "endLine" : 852,
-            "endColumn" : 60
           }
         }
       } ],
@@ -3247,30 +3031,6 @@
             "startColumn" : 19,
             "endLine" : 1972,
             "endColumn" : 22
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-http/src/main/java/org/eclipse/jetty/http/HttpStatus.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 343,
-            "startColumn" : 18,
-            "endLine" : 343,
-            "endColumn" : 21
           }
         }
       } ],
@@ -8225,30 +7985,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-server/src/main/java/org/eclipse/jetty/server/ResourceService.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 82,
-            "startColumn" : 38,
-            "endLine" : 82,
-            "endColumn" : 41
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 500 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -9545,30 +9281,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-server/src/main/java/org/eclipse/jetty/server/handler/StatisticsHandler.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 211,
-            "startColumn" : 44,
-            "endLine" : 211,
-            "endColumn" : 47
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 2 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -9943,30 +9655,6 @@
             "startColumn" : 62,
             "endLine" : 330,
             "endColumn" : 64
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-server/src/main/java/org/eclipse/jetty/server/session/DefaultSessionCache.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 139,
-            "startColumn" : 20,
-            "endLine" : 139,
-            "endColumn" : 23
           }
         }
       } ],
@@ -16121,30 +15809,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-util/src/main/java/org/eclipse/jetty/util/StringUtil.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 419,
-            "startColumn" : 17,
-            "endLine" : 419,
-            "endColumn" : 20
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Assign this magic number 10 to a well-named constant, and use the constant instead."
       },
       "locations" : [ {
@@ -16183,30 +15847,6 @@
             "startColumn" : 35,
             "endLine" : 422,
             "endColumn" : 37
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100 to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-util/src/main/java/org/eclipse/jetty/util/StringUtil.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 434,
-            "startColumn" : 17,
-            "endLine" : 434,
-            "endColumn" : 20
           }
         }
       } ],
@@ -24175,30 +23815,6 @@
             "startColumn" : 37,
             "endLine" : 66,
             "endColumn" : 39
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S109",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Assign this magic number 100.0D to a well-named constant, and use the constant instead."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "eclipse-jetty:jetty-util/src/main/java/org/eclipse/jetty/util/statistic/SampleStatistic.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 113,
-            "startColumn" : 42,
-            "endLine" : 113,
-            "endColumn" : 48
           }
         }
       } ],
