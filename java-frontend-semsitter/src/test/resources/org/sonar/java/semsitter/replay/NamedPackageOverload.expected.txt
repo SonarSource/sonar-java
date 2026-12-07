@@ -213,17 +213,17 @@ TOKEN @18:20
 TOKEN @18:24
 TOKEN @19:5
 TOKEN @20:3
-METHOD @22:3 method NamedPackageOverload.lambdas [m package] : ? (replay.NamedPackageOverload$Factory,?) returns void throws [] sig replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Object;)V overrides false
+METHOD @22:3 method NamedPackageOverload.lambdas [m package] : ? (replay.NamedPackageOverload$Factory,java.lang.Class<java.lang.Object>) returns void throws [] sig replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Class;)V overrides false
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [factory, type] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 PRIMITIVE_TYPE @22:3 : void
 TOKEN @22:3
-IDENTIFIER @22:8 id lambdas NamedPackageOverload.lambdas [m package] : ? (replay.NamedPackageOverload$Factory,?) returns void throws [] sig replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Object;)V : void
+IDENTIFIER @22:8 id lambdas NamedPackageOverload.lambdas [m package] : ? (replay.NamedPackageOverload$Factory,java.lang.Class<java.lang.Object>) returns void throws [] sig replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Class;)V : void
 TOKEN @22:8
 TOKEN @22:15
 VARIABLE @22:16 var lambdas.factory [v package] : replay.NamedPackageOverload$Factory
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @22:16 id Factory NamedPackageOverload.Factory [t static package] : replay.NamedPackageOverload$Factory : replay.NamedPackageOverload$Factory
 TOKEN @22:16
@@ -231,7 +231,7 @@ IDENTIFIER @22:24 id factory lambdas.factory [v package] : replay.NamedPackageOv
 TOKEN @22:24
 TOKEN @22:31
 VARIABLE @22:33 var lambdas.type [v package] : java.lang.Class<java.lang.Object>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing NamedPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing NamedPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @22:33 : java.lang.Class<java.lang.Object>
 IDENTIFIER @22:33 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
@@ -247,7 +247,7 @@ TOKEN @22:46
 BLOCK @22:48
 TOKEN @22:48
 VARIABLE @23:5 var lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 VAR_TYPE @23:5
 TOKEN @23:5
@@ -280,7 +280,7 @@ TOKEN @23:46
 TOKEN @23:47
 TOKEN @23:48
 VARIABLE @24:5 var lambdas.run [v package] : java.lang.Runnable
-  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing NamedPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas replay.NamedPackageOverload#lambdas(Lreplay/NamedPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing NamedPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @24:5 id Runnable java.lang.Runnable [t public interface] : java.lang.Runnable @java.lang.FunctionalInterface : java.lang.Runnable
 TOKEN @24:5

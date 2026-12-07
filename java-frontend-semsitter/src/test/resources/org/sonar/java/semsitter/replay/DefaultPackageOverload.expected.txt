@@ -208,17 +208,17 @@ TOKEN @16:20
 TOKEN @16:24
 TOKEN @17:5
 TOKEN @18:3
-METHOD @20:3 method DefaultPackageOverload.lambdas [m package] : ? (DefaultPackageOverload$Factory,?) returns void throws [] sig DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Object;)V overrides false
+METHOD @20:3 method DefaultPackageOverload.lambdas [m package] : ? (DefaultPackageOverload$Factory,java.lang.Class<java.lang.Object>) returns void throws [] sig DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V overrides false
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [factory, type] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 PRIMITIVE_TYPE @20:3 : void
 TOKEN @20:3
-IDENTIFIER @20:8 id lambdas DefaultPackageOverload.lambdas [m package] : ? (DefaultPackageOverload$Factory,?) returns void throws [] sig DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Object;)V : void
+IDENTIFIER @20:8 id lambdas DefaultPackageOverload.lambdas [m package] : ? (DefaultPackageOverload$Factory,java.lang.Class<java.lang.Object>) returns void throws [] sig DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V : void
 TOKEN @20:8
 TOKEN @20:15
 VARIABLE @20:16 var lambdas.factory [v package] : DefaultPackageOverload$Factory
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @20:16 id Factory DefaultPackageOverload.Factory [t static package] : DefaultPackageOverload$Factory : DefaultPackageOverload$Factory
 TOKEN @20:16
@@ -226,7 +226,7 @@ IDENTIFIER @20:24 id factory lambdas.factory [v package] : DefaultPackageOverloa
 TOKEN @20:24
 TOKEN @20:31
 VARIABLE @20:33 var lambdas.type [v package] : java.lang.Class<java.lang.Object>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing DefaultPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing DefaultPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @20:33 : java.lang.Class<java.lang.Object>
 IDENTIFIER @20:33 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
@@ -242,7 +242,7 @@ TOKEN @20:46
 BLOCK @20:48
 TOKEN @20:48
 VARIABLE @21:5 var lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 VAR_TYPE @21:5
 TOKEN @21:5
@@ -275,7 +275,7 @@ TOKEN @21:46
 TOKEN @21:47
 TOKEN @21:48
 VARIABLE @22:5 var lambdas.run [v package] : java.lang.Runnable
-  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @22:5 id Runnable java.lang.Runnable [t public interface] : java.lang.Runnable @java.lang.FunctionalInterface : java.lang.Runnable
 TOKEN @22:5
