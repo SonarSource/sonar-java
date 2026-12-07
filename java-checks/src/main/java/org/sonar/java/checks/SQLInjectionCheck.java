@@ -128,6 +128,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       .build());
 
   private static final String JAVA_LANG_STRING = "java.lang.String";
+  private static final String JAVA_UTIL_LOCALE = "java.util.Locale";
 
   private static final MethodMatchers FORMAT_METHODS = MethodMatchers.create()
     .ofTypes(JAVA_LANG_STRING)
@@ -406,7 +407,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     }
     boolean fixedReceiver = mit.methodSymbol().isStatic()
       || (mit.methodSelect() instanceof MemberSelectExpressionTree select && isFixed(select.expression(), scope));
-    return fixedReceiver && mit.arguments().stream().allMatch(argument -> argument.symbolType().is("java.util.Locale") || isFixed(argument, scope));
+    return fixedReceiver && mit.arguments().stream().allMatch(argument -> argument.symbolType().is(JAVA_UTIL_LOCALE) || isFixed(argument, scope));
   }
 
   private static boolean isJoinOfRepeatedFixedElement(MethodInvocationTree mit, Scope scope) {
@@ -443,7 +444,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     boolean fixedReceiver = isStatic || (mit.methodSelect() instanceof MemberSelectExpressionTree select && isFixed(select.expression(), scope));
     List<ExpressionTree> arguments = mit.arguments();
     for (int i = 0; i < arguments.size(); i++) {
-      boolean isLeadingLocale = isStatic && i == 0 && arguments.get(i).symbolType().is("java.util.Locale");
+      boolean isLeadingLocale = isStatic && i == 0 && arguments.get(i).symbolType().is(JAVA_UTIL_LOCALE);
       if (!isLeadingLocale && !isFixed(arguments.get(i), scope)) {
         return false;
       }
@@ -560,7 +561,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean hasDynamicStringParameters(MethodInvocationTree mit) {
     boolean firstArg = true;
     for (ExpressionTree arg: mit.arguments()) {
-      boolean isFirstLocaleArgument = firstArg && arg.symbolType().is("java.util.Locale");
+      boolean isFirstLocaleArgument = firstArg && arg.symbolType().is(JAVA_UTIL_LOCALE);
       if (!isFirstLocaleArgument && isDynamicFormatOperand(arg)) {
         return true;
       }
