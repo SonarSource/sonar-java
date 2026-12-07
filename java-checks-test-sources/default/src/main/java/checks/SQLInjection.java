@@ -957,3 +957,47 @@ class SQLInjectionDerivedConstants {
     st.execute("SELECT " + String.join(",", "a", "b")); // Compliant
   }
 }
+
+class SQLInjectionHexEncodedValues {
+  void hexFormat(JdbcTemplate jdbcTemplate, byte[] digest, byte[] bytes) throws Exception {
+    String tmpTable = "tmp_" + java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + tmpTable + " AS SELECT 1"); // Compliant
+    String upper = "tmp_" + java.util.HexFormat.of().withUpperCase().formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + upper + " AS SELECT 1"); // Compliant
+    String sliced = "tmp_" + (java.util.HexFormat.of().formatHex(digest, 0, 4));
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + sliced + " AS SELECT 1"); // Compliant
+  }
+
+  void digestUtils(JdbcTemplate jdbcTemplate, String reportId) {
+    String tmpTable = "tmp_" + org.apache.commons.codec.digest.DigestUtils.sha256Hex(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + tmpTable + " AS SELECT 1"); // Compliant
+    jdbcTemplate.execute("DROP TABLE " + org.apache.commons.codec.digest.DigestUtils.md5Hex(reportId)); // Compliant
+  }
+
+  void commonsCodecHex(Statement stmt, java.security.MessageDigest m, byte[] bytes) throws SQLException {
+    final String tmpTable = "tmp_" + new String(org.apache.commons.codec.binary.Hex.encodeHex(m.digest()));
+    stmt.executeUpdate(String.format("DROP TEMPORARY TABLE IF EXISTS %s", tmpTable)); // Compliant
+    stmt.executeUpdate("DROP TABLE " + org.apache.commons.codec.binary.Hex.encodeHexString(bytes)); // Compliant
+  }
+
+  void stillRaises(JdbcTemplate jdbcTemplate, Statement stmt, byte[] digest, String query, String reportId) throws SQLException {
+    String base64 = "tmp_" + java.util.Base64.getEncoder().encodeToString(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + base64 + " AS SELECT 1"); // Noncompliant
+    String appended = "tmp_" + java.util.HexFormat.of().formatHex(new StringBuilder(reportId), digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + appended + " AS SELECT 1"); // Noncompliant
+    String delimited = "tmp_" + java.util.HexFormat.ofDelimiter(";").formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + delimited + " AS SELECT 1"); // Noncompliant
+    String prefixed = "tmp_" + java.util.HexFormat.of().withPrefix("'").formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + prefixed + " AS SELECT 1"); // Noncompliant
+    String userDefined = "tmp_" + toHexString(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + userDefined + " AS SELECT 1"); // Noncompliant
+    String tmpTable = "tmp_" + org.apache.commons.codec.digest.DigestUtils.sha256Hex(reportId);
+    stmt.execute(String.format("CREATE TEMPORARY TABLE %s AS %s", tmpTable, query)); // Noncompliant
+    String chars = "tmp_" + org.apache.commons.codec.binary.Hex.encodeHex(digest).toString();
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + chars + " AS SELECT 1"); // Noncompliant
+  }
+
+  private static String toHexString(String value) {
+    return value;
+  }
+}

@@ -146,6 +146,44 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     .withAnyParameters()
     .build();
 
+  private static final String HEX_FORMAT = "java.util.HexFormat";
+
+  private static final MethodMatchers HEX_FORMAT_OF = MethodMatchers.create()
+    .ofTypes(HEX_FORMAT)
+    .names("of")
+    .addWithoutParametersMatcher()
+    .build();
+
+  private static final MethodMatchers HEX_FORMAT_WITH_UPPER_CASE = MethodMatchers.create()
+    .ofTypes(HEX_FORMAT)
+    .names("withUpperCase")
+    .addWithoutParametersMatcher()
+    .build();
+
+  private static final MethodMatchers HEX_FORMAT_FORMAT_HEX = MethodMatchers.create()
+    .ofTypes(HEX_FORMAT)
+    .names("formatHex")
+    .withAnyParameters()
+    .build();
+
+  private static final MethodMatchers HEX_STRING_PRODUCERS = MethodMatchers.or(
+    MethodMatchers.create()
+      .ofTypes("org.apache.commons.codec.digest.DigestUtils")
+      .name(name -> name.endsWith("Hex"))
+      .withAnyParameters()
+      .build(),
+    MethodMatchers.create()
+      .ofTypes("org.apache.commons.codec.binary.Hex")
+      .names("encodeHexString")
+      .withAnyParameters()
+      .build());
+
+  private static final MethodMatchers HEX_CHARS_PRODUCER = MethodMatchers.create()
+    .ofTypes("org.apache.commons.codec.binary.Hex")
+    .names("encodeHex")
+    .withAnyParameters()
+    .build();
+
   private static final MethodMatchers FIXED_STRING_OPERATIONS = MethodMatchers.create()
     .ofTypes(JAVA_LANG_STRING)
     .names("join", "replace", "concat", "stripIndent", "trim", "strip", "toUpperCase", "toLowerCase")
@@ -362,6 +400,9 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
 
   private static boolean isSafeExpression(ExpressionTree arg, MethodMatchers safeMethods, Set<Symbol> visitedSymbols, Scope scope) {
     ExpressionTree expression = ExpressionUtils.skipParentheses(arg);
+    if (isHexEncodedString(expression)) {
+      return true;
+    }
     if (expression instanceof MethodInvocationTree methodInvocation) {
       return safeMethods.matches(methodInvocation) || hasFixedContent(methodInvocation, scope);
     }
@@ -375,8 +416,8 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
           return scope.followsBuilders && isFixedContentBuilder(symbol, scope);
         }
         ExpressionTree singleWrite = ExpressionsHelper.getSingleWriteUsage(symbol);
-        return singleWrite != null
-          && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope) || singleWrite.asConstant().isPresent());
+        return singleWrite != null && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope)
+          || ((singleWrite.is(Tree.Kind.PLUS) || singleWrite.asConstant().isPresent()) && isFixed(singleWrite, scope)));
       }
     }
     return false;
@@ -407,6 +448,35 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       return select.identifier().symbol();
     }
     return null;
+  }
+
+  /**
+   * The hexadecimal encoding of any byte array only contains digits and letters from a to f, so it cannot carry SQL syntax.
+   * Only the default HexFormat (optionally upper case) is accepted, as delimiters, prefixes and suffixes can add arbitrary text.
+   */
+  private static boolean isHexEncodedString(ExpressionTree expression) {
+    ExpressionTree unwrapped = ExpressionUtils.skipParentheses(expression);
+    if (unwrapped instanceof MethodInvocationTree mit) {
+      return HEX_STRING_PRODUCERS.matches(mit) || isDefaultHexFormatOutput(mit);
+    }
+    return unwrapped instanceof NewClassTree creation
+      && creation.symbolType().is(JAVA_LANG_STRING)
+      && creation.arguments().size() == 1
+      && ExpressionUtils.skipParentheses(creation.arguments().get(0)) instanceof MethodInvocationTree encoded
+      && HEX_CHARS_PRODUCER.matches(encoded);
+  }
+
+  private static boolean isDefaultHexFormatOutput(MethodInvocationTree mit) {
+    if (!HEX_FORMAT_FORMAT_HEX.matches(mit) || !mit.symbolType().is(JAVA_LANG_STRING)
+      || !(mit.methodSelect() instanceof MemberSelectExpressionTree select)) {
+      return false;
+    }
+    ExpressionTree receiver = ExpressionUtils.skipParentheses(select.expression());
+    if (receiver instanceof MethodInvocationTree upperCase && HEX_FORMAT_WITH_UPPER_CASE.matches(upperCase)
+      && upperCase.methodSelect() instanceof MemberSelectExpressionTree upperCaseSelect) {
+      receiver = ExpressionUtils.skipParentheses(upperCaseSelect.expression());
+    }
+    return receiver instanceof MethodInvocationTree hexFormat && HEX_FORMAT_OF.matches(hexFormat);
   }
 
   private static boolean hasFixedContent(MethodInvocationTree mit, Scope scope) {
