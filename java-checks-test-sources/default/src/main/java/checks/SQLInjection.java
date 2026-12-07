@@ -1001,3 +1001,206 @@ class SQLInjectionHexEncodedValues {
     return value;
   }
 }
+
+class SQLInjectionLiteralLoops {
+  private static final String[] QUARTZ_TABLES = {"QRTZ_FIRED_TRIGGERS", "QRTZ_SIMPLE_TRIGGERS"};
+  private static final List<String> TABLE_LIST = List.of("A", "B");
+  private static final String[] MUTABLE_SOURCE = {"A", System.getenv("B")};
+  private static String[] nonFinalTables = {"A"};
+
+  void staticFinalArray(Connection c) throws SQLException {
+    for (String t : QUARTZ_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+    for (String t : SQLInjectionLiteralLoops.QUARTZ_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void staticFinalList(Connection c) throws SQLException {
+    for (String t : TABLE_LIST) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void arrayInitializer(Connection c) throws SQLException {
+    for (String t : new String[] {"A", "B"}) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void factories(Connection c) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+    for (String t : java.util.Set.of("A", "B")) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+    for (String t : java.util.Arrays.asList("A", "B")) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void formatted(Connection c) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      c.prepareStatement(String.format("DELETE FROM %s", t)); // Compliant
+    }
+  }
+
+  void sinkFromLocal(Connection c) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      String query = "DELETE FROM " + t;
+      c.prepareStatement(query); // Compliant
+    }
+  }
+
+  void iterableIsParameter(Connection c, List<String> tables) throws SQLException {
+    for (String t : tables) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void notAllLiterals(Connection c, String extra) throws SQLException {
+    for (String t : List.of("A", extra)) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+    for (String t : MUTABLE_SOURCE) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+    for (String t : nonFinalTables) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void localCollection(Connection c) throws SQLException {
+    List<String> tables = List.of("A", "B");
+    for (String t : tables) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void reassigned(Connection c, String other) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      t = other;
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void appendedLater(Connection c, String other) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      String query = "DELETE FROM " + t;
+      query += other;
+      c.prepareStatement(query); // Noncompliant
+    }
+  }
+}
+
+class SQLInjectionPrivateParameters {
+  private static final String[] TABLES = {"A", "B"};
+
+  void loop(Connection c) throws SQLException {
+    for (String t : TABLES) {
+      purge(c, t);
+    }
+  }
+
+  private void purge(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Compliant
+  }
+
+  void literalCaller(Connection c) throws SQLException {
+    single(c, "A");
+    this.single(c, "B");
+  }
+
+  private void single(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Compliant
+    c.prepareStatement(String.format("DELETE FROM %s", table)); // Compliant
+  }
+
+  void chainStart(Connection c) throws SQLException {
+    for (String t : TABLES) {
+      first(c, t);
+    }
+  }
+
+  private void first(Connection c, String table) throws SQLException {
+    second(c, table);
+  }
+
+  private void second(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Compliant
+  }
+
+  void mixedCallers(Connection c, String user) throws SQLException {
+    for (String t : TABLES) {
+      mixed(c, t);
+    }
+    mixed(c, user);
+  }
+
+  private void mixed(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void nonPrivateCallee(Connection c) throws SQLException {
+    publicHelper(c, "A");
+  }
+
+  void publicHelper(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void methodReference(Connection c) throws SQLException {
+    java.util.function.BiConsumer<Connection, String> consumer = (conn, name) -> {};
+    consumer.accept(c, "A");
+    Runnable r = this::referenced;
+    referenced("A", c);
+  }
+
+  private void referenced(String table, Connection c) {
+    try {
+      c.prepareStatement("DELETE FROM " + table); // Noncompliant
+    } catch (SQLException e) {
+    }
+  }
+
+  private void referencedTarget() throws SQLException {
+    java.util.function.BiConsumer<String, Connection> consumer = this::referenced;
+  }
+
+  void neverCalledCaller() {
+  }
+
+  private void neverCalled(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void reassignedParameterCaller(Connection c) throws SQLException {
+    reassignedParameter(c, "A");
+  }
+
+  private void reassignedParameter(Connection c, String table) throws SQLException {
+    table = table + System.getenv("X");
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void recursiveCaller(Connection c) throws SQLException {
+    recursive(c, "A", 3);
+  }
+
+  private void recursive(Connection c, String table, int n) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+    if (n > 0) {
+      recursive(c, table + System.getenv("X"), n - 1);
+    }
+  }
+
+  void varargsCaller(Connection c) throws SQLException {
+    varargs(c, "A");
+  }
+
+  private void varargs(Connection c, String... tables) throws SQLException {
+    c.prepareStatement("DELETE FROM " + tables[0]); // Noncompliant
+  }
+}
