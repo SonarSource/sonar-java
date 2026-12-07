@@ -6,7 +6,7 @@ run = "{{ vars.mvn }} -B -q install -DskipTests -pl '!its/scanner-integration-te
 
 ["doctor:build:analyzer"]
 extends = "doctor-check"
-vars = { check = 'java -version && mvn --version', cache = '{{ vars.maven_ready }}' }
+vars = { check = 'java -version && mvn --version && {{ vars.repox_maven }}', cache = '{{ vars.maven_ready }}' }
 
 ["build:analyzer"]
 description = "Build the analyzer and the plugin and install them in the local Maven repository (no tests). Pass extra options to Maven."
@@ -35,7 +35,7 @@ run = [
 
 ["doctor:lint:analyzer"]
 extends = "doctor-check"
-vars = { check = 'java -version && mvn --version', cache = '{{ vars.maven_ready }}' }
+vars = { check = 'java -version && mvn --version && {{ vars.repox_maven }}', cache = '{{ vars.maven_ready }}' }
 
 ["lint:analyzer:licenses"]
 description = "Check the licenses of the third-party Maven dependencies"
