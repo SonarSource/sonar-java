@@ -1227,11 +1227,11 @@ class SQLInjectionPrivateParameters {
     }
   }
 
-  void varargsCaller(Connection c) throws SQLException {
-    varargs(c, "A");
+  void varargsCaller(Connection c, String user) throws SQLException {
+    varargs(c, "A", user);
   }
 
   private void varargs(Connection c, String... tables) throws SQLException {
-    c.prepareStatement("DELETE FROM " + tables[0]); // Noncompliant
+    c.prepareStatement("DELETE FROM " + String.join(", ", tables)); // Noncompliant
   }
 }

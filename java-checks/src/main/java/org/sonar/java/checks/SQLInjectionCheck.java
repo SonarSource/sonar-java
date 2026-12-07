@@ -425,21 +425,22 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     if (isFixedStaticFinalField(expression, scope)) {
       return true;
     }
-    if (expression instanceof IdentifierTree identifier) {
-      Symbol symbol = identifier.symbol();
-      if (isFixedPrivateMethodParameter(symbol, scope) || isFixedForEachVariable(symbol, scope)) {
-        return true;
-      }
-      if (symbol.isLocalVariable() && !symbol.isParameter() && visitedSymbols.add(symbol)) {
-        if (isBuilder(symbol.type())) {
-          return scope.followsBuilders && isFixedContentBuilder(symbol, scope);
-        }
-        ExpressionTree singleWrite = ExpressionsHelper.getSingleWriteUsage(symbol);
-        return singleWrite != null && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope)
-          || ((singleWrite.is(Tree.Kind.PLUS) || singleWrite.asConstant().isPresent()) && isFixed(singleWrite, scope)));
-      }
+    return expression instanceof IdentifierTree identifier && isSafeIdentifier(identifier.symbol(), safeMethods, visitedSymbols, scope);
+  }
+
+  private static boolean isSafeIdentifier(Symbol symbol, MethodMatchers safeMethods, Set<Symbol> visitedSymbols, Scope scope) {
+    if (isFixedPrivateMethodParameter(symbol, scope) || isFixedForEachVariable(symbol, scope)) {
+      return true;
     }
-    return false;
+    if (!symbol.isLocalVariable() || symbol.isParameter() || !visitedSymbols.add(symbol)) {
+      return false;
+    }
+    if (isBuilder(symbol.type())) {
+      return scope.followsBuilders && isFixedContentBuilder(symbol, scope);
+    }
+    ExpressionTree singleWrite = ExpressionsHelper.getSingleWriteUsage(symbol);
+    return singleWrite != null && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope)
+      || ((singleWrite.is(Tree.Kind.PLUS) || singleWrite.asConstant().isPresent()) && isFixed(singleWrite, scope)));
   }
 
   /**
