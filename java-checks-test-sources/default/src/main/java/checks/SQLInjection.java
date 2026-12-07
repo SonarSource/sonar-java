@@ -887,7 +887,6 @@ class SQLInjectionDerivedConstants {
   private static final String MUTABLE_QUERY = "SELECT * FROM %s".formatted(mutable);
   private static final String METHOD_QUERY = "SELECT * FROM %s".formatted(System.getProperty("t"));
   private static final String NO_INITIALIZER;
-  private static final String NO_INITIALIZER_QUERY = "SELECT * FROM %s".formatted(NO_INITIALIZER);
   private final String instanceFinal = "t";
   private static final String INSTANCE_FINAL_QUERY = "SELECT * FROM %s".formatted(new SQLInjectionDerivedConstants().instanceFinal);
 
@@ -915,7 +914,7 @@ class SQLInjectionDerivedConstants {
     st.execute(ENV_QUERY); // Noncompliant
     st.execute(MUTABLE_QUERY); // Noncompliant
     st.execute(METHOD_QUERY); // Noncompliant
-    st.execute(NO_INITIALIZER_QUERY); // Noncompliant
+    st.execute("SELECT * FROM " + NO_INITIALIZER); // Noncompliant
     st.execute(INSTANCE_FINAL_QUERY); // Noncompliant
     st.execute(TEMPLATE.formatted(table)); // Noncompliant
     st.execute("SELECT " + String.join(",", "a", table)); // Noncompliant
