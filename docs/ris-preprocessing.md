@@ -1,3 +1,8 @@
+---
+title: 'Analysis of Existing Rule Engine Patterns'
+description: 'Patterns of the existing rule implementations, base classes and helpers, with the source files that show them.'
+---
+
 # Analysis of Existing Rule Engine Patterns
 
 ## Files Inspected

@@ -38,8 +38,9 @@ Copy the [CI Maven settings](https://github.com/SonarSource/ci-github-actions/bl
 
 ## Documentation
 
+- [Documentation index](docs/index.md). Read the [documentation conventions](docs/documentation-conventions.md) before you edit `docs/`.
 - [Rule development guide](docs/rule-development.md): module structure, rule API, test conventions and ruling tests.
-- [New-rule skill](.agents/skills/new-rule/SKILL.md): the steps to implement a new rule.
+- Agent skills: `.agents/skills/<name>/SKILL.md`, for example the [new-rule skill](.agents/skills/new-rule/SKILL.md). `.claude/skills` links to this directory.
 - [Custom rules guide](docs/CUSTOM_RULES_101.md)
 - [Contributing guide](CONTRIBUTING.md) and [README](README.md)
 - Ownership: [CODEOWNERS](.github/CODEOWNERS)

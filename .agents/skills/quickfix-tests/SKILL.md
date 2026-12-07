@@ -1,3 +1,8 @@
+---
+name: quickfix-tests
+description: Write and check the quick fix annotations in the rule test samples. Use when you add or change a quick fix.
+---
+
 # Quick Fix Test Annotation Pattern
 
 ## Overview
