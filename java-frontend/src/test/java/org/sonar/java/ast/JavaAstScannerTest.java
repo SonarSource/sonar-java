@@ -56,6 +56,7 @@ import org.sonar.java.model.declaration.ClassTreeImpl;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.java.notchecks.VisitorNotInChecksPackage;
 import org.sonar.java.telemetry.NoOpTelemetry;
+import org.sonar.java.telemetry.Telemetry;
 import org.sonar.java.telemetry.TelemetryKey;
 import org.sonar.java.testing.ThreadLocalLogTester;
 import org.sonar.plugins.java.api.JavaFileScanner;
@@ -72,7 +73,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
@@ -151,6 +155,24 @@ class JavaAstScannerTest {
     InputFile inputFile = TestUtils.emptyInputFile("!!dummy");
     AnalysisException e = assertThrows(AnalysisException.class, () -> scanSingleFile(inputFile, true));
     assertThat(e).hasMessage("Unable to analyze file : '!!dummy'");
+  }
+
+  @Test
+  void cleanup_failure_should_preserve_the_analysis_exception_and_telemetry() {
+    var analysisFailure = new AnalysisException("Scan failed");
+    var cleanupFailure = new IllegalStateException("Cleanup failed");
+    var ast = mock(JavaTree.CompilationUnitTreeImpl.class);
+    var visitor = mock(VisitorsBridge.class);
+    doThrow(analysisFailure).when(visitor).visitFile(ast, false);
+    var telemetry = mock(Telemetry.class);
+    var scanner = new JavaAstScanner(null, telemetry, TelemetryKey.JAVA_ANALYSIS_MAIN);
+    scanner.setVisitorBridge(visitor);
+
+    assertThatThrownBy(() -> scanner.simpleScan(TRIVIAL_COMPILATION_UNIT, JParseResult.success(ast), ignored -> {
+      throw cleanupFailure;
+    })).isSameAs(analysisFailure).hasSuppressedException(cleanupFailure);
+    verify(telemetry).aggregateAsCounter(eq(TelemetryKey.JAVA_ANALYSIS_MAIN_EXCEPTIONS_SIZE_CHARS), anyLong());
+    verify(telemetry).aggregateAsCounter(eq(TelemetryKey.JAVA_ANALYSIS_MAIN_EXCEPTIONS_TIME_MS), anyLong());
   }
 
   @Test

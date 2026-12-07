@@ -26,11 +26,13 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nullable;
 import org.eclipse.core.runtime.OperationCanceledException;
+import org.eclipse.jdt.core.dom.ASTUtils;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.event.Level;
 import org.sonar.api.SonarEdition;
 import org.sonar.api.SonarQubeSide;
@@ -75,9 +77,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
@@ -679,6 +684,32 @@ class JavaFrontendTest {
     assertThatThrownBy(() -> scan(settings, SONARQUBE_RUNTIME, files))
       .isInstanceOf(AnalysisException.class)
       .hasCause(failure);
+    assertThat(logTester.logs(Level.WARN)).noneMatch(message -> message.startsWith("Fallback to file by file analysis"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  void fail_fast_should_clean_up_the_environment_when_a_batch_aborts(boolean failOnFirstFile) {
+    MapSettings settings = new MapSettings().setProperty(SonarComponents.FAIL_ON_EXCEPTION_KEY, true);
+    RuntimeException failure = new IllegalStateException("Stop the batch");
+    Runnable cleanup = mock(Runnable.class);
+    mainCodeIssueScannerAndFilter = spy(mainCodeIssueScannerAndFilter);
+    if (failOnFirstFile) {
+      doThrow(failure).when(mainCodeIssueScannerAndFilter).scanFile(any());
+    } else {
+      doNothing().doThrow(failure).when(mainCodeIssueScannerAndFilter).scanFile(any());
+    }
+
+    String[] sources = failOnFirstFile ? new String[] {"class A {}"} : new String[] {"class A {}", "class B {}"};
+    try (var astUtils = mockStatic(ASTUtils.class, CALLS_REAL_METHODS)) {
+      astUtils.when(() -> ASTUtils.getEnvironmentCleaner(any())).thenReturn(cleanup);
+
+      assertThatThrownBy(() -> scan(settings, SONARQUBE_RUNTIME, sources))
+        .isInstanceOf(AnalysisException.class)
+        .hasMessage("Failing check")
+        .hasRootCause(failure);
+    }
+    verify(cleanup).run();
     assertThat(logTester.logs(Level.WARN)).noneMatch(message -> message.startsWith("Fallback to file by file analysis"));
   }
 
