@@ -165,12 +165,14 @@ public class JavaAstScanner {
     var telemetryAnalysisKeys = javaAnalysisKeys.exceptions();
     try {
       JavaTree.CompilationUnitTreeImpl ast = result.get();
-      modifyCompilationUnit.accept(ast);
-      visitor.visitFile(ast, sonarComponents != null && sonarComponents.fileCanBeSkipped(inputFile));
-      String path = inputFile.toString();
-      Set<Problem> undefinedTypes = ast.semanticProblems();
-      collectUndefinedTypes(path, undefinedTypes);
-      cleanUp.accept(ast);
+      Set<Problem> undefinedTypes;
+      try (AutoCloseable cleanup = ast == null ? null : (() -> cleanUp.accept(ast))) {
+        modifyCompilationUnit.accept(ast);
+        visitor.visitFile(ast, sonarComponents != null && sonarComponents.fileCanBeSkipped(inputFile));
+        String path = inputFile.toString();
+        undefinedTypes = ast.semanticProblems();
+        collectUndefinedTypes(path, undefinedTypes);
+      }
       telemetryAnalysisKeys = javaAnalysisKeys.success();
       telemetry.aggregateAsCounter(javaAnalysisKeys.success().typeErrorCountKey(), undefinedTypes.size());
     } catch (RecognitionException e) {
