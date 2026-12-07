@@ -26,7 +26,7 @@ This analysis is based on direct inspection of the following source files:
 **Helper Utilities:**
 - `java-checks/src/main/java/org/sonar/java/checks/helpers/QuickFixHelper.java`
 - `java-checks/src/main/java/org/sonar/java/checks/helpers/MethodTreeUtils.java`
-- `java-checks/src/main/java/org/sonar/java/checks/helpers/UnitTestUtils.java`
+- `java-frontend/src/main/java/org/sonar/java/utils/UnitTestUtils.java`
 - `java-checks/src/main/java/org/sonar/java/checks/serialization/SerializableContract.java`
 
 **Directory Listings:** Complete file listings from java-checks, java-checks-aws, java-checks-common, and specialized subdirectories (regex, serialization, spring, helpers).
@@ -227,7 +227,7 @@ Rules extensively access tree properties:
 MethodInvocationTree mit = (MethodInvocationTree) tree;
 ExpressionTree firstArgument = mit.arguments().get(0);
 Symbol.MethodSymbol symbol = mit.symbol();
-Type returnType = symbol.returnType();
+Type returnType = symbol.returnType().type();
 ```
 
 #### Tree Traversal Patterns

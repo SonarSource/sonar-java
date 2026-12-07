@@ -35,5 +35,7 @@ description: '<One sentence that tells a reader what the document contains.>'
 
 ## Style
 
+Apply these rules to the text that you add or change. Do not reformat a document only to apply them.
+
 - Use ASD-STE100 Simplified Technical English.
 - Write each paragraph and each list item on one line. Do not hard-wrap.
