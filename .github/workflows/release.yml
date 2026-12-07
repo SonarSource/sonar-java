@@ -23,6 +23,6 @@ jobs:
     with:
       publishToBinaries: true
       mavenCentralSync: true
-      slackChannel: squad-corelang-releases
+      slackChannel: squad-jvm-community
       version: ${{ inputs.version }}
       dryRun: ${{ inputs.dryRun == true }}
