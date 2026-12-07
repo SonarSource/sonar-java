@@ -33,6 +33,15 @@ sensitive data—credentials, session tokens, or personal information—the atta
 <p>An attacker can replace or modify a file before the application reads it, causing the application to process attacker-controlled content. This can
 result in data corruption, unexpected behavior, or indirect code execution. The risk is significantly higher when the application runs with elevated
 privileges.</p>
+<h3>Exceptions</h3>
+<p>The rule does not raise an issue on <code>java.nio.file.Files.createTempFile</code> and <code>java.nio.file.Files.createTempDirectory</code> when
+no <code>FileAttribute</code> is passed. Unlike <code>java.io.File.createTempFile</code>, these methods create the file or directory with owner-only
+permissions on POSIX file systems. On other file systems, such as NTFS on Windows, no permissions are set explicitly: the file or directory inherits
+the permissions of the temporary directory (<code>java.io.tmpdir</code>). In that case, the safety of these calls depends on that directory.</p>
+<pre>
+Files.createTempFile("prefix", "suffix"); // Compliant
+Files.createTempDirectory("prefix"); // Compliant
+</pre>
 <h2>How to fix it in Java SE</h2>
 <p>Use the secure-by-design APIs from <code>java.io</code> and <code>java.nio</code> that create temporary files with unpredictable names and
 appropriate permissions.</p>
@@ -43,7 +52,6 @@ new File("/tmp/myfile.txt"); // Noncompliant
 Paths.get("/tmp/myfile.txt"); // Noncompliant
 
 java.io.File.createTempFile("prefix", "suffix"); // Noncompliant: will be in the default temporary-file directory.
-java.nio.file.Files.createTempDirectory("prefix"); // Noncompliant: will be in the default temporary-file directory.
 </pre>
 <pre data-diff-id="2" data-diff-type="noncompliant">
 Map&lt;String, String&gt; env = System.getenv();
