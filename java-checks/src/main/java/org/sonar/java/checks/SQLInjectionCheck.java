@@ -186,12 +186,14 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     .withAnyParameters()
     .build();
 
+  private static final MethodMatchers IMMUTABLE_COLLECTION_FACTORIES = MethodMatchers.create()
+    .ofTypes("java.util.List", "java.util.Set")
+    .names("of")
+    .withAnyParameters()
+    .build();
+
   private static final MethodMatchers LITERAL_COLLECTION_FACTORIES = MethodMatchers.or(
-    MethodMatchers.create()
-      .ofTypes("java.util.List", "java.util.Set")
-      .names("of")
-      .withAnyParameters()
-      .build(),
+    IMMUTABLE_COLLECTION_FACTORIES,
     MethodMatchers.create()
       .ofTypes("java.util.Arrays")
       .names("asList")
@@ -488,9 +490,26 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       && scope.canFollow()
       && field.isStatic()
       && field.isFinal()
+      && field.isPrivate()
       && field.declaration() instanceof VariableTree variable
       && variable.initializer() != null
+      && (isImmutableLiteralCollection(variable.initializer()) || isOnlyIterated(field))
       && isFixedLiteralIterable(variable.initializer(), scope.following());
+  }
+
+  private static boolean isImmutableLiteralCollection(ExpressionTree initializer) {
+    return ExpressionUtils.skipParentheses(initializer) instanceof MethodInvocationTree call && IMMUTABLE_COLLECTION_FACTORIES.matches(call);
+  }
+
+  /**
+   * Arrays and Arrays.asList lists can be modified element by element, so a field holding one is only trusted when it is
+   * private and used exclusively as the iterated expression of enhanced for loops.
+   */
+  private static boolean isOnlyIterated(Symbol field) {
+    return field.usages().stream().allMatch(usage -> {
+      Tree expression = usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage ? select : usage;
+      return expression.parent() instanceof ForEachStatement forEach && forEach.expression() == expression;
+    });
   }
 
   /**

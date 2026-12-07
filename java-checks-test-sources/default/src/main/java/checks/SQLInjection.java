@@ -1007,6 +1007,10 @@ class SQLInjectionLiteralLoops {
   private static final List<String> TABLE_LIST = List.of("A", "B");
   private static final String[] MUTABLE_SOURCE = {"A", System.getenv("B")};
   private static String[] nonFinalTables = {"A"};
+  public static final String[] PUBLIC_TABLES = {"A", "B"};
+  private static final String[] MUTATED_TABLES = {"A", "B"};
+  private static final String[] PASSED_TABLES = {"A", "B"};
+  private static final List<String> WRITE_THROUGH_LIST = java.util.Arrays.asList("A", "B");
 
   void staticFinalArray(Connection c) throws SQLException {
     for (String t : QUARTZ_TABLES) {
@@ -1070,6 +1074,34 @@ class SQLInjectionLiteralLoops {
     for (String t : nonFinalTables) {
       c.prepareStatement("DELETE FROM " + t); // Noncompliant
     }
+  }
+
+  void publicFieldIsNotTrusted(Connection c) throws SQLException {
+    for (String t : PUBLIC_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void mutatedFieldIsNotTrusted(Connection c, String input) throws SQLException {
+    MUTATED_TABLES[0] = input;
+    for (String t : MUTATED_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+    WRITE_THROUGH_LIST.set(0, input);
+    for (String t : WRITE_THROUGH_LIST) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void fieldPassedElsewhereIsNotTrusted(Connection c) throws SQLException {
+    mutate(PASSED_TABLES);
+    for (String t : PASSED_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  private void mutate(String[] tables) {
+    tables[0] = System.getenv("T");
   }
 
   void localCollection(Connection c) throws SQLException {
@@ -1154,7 +1186,6 @@ class SQLInjectionPrivateParameters {
   void methodReference(Connection c) throws SQLException {
     java.util.function.BiConsumer<Connection, String> consumer = (conn, name) -> {};
     consumer.accept(c, "A");
-    Runnable r = this::referenced;
     referenced("A", c);
   }
 
