@@ -243,6 +243,12 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     .withAnyParameters()
     .build();
 
+  private static final MethodMatchers BUILDER_MUTATORS = MethodMatchers.create()
+    .ofTypes(STRING_BUILDER, STRING_BUFFER)
+    .names("append", "insert")
+    .withAnyParameters()
+    .build();
+
   private static final MethodMatchers BUILDER_TO_STRING = MethodMatchers.create()
     .ofTypes(STRING_BUILDER, STRING_BUFFER)
     .names("toString")
@@ -383,7 +389,54 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isDynamicString(ExpressionTree arg) {
-    return isDynamicConcatenation(arg) || isDynamicFormat(arg);
+    return isDynamicConcatenation(arg) || isDynamicFormat(arg) || isDynamicBuilderToString(arg);
+  }
+
+  /**
+   * Detects toString() called on a StringBuilder or StringBuffer, directly or through a chain of appends, to which dynamic
+   * content is appended. Builders that are not local variables of the analysed method are not followed.
+   */
+  private static boolean isDynamicBuilderToString(Tree tree) {
+    if (!(tree instanceof MethodInvocationTree mit) || !BUILDER_TO_STRING.matches(mit)
+      || !(mit.methodSelect() instanceof MemberSelectExpressionTree select)) {
+      return false;
+    }
+    ExpressionTree root = ExpressionUtils.skipParentheses(select.expression());
+    while (root instanceof MethodInvocationTree call && call.methodSelect() instanceof MemberSelectExpressionTree callSelect
+      && BUILDER_MUTATORS.matches(call)) {
+      if (hasDynamicArgument(call.arguments())) {
+        return true;
+      }
+      root = ExpressionUtils.skipParentheses(callSelect.expression());
+    }
+    if (root instanceof NewClassTree creation) {
+      return isBuilder(creation.symbolType()) && hasDynamicArgument(creation.arguments());
+    }
+    return root instanceof IdentifierTree identifier && isDynamicLocalBuilder(identifier.symbol());
+  }
+
+  private static boolean isDynamicLocalBuilder(Symbol symbol) {
+    if (!symbol.isLocalVariable() || symbol.isParameter() || !isBuilder(symbol.type()) || !(symbol.declaration() instanceof VariableTree variable)) {
+      return false;
+    }
+    return (variable.initializer() instanceof NewClassTree creation && hasDynamicArgument(creation.arguments()))
+      || symbol.usages().stream().anyMatch(SQLInjectionCheck::isDynamicallyMutated);
+  }
+
+  private static boolean isDynamicallyMutated(IdentifierTree usage) {
+    Tree current = usage;
+    while (current.parent() instanceof MemberSelectExpressionTree select && select.parent() instanceof MethodInvocationTree call
+      && BUILDER_MUTATORS.matches(call)) {
+      if (hasDynamicArgument(call.arguments())) {
+        return true;
+      }
+      current = call;
+    }
+    return false;
+  }
+
+  private static boolean hasDynamicArgument(List<ExpressionTree> arguments) {
+    return arguments.stream().anyMatch(argument -> hasDynamicConcatenationOperand(argument, Scope.FULL));
   }
 
   private static boolean isDynamicConcatenation(ExpressionTree arg) {
