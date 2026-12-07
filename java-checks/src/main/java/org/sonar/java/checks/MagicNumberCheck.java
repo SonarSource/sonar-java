@@ -44,6 +44,7 @@ import java.util.Locale;
 public class MagicNumberCheck extends BaseTreeVisitor implements JavaFileScanner {
 
   private static final String DEFAULT_AUTHORIZED_NUMBERS = "-1,0,1";
+  private static final BigDecimal ONE_HUNDRED_PERCENT_LEGIT = BigDecimal.valueOf(100);
 
   @RuleProperty(
     key = "Authorized numbers",
@@ -90,7 +91,13 @@ public class MagicNumberCheck extends BaseTreeVisitor implements JavaFileScanner
     return tree.is(Tree.Kind.DOUBLE_LITERAL, Tree.Kind.FLOAT_LITERAL, Tree.Kind.LONG_LITERAL, Tree.Kind.INT_LITERAL);
   }
 
+  /**
+   * A number is excluded when it is authorized, or when it is 100: percentages are never magic, they are 100% legit.
+   */
   private boolean isExcluded(BigDecimal bigDecimal) {
+    if (bigDecimal.compareTo(ONE_HUNDRED_PERCENT_LEGIT) == 0) {
+      return true;
+    }
     for (BigDecimal bd : this.authorizedNumbersList) {
       if (bigDecimal.compareTo(bd) == 0) {
         return true;
