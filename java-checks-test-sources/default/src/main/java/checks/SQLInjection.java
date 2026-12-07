@@ -876,6 +876,7 @@ class SQLInjectionDerivedConstants {
   private static final String REPLACED_QUERY = FORMATTED_QUERY.replace("*", "id");
   private static final String UPPER_QUERY = FORMATTED_QUERY.toUpperCase().trim();
   private static final String CONCAT_QUERY = SCHEMA.concat(".t");
+  private static final String LOCALE_QUERY = FORMATTED_QUERY.toUpperCase(java.util.Locale.ROOT).toLowerCase(java.util.Locale.ENGLISH);
   private static final String PRIMITIVE_ARG_QUERY = String.format("SELECT * FROM t LIMIT %d", 10);
   private static final String SELF_REFERENCE_QUERY = SQLInjectionDerivedConstants.SELF_REFERENCE_QUERY_B + "a";
   private static final String SELF_REFERENCE_QUERY_B = SQLInjectionDerivedConstants.SELF_REFERENCE_QUERY + "b";
@@ -901,6 +902,7 @@ class SQLInjectionDerivedConstants {
     st.execute(REPLACED_QUERY); // Compliant
     st.execute(UPPER_QUERY); // Compliant
     st.execute(CONCAT_QUERY); // Compliant
+    st.execute(LOCALE_QUERY); // Compliant
     st.execute(PRIMITIVE_ARG_QUERY); // Compliant
     st.execute("SELECT * FROM " + FORMATTED_QUERY); // Compliant
     st.execute(SQLInjectionDerivedConstants.FORMATTED_QUERY); // Compliant

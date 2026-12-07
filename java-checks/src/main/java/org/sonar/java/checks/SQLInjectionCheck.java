@@ -406,7 +406,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     }
     boolean fixedReceiver = mit.methodSymbol().isStatic()
       || (mit.methodSelect() instanceof MemberSelectExpressionTree select && isFixed(select.expression(), scope));
-    return fixedReceiver && mit.arguments().stream().allMatch(argument -> isFixed(argument, scope));
+    return fixedReceiver && mit.arguments().stream().allMatch(argument -> argument.symbolType().is("java.util.Locale") || isFixed(argument, scope));
   }
 
   private static boolean isJoinOfRepeatedFixedElement(MethodInvocationTree mit, Scope scope) {
