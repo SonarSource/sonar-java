@@ -1250,3 +1250,77 @@ class SQLInjectionPrivateParameters {
     c.prepareStatement("DELETE FROM " + String.join(", ", tables)); // Noncompliant
   }
 }
+
+class SQLInjectionGeneratedPlaceholders {
+  private static final String HQL = "select d from Document d where 1 = 1";
+
+  private String buildSearchFilters(String search, String... columns) {
+    String[] searchParams = search.trim().split("\\s+");
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < searchParams.length; i++) {
+      String searchParam = ":search" + i;
+      for (String column : columns) {
+        sb.append(String.format(column + " LIKE %s", searchParam));
+      }
+    }
+    return sb.toString();
+  }
+
+  void placeholderNames(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + " " + buildSearchFilters(search, "d.name") + " "); // Compliant
+    entityManager.createQuery(HQL + " " + buildSearchFilters(search, "d.name", "d.title")); // Compliant
+  }
+
+  private String buildArrayFilters(String search, String[] columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column).append(" LIKE :search");
+    }
+    return sb.toString();
+  }
+
+  void arrayParameter(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + buildArrayFilters(search, new String[] {"d.name"})); // Compliant
+  }
+
+  private String buildUnsafeFilters(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(String.format(column + " LIKE %s", ":search"));
+    }
+    return sb.toString();
+  }
+
+  void userContentInQuery(EntityManager entityManager, String search, String column) {
+    entityManager.createQuery(HQL + buildUnsafeFilters(search, column)); // Noncompliant
+    entityManager.createQuery(HQL + buildUnsafeFilters(search, "d.name", column)); // Noncompliant
+  }
+
+  private String buildSearchFiltersWithContent(String search, String... columns) {
+    String[] searchParams = search.trim().split("\\s+");
+    StringBuilder sb = new StringBuilder();
+    for (String searchParam : searchParams) {
+      for (String column : columns) {
+        sb.append(String.format(column + " LIKE '%s'", searchParam));
+      }
+    }
+    return sb.toString();
+  }
+
+  void userContentAppended(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + buildSearchFiltersWithContent(search, "d.name")); // Noncompliant
+  }
+
+  private String buildSearchFiltersPublic(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  void mixedCallers(EntityManager entityManager, String search, String[] fromCaller) {
+    entityManager.createQuery(HQL + buildSearchFiltersPublic(search, "d.name")); // Noncompliant
+    entityManager.createQuery(HQL + buildSearchFiltersPublic(search, fromCaller)); // Noncompliant
+  }
+}

@@ -38,6 +38,7 @@ import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
 import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.Arguments;
+import org.sonar.plugins.java.api.tree.ArrayTypeTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.ExpressionStatementTree;
 import org.sonar.plugins.java.api.tree.ForEachStatement;
@@ -488,6 +489,9 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       return LITERAL_COLLECTION_FACTORIES.matches(call) && call.arguments().stream().allMatch(argument -> isFixed(argument, scope));
     }
     Symbol field = fieldSymbol(expression);
+    if (field != null && field.isParameter()) {
+      return isFixedPrivateMethodArrayParameter(field, scope);
+    }
     return field != null
       && scope.canFollow()
       && field.isStatic()
@@ -530,6 +534,42 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     }
     int index = parameterIndex(declaration, symbol);
     return index >= 0 && method.usages().stream().allMatch(usage -> isFixedArgumentAt(usage, index, scope.following()));
+  }
+
+  /**
+   * An array or varargs parameter of a private method holds fixed-content elements when it is never reassigned and every call
+   * of the method in the same file passes fixed-content elements for it.
+   */
+  private static boolean isFixedPrivateMethodArrayParameter(Symbol parameter, Scope scope) {
+    if (!scope.canFollow() || !parameter.type().isArray() || !parameter.owner().isMethodSymbol() || isReassigned(parameter)) {
+      return false;
+    }
+    Symbol.MethodSymbol method = (Symbol.MethodSymbol) parameter.owner();
+    MethodTree declaration = method.declaration();
+    if (declaration == null || !method.isPrivate() || method.usages().isEmpty()) {
+      return false;
+    }
+    int index = parameterIndex(declaration, parameter);
+    return index >= 0 && method.usages().stream().allMatch(usage -> isFixedArrayArgumentAt(usage, declaration, index, scope.following()));
+  }
+
+  private static boolean isFixedArrayArgumentAt(IdentifierTree usage, MethodTree declaration, int index, Scope scope) {
+    Tree methodSelect = usage;
+    if (usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage) {
+      methodSelect = select;
+    }
+    if (!(methodSelect.parent() instanceof MethodInvocationTree call) || call.methodSelect() != methodSelect) {
+      return false;
+    }
+    List<ExpressionTree> arguments = call.arguments();
+    if (isVarArgs(declaration.parameters().get(index))) {
+      return arguments.size() >= index && arguments.subList(index, arguments.size()).stream().allMatch(argument -> isFixed(argument, scope));
+    }
+    return arguments.size() > index && isFixedLiteralIterable(arguments.get(index), scope);
+  }
+
+  private static boolean isVarArgs(VariableTree parameter) {
+    return parameter.type() instanceof ArrayTypeTree arrayType && arrayType.ellipsisToken() != null;
   }
 
   private static int parameterIndex(MethodTree declaration, Symbol parameter) {
