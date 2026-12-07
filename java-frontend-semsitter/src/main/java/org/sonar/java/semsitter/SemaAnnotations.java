@@ -102,13 +102,36 @@ final class SemaAnnotations {
     return List.of();
   }
 
-  /** Annotations written on the parameters of a library or project method. */
+  /** Annotations written on the parameters of a library or project method, including type annotations on a parameter's outermost type. */
   void registerParameterAnnotations(String methodId, JsonObject info) {
     if (info.get("parameterAnnotations") instanceof JsonArray parameters) {
       for (int i = 0; i < parameters.size(); i++) {
         List<DeclaredAnnotation> onParameter = readAnnotationList(parameters.get(i));
         if (!onParameter.isEmpty()) {
           sema.declaredMembers.libraryAnnotations.putIfAbsent(parameterKey(methodId, i), onParameter);
+        }
+      }
+    }
+    if (info.get("typeAnnotations") instanceof JsonArray typed) {
+      registerParameterTypeAnnotations(methodId, typed);
+    }
+  }
+
+  private void registerParameterTypeAnnotations(String methodId, JsonArray typed) {
+    for (JsonElement element : typed) {
+      if (element instanceof JsonObject entry && "param".equals(text(entry, "on")) && entry.get("path") instanceof JsonArray path && path.isEmpty()
+        && entry.get("index") instanceof JsonPrimitive index && index.isNumber()) {
+        JsonArray one = new JsonArray();
+        one.add(entry);
+        String key = parameterKey(methodId, index.getAsInt());
+        List<DeclaredAnnotation> merged = new ArrayList<>(sema.declaredMembers.libraryAnnotations.getOrDefault(key, List.of()));
+        for (DeclaredAnnotation annotation : readAnnotationList(one)) {
+          if (merged.stream().noneMatch(known -> known.name().equals(annotation.name()))) {
+            merged.add(annotation);
+          }
+        }
+        if (!merged.isEmpty()) {
+          sema.declaredMembers.libraryAnnotations.put(key, merged);
         }
       }
     }
