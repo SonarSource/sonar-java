@@ -241,7 +241,7 @@ final class Inference {
     names.forEach(name -> own.add(name.getAsString()));
     List<JsonObject> declared = sema.substitution().declaredParameters(method);
     for (int i = 0; i < declared.size() && i < arguments.size(); i++) {
-      sema.functionalInference().bindFromType(declared.get(i), arguments.get(i), own, substitution);
+      sema.functionalInference().bindFromType(declared.get(i), captureWildcards(arguments.get(i)), own, substitution);
     }
     return substitution;
   }
