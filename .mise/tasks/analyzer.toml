@@ -16,7 +16,7 @@ run = "{{ vars.mvn }} -B install -DskipTests"
 
 ["doctor:test:analyzer"]
 extends = "doctor-check"
-vars = { check = 'java -version && mvn --version', cache = '{{ vars.maven_ready }}' }
+vars = { check = 'java -version && mvn --version && {{ vars.repox_maven }}', cache = '{{ vars.maven_ready }}' }
 
 ["test:analyzer"]
 description = "Build the analyzer and the plugin and run the unit tests. Pass extra options to Maven, for example -pl java-checks -Dtest=AbsOnNegativeCheckTest"
