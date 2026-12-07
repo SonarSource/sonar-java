@@ -537,11 +537,11 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   /**
-   * An array or varargs parameter of a private method holds fixed-content elements when it is never reassigned and every call
+   * An array or varargs parameter of a private method holds fixed-content elements when it is only iterated and every call
    * of the method in the same file passes fixed-content elements for it.
    */
   private static boolean isFixedPrivateMethodArrayParameter(Symbol parameter, Scope scope) {
-    if (!scope.canFollow() || !parameter.type().isArray() || !parameter.owner().isMethodSymbol() || isReassigned(parameter)) {
+    if (!scope.canFollow() || !parameter.type().isArray() || !parameter.owner().isMethodSymbol() || !isOnlyIterated(parameter)) {
       return false;
     }
     Symbol.MethodSymbol method = (Symbol.MethodSymbol) parameter.owner();

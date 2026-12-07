@@ -1291,6 +1291,19 @@ class SQLInjectionGeneratedPlaceholders {
     return sb.toString();
   }
 
+  private String buildWritingFilters(String search, String... columns) {
+    columns[0] = search;
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  void helperWritesToParameter(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + buildWritingFilters(search, "d.name")); // Noncompliant
+  }
+
   void userContentInQuery(EntityManager entityManager, String search, String column) {
     entityManager.createQuery(HQL + buildUnsafeFilters(search, column)); // Noncompliant
     entityManager.createQuery(HQL + buildUnsafeFilters(search, "d.name", column)); // Noncompliant
