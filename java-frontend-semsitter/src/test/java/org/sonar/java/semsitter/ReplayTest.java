@@ -29,7 +29,9 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.sonar.java.model.JParseResult;
+import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
@@ -130,6 +132,24 @@ class ReplayTest {
     });
 
     assertThat(calls).contains("emptyList=true", "setBlockSize=false");
+  }
+
+  @Test
+  void a_type_variable_inherits_from_the_class_it_is_bounded_by() throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) translate("TypeVariableBounds").get();
+    List<String> operands = new ArrayList<>();
+    unit.accept(new BaseTreeVisitor() {
+      @Override
+      public void visitBinaryExpression(BinaryExpressionTree tree) {
+        Type type = tree.leftOperand().symbolType();
+        if (type.isTypeVar()) {
+          operands.add(type.name() + " extends " + type.symbol().superClass().fullyQualifiedName());
+        }
+        super.visitBinaryExpression(tree);
+      }
+    });
+
+    assertThat(operands).containsExactly("E extends TypeVariableBounds$Element", "T extends TypeVariableBounds$Node");
   }
 
   private static List<String> describe(JParseResult result) {

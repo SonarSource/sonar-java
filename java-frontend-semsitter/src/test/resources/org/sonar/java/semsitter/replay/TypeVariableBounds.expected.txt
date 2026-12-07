@@ -1,0 +1,509 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id HashSet unknown : ?
+TOKEN @1:18
+TOKEN @1:25
+IMPORT @2:1
+TOKEN @2:1
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+IDENTIFIER @2:8 id java unknown : ?
+TOKEN @2:8
+TOKEN @2:12
+IDENTIFIER @2:13 id util unknown : ?
+TOKEN @2:13
+TOKEN @2:17
+IDENTIFIER @2:18 id List unknown : ?
+TOKEN @2:18
+TOKEN @2:22
+IMPORT @3:1
+TOKEN @3:1
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+IDENTIFIER @3:8 id java unknown : ?
+TOKEN @3:8
+TOKEN @3:12
+IDENTIFIER @3:13 id util unknown : ?
+TOKEN @3:13
+TOKEN @3:17
+IDENTIFIER @3:18 id stream unknown : ?
+TOKEN @3:18
+TOKEN @3:24
+IDENTIFIER @3:25 id Stream unknown : ?
+TOKEN @3:25
+TOKEN @3:31
+CLASS @5:1 class .TypeVariableBounds [t public] : TypeVariableBounds super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [public] members [<init>, Element, Node, collect, indexInList, stream] lookupToString 0 outermost TypeVariableBounds annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring TypeVariableBounds
+MODIFIERS @5:1
+TOKEN @5:1
+TOKEN @5:8
+IDENTIFIER @5:14 id TypeVariableBounds .TypeVariableBounds [t public] : TypeVariableBounds : TypeVariableBounds
+TOKEN @5:14
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @5:33
+CLASS @6:3 class TypeVariableBounds.Node [t static abstract package] : TypeVariableBounds$Node super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [static, abstract, package] members [<init>, equals, hashCode] lookupToString 0 outermost TypeVariableBounds annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Node
+MODIFIERS @6:3
+TOKEN @6:3
+TOKEN @6:12
+TOKEN @6:19
+IDENTIFIER @6:25 id Node TypeVariableBounds.Node [t static abstract package] : TypeVariableBounds$Node : TypeVariableBounds$Node
+TOKEN @6:25
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @6:30
+METHOD @7:5 method Node.equals [m public] : ? @java.lang.Override (java.lang.Object) returns boolean throws [] sig TypeVariableBounds$Node#equals(Ljava/lang/Object;)Z overrides true
+  details declared true usages 0 metadata [java.lang.Override()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Override tree true values 0 annotated true] typeArguments [] enclosing Node flags [public] overridden [Object.equals[]] overridable true generic false default false synchronized false varargs false native false parameters [o] parameterMetadata []
+MODIFIERS @7:5
+ANNOTATION @7:5 : java.lang.Override
+TOKEN @7:5
+IDENTIFIER @7:6 id Override java.lang.Override [t public interface] : java.lang.Override @java.lang.annotation.Retention,java.lang.annotation.Target : java.lang.Override
+TOKEN @7:6
+ARGUMENTS
+TOKEN @8:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @8:12 : boolean
+TOKEN @8:12
+IDENTIFIER @8:20 id equals Node.equals [m public] : ? @java.lang.Override (java.lang.Object) returns boolean throws [] sig TypeVariableBounds$Node#equals(Ljava/lang/Object;)Z : boolean
+TOKEN @8:20
+TOKEN @8:26
+VARIABLE @8:27 var equals.o [v package] : java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [package] local true parameter true effectivelyFinal true constant null owner equals TypeVariableBounds$Node#equals(Ljava/lang/Object;)Z [public] returns boolean parameters 1 thrown 0 overridden 1 declared true usages 0 metadata 1 enclosing Node type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @8:27 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @8:27
+IDENTIFIER @8:34 id o equals.o [v package] : java.lang.Object : java.lang.Object
+TOKEN @8:34
+TOKEN @8:35
+BLOCK @8:37
+TOKEN @8:37
+RETURN_STATEMENT @9:7
+TOKEN @9:7
+EQUAL_TO @9:14 : boolean
+IDENTIFIER @9:14 id this Node.this [v final] : TypeVariableBounds$Node : TypeVariableBounds$Node
+TOKEN @9:14
+TOKEN @9:19
+IDENTIFIER @9:22 id o equals.o [v package] : java.lang.Object : java.lang.Object
+TOKEN @9:22
+TOKEN @9:23
+TOKEN @10:5
+METHOD @12:5 method Node.hashCode [m public] : ? @java.lang.Override () returns int throws [] sig TypeVariableBounds$Node#hashCode()I overrides true
+  details declared true usages 0 metadata [java.lang.Override()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Override tree true values 0 annotated true] typeArguments [] enclosing Node flags [public] overridden [Object.hashCode[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS @12:5
+ANNOTATION @12:5 : java.lang.Override
+TOKEN @12:5
+IDENTIFIER @12:6 id Override java.lang.Override [t public interface] : java.lang.Override @java.lang.annotation.Retention,java.lang.annotation.Target : java.lang.Override
+TOKEN @12:6
+ARGUMENTS
+TOKEN @13:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @13:12 : int
+TOKEN @13:12
+IDENTIFIER @13:16 id hashCode Node.hashCode [m public] : ? @java.lang.Override () returns int throws [] sig TypeVariableBounds$Node#hashCode()I : int
+TOKEN @13:16
+TOKEN @13:24
+TOKEN @13:25
+BLOCK @13:27
+TOKEN @13:27
+RETURN_STATEMENT @14:7
+TOKEN @14:7
+METHOD_INVOCATION @14:14 call System.identityHashCode [m static public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.Object) returns int throws [] sig java.lang.System#identityHashCode(Ljava/lang/Object;)I : int
+  details declared false usages 1 metadata [jdk.internal.vm.annotation.IntrinsicCandidate()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true] typeArguments [] enclosing System flags [static, public] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @14:14 : ?
+IDENTIFIER @14:14 id System java.lang.System [t final public] : java.lang.System : java.lang.System
+TOKEN @14:14
+TOKEN @14:20
+IDENTIFIER @14:21 id identityHashCode System.identityHashCode [m static public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.Object) returns int throws [] sig java.lang.System#identityHashCode(Ljava/lang/Object;)I : int
+TOKEN @14:21
+ARGUMENTS @14:37
+TOKEN @14:37
+IDENTIFIER @14:38 id this Node.this [v final] : TypeVariableBounds$Node : TypeVariableBounds$Node
+TOKEN @14:38
+TOKEN @14:42
+TOKEN @14:43
+TOKEN @15:5
+TOKEN @16:3
+CLASS @18:3 class TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element super TypeVariableBounds$Node interfaces []
+  details declared true usages 7 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [static, package] members [<init>] lookupToString 0 outermost TypeVariableBounds annotation false subtypeOf [java.lang.Object] superTypes [TypeVariableBounds$Node, java.lang.Object] numerical false wrapper false raw false declaring Element
+MODIFIERS @18:3
+TOKEN @18:3
+TOKEN @18:10
+IDENTIFIER @18:16 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @18:16
+TYPE_PARAMETERS
+TOKEN @18:24
+IDENTIFIER @18:32 id Node TypeVariableBounds.Node [t static abstract package] : TypeVariableBounds$Node : TypeVariableBounds$Node
+TOKEN @18:32
+LIST
+LIST
+TOKEN @18:37
+TOKEN @18:38
+METHOD @20:3 method TypeVariableBounds.collect [m static package] : ? (java.util.List<TypeVariableBounds$Element>,java.util.List<TypeVariableBounds$Element>) returns void throws [] sig TypeVariableBounds#collect(Ljava/util/List;Ljava/util/List;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [roots, elements] parameterMetadata []
+MODIFIERS @20:3
+TOKEN @20:3
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @20:10 : void
+TOKEN @20:10
+IDENTIFIER @20:15 id collect TypeVariableBounds.collect [m static package] : ? (java.util.List<TypeVariableBounds$Element>,java.util.List<TypeVariableBounds$Element>) returns void throws [] sig TypeVariableBounds#collect(Ljava/util/List;Ljava/util/List;)V : void
+TOKEN @20:15
+TOKEN @20:22
+VARIABLE @20:23 var collect.roots [v package] : java.util.List<TypeVariableBounds$Element>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal true constant null owner collect TypeVariableBounds#collect(Ljava/util/List;Ljava/util/List;)V [static, package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @20:23 : java.util.List<TypeVariableBounds$Element>
+IDENTIFIER @20:23 id List java.util.List [t public interface] : java.util.List<TypeVariableBounds$Element> : java.util.List<TypeVariableBounds$Element>
+TOKEN @20:23
+TYPE_ARGUMENTS @20:27
+TOKEN @20:27
+IDENTIFIER @20:28 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @20:28
+TOKEN @20:35
+IDENTIFIER @20:37 id roots collect.roots [v package] : java.util.List<TypeVariableBounds$Element> : java.util.List<TypeVariableBounds$Element>
+TOKEN @20:37
+TOKEN @20:42
+VARIABLE @20:44 var collect.elements [v package] : java.util.List<TypeVariableBounds$Element>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal true constant null owner collect TypeVariableBounds#collect(Ljava/util/List;Ljava/util/List;)V [static, package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @20:44 : java.util.List<TypeVariableBounds$Element>
+IDENTIFIER @20:44 id List java.util.List [t public interface] : java.util.List<TypeVariableBounds$Element> : java.util.List<TypeVariableBounds$Element>
+TOKEN @20:44
+TYPE_ARGUMENTS @20:48
+TOKEN @20:48
+IDENTIFIER @20:49 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @20:49
+TOKEN @20:56
+IDENTIFIER @20:58 id elements collect.elements [v package] : java.util.List<TypeVariableBounds$Element> : java.util.List<TypeVariableBounds$Element>
+TOKEN @20:58
+TOKEN @20:66
+BLOCK @20:68
+TOKEN @20:68
+VARIABLE @21:5 var collect.seen [v package] : java.util.HashSet<TypeVariableBounds$Element>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing TypeVariableBounds flags [package] local true parameter false effectivelyFinal true constant null owner collect TypeVariableBounds#collect(Ljava/util/List;Ljava/util/List;)V [static, package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @21:5 : java.util.HashSet<TypeVariableBounds$Element>
+IDENTIFIER @21:5 id HashSet java.util.HashSet [t public] : java.util.HashSet<TypeVariableBounds$Element> : java.util.HashSet<TypeVariableBounds$Element>
+TOKEN @21:5
+TYPE_ARGUMENTS @21:12
+TOKEN @21:12
+IDENTIFIER @21:13 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @21:13
+TOKEN @21:20
+IDENTIFIER @21:22 id seen collect.seen [v package] : java.util.HashSet<TypeVariableBounds$Element> : java.util.HashSet<TypeVariableBounds$Element>
+TOKEN @21:22
+TOKEN @21:27
+NEW_CLASS @21:29 new HashSet.<init> [m public] : ? () returns void throws [] sig java.util.HashSet#<init>()V : java.util.HashSet<TypeVariableBounds$Element>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashSet flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @21:29
+PARAMETERIZED_TYPE @21:33 : java.util.HashSet<TypeVariableBounds$Element>
+IDENTIFIER @21:33 id HashSet HashSet.<init> [m public] : ? () returns void throws [] sig java.util.HashSet#<init>()V : java.util.HashSet<TypeVariableBounds$Element>
+TOKEN @21:33
+TYPE_ARGUMENTS @21:40
+TOKEN @21:40
+TOKEN @21:41
+ARGUMENTS @21:42
+TOKEN @21:42
+TOKEN @21:43
+TOKEN @21:44
+FOR_EACH_STATEMENT @22:5
+TOKEN @22:5
+TOKEN @22:9
+VARIABLE @22:10 var collect.root [v package] : TypeVariableBounds$Element
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [package] local true parameter false effectivelyFinal true constant null owner collect TypeVariableBounds#collect(Ljava/util/List;Ljava/util/List;)V [static, package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @22:10 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @22:10
+IDENTIFIER @22:18 id root collect.root [v package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @22:18
+TOKEN @22:23
+IDENTIFIER @22:25 id roots collect.roots [v package] : java.util.List<TypeVariableBounds$Element> : java.util.List<TypeVariableBounds$Element>
+TOKEN @22:25
+TOKEN @22:30
+BLOCK @22:32
+TOKEN @22:32
+EXPRESSION_STATEMENT @23:7
+METHOD_INVOCATION @23:7 call Stream.forEach [m abstract public] : ? (java.util.function.Consumer<java.lang.Object>) returns void throws [] sig java.util.stream.Stream#forEach(Ljava/util/function/Consumer;)V : void
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @23:7 : ?
+METHOD_INVOCATION @23:7 call Stream.filter [m abstract public] : ? (java.util.function.Predicate<java.lang.Object>) returns java.util.stream.Stream<TypeVariableBounds$Element> throws [] sig java.util.stream.Stream#filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream; : java.util.stream.Stream<TypeVariableBounds$Element>
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @23:7 : ?
+METHOD_INVOCATION @23:7 call Stream.of [m static public] : ? (TypeVariableBounds$Element) returns java.util.stream.Stream<TypeVariableBounds$Element> throws [] sig java.util.stream.Stream#of(Ljava/lang/Object;)Ljava/util/stream/Stream; : java.util.stream.Stream<TypeVariableBounds$Element>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @23:7 : ?
+IDENTIFIER @23:7 id Stream java.util.stream.Stream [t public interface] : java.util.stream.Stream : java.util.stream.Stream
+TOKEN @23:7
+TOKEN @23:13
+IDENTIFIER @23:14 id of Stream.of [m static public] : ? (TypeVariableBounds$Element) returns java.util.stream.Stream<TypeVariableBounds$Element> throws [] sig java.util.stream.Stream#of(Ljava/lang/Object;)Ljava/util/stream/Stream; : java.util.stream.Stream<TypeVariableBounds$Element>
+TOKEN @23:14
+ARGUMENTS @23:16
+TOKEN @23:16
+IDENTIFIER @23:17 id root collect.root [v package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @23:17
+TOKEN @23:21
+TOKEN @24:9
+IDENTIFIER @24:10 id filter Stream.filter [m abstract public] : ? (java.util.function.Predicate<java.lang.Object>) returns java.util.stream.Stream<TypeVariableBounds$Element> throws [] sig java.util.stream.Stream#filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream; : java.util.stream.Stream<TypeVariableBounds$Element>
+TOKEN @24:10
+ARGUMENTS @24:16
+TOKEN @24:16
+METHOD_REFERENCE @24:17 : java.util.function.Predicate<TypeVariableBounds$Element>
+IDENTIFIER @24:17 id seen collect.seen [v package] : java.util.HashSet<TypeVariableBounds$Element> : java.util.HashSet<TypeVariableBounds$Element>
+TOKEN @24:17
+TOKEN @24:21
+IDENTIFIER @24:23 id add HashSet.add [m public] : ? (java.lang.Object) returns boolean throws [] sig java.util.HashSet#add(Ljava/lang/Object;)Z : boolean
+TOKEN @24:23
+TOKEN @24:26
+TOKEN @25:9
+IDENTIFIER @25:10 id forEach Stream.forEach [m abstract public] : ? (java.util.function.Consumer<java.lang.Object>) returns void throws [] sig java.util.stream.Stream#forEach(Ljava/util/function/Consumer;)V : void
+TOKEN @25:10
+ARGUMENTS @25:17
+TOKEN @25:17
+METHOD_REFERENCE @25:18 : java.util.function.Consumer<TypeVariableBounds$Element>
+IDENTIFIER @25:18 id elements collect.elements [v package] : java.util.List<TypeVariableBounds$Element> : java.util.List<TypeVariableBounds$Element>
+TOKEN @25:18
+TOKEN @25:26
+IDENTIFIER @25:28 id add List.add [m abstract public] : ? (java.lang.Object) returns boolean throws [] sig java.util.List#add(Ljava/lang/Object;)Z : boolean
+TOKEN @25:28
+TOKEN @25:31
+TOKEN @25:32
+TOKEN @26:5
+TOKEN @27:3
+METHOD @29:3 method TypeVariableBounds.indexInList [m static package] : ? (TypeVariableBounds$Element,java.util.List<E erasure TypeVariableBounds$Element>) returns int throws [] sig TypeVariableBounds#indexInList(LTypeVariableBounds$Element;Ljava/util/List;)I overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [search, elements] parameterMetadata []
+MODIFIERS @29:3
+TOKEN @29:3
+TYPE_PARAMETERS @29:10
+TOKEN @29:10
+TYPE_PARAMETER @29:11
+IDENTIFIER @29:11 id E indexInList.E [t package] : E erasure TypeVariableBounds$Element : E erasure TypeVariableBounds$Element
+TOKEN @29:11
+TOKEN @29:13
+LIST @29:21
+IDENTIFIER @29:21 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @29:21
+TOKEN @29:28
+PRIMITIVE_TYPE @29:30 : int
+TOKEN @29:30
+IDENTIFIER @29:34 id indexInList TypeVariableBounds.indexInList [m static package] : ? (TypeVariableBounds$Element,java.util.List<E erasure TypeVariableBounds$Element>) returns int throws [] sig TypeVariableBounds#indexInList(LTypeVariableBounds$Element;Ljava/util/List;)I : int
+TOKEN @29:34
+TOKEN @29:45
+VARIABLE @29:46 var indexInList.search [v package] : TypeVariableBounds$Element
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal true constant null owner indexInList TypeVariableBounds#indexInList(LTypeVariableBounds$Element;Ljava/util/List;)I [static, package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @29:46 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @29:46
+IDENTIFIER @29:54 id search indexInList.search [v package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @29:54
+TOKEN @29:60
+VARIABLE @29:62 var indexInList.elements [v package] : java.util.List<E erasure TypeVariableBounds$Element>
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal true constant null owner indexInList TypeVariableBounds#indexInList(LTypeVariableBounds$Element;Ljava/util/List;)I [static, package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @29:62 : java.util.List<E erasure TypeVariableBounds$Element>
+IDENTIFIER @29:62 id List java.util.List [t public interface] : java.util.List<E erasure TypeVariableBounds$Element> : java.util.List<E erasure TypeVariableBounds$Element>
+TOKEN @29:62
+TYPE_ARGUMENTS @29:66
+TOKEN @29:66
+IDENTIFIER @29:67 id E indexInList.E [t package] : E erasure TypeVariableBounds$Element : E erasure TypeVariableBounds$Element
+TOKEN @29:67
+TOKEN @29:68
+IDENTIFIER @29:70 id elements indexInList.elements [v package] : java.util.List<E erasure TypeVariableBounds$Element> : java.util.List<E erasure TypeVariableBounds$Element>
+TOKEN @29:70
+TOKEN @29:78
+BLOCK @29:80
+TOKEN @29:80
+FOR_STATEMENT @30:5
+TOKEN @30:5
+TOKEN @30:9
+LIST @30:10
+VARIABLE @30:10 var indexInList.i [v package] : int
+  details declared true usages 4 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [package] local true parameter false effectivelyFinal false constant null owner indexInList TypeVariableBounds#indexInList(LTypeVariableBounds$Element;Ljava/util/List;)I [static, package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @30:10 : int
+TOKEN @30:10
+IDENTIFIER @30:14 id i indexInList.i [v package] : int : int
+TOKEN @30:14
+TOKEN @30:16
+INT_LITERAL @30:18 : int = 0
+TOKEN @30:18
+TOKEN @30:19
+LESS_THAN @30:21 : boolean
+IDENTIFIER @30:21 id i indexInList.i [v package] : int : int
+TOKEN @30:21
+TOKEN @30:23
+METHOD_INVOCATION @30:25 call List.size [m abstract public] : ? () returns int throws [] sig java.util.List#size()I : int
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing List flags [abstract, public] overridden [Collection.size[]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @30:25 : ?
+IDENTIFIER @30:25 id elements indexInList.elements [v package] : java.util.List<E erasure TypeVariableBounds$Element> : java.util.List<E erasure TypeVariableBounds$Element>
+TOKEN @30:25
+TOKEN @30:33
+IDENTIFIER @30:34 id size List.size [m abstract public] : ? () returns int throws [] sig java.util.List#size()I : int
+TOKEN @30:34
+ARGUMENTS @30:38
+TOKEN @30:38
+TOKEN @30:39
+TOKEN @30:40
+LIST @30:42
+EXPRESSION_STATEMENT @30:42
+POSTFIX_INCREMENT @30:42 : int
+IDENTIFIER @30:42 id i indexInList.i [v package] : int : int
+TOKEN @30:42
+TOKEN @30:43
+TOKEN @30:45
+BLOCK @30:47
+TOKEN @30:47
+IF_STATEMENT @31:7
+TOKEN @31:7
+TOKEN @31:10
+EQUAL_TO @31:11 : boolean
+METHOD_INVOCATION @31:11 call List.get [m abstract public] : ? (int) returns E erasure TypeVariableBounds$Element throws [] sig java.util.List#get(I)Ljava/lang/Object; : E erasure TypeVariableBounds$Element
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing List flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @31:11 : ?
+IDENTIFIER @31:11 id elements indexInList.elements [v package] : java.util.List<E erasure TypeVariableBounds$Element> : java.util.List<E erasure TypeVariableBounds$Element>
+TOKEN @31:11
+TOKEN @31:19
+IDENTIFIER @31:20 id get List.get [m abstract public] : ? (int) returns E erasure TypeVariableBounds$Element throws [] sig java.util.List#get(I)Ljava/lang/Object; : E erasure TypeVariableBounds$Element
+TOKEN @31:20
+ARGUMENTS @31:23
+TOKEN @31:23
+IDENTIFIER @31:24 id i indexInList.i [v package] : int : int
+TOKEN @31:24
+TOKEN @31:25
+TOKEN @31:27
+IDENTIFIER @31:30 id search indexInList.search [v package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @31:30
+TOKEN @31:36
+BLOCK @31:38
+TOKEN @31:38
+RETURN_STATEMENT @32:9
+TOKEN @32:9
+IDENTIFIER @32:16 id i indexInList.i [v package] : int : int
+TOKEN @32:16
+TOKEN @32:17
+TOKEN @33:7
+TOKEN @34:5
+RETURN_STATEMENT @35:5
+TOKEN @35:5
+UNARY_MINUS @35:12 : int = -1
+TOKEN @35:12
+INT_LITERAL @35:13 : int = 1
+TOKEN @35:13
+TOKEN @35:14
+TOKEN @36:3
+METHOD @38:3 method TypeVariableBounds.stream [m static package] : ? (TypeVariableBounds$Element,java.util.stream.Stream<T erasure TypeVariableBounds$Node>,boolean) returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> throws [] sig TypeVariableBounds#stream(LTypeVariableBounds$Element;Ljava/util/stream/Stream;Z)Ljava/util/stream/Stream; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing TypeVariableBounds flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [root, candidates, web] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @38:3
+TOKEN @38:3
+TYPE_PARAMETERS @38:10
+TOKEN @38:10
+TYPE_PARAMETER @38:11
+IDENTIFIER @38:11 id T stream.T [t package] : T erasure TypeVariableBounds$Node : T erasure TypeVariableBounds$Node
+TOKEN @38:11
+TOKEN @38:13
+LIST @38:21
+IDENTIFIER @38:21 id Node TypeVariableBounds.Node [t static abstract package] : TypeVariableBounds$Node : TypeVariableBounds$Node
+TOKEN @38:21
+TOKEN @38:25
+PARAMETERIZED_TYPE @38:27 : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+IDENTIFIER @38:27 id Stream java.util.stream.Stream [t public interface] : java.util.stream.Stream<T erasure TypeVariableBounds$Node> : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @38:27
+TYPE_ARGUMENTS @38:33
+TOKEN @38:33
+IDENTIFIER @38:34 id T stream.T [t package] : T erasure TypeVariableBounds$Node : T erasure TypeVariableBounds$Node
+TOKEN @38:34
+TOKEN @38:35
+IDENTIFIER @38:37 id stream TypeVariableBounds.stream [m static package] : ? (TypeVariableBounds$Element,java.util.stream.Stream<T erasure TypeVariableBounds$Node>,boolean) returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> throws [] sig TypeVariableBounds#stream(LTypeVariableBounds$Element;Ljava/util/stream/Stream;Z)Ljava/util/stream/Stream; : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @38:37
+TOKEN @38:43
+VARIABLE @38:44 var stream.root [v package] : TypeVariableBounds$Element
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal true constant null owner stream TypeVariableBounds#stream(LTypeVariableBounds$Element;Ljava/util/stream/Stream;Z)Ljava/util/stream/Stream; [static, package] returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> parameters 3 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue3falsefalse
+MODIFIERS
+IDENTIFIER @38:44 id Element TypeVariableBounds.Element [t static package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @38:44
+IDENTIFIER @38:52 id root stream.root [v package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @38:52
+TOKEN @38:56
+VARIABLE @38:58 var stream.candidates [v package] : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal false constant null owner stream TypeVariableBounds#stream(LTypeVariableBounds$Element;Ljava/util/stream/Stream;Z)Ljava/util/stream/Stream; [static, package] returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> parameters 3 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue3falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @38:58 : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+IDENTIFIER @38:58 id Stream java.util.stream.Stream [t public interface] : java.util.stream.Stream<T erasure TypeVariableBounds$Node> : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @38:58
+TYPE_ARGUMENTS @38:64
+TOKEN @38:64
+IDENTIFIER @38:65 id T stream.T [t package] : T erasure TypeVariableBounds$Node : T erasure TypeVariableBounds$Node
+TOKEN @38:65
+TOKEN @38:66
+IDENTIFIER @38:68 id candidates stream.candidates [v package] : java.util.stream.Stream<T erasure TypeVariableBounds$Node> : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @38:68
+TOKEN @38:78
+VARIABLE @38:80 var stream.web [v package] : boolean
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TypeVariableBounds flags [package] local true parameter true effectivelyFinal true constant null owner stream TypeVariableBounds#stream(LTypeVariableBounds$Element;Ljava/util/stream/Stream;Z)Ljava/util/stream/Stream; [static, package] returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> parameters 3 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TypeVariableBounds type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue3falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @38:80 : boolean
+TOKEN @38:80
+IDENTIFIER @38:88 id web stream.web [v package] : boolean : boolean
+TOKEN @38:88
+TOKEN @38:91
+BLOCK @38:93
+TOKEN @38:93
+IF_STATEMENT @39:5
+TOKEN @39:5
+TOKEN @39:8
+IDENTIFIER @39:9 id web stream.web [v package] : boolean : boolean
+TOKEN @39:9
+TOKEN @39:12
+BLOCK @39:14
+TOKEN @39:14
+EXPRESSION_STATEMENT @40:7
+ASSIGNMENT @40:7 : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+IDENTIFIER @40:7 id candidates stream.candidates [v package] : java.util.stream.Stream<T erasure TypeVariableBounds$Node> : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @40:7
+TOKEN @40:18
+METHOD_INVOCATION @40:20 call Stream.filter [m abstract public] : ? (java.util.function.Predicate<java.lang.Object>) returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> throws [] sig java.util.stream.Stream#filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream; : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @40:20 : ?
+IDENTIFIER @40:20 id candidates stream.candidates [v package] : java.util.stream.Stream<T erasure TypeVariableBounds$Node> : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @40:20
+TOKEN @40:30
+IDENTIFIER @40:31 id filter Stream.filter [m abstract public] : ? (java.util.function.Predicate<java.lang.Object>) returns java.util.stream.Stream<T erasure TypeVariableBounds$Node> throws [] sig java.util.stream.Stream#filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream; : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @40:31
+ARGUMENTS @40:37
+TOKEN @40:37
+LAMBDA_EXPRESSION @40:38 : java.util.function.Predicate<T erasure TypeVariableBounds$Node>
+VARIABLE @40:38 var test.node [v package] : T erasure TypeVariableBounds$Node
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Predicate flags [package] local true parameter true effectivelyFinal true constant null owner test java.util.function.Predicate#test(Ljava/lang/Object;)Z [abstract, public] returns boolean parameters 1 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing Predicate type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+INFERED_TYPE
+IDENTIFIER @40:38 id node test.node [v package] : T erasure TypeVariableBounds$Node : T erasure TypeVariableBounds$Node
+TOKEN @40:38
+TOKEN @40:43
+NOT_EQUAL_TO @40:46 : boolean
+IDENTIFIER @40:46 id node test.node [v package] : T erasure TypeVariableBounds$Node : T erasure TypeVariableBounds$Node
+TOKEN @40:46
+TOKEN @40:51
+IDENTIFIER @40:54 id root stream.root [v package] : TypeVariableBounds$Element : TypeVariableBounds$Element
+TOKEN @40:54
+TOKEN @40:58
+TOKEN @40:59
+TOKEN @41:5
+RETURN_STATEMENT @42:5
+TOKEN @42:5
+IDENTIFIER @42:12 id candidates stream.candidates [v package] : java.util.stream.Stream<T erasure TypeVariableBounds$Node> : java.util.stream.Stream<T erasure TypeVariableBounds$Node>
+TOKEN @42:12
+TOKEN @42:22
+TOKEN @43:3
+TOKEN @44:1
+TOKEN @45:1
