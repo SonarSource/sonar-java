@@ -49,7 +49,7 @@ class NameTranslatorTest {
   void a_type_name_denotes_its_single_type_import() {
     Predicate<Node> list = REFERENCE.and(text("List"));
     CompilationUnitTree unit = translate(mutate(recorded("Imports"), where(list, node -> node.toBuilder().clearRefs()
-      .addRefs(Ref.newBuilder().setAccess("ref").setOutcome("bound").setTarget("java.util.Collection`1")).build())), 21);
+      .addRefs(Ref.newBuilder().setAccess("ref").setOutcome("bound").setTarget("java.util.Collection<E>")).build())), 21);
 
     assertThat(describe(unit, "List")).isNotEmpty().allMatch(description -> description.endsWith(" java.util.List"));
   }

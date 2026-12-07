@@ -208,29 +208,29 @@ TOKEN @20:29
 LIST
 LIST
 TOKEN @20:31
-METHOD @21:5 method Holder.get [m abstract public] : ? () returns scopes.UnusedImportScopes$Holder::<T> throws [] sig scopes.UnusedImportScopes$Holder#get()Lscopes/UnusedImportScopes$Holder::<T>; overrides false
+METHOD @21:5 method Holder.get [m abstract public] : ? () returns T erasure java.lang.Object throws [] sig scopes.UnusedImportScopes$Holder#get()Ljava/lang/Object; overrides false
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Holder flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 IDENTIFIER @21:5 id T Holder.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
 TOKEN @21:5
-IDENTIFIER @21:7 id get Holder.get [m abstract public] : ? () returns scopes.UnusedImportScopes$Holder::<T> throws [] sig scopes.UnusedImportScopes$Holder#get()Lscopes/UnusedImportScopes$Holder::<T>; : scopes.UnusedImportScopes$Holder::<T>
+IDENTIFIER @21:7 id get Holder.get [m abstract public] : ? () returns T erasure java.lang.Object throws [] sig scopes.UnusedImportScopes$Holder#get()Ljava/lang/Object; : T erasure java.lang.Object
 TOKEN @21:7
 TOKEN @21:10
 TOKEN @21:11
 TOKEN @21:12
 TOKEN @22:3
-METHOD @24:3 method UnusedImportScopes.order [m package] : ? (?,?) returns void throws [] sig scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V overrides false
+METHOD @24:3 method UnusedImportScopes.order [m package] : ? (java.util.List<java.lang.String>,java.util.Comparator<java.lang.String>) returns void throws [] sig scopes.UnusedImportScopes#order(Ljava/util/List;Ljava/util/Comparator;)V overrides false
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing UnusedImportScopes flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [list, comparator] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 PRIMITIVE_TYPE @24:3 : void
 TOKEN @24:3
-IDENTIFIER @24:8 id order UnusedImportScopes.order [m package] : ? (?,?) returns void throws [] sig scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V : void
+IDENTIFIER @24:8 id order UnusedImportScopes.order [m package] : ? (java.util.List<java.lang.String>,java.util.Comparator<java.lang.String>) returns void throws [] sig scopes.UnusedImportScopes#order(Ljava/util/List;Ljava/util/Comparator;)V : void
 TOKEN @24:8
 TOKEN @24:13
 VARIABLE @24:14 var order.list [v package] : java.util.List<java.lang.String>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing UnusedImportScopes flags [package] local true parameter true effectivelyFinal true constant null owner order scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing UnusedImportScopes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing UnusedImportScopes flags [package] local true parameter true effectivelyFinal true constant null owner order scopes.UnusedImportScopes#order(Ljava/util/List;Ljava/util/Comparator;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing UnusedImportScopes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @24:14 : java.util.List<java.lang.String>
 IDENTIFIER @24:14 id List java.util.List [t public interface] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
@@ -244,7 +244,7 @@ IDENTIFIER @24:27 id list order.list [v package] : java.util.List<java.lang.Stri
 TOKEN @24:27
 TOKEN @24:31
 VARIABLE @24:33 var order.comparator [v package] : java.util.Comparator<java.lang.String>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing UnusedImportScopes flags [package] local true parameter true effectivelyFinal true constant null owner order scopes.UnusedImportScopes#order(Ljava/lang/Object;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing UnusedImportScopes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing UnusedImportScopes flags [package] local true parameter true effectivelyFinal true constant null owner order scopes.UnusedImportScopes#order(Ljava/util/List;Ljava/util/Comparator;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing UnusedImportScopes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @24:33 : java.util.Comparator<java.lang.String>
 IDENTIFIER @24:33 id Comparator java.util.Comparator [t public interface] : java.util.Comparator<java.lang.String> @java.lang.FunctionalInterface : java.util.Comparator<java.lang.String>

@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class JTypeTest {
 
   private static final String LIST = "java.util.List";
-  private static final String LIST_VARIABLE = "java.util.List`1<E>";
+  private static final String LIST_VARIABLE = "java.util.List<E>::<E>";
 
   private final JTypeFixtures fixtures = new JTypeFixtures();
   private final JSema sema = fixtures.sema;
@@ -144,7 +144,7 @@ class JTypeTest {
   @Test
   void type_variable_named_simply_is_the_one_its_declaration_spells_in_full() {
     JType simple = JType.typeVar(sema, "E", "E");
-    JType other = JType.typeVar(sema, "E", "java.util.Set`1<E>");
+    JType other = JType.typeVar(sema, "E", "java.util.Set<E>::<E>");
 
     assertThat(simple).isEqualTo(variable);
     assertThat(variable).isEqualTo(simple).isNotEqualTo(other).isNotEqualTo(JType.typeVar(sema, "E", null));

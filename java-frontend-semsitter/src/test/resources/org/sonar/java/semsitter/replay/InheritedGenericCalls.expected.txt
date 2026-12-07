@@ -79,17 +79,17 @@ TOKEN @6:13
 IDENTIFIER @6:17 id block AbstractBuilder.block [v private] : int : int
 TOKEN @6:17
 TOKEN @6:22
-METHOD @8:5 method AbstractBuilder.setBlockSize [m package] : ? (int) returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; overrides false
+METHOD @8:5 method AbstractBuilder.setBlockSize [m package] : ? (int) returns B erasure Codec$AbstractBuilder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; overrides false
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [size] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 IDENTIFIER @8:5 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
 TOKEN @8:5
-IDENTIFIER @8:7 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+IDENTIFIER @8:7 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns B erasure Codec$AbstractBuilder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; : B erasure Codec$AbstractBuilder
 TOKEN @8:7
 TOKEN @8:19
 VARIABLE @8:20 var setBlockSize.size [v package] : int
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] local true parameter true effectivelyFinal true constant null owner setBlockSize Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; [package] returns Codec$AbstractBuilder::<B> parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing AbstractBuilder type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] local true parameter true effectivelyFinal true constant null owner setBlockSize Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; [package] returns B erasure Codec$AbstractBuilder parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing AbstractBuilder type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 PRIMITIVE_TYPE @8:20 : int
 TOKEN @8:20
@@ -112,22 +112,22 @@ TOKEN @9:20
 TOKEN @9:24
 RETURN_STATEMENT @10:7
 TOKEN @10:7
-METHOD_INVOCATION @10:14 call AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+METHOD_INVOCATION @10:14 call AbstractBuilder.asThis [m package] : ? () returns B erasure Codec$AbstractBuilder throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder; : B erasure Codec$AbstractBuilder
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
-IDENTIFIER @10:14 id asThis AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+IDENTIFIER @10:14 id asThis AbstractBuilder.asThis [m package] : ? () returns B erasure Codec$AbstractBuilder throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder; : B erasure Codec$AbstractBuilder
 TOKEN @10:14
 ARGUMENTS @10:20
 TOKEN @10:20
 TOKEN @10:21
 TOKEN @10:22
 TOKEN @11:5
-METHOD @13:5 method AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; overrides false
+METHOD @13:5 method AbstractBuilder.asThis [m package] : ? () returns B erasure Codec$AbstractBuilder throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder; overrides false
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 IDENTIFIER @13:5 id B AbstractBuilder.B [t package] : B erasure Codec$AbstractBuilder : B erasure Codec$AbstractBuilder
 TOKEN @13:5
-IDENTIFIER @13:7 id asThis AbstractBuilder.asThis [m package] : ? () returns Codec$AbstractBuilder::<B> throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder::<B>; : Codec$AbstractBuilder::<B>
+IDENTIFIER @13:7 id asThis AbstractBuilder.asThis [m package] : ? () returns B erasure Codec$AbstractBuilder throws [] sig Codec$AbstractBuilder#asThis()LCodec$AbstractBuilder; : B erasure Codec$AbstractBuilder
 TOKEN @13:7
 TOKEN @13:13
 TOKEN @13:14
@@ -194,9 +194,9 @@ TOKEN @21:13
 BLOCK @21:15
 TOKEN @21:15
 EXPRESSION_STATEMENT @22:7
-METHOD_INVOCATION @22:7 call AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+METHOD_INVOCATION @22:7 call AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; : Base16$Builder
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [size] parameterMetadata []
-IDENTIFIER @22:7 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+IDENTIFIER @22:7 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; : Base16$Builder
 TOKEN @22:7
 ARGUMENTS @22:19
 TOKEN @22:19
@@ -219,9 +219,9 @@ BLOCK @25:25
 TOKEN @25:25
 RETURN_STATEMENT @26:7
 TOKEN @26:7
-METHOD_INVOCATION @26:14 call AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+METHOD_INVOCATION @26:14 call AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; : Base16$Builder
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing AbstractBuilder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [size] parameterMetadata []
-IDENTIFIER @26:14 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder::<B>; : Base16$Builder
+IDENTIFIER @26:14 id setBlockSize AbstractBuilder.setBlockSize [m package] : ? (int) returns Base16$Builder throws [] sig Codec$AbstractBuilder#setBlockSize(I)LCodec$AbstractBuilder; : Base16$Builder
 TOKEN @26:14
 ARGUMENTS @26:26
 TOKEN @26:26

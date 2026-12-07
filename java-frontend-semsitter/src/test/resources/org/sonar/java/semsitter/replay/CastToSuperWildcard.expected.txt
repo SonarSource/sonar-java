@@ -50,15 +50,15 @@ TOKEN @3:31
 IDENTIFIER @3:33 id number CastToSuperWildcard.number [v final package] : java.lang.Class<java.lang.Number> : java.lang.Class<java.lang.Number>
 TOKEN @3:33
 TOKEN @3:39
-CONSTRUCTOR @5:3 method CastToSuperWildcard.<init> [m package] : ? (java.lang.Object,?) returns void throws [] sig CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Object;)V overrides false
+CONSTRUCTOR @5:3 method CastToSuperWildcard.<init> [m package] : ? (java.lang.Object,java.lang.Class<java.lang.Integer>) returns void throws [] sig CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Class;)V overrides false
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CastToSuperWildcard flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [type, integer] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
-IDENTIFIER @5:3 id CastToSuperWildcard CastToSuperWildcard.<init> [m package] : ? (java.lang.Object,?) returns void throws [] sig CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Object;)V : void
+IDENTIFIER @5:3 id CastToSuperWildcard CastToSuperWildcard.<init> [m package] : ? (java.lang.Object,java.lang.Class<java.lang.Integer>) returns void throws [] sig CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Class;)V : void
 TOKEN @5:3
 TOKEN @5:22
 VARIABLE @5:23 var <init>.type [v package] : java.lang.Object
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CastToSuperWildcard flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CastToSuperWildcard type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CastToSuperWildcard flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CastToSuperWildcard type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @5:23 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
 TOKEN @5:23
@@ -66,7 +66,7 @@ IDENTIFIER @5:30 id type <init>.type [v package] : java.lang.Object : java.lang.
 TOKEN @5:30
 TOKEN @5:34
 VARIABLE @5:36 var <init>.integer [v package] : java.lang.Class<java.lang.Integer>
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastToSuperWildcard flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CastToSuperWildcard type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastToSuperWildcard flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastToSuperWildcard#<init>(Ljava/lang/Object;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CastToSuperWildcard type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @5:36 : java.lang.Class<java.lang.Integer>
 IDENTIFIER @5:36 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Integer> : java.lang.Class<java.lang.Integer>
@@ -105,9 +105,9 @@ TOKEN @6:31
 TOKEN @6:32
 LIST
 TOKEN @6:33
-METHOD_INVOCATION @6:35 call CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<!capture! erasure java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Object; : java.lang.Class<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @6:35 call CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<!capture! erasure java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastToSuperWildcard flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
-IDENTIFIER @6:35 id fromObject CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<!capture! erasure java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Object; : java.lang.Class<!capture! erasure java.lang.Object>
+IDENTIFIER @6:35 id fromObject CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<!capture! erasure java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<!capture! erasure java.lang.Object>
 TOKEN @6:35
 ARGUMENTS @6:45
 TOKEN @6:45
@@ -143,7 +143,7 @@ IDENTIFIER @7:45 id integer <init>.integer [v package] : java.lang.Class<java.la
 TOKEN @7:45
 TOKEN @7:52
 TOKEN @8:3
-METHOD @10:3 method CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Object; overrides false
+METHOD @10:3 method CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; overrides false
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastToSuperWildcard flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MODIFIERS @10:3
 TOKEN @10:3
@@ -156,11 +156,11 @@ TOKEN @10:15
 UNBOUNDED_WILDCARD @10:16
 TOKEN @10:16
 TOKEN @10:17
-IDENTIFIER @10:19 id fromObject CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Object; : java.lang.Class<java.lang.Object>
+IDENTIFIER @10:19 id fromObject CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<java.lang.Object>
 TOKEN @10:19
 TOKEN @10:29
 VARIABLE @10:30 var fromObject.o [v package] : java.lang.Object
-  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CastToSuperWildcard flags [package] local true parameter true effectivelyFinal true constant null owner fromObject CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Object; [static, package] returns java.lang.Class<java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing CastToSuperWildcard type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CastToSuperWildcard flags [package] local true parameter true effectivelyFinal true constant null owner fromObject CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; [static, package] returns java.lang.Class<java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing CastToSuperWildcard type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
 MODIFIERS
 IDENTIFIER @10:30 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
 TOKEN @10:30

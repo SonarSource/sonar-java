@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonarsource.semsitter.wire.Fact;
@@ -38,6 +39,9 @@ final class SemaFacts {
   static final String NULL_TYPE_NAME = "<nulltype>";
   static final String UNKNOWN_TYPE_NAME = "!Unknown!";
   static final String OBJECT_TYPE = "java.lang.Object";
+  private static final Pattern DESCRIPTOR_RESULT = Pattern.compile("\\[*(?:[VZBCSIJFD]|L[^;()]+;)");
+  static final String INSTANCE_TERM = "java::{instance}(";
+  static final String ARRAY_TERM = "java::{array}(";
   static final String DEPRECATED_ANNOTATION = "java.lang.Deprecated";
 
   private SemaFacts() {
@@ -63,7 +67,7 @@ final class SemaFacts {
     }
     int hash = id.indexOf('#');
     String owner = hash < 0 ? id : id.substring(0, hash);
-    if (owner.indexOf('%') >= 0 || owner.indexOf('(') >= 0 || (owner.indexOf('<') >= 0 && hash < 0)) {
+    if (owner.indexOf('%') >= 0 || owner.indexOf('(') >= 0 || (hash < 0 && isTypeParameterId(owner))) {
       return;
     }
     String erased = erase(owner);
@@ -181,6 +185,10 @@ final class SemaFacts {
     }
     String owner = id.substring(0, hash);
     String rest = id.substring(hash + 1);
+    MemberId described = parseDescriptorMember(owner, rest);
+    if (described != null) {
+      return described;
+    }
     int paren = rest.endsWith(")") ? rest.lastIndexOf('(') : -1;
     if (paren < 0) {
       return new MemberId(owner, rest, null, false, -1, List.of());
@@ -193,27 +201,123 @@ final class SemaFacts {
     return new MemberId(owner, name, params, arityOnly, arity, paramList);
   }
 
+  /**
+   * The id without the type parameter names of its types ({@code Owner<T>#m<E>(List<E>)} is {@code Owner#m<E>(List)}).
+   * The head of a method and the {@code ::<T>} of a type parameter item are kept.
+   */
+  /** A member spelled with its JVM descriptor, {@code name(Ljava/lang/String;I)V}, read as its name and parameter type names. */
+  @Nullable
+  private static MemberId parseDescriptorMember(String owner, String rest) {
+    int open = rest.indexOf('(');
+    int close = rest.lastIndexOf(')');
+    if (open <= 0 || close < open || close == rest.length() - 1 || !DESCRIPTOR_RESULT.matcher(rest.substring(close + 1)).matches()) {
+      return null;
+    }
+    String descriptor = rest.substring(open, close + 1);
+    List<String> names = new ArrayList<>();
+    int index = 1;
+    while (index < descriptor.length() - 1) {
+      int start = index;
+      while (descriptor.charAt(index) == '[') {
+        index++;
+      }
+      index = descriptor.charAt(index) == 'L' ? descriptor.indexOf(';', index) + 1 : index + 1;
+      if (index <= start || index > descriptor.length() - 1) {
+        return null;
+      }
+      names.add(descriptorName(descriptor.substring(start, index)));
+    }
+    return new MemberId(owner, rest.substring(0, open), String.join(",", names), false, names.size(), names);
+  }
+
+  private static String descriptorName(String descriptor) {
+    int dimensions = 0;
+    while (descriptor.charAt(dimensions) == '[') {
+      dimensions++;
+    }
+    String element = descriptor.substring(dimensions);
+    String name = element.startsWith("L") ? element.substring(1, element.length() - 1).replace('/', '.') : switch (element.charAt(0)) {
+      case 'B' -> "byte";
+      case 'C' -> "char";
+      case 'D' -> "double";
+      case 'F' -> "float";
+      case 'I' -> "int";
+      case 'J' -> "long";
+      case 'S' -> "short";
+      case 'Z' -> "boolean";
+      default -> element;
+    };
+    return name + ARRAY_SUFFIX.repeat(dimensions);
+  }
+
   static String erase(String id) {
-    if (id.indexOf('`') < 0) {
+    if (id.startsWith(INSTANCE_TERM) && id.endsWith(")")) {
+      return erase(operands(id.substring(INSTANCE_TERM.length(), id.length() - 1)).get(0));
+    }
+    if (id.indexOf('<') < 0) {
       return id;
     }
     StringBuilder out = new StringBuilder(id.length());
+    boolean headAllowed = false;
     int i = 0;
     while (i < id.length()) {
       char current = id.charAt(i);
-      i++;
-      if (current == '`') {
-        while (i < id.length() && Character.isDigit(id.charAt(i))) {
-          i++;
-        }
-      } else {
+      if (current == '#') {
+        headAllowed = true;
+      } else if (current == '(') {
+        headAllowed = false;
+      }
+      boolean kept = current != '<' || headAllowed || (i >= 2 && id.startsWith("::", i - 2));
+      if (kept) {
         out.append(current);
+        i++;
+      } else {
+        i = closingAngle(id, i) + 1;
       }
     }
     return out.toString();
   }
 
-  static String simpleName(String fqn) {
+  private static int closingAngle(String id, int open) {
+    int depth = 0;
+    for (int i = open; i < id.length(); i++) {
+      char current = id.charAt(i);
+      if (current == '<') {
+        depth++;
+      } else if (current == '>' && (i == 0 || id.charAt(i - 1) != '-') && --depth == 0) {
+        return i;
+      }
+    }
+    return id.length() - 1;
+  }
+
+  /** The operands of a type term body, split on the semicolons outside brackets. */
+  static List<String> operands(String body) {
+    List<String> parts = new ArrayList<>();
+    int depth = 0;
+    int start = 0;
+    for (int i = 0; i < body.length(); i++) {
+      char current = body.charAt(i);
+      if (current == '<' || current == '(' || current == '{') {
+        depth++;
+      } else if ((current == '>' && (i == 0 || body.charAt(i - 1) != '-')) || current == ')' || current == '}') {
+        depth--;
+      } else if (current == ';' && depth == 0) {
+        parts.add(body.substring(start, i));
+        start = i + 1;
+      }
+    }
+    parts.add(body.substring(start));
+    return parts;
+  }
+
+  /** Whether the id is a type parameter item, {@code <owner>::<T>}. */
+  static boolean isTypeParameterId(String id) {
+    return id.endsWith(">") && id.lastIndexOf("::<") > 0;
+  }
+
+  static String simpleName(String id) {
+    String fqn = erase(id);
     int boundary = Math.max(fqn.lastIndexOf('.'), fqn.lastIndexOf('$'));
     String name = boundary < 0 ? fqn : fqn.substring(boundary + 1);
     return isAnonymousName(name) ? "" : name;
@@ -287,13 +391,33 @@ final class SemaFacts {
   static List<String> flat(List<String> strings) {
     List<String> values = new ArrayList<>();
     for (String value : strings) {
-      for (String part : value.split(",")) {
+      for (String part : splitOutsideBrackets(value)) {
         if (!part.isBlank()) {
           values.add(part.trim());
         }
       }
     }
     return values;
+  }
+
+  /** The comma separated parts of {@code value}, apart from the commas inside the type arguments or parameters of an id. */
+  private static List<String> splitOutsideBrackets(String value) {
+    List<String> parts = new ArrayList<>();
+    int depth = 0;
+    int start = 0;
+    for (int i = 0; i < value.length(); i++) {
+      char current = value.charAt(i);
+      if (current == '<' || current == '(' || current == '{') {
+        depth++;
+      } else if ((current == '>' && (i == 0 || value.charAt(i - 1) != '-')) || current == ')' || current == '}') {
+        depth--;
+      } else if (current == ',' && depth == 0) {
+        parts.add(value.substring(start, i));
+        start = i + 1;
+      }
+    }
+    parts.add(value.substring(start));
+    return parts;
   }
 
   private static List<String> splitParams(String params) {

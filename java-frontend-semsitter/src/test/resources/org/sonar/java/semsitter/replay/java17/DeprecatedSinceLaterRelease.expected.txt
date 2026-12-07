@@ -39,7 +39,7 @@ METHOD @5:3 method DeprecatedSinceLaterRelease.url [m package] : ? () returns ja
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedSinceLaterRelease flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
-IDENTIFIER @5:3 id URL java.net.URL [t final public] : java.net.URL @jdk.internal.vm.annotation.AOTSafeClassInitializer : java.net.URL
+IDENTIFIER @5:3 id URL java.net.URL [t final public] : java.net.URL : java.net.URL
 TOKEN @5:3
 IDENTIFIER @5:7 id url DeprecatedSinceLaterRelease.url [m package] : ? () returns java.net.URL throws [java.lang.Exception] sig DeprecatedSinceLaterRelease#url()Ljava/net/URL; : java.net.URL
 TOKEN @5:7

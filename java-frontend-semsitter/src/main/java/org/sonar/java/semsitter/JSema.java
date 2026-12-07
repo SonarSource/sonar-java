@@ -205,7 +205,6 @@ final class JSema implements Sema {
    * creating a second symbol.
    */
   void ingestDocument(Document document) {
-    factTypes.invalidateDeclaredVariables();
     for (FactEntry entry : document.getFactsList()) {
       facts.put(entry.getKey(), entry.getValue());
     }
@@ -213,7 +212,7 @@ final class JSema implements Sema {
       String id = element.getId();
       if (!id.isEmpty()) {
         dumpSymbols.put(id, element);
-        if ("type".equals(element.getKind()) && id.indexOf('<') < 0) {
+        if ("type".equals(element.getKind()) && !SemaFacts.isTypeParameterId(id)) {
           caches.binaryNames.binaryName(erase(id));
         }
       }
@@ -376,7 +375,7 @@ final class JSema implements Sema {
     if (id.indexOf('#') >= 0) {
       return memberFactory().createMember(id);
     }
-    if (id.indexOf('<') >= 0) {
+    if (SemaFacts.isTypeParameterId(id)) {
       return memberFactory().typeParameter(id);
     }
     return typeSymbol(erase(id));

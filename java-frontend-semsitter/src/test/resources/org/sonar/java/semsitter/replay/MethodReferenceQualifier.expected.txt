@@ -58,17 +58,17 @@ TOKEN @5:45
 LIST
 LIST
 TOKEN @5:47
-METHOD @6:5 method Converter.apply [m abstract public] : ? (java.lang.String) returns MethodReferenceQualifier$Converter::<T> throws [E erasure java.lang.Exception] sig MethodReferenceQualifier$Converter#apply(Ljava/lang/String;)LMethodReferenceQualifier$Converter::<T>; overrides false
+METHOD @6:5 method Converter.apply [m abstract public] : ? (java.lang.String) returns T erasure java.lang.Object throws [E erasure java.lang.Exception] sig MethodReferenceQualifier$Converter#apply(Ljava/lang/String;)Ljava/lang/Object; overrides false
   details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Converter flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 IDENTIFIER @6:5 id T Converter.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
 TOKEN @6:5
-IDENTIFIER @6:7 id apply Converter.apply [m abstract public] : ? (java.lang.String) returns MethodReferenceQualifier$Converter::<T> throws [E erasure java.lang.Exception] sig MethodReferenceQualifier$Converter#apply(Ljava/lang/String;)LMethodReferenceQualifier$Converter::<T>; : MethodReferenceQualifier$Converter::<T>
+IDENTIFIER @6:7 id apply Converter.apply [m abstract public] : ? (java.lang.String) returns T erasure java.lang.Object throws [E erasure java.lang.Exception] sig MethodReferenceQualifier$Converter#apply(Ljava/lang/String;)Ljava/lang/Object; : T erasure java.lang.Object
 TOKEN @6:7
 TOKEN @6:12
 VARIABLE @6:13 var apply.value [v package] : java.lang.String
-  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Converter flags [package] local true parameter true effectivelyFinal true constant null owner apply MethodReferenceQualifier$Converter#apply(Ljava/lang/String;)LMethodReferenceQualifier$Converter::<T>; [abstract, public] returns MethodReferenceQualifier$Converter::<T> parameters 1 thrown 1 overridden 0 declared true usages 0 metadata 0 enclosing Converter type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Converter flags [package] local true parameter true effectivelyFinal true constant null owner apply MethodReferenceQualifier$Converter#apply(Ljava/lang/String;)Ljava/lang/Object; [abstract, public] returns T erasure java.lang.Object parameters 1 thrown 1 overridden 0 declared true usages 0 metadata 0 enclosing Converter type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 IDENTIFIER @6:13 id String java.lang.String [t final public] : java.lang.String : java.lang.String
 TOKEN @6:13
@@ -89,7 +89,7 @@ IDENTIFIER @9:3 id Converter MethodReferenceQualifier.Converter [t static public
 TOKEN @9:3
 TYPE_ARGUMENTS @9:12
 TOKEN @9:12
-IDENTIFIER @9:13 id URL java.net.URL [t final public] : java.net.URL @jdk.internal.vm.annotation.AOTSafeClassInitializer : java.net.URL
+IDENTIFIER @9:13 id URL java.net.URL [t final public] : java.net.URL : java.net.URL
 TOKEN @9:13
 TOKEN @9:16
 IDENTIFIER @9:18 id MalformedURLException java.net.MalformedURLException [t public] : java.net.MalformedURLException : java.net.MalformedURLException
@@ -99,7 +99,7 @@ IDENTIFIER @9:41 id URL MethodReferenceQualifier.URL [v static final public] : M
 TOKEN @9:41
 TOKEN @9:45
 METHOD_REFERENCE @9:47 : MethodReferenceQualifier$Converter<java.net.URL,java.net.MalformedURLException>
-IDENTIFIER @9:47 id URL java.net.URL [t final public] : java.net.URL @jdk.internal.vm.annotation.AOTSafeClassInitializer : java.net.URL
+IDENTIFIER @9:47 id URL java.net.URL [t final public] : java.net.URL : java.net.URL
 TOKEN @9:47
 TOKEN @9:50
 IDENTIFIER @9:52 id new URL.<init> [m public deprecated] : ? @java.lang.Deprecated (java.lang.String) returns void throws [java.net.MalformedURLException] sig java.net.URL#<init>(Ljava/lang/String;)V : void

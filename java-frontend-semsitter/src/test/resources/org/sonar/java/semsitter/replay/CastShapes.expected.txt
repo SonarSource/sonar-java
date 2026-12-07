@@ -103,15 +103,15 @@ TOKEN @8:56
 LIST
 LIST
 TOKEN @8:58
-CONSTRUCTOR @9:5 method Record.<init> [m package] : ? (?) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Object;)V overrides false
+CONSTRUCTOR @9:5 method Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V overrides false
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Record flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [raw] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
-IDENTIFIER @9:5 id Record Record.<init> [m package] : ? (?) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Object;)V : void
+IDENTIFIER @9:5 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : void
 TOKEN @9:5
 TOKEN @9:11
 VARIABLE @9:12 var <init>.raw [v package] : java.lang.Class<java.lang.Object>
-  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Record flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastShapes$Record#<init>(Ljava/lang/Object;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Record type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Record flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastShapes$Record#<init>(Ljava/lang/Class;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Record type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @9:12 : java.lang.Class<java.lang.Object>
 IDENTIFIER @9:12 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
@@ -184,11 +184,11 @@ TOKEN @13:21
 TOKEN @13:22
 LIST
 TOKEN @13:23
-NEW_CLASS @13:25 new Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Object;)V : CastShapes$Record
+NEW_CLASS @13:25 new Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Record flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [raw] parameterMetadata []
 TOKEN @13:25
 PARAMETERIZED_TYPE @13:29 : CastShapes$Record
-IDENTIFIER @13:29 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Object;)V : CastShapes$Record
+IDENTIFIER @13:29 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
 TOKEN @13:29
 TYPE_ARGUMENTS @13:35
 TOKEN @13:35
@@ -269,10 +269,10 @@ TOKEN @18:21
 TOKEN @18:22
 LIST
 TOKEN @18:23
-NEW_CLASS @18:25 new Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Object;)V : CastShapes$Record
+NEW_CLASS @18:25 new Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Record flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [raw] parameterMetadata []
 TOKEN @18:25
-IDENTIFIER @18:29 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Object;)V : CastShapes$Record
+IDENTIFIER @18:29 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
 TOKEN @18:29
 ARGUMENTS @18:35
 TOKEN @18:35

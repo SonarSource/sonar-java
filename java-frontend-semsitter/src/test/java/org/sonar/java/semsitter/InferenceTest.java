@@ -115,7 +115,7 @@ class InferenceTest {
 
   @Test
   void type_argument_still_open_is_not_the_return() {
-    JType open = JType.typeVar(fixtures.sema, "E", "lib.Other`1<E>");
+    JType open = JType.typeVar(fixtures.sema, "E", "lib.Other<E>::<E>");
 
     assertThat(inference.invocationReturn(fixtures.method(OPTIONAL, "get"), fixtures.type(OPTIONAL, open), List.of())).isEqualTo(open);
     assertThat(inference.invocationReturn(fixtures.method(OPTIONAL, "get"), fixtures.type(OPTIONAL), List.of())).isEqualTo(fixtures.object());
@@ -229,7 +229,7 @@ class InferenceTest {
     assertThat(inference.rawReturn(fixtures.method("java.lang.Object", "clone"))).isNull();
     assertThat(inference.rawReturn(boxMethod("held"))).isEqualTo(fixtures.object());
     JMethodSymbol sourceHeld = boxMethod("held");
-    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>").symbol());
+    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>::<T>").symbol());
     assertThat(inference.rawReturn(sourceHeld)).isEqualTo(fixtures.object());
   }
 
