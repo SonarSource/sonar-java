@@ -496,7 +496,13 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean isDynamicFormat(Tree tree) {
     return tree instanceof MethodInvocationTree mit
       && FORMAT_METHODS.matches(mit)
-      && hasDynamicStringParameters(mit);
+      && (hasDynamicReceiver(mit) || hasDynamicStringParameters(mit));
+  }
+
+  private static boolean hasDynamicReceiver(MethodInvocationTree mit) {
+    return !mit.methodSymbol().isStatic()
+      && mit.methodSelect() instanceof MemberSelectExpressionTree select
+      && isDynamicFormatOperand(select.expression());
   }
 
   /**
@@ -505,16 +511,18 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean hasDynamicStringParameters(MethodInvocationTree mit) {
     boolean firstArg = true;
     for (ExpressionTree arg: mit.arguments()) {
-      Type type = arg.symbolType();
-      // `format` has a variant with Locale as the first argument - we do not need to check that parameter.
-      boolean isFirstLocaleArgument = firstArg && type.is("java.util.Locale");
-      // Primitives will not lead to SQL injection, so the code is compliant.
-      if (!isFirstLocaleArgument && !type.isUnknown() && !isPrimitiveOrWrapper(type)
-        && arg.asConstant().isEmpty() && !isSafeExpression(arg, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL)) {
+      boolean isFirstLocaleArgument = firstArg && arg.symbolType().is("java.util.Locale");
+      if (!isFirstLocaleArgument && isDynamicFormatOperand(arg)) {
         return true;
       }
       firstArg = false;
     }
     return false;
+  }
+
+  private static boolean isDynamicFormatOperand(ExpressionTree operand) {
+    Type type = operand.symbolType();
+    return !type.isUnknown() && !isPrimitiveOrWrapper(type)
+      && operand.asConstant().isEmpty() && !isSafeExpression(operand, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL);
   }
 }

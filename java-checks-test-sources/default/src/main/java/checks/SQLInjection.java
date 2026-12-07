@@ -427,6 +427,50 @@ class SQLFormat {
     this.stmt.execute(query);
   }
 
+  public void formattedInline(String input) throws SQLException {
+    this.stmt.execute("SELECT %s".formatted(input)); // Noncompliant
+  }
+
+  public void formattedInlineConst() throws SQLException {
+    this.stmt.execute("SELECT %s".formatted("1"));
+  }
+
+  public void formattedInlineMultipleArgs(String a, String b) throws SQLException {
+    this.stmt.execute("SELECT %s FROM %s".formatted(a, b)); // Noncompliant
+  }
+
+  public void formattedInlineObject(Object input) throws SQLException {
+    this.stmt.execute("SELECT %s".formatted(input)); // Noncompliant
+  }
+
+  public void formattedInlinePrimitive(int input) throws SQLException {
+    this.stmt.execute("SELECT %s".formatted(input));
+  }
+
+  public void formatInlineMultipleArgs(String a, String b) throws SQLException {
+    this.stmt.execute(String.format("SELECT %s FROM %s", a, b)); // Noncompliant
+  }
+
+  public void formatInlineObject(Object input) throws SQLException {
+    this.stmt.execute(String.format("SELECT %s", input)); // Noncompliant
+  }
+
+  public void formatInlineLocale(Locale locale, String input) throws SQLException {
+    this.stmt.execute(String.format(locale, "SELECT %s", input)); // Noncompliant
+  }
+
+  public void formatDynamicTemplate(String template) throws SQLException {
+    this.stmt.execute(String.format(template, "1")); // Noncompliant
+  }
+
+  public void formattedDynamicReceiver(String template) throws SQLException {
+    this.stmt.execute(template.formatted("1")); // Noncompliant
+  }
+
+  public void formattedDynamicReceiverNoArgs(String template) throws SQLException {
+    this.stmt.execute(template.formatted()); // Noncompliant
+  }
+
   public void plusAssignment(String input) throws SQLException {
     String query = "SELECT";
     query += String.format("WHERE col = %c", input);
