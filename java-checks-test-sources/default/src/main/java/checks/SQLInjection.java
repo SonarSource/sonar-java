@@ -833,3 +833,32 @@ class SQLFormat {
     fixedJdbc.query("SELECT 1 FROM t" + throwingHelper(), (rs, i) -> 1); // Noncompliant
   }
 }
+
+class SQLInjectionStaticFinalConstants {
+  private static final String AUDIT_TABLE = "AUDIT_LOG";
+  private static final String SCHEMA = "app";
+  private static final String QUALIFIED_AUDIT_TABLE = SCHEMA + ".AUDIT_LOG";
+  private static final String FROM_ENV = System.getenv("AUDIT_TABLE");
+  private static String mutableTable = "AUDIT_LOG";
+
+  void constantIdentifier(Connection connection) throws SQLException {
+    connection.prepareStatement("DELETE FROM " + AUDIT_TABLE); // Compliant
+  }
+
+  void qualifiedConstantIdentifier(Connection connection) throws SQLException {
+    connection.prepareStatement("DELETE FROM " + QUALIFIED_AUDIT_TABLE); // Compliant
+    connection.prepareStatement("DELETE FROM " + SQLInjectionStaticFinalConstants.AUDIT_TABLE); // Compliant
+  }
+
+  void parameter(Connection connection, String tableName) throws SQLException {
+    connection.prepareStatement("DELETE FROM " + tableName); // Noncompliant
+  }
+
+  void nonFinalField(Connection connection) throws SQLException {
+    connection.prepareStatement("DELETE FROM " + mutableTable); // Noncompliant
+  }
+
+  void notACompileTimeConstant(Connection connection) throws SQLException {
+    connection.prepareStatement("DELETE FROM " + FROM_ENV); // Noncompliant
+  }
+}
