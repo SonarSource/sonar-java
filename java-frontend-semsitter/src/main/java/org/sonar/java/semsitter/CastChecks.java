@@ -269,6 +269,16 @@ final class CastChecks {
     return "Unnecessary cast from " + displayName(((TypeCastTree) cast).expression().symbolType()) + " to " + displayName(cast.symbolType());
   }
 
+  /** Whether the operand is {@code new Type<>(..)}: its type arguments are inferred, so converting it to a parameterized type is unchecked. */
+  static boolean isDiamondCreation(ExpressionTree tree) {
+    ExpressionTree expression = tree;
+    while (expression instanceof ParenthesizedTree parenthesized) {
+      expression = parenthesized.expression();
+    }
+    return expression instanceof NewClassTree creation && creation.identifier() instanceof org.sonar.plugins.java.api.tree.ParameterizedTypeTree parameterized
+      && parameterized.typeArguments().isEmpty();
+  }
+
   static boolean isWideningPrimitiveCast(ExpressionTree tree) {
     if (!(tree instanceof TypeCastTree cast)) {
       return false;

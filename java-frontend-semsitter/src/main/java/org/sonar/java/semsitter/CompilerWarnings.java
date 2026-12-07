@@ -166,12 +166,14 @@ final class CompilerWarnings extends BaseTreeVisitor {
   public void visitTypeCast(org.sonar.plugins.java.api.tree.TypeCastTree tree) {
     Type cast = tree.type().symbolType();
     Type operand = tree.expression().symbolType();
-    boolean widening = !cast.isUnknown() && !operand.isUnknown() && operand.isSubtypeOf(cast) && CastChecks.satisfiesBounds(tree, operand)
+    boolean uncheckedConversion = cast.isParameterized() && CastChecks.isDiamondCreation(tree.expression());
+    boolean widening = !cast.isUnknown() && !operand.isUnknown() && !uncheckedConversion && operand.isSubtypeOf(cast) && CastChecks.satisfiesBounds(tree, operand)
       && sema.substitution().preservesArguments(operand, cast) && !CastChecks.changesTypeFor(tree, operand, sema.substitution())
       && !isResultOfArgumentLambda(tree);
     boolean identity = widening && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
       && elementType(cast).typeArguments().isEmpty() == elementType(operand).typeArguments().isEmpty();
-    boolean acceptedAsIs = !cast.isUnknown() && !operand.isUnknown() && !CastChecks.changesTypeFor(tree, operand, sema.substitution())
+    boolean narrowing = cast.isTypeVar() && !operand.isSubtypeOf(cast);
+    boolean acceptedAsIs = !cast.isUnknown() && !operand.isUnknown() && !narrowing && !uncheckedConversion &&!CastChecks.changesTypeFor(tree, operand, sema.substitution())
       && CastChecks.castKeepsValue(operand, cast, sema.substitution())
       && assignedTo(tree).filter(target -> !target.isUnknown() && (!cast.isPrimitive() || target.isPrimitive())
         && CastChecks.isAssignable(operand, target, sema.substitution())).isPresent();
