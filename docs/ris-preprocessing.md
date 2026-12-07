@@ -551,10 +551,8 @@ private JavaQuickFix buildQuickFix(BinaryExpressionTree tree) {
 #### java-checks/helpers Module (20+ utility classes)
 - `QuickFixHelper`: Quick fix construction and import management
 - `MethodTreeUtils`: Method pattern detection utilities
-- `UnitTestUtils`: Test code detection and test framework matchers
 - `JavaPropertiesHelper`: Java properties file handling
 - `Javadoc`: Javadoc parsing and validation
-- `SpringUtils`: Spring framework pattern detection
 - `TryCatchUtils`: Exception handling pattern utilities
 - `NullabilityDataUtils`: Nullability annotation handling
 - `RandomnessDetector`: Cryptographic randomness validation
@@ -562,6 +560,10 @@ private JavaQuickFix buildQuickFix(BinaryExpressionTree tree) {
 - `ValueBasedUtils`: Value-based class detection
 - `UnresolvedIdentifiersVisitor`: Track unresolved symbols
 - And more...
+
+#### java-frontend utils (`org.sonar.java.utils`)
+- `UnitTestUtils`: Test code detection and test framework matchers
+- `SpringUtils`: Spring framework pattern detection
 
 #### Domain-Specific Helpers
 
