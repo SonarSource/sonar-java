@@ -162,11 +162,16 @@ final class LambdaTranslator extends TranslatorPart {
   }
 
   /**
-   * The type a method reference yields, or null when it is a constructor reference or the method is generic or unknown.
-   * An unbound {@code Type::method} returning a class type variable takes it from the function's first parameter.
+   * The type a method reference yields, or null when it is a constructor reference of a generic class or the method is
+   * generic or unknown. A constructor reference yields the type it names, and an unbound {@code Type::method}
+   * returning a class type variable takes it from the function's first parameter.
    */
   @Nullable
   Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
+    if ("new".equals(reference.method().name())) {
+      Type created = reference.expression() instanceof TypeTree typeTree ? typeTree.symbolType() : null;
+      return created == null || created.isUnknown() || created.isRawType() || !(created.isClass() || created.isArray()) ? null : created;
+    }
     if (!(reference.method().symbol() instanceof JMethodSymbol method) || method.isUnknown() || "new".equals(method.name()) || "<init>".equals(method.name())) {
       return null;
     }

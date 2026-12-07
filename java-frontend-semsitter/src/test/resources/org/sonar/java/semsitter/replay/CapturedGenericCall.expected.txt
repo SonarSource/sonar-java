@@ -1,0 +1,382 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id List unknown : ?
+TOKEN @1:18
+TOKEN @1:22
+IMPORT @2:1
+TOKEN @2:1
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+IDENTIFIER @2:8 id java unknown : ?
+TOKEN @2:8
+TOKEN @2:12
+IDENTIFIER @2:13 id util unknown : ?
+TOKEN @2:13
+TOKEN @2:17
+IDENTIFIER @2:18 id function unknown : ?
+TOKEN @2:18
+TOKEN @2:26
+IDENTIFIER @2:27 id Supplier unknown : ?
+TOKEN @2:27
+TOKEN @2:35
+IMPORT @3:1
+TOKEN @3:1
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+IDENTIFIER @3:8 id java unknown : ?
+TOKEN @3:8
+TOKEN @3:12
+IDENTIFIER @3:13 id util unknown : ?
+TOKEN @3:13
+TOKEN @3:17
+IDENTIFIER @3:18 id stream unknown : ?
+TOKEN @3:18
+TOKEN @3:24
+IDENTIFIER @3:25 id Collectors unknown : ?
+TOKEN @3:25
+TOKEN @3:35
+IMPORT @4:1
+TOKEN @4:1
+MEMBER_SELECT @4:8 : ?
+MEMBER_SELECT @4:8 : ?
+MEMBER_SELECT @4:8 : ?
+IDENTIFIER @4:8 id java unknown : ?
+TOKEN @4:8
+TOKEN @4:12
+IDENTIFIER @4:13 id util unknown : ?
+TOKEN @4:13
+TOKEN @4:17
+IDENTIFIER @4:18 id stream unknown : ?
+TOKEN @4:18
+TOKEN @4:24
+IDENTIFIER @4:25 id Stream unknown : ?
+TOKEN @4:25
+TOKEN @4:31
+CLASS @6:1 class .CapturedGenericCall [t package] : CapturedGenericCall super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] members [<init>, Factory, Token, constructorReference, wildcardArgument] lookupToString 0 outermost CapturedGenericCall annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring CapturedGenericCall
+MODIFIERS
+TOKEN @6:1
+IDENTIFIER @6:7 id CapturedGenericCall .CapturedGenericCall [t package] : CapturedGenericCall : CapturedGenericCall
+TOKEN @6:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @6:27
+CLASS @7:3 class CapturedGenericCall.Token [t static package] : CapturedGenericCall$Token super java.lang.Object interfaces []
+  details declared true usages 4 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [static, package] members [<init>, get] lookupToString 0 outermost CapturedGenericCall annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring Token
+MODIFIERS @7:3
+TOKEN @7:3
+TOKEN @7:10
+IDENTIFIER @7:16 id Token CapturedGenericCall.Token [t static package] : CapturedGenericCall$Token : CapturedGenericCall$Token
+TOKEN @7:16
+TYPE_PARAMETERS @7:21
+TOKEN @7:21
+TYPE_PARAMETER @7:22
+IDENTIFIER @7:22 id T Token.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @7:22
+TOKEN @7:23
+LIST
+LIST
+TOKEN @7:25
+METHOD @8:5 method Token.get [m static package] : ? (?) returns CapturedGenericCall$Token<java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Object;)LCapturedGenericCall$Token; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @8:5
+TOKEN @8:5
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @8:12 : CapturedGenericCall$Token<java.lang.Object>
+IDENTIFIER @8:12 id Token CapturedGenericCall.Token [t static package] : CapturedGenericCall$Token<java.lang.Object> : CapturedGenericCall$Token<java.lang.Object>
+TOKEN @8:12
+TYPE_ARGUMENTS @8:17
+TOKEN @8:17
+UNBOUNDED_WILDCARD @8:18
+TOKEN @8:18
+TOKEN @8:19
+IDENTIFIER @8:21 id get Token.get [m static package] : ? (?) returns CapturedGenericCall$Token<java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Object;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<java.lang.Object>
+TOKEN @8:21
+TOKEN @8:24
+VARIABLE @8:25 var get.type [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [package] local true parameter true effectivelyFinal true constant null owner get CapturedGenericCall$Token#get(Ljava/lang/Object;)LCapturedGenericCall$Token; [static, package] returns CapturedGenericCall$Token<java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Token type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @8:25 : java.lang.Class<java.lang.Object>
+IDENTIFIER @8:25 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @8:25
+TYPE_ARGUMENTS @8:30
+TOKEN @8:30
+UNBOUNDED_WILDCARD @8:31
+TOKEN @8:31
+TOKEN @8:32
+IDENTIFIER @8:34 id type get.type [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @8:34
+TOKEN @8:38
+BLOCK @8:40
+TOKEN @8:40
+RETURN_STATEMENT @9:7
+TOKEN @9:7
+NEW_CLASS @9:14 new Token.<init> [m package] : ? () returns void throws [] sig CapturedGenericCall$Token#<init>()V : CapturedGenericCall$Token<java.lang.Object>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Token flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @9:14
+PARAMETERIZED_TYPE @9:18 : CapturedGenericCall$Token<java.lang.Object>
+IDENTIFIER @9:18 id Token Token.<init> [m package] : ? () returns void throws [] sig CapturedGenericCall$Token#<init>()V : CapturedGenericCall$Token<java.lang.Object>
+TOKEN @9:18
+TYPE_ARGUMENTS @9:23
+TOKEN @9:23
+TOKEN @9:24
+ARGUMENTS @9:25
+TOKEN @9:25
+TOKEN @9:26
+TOKEN @9:27
+TOKEN @10:5
+TOKEN @11:3
+CLASS @13:3 class CapturedGenericCall.Factory [t static package] : CapturedGenericCall$Factory super java.lang.Object interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [static, package] members [<init>, get] lookupToString 0 outermost CapturedGenericCall annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Factory
+MODIFIERS @13:3
+TOKEN @13:3
+TOKEN @13:10
+IDENTIFIER @13:16 id Factory CapturedGenericCall.Factory [t static package] : CapturedGenericCall$Factory : CapturedGenericCall$Factory
+TOKEN @13:16
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @13:24
+METHOD @14:5 method Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<T erasure java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS @14:5
+TOKEN @14:5
+TYPE_PARAMETER @14:6
+IDENTIFIER @14:6 id T get.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @14:6
+TOKEN @14:7
+PARAMETERIZED_TYPE @14:9 : java.util.function.Supplier<T erasure java.lang.Object>
+IDENTIFIER @14:9 id Supplier java.util.function.Supplier [t public interface] : java.util.function.Supplier<T erasure java.lang.Object> @java.lang.FunctionalInterface : java.util.function.Supplier<T erasure java.lang.Object>
+TOKEN @14:9
+TYPE_ARGUMENTS @14:17
+TOKEN @14:17
+IDENTIFIER @14:18 id T get.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @14:18
+TOKEN @14:19
+IDENTIFIER @14:21 id get Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<T erasure java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<T erasure java.lang.Object>
+TOKEN @14:21
+TOKEN @14:24
+VARIABLE @14:25 var get.token [v package] : CapturedGenericCall$Token<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] local true parameter true effectivelyFinal true constant null owner get CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; [package] returns java.util.function.Supplier<T erasure java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Factory type true kinds truefalsefalse other falsefalsefalsefalsetruetrue1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @14:25 : CapturedGenericCall$Token<T erasure java.lang.Object>
+IDENTIFIER @14:25 id Token CapturedGenericCall.Token [t static package] : CapturedGenericCall$Token<T erasure java.lang.Object> : CapturedGenericCall$Token<T erasure java.lang.Object>
+TOKEN @14:25
+TYPE_ARGUMENTS @14:30
+TOKEN @14:30
+IDENTIFIER @14:31 id T get.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @14:31
+TOKEN @14:32
+IDENTIFIER @14:34 id token get.token [v package] : CapturedGenericCall$Token<T erasure java.lang.Object> : CapturedGenericCall$Token<T erasure java.lang.Object>
+TOKEN @14:34
+TOKEN @14:39
+BLOCK @14:41
+TOKEN @14:41
+RETURN_STATEMENT @15:7
+TOKEN @15:7
+LAMBDA_EXPRESSION @15:14 : java.util.function.Supplier<T erasure java.lang.Object>
+TOKEN @15:14
+TOKEN @15:15
+TOKEN @15:17
+NULL_LITERAL @15:20 : <nulltype>
+TOKEN @15:20
+TOKEN @15:24
+TOKEN @16:5
+TOKEN @17:3
+CONSTRUCTOR @19:3 method CapturedGenericCall.<init> [m package] : ? (java.lang.String) returns void throws [] sig CapturedGenericCall#<init>(Ljava/lang/String;)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @19:3 id CapturedGenericCall CapturedGenericCall.<init> [m package] : ? (java.lang.String) returns void throws [] sig CapturedGenericCall#<init>(Ljava/lang/String;)V : void
+TOKEN @19:3
+TOKEN @19:22
+VARIABLE @19:23 var <init>.value [v package] : java.lang.String
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] local true parameter true effectivelyFinal true constant null owner <init> CapturedGenericCall#<init>(Ljava/lang/String;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing CapturedGenericCall type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @19:23 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @19:23
+IDENTIFIER @19:30 id value <init>.value [v package] : java.lang.String : java.lang.String
+TOKEN @19:30
+TOKEN @19:35
+BLOCK @19:37
+TOKEN @19:37
+TOKEN @19:38
+METHOD @21:3 method CapturedGenericCall.wildcardArgument [m package] : ? (CapturedGenericCall$Factory,?) returns void throws [] sig CapturedGenericCall#wildcardArgument(LCapturedGenericCall$Factory;Ljava/lang/Object;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [factory, type] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @21:3 : void
+TOKEN @21:3
+IDENTIFIER @21:8 id wildcardArgument CapturedGenericCall.wildcardArgument [m package] : ? (CapturedGenericCall$Factory,?) returns void throws [] sig CapturedGenericCall#wildcardArgument(LCapturedGenericCall$Factory;Ljava/lang/Object;)V : void
+TOKEN @21:8
+TOKEN @21:24
+VARIABLE @21:25 var wildcardArgument.factory [v package] : CapturedGenericCall$Factory
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] local true parameter true effectivelyFinal true constant null owner wildcardArgument CapturedGenericCall#wildcardArgument(LCapturedGenericCall$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CapturedGenericCall type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:25 id Factory CapturedGenericCall.Factory [t static package] : CapturedGenericCall$Factory : CapturedGenericCall$Factory
+TOKEN @21:25
+IDENTIFIER @21:33 id factory wildcardArgument.factory [v package] : CapturedGenericCall$Factory : CapturedGenericCall$Factory
+TOKEN @21:33
+TOKEN @21:40
+VARIABLE @21:42 var wildcardArgument.type [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CapturedGenericCall flags [package] local true parameter true effectivelyFinal true constant null owner wildcardArgument CapturedGenericCall#wildcardArgument(LCapturedGenericCall$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CapturedGenericCall type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @21:42 : java.lang.Class<java.lang.Object>
+IDENTIFIER @21:42 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @21:42
+TYPE_ARGUMENTS @21:47
+TOKEN @21:47
+UNBOUNDED_WILDCARD @21:48
+TOKEN @21:48
+TOKEN @21:49
+IDENTIFIER @21:51 id type wildcardArgument.type [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @21:51
+TOKEN @21:55
+BLOCK @21:57
+TOKEN @21:57
+VARIABLE @22:5 var wildcardArgument.supplier [v package] : java.util.function.Supplier<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] local true parameter false effectivelyFinal true constant null owner wildcardArgument CapturedGenericCall#wildcardArgument(LCapturedGenericCall$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CapturedGenericCall type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+VAR_TYPE @22:5
+TOKEN @22:5
+IDENTIFIER @22:9 id supplier wildcardArgument.supplier [v package] : java.util.function.Supplier<java.lang.Object> : ?
+TOKEN @22:9
+TOKEN @22:18
+METHOD_INVOCATION @22:20 call Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MEMBER_SELECT @22:20 : ?
+IDENTIFIER @22:20 id factory wildcardArgument.factory [v package] : CapturedGenericCall$Factory : CapturedGenericCall$Factory
+TOKEN @22:20
+TOKEN @22:27
+IDENTIFIER @22:28 id get Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+TOKEN @22:28
+ARGUMENTS @22:31
+TOKEN @22:31
+METHOD_INVOCATION @22:32 call Token.get [m static package] : ? (java.lang.Class<java.lang.Object>) returns CapturedGenericCall$Token<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Object;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<!capture! erasure java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MEMBER_SELECT @22:32 : ?
+IDENTIFIER @22:32 id Token CapturedGenericCall.Token [t static package] : CapturedGenericCall$Token : CapturedGenericCall$Token
+TOKEN @22:32
+TOKEN @22:37
+IDENTIFIER @22:38 id get Token.get [m static package] : ? (java.lang.Class<java.lang.Object>) returns CapturedGenericCall$Token<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Object;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<!capture! erasure java.lang.Object>
+TOKEN @22:38
+ARGUMENTS @22:41
+TOKEN @22:41
+IDENTIFIER @22:42 id type wildcardArgument.type [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @22:42
+TOKEN @22:46
+TOKEN @22:47
+TOKEN @22:48
+VARIABLE @23:5 var wildcardArgument.run [v package] : java.lang.Runnable
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing CapturedGenericCall flags [package] local true parameter false effectivelyFinal true constant null owner wildcardArgument CapturedGenericCall#wildcardArgument(LCapturedGenericCall$Factory;Ljava/lang/Object;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CapturedGenericCall type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @23:5 id Runnable java.lang.Runnable [t public interface] : java.lang.Runnable @java.lang.FunctionalInterface : java.lang.Runnable
+TOKEN @23:5
+IDENTIFIER @23:14 id run wildcardArgument.run [v package] : java.lang.Runnable : java.lang.Runnable
+TOKEN @23:14
+TOKEN @23:18
+LAMBDA_EXPRESSION @23:20 : java.lang.Runnable
+TOKEN @23:20
+TOKEN @23:21
+TOKEN @23:23
+METHOD_INVOCATION @23:26 call Supplier.get [m abstract public] : ? () returns java.lang.Object throws [] sig java.util.function.Supplier#get()Ljava/lang/Object; : java.lang.Object
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Supplier flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @23:26 : ?
+IDENTIFIER @23:26 id supplier wildcardArgument.supplier [v package] : java.util.function.Supplier<java.lang.Object> : java.util.function.Supplier<java.lang.Object>
+TOKEN @23:26
+TOKEN @23:34
+IDENTIFIER @23:35 id get Supplier.get [m abstract public] : ? () returns java.lang.Object throws [] sig java.util.function.Supplier#get()Ljava/lang/Object; : java.lang.Object
+TOKEN @23:35
+ARGUMENTS @23:38
+TOKEN @23:38
+TOKEN @23:39
+TOKEN @23:40
+TOKEN @24:3
+METHOD @26:3 method CapturedGenericCall.constructorReference [m package] : ? () returns java.util.List<CapturedGenericCall> throws [] sig CapturedGenericCall#constructorReference()Ljava/util/List; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CapturedGenericCall flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @26:3 : java.util.List<CapturedGenericCall>
+IDENTIFIER @26:3 id List java.util.List [t public interface] : java.util.List<CapturedGenericCall> : java.util.List<CapturedGenericCall>
+TOKEN @26:3
+TYPE_ARGUMENTS @26:7
+TOKEN @26:7
+IDENTIFIER @26:8 id CapturedGenericCall .CapturedGenericCall [t package] : CapturedGenericCall : CapturedGenericCall
+TOKEN @26:8
+TOKEN @26:27
+IDENTIFIER @26:29 id constructorReference CapturedGenericCall.constructorReference [m package] : ? () returns java.util.List<CapturedGenericCall> throws [] sig CapturedGenericCall#constructorReference()Ljava/util/List; : java.util.List<CapturedGenericCall>
+TOKEN @26:29
+TOKEN @26:49
+TOKEN @26:50
+BLOCK @26:52
+TOKEN @26:52
+RETURN_STATEMENT @27:5
+TOKEN @27:5
+METHOD_INVOCATION @27:12 call Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<CapturedGenericCall> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<CapturedGenericCall>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @27:12 : ?
+METHOD_INVOCATION @27:12 call Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<CapturedGenericCall> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<CapturedGenericCall>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @27:12 : ?
+METHOD_INVOCATION @27:12 call Stream.of [m static public] : ? @java.lang.SafeVarargs (java.lang.String[]) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#of([Ljava/lang/Object;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
+  details declared false usages 1 metadata [java.lang.SafeVarargs()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.SafeVarargs tree false values 0 annotated true] typeArguments [] enclosing Stream flags [static, public] overridden [] overridable false generic true default false synchronized false varargs true native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @27:12 : ?
+IDENTIFIER @27:12 id Stream java.util.stream.Stream [t public interface] : java.util.stream.Stream : java.util.stream.Stream
+TOKEN @27:12
+TOKEN @27:18
+IDENTIFIER @27:19 id of Stream.of [m static public] : ? @java.lang.SafeVarargs (java.lang.String[]) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#of([Ljava/lang/Object;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
+TOKEN @27:19
+ARGUMENTS @27:21
+TOKEN @27:21
+STRING_LITERAL @27:22 : java.lang.String = a
+TOKEN @27:22
+TOKEN @27:25
+STRING_LITERAL @27:27 : java.lang.String = b
+TOKEN @27:27
+TOKEN @27:30
+TOKEN @27:31
+IDENTIFIER @27:32 id map Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<CapturedGenericCall> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<CapturedGenericCall>
+TOKEN @27:32
+ARGUMENTS @27:35
+TOKEN @27:35
+METHOD_REFERENCE @27:36 : java.util.function.Function<java.lang.String,R erasure java.lang.Object>
+IDENTIFIER @27:36 id CapturedGenericCall .CapturedGenericCall [t package] : CapturedGenericCall : CapturedGenericCall
+TOKEN @27:36
+TOKEN @27:55
+IDENTIFIER @27:57 id new CapturedGenericCall.<init> [m package] : ? (java.lang.String) returns void throws [] sig CapturedGenericCall#<init>(Ljava/lang/String;)V : void
+TOKEN @27:57
+TOKEN @27:60
+TOKEN @27:61
+IDENTIFIER @27:62 id collect Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<CapturedGenericCall> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<CapturedGenericCall>
+TOKEN @27:62
+ARGUMENTS @27:69
+TOKEN @27:69
+METHOD_INVOCATION @27:70 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector<CapturedGenericCall,java.lang.Object,java.util.List<CapturedGenericCall>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<CapturedGenericCall,java.lang.Object,java.util.List<CapturedGenericCall>>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @27:70 : ?
+IDENTIFIER @27:70 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
+TOKEN @27:70
+TOKEN @27:80
+IDENTIFIER @27:81 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector<CapturedGenericCall,java.lang.Object,java.util.List<CapturedGenericCall>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<CapturedGenericCall,java.lang.Object,java.util.List<CapturedGenericCall>>
+TOKEN @27:81
+ARGUMENTS @27:87
+TOKEN @27:87
+TOKEN @27:88
+TOKEN @27:89
+TOKEN @27:90
+TOKEN @28:3
+TOKEN @29:1
+TOKEN @30:1
