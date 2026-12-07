@@ -910,6 +910,7 @@ class SQLInjectionDerivedConstants {
   private static final String REPLACED_QUERY = FORMATTED_QUERY.replace("*", "id");
   private static final String UPPER_QUERY = FORMATTED_QUERY.toUpperCase().trim();
   private static final String CONCAT_QUERY = SCHEMA.concat(".t");
+  private static final String LOCALE_FORMAT_QUERY = String.format(java.util.Locale.ROOT, "SELECT %s", SCHEMA);
   private static final String LOCALE_QUERY = FORMATTED_QUERY.toUpperCase(java.util.Locale.ROOT).toLowerCase(java.util.Locale.ENGLISH);
   private static final String PRIMITIVE_ARG_QUERY = String.format("SELECT * FROM t LIMIT %d", 10);
   private static final String SELF_REFERENCE_QUERY = SQLInjectionDerivedConstants.SELF_REFERENCE_QUERY_B + "a";
@@ -940,6 +941,16 @@ class SQLInjectionDerivedConstants {
     st.execute(PRIMITIVE_ARG_QUERY); // Compliant
     st.execute("SELECT * FROM " + FORMATTED_QUERY); // Compliant
     st.execute(SQLInjectionDerivedConstants.FORMATTED_QUERY); // Compliant
+  }
+
+  void instanceOperations(Statement st, String table) throws SQLException {
+    st.execute("SELECT * FROM " + REPLACED_QUERY); // Compliant
+    st.execute("SELECT * FROM " + FORMATTED_QUERY.replace("*", "id").trim()); // Compliant
+    st.execute("SELECT * FROM " + SCHEMA.toUpperCase()); // Compliant
+    st.execute("SELECT * FROM " + LOCALE_FORMAT_QUERY); // Compliant
+    st.execute("SELECT * FROM " + table.trim()); // Noncompliant
+    st.execute("SELECT * FROM " + SCHEMA.replace("a", table)); // Noncompliant
+    st.execute("SELECT * FROM " + table.concat(".t")); // Noncompliant
   }
 
   void cycle(Statement st) throws SQLException {
@@ -1335,5 +1346,44 @@ class SQLInjectionGeneratedPlaceholders {
   void mixedCallers(EntityManager entityManager, String search, String[] fromCaller) {
     entityManager.createQuery(HQL + buildSearchFiltersPublic(search, "d.name")); // Noncompliant
     entityManager.createQuery(HQL + buildSearchFiltersPublic(search, fromCaller)); // Noncompliant
+  }
+
+  private EntityManager em;
+
+  void publicArrayParameter(String... columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Noncompliant
+    }
+  }
+
+  void thisCall() {
+    this.thisArrayHelper("a", "b");
+  }
+
+  private void thisArrayHelper(String... columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Compliant
+    }
+  }
+
+  void referenceCall() {
+    java.util.function.Consumer<String[]> consumer = this::referencedArrayHelper;
+    referencedArrayHelper("a");
+  }
+
+  private void referencedArrayHelper(String... columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Noncompliant
+    }
+  }
+
+  void arrayCall() {
+    arrayHelper(new String[] {"a", "b"});
+  }
+
+  private void arrayHelper(String[] columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Compliant
+    }
   }
 }
