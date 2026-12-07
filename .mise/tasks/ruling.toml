@@ -1,0 +1,13 @@
+["doctor:test:ruling"]
+extends = "doctor-check"
+vars = { check = 'mise where "java@{{ vars.its_java }}" && mvn --version && bash --version', cache = '{{ vars.maven_ready }}' }
+
+["test:ruling:without-sonarqube-project"]
+description = "Run the ruling on all the projects of the its/sources submodule except sonar-server"
+extends = "ruling"
+vars = { profile = "without-sonarqube-project" }
+
+["test:ruling:only-sonarqube-project"]
+description = "Run the ruling on the sonar-server project of the its/sources submodule"
+extends = "ruling"
+vars = { profile = "only-sonarqube-project" }

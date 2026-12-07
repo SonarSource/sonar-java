@@ -1,3 +1,81 @@
+[settings]
+task.run_auto_install = false
+env_shell_expand = false
+
+[vars]
+its_java = "21"
+repox_ready = '''(
+  fail=0
+  if [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ]; then
+    echo "Repox: ARTIFACTORY_ACCESS_TOKEN is not set. Export your Repox access token: export ARTIFACTORY_ACCESS_TOKEN=<token>" >&2
+    fail=1
+  else
+    code=$(printf 'Authorization: Bearer %s\n' "$ARTIFACTORY_ACCESS_TOKEN" | curl -s -o /dev/null -I --max-time 5 -H @- -w '%{http_code}' https://repox.jfrog.io/artifactory/api/system/ping) || :
+    case "$code" in
+      200) ;;
+      401|403) echo "Repox: the token in ARTIFACTORY_ACCESS_TOKEN is rejected (HTTP $code). Create a new access token in Repox and export it." >&2; fail=1 ;;
+      *) echo "Repox: repox.jfrog.io is not reachable (HTTP $code). Check your network and VPN connection." >&2; fail=1 ;;
+    esac
+  fi
+  exit "$fail"
+)'''
+mvn = '{ [ -f "$HOME/.m2/settings.xml" ] || [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ] || export MAVEN_ARGS="-s {{ config_root }}/.mvn/repox-settings.xml ${MAVEN_ARGS:-}"; } && mvn'
+maven_ready = 'v=$(sed -n "/<parent>/,/<\/parent>/s#.*<version>\(.*\)</version>.*#\1#p" pom.xml) && test -f "$HOME/.m2/repository/org/sonarsource/parent/parent/$v/parent-$v.pom"'
+its_orchestrator = '${ORCHESTRATOR_CONFIG_URL:+"-Dorchestrator.configUrl=$ORCHESTRATOR_CONFIG_URL"} ${ORCHESTRATOR_HOME:+"-Dorchestrator.home=$ORCHESTRATOR_HOME"}'
+its_args = '-B -e -V "-Dsonar.runtimeVersion=${SONAR_RUNTIME_VERSION:-LATEST_RELEASE}" -Dmaven.test.redirectTestOutputToFile=false'
+
+[task_templates.doctor-check]
+shell = "bash -c"
+run = 'if {{ vars.check }}{% if vars.cache is defined %} && { { {{ vars.cache }}; } >/dev/null 2>&1 || {{ vars.repox_ready }}; }{% endif %}; then echo ready; else echo blocked >&2; exit 1; fi'
+
+[task_templates.ruling]
+depends = ["deps:repox-warn"]
+dir = "its/ruling"
+tools = { java = "{{ vars.its_java }}" }
+shell = "bash -c"
+run = '''
+parallel="-Dparallel=methods -DuseUnlimitedThreads=true"
+# Nested Maven builds share ~/.m2; Windows denies concurrent writes to *.lastUpdated.
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) parallel= ;; esac
+{{ vars.mvn }} {{ vars.its_orchestrator }} package {{ vars.its_args }} "-Pit-ruling,{{ vars.profile }}" $parallel
+'''
+
+[tasks.doctor]
+description = "Check the tools for the repository task groups"
+usage = 'arg "[task]" help="Check this task group, for example test:analyzer or test:its"'
+shell = "bash -c"
+run = 'mise run --quiet --skip-tools --continue-on-error --output prefix "doctor:${usage_task:-**}"'
+
+[tasks.deps]
+description = "Download the Maven dependencies that the tasks use"
+depends = ["deps:analyzer"]
+
+[tasks."deps:repox"]
+description = "Check the Repox token and the Repox connection"
+shell = "bash -c"
+run = "{{ vars.repox_ready }}"
+
+[tasks."deps:repox-warn"]
+description = "Warn when the Repox access token is missing"
+shell = "bash -c"
+run = '''
+if [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ]; then
+  printf '%s\n' "Warning: ARTIFACTORY_ACCESS_TOKEN is unset. Set it with: export ARTIFACTORY_ACCESS_TOKEN='<your-token>'" >&2
+fi
+'''
+
+[task_config]
+includes = [".mise/tasks/*.toml"]
+
+[hooks.postinstall]
+# Run postinstall steps only after mise install succeeds.
+shell = "bash -c"
+run = '''
+if [ -z "$CI" ] && mise --no-hooks --silent install --dry-run-code; then
+  mise run deps
+fi
+'''
+
 [tools]
-java = ["26", "21", "17"]
+java = ["26", "{{ vars.its_java }}", "17"]
 maven = "3.9"
