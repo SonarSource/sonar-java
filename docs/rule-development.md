@@ -228,53 +228,11 @@ The file general structure for a rule implementation and its tests is as follows
 
 ### Test Class
 
-The test class should use `CheckVerifier` and test the rule both with and without semantic. 
-This is to prevent false positives when the rule is applied to code that does not have the required dependencies on the classpath.
-Example:
-
-```java
-import static org.sonar.java.checks.verifier.TestUtils.mainCodeSourcesPath;
-
-class AbsOnNegativeCheckTest {
-
-  @Test
-  void test() {
-    CheckVerifier.newVerifier()
-      .onFile(mainCodeSourcesPath("checks/AbsOnNegativeCheckSample.java"))
-      .withCheck(new AbsOnNegativeCheck())
-      .verifyIssues();
-  }
-
-  @Test
-  void test_without_semantic() {
-    CheckVerifier.newVerifier()
-      .onFile(mainCodeSourcesPath("checks/AbsOnNegativeCheckSample.java"))
-      .withCheck(new AbsOnNegativeCheck())
-      .withoutSemantic()
-      .verifyIssues();
-  }
-}
-```
+Follow the [test class structure](../.agents/skills/new-rule/SKILL.md#test-class-structure) of the new-rule skill. The test class uses `CheckVerifier` and tests the rule both with and without semantic.
 
 ### Test samples
-Test resource files use inline comment markers to declare expected issues:
 
-```java
-int x = foo(); // Noncompliant
-int y = bar(); // Noncompliant {{Expected message text}}
-int z = baz(); // compliant
-```
-
-- `// Noncompliant` — The analyzer must report an issue on this line
-- `// Noncompliant {{message}}` — Issue must have this exact message
-- `// compliant` — Optional annotation for clarity; no issue expected
-
-Secondary locations use `[[...]]` inline markers when needed.
-
-The precise locations of the issues are underlined using `^` characters. To produce that underline use a script like:
-```shell
-str="<line including <substring>>"; sub="<substring>"; pre="${str%%"$sub"*}" suf="${str#*"$sub"}"; echo "${pre//?/ }${sub//?/^}"
-```
+Follow the [test sample location markers](../.agents/skills/new-rule/SKILL.md#test-sample-location-markers) of the new-rule skill.
 
 ---
 
@@ -282,9 +240,9 @@ str="<line including <substring>>"; sub="<substring>"; pre="${str%%"$sub"*}" suf
 
 Ruling tests validate that rule fixes don't break existing true positives. They run the analyzer against real-world Java projects (`guava`, `commons-beanutils`, `eclipse-jetty`, `sonar-server`, `jboss-ejb3-tutorial`, `regex-examples`, `mall`) and compare results to expected baselines.
 
-- Expected ruling files: `its/ruling/src/test/resources/expected/<project>/java-<RULE_ID>.json`
-- Actual ruling output: `its/ruling/target/actual/<project>/java-<RULE_ID>.json`
-- Format: `{"<projectKey>:path/to/File.java": [line1, line2, ...], ...}` where `<projectKey>` is the project's folder name under `its/sources/`
+- Expected ruling files: `its/ruling/src/test/resources/expected/<project>/java-<RULE_ID>.sarif`
+- Actual ruling output: `its/ruling/target/actual/<project>/java-<RULE_ID>.sarif`
+- Format: SARIF, with one `runs[].results[]` entry for each issue (rule ID, message and location)
 - Ruling sources: `its/sources/<project>/`
 
 Do not try to run these locally. A PR should be created automatically when they fail on CI.

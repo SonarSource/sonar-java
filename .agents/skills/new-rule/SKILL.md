@@ -252,7 +252,7 @@ The only accepted non-static fields are the ones the API itself requires, all se
 - the `JavaFileScannerContext` of a `BaseTreeVisitor` rule, assigned at the start of `scanFile`
 - the flags a `DependencyVersionAware` rule sets in `isCompatibleWithDependencies`
 
-Because a stateless check has nothing to reset, it does not need `clearState()`. The `clearState()` guidance in `AGENTS.md` applies to existing checks that still hold per-file state, not to new rules.
+Because a stateless check has nothing to reset, it does not need `clearState()`. The [`clearState()` guidance](../../../docs/rule-development.md#per-file-state-cleanup) applies to existing checks that still hold per-file state, not to new rules.
 
 ### External Dependencies in Tests
 - **DO NOT** add external library dependencies for test samples
