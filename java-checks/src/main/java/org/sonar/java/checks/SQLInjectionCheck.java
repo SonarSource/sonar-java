@@ -397,6 +397,10 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
    * content is appended. Builders that are not local variables of the analysed method are not followed.
    */
   private static boolean isDynamicBuilderToString(Tree tree) {
+    return isDynamicBuilderToString(tree, new HashSet<>());
+  }
+
+  private static boolean isDynamicBuilderToString(Tree tree, Set<Symbol> visitedBuilders) {
     if (!(tree instanceof MethodInvocationTree mit) || !BUILDER_TO_STRING.matches(mit)
       || !(mit.methodSelect() instanceof MemberSelectExpressionTree select)) {
       return false;
@@ -404,30 +408,31 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     ExpressionTree root = ExpressionUtils.skipParentheses(select.expression());
     while (root instanceof MethodInvocationTree call && call.methodSelect() instanceof MemberSelectExpressionTree callSelect
       && BUILDER_MUTATORS.matches(call)) {
-      if (hasDynamicArgument(call.arguments())) {
+      if (hasDynamicArgument(call.arguments(), visitedBuilders)) {
         return true;
       }
       root = ExpressionUtils.skipParentheses(callSelect.expression());
     }
     if (root instanceof NewClassTree creation) {
-      return isBuilder(creation.symbolType()) && hasDynamicArgument(creation.arguments());
+      return isBuilder(creation.symbolType()) && hasDynamicArgument(creation.arguments(), visitedBuilders);
     }
-    return root instanceof IdentifierTree identifier && isDynamicLocalBuilder(identifier.symbol());
+    return root instanceof IdentifierTree identifier && isDynamicLocalBuilder(identifier.symbol(), visitedBuilders);
   }
 
-  private static boolean isDynamicLocalBuilder(Symbol symbol) {
-    if (!symbol.isLocalVariable() || symbol.isParameter() || !isBuilder(symbol.type()) || !(symbol.declaration() instanceof VariableTree variable)) {
+  private static boolean isDynamicLocalBuilder(Symbol symbol, Set<Symbol> visitedBuilders) {
+    if (!symbol.isLocalVariable() || symbol.isParameter() || !isBuilder(symbol.type()) || !(symbol.declaration() instanceof VariableTree variable)
+      || !visitedBuilders.add(symbol)) {
       return false;
     }
-    return (variable.initializer() instanceof NewClassTree creation && hasDynamicArgument(creation.arguments()))
-      || symbol.usages().stream().anyMatch(SQLInjectionCheck::isDynamicallyMutated);
+    return (variable.initializer() instanceof NewClassTree creation && hasDynamicArgument(creation.arguments(), visitedBuilders))
+      || symbol.usages().stream().anyMatch(usage -> isDynamicallyMutated(usage, visitedBuilders) || isReassignedDynamically(usage, visitedBuilders));
   }
 
-  private static boolean isDynamicallyMutated(IdentifierTree usage) {
+  private static boolean isDynamicallyMutated(IdentifierTree usage, Set<Symbol> visitedBuilders) {
     Tree current = usage;
     while (current.parent() instanceof MemberSelectExpressionTree select && select.parent() instanceof MethodInvocationTree call
       && BUILDER_MUTATORS.matches(call)) {
-      if (hasDynamicArgument(call.arguments())) {
+      if (hasDynamicArgument(call.arguments(), visitedBuilders)) {
         return true;
       }
       current = call;
@@ -435,8 +440,25 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     return false;
   }
 
-  private static boolean hasDynamicArgument(List<ExpressionTree> arguments) {
-    return arguments.stream().anyMatch(argument -> hasDynamicConcatenationOperand(argument, Scope.FULL));
+  private static boolean isReassignedDynamically(IdentifierTree usage, Set<Symbol> visitedBuilders) {
+    return usage.parent() instanceof AssignmentExpressionTree assignment
+      && assignment.variable() == usage
+      && ExpressionUtils.skipParentheses(assignment.expression()) instanceof NewClassTree creation
+      && hasDynamicArgument(creation.arguments(), visitedBuilders);
+  }
+
+  /**
+   * A builder appended to another builder is dynamic only when dynamic content was added to it, any other builder is ignored.
+   */
+  private static boolean hasDynamicArgument(List<ExpressionTree> arguments, Set<Symbol> visitedBuilders) {
+    return arguments.stream().anyMatch(argument -> isDynamicArgument(ExpressionUtils.skipParentheses(argument), visitedBuilders));
+  }
+
+  private static boolean isDynamicArgument(ExpressionTree argument, Set<Symbol> visitedBuilders) {
+    if (isBuilder(argument.symbolType())) {
+      return argument instanceof IdentifierTree identifier && isDynamicLocalBuilder(identifier.symbol(), visitedBuilders);
+    }
+    return hasDynamicConcatenationOperand(argument, Scope.FULL);
   }
 
   private static boolean isDynamicConcatenation(ExpressionTree arg) {

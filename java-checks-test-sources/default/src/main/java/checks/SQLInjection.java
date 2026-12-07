@@ -1499,6 +1499,38 @@ class SQLInjectionStringBuilders {
     sb.append(name);
   }
 
+  void appendedBuilders(String name, Statement statement) throws SQLException {
+    StringBuilder where = new StringBuilder(" WHERE 1=1");
+    where.append(" AND a = ?");
+    StringBuilder sql = new StringBuilder("SELECT * FROM t");
+    sql.append(where);
+    statement.execute(sql.toString()); // Compliant
+
+    StringBuilder dynamicWhere = new StringBuilder(" WHERE name = ");
+    dynamicWhere.append(name);
+    StringBuilder dynamicSql = new StringBuilder("SELECT * FROM t");
+    dynamicSql.append(dynamicWhere);
+    statement.execute(dynamicSql.toString()); // Noncompliant
+
+    StringBuilder self = new StringBuilder("SELECT * FROM t");
+    self.append(self);
+    statement.execute(self.toString()); // Compliant
+  }
+
+  void reassignedBuilder(String name, Statement statement) throws SQLException {
+    StringBuilder late;
+    late = new StringBuilder(name);
+    statement.execute(late.toString()); // Noncompliant
+
+    StringBuilder replaced = new StringBuilder("SELECT 1");
+    replaced = new StringBuilder("SELECT " + name);
+    statement.execute(replaced.toString()); // Noncompliant
+
+    StringBuilder fixedReplacement = new StringBuilder("SELECT 1");
+    fixedReplacement = new StringBuilder("SELECT 2");
+    statement.execute(fixedReplacement.toString()); // Compliant
+  }
+
   void otherSinks(String name, Connection connection, EntityManager entityManager) throws SQLException {
     StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
     sb.append(name);
