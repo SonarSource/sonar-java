@@ -342,7 +342,8 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
           return scope.followsBuilders && isFixedContentBuilder(symbol, scope);
         }
         ExpressionTree singleWrite = ExpressionsHelper.getSingleWriteUsage(symbol);
-        return singleWrite != null && isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope);
+        return singleWrite != null
+          && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope) || singleWrite.asConstant().isPresent());
       }
     }
     return false;

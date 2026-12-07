@@ -431,6 +431,14 @@ class SQLFormat {
     this.stmt.execute("SELECT %s".formatted(input)); // Noncompliant
   }
 
+  public void formattedLocalTemplate(int id, String input) throws SQLException {
+    String template = "SELECT * FROM t WHERE id = %d";
+    this.stmt.execute(template.formatted(id)); // Compliant
+    this.stmt.execute(String.format(template, id)); // Compliant
+    String dynamicTemplate = "SELECT * FROM t WHERE id = " + input;
+    this.stmt.execute(dynamicTemplate.formatted(id)); // Noncompliant
+  }
+
   public void formattedInlineConst() throws SQLException {
     this.stmt.execute("SELECT %s".formatted("1"));
   }
