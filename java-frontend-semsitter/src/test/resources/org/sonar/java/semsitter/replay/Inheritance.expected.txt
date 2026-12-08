@@ -700,7 +700,7 @@ TOKEN @90:70
 LIST
 TOKEN @90:72
 METHOD @91:5 method Mapper.apply [m public] : ? (T erasure java.lang.Object) returns java.lang.String throws [] sig Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; overrides true
-  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
 MODIFIERS @91:5
 ANNOTATION @91:5 : java.lang.Override
 TOKEN @91:5
@@ -715,7 +715,7 @@ IDENTIFIER @92:19 id apply Mapper.apply [m public] : ? (T erasure java.lang.Obje
 TOKEN @92:19
 TOKEN @92:24
 VARIABLE @92:25 var apply.value [v package] : T erasure java.lang.Object
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [package] local true parameter true effectivelyFinal true constant null owner apply Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; [public] returns java.lang.String parameters 1 thrown 0 overridden 1 declared true usages 3 metadata 0 enclosing Mapper type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [package] local true parameter true effectivelyFinal true constant null owner apply Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; [public] returns java.lang.String parameters 1 thrown 0 overridden 1 declared true usages 2 metadata 0 enclosing Mapper type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 IDENTIFIER @92:25 id T Mapper.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
 TOKEN @92:25
@@ -742,7 +742,7 @@ TOKEN @93:34
 TOKEN @93:35
 TOKEN @94:5
 METHOD @96:5 method Mapper.compare [m public] : ? (T erasure java.lang.Object,T erasure java.lang.Object) returns int throws [] sig Inheritance$Mapper#compare(Ljava/lang/Object;Ljava/lang/Object;)I overrides true
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Comparator.compare[]] overridable true generic false default false synchronized false varargs false native false parameters [left, right] parameterMetadata []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Comparator.compare[]] overridable true generic false default false synchronized false varargs false native false parameters [left, right] parameterMetadata []
 MODIFIERS @96:5
 ANNOTATION @96:5 : java.lang.Override
 TOKEN @96:5
@@ -757,7 +757,7 @@ IDENTIFIER @97:16 id compare Mapper.compare [m public] : ? (T erasure java.lang.
 TOKEN @97:16
 TOKEN @97:23
 VARIABLE @97:24 var compare.left [v package] : T erasure java.lang.Object
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [package] local true parameter true effectivelyFinal true constant null owner compare Inheritance$Mapper#compare(Ljava/lang/Object;Ljava/lang/Object;)I [public] returns int parameters 2 thrown 0 overridden 1 declared true usages 1 metadata 0 enclosing Mapper type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [package] local true parameter true effectivelyFinal true constant null owner compare Inheritance$Mapper#compare(Ljava/lang/Object;Ljava/lang/Object;)I [public] returns int parameters 2 thrown 0 overridden 1 declared true usages 0 metadata 0 enclosing Mapper type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @97:24 id T Mapper.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
 TOKEN @97:24
@@ -765,7 +765,7 @@ IDENTIFIER @97:26 id left compare.left [v package] : T erasure java.lang.Object 
 TOKEN @97:26
 TOKEN @97:30
 VARIABLE @97:32 var compare.right [v package] : T erasure java.lang.Object
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [package] local true parameter true effectivelyFinal true constant null owner compare Inheritance$Mapper#compare(Ljava/lang/Object;Ljava/lang/Object;)I [public] returns int parameters 2 thrown 0 overridden 1 declared true usages 1 metadata 0 enclosing Mapper type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [package] local true parameter true effectivelyFinal true constant null owner compare Inheritance$Mapper#compare(Ljava/lang/Object;Ljava/lang/Object;)I [public] returns int parameters 2 thrown 0 overridden 1 declared true usages 0 metadata 0 enclosing Mapper type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
 MODIFIERS
 IDENTIFIER @97:32 id T Mapper.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
 TOKEN @97:32
@@ -780,7 +780,7 @@ METHOD_INVOCATION @98:14 call String.compareTo [m public] : ? (java.lang.String)
   details declared false usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing String flags [public] overridden [Comparable.compareTo[]] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 MEMBER_SELECT @98:14 : ?
 METHOD_INVOCATION @98:14 call Mapper.apply [m public] : ? (T erasure java.lang.Object) returns java.lang.String throws [] sig Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
-  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
 IDENTIFIER @98:14 id apply Mapper.apply [m public] : ? (T erasure java.lang.Object) returns java.lang.String throws [] sig Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
 TOKEN @98:14
 ARGUMENTS @98:19
@@ -794,7 +794,7 @@ TOKEN @98:26
 ARGUMENTS @98:35
 TOKEN @98:35
 METHOD_INVOCATION @98:36 call Mapper.apply [m public] : ? (T erasure java.lang.Object) returns java.lang.String throws [] sig Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
-  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
 IDENTIFIER @98:36 id apply Mapper.apply [m public] : ? (T erasure java.lang.Object) returns java.lang.String throws [] sig Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
 TOKEN @98:36
 ARGUMENTS @98:41
@@ -976,7 +976,7 @@ TOKEN @110:27
 TOKEN @110:28
 EXPRESSION_STATEMENT @111:5
 METHOD_INVOCATION @111:5 call Mapper.apply [m public] : ? (java.lang.Integer) returns java.lang.String throws [] sig Inheritance$Mapper#apply(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
-  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Function.apply[]] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+  details declared false usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 MEMBER_SELECT @111:5 : ?
 IDENTIFIER @111:5 id mapper use.mapper [v package] : Inheritance$Mapper<java.lang.Integer> : Inheritance$Mapper<java.lang.Integer>
 TOKEN @111:5
@@ -991,7 +991,7 @@ TOKEN @111:19
 TOKEN @111:20
 EXPRESSION_STATEMENT @112:5
 METHOD_INVOCATION @112:5 call Mapper.compare [m public] : ? (java.lang.Integer,java.lang.Integer) returns int throws [] sig Inheritance$Mapper#compare(Ljava/lang/Object;Ljava/lang/Object;)I : int
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [Comparator.compare[]] overridable true generic false default false synchronized false varargs false native false parameters [left, right] parameterMetadata []
+  details declared false usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Mapper flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0, arg1] parameterMetadata []
 MEMBER_SELECT @112:5 : ?
 IDENTIFIER @112:5 id mapper use.mapper [v package] : Inheritance$Mapper<java.lang.Integer> : Inheritance$Mapper<java.lang.Integer>
 TOKEN @112:5
