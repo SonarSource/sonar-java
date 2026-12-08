@@ -1,6 +1,6 @@
 ["doctor:test:ruling"]
 extends = "doctor-check"
-vars = { check = 'mise where "java@21" && mvn --version && bash --version && {{ vars.repox_ready }}', cache = '{{ vars.maven_ready }}' }
+vars = { check = 'mise where "java@21" && mvn --version && bash --version && {{ vars.unzip_ready }} && {{ vars.repox_ready }}', cache = '{{ vars.maven_ready }}' }
 
 ["test:ruling:without-sonarqube-project"]
 description = "Run the ruling on all the projects of the its/sources submodule except sonar-server"

@@ -20,6 +20,7 @@ repox_ready = '''(
 )'''
 mvn = '{ [ -f "$HOME/.m2/settings.xml" ] || [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ] || export MAVEN_ARGS="-s {{ config_root }}/.mvn/repox-settings.xml ${MAVEN_ARGS:-}"; } && mvn'
 repox_maven = '{ [ -f "$HOME/.m2/settings.xml" ] || {{ vars.repox_ready }}; }'
+unzip_ready = '{ unzip -v >/dev/null 2>&1 || { echo "unzip: the unzip command is not installed. Orchestrator needs it to extract SonarQube. Install unzip with the package manager of your system." >&2; false; }; }'
 maven_ready = 'v=$(sed -n "/<parent>/,/<\/parent>/s#.*<version>\(.*\)</version>.*#\1#p" pom.xml) && test -f "$HOME/.m2/repository/org/sonarsource/parent/parent/$v/parent-$v.pom"'
 its_orchestrator = '${ORCHESTRATOR_CONFIG_URL:+"-Dorchestrator.configUrl=$ORCHESTRATOR_CONFIG_URL"} ${ORCHESTRATOR_HOME:+"-Dorchestrator.home=$ORCHESTRATOR_HOME"}'
 its_args = '-B -e -V "-Dsonar.runtimeVersion=${SONAR_RUNTIME_VERSION:-LATEST_RELEASE}" -Dmaven.test.redirectTestOutputToFile=false'
