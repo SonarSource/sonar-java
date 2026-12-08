@@ -122,6 +122,13 @@ final class MemberLookup {
     return declaredMethod(ownerFqn, name, arguments, Set.of());
   }
 
+  /** Whether {@code ownerFqn} or one of its supertypes declares a method named {@code name}, whatever its parameters. */
+  boolean hasMethodNamed(String ownerFqn, String name) {
+    List<Symbol.MethodSymbol> found = new ArrayList<>();
+    collectMethods(ownerFqn, ownerFqn, name, new HashSet<>(), found);
+    return !found.isEmpty();
+  }
+
   /** [declaredMethod] where the arguments at {@code functions} are lambdas or method references, which only a functional interface takes. */
   @Nullable
   Symbol.MethodSymbol declaredMethod(String ownerFqn, String name, List<Type> arguments, Set<Integer> functions) {
@@ -359,7 +366,7 @@ final class MemberLookup {
 
   private void addMethod(String ownerFqn, String name, JsonObject member, boolean inheritedInterface, List<Symbol.MethodSymbol> found) {
     MemberId id = member.has("id") ? sema.parseMember(member.get("id").getAsString()) : null;
-    boolean named = id == null ? (name.equals(text(member, "name")) && "m".equals(text(member, "k"))) : (name.equals(id.name()) && id.params() != null);
+    boolean named = id == null ? (name.equals(text(member, "name")) && "m".equals(text(member, "k"))) : (name.equals(plainName(id.name())) && id.params() != null);
     if (named && sema.libraryMembers().memberFromTypeInfo(sema.typeSymbol(ownerFqn), member) instanceof Symbol.MethodSymbol method && !method.isUnknown()
       && !(inheritedInterface && method.isStatic())) {
       found.add(method);
