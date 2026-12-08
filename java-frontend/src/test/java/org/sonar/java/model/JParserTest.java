@@ -712,6 +712,7 @@ class JParserTest {
     var condition = (BinaryExpressionTree) guardedPattern.expression();
     assertThat(((IdentifierTree) condition.leftOperand()).name()).isEqualTo("limit");
     assertThat(((LiteralTree) condition.rightOperand()).value()).isEqualTo("0");
+    assertThat(guardedPattern.symbolType().fullyQualifiedName()).isEqualTo("C$Box");
   }
 
   private static CaseLabelTree parseSwitchCaseLabel(String caseLabel) {

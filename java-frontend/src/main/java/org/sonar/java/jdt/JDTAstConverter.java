@@ -1674,7 +1674,7 @@ final class JDTAstConverter {
     return new GuardedPatternTreeImpl(pattern,
       firstTokenBefore(guard.getExpression(), TerminalToken.TokenNameRestrictedIdentifierWhen),
       convertExpression(guard.getExpression()),
-      sema.typeOrUnknown(guard.resolveTypeBinding()));
+      pattern.symbolType());
   }
 
   private SynchronizedStatementTreeImpl convertSynchronized(SynchronizedStatement e) {
