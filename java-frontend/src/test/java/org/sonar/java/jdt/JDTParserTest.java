@@ -43,8 +43,10 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.event.Level;
 import org.sonar.api.batch.fs.InputFile;
+import org.sonar.java.AnalysisException;
 import org.sonar.java.AnalysisProgress;
 import org.sonar.java.TestUtils;
 import org.sonar.java.model.JParseResult;
@@ -202,6 +204,26 @@ class JDTParserTest {
       "Unexpected AnalysisException: 2/2 files were not analyzed by the batch mode",
       "Fallback to file by file analysis for 2 files");
     logTester.clear();
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  void callback_analysis_exception_should_abort_batch_without_retry(boolean cancelContext) {
+    List<InputFile> files = List.of(
+      TestUtils.inputFile("src/test/files/metrics/Classes.java"),
+      TestUtils.inputFile("src/test/files/metrics/Methods.java"));
+    JParser parser = BATCH.create(MAXIMUM_SUPPORTED_JAVA_VERSION, List.of(), false, true);
+    AtomicBoolean cancelled = new AtomicBoolean();
+    List<InputFile> attempted = new ArrayList<>();
+    AnalysisException abort = new AnalysisException("Abort analysis");
+
+    assertThatThrownBy(() -> parser.parse(files, cancelled::get, new AnalysisProgress(files.size()), (file, result) -> {
+      attempted.add(file);
+      cancelled.set(cancelContext);
+      throw abort;
+    })).isSameAs(abort);
+    assertThat(attempted).hasSize(1);
+    assertThat(logTester.logs(Level.WARN)).isEmpty();
   }
 
   @Test

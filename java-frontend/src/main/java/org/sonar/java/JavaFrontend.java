@@ -238,12 +238,37 @@ public class JavaFrontend {
   private void scanBatch(BatchModeContext context, List<InputFile> batchFiles, AnalysisProgress analysisProgress) {
     analysisProgress.startBatch(batchFiles.size());
     Set<Runnable> environmentsCleaners = new HashSet<>();
-    JParser.Mode.BATCH
-      .create(javaVersion, context.getClasspath(), sonarComponents.shouldIgnoreUnnamedModuleForSplitPackage(), sonarComponents.shouldUseJdkReleaseOption())
-      .parse(batchFiles, sonarComponents::analysisCancelled, analysisProgress, (input, result) -> scanAsBatchCallback(input, result, context, environmentsCleaners));
-    // Due to a bug in ECJ, JAR files remain locked after the analysis on Windows, we unlock them manually, at the end of each batches. See SONARJAVA-3609.
-    environmentsCleaners.forEach(Runnable::run);
+    Throwable analysisFailure = null;
+    try {
+      JParser.Mode.BATCH
+        .create(javaVersion, context.getClasspath(), sonarComponents.shouldIgnoreUnnamedModuleForSplitPackage(), sonarComponents.shouldUseJdkReleaseOption())
+        .parse(batchFiles, sonarComponents::analysisCancelled, analysisProgress, (input, result) -> scanAsBatchCallback(input, result, context, environmentsCleaners));
+    } catch (RuntimeException | Error e) {
+      analysisFailure = e;
+      throw e;
+    } finally {
+      // Due to a bug in ECJ, JAR files remain locked after the analysis on Windows, we unlock them manually, at the end of each batches. See SONARJAVA-3609.
+      cleanUpBatch(environmentsCleaners, analysisFailure);
+    }
     analysisProgress.endBatch();
+  }
+
+  private static void cleanUpBatch(Set<Runnable> environmentsCleaners, @Nullable Throwable analysisFailure) {
+    Throwable failure = analysisFailure;
+    for (Runnable cleaner : environmentsCleaners) {
+      try {
+        cleaner.run();
+      } catch (RuntimeException cleanupFailure) {
+        if (failure == null) {
+          failure = cleanupFailure;
+        } else if (failure != cleanupFailure) {
+          failure.addSuppressed(cleanupFailure);
+        }
+      }
+    }
+    if (analysisFailure == null && failure instanceof RuntimeException runtimeException) {
+      throw runtimeException;
+    }
   }
 
   private static void scanAsBatchCallback(InputFile inputFile, JParseResult result, BatchModeContext context, Set<Runnable> environmentsCleaners) {
