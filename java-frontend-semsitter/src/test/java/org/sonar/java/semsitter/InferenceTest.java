@@ -229,7 +229,7 @@ class InferenceTest {
     assertThat(inference.rawReturn(fixtures.method("java.lang.Object", "clone"))).isNull();
     assertThat(inference.rawReturn(boxMethod("held"))).isEqualTo(fixtures.object());
     JMethodSymbol sourceHeld = boxMethod("held");
-    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>").symbol());
+    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "::<T>").symbol());
     assertThat(inference.rawReturn(sourceHeld)).isEqualTo(fixtures.object());
   }
 
