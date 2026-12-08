@@ -121,7 +121,10 @@ final class SessionTypes {
   }
 
   private static boolean isSpecialAngleToken(String text, int start) {
-    return text.startsWith("<init>", start) || text.startsWith("<clinit>", start) || text.startsWith("<module>", start);
+    return (start >= 2 && text.charAt(start - 1) == ':' && text.charAt(start - 2) == ':')
+      || text.startsWith("<init>", start)
+      || text.startsWith("<clinit>", start)
+      || text.startsWith("<module>", start);
   }
 
   private static int skipAngleGroup(String text, int start) {
