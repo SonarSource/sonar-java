@@ -312,7 +312,7 @@ final class SemaFacts {
   static List<String> flat(List<String> strings) {
     List<String> values = new ArrayList<>();
     for (String value : strings) {
-      for (String part : value.split(",")) {
+      for (String part : splitParams(value)) {
         if (!part.isBlank()) {
           values.add(part.trim());
         }
@@ -330,9 +330,9 @@ final class SemaFacts {
     int start = 0;
     for (int i = 0; i < params.length(); i++) {
       char current = params.charAt(i);
-      if (current == '<') {
+      if (current == '<' || current == '(') {
         depth++;
-      } else if (current == '>') {
+      } else if (current == '>' || current == ')') {
         depth--;
       } else if (current == ',' && depth == 0) {
         result.add(params.substring(start, i));
