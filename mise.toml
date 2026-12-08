@@ -3,7 +3,6 @@ task.run_auto_install = false
 env_shell_expand = false
 
 [vars]
-its_java = "21"
 repox_ready = '''(
   fail=0
   if [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ]; then
@@ -32,7 +31,7 @@ run = 'if {{ vars.check }}{% if vars.cache is defined %} && { { {{ vars.cache }}
 [task_templates.ruling]
 depends = ["deps:repox-warn"]
 dir = "its/ruling"
-tools = { java = "{{ vars.its_java }}" }
+tools = { java = "21" }
 shell = "bash -c"
 run = '''
 parallel="-Dparallel=methods -DuseUnlimitedThreads=true"
@@ -78,5 +77,5 @@ fi
 '''
 
 [tools]
-java = ["26", "{{ vars.its_java }}", "17"]
+java = ["26", "21", "17"]
 maven = "3.9"
