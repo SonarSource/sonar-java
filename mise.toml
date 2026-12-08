@@ -24,7 +24,7 @@ unzip_ready = '{ unzip -v >/dev/null 2>&1 || { echo "unzip: the unzip command is
 maven_ready = 'v=$(sed -n "/<parent>/,/<\/parent>/s#.*<version>\(.*\)</version>.*#\1#p" pom.xml) && test -f "$HOME/.m2/repository/org/sonarsource/parent/parent/$v/parent-$v.pom"'
 github_ready = '{ [ -n "${GITHUB_TOKEN:-}" ] || gh auth status --active --hostname github.com >/dev/null 2>&1 || { echo "GitHub: no GitHub access. Orchestrator needs a GitHub token to get the commercial SonarQube licenses. Run: mise exec -- gh auth login --hostname github.com --git-protocol https --web, or export GITHUB_TOKEN=<token>" >&2; false; }; }'
 github_token = '{ [ -n "${GITHUB_TOKEN:-}" ] || { GITHUB_TOKEN=$(gh auth token --hostname github.com 2>/dev/null) && export GITHUB_TOKEN; } || :; }'
-ruling_sources_warn = '{ test -e "{{ config_root }}/its/sources/.git" || printf "%s\n" "Warning: the its/sources submodule is not loaded. Load it with: git submodule update --init its/sources" >&2; }'
+ruling_sources_ready = '{ test -e "{{ config_root }}/its/sources/.git" || { echo "Ruling: the its/sources submodule is not loaded. The ruling analyzes its projects. Load it with: git submodule update --init its/sources" >&2; false; }; }'
 its_ready = 'mise where "java@21" && mvn --version && bash --version && {{ vars.unzip_ready }} && { {{ vars.github_ready }}; github=$?; {{ vars.repox_ready }} && [ "$github" = 0 ]; }'
 its_orchestrator = '${ORCHESTRATOR_CONFIG_URL:+"-Dorchestrator.configUrl=$ORCHESTRATOR_CONFIG_URL"} ${ORCHESTRATOR_HOME:+"-Dorchestrator.home=$ORCHESTRATOR_HOME"}'
 its_args = '-B -e -V "-Dsonar.runtimeVersion=${SONAR_RUNTIME_VERSION:-LATEST_RELEASE}" -Dmaven.test.redirectTestOutputToFile=false'
@@ -77,7 +77,7 @@ run = "{{ vars.github_ready }} || :"
 [tasks."deps:ruling-sources-warn"]
 description = "Warn when the its/sources submodule is not loaded"
 shell = "bash -c"
-run = "{{ vars.ruling_sources_warn }}"
+run = "{{ vars.ruling_sources_ready }} || :"
 
 [task_config]
 includes = [".mise/tasks/*.toml"]

@@ -1,6 +1,6 @@
 ["doctor:test:ruling"]
 extends = "doctor-check"
-vars = { check = '{{ vars.ruling_sources_warn }} && {{ vars.its_ready }}', cache = '{{ vars.maven_ready }}' }
+vars = { check = '{ {{ vars.ruling_sources_ready }}; sources=$?; {{ vars.its_ready }} && [ "$sources" = 0 ]; }', cache = '{{ vars.maven_ready }}' }
 
 ["test:ruling:without-sonarqube-project"]
 description = "Run the ruling on all the projects of the its/sources submodule except sonar-server"
