@@ -34,10 +34,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Records the document a real SemSitter server answers for every replay sample. Run it after adding a sample or when the server
- * output changes, with {@code -Dsemsitter.executable=<udg-java-server> -Dsemsitter.record=true}.
+ * output changes, with {@code -Dsemsitter.record=true} (uses the pinned server by default, or {@code -Dsemsitter.executable}).
  */
 @EnabledIfSystemProperty(named = "semsitter.record", matches = "true")
-@EnabledIfSystemProperty(named = "semsitter.executable", matches = ".+")
 class ReplayRecorderTest {
 
   @TempDir
@@ -67,7 +66,7 @@ class ReplayRecorderTest {
       Files.writeString(directory.resolve(fileName), Replays.source(sample), StandardCharsets.UTF_8);
       analyzed = List.of(fileName);
     }
-    try (SemSitterClient client = SemSitterClient.start(Path.of(System.getProperty("semsitter.executable")), directory)) {
+    try (SemSitterClient client = SemSitterClient.start(SemSitterTestServer.executableOrSkip(), directory)) {
       client.setSettings(SemSitterSettings.of(new JavaVersionImpl(Replays.javaVersion(sample)), List.of(), Path.of(System.getProperty("java.home"))));
       client.fullGen(analyzed);
       Document document = client.getFile(fileName, 0);
