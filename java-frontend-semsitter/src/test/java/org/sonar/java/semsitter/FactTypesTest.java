@@ -172,6 +172,22 @@ class FactTypesTest {
     assertThat(types.parameterPlaceholder(anonymous, 0, type)).isNotSameAs(types.parameterPlaceholder(anonymous, 0, type));
   }
 
+  @Test
+  void type_from_name_resolves_declared_and_library_type_parameter_ids() {
+    JSema withVars = new JSema();
+    withVars.ingestDocument(Document.newBuilder()
+      .addSymbols(symbol("p.Box<T>::<T>", "type_parameter", "T"))
+      .build());
+
+    Type declared = withVars.factTypes().typeFromName("p.Box<T>::<T>");
+    Type library = withVars.factTypes().typeFromName("java.util.List<E>::<E>");
+
+    assertThat(declared.isTypeVar()).isTrue();
+    assertThat(declared.name()).isEqualTo("T");
+    assertThat(library.isTypeVar()).isTrue();
+    assertThat(library.name()).isEqualTo("E");
+  }
+
   private static org.sonarsource.semsitter.wire.Symbol.Builder symbol(String id, String kind, String name) {
     return org.sonarsource.semsitter.wire.Symbol.newBuilder().setId(id).setKind(kind).setName(name);
   }
