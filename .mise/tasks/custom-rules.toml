@@ -7,4 +7,4 @@ description = "Build and test the custom rules example with the oldest supported
 depends = ["deps:repox-warn"]
 dir = "docs/java-custom-rules-example"
 shell = "bash -c"
-run = "{{ vars.mvn }} -B clean package -f pom_SQ_10_6_LATEST.xml"
+run = "mvn -B clean package -f pom_SQ_10_6_LATEST.xml"

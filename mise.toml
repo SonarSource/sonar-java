@@ -2,6 +2,10 @@
 task.run_auto_install = false
 env_shell_expand = false
 
+[env]
+SONARSOURCE_REPOSITORY_URL = "{{ get_env(name='SONARSOURCE_REPOSITORY_URL', default='https://repox.jfrog.io/artifactory/sonarsource') }}"
+ARTIFACTORY_USERNAME = "{{ get_env(name='ARTIFACTORY_USERNAME', default='') }}"
+
 [vars]
 repox_ready = '''(
   fail=0
@@ -18,14 +22,13 @@ repox_ready = '''(
   fi
   exit "$fail"
 )'''
-mvn = '{ [ -f "$HOME/.m2/settings.xml" ] || [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ] || export MAVEN_ARGS="-s {{ config_root }}/.mvn/repox-settings.xml ${MAVEN_ARGS:-}"; } && mvn'
-repox_maven = '{ [ -f "$HOME/.m2/settings.xml" ] || {{ vars.repox_ready }}; }'
+maven_settings_ready = '{ grep -qsE "repox|SONARSOURCE_REPOSITORY_URL" "$HOME/.m2/settings.xml" || { echo "Maven: ~/.m2/settings.xml has no Repox mirror. Copy it from https://github.com/SonarSource/ci-github-actions/blob/master/config-maven/resources/settings.xml" >&2; false; }; }'
 unzip_ready = '{ unzip -v >/dev/null 2>&1 || { echo "unzip: the unzip command is not installed. Orchestrator needs it to extract SonarQube. Install unzip with the package manager of your system." >&2; false; }; }'
 maven_ready = 'v=$(sed -n "/<parent>/,/<\/parent>/s#.*<version>\(.*\)</version>.*#\1#p" pom.xml) && test -f "$HOME/.m2/repository/org/sonarsource/parent/parent/$v/parent-$v.pom"'
 github_ready = '{ [ -n "${GITHUB_TOKEN:-}" ] || gh auth status --active --hostname github.com >/dev/null 2>&1 || { echo "GitHub: no GitHub access. Orchestrator needs a GitHub token to get the commercial SonarQube licenses. Run: mise exec -- gh auth login --hostname github.com --git-protocol https --web, or export GITHUB_TOKEN=<token>" >&2; false; }; }'
 github_token = '{ [ -n "${GITHUB_TOKEN:-}" ] || { GITHUB_TOKEN=$(gh auth token --hostname github.com 2>/dev/null) && export GITHUB_TOKEN; } || :; }'
 ruling_sources_ready = '{ ! git -C "{{ config_root }}" submodule status --recursive its/sources | grep -q "^-" || { echo "Ruling: the its/sources submodules are not loaded. The ruling analyzes their projects. Load them with: git submodule update --init --recursive its/sources" >&2; false; }; }'
-its_ready = 'mise where "java@21" && mvn --version && bash --version && {{ vars.unzip_ready }} && { {{ vars.github_ready }}; github=$?; {{ vars.repox_ready }} && [ "$github" = 0 ]; }'
+its_ready = 'mise where "java@21" && mvn --version && bash --version && {{ vars.unzip_ready }} && { {{ vars.maven_settings_ready }}; settings=$?; {{ vars.github_ready }}; github=$?; {{ vars.repox_ready }} && [ "$settings$github" = 00 ]; }'
 its_orchestrator = '${ORCHESTRATOR_CONFIG_URL:+"-Dorchestrator.configUrl=$ORCHESTRATOR_CONFIG_URL"} ${ORCHESTRATOR_HOME:+"-Dorchestrator.home=$ORCHESTRATOR_HOME"}'
 its_args = '-B -e -V "-Dsonar.runtimeVersion=${SONAR_RUNTIME_VERSION:-LATEST_RELEASE}" -Dmaven.test.redirectTestOutputToFile=false'
 
@@ -34,7 +37,7 @@ shell = "bash -c"
 run = 'if {{ vars.check }}{% if vars.cache is defined %} && { { {{ vars.cache }}; } >/dev/null 2>&1 || {{ vars.repox_ready }}; }{% endif %}; then echo ready; else echo blocked >&2; exit 1; fi'
 
 [task_templates.ruling]
-depends = ["deps:repox-warn", "deps:github-warn", "deps:ruling-sources-warn"]
+depends = ["deps:repox-warn", "deps:maven-warn", "deps:github-warn", "deps:ruling-sources-warn"]
 dir = "its/ruling"
 tools = { java = "21" }
 shell = "bash -c"
@@ -42,7 +45,7 @@ run = '''
 parallel="-Dparallel=methods -DuseUnlimitedThreads=true"
 # Nested Maven builds share ~/.m2; Windows denies concurrent writes to *.lastUpdated.
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) parallel= ;; esac
-{{ vars.github_token }} && {{ vars.mvn }} {{ vars.its_orchestrator }} package {{ vars.its_args }} "-Pit-ruling,{{ vars.profile }}" $parallel
+{{ vars.github_token }} && mvn {{ vars.its_orchestrator }} package {{ vars.its_args }} "-Pit-ruling,{{ vars.profile }}" $parallel
 '''
 
 [tasks.doctor]
@@ -68,6 +71,11 @@ if [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ]; then
   printf '%s\n' "Warning: ARTIFACTORY_ACCESS_TOKEN is unset. Set it with: export ARTIFACTORY_ACCESS_TOKEN='<your-token>'" >&2
 fi
 '''
+
+[tasks."deps:maven-warn"]
+description = "Warn when the Maven settings have no Repox mirror"
+shell = "bash -c"
+run = '{{ vars.maven_settings_ready }} 2>&1 | sed "s/^/Warning: /" >&2'
 
 [tasks."deps:github-warn"]
 description = "Warn when no GitHub token is available for the integration tests"
