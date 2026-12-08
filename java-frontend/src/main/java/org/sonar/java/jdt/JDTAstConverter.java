@@ -62,6 +62,7 @@ import org.eclipse.jdt.core.dom.ContinueStatement;
 import org.eclipse.jdt.core.dom.CreationReference;
 import org.eclipse.jdt.core.dom.Dimension;
 import org.eclipse.jdt.core.dom.DoStatement;
+import org.eclipse.jdt.core.dom.EitherOrMultiPattern;
 import org.eclipse.jdt.core.dom.EmptyStatement;
 import org.eclipse.jdt.core.dom.EnhancedForStatement;
 import org.eclipse.jdt.core.dom.EnumConstantDeclaration;
@@ -1599,7 +1600,7 @@ final class JDTAstConverter {
 
         List<ExpressionTree> expressions = ((List<?>) c.expressions()).stream()
           .map(Expression.class::cast)
-          .map(this::convertExpressionFromCase)
+          .flatMap(this::convertExpressionFromCase)
           .toList();
 
         caselabels.add(new CaseLabelTreeImpl(
@@ -1621,17 +1622,25 @@ final class JDTAstConverter {
     return groups;
   }
 
-  private ExpressionTree convertExpressionFromCase(Expression e) {
+  private Stream<ExpressionTree> convertExpressionFromCase(Expression e) {
+    if (e instanceof EitherOrMultiPattern multiPattern) {
+      return multiPattern.patterns().stream().map(this::convertPattern);
+    }
+    if (e instanceof GuardedPattern guardedPattern && guardedPattern.getPattern() instanceof EitherOrMultiPattern multiPattern) {
+      List<Pattern> alternatives = multiPattern.patterns();
+      return Stream.concat(alternatives.subList(0, alternatives.size() - 1).stream().map(this::convertPattern),
+        Stream.of(convertGuardedPattern(guardedPattern, convertPattern(alternatives.getLast()))));
+    }
     if (e.getNodeType() == ASTNode.CASE_DEFAULT_EXPRESSION) {
-      return new DefaultPatternTreeImpl(firstTokenIn(e, TerminalToken.TokenNamedefault), sema.typeOrUnknown(e.resolveTypeBinding()));
+      return Stream.of(new DefaultPatternTreeImpl(firstTokenIn(e, TerminalToken.TokenNamedefault), sema.typeOrUnknown(e.resolveTypeBinding())));
     }
     if (e.getNodeType() == ASTNode.NULL_LITERAL) {
-      return new NullPatternTreeImpl((LiteralTreeImpl) convertExpression(e));
+      return Stream.of(new NullPatternTreeImpl((LiteralTreeImpl) convertExpression(e)));
     }
     if (e instanceof Pattern pattern) {
-      return convertPattern(pattern);
+      return Stream.of(convertPattern(pattern));
     }
-    return convertExpression(e);
+    return Stream.of(convertExpression(e));
   }
 
   private PatternTree convertPattern(Pattern p) {
@@ -1651,11 +1660,7 @@ final class JDTAstConverter {
         return new RecordPatternTreeImpl(patternType, openParenToken, nestedPatterns, closeParenToken);
       case ASTNode.GUARDED_PATTERN:
         GuardedPattern g = (GuardedPattern) p;
-        return new GuardedPatternTreeImpl(
-          convertPattern(g.getPattern()),
-          firstTokenBefore(g.getExpression(), TerminalToken.TokenNameRestrictedIdentifierWhen),
-          convertExpression(g.getExpression()),
-          sema.typeOrUnknown(g.resolveTypeBinding()));
+        return convertGuardedPattern(g, convertPattern(g.getPattern()));
       case ASTNode.NULL_PATTERN:
         // It is not clear how to reach this one, it seems to be possible only with badly constructed AST
         // fall-through. Do nothing for now.
@@ -1663,6 +1668,13 @@ final class JDTAstConverter {
         // JEP-405 (not released as part of any JDK yet): ArrayPattern, RecordPattern
         throw new IllegalStateException(ASTNode.nodeClassForType(p.getNodeType()).toString());
     }
+  }
+
+  private GuardedPatternTreeImpl convertGuardedPattern(GuardedPattern guard, PatternTree pattern) {
+    return new GuardedPatternTreeImpl(pattern,
+      firstTokenBefore(guard.getExpression(), TerminalToken.TokenNameRestrictedIdentifierWhen),
+      convertExpression(guard.getExpression()),
+      pattern.symbolType());
   }
 
   private SynchronizedStatementTreeImpl convertSynchronized(SynchronizedStatement e) {
