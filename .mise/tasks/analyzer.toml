@@ -33,11 +33,11 @@ run = [
   "{{ vars.mvn }} -B -e -V -f sonar-java-plugin/pom.xml verify -Psanity -Dtest=SanityTest",
 ]
 
-["doctor:lint:analyzer"]
+["doctor:verify:licenses"]
 extends = "doctor-check"
 vars = { check = 'java -version && mvn --version && {{ vars.repox_maven }}', cache = '{{ vars.maven_ready }}' }
 
-["lint:analyzer:licenses"]
+["verify:licenses"]
 description = "Check the licenses of the third-party Maven dependencies"
 depends = ["deps:repox-warn"]
 shell = "bash -c"

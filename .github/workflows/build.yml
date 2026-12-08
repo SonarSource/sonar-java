@@ -395,7 +395,7 @@ jobs:
           SONAR_TOKEN: ${{ fromJSON(steps.secrets.outputs.vault).SONAR_TOKEN }}
         run: mise run test:custom-rules
       - name: Check License Compliance
-        run: mise run lint:analyzer:licenses
+        run: mise run verify:licenses
 
   qa-os-win:
     name: Build and Unit Test on Windows
