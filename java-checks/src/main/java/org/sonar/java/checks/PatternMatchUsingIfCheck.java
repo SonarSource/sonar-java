@@ -219,9 +219,10 @@ public class PatternMatchUsingIfCheck extends IssuableSubscriptionVisitor implem
   }
 
   private static boolean nullReachesElse(List<Case> cases, IdentifierTree scrutinee) {
-    return !scrutinee.symbolType().isPrimitive()
-      && cases.stream().allMatch(caze -> !(caze instanceof EqualityCase equalityCase)
-      || equalityCase.constants().stream().allMatch(constant -> constant.symbolType().symbol().isEnum()));
+    var scrutineeType = scrutinee.symbolType();
+    boolean unboxesInEquality = scrutineeType.isPrimitiveWrapper() && hasValidScrutineeTypeForNonPatternSwitch(scrutinee)
+      && cases.stream().anyMatch(EqualityCase.class::isInstance);
+    return !scrutineeType.isPrimitive() && !unboxesInEquality;
   }
 
   private void writeCase(Case caze, StringBuilder sb, int baseIndent, boolean canLiftReturn, String defaultLabel) {

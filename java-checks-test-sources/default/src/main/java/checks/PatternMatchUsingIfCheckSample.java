@@ -134,6 +134,19 @@ public class PatternMatchUsingIfCheckSample {
     }
   }
 
+  // fix@qf15 {{Replace the chain of if/else with a switch expression.}}
+  // edit@qf15 [[sl=+0;el=+6;sc=5;ec=6]] {{return switch (value) {\n      case String s when s.isEmpty() -> "empty";\n      case "a" -> "a";\n      case null, default -> "other";\n    };}}
+  String mixedStringSwitch(String value) {
+    // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf15]]
+    if (value instanceof String s && s.isEmpty()) {
+      return "empty";
+    } else if (value == "a") {
+      return "a";
+    } else {
+      return "other";
+    }
+  }
+
   // Compliant: one of the instanceofs is performed on expr2
   int badButAcceptableCompute(Expr expr1, Expr expr2) {
     if (expr1 instanceof Plus plus && plus.lhs.equals(ZERO) && plus.rhs.equals(ZERO)) {
