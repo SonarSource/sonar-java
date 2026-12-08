@@ -22,6 +22,10 @@ mvn = '{ [ -f "$HOME/.m2/settings.xml" ] || [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}"
 repox_maven = '{ [ -f "$HOME/.m2/settings.xml" ] || {{ vars.repox_ready }}; }'
 unzip_ready = '{ unzip -v >/dev/null 2>&1 || { echo "unzip: the unzip command is not installed. Orchestrator needs it to extract SonarQube. Install unzip with the package manager of your system." >&2; false; }; }'
 maven_ready = 'v=$(sed -n "/<parent>/,/<\/parent>/s#.*<version>\(.*\)</version>.*#\1#p" pom.xml) && test -f "$HOME/.m2/repository/org/sonarsource/parent/parent/$v/parent-$v.pom"'
+github_ready = '{ [ -n "${GITHUB_TOKEN:-}" ] || gh auth status --active --hostname github.com >/dev/null 2>&1 || { echo "GitHub: no GitHub access. Orchestrator needs a GitHub token to get the commercial SonarQube licenses. Run: mise exec -- gh auth login --hostname github.com --git-protocol https --web, or export GITHUB_TOKEN=<token>" >&2; false; }; }'
+github_token = '{ [ -n "${GITHUB_TOKEN:-}" ] || { GITHUB_TOKEN=$(gh auth token --hostname github.com 2>/dev/null) && export GITHUB_TOKEN; } || :; }'
+ruling_sources_warn = '{ test -e "{{ config_root }}/its/sources/.git" || printf "%s\n" "Warning: the its/sources submodule is not loaded. Load it with: git submodule update --init its/sources" >&2; }'
+its_ready = 'mise where "java@21" && mvn --version && bash --version && {{ vars.unzip_ready }} && { {{ vars.github_ready }}; github=$?; {{ vars.repox_ready }} && [ "$github" = 0 ]; }'
 its_orchestrator = '${ORCHESTRATOR_CONFIG_URL:+"-Dorchestrator.configUrl=$ORCHESTRATOR_CONFIG_URL"} ${ORCHESTRATOR_HOME:+"-Dorchestrator.home=$ORCHESTRATOR_HOME"}'
 its_args = '-B -e -V "-Dsonar.runtimeVersion=${SONAR_RUNTIME_VERSION:-LATEST_RELEASE}" -Dmaven.test.redirectTestOutputToFile=false'
 
@@ -30,7 +34,7 @@ shell = "bash -c"
 run = 'if {{ vars.check }}{% if vars.cache is defined %} && { { {{ vars.cache }}; } >/dev/null 2>&1 || {{ vars.repox_ready }}; }{% endif %}; then echo ready; else echo blocked >&2; exit 1; fi'
 
 [task_templates.ruling]
-depends = ["deps:repox-warn"]
+depends = ["deps:repox-warn", "deps:github-warn", "deps:ruling-sources-warn"]
 dir = "its/ruling"
 tools = { java = "21" }
 shell = "bash -c"
@@ -38,7 +42,7 @@ run = '''
 parallel="-Dparallel=methods -DuseUnlimitedThreads=true"
 # Nested Maven builds share ~/.m2; Windows denies concurrent writes to *.lastUpdated.
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) parallel= ;; esac
-{{ vars.mvn }} {{ vars.its_orchestrator }} package {{ vars.its_args }} "-Pit-ruling,{{ vars.profile }}" $parallel
+{{ vars.github_token }} && {{ vars.mvn }} {{ vars.its_orchestrator }} package {{ vars.its_args }} "-Pit-ruling,{{ vars.profile }}" $parallel
 '''
 
 [tasks.doctor]
@@ -65,6 +69,16 @@ if [ -z "${ARTIFACTORY_ACCESS_TOKEN:-}" ]; then
 fi
 '''
 
+[tasks."deps:github-warn"]
+description = "Warn when no GitHub token is available for the integration tests"
+shell = "bash -c"
+run = "{{ vars.github_ready }} || :"
+
+[tasks."deps:ruling-sources-warn"]
+description = "Warn when the its/sources submodule is not loaded"
+shell = "bash -c"
+run = "{{ vars.ruling_sources_warn }}"
+
 [task_config]
 includes = [".mise/tasks/*.toml"]
 
@@ -73,6 +87,17 @@ includes = [".mise/tasks/*.toml"]
 shell = "bash -c"
 run = '''
 if [ -z "$CI" ] && mise --no-hooks --silent install --dry-run-code; then
+  if gh auth status --active --hostname github.com >/dev/null 2>&1 ||
+    { [ -t 0 ] && gh auth login --hostname github.com --git-protocol https --web; }; then
+    case "$(git config --get-urlmatch credential.helper https://github.com)" in
+      '' | *'gh auth git-credential'*)
+        gh auth setup-git --hostname github.com ||
+          printf '%s\n' 'Warning: Could not configure GitHub credentials. Run: mise exec -- gh auth setup-git --hostname github.com' >&2
+        ;;
+    esac
+  elif [ -z "${GITHUB_TOKEN:-}" ]; then
+    printf '%s\n' 'Warning: GitHub login is unavailable. To sign in, run: mise exec -- gh auth login --hostname github.com --git-protocol https --web' >&2
+  fi
   mise run deps
 fi
 '''
@@ -80,3 +105,4 @@ fi
 [tools]
 java = ["26", "21", "17"]
 maven = "3.9"
+gh = "2.103.3"

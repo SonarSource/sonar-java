@@ -1,11 +1,11 @@
 ["doctor:test:its"]
 extends = "doctor-check"
-vars = { check = 'mise where "java@21" && mvn --version && bash --version && {{ vars.unzip_ready }} && {{ vars.repox_ready }}', cache = '{{ vars.maven_ready }}' }
+vars = { check = '{{ vars.its_ready }}', cache = '{{ vars.maven_ready }}' }
 
 ["test:its:plugin"]
 description = "Run the plugin integration tests on the plugin of sonar-java-plugin/target (set SONAR_RUNTIME_VERSION to change the SonarQube version)"
 dir = "its/plugin"
-depends = ["deps:repox-warn"]
+depends = ["deps:repox-warn", "deps:github-warn"]
 tools = { java = "21" }
 shell = "bash -c"
-run = '{{ vars.mvn }} {{ vars.its_orchestrator }} package {{ vars.its_args }} -Pit-plugin -Dparallel=classes -DuseUnlimitedThreads=true'
+run = '{{ vars.github_token }} && {{ vars.mvn }} {{ vars.its_orchestrator }} package {{ vars.its_args }} -Pit-plugin -Dparallel=classes -DuseUnlimitedThreads=true'
