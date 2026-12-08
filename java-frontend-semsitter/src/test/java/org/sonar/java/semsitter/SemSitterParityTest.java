@@ -23,7 +23,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -45,19 +44,18 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * Parses the same sources with the default frontend and with a real SemSitter server, and expects the same trees and
- * the same semantic information. It runs only when {@value #EXECUTABLE} names a SemSitter server executable.
+ * the same semantic information.
  */
 class SemSitterParityTest {
 
-  private static final String EXECUTABLE = "semsitter.executable";
+  private static Path executable;
 
   @TempDir
   Path project;
 
   @BeforeAll
-  static void locateServer() {
-    String path = System.getProperty(EXECUTABLE);
-    Assumptions.assumeTrue(path != null && !path.isBlank(), EXECUTABLE + " is not set");
+  static void locateServer() throws IOException {
+    executable = SemSitterTestServer.executableOrSkip();
   }
 
   @Test
@@ -187,7 +185,7 @@ class SemSitterParityTest {
   }
 
   private JParser semSitter() {
-    return new SemSitterParser(JParser.Mode.BATCH, new JavaVersionImpl(21), List.of(), root -> SemSitterClient.start(Path.of(System.getProperty(EXECUTABLE)), root),
+    return new SemSitterParser(JParser.Mode.BATCH, new JavaVersionImpl(21), List.of(), root -> SemSitterClient.start(executable, root),
       SemSitterTranslator::translate);
   }
 
