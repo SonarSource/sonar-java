@@ -74,6 +74,7 @@ class SessionTypesTest {
     assertThat(SessionTypes.erase("p.Map`2.Entry`2")).isEqualTo("p.Map.Entry");
     assertThat(SessionTypes.erase("p.Map<K, V>$Entry<K, V>")).isEqualTo("p.Map$Entry");
     assertThat(SessionTypes.erase("p.Box<T extends java.util.List<U>>#<init>()")).isEqualTo("p.Box#<init>()");
+    assertThat(SessionTypes.erase("p.FastList<T>::<T>")).isEqualTo("p.FastList::<T>");
     assertThat(types.get(Set.of("p.Parent`1")).keySet()).containsExactlyInAnyOrder("p.Parent", "java.lang.Object");
     assertThat(types.get(Set.of("p.Parent<T>")).keySet()).containsExactlyInAnyOrder("p.Parent", "java.lang.Object");
   }
