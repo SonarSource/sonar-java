@@ -85,13 +85,13 @@ LIST @6:72
 IDENTIFIER @6:72 id Serializable java.io.Serializable [t public interface] : java.io.Serializable : java.io.Serializable
 TOKEN @6:72
 TOKEN @6:84
-PARAMETERIZED_TYPE @6:86 : java.lang.Comparable<Declarations>
-IDENTIFIER @6:86 id Comparable java.lang.Comparable [t public interface] : java.lang.Comparable<Declarations> : java.lang.Comparable<Declarations>
+PARAMETERIZED_TYPE @6:86 : java.lang.Comparable<Declarations<T erasure java.lang.Comparable>>
+IDENTIFIER @6:86 id Comparable java.lang.Comparable [t public interface] : java.lang.Comparable<Declarations<T erasure java.lang.Comparable>> : java.lang.Comparable<Declarations<T erasure java.lang.Comparable>>
 TOKEN @6:86
 TYPE_ARGUMENTS @6:96
 TOKEN @6:96
-PARAMETERIZED_TYPE @6:97 : Declarations
-IDENTIFIER @6:97 id Declarations .Declarations [t abstract public] : Declarations : Declarations
+PARAMETERIZED_TYPE @6:97 : Declarations<T erasure java.lang.Comparable>
+IDENTIFIER @6:97 id Declarations .Declarations [t abstract public] : Declarations<T erasure java.lang.Comparable> : Declarations<T erasure java.lang.Comparable>
 TOKEN @6:97
 TYPE_ARGUMENTS @6:109
 TOKEN @6:109
@@ -331,7 +331,7 @@ TOKEN @31:29
 BLOCK @31:31
 TOKEN @31:31
 TOKEN @32:3
-METHOD @34:3 method Declarations.compareTo [m public] : ? (Declarations) returns int throws [] sig Declarations#compareTo(LDeclarations;)I overrides true
+METHOD @34:3 method Declarations.compareTo [m public] : ? (Declarations<T erasure java.lang.Comparable>) returns int throws [] sig Declarations#compareTo(LDeclarations;)I overrides true
   details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Declarations flags [public] overridden [Comparable.compareTo[]] overridable true generic false default false synchronized false varargs false native false parameters [other] parameterMetadata []
 MODIFIERS @34:3
 ANNOTATION @34:3 : java.lang.Override
@@ -343,21 +343,21 @@ TOKEN @35:3
 TYPE_PARAMETERS
 PRIMITIVE_TYPE @35:10 : int
 TOKEN @35:10
-IDENTIFIER @35:14 id compareTo Declarations.compareTo [m public] : ? (Declarations) returns int throws [] sig Declarations#compareTo(LDeclarations;)I : int
+IDENTIFIER @35:14 id compareTo Declarations.compareTo [m public] : ? (Declarations<T erasure java.lang.Comparable>) returns int throws [] sig Declarations#compareTo(LDeclarations;)I : int
 TOKEN @35:14
 TOKEN @35:23
-VARIABLE @35:24 var compareTo.other [v package] : Declarations
+VARIABLE @35:24 var compareTo.other [v package] : Declarations<T erasure java.lang.Comparable>
   details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Declarations flags [package] local true parameter true effectivelyFinal true constant null owner compareTo Declarations#compareTo(LDeclarations;)I [public] returns int parameters 1 thrown 0 overridden 1 declared true usages 0 metadata 0 enclosing Declarations type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
-PARAMETERIZED_TYPE @35:24 : Declarations
-IDENTIFIER @35:24 id Declarations .Declarations [t abstract public] : Declarations : Declarations
+PARAMETERIZED_TYPE @35:24 : Declarations<T erasure java.lang.Comparable>
+IDENTIFIER @35:24 id Declarations .Declarations [t abstract public] : Declarations<T erasure java.lang.Comparable> : Declarations<T erasure java.lang.Comparable>
 TOKEN @35:24
 TYPE_ARGUMENTS @35:36
 TOKEN @35:36
 IDENTIFIER @35:37 id T Declarations.T [t package] : T erasure java.lang.Comparable : T erasure java.lang.Comparable
 TOKEN @35:37
 TOKEN @35:38
-IDENTIFIER @35:40 id other compareTo.other [v package] : Declarations : Declarations
+IDENTIFIER @35:40 id other compareTo.other [v package] : Declarations<T erasure java.lang.Comparable> : Declarations<T erasure java.lang.Comparable>
 TOKEN @35:40
 TOKEN @35:45
 BLOCK @35:47
