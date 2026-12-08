@@ -13,6 +13,11 @@
   <name>SonarQube Java :: SemSitter Front-end</name>
   <description>Code Analyzer for Java :: Front-end based on SemSitter</description>
 
+  <properties>
+    <semsitter.server.skip>true</semsitter.server.skip>
+    <semsitter.server.archive>${project.build.directory}/semsitter/udg-java-server-${semsitter.server.version}.xz</semsitter.server.archive>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
@@ -32,7 +37,7 @@
     <dependency>
       <groupId>org.sonarsource.semsitter</groupId>
       <artifactId>analyzer-wire</artifactId>
-      <version>[2,3-alpha)</version>
+      <version>${semsitter.analyzer-wire.version}</version>
     </dependency>
     <dependency>
       <groupId>com.google.code.gson</groupId>
@@ -63,5 +68,106 @@
       <artifactId>assertj-core</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>org.tukaani</groupId>
+      <artifactId>xz</artifactId>
+      <version>1.10</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
+
+  <profiles>
+    <profile>
+      <id>semsitter-server-linux-x86_64</id>
+      <activation>
+        <os>
+          <name>linux</name>
+          <arch>amd64</arch>
+        </os>
+      </activation>
+      <properties>
+        <semsitter.server.skip>false</semsitter.server.skip>
+        <semsitter.server.classifier>linux-x86_64-musl</semsitter.server.classifier>
+      </properties>
+    </profile>
+    <profile>
+      <id>semsitter-server-linux-aarch64</id>
+      <activation>
+        <os>
+          <name>linux</name>
+          <arch>aarch64</arch>
+        </os>
+      </activation>
+      <properties>
+        <semsitter.server.skip>false</semsitter.server.skip>
+        <semsitter.server.classifier>linux-aarch64-musl</semsitter.server.classifier>
+      </properties>
+    </profile>
+    <profile>
+      <id>semsitter-server-macos-aarch64</id>
+      <activation>
+        <os>
+          <family>mac</family>
+          <arch>aarch64</arch>
+        </os>
+      </activation>
+      <properties>
+        <semsitter.server.skip>false</semsitter.server.skip>
+        <semsitter.server.classifier>macos-aarch64</semsitter.server.classifier>
+      </properties>
+    </profile>
+    <profile>
+      <id>semsitter-server-windows-x86_64</id>
+      <activation>
+        <os>
+          <family>windows</family>
+        </os>
+      </activation>
+      <properties>
+        <semsitter.server.skip>false</semsitter.server.skip>
+        <semsitter.server.classifier>windows-x86_64</semsitter.server.classifier>
+      </properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>download-semsitter-server</id>
+            <phase>generate-test-resources</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <skip>${semsitter.server.skip}</skip>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.sonarsource.semsitter</groupId>
+                  <artifactId>udg-java-server</artifactId>
+                  <version>${semsitter.server.version}</version>
+                  <type>xz</type>
+                  <classifier>${semsitter.server.classifier}</classifier>
+                  <outputDirectory>${project.build.directory}/semsitter</outputDirectory>
+                  <destFileName>udg-java-server-${semsitter.server.version}.xz</destFileName>
+                </artifactItem>
+              </artifactItems>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <semsitter.server.archive>${semsitter.server.archive}</semsitter.server.archive>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

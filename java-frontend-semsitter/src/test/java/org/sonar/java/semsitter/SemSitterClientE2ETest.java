@@ -24,7 +24,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.io.TempDir;
 import org.sonarsource.semsitter.wire.Document;
 
@@ -32,9 +31,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Drives the real udg-java-server, whose path is given by {@code -Dsemsitter.executable}.
+ * Drives the real udg-java-server, using the pinned release by default or {@code -Dsemsitter.executable}.
  */
-@EnabledIfSystemProperty(named = "semsitter.executable", matches = ".+")
 class SemSitterClientE2ETest {
 
   @TempDir
@@ -46,7 +44,7 @@ class SemSitterClientE2ETest {
     Files.writeString(pkg.resolve("A.java"), "package p;\nimport java.util.List;\npublic class A extends B { List<String> xs; int f() { return g(); } }\n");
     Files.writeString(pkg.resolve("B.java"), "package p;\nclass B { int g() { return 1; } }\n");
 
-    try (SemSitterClient client = SemSitterClient.start(Path.of(System.getProperty("semsitter.executable")), project)) {
+    try (SemSitterClient client = SemSitterClient.start(SemSitterTestServer.executable(), project)) {
       client.setSettings(Map.of("jvm.java_version", List.of("17")));
       assertThat(client.fullGen(List.of())).isEqualTo(2);
 
