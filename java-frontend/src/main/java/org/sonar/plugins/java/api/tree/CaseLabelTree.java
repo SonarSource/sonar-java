@@ -52,6 +52,9 @@ public interface CaseLabelTree extends Tree {
   boolean isFallThrough();
 
   /**
+   * When a label contains comma-separated patterns followed by a guard, the final expression is a
+   * {@link GuardedPatternTree} whose condition applies to the entire label.
+   *
    * @since SonarJava 5.12: Support of Java 12
    */
   List<ExpressionTree> expressions();

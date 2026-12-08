@@ -131,6 +131,54 @@ public class SingleIfInsteadOfPatternMatchGuardCheckSample {
     }
   }
 
+  void constantLabels(int value, boolean enabled) {
+    switch (value) {
+      case 1 -> {
+        if (enabled) {
+          System.out.println("one");
+        }
+      }
+      case 2, 3 -> {
+        if (enabled) {
+          System.out.println("two or three");
+        }
+      }
+    }
+  }
+
+  enum Mode { ON, OFF }
+
+  void enumConstantLabel(Mode mode, boolean enabled) {
+    switch (mode) {
+      case ON -> {
+        if (enabled) {
+          System.out.println("on");
+        }
+      }
+      case OFF -> {}
+    }
+  }
+
+  // fix@qf5 {{Replace this "if" statement with a pattern match guard.}}
+  // edit@qf5 [[sl=+0;el=+0;sc=9;ec=62]] {{System.out.println("string or integer");}}
+  // edit@qf5 [[sl=-1;el=-1;sc=32;ec=32]] {{ when enabled }}
+  // fix@qf6 {{Merge this "if" statement with the enclosing pattern match guard.}}
+  // edit@qf6 [[sl=+0;el=+0;sc=9;ec=73]] {{System.out.println("long or double");}}
+  // edit@qf6 [[sl=-1;el=-1;sc=42;ec=42]] {{ && value.hashCode() != 0 }}
+  void multiplePatterns(Object value, boolean enabled) {
+    switch (value) {
+      case String _, Integer _ -> {
+        if (enabled) System.out.println("string or integer"); // Noncompliant {{Replace this "if" statement with a pattern match guard.}} [[quickfixes=qf5]]
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      }
+      case Long _, Double _ when enabled -> {
+        if (value.hashCode() != 0) System.out.println("long or double"); // Noncompliant {{Merge this "if" statement with the enclosing pattern match guard.}} [[quickfixes=qf6]]
+//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      }
+      default -> {}
+    }
+  }
+
   void compliant(int i, Object o) {
     switch (i) {
       case 1 -> {

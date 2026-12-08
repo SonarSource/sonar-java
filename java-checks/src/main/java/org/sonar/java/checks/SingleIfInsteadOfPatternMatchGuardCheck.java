@@ -30,7 +30,6 @@ import org.sonar.plugins.java.api.tree.CaseGroupTree;
 import org.sonar.plugins.java.api.tree.CaseLabelTree;
 import org.sonar.plugins.java.api.tree.GuardedPatternTree;
 import org.sonar.plugins.java.api.tree.IfStatementTree;
-import org.sonar.plugins.java.api.tree.NullPatternTree;
 import org.sonar.plugins.java.api.tree.Tree;
 
 
@@ -56,16 +55,17 @@ public class SingleIfInsteadOfPatternMatchGuardCheck extends IssuableSubscriptio
 
     var ifStatement = getFirstIfStatementInCaseBody(caseGroup);
     // We do not want to inspect case groups where the body does not have an if statement or if it has also an else statement
-    if (ifStatement == null || ifStatement.elseStatement() != null) {
+    if (ifStatement == null || ifStatement.elseStatement() != null || caseGroup.labels().size() != 1) {
       return;
     }
     var caseLabel = caseGroup.labels().get(0);
-    if (isCaseDefaultOrNull(caseLabel)) {
+    var expressions = caseLabel.expressions();
+    if (expressions.isEmpty() ||
+      expressions.stream().anyMatch(expression -> !expression.is(Tree.Kind.TYPE_PATTERN, Tree.Kind.RECORD_PATTERN, Tree.Kind.GUARDED_PATTERN))) {
       return;
     }
 
-    var caseExpression = caseLabel.expressions().get(0);
-    boolean isGuardedPattern = caseExpression instanceof GuardedPatternTree;
+    boolean isGuardedPattern = expressions.getLast() instanceof GuardedPatternTree;
 
     QuickFixHelper.newIssue(context).forRule(this)
       .onTree(ifStatement)
@@ -84,10 +84,6 @@ public class SingleIfInsteadOfPatternMatchGuardCheck extends IssuableSubscriptio
       }
     }
     return null;
-  }
-
-  private static boolean isCaseDefaultOrNull(CaseLabelTree caseLabel) {
-    return caseLabel.expressions().isEmpty() || caseLabel.expressions().get(0) instanceof NullPatternTree;
   }
 
   private static JavaQuickFix computeQuickFix(IfStatementTree ifStatement, CaseLabelTree caseLabel, boolean shouldMergeConditions,
@@ -110,8 +106,8 @@ public class SingleIfInsteadOfPatternMatchGuardCheck extends IssuableSubscriptio
         replacementStringPrefix + QuickFixHelper.contentForTree(ifStatement.condition(), context) + " ")
     );
     QuickFixHelper.addParenthesisIfRequired(quickFixBuilder, ifStatement.condition());
-    for(var expr : caseLabel.expressions()) {
-      if(expr instanceof GuardedPatternTree guardedPattern) {
+    for (var expr : caseLabel.expressions()) {
+      if (expr instanceof GuardedPatternTree guardedPattern) {
         QuickFixHelper.addParenthesisIfRequired(quickFixBuilder, guardedPattern.expression());
       }
     }
