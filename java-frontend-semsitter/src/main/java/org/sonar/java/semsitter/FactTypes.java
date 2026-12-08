@@ -186,27 +186,36 @@ final class FactTypes {
       return JType.array(sema, sema.asJType(typeFromName(element)));
     }
     if (term.startsWith(INSTANCE_TERM)) {
-      List<String> parts = splitTermArgs(term.substring(INSTANCE_TERM.length(), term.length() - 1));
-      if (parts.isEmpty()) {
-        return JType.unknown(sema);
-      }
-      List<JType> args = new ArrayList<>(Math.max(0, parts.size() - 1));
-      for (int i = 1; i < parts.size(); i++) {
-        args.add(sema.asJType(typeFromName(parts.get(i))));
-      }
-      return namedType(parts.get(0), args, false);
+      return instanceFromTerm(term.substring(INSTANCE_TERM.length(), term.length() - 1));
     }
     if (term.startsWith(WILDCARD_TERM)) {
-      List<String> parts = splitTermArgs(term.substring(WILDCARD_TERM.length(), term.length() - 1));
-      if (parts.size() == 1 && "@bound_kind=unbounded".equals(parts.get(0))) {
-        return JType.wildcard(sema, sema.asJType(sema.getClassType(OBJECT)));
-      }
-      if (parts.size() == 2 && "@bound_kind=extends".equals(parts.get(1))) {
-        return JType.wildcard(sema, sema.asJType(typeFromName(parts.get(0))));
-      }
-      if (parts.size() == 2 && "@bound_kind=super".equals(parts.get(1))) {
-        return JType.superWildcard(sema, sema.asJType(typeFromName(parts.get(0))));
-      }
+      return wildcardFromTerm(term.substring(WILDCARD_TERM.length(), term.length() - 1));
+    }
+    return JType.unknown(sema);
+  }
+
+  private Type instanceFromTerm(String body) {
+    List<String> parts = splitTermArgs(body);
+    if (parts.isEmpty()) {
+      return JType.unknown(sema);
+    }
+    List<JType> args = new ArrayList<>(Math.max(0, parts.size() - 1));
+    for (int i = 1; i < parts.size(); i++) {
+      args.add(sema.asJType(typeFromName(parts.get(i))));
+    }
+    return namedType(parts.get(0), args, false);
+  }
+
+  private Type wildcardFromTerm(String body) {
+    List<String> parts = splitTermArgs(body);
+    if (parts.size() == 1 && "@bound_kind=unbounded".equals(parts.get(0))) {
+      return JType.wildcard(sema, sema.asJType(sema.getClassType(OBJECT)));
+    }
+    if (parts.size() == 2 && "@bound_kind=extends".equals(parts.get(1))) {
+      return JType.wildcard(sema, sema.asJType(typeFromName(parts.get(0))));
+    }
+    if (parts.size() == 2 && "@bound_kind=super".equals(parts.get(1))) {
+      return JType.superWildcard(sema, sema.asJType(typeFromName(parts.get(0))));
     }
     return JType.unknown(sema);
   }
