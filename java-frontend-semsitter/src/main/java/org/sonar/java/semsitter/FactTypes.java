@@ -141,6 +141,16 @@ final class FactTypes {
   }
 
   Type typeFromName(String name) {
+    if (SemaFacts.isTypeParameterId(name)) {
+      if (sema.resolve(name) instanceof JTypeSymbol variable && variable.isTypeParameter()) {
+        if (variable.type().isUnknown()) {
+          variable.type(JType.typeVar(sema, variable.name(), name));
+        }
+        return variable.type();
+      }
+      String varName = name.substring(name.lastIndexOf("::<") + 3, name.length() - 1);
+      return JType.typeVar(sema, varName, name);
+    }
     JTypeSymbol variable = typeParameterItem(name);
     if (variable != null) {
       return variable.type();

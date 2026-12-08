@@ -126,7 +126,9 @@ final class MemberFactory {
     fillVarArgs(method, fact, id);
     int hash = id.indexOf('#');
     String memberPart = hash >= 0 ? id.substring(hash + 1) : id;
-    method.parametrized(memberPart.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
+    int paren = memberPart.indexOf('(');
+    String methodHead = paren >= 0 ? memberPart.substring(0, paren) : memberPart;
+    method.parametrized(methodHead.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
   }
 
   void applyFact(JSymbol symbol, Fact fact) {
