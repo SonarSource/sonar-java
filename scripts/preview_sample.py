@@ -4,13 +4,14 @@
 import argparse
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import re
 import sys
 import textwrap
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("SONAR_SAMPLE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 
 
 def resolve_sample(value):
@@ -50,12 +51,17 @@ def source_location(location, sarif):
     }
 
 
-def load_cases(sample):
+def load_cases(sample, selected=None):
     """Keep each test call's results separate and retain secondary locations and fixes."""
     files = sorted(sample.parent.glob(sample.stem + ".*.sarif"))
     direct = sample.with_suffix(".sarif")
     if direct.is_file():
         files.insert(0, direct)
+    if selected is not None:
+        selected = selected.resolve()
+        if selected not in files:
+            raise ValueError("SARIF expectation is not adjacent to " + str(sample.relative_to(ROOT)))
+        files = [selected]
     if not files:
         raise ValueError("No adjacent SARIF expectation found for " + str(sample.relative_to(ROOT)))
     cases = []
@@ -439,13 +445,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sample", help="Path or unique name of a *Sample.java file")
     parser.add_argument("-o", "--output", type=Path, help="Output path")
+    parser.add_argument("--sarif", type=Path, help="Render only this adjacent SARIF expectation")
     format_options = parser.add_mutually_exclusive_group()
     format_options.add_argument("--github", "--markdown", action="store_true", help="Generate GitHub Markdown")
     format_options.add_argument("--standalone", action="store_true", help="Generate the interactive HTML preview (the default)")
     args = parser.parse_args()
     try:
         sample = resolve_sample(args.sample)
-        cases = load_cases(sample)
+        selected = args.sarif
+        if selected is not None and not selected.is_absolute():
+            selected = sample.parent / selected if selected.parent == Path(".") else ROOT / selected
+        cases = load_cases(sample, selected)
     except (ValueError, OSError, json.JSONDecodeError) as error:
         parser.error(str(error))
     relative = sample.relative_to(ROOT)

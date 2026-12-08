@@ -47,7 +47,7 @@ final class SarifIssueVerifier {
   private SarifIssueVerifier() {
   }
 
-  static void verify(Path expectation, VisitorsBridgeForTests bridge) {
+  static void verify(Path expectation, Path source, VisitorsBridgeForTests bridge) {
     JsonObject actual = createSarif(expectation, bridge);
     try {
       if (Boolean.getBoolean("sonar.java.checks.generateSarif")) {
@@ -56,6 +56,7 @@ final class SarifIssueVerifier {
           throw new AssertionError("Different tests produce different SARIF for " + expectation);
         }
         Files.writeString(expectation, GSON.toJson(actual) + "\n", UTF_8);
+        generatePreview(source);
       } else {
         JsonObject expected = JsonParser.parseString(Files.readString(expectation, UTF_8)).getAsJsonObject();
         if (!normalize(expected).equals(normalize(actual))) {
@@ -67,6 +68,31 @@ final class SarifIssueVerifier {
     } catch (IOException e) {
       throw new IllegalStateException("Could not verify SARIF expectation " + expectation, e);
     }
+  }
+
+  private static void generatePreview(Path source) throws IOException {
+    Path root = source.toAbsolutePath().getParent();
+    while (root != null) {
+      Path script = root.resolve("scripts/preview_sample.py");
+      if (Files.isRegularFile(script)) {
+        Process process = new ProcessBuilder("python3", script.toString(), source.toAbsolutePath().toString())
+          .directory(root.toFile())
+          .redirectErrorStream(true)
+          .start();
+        String output = new String(process.getInputStream().readAllBytes(), UTF_8);
+        try {
+          if (process.waitFor() != 0) {
+            throw new IOException("Could not generate sample preview: " + output);
+          }
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          throw new IOException("Interrupted while generating sample preview", e);
+        }
+        return;
+      }
+      root = root.getParent();
+    }
+    throw new IOException("Could not find scripts/preview_sample.py for " + source);
   }
 
   private static JsonObject normalize(JsonObject sarif) {

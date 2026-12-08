@@ -379,7 +379,7 @@ public class JavaCheckVerifier implements CheckVerifier {
       if (Boolean.getBoolean("sonar.java.checks.validateInline")) {
         createVerifier().assertOneOrMoreIssues();
       }
-      SarifIssueVerifier.verify(sarif, scanFiles(new ArrayList<>(checks)));
+      SarifIssueVerifier.verify(sarif, source, scanFiles(new ArrayList<>(checks)));
       return;
     }
     createVerifier().assertOneOrMoreIssues();
@@ -432,7 +432,7 @@ public class JavaCheckVerifier implements CheckVerifier {
     Path source = Paths.get(files.get(0).uri());
     Path sarif = sarifPath(source);
     if (Files.exists(sarif) || (Boolean.getBoolean("sonar.java.checks.generateSarif") && source.getFileName().toString().endsWith("Sample.java"))) {
-      SarifIssueVerifier.verify(sarif, scanFiles(new ArrayList<>(checks)));
+      SarifIssueVerifier.verify(sarif, source, scanFiles(new ArrayList<>(checks)));
     }
   }
 

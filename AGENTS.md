@@ -287,7 +287,7 @@ Review a sample and its adjacent SARIF expectations with:
 python3 scripts/preview_sample.py path/to/RuleCheckSample.java
 ```
 
-The default output is an interactive HTML preview under `target/sample-previews/`. Pass `--markdown` for a GitHub comment preview.
+The snapshot-generation test run also writes an interactive HTML preview under `target/sample-previews/`. Run the preview command directly to inspect an existing expectation, or pass `--markdown` for a GitHub comment preview. PRs that change sample SARIF expectations receive Markdown preview comments from `.github/workflows/sample-sarif-preview.yml`.
 
 Samples without a SARIF expectation still use the legacy inline verifier and markers such as `// Noncompliant` and `[[...]]`.
 
