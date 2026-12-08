@@ -57,7 +57,7 @@ public class OctalValuesCheck extends BaseTreeVisitor implements JavaFileScanner
         EXPLICIT_PREFIX_MESSAGE);
       context.reportIssue(this, tree, message);
     } else {
-      context.reportIssue(this, tree, "Use decimal values instead of octal ones. " + EXPLICIT_PREFIX_MESSAGE);
+      context.reportIssue(this, tree, "Use decimal literals instead of octal literals. " + EXPLICIT_PREFIX_MESSAGE);
     }
   }
 

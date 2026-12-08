@@ -13,7 +13,7 @@
           "ruleId": "java:S1215",
           "level": "warning",
           "message": {
-            "text": "Don\u0027t try to be smarter than the JVM, remove this call to run the garbage collector."
+            "text": "Remove this explicit call to run the garbage collector."
           },
           "locations": [
             {
@@ -35,7 +35,7 @@
           "ruleId": "java:S1215",
           "level": "warning",
           "message": {
-            "text": "Don\u0027t try to be smarter than the JVM, remove this call to run the garbage collector."
+            "text": "Remove this explicit call to run the garbage collector."
           },
           "locations": [
             {

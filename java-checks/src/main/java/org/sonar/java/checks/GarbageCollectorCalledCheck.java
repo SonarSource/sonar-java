@@ -42,7 +42,7 @@ public class GarbageCollectorCalledCheck extends IssuableSubscriptionVisitor {
   public void visitNode(Tree tree) {
     MethodInvocationTree mit = (MethodInvocationTree) tree;
     if (GC_METHOD_MATCHER.matches(mit)) {
-      reportIssue(ExpressionUtils.methodName(mit), "Don't try to be smarter than the JVM, remove this call to run the garbage collector.");
+      reportIssue(ExpressionUtils.methodName(mit), "Remove this explicit call to run the garbage collector.");
     }
   }
 }
