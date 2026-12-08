@@ -496,11 +496,11 @@ TOKEN @54:23
 TOKEN @54:28
 TOKEN @55:7
 TOKEN @56:5
-ENUM @57:5 class local.Kind [t static package] : Initializers$1Kind super java.lang.Enum interfaces []
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Initializers flags [static, package] members [<init>, ONE, TWO] lookupToString 0 outermost Initializers annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.lang.Comparable] superTypes [java.io.Serializable, java.lang.Comparable<E erasure java.lang.Object>, java.lang.Enum, java.lang.Object, java.lang.constant.Constable] numerical false wrapper false raw false declaring Kind
+ENUM @57:5 class local.Kind [t static final package enum] : Initializers$1Kind super java.lang.Enum<Initializers$1Kind> interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Initializers flags [static, final, package, enum] members [<init>, valueOf, values] lookupToString 0 outermost Initializers annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.lang.Comparable] superTypes [java.io.Serializable, java.lang.Comparable<Initializers$1Kind>, java.lang.Enum<Initializers$1Kind>, java.lang.Object, java.lang.constant.Constable] numerical false wrapper false raw false declaring Kind
 MODIFIERS
 TOKEN @57:5
-IDENTIFIER @57:10 id Kind local.Kind [t static package] : Initializers$1Kind : Initializers$1Kind
+IDENTIFIER @57:10 id Kind local.Kind [t static final package enum] : Initializers$1Kind : Initializers$1Kind
 TOKEN @57:10
 TYPE_PARAMETERS
 LIST
@@ -522,23 +522,23 @@ IDENTIFIER @58:12 id TWO unknown : Initializers$1Kind
 TOKEN @58:12
 ARGUMENTS
 TOKEN @59:5
-INTERFACE @60:5 class local.Shape [t static package] : Initializers$1Shape super java.lang.Object interfaces []
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Initializers flags [static, package] members [area, local(int)$Shape#<init>] lookupToString 0 outermost Initializers annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Shape
+INTERFACE @60:5 class local.Shape [t static package interface] : Initializers$1Shape super java.lang.Object interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Initializers flags [static, package, interface] members [area] lookupToString 0 outermost Initializers annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Shape
 MODIFIERS
 TOKEN @60:5
-IDENTIFIER @60:15 id Shape local.Shape [t static package] : Initializers$1Shape : Initializers$1Shape
+IDENTIFIER @60:15 id Shape local.Shape [t static package interface] : Initializers$1Shape : Initializers$1Shape
 TOKEN @60:15
 TYPE_PARAMETERS
 LIST
 LIST
 TOKEN @60:21
-METHOD @61:7 method Shape.area [m package] : ? () returns double throws [] sig Initializers$1Shape#area()D overrides false
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Shape flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+METHOD @61:7 method Shape.area [m abstract public] : ? () returns double throws [] sig Initializers$1Shape#area()D overrides false
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Shape flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 PRIMITIVE_TYPE @61:7 : double
 TOKEN @61:7
-IDENTIFIER @61:14 id area Shape.area [m package] : ? () returns double throws [] sig Initializers$1Shape#area()D : double
+IDENTIFIER @61:14 id area Shape.area [m abstract public] : ? () returns double throws [] sig Initializers$1Shape#area()D : double
 TOKEN @61:14
 TOKEN @61:18
 TOKEN @61:19
@@ -547,7 +547,7 @@ TOKEN @62:5
 VARIABLE @63:5 var local.square [v package] : Initializers#local(int)$Shape
   details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Initializers flags [package] local true parameter false effectivelyFinal true constant null owner local Initializers#local(I)Ljava/util/concurrent/Callable; [package] returns java.util.concurrent.Callable<java.lang.Integer> parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Initializers type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
-IDENTIFIER @63:5 id Shape local.Shape [t static package] : Initializers$1Shape : Initializers#local(int)$Shape
+IDENTIFIER @63:5 id Shape local.Shape [t static package interface] : Initializers$1Shape : Initializers#local(int)$Shape
 TOKEN @63:5
 IDENTIFIER @63:11 id square local.square [v package] : Initializers#local(int)$Shape : Initializers#local(int)$Shape
 TOKEN @63:11
@@ -585,7 +585,7 @@ METHOD_INVOCATION @64:32 call Enum.ordinal [m final public] : ? () returns int t
   details declared false usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Enum flags [final, public] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MEMBER_SELECT @64:32 : ?
 MEMBER_SELECT @64:32 : Initializers$1Kind
-IDENTIFIER @64:32 id Kind local.Kind [t static package] : Initializers$1Kind : Initializers$1Kind
+IDENTIFIER @64:32 id Kind local.Kind [t static final package enum] : Initializers$1Kind : Initializers$1Kind
 TOKEN @64:32
 TOKEN @64:36
 IDENTIFIER @64:37 id TWO Kind.TWO [v static final public enum] : Initializers$1Kind : Initializers$1Kind
@@ -626,13 +626,13 @@ PRIMITIVE_TYPE @65:36 : int
 TOKEN @65:36
 LIST
 TOKEN @65:39
-METHOD_INVOCATION @65:41 call Shape.area [m package] : ? () returns double throws [] sig Initializers$1Shape#area()D : double
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Shape flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+METHOD_INVOCATION @65:41 call Shape.area [m abstract public] : ? () returns double throws [] sig Initializers$1Shape#area()D : double
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Shape flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MEMBER_SELECT @65:41 : ?
 IDENTIFIER @65:41 id square local.square [v package] : Initializers#local(int)$Shape : Initializers#local(int)$Shape
 TOKEN @65:41
 TOKEN @65:47
-IDENTIFIER @65:48 id area Shape.area [m package] : ? () returns double throws [] sig Initializers$1Shape#area()D : double
+IDENTIFIER @65:48 id area Shape.area [m abstract public] : ? () returns double throws [] sig Initializers$1Shape#area()D : double
 TOKEN @65:48
 ARGUMENTS @65:52
 TOKEN @65:52

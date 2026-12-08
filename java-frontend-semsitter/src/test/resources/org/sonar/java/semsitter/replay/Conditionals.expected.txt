@@ -716,7 +716,7 @@ METHOD_REFERENCE @36:47 : ?
 IDENTIFIER @36:47 id String java.lang.String [t final public] : java.lang.String : java.lang.String
 TOKEN @36:47
 TOKEN @36:53
-IDENTIFIER @36:55 id new unknown : ?
+IDENTIFIER @36:55 id new String.<init> [m public] : ? () returns void throws [] sig java.lang.String#<init>()V : void
 TOKEN @36:55
 TOKEN @36:58
 RETURN_STATEMENT @37:5

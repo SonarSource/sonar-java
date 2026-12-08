@@ -147,14 +147,14 @@ IDENTIFIER @13:7 id value Box.value [v package] : E erasure java.lang.Object : E
 TOKEN @13:7
 TOKEN @13:12
 CONSTRUCTOR @15:5 method Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V overrides false
-  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 IDENTIFIER @15:5 id Box Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : void
 TOKEN @15:5
 TOKEN @15:8
 VARIABLE @15:9 var <init>.value [v package] : E erasure java.lang.Object
-  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] local true parameter true effectivelyFinal true constant null owner <init> Generics$Box#<init>(Ljava/lang/Object;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Box type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] local true parameter true effectivelyFinal true constant null owner <init> Generics$Box#<init>(Ljava/lang/Object;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Box type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 IDENTIFIER @15:9 id E Box.E [t package] : E erasure java.lang.Object : E erasure java.lang.Object
 TOKEN @15:9
@@ -241,11 +241,11 @@ BLOCK @23:61
 TOKEN @23:61
 RETURN_STATEMENT @24:7
 TOKEN @24:7
-NEW_CLASS @24:14 new Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
-  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+NEW_CLASS @24:14 new Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+  details declared false usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @24:14
 PARAMETERIZED_TYPE @24:18 : Generics$Box
-IDENTIFIER @24:18 id Box Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+IDENTIFIER @24:18 id Box Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
 TOKEN @24:18
 TYPE_ARGUMENTS @24:21
 TOKEN @24:21
@@ -354,11 +354,11 @@ TOKEN @31:13
 IDENTIFIER @31:15 id box Generics.box [v package] : Generics$Box<java.lang.String> : Generics$Box<java.lang.String>
 TOKEN @31:15
 TOKEN @31:19
-NEW_CLASS @31:21 new Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
-  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+NEW_CLASS @31:21 new Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+  details declared false usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @31:21
 PARAMETERIZED_TYPE @31:25 : Generics$Box
-IDENTIFIER @31:25 id Box Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+IDENTIFIER @31:25 id Box Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
 TOKEN @31:25
 TYPE_ARGUMENTS @31:28
 TOKEN @31:28
@@ -627,7 +627,7 @@ INT_LITERAL @40:36 : int = 0
 TOKEN @40:36
 TOKEN @40:37
 TOKEN @40:38
-METHOD @42:3 method Generics.max [m static package] : ? (A erasure java.lang.Comparable,A erasure java.lang.Comparable) returns Generics#max<:java.lang.Comparable<>>( throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; overrides false
+METHOD @42:3 method Generics.max [m static package] : ? (A erasure java.lang.Comparable,A erasure java.lang.Comparable) returns A erasure java.lang.Comparable throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; overrides false
   details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [left, right] parameterMetadata []
 MODIFIERS @42:3
 TOKEN @42:3
@@ -649,11 +649,11 @@ TOKEN @42:33
 TOKEN @42:34
 IDENTIFIER @42:36 id A max.A [t package] : A erasure java.lang.Comparable : A erasure java.lang.Comparable
 TOKEN @42:36
-IDENTIFIER @42:38 id max Generics.max [m static package] : ? (A erasure java.lang.Comparable,A erasure java.lang.Comparable) returns Generics#max<:java.lang.Comparable<>>( throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; : Generics#max<:java.lang.Comparable<>>(
+IDENTIFIER @42:38 id max Generics.max [m static package] : ? (A erasure java.lang.Comparable,A erasure java.lang.Comparable) returns A erasure java.lang.Comparable throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; : A erasure java.lang.Comparable
 TOKEN @42:38
 TOKEN @42:41
 VARIABLE @42:42 var max.left [v package] : A erasure java.lang.Comparable
-  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [package] local true parameter true effectivelyFinal true constant null owner max Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; [static, package] returns Generics#max<:java.lang.Comparable<>>( parameters 2 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Generics type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [package] local true parameter true effectivelyFinal true constant null owner max Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; [static, package] returns A erasure java.lang.Comparable parameters 2 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Generics type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
 MODIFIERS
 IDENTIFIER @42:42 id A max.A [t package] : A erasure java.lang.Comparable : A erasure java.lang.Comparable
 TOKEN @42:42
@@ -661,7 +661,7 @@ IDENTIFIER @42:44 id left max.left [v package] : A erasure java.lang.Comparable 
 TOKEN @42:44
 TOKEN @42:48
 VARIABLE @42:50 var max.right [v package] : A erasure java.lang.Comparable
-  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [package] local true parameter true effectivelyFinal true constant null owner max Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; [static, package] returns Generics#max<:java.lang.Comparable<>>( parameters 2 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Generics type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [package] local true parameter true effectivelyFinal true constant null owner max Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; [static, package] returns A erasure java.lang.Comparable parameters 2 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Generics type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
 MODIFIERS
 IDENTIFIER @42:50 id A max.A [t package] : A erasure java.lang.Comparable : A erasure java.lang.Comparable
 TOKEN @42:50
@@ -706,9 +706,9 @@ TOKEN @46:3
 IDENTIFIER @46:7 id maxInt Generics.maxInt [v package] : int : int
 TOKEN @46:7
 TOKEN @46:14
-METHOD_INVOCATION @46:16 call Generics.max [m static package] : ? (java.lang.Integer,java.lang.Integer) returns Generics#max<:java.lang.Comparable<>>( throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; : Generics#max<:java.lang.Comparable<>>(
+METHOD_INVOCATION @46:16 call Generics.max [m static package] : ? (java.lang.Integer,java.lang.Integer) returns A erasure java.lang.Comparable throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; : A erasure java.lang.Comparable
   details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [left, right] parameterMetadata []
-IDENTIFIER @46:16 id max Generics.max [m static package] : ? (java.lang.Integer,java.lang.Integer) returns Generics#max<:java.lang.Comparable<>>( throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; : Generics#max<:java.lang.Comparable<>>(
+IDENTIFIER @46:16 id max Generics.max [m static package] : ? (java.lang.Integer,java.lang.Integer) returns A erasure java.lang.Comparable throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; : A erasure java.lang.Comparable
 TOKEN @46:16
 ARGUMENTS @46:19
 TOKEN @46:19
@@ -727,9 +727,9 @@ TOKEN @47:3
 IDENTIFIER @47:10 id maxString Generics.maxString [v package] : java.lang.String : java.lang.String
 TOKEN @47:10
 TOKEN @47:20
-METHOD_INVOCATION @47:22 call Generics.max [m static package] : ? (java.lang.String,java.lang.String) returns Generics#max<:java.lang.Comparable<>>( throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; : Generics#max<:java.lang.Comparable<>>(
+METHOD_INVOCATION @47:22 call Generics.max [m static package] : ? (java.lang.String,java.lang.String) returns A erasure java.lang.Comparable throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; : A erasure java.lang.Comparable
   details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Generics flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [left, right] parameterMetadata []
-IDENTIFIER @47:22 id max Generics.max [m static package] : ? (java.lang.String,java.lang.String) returns Generics#max<:java.lang.Comparable<>>( throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)LGenerics#max<:java/lang/Comparable<>>(; : Generics#max<:java.lang.Comparable<>>(
+IDENTIFIER @47:22 id max Generics.max [m static package] : ? (java.lang.String,java.lang.String) returns A erasure java.lang.Comparable throws [] sig Generics#max(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable; : A erasure java.lang.Comparable
 TOKEN @47:22
 ARGUMENTS @47:25
 TOKEN @47:25
