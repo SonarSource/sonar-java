@@ -185,7 +185,7 @@ final class SemaFacts {
     if (paren < 0) {
       return new MemberId(owner, rest, null, false, -1, List.of());
     }
-    String name = rest.substring(0, paren);
+    String name = erase(rest.substring(0, paren));
     String params = rest.substring(paren + 1, rest.length() - 1);
     boolean arityOnly = !params.isEmpty() && params.chars().allMatch(Character::isDigit);
     List<String> paramList = splitParams(params);

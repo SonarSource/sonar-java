@@ -113,6 +113,8 @@ class SemaFactsTest {
     assertThat(SemaFacts.parseMember("p.A")).isNull();
     assertThat(SemaFacts.memberName("p.A")).isNull();
     assertThat(SemaFacts.parseMember("p.A#m(2)").arityOnly()).isTrue();
+    assertThat(SemaFacts.parseMember("p.A<K,V>#call<E:java.lang.Exception>(int)").name()).isEqualTo("call");
+    assertThat(SemaFacts.parseMember("p.A<K,V>#<init>()").name()).isEqualTo("<init>");
     assertThat(SemaFacts.flat(List.of("GenericEdges<K,V>::<V>, java::{instance}(java.util.Map<K,V>;p.A#f(int,int)::<R>)")))
       .containsExactly("GenericEdges<K,V>::<V>", "java::{instance}(java.util.Map<K,V>;p.A#f(int,int)::<R>)");
   }
