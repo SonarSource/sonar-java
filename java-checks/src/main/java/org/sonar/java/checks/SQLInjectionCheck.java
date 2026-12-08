@@ -401,11 +401,18 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isDynamicBuilderToString(Tree tree, Set<Symbol> visitedBuilders) {
-    if (!(tree instanceof MethodInvocationTree mit) || !BUILDER_TO_STRING.matches(mit)
-      || !(mit.methodSelect() instanceof MemberSelectExpressionTree select)) {
-      return false;
-    }
-    ExpressionTree root = ExpressionUtils.skipParentheses(select.expression());
+    return tree instanceof MethodInvocationTree mit
+      && BUILDER_TO_STRING.matches(mit)
+      && mit.methodSelect() instanceof MemberSelectExpressionTree select
+      && isDynamicBuilderExpression(select.expression(), visitedBuilders);
+  }
+
+  /**
+   * A builder expression is a chain of append and insert calls ending in a new builder or a local builder variable. It is
+   * dynamic when any call of the chain, the constructor, or the variable it ends in receives dynamic content.
+   */
+  private static boolean isDynamicBuilderExpression(ExpressionTree expression, Set<Symbol> visitedBuilders) {
+    ExpressionTree root = ExpressionUtils.skipParentheses(expression);
     while (root instanceof MethodInvocationTree call && call.methodSelect() instanceof MemberSelectExpressionTree callSelect
       && BUILDER_MUTATORS.matches(call)) {
       if (hasDynamicArgument(call.arguments(), visitedBuilders)) {
@@ -424,8 +431,12 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       || !visitedBuilders.add(symbol)) {
       return false;
     }
-    return (variable.initializer() instanceof NewClassTree creation && hasDynamicArgument(creation.arguments(), visitedBuilders))
+    return (variable.initializer() != null && isDynamicBuilderExpression(variable.initializer(), visitedBuilders))
       || symbol.usages().stream().anyMatch(usage -> isDynamicallyMutated(usage, visitedBuilders) || isReassignedDynamically(usage, visitedBuilders));
+  }
+
+  private static boolean isBuilderToString(ExpressionTree expression) {
+    return expression instanceof MethodInvocationTree mit && BUILDER_TO_STRING.matches(mit);
   }
 
   private static boolean isDynamicallyMutated(IdentifierTree usage, Set<Symbol> visitedBuilders) {
@@ -443,8 +454,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean isReassignedDynamically(IdentifierTree usage, Set<Symbol> visitedBuilders) {
     return usage.parent() instanceof AssignmentExpressionTree assignment
       && assignment.variable() == usage
-      && ExpressionUtils.skipParentheses(assignment.expression()) instanceof NewClassTree creation
-      && hasDynamicArgument(creation.arguments(), visitedBuilders);
+      && isDynamicBuilderExpression(assignment.expression(), visitedBuilders);
   }
 
   /**
@@ -456,9 +466,12 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
 
   private static boolean isDynamicArgument(ExpressionTree argument, Set<Symbol> visitedBuilders) {
     if (isBuilder(argument.symbolType())) {
-      return argument instanceof IdentifierTree identifier && isDynamicLocalBuilder(identifier.symbol(), visitedBuilders);
+      return isDynamicBuilderExpression(argument, visitedBuilders);
     }
-    return hasDynamicConcatenationOperand(argument, Scope.FULL);
+    if (isDynamicBuilderToString(argument, visitedBuilders)) {
+      return true;
+    }
+    return !isBuilderToString(argument) && hasDynamicConcatenationOperand(argument, Scope.FULL);
   }
 
   private static boolean isDynamicConcatenation(ExpressionTree arg) {

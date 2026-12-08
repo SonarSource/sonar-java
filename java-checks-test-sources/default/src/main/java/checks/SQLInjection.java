@@ -1517,6 +1517,29 @@ class SQLInjectionStringBuilders {
     statement.execute(self.toString()); // Compliant
   }
 
+  void chainedInitializer(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ").append(name);
+    statement.execute(sb.toString()); // Noncompliant
+    StringBuilder fixed = new StringBuilder("SELECT * FROM t").append(" WHERE 1 = 1");
+    statement.execute(fixed.toString()); // Compliant
+    StringBuilder chainedReassignment;
+    chainedReassignment = new StringBuilder("SELECT ").append(name);
+    statement.execute(chainedReassignment.toString()); // Noncompliant
+  }
+
+  void toStringArguments(String name, Statement statement) throws SQLException {
+    StringBuilder where = new StringBuilder(" WHERE 1=1");
+    if (where.length() > 0) {
+      where.insert(0, " ");
+    }
+    StringBuilder sql = new StringBuilder("SELECT * FROM t");
+    sql.append(where.toString());
+    statement.execute(sql.toString()); // Compliant
+    StringBuilder dynamicSql = new StringBuilder("SELECT * FROM t");
+    dynamicSql.append(new StringBuilder(" AND name = ").append(name).toString());
+    statement.execute(dynamicSql.toString()); // Noncompliant
+  }
+
   void reassignedBuilder(String name, Statement statement) throws SQLException {
     StringBuilder late;
     late = new StringBuilder(name);
