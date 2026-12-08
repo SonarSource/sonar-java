@@ -20,7 +20,7 @@ Run the smallest `mise` check that covers the files you changed. CI runs the sam
 
 - Rules and analyzer modules: `mise run test:analyzer`. For one test class, run `mise exec -- mvn test -pl java-checks -Dtest=AbsOnNegativeCheckTest`.
 - Rule test samples: `mise run test:analyzer:sanity` checks that no rule crashes on them.
-- Maven dependencies: `mise run lint:analyzer:licenses`.
+- Licenses of the Maven dependencies: `mise run verify:licenses`.
 - `docs/java-custom-rules-example/`: `mise run test:custom-rules`.
 - `its/plugin/`: `mise run test:its:plugin`, after `mise run build:analyzer`.
 - `its/ruling/`: do not run the ruling tests locally. CI runs `mise run test:ruling:without-sonarqube-project` and `mise run test:ruling:only-sonarqube-project`, and opens a PR with the new expected results when they fail.
