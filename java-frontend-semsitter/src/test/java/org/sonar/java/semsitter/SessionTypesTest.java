@@ -72,7 +72,10 @@ class SessionTypesTest {
   @Test
   void the_generic_arity_suffix_is_not_part_of_the_name() {
     assertThat(SessionTypes.erase("p.Map`2.Entry`2")).isEqualTo("p.Map.Entry");
+    assertThat(SessionTypes.erase("p.Map<K, V>$Entry<K, V>")).isEqualTo("p.Map$Entry");
+    assertThat(SessionTypes.erase("p.Box<T extends java.util.List<U>>#<init>()")).isEqualTo("p.Box#<init>()");
     assertThat(types.get(Set.of("p.Parent`1")).keySet()).containsExactlyInAnyOrder("p.Parent", "java.lang.Object");
+    assertThat(types.get(Set.of("p.Parent<T>")).keySet()).containsExactlyInAnyOrder("p.Parent", "java.lang.Object");
   }
 
   private static List<String> supertypesOf(String name) {

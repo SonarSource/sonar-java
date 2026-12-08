@@ -58,7 +58,7 @@ final class SessionTypes {
     }
     if (!missing.isEmpty()) {
       for (Map.Entry<String, JsonElement> entry : server.apply(missing).entrySet()) {
-        declarations.put(entry.getKey(), entry.getValue().getAsJsonObject());
+        declarations.put(erase(entry.getKey()), entry.getValue().getAsJsonObject());
       }
       missing.stream().filter(name -> !declarations.containsKey(name)).forEach(undeclared::add);
     }
@@ -96,8 +96,46 @@ final class SessionTypes {
     return names;
   }
 
-  /** The name without the generic arity suffix ({@code `1}) SemSitter ids may carry. */
+  /** The name without the generic arity ({@code `1}) or type-parameter head ({@code <T>}) SemSitter ids may carry. */
   static String erase(String name) {
-    return name.replaceAll("`\\d+", "");
+    if (name.indexOf('`') < 0 && name.indexOf('<') < 0) {
+      return name;
+    }
+    StringBuilder out = new StringBuilder(name.length());
+    int i = 0;
+    while (i < name.length()) {
+      char current = name.charAt(i);
+      if (current == '`') {
+        i++;
+        while (i < name.length() && Character.isDigit(name.charAt(i))) {
+          i++;
+        }
+      } else if (current == '<' && !isSpecialAngleToken(name, i)) {
+        i = skipAngleGroup(name, i);
+      } else {
+        out.append(current);
+        i++;
+      }
+    }
+    return out.toString();
+  }
+
+  private static boolean isSpecialAngleToken(String text, int start) {
+    return text.startsWith("<init>", start) || text.startsWith("<clinit>", start) || text.startsWith("<module>", start);
+  }
+
+  private static int skipAngleGroup(String text, int start) {
+    int depth = 1;
+    int i = start + 1;
+    while (i < text.length() && depth > 0) {
+      char c = text.charAt(i);
+      if (c == '<') {
+        depth++;
+      } else if (c == '>') {
+        depth--;
+      }
+      i++;
+    }
+    return i;
   }
 }
