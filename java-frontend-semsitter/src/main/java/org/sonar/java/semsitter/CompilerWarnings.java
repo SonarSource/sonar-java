@@ -82,6 +82,7 @@ import static org.sonar.java.semsitter.ImportScopes.isOwnPackage;
  * unused imports and assignments without effect.
  */
 final class CompilerWarnings extends BaseTreeVisitor {
+  private static final Pattern JAVADOC_DEPRECATED = Pattern.compile("^[ \\t/*]*+@deprecated\\b", Pattern.MULTILINE);
   private static final Pattern JAVADOC_REFERENCE = Pattern.compile("\\{@(?:link|linkplain|value)\\s++([^}]*)\\}|@(?:see|throws|exception)\\s++([^\\r\\n]*)");
 
   private static final Pattern CONTINUATION_STARS = Pattern.compile("(\\R)\\h*+\\*++(?!/)");
@@ -177,7 +178,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
       && CastChecks.castKeepsValue(operand, cast, sema.substitution())
       && assignedTo(tree).filter(target -> !target.isUnknown() && (!cast.isPrimitive() || target.isPrimitive())
         && CastChecks.isAssignable(operand, target, sema.substitution())).isPresent();
-    if (identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) {
+    if ((identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) && !CastChecks.fixesInference(tree, operand)) {
       String target = CastChecks.intersectionName(java.util.stream.Stream.concat(java.util.stream.Stream.of(tree.type()), tree.bounds().stream())
         .map(TypeTree::symbolType).toList());
       add(ProblemKind.REDUNDANT_CAST, "Unnecessary cast from " + CastChecks.displayName(operand) + " to " + target, tree);
@@ -310,11 +311,28 @@ final class CompilerWarnings extends BaseTreeVisitor {
       for (SyntaxTrivia trivia : first.trivias()) {
         if (trivia.comment().startsWith("/**") || trivia.comment().startsWith("///")) {
           javadocNames.addAll(javadocReferenceNames(trivia.comment()));
+          if (hasDeprecatedTag(trivia.comment())) {
+            markDeprecated(tree);
+          }
         }
       }
     }
     if (tree instanceof JavaTree javaTree && !javaTree.isLeaf()) {
       javaTree.getChildren().forEach(this::collectJavadocNames);
+    }
+  }
+
+  static boolean hasDeprecatedTag(String comment) {
+    return JAVADOC_DEPRECATED.matcher(comment).find();
+  }
+
+  /** The compiler treats a declaration whose Javadoc has a {@code @deprecated} tag as deprecated, annotation or not. */
+  private static void markDeprecated(Tree tree) {
+    Symbol symbol = tree instanceof ClassTree classTree ? classTree.symbol()
+      : tree instanceof MethodTree method ? method.symbol()
+      : tree instanceof VariableTree variable ? variable.symbol() : null;
+    if (symbol instanceof JSymbol written && !written.isUnknown()) {
+      written.deprecated(true);
     }
   }
 

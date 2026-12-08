@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.Arguments;
@@ -31,6 +32,7 @@ import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
+import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.ParenthesizedTree;
@@ -48,6 +50,16 @@ final class CastChecks {
   private static final Map<String, Integer> NUMERIC_RANK = Map.of("byte", 0, "short", 1, "char", 1, "int", 2, "long", 3, "float", 4, "double", 5);
 
   private CastChecks() {
+  }
+
+  /** Whether the cast is an argument of a generic method and names another type than the operand has: it can fix what the call infers. */
+  static boolean fixesInference(TypeCastTree cast, Type operand) {
+    Tree parent = cast.parent();
+    while (parent instanceof ParenthesizedTree) {
+      parent = parent.parent();
+    }
+    return parent instanceof Arguments arguments && calledMethod(arguments) instanceof Symbol.MethodSymbol method
+      && method.isParametrizedMethod() && !displayName(cast.symbolType()).equals(displayName(operand));
   }
 
   /** Whether the cast is the result of a lambda passed as an argument: it can fix the type the call infers. */
@@ -82,22 +94,73 @@ final class CastChecks {
     return parent instanceof ArrayAccessExpressionTree access && access.expression() == child;
   }
 
-  /** The type of the parameter {@code argument} is passed to, when no other method of the owner or its supertypes could take the call instead. */
+  /**
+   * The type of the parameter {@code argument} is passed to, when no other method of the owner or its supertypes could take
+   * the call instead, or when the call without the cast resolves to the same method.
+   */
   private static java.util.Optional<Type> soleParameterType(Arguments arguments, Tree argument) {
     Symbol.MethodSymbol method = calledMethod(arguments);
     int index = arguments.indexOf(argument);
     if (method == null || method.isUnknown() || index >= method.parameterTypes().size() || method.isVarArgsMethod() || !(method.owner() instanceof JTypeSymbol owner)) {
       return java.util.Optional.empty();
     }
-    long sameArity = java.util.stream.Stream.concat(java.util.stream.Stream.of(owner.type()), owner.superTypes().stream())
+    if (method instanceof JMethodSymbol library && library.declaration() == null && declaresParameterizedParameter(library, index)) {
+      return java.util.Optional.empty();
+    }
+    Map<List<String>, Symbol.MethodSymbol> sameArity = new java.util.LinkedHashMap<>();
+    java.util.stream.Stream.concat(java.util.stream.Stream.of(owner.type()), owner.superTypes().stream())
       .map(Type::symbol)
       .filter(JTypeSymbol.class::isInstance)
       .flatMap(type -> ((JTypeSymbol) type).membersNamed(method.name()).stream())
       .filter(member -> member.isMethodSymbol() && ((Symbol.MethodSymbol) member).parameterTypes().size() == arguments.size())
-      .map(member -> ((Symbol.MethodSymbol) member).parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList())
-      .distinct()
-      .count();
-    return sameArity == 1 ? java.util.Optional.of(method.parameterTypes().get(index)) : java.util.Optional.empty();
+      .map(Symbol.MethodSymbol.class::cast)
+      .forEach(member -> sameArity.putIfAbsent(member.parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList(), member));
+    if (sameArity.size() == 1 || resolvesWithoutCast(method, List.copyOf(sameArity.values()), arguments, argument)) {
+      return java.util.Optional.of(method.parameterTypes().get(index));
+    }
+    return java.util.Optional.empty();
+  }
+
+  /** A library method's parameter types are erased; the declared one carries the type arguments the erased one cannot compare with. */
+  private static boolean declaresParameterizedParameter(JMethodSymbol method, int index) {
+    List<com.google.gson.JsonObject> declared = method.sema.substitution().declaredParameters(method);
+    return index < declared.size() && declared.get(index).get("args") instanceof com.google.gson.JsonArray args && !args.isEmpty();
+  }
+
+  /** Whether the call, with the cast argument typed as its operand, is still resolved to {@code method} by the strict and loose phases. */
+  private static boolean resolvesWithoutCast(Symbol.MethodSymbol method, List<Symbol.MethodSymbol> candidates, Arguments arguments, Tree cast) {
+    List<Type> types = new ArrayList<>();
+    for (Tree written : arguments) {
+      ExpressionTree expression = ExpressionUtils.skipParentheses((ExpressionTree) written);
+      if (written == cast && expression instanceof TypeCastTree typeCast) {
+        expression = typeCast.expression();
+      }
+      Type type = expression.symbolType();
+      if (type.isUnknown() || expression instanceof LambdaExpressionTree || expression instanceof MethodReferenceTree) {
+        return false;
+      }
+      types.add(type);
+    }
+    for (int phase = 0; phase < 2; phase++) {
+      int current = phase;
+      List<Symbol.MethodSymbol> applicable = candidates.stream().filter(candidate -> OverloadRanking.applicable(candidate, types, current)).toList();
+      if (!applicable.isEmpty()) {
+        return applicable.stream().anyMatch(candidate -> sameParameters(candidate, method))
+          && applicable.stream().allMatch(other -> sameParameters(other, method) || (OverloadRanking.moreSpecific(method, other) && !OverloadRanking.moreSpecific(other, method)));
+      }
+    }
+    return false;
+  }
+
+  private static boolean sameParameters(Symbol.MethodSymbol first, Symbol.MethodSymbol second) {
+    List<Type> left = first.parameterTypes();
+    List<Type> right = second.parameterTypes();
+    for (int i = 0; i < left.size(); i++) {
+      if (!left.get(i).erasure().fullyQualifiedName().equals(right.get(i).erasure().fullyQualifiedName())) {
+        return false;
+      }
+    }
+    return left.size() == right.size();
   }
 
   /** The declared return type of the method a return statement belongs to; none inside a lambda. */
