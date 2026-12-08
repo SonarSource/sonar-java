@@ -25,7 +25,7 @@ Run the smallest `mise` check that covers the files you changed. CI runs the sam
 - `its/plugin/`: `mise run test:its:plugin`, after `mise run build:analyzer`.
 - `its/ruling/`: do not run the ruling tests locally. CI runs `mise run test:ruling:without-sonarqube-project` and `mise run test:ruling:only-sonarqube-project`, and opens a PR with the new expected results when they fail.
 
-Export your Repox token in `ARTIFACTORY_ACCESS_TOKEN` before `mise install`. The full Maven build needs a test dependency that is only in Repox, and the integration tests download SonarQube from Repox.
+Export your Repox token in `ARTIFACTORY_ACCESS_TOKEN` before `mise install`. The full Maven build needs a test dependency that is only in Repox, and the integration tests download SonarQube from Repox. The integration tests also need GitHub access to get the commercial SonarQube licenses: `mise install` signs in with `gh`, or you can export `GITHUB_TOKEN`.
 
 ## Constraints
 
