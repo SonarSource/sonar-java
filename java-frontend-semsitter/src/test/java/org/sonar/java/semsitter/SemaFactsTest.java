@@ -46,13 +46,14 @@ class SemaFactsTest {
     SemaFacts.addTypeName(names, "p.A%1");
     SemaFacts.addTypeName(names, "p.A#f()$Local");
     SemaFacts.addTypeName(names, "p.A(x)#m");
-    SemaFacts.addTypeName(names, "p.A<T>");
+    SemaFacts.addTypeName(names, "p.A<T>::<T>");
+    SemaFacts.addTypeName(names, "p.C<T>");
     SemaFacts.addTypeName(names, "int");
     SemaFacts.addTypeName(names, "p.A b");
     SemaFacts.addTypeName(names, "p.G`1<T>#m()");
     SemaFacts.addTypeName(names, "p.B#field");
 
-    assertThat(names).containsExactlyInAnyOrder("p.A", "p.G<T>", "p.B");
+    assertThat(names).containsExactlyInAnyOrder("p.A", "p.C", "p.G", "p.B");
   }
 
   @Test

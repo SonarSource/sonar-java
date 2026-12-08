@@ -63,7 +63,7 @@ final class SemaFacts {
     }
     int hash = id.indexOf('#');
     String owner = hash < 0 ? id : id.substring(0, hash);
-    if (owner.indexOf('%') >= 0 || owner.indexOf('(') >= 0 || (owner.indexOf('<') >= 0 && hash < 0)) {
+    if (owner.indexOf('%') >= 0 || owner.indexOf('(') >= 0 || isTypeParameterId(owner)) {
       return;
     }
     String erased = erase(owner);
@@ -194,23 +194,48 @@ final class SemaFacts {
   }
 
   static String erase(String id) {
-    if (id.indexOf('`') < 0) {
-      return id;
+    return SessionTypes.erase(id);
+  }
+
+  /** Whether {@code id} names a type parameter (e.g. {@code p.Box<T>::<T>} or {@code p.A#f()::<T>}). */
+  static boolean isTypeParameterId(String id) {
+    return id.contains("::<") && id.endsWith(">");
+  }
+
+  /** Whether a symbol in the document dump declares a type parameter rather than a class or interface. */
+  static boolean isDeclaredTypeParameter(org.sonarsource.semsitter.wire.Symbol dump, @Nullable Fact fact) {
+    String id = dump.getId();
+    if (!"type".equals(dump.getKind()) || !id.endsWith(">")) {
+      return false;
     }
-    StringBuilder out = new StringBuilder(id.length());
-    int i = 0;
-    while (i < id.length()) {
-      char current = id.charAt(i);
-      i++;
-      if (current == '`') {
-        while (i < id.length() && Character.isDigit(id.charAt(i))) {
-          i++;
+    if (isTypeParameterId(id)) {
+      return true;
+    }
+    if (fact != null && !fact.getKind().isEmpty()) {
+      return "type_parameter".equals(fact.getKind()) || "type_variable".equals(fact.getKind());
+    }
+    int open = matchingAngleOpen(id);
+    String name = dump.getName();
+    return open > 0 && !name.isEmpty() && id.substring(open + 1, id.length() - 1).startsWith(name);
+  }
+
+  static int matchingAngleOpen(String id) {
+    if (!id.endsWith(">")) {
+      return -1;
+    }
+    int depth = 0;
+    for (int i = id.length() - 1; i >= 0; i--) {
+      char c = id.charAt(i);
+      if (c == '>') {
+        depth++;
+      } else if (c == '<') {
+        depth--;
+        if (depth == 0) {
+          return i;
         }
-      } else {
-        out.append(current);
       }
     }
-    return out.toString();
+    return -1;
   }
 
   static String simpleName(String fqn) {

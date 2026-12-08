@@ -124,7 +124,9 @@ final class MemberFactory {
       method.returnTypeSymbol(primitiveSymbol("void"));
     }
     fillVarArgs(method, fact, id);
-    method.parametrized(id.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
+    int hash = id.indexOf('#');
+    String memberPart = hash >= 0 ? id.substring(hash + 1) : id;
+    method.parametrized(memberPart.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
   }
 
   void applyFact(JSymbol symbol, Fact fact) {
