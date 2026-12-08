@@ -165,6 +165,7 @@
         <configuration>
           <systemPropertyVariables>
             <semsitter.server.archive>${semsitter.server.archive}</semsitter.server.archive>
+            <semsitter.server.skip>${semsitter.server.skip}</semsitter.server.skip>
           </systemPropertyVariables>
         </configuration>
       </plugin>

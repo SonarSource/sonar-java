@@ -46,6 +46,6 @@ class ProtocolTest {
     assertThat(document.getSymbolsList()).extracting(symbol -> symbol.getId() + " " + symbol.getKind())
       .containsExactly("p.A#<init>() constructor", "p.A type", "p.A#xs field", "p.A#f() method");
     assertThat(document.getFactsList()).extracting(fact -> fact.getKey() + " " + fact.getValue().getKind())
-      .contains("java.util.List`1 interface", "p.A class", "p.A#f() method");
+      .contains("java.util.List<E> interface", "p.A class", "p.A#f() method");
   }
 }
