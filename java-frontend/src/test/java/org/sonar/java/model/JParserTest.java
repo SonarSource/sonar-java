@@ -58,6 +58,7 @@ import org.sonar.plugins.java.api.diagnostics.Problem;
 import org.sonar.plugins.java.api.location.Range;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.tree.ArrayTypeTree;
+import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
 import org.sonar.plugins.java.api.tree.BlockTree;
 import org.sonar.plugins.java.api.tree.CaseGroupTree;
 import org.sonar.plugins.java.api.tree.CaseLabelTree;
@@ -67,7 +68,10 @@ import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.EnumConstantTree;
 import org.sonar.plugins.java.api.tree.ForEachStatement;
 import org.sonar.plugins.java.api.tree.ForStatementTree;
+import org.sonar.plugins.java.api.tree.GuardedPatternTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
+import org.sonar.plugins.java.api.tree.LiteralTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.RecordPatternTree;
 import org.sonar.plugins.java.api.tree.ReturnStatementTree;
@@ -678,6 +682,59 @@ class JParserTest {
     assertThat(variableTree.type().symbolType().fullyQualifiedName()).isEqualTo("int");
     assertThat(variableTree.simpleName().name()).isEqualTo("_");
     assertThat(variableTree.simpleName().isUnnamedVariable()).isTrue();
+  }
+
+  @Test
+  void multiple_switch_case_patterns() {
+    var expressions = parseSwitchCaseLabel("case String _, Box(_) -> 1;").expressions();
+
+    assertThat(expressions).extracting(Tree::kind)
+      .containsExactly(Tree.Kind.TYPE_PATTERN, Tree.Kind.RECORD_PATTERN);
+    assertThat(expressions).extracting(expression -> expression.symbolType().fullyQualifiedName())
+      .containsExactly("java.lang.String", "C$Box");
+  }
+
+  @Test
+  void multiple_switch_case_patterns_with_guard() {
+    var expressions = parseSwitchCaseLabel("case String _, Integer _, Box(_) when limit > 0 -> 1;").expressions();
+
+    assertThat(expressions).extracting(Tree::kind)
+      .containsExactly(Tree.Kind.TYPE_PATTERN, Tree.Kind.TYPE_PATTERN, Tree.Kind.GUARDED_PATTERN);
+    assertThat(expressions.get(0).symbolType().fullyQualifiedName()).isEqualTo("java.lang.String");
+    assertThat(expressions.get(1).symbolType().fullyQualifiedName()).isEqualTo("java.lang.Integer");
+
+    var guardedPattern = (GuardedPatternTree) expressions.getLast();
+    assertThat(guardedPattern.pattern().kind()).isEqualTo(Tree.Kind.RECORD_PATTERN);
+    assertThat(guardedPattern.pattern().symbolType().fullyQualifiedName()).isEqualTo("C$Box");
+    assertThat(guardedPattern.whenOperator().text()).isEqualTo("when");
+
+    assertThat(guardedPattern.expression().kind()).isEqualTo(Tree.Kind.GREATER_THAN);
+    var condition = (BinaryExpressionTree) guardedPattern.expression();
+    assertThat(((IdentifierTree) condition.leftOperand()).name()).isEqualTo("limit");
+    assertThat(((LiteralTree) condition.rightOperand()).value()).isEqualTo("0");
+  }
+
+  private static CaseLabelTree parseSwitchCaseLabel(String caseLabel) {
+    CompilationUnitTree unit = test("""
+      class C {
+        int m(Object value, int limit) {
+          return switch (value) {
+            %s
+            default -> 0;
+          };
+        }
+        record Box(int value) {}
+      }
+      """.formatted(caseLabel));
+    ClassTree type = (ClassTree) unit.types().getFirst();
+    MethodTree method = (MethodTree) type.members().getFirst();
+    BlockTree body = method.block();
+    assertNotNull(body);
+    ReturnStatementTree returnStatement = (ReturnStatementTree) body.body().getFirst();
+    SwitchExpressionTree switchExpression = (SwitchExpressionTree) returnStatement.expression();
+    List<CaseLabelTree> labels = switchExpression.cases().getFirst().labels();
+    assertThat(labels).hasSize(1);
+    return labels.getFirst();
   }
 
   @Test

@@ -179,6 +179,20 @@ public class SingleIfInsteadOfPatternMatchGuardCheckSample {
     }
   }
 
+  void stackedPatternLabels(Object value, boolean enabled) {
+    switch (value) {
+      case String _:
+      case Integer _: {
+        if (enabled) {
+          System.out.println(value);
+        }
+      }
+        break;
+      default:
+        break;
+    }
+  }
+
   void compliant(int i, Object o) {
     switch (i) {
       case 1 -> {
