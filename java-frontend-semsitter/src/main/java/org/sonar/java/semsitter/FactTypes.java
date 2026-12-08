@@ -38,7 +38,9 @@ final class FactTypes {
 
   private static final String OBJECT = "java.lang.Object";
   private static final String TERM = "java::";
-  private static final String HASHED_TERM = TERM + "{";
+  private static final String ARRAY_TERM = "{array}(";
+  private static final String INSTANCE_TERM = "{instance}(";
+  private static final String WILDCARD_TERM = "{wildcard}(";
   private final JSema sema;
   private final Map<String, Symbol> placeholders = new HashMap<>();
   private final Map<String, List<Type>> descriptorParameters = new HashMap<>();
@@ -143,14 +145,14 @@ final class FactTypes {
   }
 
   /**
-   * The type a fact names: a class, a primitive, a type variable item or an array of those. An array term is spelled
-   * {@code java::byte[]} over its element; a hashed term, {@code java::{...}}, spells no element and stays unknown.
+   * The type a fact names: a class, a primitive, a type variable item, an array or a structured SemSitter type term
+   * ({@code {array}(...)}, {@code {instance}(...)}, {@code {wildcard}(...)}). Unrecognized {@code {...}} terms stay unknown.
    */
   Type typeFromName(String id) {
-    if (id.startsWith(HASHED_TERM)) {
-      return JType.unknown(sema);
-    }
     String name = id.startsWith(TERM) ? id.substring(TERM.length()) : id;
+    if (name.startsWith("{")) {
+      return typeFromTerm(name);
+    }
     if (name.endsWith(SemaFacts.ARRAY_SUFFIX)) {
       return JType.array(sema, sema.asJType(typeFromName(name.substring(0, name.length() - SemaFacts.ARRAY_SUFFIX.length()))));
     }
@@ -173,6 +175,62 @@ final class FactTypes {
       return sema.primitiveType(erased);
     }
     return sema.getClassType(erased);
+  }
+
+  private Type typeFromTerm(String term) {
+    if (!term.endsWith(")")) {
+      return JType.unknown(sema);
+    }
+    if (term.startsWith(ARRAY_TERM)) {
+      String element = term.substring(ARRAY_TERM.length(), term.length() - 1);
+      return JType.array(sema, sema.asJType(typeFromName(element)));
+    }
+    if (term.startsWith(INSTANCE_TERM)) {
+      List<String> parts = splitTermArgs(term.substring(INSTANCE_TERM.length(), term.length() - 1));
+      if (parts.isEmpty()) {
+        return JType.unknown(sema);
+      }
+      List<JType> args = new ArrayList<>(Math.max(0, parts.size() - 1));
+      for (int i = 1; i < parts.size(); i++) {
+        args.add(sema.asJType(typeFromName(parts.get(i))));
+      }
+      return namedType(parts.get(0), args, false);
+    }
+    if (term.startsWith(WILDCARD_TERM)) {
+      List<String> parts = splitTermArgs(term.substring(WILDCARD_TERM.length(), term.length() - 1));
+      if (parts.size() == 1 && "@bound_kind=unbounded".equals(parts.get(0))) {
+        return JType.wildcard(sema, sema.asJType(sema.getClassType(OBJECT)));
+      }
+      if (parts.size() == 2 && "@bound_kind=extends".equals(parts.get(1))) {
+        return JType.wildcard(sema, sema.asJType(typeFromName(parts.get(0))));
+      }
+      if (parts.size() == 2 && "@bound_kind=super".equals(parts.get(1))) {
+        return JType.superWildcard(sema, sema.asJType(typeFromName(parts.get(0))));
+      }
+    }
+    return JType.unknown(sema);
+  }
+
+  private static List<String> splitTermArgs(String body) {
+    if (body.isEmpty()) {
+      return List.of();
+    }
+    List<String> parts = new ArrayList<>();
+    int depth = 0;
+    int start = 0;
+    for (int i = 0; i < body.length(); i++) {
+      char c = body.charAt(i);
+      if (c == '(') {
+        depth++;
+      } else if (c == ')') {
+        depth--;
+      } else if (c == ';' && depth == 0) {
+        parts.add(body.substring(start, i));
+        start = i + 1;
+      }
+    }
+    parts.add(body.substring(start));
+    return parts;
   }
 
   /** The parameter of a method no source declares: one symbol per method and position, whichever call it is seen from. */
