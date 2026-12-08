@@ -119,6 +119,10 @@
     <slf4j.version>2.0.20</slf4j.version>
     <logback.version>1.6.7</logback.version>
 
+    <!-- SemSitter versions: bump both together when updating the SemSitter frontend. -->
+    <semsitter.analyzer-wire.version>2.0.0.91036</semsitter.analyzer-wire.version>
+    <semsitter.server.version>1.0.0.91038</semsitter.server.version>
+
   </properties>
 
   <distributionManagement>
