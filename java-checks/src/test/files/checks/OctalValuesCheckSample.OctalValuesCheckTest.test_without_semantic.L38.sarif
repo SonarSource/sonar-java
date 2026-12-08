@@ -321,7 +321,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -343,7 +343,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -365,7 +365,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -387,7 +387,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -409,7 +409,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -431,7 +431,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -453,7 +453,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -475,7 +475,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -497,7 +497,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -519,7 +519,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
@@ -541,7 +541,7 @@
           "ruleId": "java:S1314",
           "level": "warning",
           "message": {
-            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+            "text": "Use decimal literals instead of octal literals. If an octal value is intended, use the more explicit \"0_\" prefix."
           },
           "locations": [
             {
