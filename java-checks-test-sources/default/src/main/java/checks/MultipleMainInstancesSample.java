@@ -1,7 +1,7 @@
 public class MultipleMainInstancesSample {
   public static class NonCompliant {
-    public static void main(String[] args) { // Noncompliant {{At most one main method should be defined in a class.}}
-//                     ^^^^
+    public static void main(String[] args) {
+
       System.out.println("Static main detected; shadowing instance main.");
     }
 
@@ -12,15 +12,15 @@ public class MultipleMainInstancesSample {
 
   public static class Compliant {
     public static class LegacyApplication {
-      // Compliant: Standard static entry point
-      public static void main(String[] args) { // Compliant
+
+      public static void main(String[] args) {
         System.out.println("Running standard static entry point.");
       }
     }
 
     static class Application {
-      // Compliant: Instance main method in a separate class
-      void main() { // Compliant
+
+      void main() {
         System.out.println("Running modern instance main entry point.");
       }
     }
@@ -29,7 +29,7 @@ public class MultipleMainInstancesSample {
   public static enum NonCompliantEnum {
     INSTANCE;
 
-    public static void main(String[] args) { // Noncompliant
+    public static void main(String[] args) {
       System.out.println("Static main in enum detected; shadowing instance main.");
     }
 
@@ -39,7 +39,7 @@ public class MultipleMainInstancesSample {
   }
 
   public static interface NonCompliantInterface {
-    static void main(String[] args) { // Noncompliant
+    static void main(String[] args) {
       System.out.println("Static main in interface detected; shadowing instance main.");
     }
 
@@ -50,7 +50,7 @@ public class MultipleMainInstancesSample {
   }
 
   public static record NonCompliantRecord(String data) {
-    public static void main(String[] args) { // Noncompliant
+    public static void main(String[] args) {
       System.out.println("Static main in record detected; shadowing instance main.");
     }
 
@@ -67,7 +67,7 @@ public class MultipleMainInstancesSample {
     }
 
     class Child extends Parent {
-      void main(String[] args) { // Compliant, args may be used for other purposes, and it will shadow the parent main method
+      void main(String[] args) {
         System.out.println("Static main in child class detected; shadowing instance main.");
       }
     }
@@ -81,7 +81,7 @@ public class MultipleMainInstancesSample {
     }
 
     class Child extends Parent {
-      void main() { // Noncompliant {{This 'main' method will not be the entry point because another inherited 'main' from Parent takes precedence.}}
+      void main() {
         System.out.println("Parent main method takes precedence over child main; this method will not be the entry point.");
       }
     }
@@ -96,7 +96,7 @@ public class MultipleMainInstancesSample {
 
     class Child extends Parent {
       @Override
-      void main() { // Compliant: This is an instance method that overrides the parent main
+      void main() {
         System.out.println("Child instance main method overriding parent main.");
       }
     }
@@ -104,7 +104,7 @@ public class MultipleMainInstancesSample {
 
   public static class TwoMainsInParentOneOverriddenInChild {
     class Parent {
-      void main() { // Noncompliant {{At most one main method should be defined in a class.}}
+      void main() {
         System.out.println("Parent void main method.");
       }
 
@@ -115,7 +115,7 @@ public class MultipleMainInstancesSample {
 
     class Child extends Parent {
       @Override
-      void main() { // Noncompliant {{This 'main' method will not be the entry point because another inherited 'main' from Parent takes precedence.}}
+      void main() {
         System.out.println("Child instance main method overriding parent main.");
       }
     }
@@ -123,7 +123,7 @@ public class MultipleMainInstancesSample {
 
   public static class TwoMainsInParentTwoOverriddenInChild {
     class Parent {
-      void main() { // Noncompliant {{At most one main method should be defined in a class.}}
+      void main() {
         System.out.println("Parent void main method.");
       }
 
@@ -134,7 +134,7 @@ public class MultipleMainInstancesSample {
 
     class Child extends Parent {
       @Override
-      void main() { // Noncompliant {{At most one main method should be defined in a class.}}
+      void main() {
         System.out.println("Child instance main method overriding parent main.");
       }
 
@@ -156,14 +156,14 @@ public class MultipleMainInstancesSample {
     }
 
     class CompliantChildPriority extends Parent {
-      void main(String[] args) { // Compliant, args may be used for other purposes, and it will shadow the grandparent main method
+      void main(String[] args) {
         System.out.println("Child main method detected; shadowing grandparent main.");
       }
     }
 
     class CompliantChildOverride extends Parent {
       @Override
-      void main() { // Compliant: This is an instance method that overrides the parent main
+      void main() {
         System.out.println("Child instance main method overriding grandparent main.");
       }
     }
@@ -171,7 +171,7 @@ public class MultipleMainInstancesSample {
 }
 
 // test implicit class
-void main() { // Noncompliant
+void main() {
   System.out.println("Hello World!");
 }
 

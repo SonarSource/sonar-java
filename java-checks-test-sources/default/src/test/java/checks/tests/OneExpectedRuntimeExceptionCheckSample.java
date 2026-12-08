@@ -36,7 +36,7 @@ public class OneExpectedRuntimeExceptionCheckSample {
   @Test
   void testEnumStaticFinalMethods() {
     var o = fun(ENUM.E1);
-    assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.name())); //Compliant, java.lang.Enum#name is final and cannot throw exceptions
+    assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.name()));
     assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.ordinal()));
     assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.hashCode()));
     assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.compareTo(ENUM.E2)));
@@ -45,7 +45,7 @@ public class OneExpectedRuntimeExceptionCheckSample {
     assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.equals(o)));
 
     //Non-final methods
-    assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.toString())); // Noncompliant
+    assertThrows(IllegalStateException.class, () -> fun(ENUM.E1.toString()));
   }
 
   private final Class<IllegalStateException> myException = IllegalStateException.class;
@@ -54,69 +54,69 @@ public class OneExpectedRuntimeExceptionCheckSample {
   @Test
   public void testG() {
     // Do you expect g() or f() throwing the exception?
-    assertThrows(IllegalStateException.class, () -> foo(foo(1)) ); // Noncompliant
-    assertThrows(IllegalStateException.class, () -> foo(foo(1)), "Message"); // Noncompliant
-    assertThrows(IllegalStateException.class, () -> foo(foo(1)), () -> "message"); // Noncompliant
-    assertThrows(IllegalStateException.class, () -> { // Noncompliant {{Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception.}}
+    assertThrows(IllegalStateException.class, () -> foo(foo(1)) );
+    assertThrows(IllegalStateException.class, () -> foo(foo(1)), "Message");
+    assertThrows(IllegalStateException.class, () -> foo(foo(1)), () -> "message");
+    assertThrows(IllegalStateException.class, () -> {
       if (foo(1) ==
         foo(1)) {}
     } );
-    assertThrows(IllegalStateException.class, () -> // Noncompliant
-//  ^^^^^^^^^^^^
+    assertThrows(IllegalStateException.class, () ->
+
       new NestedClass(
-//        ^^^^^^^^^^^<
+
         foo(1)
-//      ^^^<
+
       ) );
-    org.junit.Assert.assertThrows(IllegalStateException.class, () -> foo(foo(1)) ); // Noncompliant
-    org.junit.Assert.assertThrows("Message", IllegalStateException.class, () -> foo(foo(1)) ); // Noncompliant
-    assertThrows(RuntimeException.class, () -> foo(foo(1)) ); // Noncompliant
-    assertThrows(RuntimeException.class, () -> throwCheckedException(throwRuntimeException(1)) ); // Noncompliant
+    org.junit.Assert.assertThrows(IllegalStateException.class, () -> foo(foo(1)) );
+    org.junit.Assert.assertThrows("Message", IllegalStateException.class, () -> foo(foo(1)) );
+    assertThrows(RuntimeException.class, () -> foo(foo(1)) );
+    assertThrows(RuntimeException.class, () -> throwCheckedException(throwRuntimeException(1)) );
 
-    assertThrows(RuntimeException.class, () -> foo(1) ); // Compliant, only one method can throw
+    assertThrows(RuntimeException.class, () -> foo(1) );
 
-    assertThrows(IOException.class, () -> {throwCheckedException(1);throwCheckedException(1);}); // Compliant, not an unchecked exception
+    assertThrows(IOException.class, () -> {throwCheckedException(1);throwCheckedException(1);});
 
-    assertThrows(myException, () -> foo(foo(1))); // Compliant, FN
-    assertThrows(this.myException, () -> foo(foo(1))); // Compliant, FN
-    assertThrows(IllegalStateException.class, exec); // Compliant, FN
-    assertThrows(IllegalStateException.class, exec); // Compliant, FN
+    assertThrows(myException, () -> foo(foo(1)));
+    assertThrows(this.myException, () -> foo(foo(1)));
+    assertThrows(IllegalStateException.class, exec);
+    assertThrows(IllegalStateException.class, exec);
   }
 
   @Test
   public void mockito() {
-    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class, "myMock"))); // Compliant
-    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class))); // Compliant
+    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class, "myMock")));
+    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class)));
 
     // these methods require complex configuration of their mocks, and are therefore marked as Noncompliant
     MockSettings settings = Mockito.withSettings();
     Answer<NestedClass> answer = invoc -> new NestedClass(42);
-    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class, settings))); // Noncompliant
-    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class, answer))); // Noncompliant
+    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class, settings)));
+    assertThrows(IllegalStateException.class, () -> bar(Mockito.mock(NestedClass.class, answer)));
   }
 
   @Test
   public void testGTryCatchIdiom() {
-    try { // Noncompliant {{Refactor the body of this try/catch to have only one invocation possibly throwing a runtime exception.}}
-//  ^^^
+    try {
+
       foo(
-//    ^^^<
+
         foo(1)
-//      ^^^<
+
       );
       Assert.fail("Expected an IllegalStateException to be thrown");
     } catch (IllegalStateException e) {
       // Test exception message...
     }
 
-    try { // Noncompliant
+    try {
       foo(foo(1));
       org.junit.jupiter.api.Assertions.fail();
     } catch (Error e) {
       // Test exception message...
     }
 
-    try { // Noncompliant
+    try {
       foo(1);
       throwCheckedException(1);
       org.assertj.core.api.Fail.fail("Expected an IOException or a IllegalStateException to be thrown");
@@ -124,7 +124,7 @@ public class OneExpectedRuntimeExceptionCheckSample {
     } catch (IOException e) {
     }
 
-    try { // Noncompliant
+    try {
       foo(1);
       throwCheckedException(1);
       org.assertj.core.api.Assertions.fail("Expected an IOException or a IllegalStateException to be thrown");
@@ -132,7 +132,7 @@ public class OneExpectedRuntimeExceptionCheckSample {
     } catch (IOException e) {
     }
 
-    try { // Noncompliant
+    try {
       foo(1);
       throwCheckedException(1);
       org.assertj.core.api.Assertions.failBecauseExceptionWasNotThrown(IOException.class);
@@ -140,44 +140,44 @@ public class OneExpectedRuntimeExceptionCheckSample {
     } catch (IOException e) {
     }
 
-    try { // Compliant, not a unchecked exception
+    try {
       throwCheckedException(1);
       throwCheckedException(1);
       Assert.fail("Expected an IOException to be thrown");
     } catch (IOException e) {
     }
 
-    try { // Compliant, only one method can throw IOException
+    try {
       foo(1);
       Assert.fail("Expected an IllegalStateException to be thrown");
     } catch (IllegalStateException e) {
       // Test exception message...
     }
 
-    try { // Compliant, not a try catch idiom
+    try {
       foo(foo(1));
     } catch (IllegalStateException e) {
     }
 
-    try { // Compliant, not a try catch idiom
+    try {
       foo(foo(1));
       boolean fail = true;
     } catch (IllegalStateException e) {
     }
 
-    try { // Compliant, not a try catch idiom
+    try {
       foo(foo(1));
       boolean fail;
       fail = true;
     } catch (IllegalStateException e) {
     }
 
-    try { // Compliant
+    try {
       // Empty
     } catch (IllegalStateException e) {
     }
 
-    try { // Compliant, only one method (assertNull) can actually raise the exception.
+    try {
       class Nested {
         void f() throws IOException {
           foo(1);
@@ -193,46 +193,46 @@ public class OneExpectedRuntimeExceptionCheckSample {
   public void test_AssertJ() {
 
     Throwable thrown = org.assertj.core.api.Assertions
-      .catchThrowableOfType( // Noncompliant {{Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception.}}
-//     ^^^^^^^^^^^^^^^^^^^^
+      .catchThrowableOfType(
+
         () -> foo(
-//            ^^^<
+
           foo(1)),
-//        ^^^<
+
         IllegalStateException.class);
     org.assertj.core.api.Assertions.assertThat(thrown).hasMessage("error");
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> foo(foo(1))) // Compliant, checked exception
+      .assertThatThrownBy(() -> foo(foo(1)))
       .isInstanceOf(IOException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> foo(foo(1))) // Noncompliant
+      .assertThatThrownBy(() -> foo(foo(1)))
       .as("description")
       .isInstanceOf(IllegalStateException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> foo(foo(1))) // Noncompliant
+      .assertThatThrownBy(() -> foo(foo(1)))
       .isExactlyInstanceOf(IllegalStateException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> foo(foo(1))) // Noncompliant
+      .assertThatThrownBy(() -> foo(foo(1)))
       .isOfAnyClassIn(IOException.class, IllegalStateException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> foo(foo(1))) // Noncompliant
+      .assertThatThrownBy(() -> foo(foo(1)))
       .isInstanceOfAny(IllegalStateException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> foo(foo(1))) // Compliant, expected exception type list is empty
+      .assertThatThrownBy(() -> foo(foo(1)))
       .isInstanceOfAny();
 
     org.assertj.core.api.Assertions
       .assertThatExceptionOfType(IllegalStateException.class)
-      .isThrownBy(() -> foo(foo(1))); // Noncompliant
+      .isThrownBy(() -> foo(foo(1)));
 
     org.assertj.core.api.Assertions
-      .assertThatCode(() -> foo(foo(1))) // Noncompliant
+      .assertThatCode(() -> foo(foo(1)))
       .isInstanceOf(IllegalStateException.class);
 
     thrown = org.assertj.core.api.Assertions
@@ -243,40 +243,40 @@ public class OneExpectedRuntimeExceptionCheckSample {
   @Test
   void testAllowEmptyCollections() {
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, foo(2))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, foo(2)));
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.emptyList()));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, foo(2), Collections.emptyList())); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, foo(2), Collections.emptyList()));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.emptySet()));
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.emptyMap()));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singleton(2)));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singleton(foo(2)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singleton(foo(2))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singletonList(2)));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singletonList(foo(2)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singletonList(foo(2))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singletonMap(2, 3)));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singletonMap(foo(2), foo(3)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Collections.singletonMap(foo(2), foo(3))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, List.of()));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, List.of(foo(2)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, List.of(foo(2))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Set.of()));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Set.of(foo(2)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Set.of(foo(2))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Map.of()));
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Map.of(foo(2), foo(3)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Map.of(foo(2), foo(3))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new ArrayList<>()));
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new LinkedList<>()));
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new HashSet<>()));
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new HashMap<>()));
 
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new ArrayList<>(getCollection()))); // Noncompliant
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new LinkedList<>(getCollection()))); // Noncompliant
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new HashSet<>(getCollection()))); // Noncompliant
-    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new HashMap<>(foo(2), foo(3)))); // Noncompliant
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new ArrayList<>(getCollection())));
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new LinkedList<>(getCollection())));
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new HashSet<>(getCollection())));
+    assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, new HashMap<>(foo(2), foo(3))));
 
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Stream.empty()));
     assertThrows(IllegalArgumentException.class, () -> objVarargMethod(1, Optional.empty()));

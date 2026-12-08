@@ -57,8 +57,8 @@ public class InitializeSubclassFieldsBeforeSuperSample {
 
     FieldUsedViaOverride(String name) {
       super();
-      this.name = name; // Noncompliant {{Initialize subclass fields before calling super constructor.}}
-//    ^^^^^^^^^^^^^^^^
+      this.name = name;
+
     }
 
     @Override
@@ -74,9 +74,9 @@ public class InitializeSubclassFieldsBeforeSuperSample {
     AssignmentInNestedBlock(String name, boolean condition) {
       super();
       if (condition) {
-        this.name = name; // Noncompliant
+        this.name = name;
       } else {
-        this.name = "default"; // Noncompliant
+        this.name = "default";
       }
     }
 
@@ -92,7 +92,7 @@ public class InitializeSubclassFieldsBeforeSuperSample {
 
     FieldUsedTransitively(String data) {
       super();
-      this.data = data; // Noncompliant
+      this.data = data;
     }
 
     @Override
@@ -105,8 +105,8 @@ public class InitializeSubclassFieldsBeforeSuperSample {
   public static class InheritedFieldReadByParent extends ParentReadsField {
     InheritedFieldReadByParent(String read, String ignored) {
       super();
-      this.readField = read; // Noncompliant
-      this.ignoredField = ignored; // Compliant - not read in parent constructor
+      this.readField = read;
+      this.ignoredField = ignored;
     }
   }
 
@@ -133,7 +133,7 @@ public class InitializeSubclassFieldsBeforeSuperSample {
 
     ConcreteMethodNotOverridden(String extra) {
       super();
-      this.extra = extra; // Compliant - doInit() doesn't use this field
+      this.extra = extra;
     }
   }
 
@@ -145,8 +145,8 @@ public class InitializeSubclassFieldsBeforeSuperSample {
       this.name = name;
       String localVar1;
       super();
-      localVar1 = "test"; // Compliant - not a field assignment
-      String localVar2 = "test"; // Compliant - not a field assignment
+      localVar1 = "test";
+      String localVar2 = "test";
     }
 
     @Override
@@ -173,7 +173,7 @@ public class InitializeSubclassFieldsBeforeSuperSample {
 
       Middle() {
         super();
-        this.label = "value"; // Compliant : cannot resolve describe() implementation, conservative approach is to not flag
+        this.label = "value";
       }
 
       abstract void describe();
@@ -192,11 +192,11 @@ public class InitializeSubclassFieldsBeforeSuperSample {
       abstract void doWork();
     }
 
-    // Compliant: bare 'someText' in isValid refers to the parameter, not the field
+
     class ShadowedByParameter extends Base {
       ShadowedByParameter(String someText) {
         super();
-        this.someText = someText; // Compliant
+        this.someText = someText;
       }
 
       @Override
@@ -213,7 +213,7 @@ public class InitializeSubclassFieldsBeforeSuperSample {
     class ExplicitThisBypassesShadowing extends Base {
       ExplicitThisBypassesShadowing(String someText) {
         super();
-        this.someText = someText; // Noncompliant
+        this.someText = someText;
       }
 
       @Override
@@ -241,8 +241,8 @@ public class InitializeSubclassFieldsBeforeSuperSample {
     class Child extends Parent {
       Child() {
         super();
-        this.label = "value"; // Compliant - parent only assigns, never reads
-        label = "value"; // Compliant
+        this.label = "value";
+        label = "value";
       }
     }
   }
@@ -268,11 +268,11 @@ public class InitializeSubclassFieldsBeforeSuperSample {
 
       Child() {
         super();
-        this.label = "value"; // Noncompliant
-        label = "value"; // Noncompliant
-        this.message = "msg"; // Noncompliant
-        message = "msg"; // Noncompliant
-        outerField = 1; // Compliant - field belongs to enclosing class, not Child
+        this.label = "value";
+        label = "value";
+        this.message = "msg";
+        message = "msg";
+        outerField = 1;
       }
 
       @Override

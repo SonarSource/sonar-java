@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1450",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"privateField1\" field and declare it as a local variable in the relevant methods."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 17,
+                  "endLine": 11,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move this field to the only method where it is used"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 9,
+                        "endLine": 20,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 33,
+                        "endLine": 16,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\n      int privateField1;"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 5,
+                        "endLine": 11,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1450",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"privateField2\" field and declare it as a local variable in the relevant methods."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 17,
+                  "endLine": 80,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move this field to the only method where it is used"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 87,
+                        "startColumn": 29,
+                        "endLine": 87,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "\n      int privateField2;"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 80,
+                        "startColumn": 5,
+                        "endLine": 80,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1450",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"privateField\" field and declare it as a local variable in the relevant methods."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 17,
+                  "endLine": 69,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move this field to the only method where it is used"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 70,
+                        "startColumn": 28,
+                        "endLine": 70,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "\n      int privateField;"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 69,
+                        "startColumn": 5,
+                        "endLine": 69,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1450",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"staticPrivateField\" field and declare it as a local variable in the relevant methods."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 24,
+                  "endLine": 12,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move this field to the only method where it is used"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 21,
+                        "endLine": 31,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "\n      int staticPrivateField;"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 5,
+                        "endLine": 12,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1450",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"value\" field and declare it as a local variable in the relevant methods."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 21,
+                  "endLine": 249,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move this field to the only method where it is used"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 251,
+                        "startColumn": 46,
+                        "endLine": 251,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "\n    int value \u003d 42;"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 249,
+                        "startColumn": 3,
+                        "endLine": 249,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1450",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"value\" field and declare it as a local variable in the relevant methods."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 279,
+                  "startColumn": 15,
+                  "endLine": 279,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move this field to the only method where it is used"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PrivateFieldUsedLocallyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 283,
+                        "startColumn": 23,
+                        "endLine": 283,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "\n      int value \u003d 42;"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 279,
+                        "startColumn": 3,
+                        "endLine": 279,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

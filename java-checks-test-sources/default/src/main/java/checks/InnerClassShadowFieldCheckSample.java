@@ -23,8 +23,8 @@ public class InnerClassShadowFieldCheckSample {
   private static String staticOuterField;
 
   public class Inner {
-    private String outerField; // Noncompliant {{Rename "outerField" which hides the field declared in "InnerClassShadowFieldCheckSample".}}
-//                 ^^^^^^^^^^
+    private String outerField;
+
     private int innerCount;
   }
 
@@ -34,8 +34,8 @@ public class InnerClassShadowFieldCheckSample {
   }
 
   public class InnerWithStaticOuter {
-    private String staticOuterField; // Noncompliant {{Rename "staticOuterField" which hides the field declared in "InnerClassShadowFieldCheckSample".}}
-//                 ^^^^^^^^^^^^^^^^
+    private String staticOuterField;
+
   }
 
   public class InnerWithSerialVersionUID {
@@ -47,7 +47,7 @@ public class InnerClassShadowFieldCheckSample {
   }
 
   public static class StaticNested {
-    private String outerField; // Compliant - static nested class has no enclosing instance
+    private String outerField;
   }
 
   public class DeepNesting {
@@ -57,38 +57,38 @@ public class InnerClassShadowFieldCheckSample {
       private String level2Field;
 
       public class Level3 {
-        private String deepField; // Noncompliant {{Rename "deepField" which hides the field declared in "DeepNesting".}}
-//                     ^^^^^^^^^
-        private String outerField; // Noncompliant {{Rename "outerField" which hides the field declared in "InnerClassShadowFieldCheckSample".}}
-//                     ^^^^^^^^^^
-        private String level2Field; // Noncompliant {{Rename "level2Field" which hides the field declared in "Level2".}}
-//                     ^^^^^^^^^^^
+        private String deepField;
+
+        private String outerField;
+
+        private String level2Field;
+
       }
     }
   }
 
   void method() {
     new Object() {
-      private String outerField; // Noncompliant {{Rename "outerField" which hides the field declared in "InnerClassShadowFieldCheckSample".}}
-//                   ^^^^^^^^^^
+      private String outerField;
+
     };
   }
 
   enum InnerEnum {
     A, B;
-    private String outerField; // Compliant - nested enums are implicitly static
+    private String outerField;
     private int enumOnlyField;
   }
 
-  record InnerRecord(String outerField) { // Compliant - nested records are implicitly static
+  record InnerRecord(String outerField) {
   }
 
   static void staticMethod() {
     class LocalInStatic {
-      private String outerField; // Compliant - local class in static method has no enclosing instance
+      private String outerField;
     }
     new Object() {
-      private String outerField; // Compliant - anonymous class in static method has no enclosing instance
+      private String outerField;
     };
   }
 
@@ -96,8 +96,8 @@ public class InnerClassShadowFieldCheckSample {
     private String fieldA;
 
     class InnerA {
-      private String fieldA; // Noncompliant {{Rename "fieldA" which hides the field declared in "OuterA".}}
-//                   ^^^^^^
+      private String fieldA;
+
     }
   }
 }

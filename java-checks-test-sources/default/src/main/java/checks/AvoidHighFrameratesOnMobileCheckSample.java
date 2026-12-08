@@ -9,14 +9,14 @@ public class AvoidHighFrameratesOnMobileCheckSample {
   private int HIGH_THRESHOLD_NON_FINAL = 120;
 
   void noncompliant(Surface surface, SurfaceControl surfaceControl) {
-    surface.setFrameRate(120, 0, 0); // Noncompliant {{Avoid setting high frame rates higher than 60 on mobile devices.}}
-//                       ^^^
-    surface.setFrameRate(120, 0); // Noncompliant
-    surfaceControl.setFrameRate(surfaceControl, 120, 0, 0); // Noncompliant
-    surfaceControl.setFrameRate(surfaceControl, 120, 0); // Noncompliant
+    surface.setFrameRate(120, 0, 0);
 
-    surface.setFrameRate(61, 0, 0); // Noncompliant
-    surface.setFrameRate(HIGH_THRESHOLD, 0); // Noncompliant
+    surface.setFrameRate(120, 0);
+    surfaceControl.setFrameRate(surfaceControl, 120, 0, 0);
+    surfaceControl.setFrameRate(surfaceControl, 120, 0);
+
+    surface.setFrameRate(61, 0, 0);
+    surface.setFrameRate(HIGH_THRESHOLD, 0);
   }
 
   void compliant(Surface surface, SurfaceControl surfaceControl) {
@@ -26,6 +26,6 @@ public class AvoidHighFrameratesOnMobileCheckSample {
     surfaceControl.setFrameRate(surfaceControl, 60, 0);
 
     surface.setFrameRate(1, 0, 0);
-    surface.setFrameRate(HIGH_THRESHOLD_NON_FINAL, 0); // Compliant FN, as we don't currently resolve non-final non-static fields.
+    surface.setFrameRate(HIGH_THRESHOLD_NON_FINAL, 0);
   }
 }

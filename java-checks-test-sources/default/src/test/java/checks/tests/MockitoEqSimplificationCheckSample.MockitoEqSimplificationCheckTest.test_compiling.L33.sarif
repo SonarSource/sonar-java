@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 19,
+                  "endLine": 34,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 7,
+                  "endLine": 36,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 7,
+                  "endLine": 38,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 18,
+                  "endLine": 40,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 7,
+                  "endLine": 42,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 18,
+                  "endLine": 44,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 7,
+                  "endLine": 46,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 38,
+                  "endLine": 50,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 46,
+                  "endLine": 50,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 21,
+                  "endLine": 51,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 29,
+                  "endLine": 51,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 37,
+                  "endLine": 51,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 30,
+                  "endLine": 52,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 38,
+                  "endLine": 52,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 46,
+                  "endLine": 52,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 29,
+                  "endLine": 55,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 37,
+                  "endLine": 55,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 45,
+                  "endLine": 55,
+                  "endColumn": 47
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 29,
+                  "endLine": 56,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 37,
+                  "endLine": 56,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 20,
+                  "endLine": 86,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 28,
+                  "endLine": 86,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 36,
+                  "endLine": 86,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this and every subsequent useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 20,
+                  "endLine": 87,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 31,
+                  "endLine": 87,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 41,
+                  "endLine": 87,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6068",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless \"eq(...)\" invocation; pass the values directly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockitoEqSimplificationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 52,
+                  "endLine": 48,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,18 +10,18 @@ public class RecordDuplicatedGetterCheckSample {
 
     private static final Being CTHULU = new Being("Cthulhu", Integer.MAX_VALUE, Double.MAX_VALUE, Integer.MIN_VALUE, Collections.emptyList(), true, Color.GREEN, 0);
 
-    public String getName() { return name.toUpperCase(Locale.ROOT); } // Noncompliant {{Remove this getter 'getName()' from record and override an existing one 'name()'.}}
-//                ^^^^^^^
-    public boolean isAlive() { return CTHULU.alive; } // Noncompliant {{Remove this getter 'isAlive()' from record and override an existing one 'alive()'.}}
-//                 ^^^^^^^
-    public double getSize() { return Math.random(); } // Noncompliant
-    public int getTentacles() { return this.friends; } // Noncompliant
-    public void getAncestors() { assert(!ancestors.isEmpty()); } // Noncompliant
-    public Color getColor() { System.out.println("yellow"); return color(); } // Noncompliant
+    public String getName() { return name.toUpperCase(Locale.ROOT); }
+
+    public boolean isAlive() { return CTHULU.alive; }
+
+    public double getSize() { return Math.random(); }
+    public int getTentacles() { return this.friends; }
+    public void getAncestors() { assert(!ancestors.isEmpty()); }
+    public Color getColor() { System.out.println("yellow"); return color(); }
 
     @Override public int age() { return age; }
-    public int getAge() {        return age + 42; } // Noncompliant {{Remove this getter 'getAge()' from record and override an existing one 'age()'.}}
-//             ^^^^^^
+    public int getAge() {        return age + 42; }
+
   }
 
   record Person(String name, int age, double size, int friends, boolean alive, Color color, float power, int tentacles) {
@@ -35,7 +35,7 @@ public class RecordDuplicatedGetterCheckSample {
     public double getSize() {        return size(); }
 
     @Override public boolean alive() { return alive; }
-    public boolean isAlive() { return Being.CTHULU.alive(); } // Noncompliant
+    public boolean isAlive() { return Being.CTHULU.alive(); }
 
     public Color getColor() { return this.color(); }
 
@@ -43,7 +43,7 @@ public class RecordDuplicatedGetterCheckSample {
     public float getPower() {        return power * 10; }
 
     @Override public int tentacles() { return getAge(); }
-    public int getTentacles() {        return tentacles * 10; } // Noncompliant
+    public int getTentacles() {        return tentacles * 10; }
   }
 
   enum Color { GREEN, RAINBOW; }

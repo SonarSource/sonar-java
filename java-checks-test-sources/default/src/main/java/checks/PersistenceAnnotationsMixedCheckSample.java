@@ -9,11 +9,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 
 @Entity
-class PersistenceAnnotationsMixedCheckSample { // Noncompliant {{Annotate either fields or getters for persistence, but not both.}}
-  //  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class PersistenceAnnotationsMixedCheckSample {
+
   @Id
   private Long id;
-  //           ^^< {{Annotated field}}
+
   private String name;
 
   public Long getId() {
@@ -22,13 +22,13 @@ class PersistenceAnnotationsMixedCheckSample { // Noncompliant {{Annotate either
 
   @Column(name = "name")
   public String getName() {
-  //            ^^^^^^^< {{Annotated getter}}
+
     return name;
   }
 }
 
 @Entity
-class AllFieldAnnotations { // Compliant - all annotations on fields
+class AllFieldAnnotations {
   @Id
   private Long id;
   @Column(name = "name")
@@ -44,7 +44,7 @@ class AllFieldAnnotations { // Compliant - all annotations on fields
 }
 
 @Entity
-class AllGetterAnnotations { // Compliant - all annotations on getters
+class AllGetterAnnotations {
   private Long id;
   private String name;
 
@@ -60,7 +60,7 @@ class AllGetterAnnotations { // Compliant - all annotations on getters
 }
 
 @Embeddable
-class NoncompliantEmbeddable { // Noncompliant
+class NoncompliantEmbeddable {
   @Column(name = "street")
   private String street;
 
@@ -71,7 +71,7 @@ class NoncompliantEmbeddable { // Noncompliant
 }
 
 @MappedSuperclass
-class NoncompliantMappedSuperclass { // Noncompliant
+class NoncompliantMappedSuperclass {
   @Id
   private Long id;
 
@@ -93,7 +93,7 @@ class NotAnEntity {
 }
 
 @Entity
-class NoAnnotations { // Compliant - no persistence annotations on members
+class NoAnnotations {
   private Long id;
   private String name;
 
@@ -107,7 +107,7 @@ class NoAnnotations { // Compliant - no persistence annotations on members
 }
 
 @Entity
-class OnlyFieldAnnotation { // Compliant - only field annotated, no getter annotated
+class OnlyFieldAnnotation {
   @Id
   private Long id;
 
@@ -117,7 +117,7 @@ class OnlyFieldAnnotation { // Compliant - only field annotated, no getter annot
 }
 
 @Entity
-class OnlyGetterAnnotation { // Compliant - only getter annotated, no field annotated
+class OnlyGetterAnnotation {
   private Long id;
 
   @Id
@@ -128,7 +128,7 @@ class OnlyGetterAnnotation { // Compliant - only getter annotated, no field anno
 
 // javax variant
 @javax.persistence.Entity
-class NoncompliantJavaxEntity { // Noncompliant
+class NoncompliantJavaxEntity {
   @javax.persistence.Id
   private Long id;
 
@@ -139,7 +139,7 @@ class NoncompliantJavaxEntity { // Noncompliant
 }
 
 @javax.persistence.Entity
-class CompliantJavaxEntity { // Compliant - all annotations on fields
+class CompliantJavaxEntity {
   @javax.persistence.Id
   private Long id;
   @javax.persistence.Column(name = "name")
@@ -156,7 +156,7 @@ class CompliantJavaxEntity { // Compliant - all annotations on fields
 
 // @Access on the only mixed member: the overriding member is excluded, no remaining mix - compliant
 @Entity
-class AllMixedMembersHaveAccess { // Compliant - only the @Access-annotated getter is mixed
+class AllMixedMembersHaveAccess {
   @Id
   private Long id;
 
@@ -168,7 +168,7 @@ class AllMixedMembersHaveAccess { // Compliant - only the @Access-annotated gett
 }
 
 @Entity
-class FieldOverrideWithAccess { // Compliant - only the @Access-annotated field is mixed
+class FieldOverrideWithAccess {
   @Access(AccessType.FIELD)
   @Id
   private Long id;
@@ -181,7 +181,7 @@ class FieldOverrideWithAccess { // Compliant - only the @Access-annotated field 
 
 // @Access only covers one member but another non-overridden member still mixes - noncompliant
 @Entity
-class PartialAccessOverride { // Noncompliant
+class PartialAccessOverride {
   @Id
   private Long id;
 

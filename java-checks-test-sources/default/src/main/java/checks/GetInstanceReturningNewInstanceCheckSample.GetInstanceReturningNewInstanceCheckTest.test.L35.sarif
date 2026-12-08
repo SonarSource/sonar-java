@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9437",
+          "level": "warning",
+          "message": {
+            "text": "Rename this method, as \"getInstance\" is conventionally reserved for singletons, or make it return a cached instance instead of a new one."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 14,
+                  "endLine": 15,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 27,
+                  "endLine": 13,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "This name promises a single shared instance."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9437",
+          "level": "warning",
+          "message": {
+            "text": "Rename this method, as \"getInstance\" is conventionally reserved for singletons, or make it return a cached instance instead of a new one."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 14,
+                  "endLine": 31,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 33,
+                  "endLine": 29,
+                  "endColumn": 44
+                }
+              },
+              "message": {
+                "text": "This name promises a single shared instance."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9437",
+          "level": "warning",
+          "message": {
+            "text": "Rename this method, as \"getInstance\" is conventionally reserved for singletons, or make it return a cached instance instead of a new one."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 14,
+                  "endLine": 40,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 34,
+                  "endLine": 38,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "This name promises a single shared instance."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9437",
+          "level": "warning",
+          "message": {
+            "text": "Rename this method, as \"getInstance\" is conventionally reserved for singletons, or make it return a cached instance instead of a new one."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 14,
+                  "endLine": 49,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GetInstanceReturningNewInstanceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 23,
+                  "endLine": 47,
+                  "endColumn": 34
+                }
+              },
+              "message": {
+                "text": "This name promises a single shared instance."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

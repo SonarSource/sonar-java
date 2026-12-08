@@ -8,9 +8,9 @@ class HasNextCallingNextCheckSample implements Iterator<String> {
 
   public boolean hasNext() {
     boolean b = false;
-    b = next() != null; // Noncompliant {{Refactor the implementation of this "Iterator.hasNext()" method to not call "Iterator.next()".}}
-//      ^^^^
-    b = this.next() != null; // Noncompliant
+    b = next() != null;
+
+    b = this.next() != null;
     b = other.next() != null;
     b = next("a") != null;
     b = otherMethod() != null;
@@ -52,7 +52,7 @@ class HasNextCallingNextCheckSample_C implements Iterator<String> {
 class HasNextCallingNextCheckSample_D extends HasNextCallingNextCheckSample_C {
   public boolean hasNext() {
     boolean b = false;
-    b = next() != null; // Noncompliant
+    b = next() != null;
     return true;
   }
 }
@@ -81,7 +81,7 @@ abstract class HasNextCallingNextCheckSample_FirstIterator implements Iterator<S
   @Override
   public boolean hasNext() {
     while (otherIterator.hasNext()) {
-      otherIterator.next(); // Compliant
+      otherIterator.next();
     }
     return true;
   }

@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myArrayOfStrings\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 26,
+                  "endLine": 50,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myArrayOfStrings\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 30,
+                  "endLine": 59,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myInteger\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 19,
+                  "endLine": 13,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myInteger\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 24,
+                  "endLine": 23,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myInteger\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 19,
+                  "endLine": 47,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myInteger\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 23,
+                  "endLine": 58,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myInteger\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 23,
+                  "endLine": 72,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myObject\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 18,
+                  "endLine": 14,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myObject\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 23,
+                  "endLine": 24,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myObject\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 22,
+                  "endLine": 57,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 18,
+                  "endLine": 11,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 23,
+                  "endLine": 22,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 18,
+                  "endLine": 36,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 18,
+                  "endLine": 46,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2165",
+          "level": "warning",
+          "message": {
+            "text": "Remove this nullification of \"myString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizeFieldsSetCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 22,
+                  "endLine": 56,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

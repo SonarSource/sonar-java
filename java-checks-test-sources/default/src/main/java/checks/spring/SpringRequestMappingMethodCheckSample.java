@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/home")
 public class SpringRequestMappingMethodCheckSample {
 
-  @RequestMapping("/") // Noncompliant {{Explicitly specify the HTTP methods this endpoint accepts.}}
-// ^^^^^^^^^^^^^^
+  @RequestMapping("/")
+
   String home() {
     return "Hello from get";
   }
@@ -32,22 +32,22 @@ public class SpringRequestMappingMethodCheckSample {
     return "Hello from get";
   }
 
-  @RequestMapping(path = "/delete", method = {RequestMethod.GET, RequestMethod.POST}) // Compliant - explicit methods
+  @RequestMapping(path = "/delete", method = {RequestMethod.GET, RequestMethod.POST})
   String delete(@RequestParam("id") String id) {
     return "Hello from delete";
   }
 
-  @RequestMapping(path = "/safe", method = {RequestMethod.GET, RequestMethod.HEAD, RequestMethod.OPTIONS, RequestMethod.TRACE}) // Compliant
+  @RequestMapping(path = "/safe", method = {RequestMethod.GET, RequestMethod.HEAD, RequestMethod.OPTIONS, RequestMethod.TRACE})
   String safe(@RequestParam("id") String id) {
     return "safe";
   }
 
-  @RequestMapping(path = "/unsafe", method = {RequestMethod.DELETE, RequestMethod.PATCH, RequestMethod.POST, RequestMethod.PUT}) // Compliant
+  @RequestMapping(path = "/unsafe", method = {RequestMethod.DELETE, RequestMethod.PATCH, RequestMethod.POST, RequestMethod.PUT})
   String unsafe(@RequestParam("id") String id) {
     return "unsafe";
   }
 
-  @RequestMapping(path = "/all", method = { // Compliant - explicit methods
+  @RequestMapping(path = "/all", method = {
     RequestMethod.GET, RequestMethod.HEAD, RequestMethod.OPTIONS, RequestMethod.TRACE,
     RequestMethod.DELETE, RequestMethod.PATCH, RequestMethod.POST, RequestMethod.PUT
   })
@@ -64,17 +64,17 @@ public class SpringRequestMappingMethodCheckSample {
       return "Hello from get";
     }
 
-    @RequestMapping(value = "/post", method = RequestMethod.POST) // Compliant - explicit methods
+    @RequestMapping(value = "/post", method = RequestMethod.POST)
     String post() {
       return "Hello from post";
     }
 
-    @RequestMapping(value = "/put", method = RequestMethod.PUT) // Compliant - explicit methods
+    @RequestMapping(value = "/put", method = RequestMethod.PUT)
     String put() {
       return "Hello from put";
     }
 
-    @RequestMapping(value = "/delete", method = RequestMethod.DELETE) // Compliant - explicit methods
+    @RequestMapping(value = "/delete", method = RequestMethod.DELETE)
     String delete() {
       return "Hello from delete";
     }
@@ -83,12 +83,12 @@ public class SpringRequestMappingMethodCheckSample {
   @RestController
   @RequestMapping(path = "/update", method = RequestMethod.POST)
   public static class UpdateController {
-    @RequestMapping(value = "/", method = RequestMethod.GET) // Compliant - explicit methods
+    @RequestMapping(value = "/", method = RequestMethod.GET)
     String get() {
       return "Hello from get";
     }
 
-    @RequestMapping(value = "/head", method = RequestMethod.HEAD) // Compliant - explicit methods
+    @RequestMapping(value = "/head", method = RequestMethod.HEAD)
     String head() {
       return "Hello from head";
     }
@@ -128,7 +128,7 @@ public class SpringRequestMappingMethodCheckSample {
 
   public static class DummyFoo implements Dummy {
 
-    @RequestMapping(path = "/other") // Noncompliant {{Explicitly specify the HTTP methods this endpoint accepts.}}
+    @RequestMapping(path = "/other")
     String get() {
       return "Hello from get";
     }
@@ -142,7 +142,7 @@ public class SpringRequestMappingMethodCheckSample {
       return "/error";
     }
 
-    @RequestMapping("/error") // Compliant - ErrorController implementations are excluded
+    @RequestMapping("/error")
     String error() {
       return "error";
     }

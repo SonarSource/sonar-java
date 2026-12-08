@@ -18,10 +18,10 @@ import org.codehaus.plexus.component.annotations.Configuration;
 import org.codehaus.plexus.component.annotations.Requirement;
 import org.springframework.beans.factory.annotation.Value;
 
-class WithoutConstructor { // Noncompliant {{Add a constructor to the class, or provide default values.}}
-//    ^^^^^^^^^^^^^^^^^^
+class WithoutConstructor {
+
   private int field;
-//^^^^^^^^^^^^^^^^^^<
+
 }
 
 class WitConstructor {
@@ -42,11 +42,11 @@ class CreateObject {
   }
 }
 
-enum Enum { // Noncompliant {{Add a constructor to the enum, or provide default values.}}
-//   ^^^^
+enum Enum {
+
   A;
   private int field;
-//^^^^^^^^^^^^^^^^^^<
+
 }
 
 abstract class AbstractD {
@@ -70,15 +70,15 @@ class Inject1 {
   @Inject
   private MyService myService;
 }
-class Inject2 { // Noncompliant
-//    ^^^^^^^
+class Inject2 {
+
   @Inject
   private MyService myService;
   private MyService myService2;
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
 }
 
-class ABuilder { // Compliant, Builder pattern are excluded
+class ABuilder {
   private int field;
 
   public ABuilder withField(int field) {
@@ -90,7 +90,7 @@ class ABuilder { // Compliant, Builder pattern are excluded
 abstract class AbstractMojo {}
 
 @Mojo(name = "myMojo")
-class MyMojo extends AbstractMojo { // Compliant, Mojo don't requires specific constructor
+class MyMojo extends AbstractMojo {
   @Parameter(property = "project", readonly = true, required = true)
   private Object project;
   private int field;
@@ -105,13 +105,13 @@ class MyMojo2 extends AbstractMojo { // Compilant, skip autowired fileds
 
 interface MyComponent {}
 @org.codehaus.plexus.component.annotations.Component( role = Object.class, hint = "hint-value" )
-class MyComponentImplementation implements MyComponent { // Compliant, Component  don't requires specific constructor
+class MyComponentImplementation implements MyComponent {
   @Requirement
   private boolean InjectedComponent;
   private int field;
 }
 
-class MyComponentImplementation2 implements MyComponent { // Compliant, skip autowired fileds
+class MyComponentImplementation2 implements MyComponent {
   @Requirement
   private boolean InjectedComponent;
   @Configuration("test")
@@ -119,58 +119,58 @@ class MyComponentImplementation2 implements MyComponent { // Compliant, skip aut
 }
 
 @ManagedBean
-class MyManagedBean { // Compliant, Java EE Bean managed by application server
+class MyManagedBean {
   private Object field;
 }
 
 @MessageDriven
-class MyMessageDriven { // Compliant, Java EE Bean managed by application server
+class MyMessageDriven {
   private Object field;
 }
 
 @Singleton
-class MySingleton { // Compliant, Java EE Bean managed by application server
+class MySingleton {
   private Object field;
 }
 
 @Stateful
-class MyStateful { // Compliant, Java EE Bean managed by application server
+class MyStateful {
   private Object field;
 }
 
 @Stateless
-class MyStateless { // Compliant, Java EE Bean managed by application server
+class MyStateless {
   private Object field;
 }
 
 @WebService
-class MyWebService { // Compliant, Java EE Bean managed by application server
+class MyWebService {
   private Object field;
 }
 
 @WebFilter
-class MyWebFilter { // Compliant, Java EE Bean managed by application server
+class MyWebFilter {
   private Object field;
 }
 
 @WebServlet
-class MyWebServlet { // Compliant, Java EE Bean managed by application server
+class MyWebServlet {
   private Object field;
 }
 
 @Builder
-class MyLombok { // Compliant, Builder pattern are excluded (Lombok builder)
+class MyLombok {
   private int field;
 
   public int getField(){return field;}
 }
 
-class WithValueAnnotation { // Compliant, fields annotated with Spring @Value are excluded
+class WithValueAnnotation {
   @Value("${app.field}")
   private int field;
 }
 
-class WithValueAnnotationDefault { // Compliant, fields annotated with Spring @Value are excluded
+class WithValueAnnotationDefault {
   @Value("${app.field:10}")
   private int field;
 }

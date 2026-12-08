@@ -23,10 +23,10 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 class DurationTimeUnitAgreementCheckWithImportSample {
 
   void test(Future<String> f, Duration d) throws Exception {
-    f.get(d.toMillis(), SECONDS); // Noncompliant [[quickfixes=qf1]]
-//                      ^^^^^^^
+    f.get(d.toMillis(), SECONDS);
+
     // fix@qf1 {{Change TimeUnit to "MILLISECONDS"}}
-    // edit@qf1 [[sc=25;ec=32]] {{TimeUnit.MILLISECONDS}}
-    // edit@qf1 [[sl=20;sc=36;el=20;ec=36]] {{\nimport java.util.concurrent.TimeUnit;}}
+
+
   }
 }

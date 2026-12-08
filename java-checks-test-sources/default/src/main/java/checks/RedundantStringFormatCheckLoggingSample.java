@@ -17,11 +17,11 @@ class RedundantStringFormatCheckLoggingSample {
   private static final String FORMAT = "User %s";
 
   void slf4j(String username, String role, String id, Exception e, Marker marker, int count, double ratio) {
-    LOG.info(String.format("Activated user '%s' with role '%s'", username, role)); // Noncompliant {{Use the logger's built-in "{}" formatting instead of "String.format".}}
-//           ^^^^^^^^^^^^^
-    LOG.error(String.format("Failed to process %s", id), e); // Noncompliant
-    LOG.warn(marker, String.format("Retry count %d", count)); // Noncompliant
-    LOG.debug(String.format("Progress 100%% for %s", id)); // Noncompliant
+    LOG.info(String.format("Activated user '%s' with role '%s'", username, role));
+
+    LOG.error(String.format("Failed to process %s", id), e);
+    LOG.warn(marker, String.format("Retry count %d", count));
+    LOG.debug(String.format("Progress 100%% for %s", id));
 
     LOG.info("Activated user '{}' with role '{}'", username, role);
     LOG.info("Ratio: {}", String.format("%.2f", ratio));
@@ -37,7 +37,7 @@ class RedundantStringFormatCheckLoggingSample {
     LOG.info(String.format("Value: %s", id));
     LOG.info(String.format("Value: %s", formattable));
     LOG4J.info(String.format("Values: %s %s", value, id));
-    LOG.info(String.format("Value: %s", value)); // Noncompliant
+    LOG.info(String.format("Value: %s", value));
   }
 
   static class FormattableId implements Formattable {
@@ -48,9 +48,9 @@ class RedundantStringFormatCheckLoggingSample {
   }
 
   void log4j(String id, int count) {
-    LOG4J.debug(String.format("Loaded %s", id)); // Noncompliant
-    LOG4J.fatal(String.format("Crashed after %d attempts", count)); // Noncompliant
-    LOG4J.log(Level.INFO, String.format("Loaded %s", id)); // Noncompliant
+    LOG4J.debug(String.format("Loaded %s", id));
+    LOG4J.fatal(String.format("Crashed after %d attempts", count));
+    LOG4J.log(Level.INFO, String.format("Loaded %s", id));
 
     LOG4J.debug("Loaded {}", id);
     LOG4J.info(String.format("Id %x", count));

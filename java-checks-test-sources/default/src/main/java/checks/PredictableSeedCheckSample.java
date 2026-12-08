@@ -9,15 +9,15 @@ class S4347 {
   private final byte[] arr4 = new byte[] {21, 12};
 
   void fun(String param) throws Exception {
-    new SecureRandom().setSeed(123456L); // Noncompliant {{Change this seed value to something unpredictable, or remove the seed.}}
-//                             ^^^^^^^
+    new SecureRandom().setSeed(123456L);
 
-    new SecureRandom("abcdefghijklmnop".getBytes("us-ascii")); // Noncompliant
+
+    new SecureRandom("abcdefghijklmnop".getBytes("us-ascii"));
     new SecureRandom(param.getBytes("us-ascii"));
 
-    new SecureRandom(arr); // Noncompliant
-    new SecureRandom(new byte[]{21,12}); // Noncompliant
-    new SecureRandom(new byte[12]); // Noncompliant
+    new SecureRandom(arr);
+    new SecureRandom(new byte[]{21,12});
+    new SecureRandom(new byte[12]);
 
     new SecureRandom();
     new SecureRandom(getBytes());

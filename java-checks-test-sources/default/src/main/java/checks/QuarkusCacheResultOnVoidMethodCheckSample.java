@@ -8,69 +8,69 @@ import java.util.Optional;
 
 public class QuarkusCacheResultOnVoidMethodCheckSample {
 
-  @CacheResult(cacheName = "my-cache") // Noncompliant {{Methods annotated with "@CacheResult" should not return void.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  @CacheResult(cacheName = "my-cache")
+
   public void processData(String key) {
   }
 
-  @CacheResult(cacheName = "calc-cache", lockTimeout = 1000) // Noncompliant
+  @CacheResult(cacheName = "calc-cache", lockTimeout = 1000)
   public void performCalculation(String input) {
   }
 
-  @CacheResult(cacheName = "cache") // Noncompliant
+  @CacheResult(cacheName = "cache")
   void packagePrivateVoid(String data) {
   }
 
-  @CacheResult(cacheName = "cache") // Noncompliant
+  @CacheResult(cacheName = "cache")
   protected void protectedVoid() {
   }
 
-  @CacheResult(cacheName = "cache") // Noncompliant
+  @CacheResult(cacheName = "cache")
   private void privateVoid(int value) {
   }
 
   @CacheResult(cacheName = "my-cache")
-  public String getData(String key) { // Compliant
+  public String getData(String key) {
     return "result-" + key;
   }
 
   @CacheResult(cacheName = "user-cache")
-  public User getUser(Long userId) { // Compliant
+  public User getUser(Long userId) {
     return new User();
   }
 
   @CacheResult(cacheName = "int-cache")
-  public Integer calculate(String input) { // Compliant
+  public Integer calculate(String input) {
     return input.length();
   }
 
   @CacheResult(cacheName = "optional-cache")
-  public Optional<String> findValue(String key) { // Compliant
+  public Optional<String> findValue(String key) {
     return Optional.empty();
   }
 
   @CacheResult(cacheName = "list-cache")
-  public List<String> getList(String item) { // Compliant
+  public List<String> getList(String item) {
     return List.of(item);
   }
 
   @CacheResult(cacheName = "array-cache")
-  public String[] getArray() { // Compliant
+  public String[] getArray() {
     return new String[]{"a", "b"};
   }
 
-  public void voidMethodNoAnnotation(String key) { // Compliant
+  public void voidMethodNoAnnotation(String key) {
   }
 
   @CacheInvalidate(cacheName = "my-cache")
-  public void invalidateCache(String key) { // Compliant
+  public void invalidateCache(String key) {
   }
 
   @CacheInvalidateAll(cacheName = "my-cache")
-  public void clearCache() { // Compliant
+  public void clearCache() {
   }
 
-  public String methodNoAnnotation(String input) { // Compliant
+  public String methodNoAnnotation(String input) {
     return input;
   }
 

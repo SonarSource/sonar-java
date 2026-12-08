@@ -12,11 +12,11 @@ public abstract class SyncGetterAndSetterCheckSample {
     this.name = name;
   }
 
-  public String getName() { // Noncompliant
+  public String getName() {
     return this.name;
   }
 
-  public void setAge(int age) { // Noncompliant
+  public void setAge(int age) {
     this.age = age;
   }
 
@@ -30,7 +30,7 @@ public abstract class SyncGetterAndSetterCheckSample {
     return address;
   }
 
-  public void setAddress(String address) { // Noncompliant {{Synchronize this method to match the synchronization on "getAddress".}}
+  public void setAddress(String address) {
     this.age = age;
   }
 
@@ -105,7 +105,7 @@ class SyncGetterAndSetterCheckSample2 {
     return old;
   }
 
-  public void setOld(boolean old) { // Noncompliant
+  public void setOld(boolean old) {
     this.old = old;
   }
 
@@ -122,7 +122,7 @@ class SyncGetterAndSetterCheckSample2 {
     // do something
   }
 
-  public boolean isYoung() { // Noncompliant
+  public boolean isYoung() {
     return young;
   }
 

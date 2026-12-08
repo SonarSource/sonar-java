@@ -28,12 +28,12 @@ public class AsyncMethodsCalledViaThisCheckSample {
   }
 
   void asyncNoncompliant1() {
-    asyncMethod(); // Noncompliant {{Call async methods via an injected dependency instead of directly via 'this'.}}
-//  ^^^^^^^^^^^^^
+    asyncMethod();
+
   }
 
   void asyncNoncompliant2() {
-    this.asyncMethod(); // Noncompliant
+    this.asyncMethod();
   }
 
   void asyncCompliant1() {
@@ -41,11 +41,11 @@ public class AsyncMethodsCalledViaThisCheckSample {
   }
 
   void transactionalNoncompliant1() {
-    transactionalMethod(); // Noncompliant {{Call transactional methods via an injected dependency instead of directly via 'this'.}}
+    transactionalMethod();
   }
 
   void transactionalNoncompliant2() {
-    this.transactionalMethod(); // Noncompliant
+    this.transactionalMethod();
   }
 
   void transactionalCompliant1() {
@@ -53,11 +53,11 @@ public class AsyncMethodsCalledViaThisCheckSample {
   }
 
   void cacheableNoncompliant1() {
-    cacheableMethod();  // Noncompliant {{Call cacheable methods via an injected dependency instead of directly via 'this'.}}
+    cacheableMethod();
   }
 
   void cacheableNoncompliant2() {
-    this.cacheableMethod();  // Noncompliant {{Call cacheable methods via an injected dependency instead of directly via 'this'.}}
+    this.cacheableMethod();
   }
 
   void cacheableCompliant() {

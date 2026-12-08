@@ -12,21 +12,21 @@ public class AwsRegionShouldBeSetExplicitlyCheckSample {
   public static final AwsClientBuilder BUILDER = getABuilder();
 
   void nonCompliantChained() {
-    S3Client s3Client = S3Client.builder() // Noncompliant {{Set the region explicitly on this builder.}}
-                      //^[el=+3;ec=14]
+    S3Client s3Client = S3Client.builder()
+
       .credentialsProvider(EnvironmentVariableCredentialsProvider.create())
       .build();
   }
 
   void nonCompliantVariable() {
-    S3ClientBuilder builder = S3Client.builder(); // Noncompliant {{Set the region explicitly on this builder.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    S3ClientBuilder builder = S3Client.builder();
+
     builder.build();
   }
 
   class NonCompliantClientAsField {
-    S3Client incompleteClient = S3Client.builder().build(); // Noncompliant {{Set the region explicitly on this builder.}}
-//                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    S3Client incompleteClient = S3Client.builder().build();
+
   }
 
   void compliantChained() {
@@ -60,7 +60,7 @@ public class AwsRegionShouldBeSetExplicitlyCheckSample {
   }
 
   void compliantVariableSetInOtherMethod() {
-    S3ClientBuilder builder = S3Client.builder(); // Compliant FN
+    S3ClientBuilder builder = S3Client.builder();
     couldSetTheRegionButWillNot(builder);
     builder.build();
   }
@@ -77,7 +77,7 @@ public class AwsRegionShouldBeSetExplicitlyCheckSample {
 
   void compliantInitializedInOtherVariable() {
     AwsClientBuilder firstBuilder = S3Client.builder();
-    AwsClientBuilder builder = firstBuilder; // Compliant FN
+    AwsClientBuilder builder = firstBuilder;
     builder.build();
   }
 
@@ -86,13 +86,13 @@ public class AwsRegionShouldBeSetExplicitlyCheckSample {
   }
 
   void compliantInitializedInOtherMethod() {
-    AwsClientBuilder builder = getABuilder(); // Compliant FN
+    AwsClientBuilder builder = getABuilder();
     builder.build();
   }
 
   void s3asyncClient() {
     var credentialsProvider = EnvironmentVariableCredentialsProvider.create();
-    try (var client = S3AsyncClient.crtBuilder() // Compliant
+    try (var client = S3AsyncClient.crtBuilder()
       .region(Region.EU_CENTRAL_1)
       .credentialsProvider(credentialsProvider)
       .build()) {

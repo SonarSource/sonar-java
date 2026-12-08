@@ -13,22 +13,22 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 public class ControllerWithRestControllerReplacementCheckSample {
 
-  @Controller // Noncompliant [[quickfixes=qf1,qf2]]
-//^^^^^^^^^^^
+  @Controller
+
               // "@ResponseBody" annotations.}}
   // fix@qf2 {{Replace "@Controller" by "@RestController".}}
-  // edit@qf2 [[sl=16;el=16;sc=3;ec=14]] {{@RestController}}
+
   class ClassOne {
 
     @ResponseBody
-//  ^^^^^^^^^^^^^<
+
     // fix@qf1 {{Remove "@ResponseBody" annotations.}}
-    // edit@qf1 [[sl=23;el=23;sc=5;ec=18]] {{}}
+
     public void m() {
     }
   }
 
-  @Controller // Noncompliant
+  @Controller
   @ResponseBody
   class ClassTwo {
 
@@ -36,7 +36,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     }
   }
 
-  @Controller // Noncompliant
+  @Controller
   class ClassThree {
 
     @ResponseBody
@@ -47,14 +47,14 @@ public class ControllerWithRestControllerReplacementCheckSample {
     }
   }
 
-  @Controller // Compliant
+  @Controller
   class ClassFour {
 
     public void m() {
     }
   }
 
-  @Controller // Compliant
+  @Controller
   class ClassFive {
 
     @Nullable
@@ -62,7 +62,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     }
   }
 
-  @Service // Compliant
+  @Service
   class ClassSix {
 
     @ResponseBody
@@ -70,29 +70,29 @@ public class ControllerWithRestControllerReplacementCheckSample {
     }
   }
 
-  @Controller // Noncompliant [[quickfixes=qf3,qf4]]
-//^^^^^^^^^^^
+  @Controller
+
               // "@ResponseBody" annotations.}}
   // fix@qf4 {{Replace "@Controller" by "@RestController".}}
-  // edit@qf4 [[sl=73;el=73;sc=3;ec=14]] {{@RestController}}
+
   class ClassSeven {
 
     @ResponseBody
-//  ^^^^^^^^^^^^^<
+
     // fix@qf3 {{Remove "@ResponseBody" annotations.}}
-    // edit@qf3 [[sl=80;el=80;sc=5;ec=18]] {{}}
+
     public void m() {
     }
 
     @ResponseBody
-//  ^^^^^^^^^^^^^<
+
     // fix@qf3 {{Remove "@ResponseBody" annotations.}}
-    // edit@qf3 [[sl=87;el=87;sc=5;ec=18]] {{}}
+
     public void m2() {
     }
   }
 
-  @Controller // Noncompliant
+  @Controller
   class GetAndResponseBody {
     String foo = "hello";
 
@@ -103,7 +103,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     public void n() {}
   }
 
-  @Controller // compliant
+  @Controller
   class MixedResponseBodyAndGet {
     @GetMapping
     public void m() {}
@@ -111,7 +111,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     public void n() {}
   }
 
-  @Controller // compliant
+  @Controller
   class MixedResponseBodyAndPost {
     @PostMapping
     public void m() {}
@@ -120,7 +120,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     public void n() {}
   }
 
-  @Controller // compliant
+  @Controller
   class MixedResponseBodyAndRequest {
     @RequestMapping
     public void m() {}
@@ -128,7 +128,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     public void n() {}
   }
 
-  @Controller // compliant
+  @Controller
   class MixedResponseBodyAndPatch {
     @PatchMapping
     public void m() {}
@@ -138,7 +138,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     public void k() {}
   }
 
-  @Controller // compliant
+  @Controller
   class MixedResponseBodyAndDelete {
     @DeleteMapping
     public void m() {}
@@ -146,7 +146,7 @@ public class ControllerWithRestControllerReplacementCheckSample {
     public void n() {}
   }
 
-  @Controller // compliant
+  @Controller
   class MixedResponseBodyAndPut {
     @PutMapping
     public void m() {}

@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Integer::max\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 15,
+                  "endLine": 20,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Integer::max\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 19,
+                  "endLine": 29,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Integer::max\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 30,
+                  "endLine": 41,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Integer::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 15,
+                  "endLine": 18,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Integer::sum\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 15,
+                  "endLine": 44,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::addExact\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 15,
+                  "endLine": 46,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::max\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 15,
+                  "endLine": 16,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 15,
+                  "endLine": 14,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 15,
+                  "endLine": 26,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 19,
+                  "endLine": 31,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 28,
+                  "endLine": 34,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 24,
+                  "endLine": 36,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 30,
+                  "endLine": 39,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"Math::multiplyExact\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 15,
+                  "endLine": 48,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"StrictMath::addExact\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 15,
+                  "endLine": 50,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"StrictMath::max\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 15,
+                  "endLine": 24,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"StrictMath::min\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 15,
+                  "endLine": 22,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9400",
+          "level": "warning",
+          "message": {
+            "text": "Replace this method reference; \"StrictMath::multiplyExact\" does not return a comparison result, violating the \"Comparator\" contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InvalidComparatorMethodReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 15,
+                  "endLine": 52,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -21,23 +21,23 @@ class AndroidMobileDatabaseEncryptionKeysCheckSample {
 
   void SQLiteDatabase_openOrCreateDatabase(String databasePath, SQLiteDatabaseHook hook, SQLiteDatabase.CursorFactory cursorFactory) {
     String password = "pwd";
-//                    ^^^^^>
+
     SQLiteDatabase database;
 
-    database = new SQLiteDatabase("path", "pwd".toCharArray(), cursorFactory, 0); // Noncompliant
-    database = new SQLiteDatabase("path", password.toCharArray(), cursorFactory, 0); // Noncompliant
+    database = new SQLiteDatabase("path", "pwd".toCharArray(), cursorFactory, 0);
+    database = new SQLiteDatabase("path", password.toCharArray(), cursorFactory, 0);
 
     char[] charArray = "pwd".toCharArray();
-    database = new SQLiteDatabase("path", charArray, cursorFactory, 0); // Noncompliant
+    database = new SQLiteDatabase("path", charArray, cursorFactory, 0);
 
-    database = SQLiteDatabase.openOrCreateDatabase(databasePath, password, null, hook); // Noncompliant {{The "password" parameter should not be hardcoded.}}
-//                                                               ^^^^^^^^
-    database = SQLiteDatabase.openOrCreateDatabase(databasePath, "test123", null); // Noncompliant
-    database = SQLiteDatabase.openDatabase(databasePath, password, cursorFactory, 0); // Noncompliant
+    database = SQLiteDatabase.openOrCreateDatabase(databasePath, password, null, hook);
 
-    database = SQLiteDatabase.create(cursorFactory, password); // Noncompliant
+    database = SQLiteDatabase.openOrCreateDatabase(databasePath, "test123", null);
+    database = SQLiteDatabase.openDatabase(databasePath, password, cursorFactory, 0);
 
-    database.changePassword("a"); // Noncompliant
+    database = SQLiteDatabase.create(cursorFactory, password);
+
+    database.changePassword("a");
 
     database.changePassword(getPassword());
 
@@ -52,10 +52,10 @@ class AndroidMobileDatabaseEncryptionKeysCheckSample {
   RealmConfiguration getConfig() {
     String key = "gb09ym9ydoolp3w886d0tciczj6ve9kszqd65u7d126040gwy86xqimjpuuc788g";
     RealmConfiguration config = new RealmConfiguration.Builder()
-      .encryptionKey(key.getBytes(StandardCharsets.UTF_8)) // Noncompliant {{The "encryptionKey" parameter should not be hardcoded.}}
+      .encryptionKey(key.getBytes(StandardCharsets.UTF_8))
       .build();
     config = new RealmConfiguration.Builder()
-      .encryptionKey("key".getBytes(StandardCharsets.UTF_8)) // Noncompliant
+      .encryptionKey("key".getBytes(StandardCharsets.UTF_8))
       .build();
     config = new RealmConfiguration.Builder()
       .encryptionKey(getKey())

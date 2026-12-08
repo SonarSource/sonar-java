@@ -1,24 +1,24 @@
 package checks;
 
 class ParentS2390 {
-  static final Class<? extends ParentS2390> IMPL = ChildS2390.class; // Compliant
-  static int childVersion1 = ChildS2390.version; // Noncompliant {{Remove this reference to "ChildS2390".}}
-//                           ^^^^^^^^^^
-  static int childVersion2 = ChildS2390.getVersion(); // Noncompliant
+  static final Class<? extends ParentS2390> IMPL = ChildS2390.class;
+  static int childVersion1 = ChildS2390.version;
+
+  static int childVersion2 = ChildS2390.getVersion();
   static ChildS2390 value;
   static {
-    value = ChildS2390 // Noncompliant {{Remove this reference to "ChildS2390".}}
-      .singleton; // Noncompliant {{Remove this reference to "MoreChildS2390".}}
+    value = ChildS2390
+      .singleton;
   }
 
-  static ParentS2390 p = new ParentS2390(); // Compliant - only target subclasses
+  static ParentS2390 p = new ParentS2390();
 }
 
 class ChildS2390 extends ParentS2390 {
    static int version = 6;
-   static MoreChildS2390 singleton = new MoreChildS2390(); // Noncompliant {{Remove this reference to "MoreChildS2390".}}
-   static ChildS2390 child = new ChildS2390() { // Compliant
-     MoreChildS2390 foo() { // Compliant
+   static MoreChildS2390 singleton = new MoreChildS2390();
+   static ChildS2390 child = new ChildS2390() {
+     MoreChildS2390 foo() {
        return null;
      }
    };
@@ -31,19 +31,19 @@ class ChildS2390 extends ParentS2390 {
 class MoreChildS2390 extends ChildS2390 { }
 
 class S2390A<T extends java.util.Date> {
-  static final java.util.Comparator<S2390A<?>> COMPARATOR = (a1, a2) -> a1.value.compareTo(a2.value); // Compliant
+  static final java.util.Comparator<S2390A<?>> COMPARATOR = (a1, a2) -> a1.value.compareTo(a2.value);
   T value;
 }
 
 class S2390C {
-  static final java.util.function.Function<S2390D, S2390D> FUNC = (S2390D d) -> d; // Compliant
+  static final java.util.function.Function<S2390D, S2390D> FUNC = (S2390D d) -> d;
 }
 
 class S2390D extends S2390C { }
 
 class S2390V<T>  {
   private static class VSub extends S2390V {}
-  static S2390V V1 = new VSub(); // Compliant
+  static S2390V V1 = new VSub();
 }
 
 class ParentNested {
@@ -55,16 +55,16 @@ class ParentNested {
     }
   }
 
-  public static final ParentNested INSTANCE1 = new ChildNested(); // Compliant
-  static int childVersion1 = ChildNested.version; // Compliant
-  static int childVersion2 = ChildNested.getVersion(); // Compliant
+  public static final ParentNested INSTANCE1 = new ChildNested();
+  static int childVersion1 = ChildNested.version;
+  static int childVersion2 = ChildNested.getVersion();
 
-  static int otherChildVersion1 = ChildS2390.version; // Compliant, not a child of ParentNested
-  static int otherChildVersion2 = ChildS2390.getVersion(); // Compliant, not a child of ParentNested
+  static int otherChildVersion1 = ChildS2390.version;
+  static int otherChildVersion2 = ChildS2390.getVersion();
 }
 
 class ParentNotNested {
-  static int childVersion1 = UnrelatedNestingClass.ChildNested.version; // Noncompliant
+  static int childVersion1 = UnrelatedNestingClass.ChildNested.version;
 }
 
 class UnrelatedNestingClass {

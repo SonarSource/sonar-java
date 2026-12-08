@@ -1,0 +1,1191 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or add a private constructor, because initializers can throw."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 239,
+                  "startColumn": 16,
+                  "endLine": 239,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 240,
+                  "startColumn": 5,
+                  "endLine": 244,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Throwing initializer"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or add a private constructor, because initializers can throw."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 334,
+                  "startColumn": 16,
+                  "endLine": 334,
+                  "endColumn": 44
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 335,
+                  "startColumn": 5,
+                  "endLine": 339,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Throwing initializer"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 340,
+                  "startColumn": 5,
+                  "endLine": 344,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Throwing initializer"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or add a private constructor, because initializers can throw."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 403,
+                  "startColumn": 25,
+                  "endLine": 403,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 404,
+                  "startColumn": 5,
+                  "endLine": 408,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Throwing initializer"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 12,
+                  "endLine": 10,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 16,
+                  "endLine": 7,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 156,
+                  "startColumn": 12,
+                  "endLine": 156,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 155,
+                  "startColumn": 23,
+                  "endLine": 155,
+                  "endColumn": 49
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 12,
+                  "endLine": 164,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 27,
+                  "endLine": 163,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 178,
+                  "startColumn": 12,
+                  "endLine": 178,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 177,
+                  "startColumn": 16,
+                  "endLine": 177,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 12,
+                  "endLine": 19,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 16,
+                  "endLine": 18,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 12,
+                  "endLine": 199,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 16,
+                  "endLine": 198,
+                  "endColumn": 34
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 5,
+                  "endLine": 27,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 16,
+                  "endLine": 26,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 297,
+                  "startColumn": 12,
+                  "endLine": 297,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 16,
+                  "endLine": 296,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 5,
+                  "endLine": 35,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 16,
+                  "endLine": 34,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 380,
+                  "startColumn": 12,
+                  "endLine": 380,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 373,
+                  "startColumn": 16,
+                  "endLine": 373,
+                  "endColumn": 49
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 396,
+                  "startColumn": 12,
+                  "endLine": 396,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 389,
+                  "startColumn": 16,
+                  "endLine": 389,
+                  "endColumn": 54
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 436,
+                  "startColumn": 12,
+                  "endLine": 436,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 435,
+                  "startColumn": 23,
+                  "endLine": 435,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 444,
+                  "startColumn": 12,
+                  "endLine": 444,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 443,
+                  "startColumn": 23,
+                  "endLine": 443,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 450,
+                  "startColumn": 12,
+                  "endLine": 450,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 449,
+                  "startColumn": 27,
+                  "endLine": 449,
+                  "endColumn": 41
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 15,
+                  "endLine": 46,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 16,
+                  "endLine": 45,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 527,
+                  "startColumn": 5,
+                  "endLine": 527,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 526,
+                  "startColumn": 16,
+                  "endLine": 526,
+                  "endColumn": 35
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 12,
+                  "endLine": 54,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 16,
+                  "endLine": 53,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 553,
+                  "startColumn": 15,
+                  "endLine": 553,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 552,
+                  "startColumn": 25,
+                  "endLine": 552,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 606,
+                  "startColumn": 12,
+                  "endLine": 606,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 605,
+                  "startColumn": 16,
+                  "endLine": 605,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 612,
+                  "startColumn": 15,
+                  "endLine": 612,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 605,
+                  "startColumn": 16,
+                  "endLine": 605,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 619,
+                  "startColumn": 12,
+                  "endLine": 619,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 618,
+                  "startColumn": 16,
+                  "endLine": 618,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 633,
+                  "startColumn": 12,
+                  "endLine": 633,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 630,
+                  "startColumn": 16,
+                  "endLine": 630,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 687,
+                  "startColumn": 12,
+                  "endLine": 687,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 677,
+                  "startColumn": 16,
+                  "endLine": 677,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 708,
+                  "startColumn": 12,
+                  "endLine": 708,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 707,
+                  "startColumn": 16,
+                  "endLine": 707,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 737,
+                  "startColumn": 14,
+                  "endLine": 737,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 736,
+                  "startColumn": 18,
+                  "endLine": 736,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9345",
+          "level": "warning",
+          "message": {
+            "text": "Make this class \"final\" or make this throwing constructor \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 12,
+                  "endLine": 98,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FinalizerAttackCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 25,
+                  "endLine": 97,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "Non-final class"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

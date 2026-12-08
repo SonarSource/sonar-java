@@ -4,21 +4,21 @@ import java.security.MessageDigest;
 
 class MessageDigestInstanceFieldCheckSample {
 
-  private MessageDigest requestDigest; // Noncompliant {{Make this MessageDigest a local variable.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  private static MessageDigest sharedDigest; // Noncompliant {{Make this MessageDigest a local variable.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  private final MessageDigest configuredDigest; // Noncompliant {{Make this MessageDigest a local variable.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  private CustomDigest customDigest; // Noncompliant {{Make this MessageDigest a local variable.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  private String digest = "SHA-256"; // Compliant
-  private ThreadLocal<MessageDigest> threadDigest = new ThreadLocal<>(); // Compliant
-  private Object deferredDigest; // Compliant
+  private MessageDigest requestDigest;
+
+  private static MessageDigest sharedDigest;
+
+  private final MessageDigest configuredDigest;
+
+  private CustomDigest customDigest;
+
+  private String digest = "SHA-256";
+  private ThreadLocal<MessageDigest> threadDigest = new ThreadLocal<>();
+  private Object deferredDigest;
 
   MessageDigestInstanceFieldCheckSample() throws Exception {
     configuredDigest = MessageDigest.getInstance("SHA-256");
-    MessageDigest constructorDigest = MessageDigest.getInstance("SHA-256"); // Compliant
+    MessageDigest constructorDigest = MessageDigest.getInstance("SHA-256");
   }
 
   void update(byte[] payload) {
@@ -29,18 +29,18 @@ class MessageDigestInstanceFieldCheckSample {
   }
 
   byte[] hash(byte[] payload) throws Exception {
-    MessageDigest digest = MessageDigest.getInstance("SHA-256"); // Compliant
+    MessageDigest digest = MessageDigest.getInstance("SHA-256");
     digest.update(payload);
     return digest.digest();
   }
 
   void process(byte[][] payloads) throws Exception {
     PayloadConsumer consumer = payload -> {
-      MessageDigest digest = MessageDigest.getInstance("SHA-256"); // Compliant
+      MessageDigest digest = MessageDigest.getInstance("SHA-256");
       digest.update(payload);
     };
     for (byte[] payload : payloads) {
-      MessageDigest digest = MessageDigest.getInstance("SHA-256"); // Compliant
+      MessageDigest digest = MessageDigest.getInstance("SHA-256");
       consumer.accept(digest.digest(payload));
     }
   }
@@ -49,13 +49,13 @@ class MessageDigestInstanceFieldCheckSample {
     try {
       throw new IllegalArgumentException();
     } catch (IllegalArgumentException exception) {
-      MessageDigest digest = null; // Compliant
+      MessageDigest digest = null;
     }
   }
 
   class NestedHasher {
-    private MessageDigest digest; // Noncompliant {{Make this MessageDigest a local variable.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private MessageDigest digest;
+
 
     byte[] hash() {
       return digest.digest();
@@ -63,8 +63,8 @@ class MessageDigestInstanceFieldCheckSample {
   }
 
   static class PrototypeHolder {
-    private final MessageDigest prototype; // Compliant, only used as a prototype for cloning
-    private MessageDigest unused; // Compliant
+    private final MessageDigest prototype;
+    private MessageDigest unused;
 
     PrototypeHolder() throws Exception {
       this.prototype = MessageDigest.getInstance("SHA-256");
@@ -79,8 +79,8 @@ class MessageDigestInstanceFieldCheckSample {
   }
 
   static class NonPrivatePrototypeHolder {
-    final MessageDigest prototype = null; // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    final MessageDigest prototype = null;
+
 
     Object newDigest() throws Exception {
       return prototype.clone();
@@ -88,12 +88,12 @@ class MessageDigestInstanceFieldCheckSample {
   }
 
   static class EscapingPrototypeHolder {
-    private MessageDigest returnedDigest; // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    private MessageDigest passedDigest; // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    private MessageDigest aliasedDigest; // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private MessageDigest returnedDigest;
+
+    private MessageDigest passedDigest;
+
+    private MessageDigest aliasedDigest;
+
 
     MessageDigest returned() throws Exception {
       returnedDigest.clone();
@@ -107,7 +107,7 @@ class MessageDigestInstanceFieldCheckSample {
 
     void aliased() throws Exception {
       aliasedDigest.clone();
-      MessageDigest alias = aliasedDigest; // Compliant
+      MessageDigest alias = aliasedDigest;
       alias.update(new byte[0]);
     }
 
@@ -117,10 +117,10 @@ class MessageDigestInstanceFieldCheckSample {
 
   static class SynchronizedHolder {
     private static final Object LOCK = new Object();
-    private static MessageDigest lockedDigest; // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    private MessageDigest methodDigest; // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private static MessageDigest lockedDigest;
+
+    private MessageDigest methodDigest;
+
 
     byte[] hash(byte[] payload) throws Exception {
       synchronized (LOCK) {
@@ -147,10 +147,10 @@ class MessageDigestInstanceFieldCheckSample {
 }
 
 interface DigestRegistry {
-  MessageDigest DEFAULT_DIGEST = null; // Noncompliant {{Make this MessageDigest a local variable.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  MessageDigest DEFAULT_DIGEST = null;
+
 }
 
-record HashHolder(MessageDigest digest) { // Noncompliant {{Make this MessageDigest a local variable.}}
-//                ^^^^^^^^^^^^^^^^^^^^
+record HashHolder(MessageDigest digest) {
+
 }

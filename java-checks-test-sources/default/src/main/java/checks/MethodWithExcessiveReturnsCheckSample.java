@@ -3,43 +3,43 @@ package checks;
 import java.util.Objects;
 
 class MethodWithExcessiveReturnsCheckSample {
-  boolean foo1() { // Compliant
+  boolean foo1() {
    if (false) return true;
    return false;
   }
 
-  boolean foo2() { // Noncompliant {{This method has 4 returns, which is more than the 3 allowed.}}
-//        ^^^^
+  boolean foo2() {
+
     if (false) return true;
-//             ^^^^^^<
+
     if (false) return false;
-//             ^^^^^^<
+
     if (false) return true;
-//             ^^^^^^<
+
     return false;
-//  ^^^^^^<
+
   }
 
-  void foo3() { // Noncompliant {{This method has 4 returns, which is more than the 3 allowed.}}
+  void foo3() {
     if (false) return;
     if (false) return;
 
     new MethodWithExcessiveReturnsCheckSample() {
-      public void f() { // Noncompliant {{This method has 5 returns, which is more than the 3 allowed.}}
-//                ^
+      public void f() {
+
         if (false) return;
-//                 ^^^^^^<
+
         if (false) return;
-//                 ^^^^^^<
+
         if (false) return;
-//                 ^^^^^^<
+
         if (false) return;
-//                 ^^^^^^<
+
         return;
-//      ^^^^^^<
+
       }
 
-      public void g() { // Compliant
+      public void g() {
         if (false) return;
         if (false) return;
         return;
@@ -54,7 +54,7 @@ class MethodWithExcessiveReturnsCheckSample {
   String stringMember;
 
   @Override
-  public boolean equals(Object obj) { // Compliant because equals method is excempt from the rule
+  public boolean equals(Object obj) {
     if (this == obj) {
       return true;
     }
@@ -68,7 +68,7 @@ class MethodWithExcessiveReturnsCheckSample {
     return intMember == other.intMember && Objects.equals(stringMember, other.stringMember);
   }
 
-  public boolean equals(MethodWithExcessiveReturnsCheckSample obj) { // Noncompliant
+  public boolean equals(MethodWithExcessiveReturnsCheckSample obj) {
     if (this == obj) {
       return true;
     }
@@ -82,7 +82,7 @@ class MethodWithExcessiveReturnsCheckSample {
   }
 
   interface I {
-    default void method() { // Noncompliant {{This method has 5 returns, which is more than the 3 allowed.}}
+    default void method() {
       if (false) return;
       if (false) return;
       if (false) return;

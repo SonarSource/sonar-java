@@ -1,0 +1,603 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 7,
+                  "endLine": 135,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 135,
+                        "startColumn": 7,
+                        "endLine": 141,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "return switch (x) {\n        case 0, 1 -\u003e \"binary\";\n        case -1 -\u003e \"negative\";\n        default -\u003e \"I don\u0027t know!\";\n      };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 5,
+                  "endLine": 150,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 150,
+                        "startColumn": 5,
+                        "endLine": 156,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "return switch (x) {\n      case 0, 1 -\u003e \"Hello world\";\n      case -1 -\u003e \"negative\";\n      default -\u003e \"I don\u0027t know!\";\n    };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 7,
+                  "endLine": 163,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 163,
+                        "startColumn": 7,
+                        "endLine": 168,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "return switch (x) {\n        case -1 -\u003e \"negative\";\n        case 0 -\u003e \"zero\";\n        default -\u003e \"one\";\n      };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 177,
+                  "startColumn": 7,
+                  "endLine": 177,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 177,
+                        "startColumn": 7,
+                        "endLine": 182,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "return switch (x) {\n        case -1 -\u003e \"negative\";\n        case 2, 0 -\u003e \"even\";\n        default -\u003e \"one\";\n      };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 191,
+                  "startColumn": 5,
+                  "endLine": 191,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 191,
+                        "startColumn": 5,
+                        "endLine": 197,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "return switch (x) {\n      case 0, 1 -\u003e \"Hello world\";\n      case -1 -\u003e \"negative\";\n      default -\u003e \"I don\u0027t know!\";\n    };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 316,
+                  "startColumn": 5,
+                  "endLine": 316,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 316,
+                        "startColumn": 5,
+                        "endLine": 322,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "return switch (b) {\n      case Bar.B1 -\u003e \"b1\";\n      case Bar.B2, B3, Bar.B4 -\u003e \"b234\";\n      default -\u003e \"b5\";\n    };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 330,
+                  "startColumn": 5,
+                  "endLine": 330,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 330,
+                        "startColumn": 5,
+                        "endLine": 336,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "switch (b) {\n      case Bar.B1 -\u003e {\n        return \"b1\";\n      }\n      case Bar.B2, B3, Bar.B4 -\u003e {\n        return \"b234\";\n      }\n      default -\u003e {\n        s \u003d \"b5\";\n      }\n    }"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 345,
+                  "startColumn": 5,
+                  "endLine": 345,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 345,
+                        "startColumn": 5,
+                        "endLine": 353,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "switch (b) {\n      case Bar.B1 -\u003e {\n        var res \u003d 0;\n        res +\u003d 1;\n        return res;\n      }\n      case Bar.B2 -\u003e {\n        return 42;\n      }\n      default -\u003e {\n        return 25;\n      }\n    }"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 360,
+                  "startColumn": 5,
+                  "endLine": 360,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 360,
+                        "startColumn": 5,
+                        "endLine": 366,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "switch (x) {\n      case 0 -\u003e {\n        return;\n      }\n      case 1 -\u003e {\n        return;\n      }\n      default -\u003e {\n        return;\n      }\n    }"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 394,
+                  "startColumn": 5,
+                  "endLine": 394,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 394,
+                        "startColumn": 5,
+                        "endLine": 400,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "switch (x) {\n      case ONE -\u003e {\n        System.out.println(\"one\");\n      }\n      case 2 -\u003e {\n        System.out.println(\"two\");\n      }\n      default -\u003e {\n        System.out.println(\"??\");\n      }\n    }"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 407,
+                  "startColumn": 5,
+                  "endLine": 407,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 407,
+                        "startColumn": 5,
+                        "endLine": 413,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "switch (x) {\n      case 3*3 -\u003e {\n        System.out.println(\"one\");\n      }\n      case 2 -\u003e {\n        System.out.println(\"two\");\n      }\n      default -\u003e {\n        System.out.println(\"??\");\n      }\n    }"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6880",
+          "level": "warning",
+          "message": {
+            "text": "Replace the chain of if/else with a switch expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PatternMatchUsingIfCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 5,
+                  "endLine": 94,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the chain of if/else with a switch expression."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "PatternMatchUsingIfCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 94,
+                        "startColumn": 5,
+                        "endLine": 106,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "return switch (expr) {\n      case Plus plus when plus.lhs.equals(ZERO) \u0026\u0026 plus.rhs.equals(ZERO) -\u003e 0;\n      case Plus plus -\u003e badCompute(plus.lhs) + badCompute(plus.rhs);\n      case Minus(var l, Expr r) when r.equals(ZERO) -\u003e badCompute(l);\n      case Minus(var l, Expr r) -\u003e badCompute(l) - badCompute(r);\n      case Const(var i) -\u003e i;\n      default -\u003e throw new AssertionError();\n    };"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

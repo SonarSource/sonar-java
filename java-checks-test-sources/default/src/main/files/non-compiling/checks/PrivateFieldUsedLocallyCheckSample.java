@@ -8,8 +8,8 @@ class Container {
   }
 
   class Class1 {
-    private int privateField1; // Noncompliant {{Remove the "privateField1" field and declare it as a local variable in the relevant methods.}}
-    private static int staticPrivateField; // Noncompliant
+    private int privateField1;
+    private static int staticPrivateField;
     private int privateField2 = 42;
     public int publicField;
 
@@ -66,7 +66,7 @@ class Container {
 
   // not read - Not OK
   class Class5 {
-    private int privateField; // Noncompliant
+    private int privateField;
     private void method() {
       privateField = 5;
     }
@@ -77,7 +77,7 @@ class Container {
     private Class6 that = new Class6();
     private int privateField1;
     private int privateField3;
-    private int privateField2; // Noncompliant
+    private int privateField2;
 
     private void method2(int value) {
       this.privateField1 = value;
@@ -229,7 +229,7 @@ class Container {
 
   // Constructors
   class Class17 {
-    private int privateField; // Compliant: this field should be reported by S1068 (unused field), and not by this rule
+    private int privateField;
     Class17() {
       this.privateField = 5;
     }
@@ -245,8 +245,8 @@ class Container {
 }
 
 class UsageOfLogger {
-  private static final Logger LOGGER = LoggerFactory.getLogger(UsageOfLogger.class); // Compliant - constants
-  private final int value = 42; // Noncompliant
+  private static final Logger LOGGER = LoggerFactory.getLogger(UsageOfLogger.class);
+  private final int value = 42;
 
   private void runRunRun(Runnable runnable) {
     try {
@@ -261,10 +261,10 @@ class UsageOfLogger {
 
 class AnnotatedPrivateFields {
   @javax.inject.Inject
-  private Object injectedService; // Compliant
+  private Object injectedService;
 
   @Deprecated
-  private String deprecated; // Compliant
+  private String deprecated;
 
   public String doRandomStuff(String s) {
     injectedService = s;
@@ -275,10 +275,10 @@ class AnnotatedPrivateFields {
 
 class Example {
   @lombok.Getter
-  private int fieldWithGetter; // Compliant
-  private int value = 42; // Noncompliant
+  private int fieldWithGetter;
+  private int value = 42;
   @AnyAnnotation
-  private int annotatedField; // Compliant
+  private int annotatedField;
   
   private void foo() {
       fieldWithGetter = 1;

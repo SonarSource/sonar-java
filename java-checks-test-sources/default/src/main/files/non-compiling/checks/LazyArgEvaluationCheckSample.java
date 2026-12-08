@@ -13,7 +13,7 @@ class LazyArgEvaluationCheck {
       }
     }
     MyUnknownRecord myUnknownRecord = new MyUnknownRecord(new Unknown());
-    logger.log(Level.SEVERE, "Something went wrong: " + myUnknownRecord.name()); // Compliant - unkown types are filtered out
-    logger.log(Level.SEVERE, "Something went wrong: " + myUnknownRecord.age()); // Noncompliant
+    logger.log(Level.SEVERE, "Something went wrong: " + myUnknownRecord.name());
+    logger.log(Level.SEVERE, "Something went wrong: " + myUnknownRecord.age());
   }
 }

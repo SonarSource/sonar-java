@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 
 public class UnusedCollectionCheckSample {
   int getLengthNonComp(String a, String b, String c) {
-    List<String> strings = new ArrayList<>();  // Noncompliant {{Consume or remove this unused collection}}
+    List<String> strings = new ArrayList<>();
     strings.add(a);
     strings.add(b);
     strings.add(c);
@@ -76,8 +76,8 @@ public class UnusedCollectionCheckSample {
   }
 
   int getLengthMoreMethods(String a, String b, String c) {
-    List<String> strings = new ArrayList<>();  // Noncompliant {{Consume or remove this unused collection}}
-  //             ^^^^^^^
+    List<String> strings = new ArrayList<>();
+
     strings.add(a);
     strings.addAll(List.of("x", "y"));
     strings.remove(b);

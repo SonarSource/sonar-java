@@ -2,37 +2,37 @@ package checks;
 
 public class ReadlnWithPromptCheckSample {
 
-  private static final String text = IO.readln("Enter your name: "); // Compliant
+  private static final String text = IO.readln("Enter your name: ");
 
   void nonCompliant() {
     IO.print("Enter your name: ");
-    String name = IO.readln(); // Noncompliant {{Use "IO.readln(String prompt)" instead of separate "IO.print(Object obj)" and "IO.readln()" calls.}}
-//                ^^^^^^^^^^^
+    String name = IO.readln();
+
     IO.print(name);
 
     IO.println("Enter your age: ");
-    String age = IO.readln(); // Noncompliant {{Use "IO.readln(String prompt)" instead of separate "IO.println(Object obj)" and "IO.readln()" calls.}}
-//               ^^^^^^^^^^^
+    String age = IO.readln();
+
     IO.print(age);
 
     IO.print("Enter city: ");
-    IO.readln(); // Noncompliant {{Use "IO.readln(String prompt)" instead of separate "IO.print(Object obj)" and "IO.readln()" calls.}}
-//  ^^^^^^^^^^^
+    IO.readln();
+
   }
 
   void compliant() {
-    IO.readln(); // Compliant
+    IO.readln();
 
-    String name = IO.readln("Enter your name: "); // Compliant
+    String name = IO.readln("Enter your name: ");
 
     IO.println("Welcome!");
-    String input = IO.readln("Please state your name:"); // Compliant
+    String input = IO.readln("Please state your name:");
 
     IO.println();
-    IO.readln(); // Compliant
+    IO.readln();
 
     IO.print("Enter email: ");
     int x = 5;
-    String email = IO.readln(); // Compliant
+    String email = IO.readln();
   }
 }

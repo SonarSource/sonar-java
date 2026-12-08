@@ -6,15 +6,15 @@ class ThreadRunCheckSample {
 
   {
     Thread t = new Thread(new B());
-    t.run(); // Noncompliant
+    t.run();
   }
 
   public static void main(String[] args) {
     Runnable runnable = null;
 
     Thread myThread = new Thread(runnable);
-    myThread.run(); // Noncompliant {{Call the method Thread.start() to execute the content of the run() method in a dedicated thread.}}
-//           ^^^
+    myThread.run();
+
 
     Thread myThread2 = new Thread(runnable);
     myThread2.start();
@@ -24,13 +24,13 @@ class ThreadRunCheckSample {
     a.run();
 
     B b = new B();
-    b.run(); // Noncompliant
+    b.run();
 
     C c = new C();
-    c.run(); // Compliant
+    c.run();
 
     D d = new D();
-    d.run(); // Noncompliant
+    d.run();
 
     E e = new E();
     e.run();
@@ -38,7 +38,7 @@ class ThreadRunCheckSample {
     F f = new F();
     f.run();
 
-    runnable.run(); // Compliant
+    runnable.run();
   }
 
   public static void run() {
@@ -59,8 +59,8 @@ class ThreadRunCheckSample {
     @Override
     public void run() {
       C c = new C();
-      c.run(); // compliant, within run method
-      super.run(); // compliant, within run method
+      c.run();
+      super.run();
     }
   }
 
@@ -77,10 +77,10 @@ class ThreadRunCheckSample {
   void quickFix() {
     Runnable runnable = null;
     Thread myThread = new Thread(runnable);
-    myThread.run(); // Noncompliant [[quickfixes=qf1]]
-//           ^^^
+    myThread.run();
+
     // fix@qf1 {{Replace run() with start()}}
-    // edit@qf1 [[sc=14;ec=17]] {{start}}
+
   }
 }
 

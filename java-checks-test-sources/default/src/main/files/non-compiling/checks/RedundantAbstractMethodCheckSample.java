@@ -1,7 +1,7 @@
 package checks;
 
 abstract class RedundantAbstractMethodCheckSample implements UnknownInterface {
-  @Override public abstract void foo(); // Compliant - we don't actually know
+  @Override public abstract void foo();
 }
 
 interface MyInterface {
@@ -9,5 +9,5 @@ interface MyInterface {
 }
 
 abstract class RedundantAbstractMethodCheckSample2 implements MyInterface {
-  @Override public abstract void foo(); // Noncompliant
+  @Override public abstract void foo();
 }

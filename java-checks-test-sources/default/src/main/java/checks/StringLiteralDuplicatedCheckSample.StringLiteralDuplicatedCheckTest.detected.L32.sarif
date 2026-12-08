@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Define a constant instead of duplicating this literal \"blablah\" 3 times."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 38,
+                  "endLine": 78,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 3.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 39,
+                  "endLine": 80,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 32,
+                  "endLine": 82,
+                  "endColumn": 41
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Define a constant instead of duplicating this literal \"build message\" 3 times."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 39,
+                  "endLine": 152,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 3.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 155,
+                  "startColumn": 43,
+                  "endLine": 155,
+                  "endColumn": 58
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 33,
+                  "endLine": 158,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Define a constant instead of duplicating this literal \"ccccc\" 3 times."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 24,
+                  "endLine": 11,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 3.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 24,
+                  "endLine": 13,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 24,
+                  "endLine": 15,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Define a constant instead of duplicating this literal \"message shared between exception and fun calls\" 4 times."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 228,
+                  "startColumn": 34,
+                  "endLine": 228,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 4.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 15,
+                  "endLine": 231,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 234,
+                  "startColumn": 15,
+                  "endLine": 234,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 237,
+                  "startColumn": 15,
+                  "endLine": 237,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Define a constant instead of duplicating this literal \"nested string 2\" 3 times."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 196,
+                  "startColumn": 52,
+                  "endLine": 196,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 3.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 52,
+                  "endLine": 199,
+                  "endColumn": 69
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 202,
+                  "startColumn": 52,
+                  "endLine": 202,
+                  "endColumn": 69
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Define a constant instead of duplicating this literal \"this is a repeated message\" 3 times."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 165,
+                  "startColumn": 48,
+                  "endLine": 165,
+                  "endColumn": 76
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 3.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 49,
+                  "endLine": 169,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 173,
+                  "startColumn": 48,
+                  "endLine": 173,
+                  "endColumn": 76
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Use already-defined constant \u0027A\u0027 instead of duplicating its value here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 24,
+                  "endLine": 43,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 2.0
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 24,
+                  "endLine": 45,
+                  "endColumn": 34
+                }
+              },
+              "message": {
+                "text": "Duplication"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Use already-defined constant \u0027NOT_IMPLEMENTED_MESSAGE\u0027 instead of duplicating its value here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 220,
+                  "startColumn": 32,
+                  "endLine": 220,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1192",
+          "level": "warning",
+          "message": {
+            "text": "Use already-defined constant \u0027REPORT_WITHOUT_THRESHOLD\u0027 instead of duplicating its value here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralDuplicatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 24,
+                  "endLine": 47,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

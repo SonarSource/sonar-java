@@ -10,18 +10,18 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 // Tests for @EnableWebSecurity are in files/non-compiling/checks/security/DebugFeatureEnabledCheckSample.java
 public class DebugFeatureEnabledCheckSample {
   private void f(Throwable e, MyException e1) {
-    e.printStackTrace(); // Noncompliant
-    e.printStackTrace(System.out); // Compliant - forcing the stream
-    e.getMessage(); // Compliant
-    new java.lang.Throwable().printStackTrace(); // Noncompliant
-    String s = e1.printStackTrace[0]; // Compliant
+    e.printStackTrace();
+    e.printStackTrace(System.out);
+    e.getMessage();
+    new java.lang.Throwable().printStackTrace();
+    String s = e1.printStackTrace[0];
     printStackTrace();
   }
 
   private void androidWebView(WebViewFactoryProvider.Statics statics) {
-    WebView.setWebContentsDebuggingEnabled(true); // Noncompliant {{Make sure this debug feature is deactivated before delivering the code in production.}}
+    WebView.setWebContentsDebuggingEnabled(true);
     WebView.setWebContentsDebuggingEnabled(false);
-    statics.setWebContentsDebuggingEnabled(true); // Noncompliant
+    statics.setWebContentsDebuggingEnabled(true);
     statics.setWebContentsDebuggingEnabled(false);
   }
 
@@ -29,16 +29,16 @@ public class DebugFeatureEnabledCheckSample {
   }
 
   void fun(MyException e) {
-    e.printStackTrace(); // Noncompliant
+    e.printStackTrace();
   }
 
   void fun(CustomException e) {
-    e.printStackTrace(); //Compliant : e is not extending Throwable
-    DebugFeatureEnabledCheckSample.CustomException.printStackTrace(); //compliant : CustomException is not extending Throwable
+    e.printStackTrace();
+    DebugFeatureEnabledCheckSample.CustomException.printStackTrace();
   }
 
   void fun(InvocationTargetException ite) {
-    ite.getTargetException().printStackTrace(); // Noncompliant
+    ite.getTargetException().printStackTrace();
   }
 
   static class CustomException {
@@ -64,13 +64,13 @@ public class DebugFeatureEnabledCheckSample {
   }
 
   void foo(WebSecurity web, boolean cond){
-    web.debug(true); // Noncompliant {{Make sure this debug feature is deactivated before delivering the code in production.}}
+    web.debug(true);
     web.debug(false);
     web.debug(cond);
   }
 
   public WebSecurityCustomizer debugCustomizer() {
-    return (web) -> web.debug(true); // Noncompliant {{Make sure this debug feature is deactivated before delivering the code in production.}}
+    return (web) -> web.debug(true);
   }
 
   public WebSecurityCustomizer nonDebugCustomizer() {

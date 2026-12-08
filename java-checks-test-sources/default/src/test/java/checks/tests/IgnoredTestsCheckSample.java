@@ -6,67 +6,67 @@ import org.junit.jupiter.api.Disabled;
 
 abstract class IgnoredTestsCheckSample {
   @org.junit.Ignore
-//^^^^^^^^^^^^^^^^^>
-  void foo() {} // Noncompliant {{Either add an explanation about why this test is skipped or remove the "@Ignore" annotation.}}
-//     ^^^
+
+  void foo() {}
+
 
   @Ignore
-//^^^^^^^>
-  void bar() {} // Noncompliant
-//     ^^^
+
+  void bar() {}
+
 
   @Disabled
-//^^^^^^^^^>
-  void disabledJunit5() {} // Noncompliant {{Either add an explanation about why this test is skipped or remove the "@Disabled" annotation.}}
-//     ^^^^^^^^^^^^^^
+
+  void disabledJunit5() {}
+
 
   void qix() {}
 
-  @org.junit.Ignore("withComment") // compliant : explicit comment about why this test is ignored.
+  @org.junit.Ignore("withComment")
   void foo2() {}
 
-  @Ignore("withComment") // compliant : explicit comment about why this test is ignored.
+  @Ignore("withComment")
   void foo2WithoutFQN() {}
 
-  @Disabled("withComment") // compliant : explicit comment about why this test is ignored.
+  @Disabled("withComment")
   void disabledJunit5WithComment() {}
 
   void assume1() {
-    Assume.assumeTrue(false); // Noncompliant {{This assumption is called with a boolean constant; remove it or, to skip this test use an @Ignore/@Disabled annotation in combination with an explanation about why it is skipped.}}
-//         ^^^^^^^^^^
-//                   ^^^^^^^@-1<
+    Assume.assumeTrue(false);
+
+
     Assume.assumeTrue(true);
   }
   void assume2() {
-    Assume.assumeFalse(true); // Noncompliant
+    Assume.assumeFalse(true);
     Assume.assumeFalse(false);
   }
   void assume3(boolean something) {
     if(something) {
-      Assume.assumeFalse(true); // compliant, we only detect basic cases
+      Assume.assumeFalse(true);
     }
   }
 
   void assume4() {
     System.out.println("foo");
-    Assume.assumeFalse(true); // Noncompliant
+    Assume.assumeFalse(true);
   }
   void assume5(boolean something) {
-    Assume.assumeFalse(something); // compliant, unresolved expression
+    Assume.assumeFalse(something);
   }
 
   void assume6() {
-    Assume.assumeFalse(Boolean.TRUE); // Noncompliant
+    Assume.assumeFalse(Boolean.TRUE);
   }
 
   public IgnoredTestsCheckSample() {
-    Assume.assumeTrue(false); // Noncompliant
+    Assume.assumeTrue(false);
   }
 
   abstract void assume7();
 
   void assume8(boolean var) {
-    Assume.assumeFalse(var); // compliant, "var" is unknown
+    Assume.assumeFalse(var);
   }
 
 }

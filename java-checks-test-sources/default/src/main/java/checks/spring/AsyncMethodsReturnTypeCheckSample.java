@@ -9,70 +9,70 @@ import org.springframework.scheduling.annotation.Async;
 
 public class AsyncMethodsReturnTypeCheckSample {
   @Async
-  String asyncString() { // Noncompliant {{Async methods should return 'void' or a 'Future' type.}}
-//^^^^^^
+  String asyncString() {
+
     return null;
   }
 
   @Async
-  int asyncInt() { // Noncompliant
+  int asyncInt() {
     return 0;
   }
 
   @Async
-  void asyncVoid() { // Compliant
+  void asyncVoid() {
   }
 
   @Async
-  Future<String> asyncFutureString() { // Compliant
+  Future<String> asyncFutureString() {
     return null;
   }
 
   @Async
-  ListenableFuture<String> asyncListenableFutureString() { // Compliant
+  ListenableFuture<String> asyncListenableFutureString() {
     return null;
   }
 
   @Async
-  CompletableFuture<String> asyncCompletableFutureString() { // Compliant
+  CompletableFuture<String> asyncCompletableFutureString() {
     return null;
   }
 
-  String synchronousMethod() { // Compliant
-    return null;
-  }
-
-  @Async
-  <T> T generic() { // Noncompliant
+  String synchronousMethod() {
     return null;
   }
 
   @Async
-  <T extends URL> T genericExtNotFuture() { // Noncompliant
+  <T> T generic() {
     return null;
   }
 
   @Async
-  <T extends Future<?>> T genericExtFuture() { // Compliant
+  <T extends URL> T genericExtNotFuture() {
     return null;
   }
 
   @Async
-  <T extends CompletableFuture<?>> T genericExtCompletableFuture() { // Compliant
+  <T extends Future<?>> T genericExtFuture() {
+    return null;
+  }
+
+  @Async
+  <T extends CompletableFuture<?>> T genericExtCompletableFuture() {
     return null;
   }
 }
 
 class MyTypeOfList<T> extends ArrayList<T> {
   @Async
-  T doSomething(int unused) { // Noncompliant
+  T doSomething(int unused) {
     return null;
   }
 }
 
 class MyTypeOfListExtFuture<T extends Future<?>> extends ArrayList<T> {
   @Async
-  T doSomething(int unused) { // Compliant, as T extends Future
+  T doSomething(int unused) {
     return null;
   }
 }

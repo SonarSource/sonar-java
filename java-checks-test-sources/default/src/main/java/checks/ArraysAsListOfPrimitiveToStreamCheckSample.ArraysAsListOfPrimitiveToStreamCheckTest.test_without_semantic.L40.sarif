@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3631",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Arrays.stream\" instead of \"Arrays.asList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArraysAsListOfPrimitiveToStreamCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 5,
+                  "endLine": 12,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3631",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Arrays.stream\" instead of \"Arrays.asList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArraysAsListOfPrimitiveToStreamCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3631",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Arrays.stream\" instead of \"Arrays.asList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArraysAsListOfPrimitiveToStreamCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 5,
+                  "endLine": 16,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

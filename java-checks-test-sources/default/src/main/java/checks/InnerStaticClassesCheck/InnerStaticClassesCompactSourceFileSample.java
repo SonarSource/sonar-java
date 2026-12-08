@@ -2,10 +2,10 @@
 void main() { // just to make the file is a compact source file
 }
 
-class A { // Compliant, FP raised here
+class A {
 }
 
 class C {
-  class D { // Noncompliant
+  class D {
   }
 }

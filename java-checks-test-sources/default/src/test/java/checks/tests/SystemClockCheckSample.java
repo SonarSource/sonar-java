@@ -36,68 +36,68 @@ class SystemClockCheckSample {
 
   @Test
   void testSystemClockInstants() {
-    Instant now = Instant.now(); // Noncompliant {{Do not use the system clock in tests.}}
-//                ^^^^^^^^^^^^^
-    Instant now2 = Instant.now(Clock.system(ZoneId.systemDefault())); // Noncompliant {{Do not use the system clock in tests.}}
-//                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Instant now = Instant.now();
+
+    Instant now2 = Instant.now(Clock.system(ZoneId.systemDefault()));
+
     assertTrue(now.isBefore(now2));
   }
 
   @Test
   void testLocalDateTimeTypes() {
-    LocalDateTime dateTime1 = LocalDateTime.now(Clock.systemUTC()); // Noncompliant {{Do not use the system clock in tests.}}
-//                                              ^^^^^^^^^^^^^^^^^
-    LocalDateTime dateTime2 = LocalDateTime.now(); // Noncompliant {{Do not use the system clock in tests.}}
-//                            ^^^^^^^^^^^^^^^^^^^
+    LocalDateTime dateTime1 = LocalDateTime.now(Clock.systemUTC());
+
+    LocalDateTime dateTime2 = LocalDateTime.now();
+
     assertTrue(dateTime1.isBefore(dateTime2));
   }
 
   @Test
   void testInjectSystemClock() {
-    SecurityService securityService = new SecurityService(Clock.systemDefaultZone()); // Noncompliant {{Do not use the system clock in tests.}}
-//                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-    assertTrue(securityService.isTokenValid(Instant.now(Clock.system(ZoneId.systemDefault())).minusSeconds(60))); // Noncompliant {{Do not use the system clock in tests.}}
-//                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    SecurityService securityService = new SecurityService(Clock.systemDefaultZone());
+
+    assertTrue(securityService.isTokenValid(Instant.now(Clock.system(ZoneId.systemDefault())).minusSeconds(60)));
+
   }
 
   @Test
   void testSystemMethods() {
-    long currentTimeMillis = System.currentTimeMillis(); // Compliant: currentTimeMillis is typically used to measure elapsed time in tests
-    long currentTimeNanos = System.nanoTime(); // Compliant: nanoTime is typically used to measure elapsed time in tests
+    long currentTimeMillis = System.currentTimeMillis();
+    long currentTimeNanos = System.nanoTime();
     assertTrue(currentTimeMillis < currentTimeNanos);
   }
 
   @Test
   void testDateAndCalendar() {
-    Date date = new Date(); // Noncompliant {{Do not use the system clock in tests.}}
-//              ^^^^^^^^^^
-    Date date2 = new Date(100000); // Compliant
+    Date date = new Date();
+
+    Date date2 = new Date(100000);
     assertEquals(date, date2);
-    Calendar calendar = Calendar.getInstance(); // Noncompliant {{Do not use the system clock in tests.}}
-//                      ^^^^^^^^^^^^^^^^^^^^^^
-    Calendar calendar2 = Calendar.getInstance(TimeZone.getDefault()); // Noncompliant {{Do not use the system clock in tests.}}
-//                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Calendar calendar3 = Calendar.getInstance(Locale.getDefault()); // Noncompliant {{Do not use the system clock in tests.}}
-//                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Calendar calendar = Calendar.getInstance();
+
+    Calendar calendar2 = Calendar.getInstance(TimeZone.getDefault());
+
+    Calendar calendar3 = Calendar.getInstance(Locale.getDefault());
+
     assertEquals(calendar.getTime(), calendar2.getTime());
     assertEquals(calendar2.getTime(), calendar3.getTime());
   }
 
   @Test
   void testFixedClock() {
-    Instant start = Instant.now(Clock.fixed(Instant.parse("2026-05-07T10:00:00Z"), ZoneOffset.UTC)); // Compliant
+    Instant start = Instant.now(Clock.fixed(Instant.parse("2026-05-07T10:00:00Z"), ZoneOffset.UTC));
     Instant later = start.plus(1, ChronoUnit.MINUTES);
     assertTrue(start.isBefore(later));
   }
 
   @Test
   void testInjectFixedClock() {
-    Instant fixedPoint = Instant.parse("2026-05-07T10:00:00Z"); // Compliant
+    Instant fixedPoint = Instant.parse("2026-05-07T10:00:00Z");
     when(clock.instant()).thenReturn(fixedPoint);
     when(clock.getZone()).thenReturn(ZoneOffset.UTC);
 
     SecurityService service = new SecurityService(clock);
-    Instant issuedAt = Instant.parse("2026-05-07T09:30:00Z"); // Compliant
+    Instant issuedAt = Instant.parse("2026-05-07T09:30:00Z");
     assertTrue(service.isTokenValid(issuedAt));
   }
 

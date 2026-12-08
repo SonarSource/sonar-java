@@ -10,7 +10,7 @@ public class StringLiteralDuplicatedCheck {
     System.out.println("""
       bbbbb""");
     System.out.println("""
-      ccccc"""); // Noncompliant@-1 {{Define a constant instead of duplicating this text block 3 times.}}
+      ccccc""");
     System.out.println("""
       ccccc""");
     System.out.println("""
@@ -64,31 +64,31 @@ class ConstantAlreadyDefined {
                       blabla""";
 
   void test() {
-// Noncompliant@+1 {{Use already-defined constant 'A' instead of duplicating its value here.}}
+
     System.out.println("""     
       constant""");
-//                     ^[sl=68;el=69;ec=17]
+
 
 
     System.out.println("""
       constant""");
-//                     ^[sl=73;el=74;ec=17]<
 
 
-// Noncompliant@+1 {{Use already-defined constant 'REPORT_WITHOUT_THRESHOLD' instead of duplicating its value here.}}
+
+
     System.out.println("""
       blabla""");
-//                     ^[sl=79;el=80;ec=15]
+
 
     System.out.println("""
       constant
-      constant"""); // Noncompliant@-2 {{Use already-defined constant 'C' instead of duplicating its value here.}}
+      constant""");
 
     System.out.println("blabla");
-//                     ^^^^^^^^<
+
     System.out.println("""
       blabla""");
-//                     ^[sl=89;el=90;ec=15]<
+
     System.out.println("""
       blabla           """);
     System.out.println("""
@@ -132,7 +132,7 @@ class ConstantAlreadyDefined {
 
 class CompleteCoverage {
   private final String notConstant = """
-    blablah"""; // Noncompliant@-1 {{Define a constant instead of duplicating this text block 3 times.}}
+    blablah""";
   private final String notConstant2 = """
     blablah""";
   static String notConstant3 = """

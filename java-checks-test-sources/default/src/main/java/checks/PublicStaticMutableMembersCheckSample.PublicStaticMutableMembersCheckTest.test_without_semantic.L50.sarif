@@ -1,0 +1,851 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make member \"emptyList\" \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 5,
+                  "endLine": 118,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make member \"otherEmptyList\" \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 43,
+                  "endLine": 119,
+                  "endColumn": 57
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 36,
+                  "endLine": 132,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 49,
+                  "endLine": 164,
+                  "endColumn": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 27,
+                  "endLine": 27,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 27,
+                  "endLine": 29,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 22,
+                  "endLine": 35,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 23,
+                  "endLine": 36,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 33,
+                  "endLine": 41,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 27,
+                  "endLine": 43,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 29,
+                  "endLine": 45,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 29,
+                  "endLine": 46,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 29,
+                  "endLine": 56,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 31,
+                  "endLine": 57,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 29,
+                  "endLine": 58,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 23,
+                  "endLine": 60,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 23,
+                  "endLine": 62,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 23,
+                  "endLine": 63,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 28,
+                  "endLine": 67,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 28,
+                  "endLine": 73,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 28,
+                  "endLine": 75,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 27,
+                  "endLine": 77,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 27,
+                  "endLine": 81,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 27,
+                  "endLine": 82,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Make this member \"protected\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 27,
+                  "endLine": 89,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"MY_2ND_COLLECTION\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 28,
+                  "endLine": 189,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"MY_2ND_LIST\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 191,
+                  "startColumn": 22,
+                  "endLine": 191,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"MY_ARRAY\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 187,
+                  "startColumn": 26,
+                  "endLine": 187,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"MY_COLLECTION\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 188,
+                  "startColumn": 36,
+                  "endLine": 188,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"MY_DATE\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 192,
+                  "startColumn": 22,
+                  "endLine": 192,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"MY_LIST\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 190,
+                  "startColumn": 30,
+                  "endLine": 190,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"my2ndCollection\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 21,
+                  "endLine": 198,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"my2ndList\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 200,
+                  "startColumn": 15,
+                  "endLine": 200,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"myCollection\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 197,
+                  "startColumn": 29,
+                  "endLine": 197,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"myDate\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 15,
+                  "endLine": 201,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"myList\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 23,
+                  "endLine": 199,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"otherP\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 209,
+                  "startColumn": 23,
+                  "endLine": 209,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2386",
+          "level": "warning",
+          "message": {
+            "text": "Move \"p\" to a class and lower its visibility"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PublicStaticMutableMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 208,
+                  "startColumn": 23,
+                  "endLine": 208,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Singleton;
 
-@Singleton // Noncompliant [[sc=1;ec=11]]
+@Singleton
 class NoncompliantService {
   public String foo() {
     return "foo";
@@ -12,8 +12,8 @@ class NoncompliantService {
 }
 
 class NoncompliantProducerClass {
-  @Singleton // Noncompliant
-//^^^^^^^^^^
+  @Singleton
+
   public NoncompliantService produceService() {
     return new NoncompliantService();
   }
@@ -78,7 +78,7 @@ class CompliantProducerWithFollowingLineComment {
   }
 }
 
-@Singleton // Noncompliant [[sc=1;ec=11]]
+@Singleton
 record NoncompliantRecord(String value) {}
 
 // Singleton scope required: external lib needs a non-proxied instance.

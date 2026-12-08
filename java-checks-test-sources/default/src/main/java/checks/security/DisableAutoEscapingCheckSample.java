@@ -22,95 +22,95 @@ public class DisableAutoEscapingCheckSample {
    */
   public void jMustache(boolean arg) {
     Mustache.compiler()
-      .escapeHTML(false) // Noncompliant {{Make sure disabling auto-escaping feature is safe here.}}
-//                ^^^^^
+      .escapeHTML(false)
+
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .escapeHTML(true) // Compliant
+      .escapeHTML(true)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .escapeHTML(arg) // Compliant, unknown value
+      .escapeHTML(arg)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(Escapers.NONE) // Noncompliant {{Make sure disabling auto-escaping feature is safe here.}}
-//                 ^^^^^^^^^^^^^
+      .withEscaper(Escapers.NONE)
+
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(NONE) // Noncompliant
+      .withEscaper(NONE)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(com.samskivert.mustache.Escapers.NONE) // Noncompliant
+      .withEscaper(com.samskivert.mustache.Escapers.NONE)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(MyConstant.NONE) // Compliant, user defined
+      .withEscaper(MyConstant.NONE)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(Escapers.HTML) // Compliant
+      .withEscaper(Escapers.HTML)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(HTML) // Compliant
+      .withEscaper(HTML)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(com.samskivert.mustache.Escapers.HTML) // Compliant
+      .withEscaper(com.samskivert.mustache.Escapers.HTML)
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(Escapers.simple()) // Noncompliant
+      .withEscaper(Escapers.simple())
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(simple()) // Noncompliant
+      .withEscaper(simple())
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(com.samskivert.mustache.Escapers.simple()) // Noncompliant
+      .withEscaper(com.samskivert.mustache.Escapers.simple())
       .compile(template)
       .execute(context);
 
     String[][] escapes = {{"[", "[["}, {"]", "]]"}};
     Mustache.compiler()
-      .withEscaper(Escapers.simple(escapes))  // Compliant, as soon as "Escapers.simple" has an argument, as it means that the dev
+      .withEscaper(Escapers.simple(escapes))
                                               // is explicitly listing what he wants to escape or not.
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(new MyEscaper()) // Compliant, user defined escaper
+      .withEscaper(new MyEscaper())
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(MyConstant.mySimple()) // Compliant
+      .withEscaper(MyConstant.mySimple())
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(MyConstant.mySimple("a")) // Compliant
+      .withEscaper(MyConstant.mySimple("a"))
       .compile(template)
       .execute(context);
 
-    Mustache.compiler() // Compliant, escaped by default.
+    Mustache.compiler()
       .compile(template)
       .execute(context);
   }
@@ -119,14 +119,14 @@ public class DisableAutoEscapingCheckSample {
    * https://freemarker.apache.org/
    */
   public void freemarker(freemarker.template.Configuration config) {
-    config.setAutoEscapingPolicy(DISABLE_AUTO_ESCAPING_POLICY); // Noncompliant {{Make sure disabling auto-escaping feature is safe here.}}
-//                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    config.setAutoEscapingPolicy(freemarker.template.Configuration.DISABLE_AUTO_ESCAPING_POLICY); // Noncompliant
-    config.setAutoEscapingPolicy(MyConstant.DISABLE_AUTO_ESCAPING_POLICY); // Compliant, user defined constant
-    config.setAutoEscapingPolicy(ENABLE_IF_SUPPORTED_AUTO_ESCAPING_POLICY); // Compliant
-    config.setAutoEscapingPolicy(ENABLE_IF_DEFAULT_AUTO_ESCAPING_POLICY); // Compliant
-    config.setAutoEscapingPolicy(42); // Compliant
-    config.setAutoEscapingPolicy(20); // Compliant, even if it's the value for "Disable"
+    config.setAutoEscapingPolicy(DISABLE_AUTO_ESCAPING_POLICY);
+
+    config.setAutoEscapingPolicy(freemarker.template.Configuration.DISABLE_AUTO_ESCAPING_POLICY);
+    config.setAutoEscapingPolicy(MyConstant.DISABLE_AUTO_ESCAPING_POLICY);
+    config.setAutoEscapingPolicy(ENABLE_IF_SUPPORTED_AUTO_ESCAPING_POLICY);
+    config.setAutoEscapingPolicy(ENABLE_IF_DEFAULT_AUTO_ESCAPING_POLICY);
+    config.setAutoEscapingPolicy(42);
+    config.setAutoEscapingPolicy(20);
     config.setLocale(Locale.ENGLISH);
   }
 

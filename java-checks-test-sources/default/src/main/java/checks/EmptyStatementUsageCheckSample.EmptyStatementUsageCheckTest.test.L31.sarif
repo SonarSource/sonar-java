@@ -1,0 +1,1044 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 3,
+                  "endLine": 109,
+                  "endColumn": 4
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 4,
+                        "endLine": 109,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 1,
+                  "endLine": 114,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 110,
+                        "startColumn": 2,
+                        "endLine": 114,
+                        "endColumn": 2
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 1,
+                  "endLine": 12,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 2,
+                        "endLine": 12,
+                        "endColumn": 2
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 9,
+                  "endLine": 18,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 9,
+                        "endLine": 18,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 3,
+                  "endLine": 19,
+                  "endColumn": 4
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 10,
+                        "endLine": 19,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 5,
+                  "endLine": 22,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 44,
+                        "endLine": 22,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 15,
+                  "endLine": 28,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 15,
+                        "endLine": 28,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 5,
+                  "endLine": 29,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 16,
+                        "endLine": 29,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 7,
+                  "endLine": 35,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 34,
+                        "startColumn": 15,
+                        "endLine": 35,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 7,
+                  "endLine": 43,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 42,
+                        "startColumn": 16,
+                        "endLine": 43,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 7,
+                  "endLine": 45,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 9,
+                        "endLine": 45,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 7,
+                  "endLine": 48,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 16,
+                        "endLine": 48,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 26,
+                  "endLine": 50,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 26,
+                        "endLine": 50,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 4,
+                  "endLine": 67,
+                  "endColumn": 5
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 4,
+                        "endLine": 67,
+                        "endColumn": 5
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 5,
+                  "endLine": 73,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 5,
+                        "endLine": 73,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 1,
+                  "endLine": 8,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 6,
+                        "startColumn": 29,
+                        "endLine": 8,
+                        "endColumn": 2
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 46,
+                  "endLine": 81,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 81,
+                        "startColumn": 46,
+                        "endLine": 81,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 6,
+                  "endLine": 86,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 86,
+                        "startColumn": 6,
+                        "endLine": 86,
+                        "endColumn": 7
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 9,
+                  "endLine": 94,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 93,
+                        "startColumn": 15,
+                        "endLine": 94,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 4,
+                  "endLine": 96,
+                  "endColumn": 5
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 96,
+                        "startColumn": 4,
+                        "endLine": 96,
+                        "endColumn": 5
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1116",
+          "level": "warning",
+          "message": {
+            "text": "Remove this empty statement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyStatementUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 1,
+                  "endLine": 99,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this empty statement"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "EmptyStatementUsageCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 97,
+                        "startColumn": 2,
+                        "endLine": 99,
+                        "endColumn": 2
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

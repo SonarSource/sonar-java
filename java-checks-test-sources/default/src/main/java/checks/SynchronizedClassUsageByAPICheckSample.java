@@ -3,11 +3,11 @@ package checks;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.Hashtable; // Compliant
+import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
-import java.util.Stack; // Compliant
-import java.util.Vector; // Compliant
+import java.util.Stack;
+import java.util.Vector;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -46,14 +46,14 @@ class SynchronizedClassUsageByAPICheckSample {
 
   class Request {
     void foo(javax.servlet.http.HttpServletRequest request) {
-      StringBuffer requestURLBuffer = request.getRequestURL(); // compliant because of return type of getRequestURL
+      StringBuffer requestURLBuffer = request.getRequestURL();
     }
   }
 
   class InvokeDefinedMethod {
-    Vector v; // Noncompliant
+    Vector v;
 
-    void addToVector(Vector v, Object item) { // Noncompliant
+    void addToVector(Vector v, Object item) {
     }
 
     void fun(Object o) {

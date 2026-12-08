@@ -19,25 +19,25 @@ class Outer {
   List list;
   List<String> foo() {
     Object obj = null;
-    Object o1 = (List<String>) foo(); // Noncompliant {{Remove this unnecessary cast to "List".}}
-//              ^^^^^^^^^^^^^^
-    Object o2 = (List<? extends String>) foo(); // Noncompliant {{Remove this unnecessary cast to "List".}}
-    Object o3 = (List<? super String>) foo(); // Noncompliant {{Remove this unnecessary cast to "List".}}
-    String s1 = (String) obj; // Compliant
-    String s2 = (String) s1; // Noncompliant {{Remove this unnecessary cast to "String".}}
-    A a = (A) new B(); // Noncompliant {{Remove this unnecessary cast to "A".}}
-    A[][] as = (A[][]) new B[1][1]; // Noncompliant {{Remove this unnecessary cast to "A[][]".}}
+    Object o1 = (List<String>) foo();
+
+    Object o2 = (List<? extends String>) foo();
+    Object o3 = (List<? super String>) foo();
+    String s1 = (String) obj;
+    String s2 = (String) s1;
+    A a = (A) new B();
+    A[][] as = (A[][]) new B[1][1];
     B b = null;
     fun(b);
-    fun((B) b); // Noncompliant
-    fun((A) b); // Compliant - exception to distinguish the method to call
+    fun((B) b);
+    fun((A) b);
     List<B> bees = new java.util.ArrayList<B>();
     List<A> aaas = (List) bees;
-    C c = new C((A) null); // Compliant - exception to distinguish the constructor to call
-    C c2 = new C((B) b); // Noncompliant
-    foo((List<List<A>>) (List<?>) foo2()); // compliant
+    C c = new C((A) null);
+    C c2 = new C((B) b);
+    foo((List<List<A>>) (List<?>) foo2());
     obj = (Unknown<String>) unknown;
-    String[] stringList = (String[]) list.toArray(new String[0]); // Compliant
+    String[] stringList = (String[]) list.toArray(new String[0]);
     return null;
   }
 
@@ -46,13 +46,13 @@ class Outer {
     int a = 1;
     int b = 2;
     double d = (double) a / (double) b;
-    int c = (int)a; // Noncompliant {{Remove this unnecessary cast to "int".}}
+    int c = (int)a;
     int e = (int) d;
     return null;
   }
 
   private static int charConversion(char c) {
-    return (char) ((c | 0x20) - 'a'); // Compliant
+    return (char) ((c | 0x20) - 'a');
   }
 
   void foo(List<List<A>> a) {}
@@ -60,8 +60,8 @@ class Outer {
   void castInArguments(List<String> p) {
     Collection<String> v1 = Collections.emptyList();
     List<String> v2 = Collections.emptyList();
-    castInArguments((List<String>) v1); // Compliant - cast needed
-    castInArguments((List<String>) v2); // Noncompliant
+    castInArguments((List<String>) v1);
+    castInArguments((List<String>) v2);
   }
 
   List<List<B>> foo3() {
@@ -79,16 +79,16 @@ class Outer {
   class C {
     C(A a) {}
     C(B a) throws Exception {
-      Object o = (Object) fun().newInstance(); // Noncompliant {{Remove this unnecessary cast to "Object".}}
+      Object o = (Object) fun().newInstance();
     }
     Class fun() { return null;}
     public <T> T[] toArray(T[] a) {
       Object[] elementData = new Object[0];
       // Make a new array of a's runtime type, but my contents:
-      return (T[]) Arrays.copyOf(elementData, 12, a.getClass()); // Compliant - The cast is mandatory!
+      return (T[]) Arrays.copyOf(elementData, 12, a.getClass());
     }
     String[] fun2(){
-      return (String[]) null; // Noncompliant {{Remove this unnecessary cast to "String[]".}}
+      return (String[]) null;
     }
     void fun3() {
       Object[] a = null;
@@ -102,7 +102,7 @@ abstract class MyClass {
   abstract <U extends MyClass> U foo();
 
   String qix2() {
-    return ((MyOtherClass) unknown()).bar(); // Compliant
+    return ((MyOtherClass) unknown()).bar();
   }
 }
 
@@ -139,21 +139,21 @@ class FP_S1905 {
   }
 
   void main2() {
-    foo((Supplier<String>) Overloaded::f); // Compliant, cast is mandatory
-    foo((Function<String, String>) Overloaded::f); // Compliant, cast is mandatory
+    foo((Supplier<String>) Overloaded::f);
+    foo((Function<String, String>) Overloaded::f);
 
-    foo((Supplier<String>) Overloaded::fff); // Compliant
-    bar((Supplier<String>) Overloaded::fff); // Compliant
-    bar((Supplier<String>) Overloaded::f); // Compliant
+    foo((Supplier<String>) Overloaded::fff);
+    bar((Supplier<String>) Overloaded::fff);
+    bar((Supplier<String>) Overloaded::f);
 
-    bar((Supplier<String>) NotOverloaded::notOverloded); // Compliant
-    foo((Supplier<String>) NotOverloaded::notOverloded); // Compliant
+    bar((Supplier<String>) NotOverloaded::notOverloded);
+    foo((Supplier<String>) NotOverloaded::notOverloded);
 
-    rawBar((Supplier<String>) Overloaded::fff); // Compliant, cast is redundant
+    rawBar((Supplier<String>) Overloaded::fff);
 
 
-    foo((Supplier<String>) String::new); // Compliant
-    foo((Function<String, String>) String::new); // Compliant
+    foo((Supplier<String>) String::new);
+    foo((Function<String, String>) String::new);
   }
 
   void foo(Supplier<String> supplier) {
@@ -163,7 +163,7 @@ class FP_S1905 {
   }
 
   void main222() {
-    foo((FFunction<String>) NotOverloaded::xxx); // Compliant
+    foo((FFunction<String>) NotOverloaded::xxx);
   }
 
   void foo222(FFunction<String, String> function) {

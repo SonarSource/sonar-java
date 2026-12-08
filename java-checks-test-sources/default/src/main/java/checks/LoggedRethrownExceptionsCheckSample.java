@@ -15,28 +15,28 @@ class LoggedRethrownExceptionsCheckSample {
     Logger logger = java.util.logging.Logger.getAnonymousLogger("");
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", e);
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", e);
       throw new MySQLException(contextInfo);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "MyError: " + e);
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
@@ -44,119 +44,119 @@ class LoggedRethrownExceptionsCheckSample {
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       e.getMessage();
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.logp(Level.ALL, "foo", "bar", e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.logrb(Level.ALL, "foo", "bar", "", e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.config(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.info(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.throwing("foo", "bar", e);
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.severe(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.warning(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       slf4jLogger.debug(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       slf4jLogger.error(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       slf4jLogger.info(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       slf4jLogger.trace(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       slf4jLogger.warn(e.getMessage());
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "MyError: " + e);
       handleException(e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", logger);
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       anotherMethod(Level.ALL, "", e);
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       if (flag) {
         logger.log(Level.ALL, "", e);
       }
@@ -165,65 +165,65 @@ class LoggedRethrownExceptionsCheckSample {
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       foo++;
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       throw new MySQLException(contextInfo, e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Noncompliant {{Either log this exception and handle it, or rethrow it with some contextual information.}}
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", e);
       throw e;
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Noncompliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "MyError: " + e);
       throw e;
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Noncompliant
+    } catch (SQLException e) {
       slf4jLogger.error(e.getMessage());
       throw e;
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Noncompliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", e);
       throw new SQLException("operation context", e);
     }
 
     try {
       doSomething();
-    } catch (SQLException e) { // Compliant
+    } catch (SQLException e) {
       logger.log(Level.ALL, "", e);
       throw new RuntimeException("operation failed", e);
     }
 
     Exception e1 = new Exception();
-    logger.log(Level.ALL, "", logger); // Compliant, not inside catch
+    logger.log(Level.ALL, "", logger);
     throw new MySQLException(contextInfo, e1);
   }
 

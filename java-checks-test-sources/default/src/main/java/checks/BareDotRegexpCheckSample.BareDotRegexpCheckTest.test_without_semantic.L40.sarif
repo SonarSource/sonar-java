@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 20,
+                  "endLine": 11,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 20,
+                  "endLine": 13,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 20,
+                  "endLine": 14,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 25,
+                  "endLine": 15,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 27,
+                  "endLine": 16,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 22,
+                  "endLine": 17,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 21,
+                  "endLine": 18,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 21,
+                  "endLine": 19,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 21,
+                  "endLine": 20,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9353",
+          "level": "warning",
+          "message": {
+            "text": "This regex \".\" matches any character, not a literal dot; escape it as \"\\\\.\" if a period was intended."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BareDotRegexpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 21,
+                  "endLine": 21,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

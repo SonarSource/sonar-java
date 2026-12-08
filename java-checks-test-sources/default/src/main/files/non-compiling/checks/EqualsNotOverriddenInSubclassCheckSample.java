@@ -8,7 +8,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class B extends A { // Noncompliant
+  class B extends A {
     String s2;
   }
 

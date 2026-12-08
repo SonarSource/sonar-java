@@ -5,77 +5,77 @@ import java.util.function.Function;
 
 public class TypeParametersShadowingCheckSample<T0> {
   class TypeParameterHidesAnotherType<T> {
-//                                    ^>
-    public class Inner<T> { // Noncompliant {{Rename "T" which hides a type parameter from the outer scope.}}
-//                     ^
+
+    public class Inner<T> {
+
       //...
     }
-    public class Inner2<T0> { // Noncompliant {{Rename "T0" which hides a type parameter from the outer scope.}}
-//                      ^^
-//                                              ^^@-8<
+    public class Inner2<T0> {
+
+
       //...
     }
-    private <T> T method() { // Noncompliant {{Rename "T" which hides a type parameter from the outer scope.}}
-//           ^
+    private <T> T method() {
+
       return null;
     }
   }
 
   class NoTypeParameterHiding<T> {
-    public class InnerS1<S> { // Compliant
+    public class InnerS1<S> {
       List<S> listOfS;
     }
-    public class InnerS2<S> { // Compliant
+    public class InnerS2<S> {
       List<S> listOfS;
     }
-    private <V> V method() { // Compliant
+    private <V> V method() {
       return null;
     }
   }
 
   class MultipleHiding<T, Q> {
-    public class Inner<T> { // Noncompliant {{Rename "T" which hides a type parameter from the outer scope.}}
-//                     ^
-      private <T> T method2() { // Noncompliant {{Rename "T" which hides a type parameter from the outer scope.}}
+    public class Inner<T> {
+
+      private <T> T method2() {
         return null;
       }
-      private <Q> T method() { // Noncompliant {{Rename "Q" which hides a type parameter from the outer scope.}}
-//             ^
-//                        ^@-7<
+      private <Q> T method() {
+
+
         return null;
       }
     }
-    private <T> T method2() { // Noncompliant
+    private <T> T method2() {
       return null;
     }
   }
 
   class TypeExtend<E extends Comparable<E>, Q> {
-//                 ^>
-    public class Inner<E extends Q> { // Noncompliant {{Rename "E" which hides a type parameter from the outer scope.}}
-//                     ^
+
+    public class Inner<E extends Q> {
+
     }
-    public class Inner2<P extends E> { // Compliant
+    public class Inner2<P extends E> {
     }
   }
 
   class DeeplyNestedIntoAnonymousClass<T> {
-    public class Inner<S> { // Compliant
-      private <Q> T method() { // Compliant
+    public class Inner<S> {
+      private <Q> T method() {
         new Function<Integer, Integer>() {
-          class InnerAnonymousHidingT<T> { // Noncompliant
-//                                    ^
-//                                     ^@-5<
+          class InnerAnonymousHidingT<T> {
+
+
             //...
           }
-          class InnerAnonymousHidingS<S> { // Noncompliant
-//                                    ^
-//                     ^@-9<
+          class InnerAnonymousHidingS<S> {
+
+
             //...
           }
-          class InnerAnonymousHidingQ<Q> { // Noncompliant
-//                                    ^
-//             ^@-13<
+          class InnerAnonymousHidingQ<Q> {
+
+
             //...
           }
           @Override
@@ -89,22 +89,22 @@ public class TypeParametersShadowingCheckSample<T0> {
   }
 
   // Static members are not subject to scoping problem, since they anyway don't have access to the outer scope
-  private static <T0> T0 methodBefore() { // Compliant, static member, T0 is not hiding anything
+  private static <T0> T0 methodBefore() {
     return null;
   }
-  public static class Inner<T0, P, Q> { // Compliant, static member, T0 is not hiding anything
-    private <Q> Q method2() { // Noncompliant
+  public static class Inner<T0, P, Q> {
+    private <Q> Q method2() {
       return null;
     }
     // Actually hiding the one from the static class
-    private <T0> Q method3() { // Noncompliant
+    private <T0> Q method3() {
       return null;
     }
-    private static <P> P method1() { // Compliant, static member, not hiding anything
+    private static <P> P method1() {
       new Function<Integer, Integer>() {
-        class InnerAnonymousHidingT<P> { // Noncompliant
-//                                  ^
-//                  ^@-3<
+        class InnerAnonymousHidingT<P> {
+
+
           //...
         }
         @Override
@@ -115,12 +115,12 @@ public class TypeParametersShadowingCheckSample<T0> {
       return null;
     }
   }
-  private static <T0> T0 methodAfter() { // Compliant, static member
+  private static <T0> T0 methodAfter() {
     return null;
   }
 
   public static class Inner2 {
-    // Compliant, not hiding anything
+
     private <T0> T0 method() {
       return null;
     }

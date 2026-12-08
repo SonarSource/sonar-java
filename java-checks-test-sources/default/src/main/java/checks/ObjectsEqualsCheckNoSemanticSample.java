@@ -9,128 +9,128 @@ class ObjectsEqualsCheckNoSemanticSample {
   Object other;
 
   void testBasicPatterns() {
-    if (a != null ? a.equals(b) : b == null) { // Noncompliant {{Replace this manual null check with "Objects.equals()".}}
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      //
-    }
-    if (a != null ? a.equals(b) : null == b) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      //
-    }
-    Object result = a != null ? a.equals(b) : b == null; // Noncompliant
-//                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    boolean flag = a != null ? a.equals(b) : b == null; // Noncompliant
-//                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (a != null ? a.equals(b) : b == null) {
 
-    if (Objects.equals(a, b)) { // Compliant
       //
     }
-    if (a.equals(b)) { // Compliant
+    if (a != null ? a.equals(b) : null == b) {
+
       //
     }
-    if (a == b) { // Compliant
+    Object result = a != null ? a.equals(b) : b == null;
+
+    boolean flag = a != null ? a.equals(b) : b == null;
+
+
+    if (Objects.equals(a, b)) {
+      //
+    }
+    if (a.equals(b)) {
+      //
+    }
+    if (a == b) {
       //
     }
   }
 
   void testReversedConditions() {
-    if (null == a ? b == null : a.equals(b)) { // Compliant
+    if (null == a ? b == null : a.equals(b)) {
       //
     }
   }
 
   void testWrongFalseBranch() {
-    if (a != null ? a.equals(b) : b != null) { // Compliant
+    if (a != null ? a.equals(b) : b != null) {
       //
     }
-    if (a != null ? a.equals(b) : true) { // Compliant
+    if (a != null ? a.equals(b) : true) {
       //
     }
   }
 
   void testDifferentVariables() {
-    if (a != null ? a.equals(b) : c == null) { // Compliant
+    if (a != null ? a.equals(b) : c == null) {
       //
     }
-    if (a != null ? a.equals(b) : a == null) { // Compliant
+    if (a != null ? a.equals(b) : a == null) {
       //
     }
   }
 
   void testWrongReceiver() {
-    if (a != null ? b.equals(a) : a == null) { // Compliant
+    if (a != null ? b.equals(a) : a == null) {
       //
     }
   }
 
   void testParenthesizedExpressions() {
-    if ((a != null) ? a.equals(b) : b == null) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if ((a != null) ? a.equals(b) : b == null) {
+
       //
     }
-    if (a != null ? (a.equals(b)) : (b == null)) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (a != null ? (a.equals(b)) : (b == null)) {
+
       //
     }
   }
 
   void testQualifiedIdentifiers() {
-    if (this.a != null ? this.a.equals(b) : b == null) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (this.a != null ? this.a.equals(b) : b == null) {
+
       //
     }
   }
 
   void testFieldAccess() {
     MyClass obj = new MyClass();
-    if (obj.field != null ? obj.field.equals(other) : other == null) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (obj.field != null ? obj.field.equals(other) : other == null) {
+
       //
     }
   }
 
   void testStaticFieldAccess() {
-    if (MyClass.staticField != null ? MyClass.staticField.equals(other) : other == null) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (MyClass.staticField != null ? MyClass.staticField.equals(other) : other == null) {
+
       //
     }
   }
 
   void testNestedTernary() {
-    if (a != null ? (b != null ? b.equals(c) : c == null) : c == null) { // Noncompliant
-//                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (a != null ? (b != null ? b.equals(c) : c == null) : c == null) {
+
       //
     }
   }
 
   void testNullOnLeftSide() {
-    if (null != a ? a.equals(b) : b == null) { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if (null != a ? a.equals(b) : b == null) {
+
       //
     }
   }
 
   void testNonEqualsMethod() {
     String s = "hello";
-    if (s != null ? s.contains("x") : b == null) { // Compliant - not equals method
+    if (s != null ? s.contains("x") : b == null) {
       //
     }
   }
 
   void testReceiverIsMethodInvocation() {
-    if (a != null ? getA().equals(b) : b == null) { // Compliant - receiver is a method call
+    if (a != null ? getA().equals(b) : b == null) {
       //
     }
   }
 
   void testFalseBranchEqualToNonNull() {
-    if (a != null ? a.equals(b) : b == c) { // Compliant - false branch compares two non-null values
+    if (a != null ? a.equals(b) : b == c) {
       //
     }
   }
 
   void testImplicitThisEquals() {
-    if (this != null ? equals(b) : b == null) { // Compliant - implicit this
+    if (this != null ? equals(b) : b == null) {
       //
     }
   }

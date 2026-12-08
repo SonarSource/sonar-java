@@ -3,11 +3,11 @@ package checks;
 public class RestrictedIdentifiersUsageCheckSample {
 
   void noncompliant() {
-    var var = "var"; // Noncompliant
+    var var = "var";
     var = "what is this?";
   }
 
-  int yield(int i) { // Noncompliant
+  int yield(int i) {
     return switch (i) {
       case 1: yield(0); // This is a yield from switch expression, not a recursive call.
       case 3: yield(0); // This is a yield from switch expression, not a recursive call.

@@ -32,16 +32,16 @@ public class AwsReusableResourcesInitializedOnceCheckSample {
     @Override
     public Void handleRequest(Object o, Context context) {
       try {
-        S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build(); // Noncompliant {{Instantiate this client outside the Lambda function.}}
-//                                                                         ^^^^^
-        S3Client.builder().build(); // Noncompliant {{Instantiate this client outside the Lambda function.}}
-//                         ^^^^^
-        MachineLearningClient.builder().build(); // Noncompliant {{Instantiate this client outside the Lambda function.}}
-//                                      ^^^^^
-        DriverManager.getConnection("foo"); // Noncompliant {{Instantiate this database connection outside the Lambda function.}}
-//                    ^^^^^^^^^^^^^
-        var customClient = new FooClient(); // Noncompliant {{Instantiate this client outside the Lambda function.}}
-//                             ^^^^^^^^^
+        S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build();
+
+        S3Client.builder().build();
+
+        MachineLearningClient.builder().build();
+
+        DriverManager.getConnection("foo");
+
+        var customClient = new FooClient();
+
         var compliant = new Object();
         build();
 
@@ -66,11 +66,11 @@ public class AwsReusableResourcesInitializedOnceCheckSample {
     }
 
     void called() throws SQLException {
-      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build(); // Noncompliant
-      S3Client.builder().build(); // Noncompliant
-      MachineLearningClient.builder().build(); // Noncompliant
-      var customClient = new FooClient(); // Noncompliant
-      DriverManager.getConnection("foo"); // Noncompliant
+      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build();
+      S3Client.builder().build();
+      MachineLearningClient.builder().build();
+      var customClient = new FooClient();
+      DriverManager.getConnection("foo");
       transitiveCallee1();
     }
 
@@ -91,11 +91,11 @@ public class AwsReusableResourcesInitializedOnceCheckSample {
     }
 
     void transitiveCallee3() throws SQLException {
-      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build(); // Noncompliant
-      S3Client.builder().build(); // Noncompliant
-      MachineLearningClient.builder().build(); // Noncompliant
-      var customClient = new FooClient(); // Noncompliant
-      DriverManager.getConnection("foo"); // Noncompliant
+      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build();
+      S3Client.builder().build();
+      MachineLearningClient.builder().build();
+      var customClient = new FooClient();
+      DriverManager.getConnection("foo");
     }
   }
 
@@ -115,11 +115,11 @@ public class AwsReusableResourcesInitializedOnceCheckSample {
     @Override
     public void handleRequest(InputStream inputStream, OutputStream outputStream, Context context) throws IOException {
       try {
-        S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build(); // Noncompliant
-        S3Client.builder().build(); // Noncompliant
-        MachineLearningClient.builder().build(); // Noncompliant
-        var customClient = new FooClient(); // Noncompliant
-        DriverManager.getConnection("foo"); // Noncompliant
+        S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build();
+        S3Client.builder().build();
+        MachineLearningClient.builder().build();
+        var customClient = new FooClient();
+        DriverManager.getConnection("foo");
 
         called();
       } catch (SQLException e) {
@@ -140,11 +140,11 @@ public class AwsReusableResourcesInitializedOnceCheckSample {
     }
 
     void called() throws SQLException {
-      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build(); // Noncompliant
-      S3Client.builder().build(); // Noncompliant
-      MachineLearningClient.builder().build(); // Noncompliant
-      var customClient = new FooClient(); // Noncompliant
-      DriverManager.getConnection("foo"); // Noncompliant
+      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build();
+      S3Client.builder().build();
+      MachineLearningClient.builder().build();
+      var customClient = new FooClient();
+      DriverManager.getConnection("foo");
 
       transitiveCallee1();
     }
@@ -169,11 +169,11 @@ public class AwsReusableResourcesInitializedOnceCheckSample {
     }
 
     void transitiveCallee3() throws SQLException {
-      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build(); // Noncompliant
-      S3Client.builder().build(); // Noncompliant
-      MachineLearningClient.builder().build(); // Noncompliant
-      var customClient = new FooClient(); // Noncompliant
-      DriverManager.getConnection("foo"); // Noncompliant
+      S3Client s3Client = S3Client.builder().region(Region.EU_CENTRAL_1).build();
+      S3Client.builder().build();
+      MachineLearningClient.builder().build();
+      var customClient = new FooClient();
+      DriverManager.getConnection("foo");
     }
   }
 

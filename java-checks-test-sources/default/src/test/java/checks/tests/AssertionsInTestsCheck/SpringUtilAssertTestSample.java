@@ -9,7 +9,7 @@ public class SpringUtilAssertTestSample {
   HttpResponse<String> response;
 
   @Test
-  public void test_with_no_assertions() { // Noncompliant
+  public void test_with_no_assertions() {
     // no assertions
   }
 

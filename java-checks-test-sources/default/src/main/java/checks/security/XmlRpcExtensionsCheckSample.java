@@ -11,36 +11,36 @@ class XmlRpcExtensionsCheckSample {
 
   void serverConfigNoncompliant() {
     XmlRpcServerConfigImpl config = new XmlRpcServerConfigImpl();
-    config.setEnabledForExtensions(true); // Noncompliant {{Disable extensions on this Apache XML RPC configuration.}}
+    config.setEnabledForExtensions(true);
   }
 
   void clientConfigNoncompliant() {
     XmlRpcClientConfigImpl config = new XmlRpcClientConfigImpl();
-    config.setEnabledForExtensions(true); // Noncompliant
+    config.setEnabledForExtensions(true);
   }
 
   void serverConfigWithOtherSettings() {
     XmlRpcServerConfigImpl config = new XmlRpcServerConfigImpl();
     config.setBasicEncoding("UTF-8");
-    config.setEnabledForExtensions(true); // Noncompliant
+    config.setEnabledForExtensions(true);
   }
 
   void constantTrue() {
     XmlRpcServerConfigImpl config = new XmlRpcServerConfigImpl();
-    config.setEnabledForExtensions(EXTENSIONS_ENABLED); // Noncompliant
+    config.setEnabledForExtensions(EXTENSIONS_ENABLED);
   }
 
   void unknownVariable(boolean enable) {
     XmlRpcServerConfigImpl config = new XmlRpcServerConfigImpl();
-    config.setEnabledForExtensions(enable); // Compliant - unknown value, not provably true
+    config.setEnabledForExtensions(enable);
   }
 
   void parentType() {
     XmlRpcConfigImpl config = new XmlRpcServerConfigImpl();
-    config.setEnabledForExtensions(true); // Noncompliant
+    config.setEnabledForExtensions(true);
   }
 
-  // Compliant examples
+
 
   void serverConfigDefault() {
     XmlRpcServerConfigImpl config = new XmlRpcServerConfigImpl();

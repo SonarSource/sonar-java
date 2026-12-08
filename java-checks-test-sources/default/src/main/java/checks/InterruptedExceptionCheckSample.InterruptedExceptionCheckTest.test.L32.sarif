@@ -1,0 +1,785 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"CustomizedInterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 251,
+                  "startColumn": 14,
+                  "endLine": 251,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"CustomizedInterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 14,
+                  "endLine": 278,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 122,
+                  "startColumn": 14,
+                  "endLine": 122,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 14,
+                  "endLine": 151,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 7,
+                  "endLine": 149,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 160,
+                  "startColumn": 14,
+                  "endLine": 160,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 157,
+                  "startColumn": 7,
+                  "endLine": 157,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 167,
+                  "startColumn": 14,
+                  "endLine": 167,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 166,
+                  "startColumn": 7,
+                  "endLine": 166,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 209,
+                  "startColumn": 14,
+                  "endLine": 209,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 208,
+                  "startColumn": 7,
+                  "endLine": 208,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 14,
+                  "endLine": 231,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 13,
+                  "endLine": 27,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 304,
+                  "startColumn": 14,
+                  "endLine": 304,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 320,
+                  "startColumn": 14,
+                  "endLine": 320,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 334,
+                  "startColumn": 14,
+                  "endLine": 334,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 349,
+                  "startColumn": 14,
+                  "endLine": 349,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 364,
+                  "startColumn": 14,
+                  "endLine": 364,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 380,
+                  "startColumn": 14,
+                  "endLine": 380,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 379,
+                  "startColumn": 7,
+                  "endLine": 379,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 386,
+                  "startColumn": 14,
+                  "endLine": 386,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 385,
+                  "startColumn": 7,
+                  "endLine": 385,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 391,
+                  "startColumn": 14,
+                  "endLine": 391,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 390,
+                  "startColumn": 7,
+                  "endLine": 390,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 399,
+                  "startColumn": 16,
+                  "endLine": 399,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 13,
+                  "endLine": 41,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 419,
+                  "startColumn": 14,
+                  "endLine": 419,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 417,
+                  "startColumn": 9,
+                  "endLine": 417,
+                  "endColumn": 42
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 428,
+                  "startColumn": 14,
+                  "endLine": 428,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 436,
+                  "startColumn": 14,
+                  "endLine": 436,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 433,
+                  "startColumn": 9,
+                  "endLine": 433,
+                  "endColumn": 35
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 448,
+                  "startColumn": 14,
+                  "endLine": 448,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 443,
+                  "startColumn": 41,
+                  "endLine": 443,
+                  "endColumn": 83
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 455,
+                  "startColumn": 14,
+                  "endLine": 455,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 454,
+                  "startColumn": 13,
+                  "endLine": 454,
+                  "endColumn": 58
+                }
+              },
+              "message": {
+                "text": "Statement throwing InterruptedException."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 14,
+                  "endLine": 52,
+                  "endColumn": 58
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2142",
+          "level": "warning",
+          "message": {
+            "text": "Either re-interrupt this method or rethrow the \"InterruptedException\" that can be caught here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "InterruptedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 14,
+                  "endLine": 71,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

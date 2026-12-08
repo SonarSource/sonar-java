@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"Exception\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 7,
+                  "endLine": 137,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"Exception\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 7,
+                  "endLine": 93,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"IllegalArgumentException\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 7,
+                  "endLine": 134,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"IllegalArgumentException\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 7,
+                  "endLine": 90,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"IllegalStateException\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 5,
+                  "endLine": 104,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"IllegalStateException\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 148,
+                  "startColumn": 5,
+                  "endLine": 148,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"ServletException\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 7,
+                  "endLine": 115,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the \"ServletException\" thrown here in a \"try/catch\" block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 7,
+                  "endLine": 159,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the exception thrown by this method call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 5,
+                  "endLine": 37,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the exception thrown by this method call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 5,
+                  "endLine": 41,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the exception thrown by this method call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 5,
+                  "endLine": 45,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the exception thrown by this method call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 5,
+                  "endLine": 49,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"getByName\": UnknownHostException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 36,
+                  "endLine": 129,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"getByName\": UnknownHostException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 36,
+                  "endLine": 85,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"throwIOException\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 11,
+                  "endLine": 189,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"throwIOException\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 229,
+                  "startColumn": 7,
+                  "endLine": 229,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"throwIOException\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 234,
+                  "startColumn": 7,
+                  "endLine": 234,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"throwIOException\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 245,
+                  "startColumn": 9,
+                  "endLine": 245,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"throwIOException\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 268,
+                  "startColumn": 9,
+                  "endLine": 268,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"throwIOException\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 335,
+                  "startColumn": 7,
+                  "endLine": 335,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exception that could be thrown by \"write\": IOException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 281,
+                  "startColumn": 18,
+                  "endLine": 281,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exceptions that could be thrown by \"foo\": IOException, ServletException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 7,
+                  "endLine": 112,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1989",
+          "level": "warning",
+          "message": {
+            "text": "Handle the following exceptions that could be thrown by \"foo\": IOException, ServletException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ServletMethodsExceptionsThrownCheckSample.java"
+                },
+                "region": {
+                  "startLine": 156,
+                  "startColumn": 7,
+                  "endLine": 156,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

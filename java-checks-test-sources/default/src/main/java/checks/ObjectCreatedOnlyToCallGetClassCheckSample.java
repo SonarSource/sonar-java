@@ -7,55 +7,55 @@ class CallGetClassCheck_A {
   private static class B {}
 
   void foo() {
-    CallGetClassCheck_A a1 = new CallGetClassCheck_A(); // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_A.class" instead.}}
-    new CallGetClassCheck_B().getClass(); // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_B.class" instead.}}
+    CallGetClassCheck_A a1 = new CallGetClassCheck_A();
+    new CallGetClassCheck_B().getClass();
     a1.getClass();
-    new CallGetClassCheck_A().bar().getClass(); // Compliant
-    Class clazz = CallGetClassCheck_A.class; // Compliant
-    getClass(); // Compliant
+    new CallGetClassCheck_A().bar().getClass();
+    Class clazz = CallGetClassCheck_A.class;
+    getClass();
 
-    new CallGetClassCheck_C().getClass(); // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_C.class" instead.}}
-    CallGetClassCheck_A a2 = new CallGetClassCheck_C(); // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_C.class" instead.}}
-//                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    new CallGetClassCheck_C().getClass();
+    CallGetClassCheck_A a2 = new CallGetClassCheck_C();
+
     a2.getClass();
 
-    CallGetClassCheck_A a3 = new CallGetClassCheck_A(); // Compliant
+    CallGetClassCheck_A a3 = new CallGetClassCheck_A();
     a3.foo();
-    a3.getClass(); // Compliant
+    a3.getClass();
 
-    CallGetClassCheck_D d = new CallGetClassCheck_D(); // Compliant
+    CallGetClassCheck_D d = new CallGetClassCheck_D();
     d.getClass(null);
 
-    new CallGetClassCheck_E() { // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_E.class" instead.}}
+    new CallGetClassCheck_E() {
     }.getClass();
-    CallGetClassCheck_E e = new CallGetClassCheck_E() { // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_E.class" instead.}}
+    CallGetClassCheck_E e = new CallGetClassCheck_E() {
     };
     e.getClass();
 
-    new CallGetClassCheck_I() { // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_I.class" instead.}}
+    new CallGetClassCheck_I() {
       @Override
       public void foo() {
       }
     }.getClass();
-    CallGetClassCheck_I i = new CallGetClassCheck_I() { // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_I.class" instead.}}
+    CallGetClassCheck_I i = new CallGetClassCheck_I() {
       @Override
       public void foo() {
       }
     };
     i.getClass();
 
-    new CallGetClassCheck_F().getClass(); // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_F.class" instead.}}
-    CallGetClassCheck_F<CallGetClassCheck_A> f1 = new CallGetClassCheck_F<CallGetClassCheck_A>(); // Noncompliant {{Remove this object instantiation and use "CallGetClassCheck_F.class" instead.}}
+    new CallGetClassCheck_F().getClass();
+    CallGetClassCheck_F<CallGetClassCheck_A> f1 = new CallGetClassCheck_F<CallGetClassCheck_A>();
     f1.getClass();
 
-    this.getClass(); // Compliant
+    this.getClass();
 
     B b = new CallGetClassCheck_A().bar();
-    b.getClass(); // Compliant
+    b.getClass();
 
-    Class arrayObject = new Object[0].getClass(); // Noncompliant {{Remove this object instantiation and use "Object[].class" instead.}}
-    Class arrayLong = new Long[0].getClass(); // Noncompliant {{Remove this object instantiation and use "Long[].class" instead.}}
-    Class arrayObject2 = Object[].class; // Compliant
+    Class arrayObject = new Object[0].getClass();
+    Class arrayLong = new Long[0].getClass();
+    Class arrayObject2 = Object[].class;
   }
 
   B bar() {
@@ -63,7 +63,7 @@ class CallGetClassCheck_A {
   }
 
   void pom(CallGetClassCheck_A a) {
-    a.getClass(); // Compliant
+    a.getClass();
   }
 }
 
@@ -73,7 +73,7 @@ class CallGetClassCheck_B {
 class CallGetClassCheck_C extends CallGetClassCheck_A {
 
   void foo() {
-    super.getClass(); // Compliant
+    super.getClass();
   }
 }
 

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S4423",
+          "level": "warning",
+          "message": {
+            "text": "Change this code to use a stronger protocol."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 53,
+                  "endLine": 18,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 80,
+                  "endLine": 18,
+                  "endColumn": 89
+                }
+              },
+              "message": {
+                "text": "Other weak protocol."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 7,
+                  "endLine": 22,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Other weak protocol."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4423",
+          "level": "warning",
+          "message": {
+            "text": "Change this code to use a stronger protocol."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 53,
+                  "endLine": 24,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 80,
+                  "endLine": 24,
+                  "endColumn": 89
+                }
+              },
+              "message": {
+                "text": "Other weak protocol."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4423",
+          "level": "warning",
+          "message": {
+            "text": "Change this code to use a stronger protocol."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 53,
+                  "endLine": 26,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WeakSSLContextCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 80,
+                  "endLine": 26,
+                  "endColumn": 88
+                }
+              },
+              "message": {
+                "text": "Other weak protocol."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,34 +5,34 @@ class SwitchDefaultLastCaseCheckSample {
   void foo() {
     switch (0) {
       case 0:
-      default: // Noncompliant {{Move this default to the end of the switch.}}
-//    ^^^^^^^^
+      default:
+
         break;
       case 1:
-        break;
-    }
-
-    switch (0) {
-      case 0: // Compliant
-        break;
-    }
-
-    switch (0) {
-      default: // Compliant
         break;
     }
 
     switch (0) {
       case 0:
         break;
-      default: // Noncompliant
+    }
+
+    switch (0) {
+      default:
+        break;
+    }
+
+    switch (0) {
+      case 0:
+        break;
+      default:
         break;
       case 1:
         break;
     }
 
     switch (0) {
-      default: // Compliant
+      default:
       case 0:
         break;
       case 1:
@@ -40,7 +40,7 @@ class SwitchDefaultLastCaseCheckSample {
     }
 
     switch (0) {
-      default: // Noncompliant
+      default:
         break;
       case 0:
         break;
@@ -54,7 +54,7 @@ class SwitchDefaultLastCaseCheckSample {
       case 1:
         break;
       case 2:
-      default:  // Compliant default does not affect the normal execution of the switch, as it requires to match 3
+      default:
       case 3:
         break;
     }

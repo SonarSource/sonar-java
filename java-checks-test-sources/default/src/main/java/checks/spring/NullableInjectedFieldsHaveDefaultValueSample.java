@@ -7,90 +7,90 @@ import org.springframework.lang.NonNull;
 
 public class NullableInjectedFieldsHaveDefaultValueSample {
   @Nullable
-  @Value("${my.property}") // Noncompliant  {{Provide a default null value for this field.}} [[sc=3;ec=27;secondary=-1]]
+  @Value("${my.property}")
   private String myProperty;
 
-  @Value("${my.property}") // Noncompliant  {{Provide a default null value for this field.}} [[sc=3;ec=27;secondary=+1]]
+  @Value("${my.property}")
   @Nullable
   private String myPropertyWithReversedAnnotations;
 
   @Nullable
-  @Value(value = "${my.property}") // Noncompliant [[sc=3;ec=35]]
+  @Value(value = "${my.property}")
   private String myOtherProperty;
 
   @Nullable
-  @Value("${my.property}") // Noncompliant [[sc=3;ec=27;quickfixes=literalfix]]
+  @Value("${my.property}")
   private String myPropertyToFix;
   // fix@literalfix {{Set null as default value}}
-  // edit@literalfix [[sc=10;ec=26]] {{"${my.property:#{null}}"}}
+
 
   @Nullable
-  @Value(value = "${my.property}") // Noncompliant [[sc=3;ec=35;quickfixes=argumentfix]]
+  @Value(value = "${my.property}")
   private String myPropertyToFixOnNamedArgument;
   // fix@argumentfix {{Set null as default value}}
-  // edit@argumentfix [[sc=18;ec=34]] {{"${my.property:#{null}}"}}
 
-  public void foo(@Nullable @Value("${my.property}") String argument) { // Noncompliant  {{Provide a default null value for this parameter.}} [[sc=29;ec=53;secondary=+0]]
+
+  public void foo(@Nullable @Value("${my.property}") String argument) {
     /* Do something */
   }
 
-  public void bar(@Value(value = "${my.property}") @Nullable String argument) { // Noncompliant  {{Provide a default null value for this parameter.}} [[sc=19;ec=51;secondary=+0]]
+  public void bar(@Value(value = "${my.property}") @Nullable String argument) {
     /* Do something */
   }
 
   private static final String NON_COMPLIANT_IN_A_CONSTANT = "${non.compliant.constant}";
   //fix@fixStaticConstant {{Set null as default value}}
-  //edit@fixStaticConstant [[sl=-4;el=-4;sc=61;ec=88]] {{"${non.compliant.constant:#{null}}"}}
+
   @Nullable
-  @Value(value = NON_COMPLIANT_IN_A_CONSTANT) // Noncompliant [[sc=3;ec=46;secondary=-1;quickfixes=fixStaticConstant,localFixOnStaticConstant]]
+  @Value(value = NON_COMPLIANT_IN_A_CONSTANT)
   //fix@localFixOnStaticConstant {{Set null as default value locally}}
-  //edit@localFixOnStaticConstant [[sc=18;ec=45]] {{"${non.compliant.constant:#{null}}"}}
+
   private String myNoncompliantIndirectProperty;
 
   private final String finalButNotStatic = "${non.compliant.constant}";
   //fix@fixConstant {{Set null as default value}}
-  //edit@fixConstant [[sl=-4;el=-4;sc=44;ec=71]] {{"${non.compliant.constant:#{null}}"}}
+
   @Nullable
-  @Value(finalButNotStatic) // Noncompliant [[sc=3;ec=28;secondary=-1;quickfixes=fixConstant,localFixOnConstant]]
+  @Value(finalButNotStatic)
   // fix@localFixOnConstant {{Set null as default value locally}}
-  //edit@localFixOnConstant [[sc=10;ec=27]] {{"${non.compliant.constant:#{null}}"}}
+
   private String myOtherNoncompliantIndirectProperty;
 
   @Nullable
-  @Value(Constants.NON_COMPLIANT_PROPERTY_EXPRESSION_WITHOUT_NULLABLE_DEFAULT) // Noncompliant [[sc=3;ec=79;quickfixes=fixEternal]]
+  @Value(Constants.NON_COMPLIANT_PROPERTY_EXPRESSION_WITHOUT_NULLABLE_DEFAULT)
   // fix@fixEternal {{Set null as default value locally}}
-  // edit@fixEternal [[sc=10;ec=78]] {{"${myPropertyWithoutDefault:#{null}}"}}
+
   private String resolvableButForeignConstant;
 
   private static final String DEFINED_IN_A_CONSTANT = "${my.constant:#{null}}";
   @Nullable
-  @Value(value = DEFINED_IN_A_CONSTANT) // Compliant
+  @Value(value = DEFINED_IN_A_CONSTANT)
   private String myCompliantIndirectProperty;
 
   private String myNonCompliantAttribute;
 
-  @Value("${my.property}") // Noncompliant [[sc=3;ec=27;secondary=+1]]
+  @Value("${my.property}")
   public void setMyNonCompliantAttribute(@Nullable String myNonCompliantAttribute) {
     this.myNonCompliantAttribute = myNonCompliantAttribute;
   }
 
   @Nullable
-  @Value(value = DEFINED_IN_A_CONSTANT) // Compliant
+  @Value(value = DEFINED_IN_A_CONSTANT)
   private String myOtherCompliantIndirectProperty;
 
   @Nullable
-  @Value("myProperty") // Compliant for S6816, even if wrong by other rules
+  @Value("myProperty")
   private String myPropertyNotUsingSpEL;
 
   @Nullable
-  @Value("${myProperty") // Compliant for S6816, even if wrong by other rules
+  @Value("${myProperty")
   private String myPropertyWithBrokenSpEL;
 
   @Nullable
-  @Value("${my.property:#{null}}") // Compliant, a default value is provided
+  @Value("${my.property:#{null}}")
   private String myCompliantProperty;
 
-  @Value(value = "${my.property}") // Compliant, the field is not nullable
+  @Value(value = "${my.property}")
   private String myNonNullProperty;
 
   @Value("#{null}")
@@ -100,7 +100,7 @@ public class NullableInjectedFieldsHaveDefaultValueSample {
 
   private String myCompliantAttribute;
 
-  @Value("${my.property:#{null}}") // Compliant
+  @Value("${my.property:#{null}}")
   public void setMyCompliantAttribute(@Nullable String myCompliantAttribute) {
     this.myCompliantAttribute = myCompliantAttribute;
   }
@@ -110,25 +110,25 @@ public class NullableInjectedFieldsHaveDefaultValueSample {
     return useless;
   }
 
-  @Value("${my.property}") // Compliant not a setter
+  @Value("${my.property}")
   private String setNothingWithTwoParameters(@Nullable String a, String b) {
     a = b;
     return a;
   }
 
   @org.jspecify.annotations.Nullable
-  @Value("${my.property_jspecify}") // Noncompliant  {{Provide a default null value for this field.}} [[sc=3;ec=27;secondary=-1]]
+  @Value("${my.property_jspecify}")
   private String myProperty_jspecify;
 
   @Value("${notNull}")
   @NonNull
-  private String notNull; // Compliant, fields marked as non-null should be ignored
+  private String notNull;
 
-  private String nonNullArgument1(@Value("${x}") @org.jspecify.annotations.NonNull String x) { // Compliant, parameters marked as non-null should be ignored
+  private String nonNullArgument1(@Value("${x}") @org.jspecify.annotations.NonNull String x) {
     return x;
   }
 
-  private String nonNullArgument2(@Value("${x}") @NonNull String x) { // Compliant, parameters marked as non-null should be ignored
+  private String nonNullArgument2(@Value("${x}") @NonNull String x) {
     return x;
   }
 }

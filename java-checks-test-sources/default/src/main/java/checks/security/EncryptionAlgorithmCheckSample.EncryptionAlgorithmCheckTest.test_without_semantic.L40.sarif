@@ -1,0 +1,677 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 26,
+                  "endLine": 115,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 26,
+                  "endLine": 33,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 26,
+                  "endLine": 34,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 26,
+                  "endLine": 35,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 26,
+                  "endLine": 36,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 26,
+                  "endLine": 38,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 26,
+                  "endLine": 39,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 26,
+                  "endLine": 71,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 49,
+                  "endLine": 69,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "Default transformation"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 26,
+                  "endLine": 88,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure cipher mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 26,
+                  "endLine": 94,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 58,
+                  "endLine": 92,
+                  "endColumn": 80
+                }
+              },
+              "message": {
+                "text": "Default transformation"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 26,
+                  "endLine": 114,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 26,
+                  "endLine": 26,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 3,
+                  "endLine": 11,
+                  "endColumn": 57
+                }
+              },
+              "message": {
+                "text": "Transformation definition"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 26,
+                  "endLine": 30,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 26,
+                  "endLine": 55,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 26,
+                  "endLine": 56,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 26,
+                  "endLine": 57,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 26,
+                  "endLine": 68,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 26,
+                  "endLine": 75,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 7,
+                  "endLine": 73,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "Transformation definition"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 26,
+                  "endLine": 80,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 7,
+                  "endLine": 78,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": "Transformation definition"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use a secure padding scheme."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 26,
+                  "endLine": 87,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use another cipher mode or disable padding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 26,
+                  "endLine": 44,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use another cipher mode or disable padding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 26,
+                  "endLine": 45,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use another cipher mode or disable padding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 26,
+                  "endLine": 46,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use another cipher mode or disable padding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 26,
+                  "endLine": 47,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use another cipher mode or disable padding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 26,
+                  "endLine": 48,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5542",
+          "level": "warning",
+          "message": {
+            "text": "Use another cipher mode or disable padding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EncryptionAlgorithmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 26,
+                  "endLine": 49,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

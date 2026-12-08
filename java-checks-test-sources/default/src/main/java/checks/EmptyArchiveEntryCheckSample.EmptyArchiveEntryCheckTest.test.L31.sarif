@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9342",
+          "level": "warning",
+          "message": {
+            "text": "Write content to this archive entry; it is empty."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 10,
+                  "endLine": 159,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 157,
+                  "startColumn": 10,
+                  "endLine": 157,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Entry opened here"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9342",
+          "level": "warning",
+          "message": {
+            "text": "Write content to this archive entry; it is empty."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 9,
+                  "endLine": 20,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 9,
+                  "endLine": 18,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Entry opened here"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9342",
+          "level": "warning",
+          "message": {
+            "text": "Write content to this archive entry; it is empty."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 9,
+                  "endLine": 33,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 9,
+                  "endLine": 31,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Entry opened here"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9342",
+          "level": "warning",
+          "message": {
+            "text": "Write content to this archive entry; it is empty."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 11,
+                  "endLine": 43,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 11,
+                  "endLine": 41,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Entry opened here"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9342",
+          "level": "warning",
+          "message": {
+            "text": "Write content to this archive entry; it is empty."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 9,
+                  "endLine": 53,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 9,
+                  "endLine": 51,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Entry opened here"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9342",
+          "level": "warning",
+          "message": {
+            "text": "Write content to this archive entry; it is empty."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 9,
+                  "endLine": 62,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EmptyArchiveEntryCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 9,
+                  "endLine": 60,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Entry opened here"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

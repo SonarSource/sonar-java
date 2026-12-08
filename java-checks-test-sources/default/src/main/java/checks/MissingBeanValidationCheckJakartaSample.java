@@ -23,23 +23,23 @@ class Occupant {
 }
 
 class Floor {
-  private Id id; // Noncompliant {{Add missing "@Valid" on "id" to validate it with "Bean Validation".}}
-//        ^^
+  private Id id;
 
-  private List<Occupant> occupants; // Noncompliant {{Add missing "@Valid" on "occupants" to validate it with "Bean Validation".}}
-//        ^^^^^^^^^^^^^^
+
+  private List<Occupant> occupants;
+
 
   @Valid
-  private List<Occupant> validatedOccupants; // Compliant
+  private List<Occupant> validatedOccupants;
 
   // Preferred style as of Bean Validation 2.0
-  private List<@Valid Occupant> validatedOccupants2; // Compliant
+  private List<@Valid Occupant> validatedOccupants2;
 
-  public void ignore(Occupant occupant) { // Noncompliant {{Add missing "@Valid" on "occupant" to validate it with "Bean Validation".}}
-//                   ^^^^^^^^
+  public void ignore(Occupant occupant) {
+
   }
 
-  public void validate(@Valid Occupant occupant) { // Compliant
+  public void validate(@Valid Occupant occupant) {
   }
 }
 

@@ -14,9 +14,9 @@ import javax.annotation.Nullable;
 abstract class PrimitivesMarkedNullableCheckSample {
 
   @CheckForNull
-//^^^^^^^^^^^^^>
-  abstract int getInt0(); // Noncompliant {{"@CheckForNull" annotation should not be used on primitive types}}
-//         ^^^
+
+  abstract int getInt0();
+
 
   abstract int getInt1();
 
@@ -24,32 +24,32 @@ abstract class PrimitivesMarkedNullableCheckSample {
   abstract int getInt2();
 
   @Nullable
-  protected abstract boolean isBool(); // Noncompliant {{"@Nullable" annotation should not be used on primitive types}} [[quickfixes=qf1]]
-//                   ^^^^^^^
+  protected abstract boolean isBool();
+
   // fix@qf1 {{Remove "@Nullable"}}
-  // edit@qf1 [[sl=-1;el=+0;sc=3;ec=3]] {{}}
+
 
   @javax.annotation.CheckForNull
-  public double getDouble0() { return 0.0; } // Noncompliant {{"@CheckForNull" annotation should not be used on primitive types}} [[quickfixes=qf2]]
-//       ^^^^^^
+  public double getDouble0() { return 0.0; }
+
   // fix@qf2 {{Remove "@CheckForNull"}}
-  // edit@qf2 [[sl=-1;el=+0;sc=3;ec=3]] {{}}
+
 
   @javax.annotation.Nullable
-  public double getDouble1() { return 0.0; } // Noncompliant {{"@Nullable" annotation should not be used on primitive types}}
+  public double getDouble1() { return 0.0; }
 
   @org.jspecify.annotations.Nullable
-  public double getDouble1_jspecify() { return 0.0; } // Noncompliant
+  public double getDouble1_jspecify() { return 0.0; }
 
-  public @org.jspecify.annotations.Nullable double getDouble2_jspecify() { return 0.0; } // Noncompliant
+  public @org.jspecify.annotations.Nullable double getDouble2_jspecify() { return 0.0; }
 
   public double getDouble2() { return 0.0; }
 
   @MyCheckForNull
-  public double getDouble2_1() { return 0.0; } // Compliant, Nullable meta annotation are not taken into account
+  public double getDouble2_1() { return 0.0; }
 
   @Nonnull
-  public double getDouble2_2() { return 0.0; } // Compliant, Nonnull is useless, but is accepted as it can be added for consistency
+  public double getDouble2_2() { return 0.0; }
 
   @javax.annotation.Nullable
   public Double getDouble3() { return 0.0; }
@@ -65,10 +65,10 @@ abstract class PrimitivesMarkedNullableCheckSample {
 
   public Object getObj2() { return null; }
 
-  protected abstract @Nullable boolean isBool2(); // Noncompliant {{"@Nullable" annotation should not be used on primitive types}} [[quickfixes=qf3]]
-//                             ^^^^^^^
+  protected abstract @Nullable boolean isBool2();
+
   // fix@qf3 {{Remove "@Nullable"}}
-  // edit@qf3 [[sc=22;ec=32]] {{}}
+
 
   @CheckForNull
   Object containsAnonymousClass() {
@@ -83,6 +83,6 @@ abstract class PrimitivesMarkedNullableCheckSample {
 
 abstract class PrimitivesMarkedNullableCheckSampleChild extends PrimitivesMarkedNullableCheckSampleParent {
 
-  abstract int getInt0(); // Compliant, not directly marked as CheckForNull, an issue will be on the parent if needed.
+  abstract int getInt0();
 
 }

@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1142",
+          "level": "warning",
+          "message": {
+            "text": "This method has 4 returns, which is more than the 3 allowed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 11,
+                  "endLine": 11,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 16,
+                  "endLine": 13,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 16,
+                  "endLine": 15,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 16,
+                  "endLine": 17,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 5,
+                  "endLine": 19,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1142",
+          "level": "warning",
+          "message": {
+            "text": "This method has 4 returns, which is more than the 3 allowed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 8,
+                  "endLine": 23,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 16,
+                  "endLine": 24,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 16,
+                  "endLine": 25,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 16,
+                  "endLine": 49,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 5,
+                  "endLine": 50,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1142",
+          "level": "warning",
+          "message": {
+            "text": "This method has 4 returns, which is more than the 3 allowed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 18,
+                  "endLine": 71,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 7,
+                  "endLine": 73,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 7,
+                  "endLine": 76,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 7,
+                  "endLine": 79,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 5,
+                  "endLine": 81,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1142",
+          "level": "warning",
+          "message": {
+            "text": "This method has 5 returns, which is more than the 3 allowed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 19,
+                  "endLine": 28,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 20,
+                  "endLine": 30,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 20,
+                  "endLine": 32,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 20,
+                  "endLine": 34,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 20,
+                  "endLine": 36,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 9,
+                  "endLine": 38,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1142",
+          "level": "warning",
+          "message": {
+            "text": "This method has 5 returns, which is more than the 3 allowed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 18,
+                  "endLine": 85,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 18,
+                  "endLine": 86,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 18,
+                  "endLine": 87,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 18,
+                  "endLine": 88,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 18,
+                  "endLine": 89,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MethodWithExcessiveReturnsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 7,
+                  "endLine": 90,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "return"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

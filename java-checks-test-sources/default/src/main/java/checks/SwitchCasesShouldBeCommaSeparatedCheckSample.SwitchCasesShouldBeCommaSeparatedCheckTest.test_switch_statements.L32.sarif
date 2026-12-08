@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6208",
+          "level": "warning",
+          "message": {
+            "text": "Merge the previous cases into this one using comma-separated label."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 7,
+                  "endLine": 13,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 7,
+                  "endLine": 11,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6208",
+          "level": "warning",
+          "message": {
+            "text": "Merge the previous cases into this one using comma-separated label."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 7,
+                  "endLine": 28,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 7,
+                  "endLine": 24,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 7,
+                  "endLine": 26,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6208",
+          "level": "warning",
+          "message": {
+            "text": "Merge the previous cases into this one using comma-separated label."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 7,
+                  "endLine": 34,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchCasesShouldBeCommaSeparatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 7,
+                  "endLine": 32,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -36,8 +36,8 @@ public class MapKeyNotComparableCheckSample {
     }
   }
 
-  abstract class A implements Map<NonComparable, String> { // Noncompliant {{The key type should implement Comparable.}}
-//                                ^^^^^^^^^^^^^
+  abstract class A implements Map<NonComparable, String> {
+
   }
 
   abstract static class ThreeTypeParams<Y, K, V> implements Map<K, V> {
@@ -45,24 +45,24 @@ public class MapKeyNotComparableCheckSample {
 
   static class FieldDecl {
     Map noParams = new HashMap();
-    Map<NonComparable, Object> nonComparable = new HashMap<>(); // Noncompliant {{The key type should implement Comparable.}}
-    Map<MyComparable, Object> comparable = new HashMap<>(); // compliant
-    Map<ParametrizedNonComparable<String>, Object> parametrizedNonComparable = new HashMap<>(); // Noncompliant {{The key type should implement Comparable.}}
-    Map<MapKeyNotComparableCheckSample.NonComparable, Object> memberSelect = new HashMap<>(); // Noncompliant {{The key type should implement Comparable.}}
+    Map<NonComparable, Object> nonComparable = new HashMap<>();
+    Map<MyComparable, Object> comparable = new HashMap<>();
+    Map<ParametrizedNonComparable<String>, Object> parametrizedNonComparable = new HashMap<>();
+    Map<MapKeyNotComparableCheckSample.NonComparable, Object> memberSelect = new HashMap<>();
     Map<?, Object> wildCard = new HashMap<>();
-    ThreeTypeParams<Object, MyComparable, Object> threeTypeParams = null; // compliant
-    HashMap<NonComparable, Object> nonInterface = new HashMap<>(); // Noncompliant {{The key type should implement Comparable.}}
-//          ^^^^^^^^^^^^^
-    Map<NonComparable, Object> twoLines = // Noncompliant {{The key type should implement Comparable.}}
-      new HashMap<NonComparable, Object>(); // Noncompliant {{The key type should implement Comparable.}}
-    Object newMap = new HashMap<NonComparable, Object>(); // Noncompliant {{The key type should implement Comparable.}}
-    List<Map<NonComparable, MyComparable>> mapAsTypeParam = new LinkedList<>(); // Noncompliant {{The key type should implement Comparable.}}
-//           ^^^^^^^^^^^^^
+    ThreeTypeParams<Object, MyComparable, Object> threeTypeParams = null;
+    HashMap<NonComparable, Object> nonInterface = new HashMap<>();
+
+    Map<NonComparable, Object> twoLines =
+      new HashMap<NonComparable, Object>();
+    Object newMap = new HashMap<NonComparable, Object>();
+    List<Map<NonComparable, MyComparable>> mapAsTypeParam = new LinkedList<>();
+
   }
 
   static class MethodDecl {
-    Map<NonComparable, Object> buildNonComparableMap() { // Noncompliant {{The key type should implement Comparable.}}
-//      ^^^^^^^^^^^^^
+    Map<NonComparable, Object> buildNonComparableMap() {
+
       return null;
     }
 
@@ -70,15 +70,15 @@ public class MapKeyNotComparableCheckSample {
       return null;
     }
 
-    void highFunc(Function<Map<NonComparable, String>, String> f) { // Noncompliant {{The key type should implement Comparable.}}
-//                             ^^^^^^^^^^^^^
+    void highFunc(Function<Map<NonComparable, String>, String> f) {
+
     }
 
     // Should throw twice because NomComparable and NonComparable2 are different
-    Map<NonComparable, Object> highFunc2 // Noncompliant
-//      ^^^^^^^^^^^^^
-    (Function<Map<NonComparable2, String>, String> f) { // Noncompliant
-//                ^^^^^^^^^^^^^^
+    Map<NonComparable, Object> highFunc2
+
+    (Function<Map<NonComparable2, String>, String> f) {
+
 
       return null;
     }

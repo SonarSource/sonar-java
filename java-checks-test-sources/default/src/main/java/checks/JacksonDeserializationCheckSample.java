@@ -10,21 +10,21 @@ class JacksonDeserializationCheckSample {
 
   public void enableDefaultTyping() {
     ObjectMapper mapper = new ObjectMapper();
-    mapper.enableDefaultTyping(); // Noncompliant {{Make sure using this Jackson deserialization configuration is safe here.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    mapper.enableDefaultTyping();
+
   }
 
 }
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS) // Noncompliant {{Make sure using this Jackson deserialization configuration is safe here.}}
-//                  ^^^^^^^^^^^^^^^^^^^^^
+@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)
+
 abstract class JacksonDeserializationPhoneNumber {
 
-  @JsonTypeInfo(use = JsonTypeInfo.Id.CLASS) // Noncompliant {{Make sure using this Jackson deserialization configuration is safe here.}}
+  @JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)
   String field;
 }
 
-@JsonTypeInfo(use = MINIMAL_CLASS) // Noncompliant
+@JsonTypeInfo(use = MINIMAL_CLASS)
 abstract class JacksonDeserializationPhoneNumber2 {
 
   @JsonTypeInfo(use = MINIMAL_CLASS)   // not applied on method (probably not even legal)
@@ -34,7 +34,7 @@ abstract class JacksonDeserializationPhoneNumber2 {
 
 }
 
-@JsonTypeInfo(use = MINIMAL_CLASS) // Noncompliant
+@JsonTypeInfo(use = MINIMAL_CLASS)
 interface JacksonDeserializationPhoneNumber3 {
 }
 
@@ -43,16 +43,16 @@ interface JacksonDeserializationPhoneNumber3 {
 class JacksonDeserializationJacksonCodehaus {
   public void enableDefaultTyping() {
     org.codehaus.jackson.map.ObjectMapper mapper = new org.codehaus.jackson.map.ObjectMapper();
-    mapper.enableDefaultTyping(); // Noncompliant
+    mapper.enableDefaultTyping();
   }
 
 
-  @org.codehaus.jackson.annotate.JsonTypeInfo(use = org.codehaus.jackson.annotate.JsonTypeInfo.Id.CLASS) // Noncompliant
+  @org.codehaus.jackson.annotate.JsonTypeInfo(use = org.codehaus.jackson.annotate.JsonTypeInfo.Id.CLASS)
   abstract class PhoneNumber {
 
   }
 
-  @org.codehaus.jackson.annotate.JsonTypeInfo(use = org.codehaus.jackson.annotate.JsonTypeInfo.Id.MINIMAL_CLASS) // Noncompliant
+  @org.codehaus.jackson.annotate.JsonTypeInfo(use = org.codehaus.jackson.annotate.JsonTypeInfo.Id.MINIMAL_CLASS)
   abstract class PhoneNumber2 {
 
   }

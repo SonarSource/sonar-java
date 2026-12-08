@@ -3,10 +3,10 @@ package checks;
 abstract class DeadStoreCheckSample {
 
   void lambdas_not_resolved(UnknnownFunction lambda) {
-    int a = 42; // Compliant
+    int a = 42;
     lambdas_not_resolved(y -> a + y);
     lambdas_not_resolved(y -> {
-      int x = 1; // Compliant
+      int x = 1;
       return y + x;
     });
     lambdas_not_resolved(y -> ++y);
@@ -16,9 +16,9 @@ abstract class DeadStoreCheckSample {
   void fpLambdaWithAssignment(boolean cond) {
     String myStr;
     if (cond) {
-      myStr = "A"; // Compliant, even if used in a unresolved lambda
+      myStr = "A";
     } else {
-      myStr = "B"; //  Compliant, even if used in a unresolved lambda
+      myStr = "B";
     }
     new SomeUnknownClass(i -> unknown(i, myStr));
   }
@@ -28,7 +28,7 @@ abstract class DeadStoreCheckSample {
     for (;;) {
       for (int i = 0; i < 2; ) {
         try {
-          e = new RuntimeException(); // Noncompliant
+          e = new RuntimeException();
           break;
         } finally {
           doSomething();
@@ -53,15 +53,15 @@ abstract class DeadStoreCheckSample {
   }
 
   Object anonymous_class() {
-    int a,b = 7; // Noncompliant
+    int a,b = 7;
     a = 42;
     if(a == 42) {
-      b = 12; // Noncompliant
+      b = 12;
     }
     return new Object() {
       @Override
       public int hashCode() {
-        b = 14; // Noncompliant
+        b = 14;
         return a;
       }
     };

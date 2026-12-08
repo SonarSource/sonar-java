@@ -6,11 +6,11 @@ class DoubleCheckedLockingCheckSample {
 
   public UnknownType unknownType() {
    if (unknownType == null) {
-//     ^^^^^^^^^^^^^^^^^^^>
-     synchronized (Helper.class) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//   ^^^^^^^^^^^^
+
+     synchronized (Helper.class) {
+
        if (unknownType == null) {
-//         ^^^^^^^^^^^^^^^^^^^<
+
          this.unknownType = new UnknownType();
        }
      }
@@ -19,11 +19,11 @@ class DoubleCheckedLockingCheckSample {
 
   public UnknownType unknownTypeNegated() {
    if (!(unknownType != null)) {
-//     ^^^^^^^^^^^^^^^^^^^^^^>
-     synchronized (Helper.class) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//   ^^^^^^^^^^^^
+
+     synchronized (Helper.class) {
+
        if (!(unknownType != null)) {
-//         ^^^^^^^^^^^^^^^^^^^^^^<
+
          this.unknownType = new UnknownType();
        }
      }

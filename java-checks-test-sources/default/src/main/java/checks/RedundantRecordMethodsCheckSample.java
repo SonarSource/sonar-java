@@ -12,42 +12,42 @@ public class RedundantRecordMethodsCheckSample {
     static Object variable = null;
     static Object someOtherVariable = null;
 
-    RedundantConstructorAndGetters(String name, int age) { // Noncompliant {{Remove this redundant constructor which is the same as a default one.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    RedundantConstructorAndGetters(String name, int age) {
+
       this.name = name;
       this.age = age;
     }
 
-    public String name() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//                ^^^^
+    public String name() {
+
       return this.name;
     }
 
-    public int age() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//             ^^^
+    public int age() {
+
       return age;
     }
   }
 
   record ConstructorAssignsWithRedundantCast(String name, int age) {
-    ConstructorAssignsWithRedundantCast(String name, int age) { // Compliant FN as the unnecessary cast should be flagged by other rules
+    ConstructorAssignsWithRedundantCast(String name, int age) {
       this.name = (String) name;
       this.age = age;
     }
 
-    public String name() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//                ^^^^
+    public String name() {
+
       return this.name;
     }
 
-    public int age() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//             ^^^
+    public int age() {
+
       return age;
     }
   }
 
   record ConstructorWithSideEffects(String name, int age) {
-    ConstructorWithSideEffects(String name, int age) { // Noncompliant {{Consider using a compact constructor here.}}
+    ConstructorWithSideEffects(String name, int age) {
       sideEffect();
       this.name = name;
       this.age = age;
@@ -59,7 +59,7 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record ThrowingConstructor(String name, int age) {
-    ThrowingConstructor(String name, int age) { // Noncompliant {{Consider using a compact constructor here.}}
+    ThrowingConstructor(String name, int age) {
       if (age < 0) {
         throw new IllegalArgumentException("Negative age");
       }
@@ -69,21 +69,21 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record ParameterMismatch(String name, String address) {
-    ParameterMismatch(String name, String address) { // Compliant
+    ParameterMismatch(String name, String address) {
       this.name = address;
       this.address = name;
     }
   }
 
   record CompliantConstructorIgnoringParameter(String name, int age) {
-    CompliantConstructorIgnoringParameter(String name, int age) { // Compliant
+    CompliantConstructorIgnoringParameter(String name, int age) {
       this.name = name;
       this.age = 42;
     }
   }
 
   record CompliantConstructorNotAssigningToComponent(String name, int age) {
-    CompliantConstructorNotAssigningToComponent(String name, int age) { // Compliant
+    CompliantConstructorNotAssigningToComponent(String name, int age) {
       this.name = "A";
       this.age = age;
     }
@@ -96,35 +96,35 @@ public class RedundantRecordMethodsCheckSample {
   record ConstructorAssignsStaticValue(String name, int age) {
     static final String THE_ONLY_ACCEPTABLE_NAME = "A";
 
-    ConstructorAssignsStaticValue(String name, int age) { // Compliant
+    ConstructorAssignsStaticValue(String name, int age) {
       this.name = THE_ONLY_ACCEPTABLE_NAME;
       this.age = 42;
     }
   }
 
   record EmptyConstructorAndRedundantGetter(String name, int age) {
-    EmptyConstructorAndRedundantGetter { // Noncompliant {{Remove this useless empty compact constructor.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    EmptyConstructorAndRedundantGetter {
+
     }
 
-    public String name() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//                ^^^^
+    public String name() {
+
       return name;
     }
   }
 
-  record Compliant(String name, int age) { // Compliant
+  record Compliant(String name, int age) {
   }
 
   record CompliantConstructorWithAddedValue(String name, int age) {
-    CompliantConstructorWithAddedValue(String name, int age) { // Compliant
+    CompliantConstructorWithAddedValue(String name, int age) {
       this.name = name.toLowerCase(Locale.ROOT);
       this.age = age;
     }
   }
 
   record CompliantConstructorWithSideEffect(String name, int age) {
-    CompliantConstructorWithSideEffect(String name, int age) { // Compliant: the constructor includes side effects after assignments
+    CompliantConstructorWithSideEffect(String name, int age) {
       if (age < 0) {
         throw new IllegalArgumentException("Negative age");
       }
@@ -135,13 +135,13 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record CompliantConstructorComplementAndTransformativeGetter(String name, int age) {
-    CompliantConstructorComplementAndTransformativeGetter { // Compliant
+    CompliantConstructorComplementAndTransformativeGetter {
       if (age < 0) {
         throw new IllegalArgumentException("Negative age");
       }
     }
 
-    public String name() { // Compliant
+    public String name() {
       return name.toUpperCase(Locale.ROOT);
     }
   }
@@ -149,24 +149,24 @@ public class RedundantRecordMethodsCheckSample {
   record MisleadingGetters(String name, int age) {
     static final String MESSAGE = "Hello";
 
-    public String name() {// Compliant
+    public String name() {
       return MESSAGE;
     }
 
-    public int age() {// Compliant
+    public int age() {
       return 42;
     }
   }
 
   record PoorlyNamedGetter(String name, int age) {
-    public String something() { // Compliant
+    public String something() {
       return name;
     }
   }
 
   record GetterWithBranches(String name, int age) {
-    public String name() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//                ^^^^
+    public String name() {
+
       if ((new Random()).nextBoolean()) {
         return this.name;
       } else {
@@ -177,14 +177,14 @@ public class RedundantRecordMethodsCheckSample {
 
   record RecordWithConstructorAnnotation(String value) {
     @JsonCreator
-    RecordWithConstructorAnnotation(@JsonProperty("myName") String value) { // Compliant: annotated
+    RecordWithConstructorAnnotation(@JsonProperty("myName") String value) {
       this.value = value;
     }
   }
 
   record RecordWithParamAnnotation(String value) {
     // The annotation can be applied to the component and the constructor can be removed.
-    RecordWithParamAnnotation(@JsonProperty("myName") String value) { // Noncompliant
+    RecordWithParamAnnotation(@JsonProperty("myName") String value) {
       this.value = value;
     }
   }
@@ -193,13 +193,13 @@ public class RedundantRecordMethodsCheckSample {
 
   record RecordWithCustomAnnotation(String value) {
     @MyAnnotation
-    RecordWithCustomAnnotation(String value) { // Compliant: annotated
+    RecordWithCustomAnnotation(String value) {
       this.value = value;
     }
   }
 
   record AssignmentInConstructor(int arg1, int arg2) {
-    public AssignmentInConstructor(int arg1, int arg2) { // Compliant
+    public AssignmentInConstructor(int arg1, int arg2) {
       this.arg1 = arg1;
       if (arg2 == 5) {
         arg2 = 4;
@@ -208,7 +208,7 @@ public class RedundantRecordMethodsCheckSample {
     }
   }
   record BranchInConstructor(int arg1, int arg2) {
-    public BranchInConstructor(int arg1, int arg2) { // Noncompliant
+    public BranchInConstructor(int arg1, int arg2) {
       this.arg1 = arg1;
       if (arg2 == 5) {
         this.arg2 = arg2;
@@ -220,7 +220,7 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record BranchInConstructor2(int arg1, int arg2) {
-    public BranchInConstructor2(int arg1, int arg2) { // Compliant
+    public BranchInConstructor2(int arg1, int arg2) {
       this.arg1 = arg1;
       if (arg2 == 5) {
         this.arg2 = arg2;
@@ -231,8 +231,8 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record AccessorWithLoop(String name) {
-    public String name() { // Noncompliant {{Remove this redundant method which is the same as a default one.}}
-//                ^^^^
+    public String name() {
+
       while (true) {
         return name;
       }
@@ -247,13 +247,13 @@ public class RedundantRecordMethodsCheckSample {
 
   record AnnotatedAccessor(String name) implements NamedThing {
     @Override
-    public String name() { // Compliant, no issues are raised for annotated accessors
+    public String name() {
       return name;
     }
   }
 
   record DifferentlyNamedAccessor(String name) {
-    public String getName() { // Compliant, no issues are raised for accessors with different names
+    public String getName() {
       return name;
     }
   }
@@ -268,13 +268,13 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record AccessorWithParameter(String name) {
-    public String name(int x) { // Compliant, no issues are raised for accessors with parameters
+    public String name(int x) {
       return name;
     }
   }
 
   record AccessorWithLogic(String name) {
-    public String name() { // Compliant, no issues are raised for accessors with logic
+    public String name() {
       System.out.println("Side effects !");
       return name;
     }
@@ -289,14 +289,14 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record AccessorWithAssertion(String name) {
-    public String name() { // Compliant, no issues are raised for accessors with assertions
+    public String name() {
       assert name != null;
       return name;
     }
   }
 
   record AccessorWithThrow(int age) {
-    public int age() { // Compliant, no issues are raised for accessors that throw exceptions
+    public int age() {
       if (age < 0) {
         throw new IllegalStateException("Negative age");
       }
@@ -305,7 +305,7 @@ public class RedundantRecordMethodsCheckSample {
   }
 
   record AccessorWithValidation(int age) {
-    public int age() { // Compliant, no issues are raised for accessors that call methods
+    public int age() {
       validate(age);
       return age;
     }

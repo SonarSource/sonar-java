@@ -61,19 +61,19 @@ class SortedCollectionWithNonComparableTypeCheckSample {
   }
 
   void noncompliant(Collection<Task> tasks, Map<Task, String> assignments, PriorityQueue<Task> orderedTasks) {
-    Set<Task> treeSet = new TreeSet<>(); // Noncompliant {{Provide a comparator because this element type does not implement "Comparable".}}
-    Map<Task, String> treeMap = new TreeMap<>(); // Noncompliant {{Provide a comparator because this key type does not implement "Comparable".}}
-    Queue<Task> priorityQueue = new PriorityQueue<>(); // Noncompliant
-    Queue<Task> priorityQueueWithCapacity = new PriorityQueue<>(10); // Noncompliant
-    Set<Task> skipListSet = new ConcurrentSkipListSet<>(); // Noncompliant
-    Map<Task, String> skipListMap = new ConcurrentSkipListMap<>(); // Noncompliant
-    Set<Task> treeSetFromCollection = new TreeSet<>(tasks); // Noncompliant
-    Map<Task, String> treeMapFromMap = new TreeMap<>(assignments); // Noncompliant
-    Queue<Task> priorityQueueFromCollection = new PriorityQueue<>(tasks); // Noncompliant
-    Set<Task> skipListSetFromCollection = new ConcurrentSkipListSet<>(tasks); // Noncompliant
-    Map<Task, String> skipListMapFromMap = new ConcurrentSkipListMap<>(assignments); // Noncompliant
-    Set<Task> treeSetFromPriorityQueue = new TreeSet<>(orderedTasks); // Noncompliant
-    Set<IncompatiblyComparableTask> incompatibleComparableTreeSet = new TreeSet<>(); // Noncompliant
+    Set<Task> treeSet = new TreeSet<>();
+    Map<Task, String> treeMap = new TreeMap<>();
+    Queue<Task> priorityQueue = new PriorityQueue<>();
+    Queue<Task> priorityQueueWithCapacity = new PriorityQueue<>(10);
+    Set<Task> skipListSet = new ConcurrentSkipListSet<>();
+    Map<Task, String> skipListMap = new ConcurrentSkipListMap<>();
+    Set<Task> treeSetFromCollection = new TreeSet<>(tasks);
+    Map<Task, String> treeMapFromMap = new TreeMap<>(assignments);
+    Queue<Task> priorityQueueFromCollection = new PriorityQueue<>(tasks);
+    Set<Task> skipListSetFromCollection = new ConcurrentSkipListSet<>(tasks);
+    Map<Task, String> skipListMapFromMap = new ConcurrentSkipListMap<>(assignments);
+    Set<Task> treeSetFromPriorityQueue = new TreeSet<>(orderedTasks);
+    Set<IncompatiblyComparableTask> incompatibleComparableTreeSet = new TreeSet<>();
   }
 
   void compliant(
@@ -130,7 +130,7 @@ class SortedCollectionWithNonComparableTypeCheckSample {
   }
 
   void handledComparisonFailure(Collection<Task> tasks) {
-    Set<Task> unhandled = new TreeSet<>(tasks); // Noncompliant
+    Set<Task> unhandled = new TreeSet<>(tasks);
     Set<Task> outer;
     try {
       Set<Task> handled = new TreeSet<>(tasks);
@@ -141,25 +141,25 @@ class SortedCollectionWithNonComparableTypeCheckSample {
     } catch (ClassCastException | IllegalArgumentException e) {
     }
     try {
-      Set<Task> notHandled = new TreeSet<>(tasks); // Noncompliant
+      Set<Task> notHandled = new TreeSet<>(tasks);
     } catch (IllegalArgumentException e) {
     }
     try {
-      Set<Task> noArgConstructor = new TreeSet<>(); // Noncompliant
+      Set<Task> noArgConstructor = new TreeSet<>();
     } catch (ClassCastException e) {
     }
     try {
-      escaped = new TreeSet<>(tasks); // Noncompliant
-      outer = new TreeSet<>(tasks); // Noncompliant
-      Set<Task> used = new TreeSet<>(tasks); // Noncompliant
+      escaped = new TreeSet<>(tasks);
+      outer = new TreeSet<>(tasks);
+      Set<Task> used = new TreeSet<>(tasks);
       used.clear();
     } catch (ClassCastException e) {
     }
     try {
     } catch (ClassCastException e) {
-      Set<Task> inCatch = new TreeSet<>(tasks); // Noncompliant
+      Set<Task> inCatch = new TreeSet<>(tasks);
     } finally {
-      Set<Task> inFinally = new TreeSet<>(tasks); // Noncompliant
+      Set<Task> inFinally = new TreeSet<>(tasks);
     }
   }
 

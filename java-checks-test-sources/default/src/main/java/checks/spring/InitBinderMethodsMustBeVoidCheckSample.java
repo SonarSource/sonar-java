@@ -12,16 +12,16 @@ public class InitBinderMethodsMustBeVoidCheckSample {
     MyController(){}
 
     @InitBinder()
-    public String nonVoid(WebDataBinder binder) { // Noncompliant {{Methods annotated with @InitBinder must return void.}}
-  //              ^^^^^^^
+    public String nonVoid(WebDataBinder binder) {
+
       return "OK";
     }
 
 
     @InitBinder()
     @MyAnnotation()
-    public String nonVoidWithAnnotation(WebDataBinder binder) { // Noncompliant {{Methods annotated with @InitBinder must return void.}}
-  //              ^^^^^^^^^^^^^^^^^^^^^
+    public String nonVoidWithAnnotation(WebDataBinder binder) {
+
       return "OK";
     }
 

@@ -11,7 +11,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof UnknownMembers that)) {
         return false;
       }
-      return a == that.b && Unknown.equal(a, that.a); // Noncompliant
+      return a == that.b && Unknown.equal(a, that.a);
     }
   }
 

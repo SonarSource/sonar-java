@@ -1,0 +1,603 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"DAYS\" or convert the duration to hours."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 23,
+                  "endLine": 95,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"DAYS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 95,
+                        "startColumn": 32,
+                        "endLine": 95,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "DAYS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"HOURS\" or convert the duration to days."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 24,
+                  "endLine": 93,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"HOURS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 93,
+                        "startColumn": 33,
+                        "endLine": 93,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "HOURS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"MILLISECONDS\" or convert the duration to seconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 25,
+                  "endLine": 100,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"MILLISECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 100,
+                        "startColumn": 25,
+                        "endLine": 100,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "TimeUnit.MILLISECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"MILLISECONDS\" or convert the duration to seconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 32,
+                  "endLine": 107,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"MILLISECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 41,
+                        "endLine": 107,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "MILLISECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"MILLISECONDS\" or convert the duration to seconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 37,
+                  "endLine": 110,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"MILLISECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 110,
+                        "startColumn": 46,
+                        "endLine": 110,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "MILLISECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"MILLISECONDS\" or convert the duration to seconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 25,
+                  "endLine": 81,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"MILLISECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 81,
+                        "startColumn": 34,
+                        "endLine": 81,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": "MILLISECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"MINUTES\" or convert the duration to seconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 26,
+                  "endLine": 91,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"MINUTES\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 91,
+                        "startColumn": 35,
+                        "endLine": 91,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "MINUTES"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"NANOSECONDS\" or convert the duration to milliseconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 24,
+                  "endLine": 104,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"NANOSECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 104,
+                        "startColumn": 24,
+                        "endLine": 104,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "TimeUnit.NANOSECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"NANOSECONDS\" or convert the duration to milliseconds."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 24,
+                  "endLine": 85,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"NANOSECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 33,
+                        "endLine": 85,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "NANOSECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"SECONDS\" or convert the duration to minutes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 26,
+                  "endLine": 87,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"SECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 87,
+                        "startColumn": 35,
+                        "endLine": 87,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "SECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"SECONDS\" or convert the duration to minutes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 27,
+                  "endLine": 89,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"SECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 36,
+                        "endLine": 89,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "SECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9366",
+          "level": "warning",
+          "message": {
+            "text": "Change this TimeUnit to \"SECONDS\" or convert the duration to minutes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DurationTimeUnitAgreementCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 40,
+                  "endLine": 97,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Change TimeUnit to \"SECONDS\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "DurationTimeUnitAgreementCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 97,
+                        "startColumn": 49,
+                        "endLine": 97,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "SECONDS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

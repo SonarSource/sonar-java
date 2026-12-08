@@ -1,0 +1,1005 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of \"Math.min\" or \"Math.max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 41,
+                  "endLine": 18,
+                  "endColumn": 76
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of \"Math.min\" or \"Math.max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 41,
+                  "endLine": 20,
+                  "endColumn": 76
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of \"Math.min\" or \"Math.max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 39,
+                  "endLine": 25,
+                  "endColumn": 96
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of \"Math.min\" or \"Math.max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 39,
+                  "endLine": 26,
+                  "endColumn": 96
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 14,
+                  "endLine": 41,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 14,
+                  "endLine": 42,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 14,
+                  "endLine": 43,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 14,
+                  "endLine": 45,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 14,
+                  "endLine": 46,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 14,
+                  "endLine": 47,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 14,
+                  "endLine": 51,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 14,
+                  "endLine": 52,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 14,
+                  "endLine": 54,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 15,
+                  "endLine": 56,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 15,
+                  "endLine": 57,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 15,
+                  "endLine": 59,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 36,
+                  "endLine": 6,
+                  "endColumn": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 14,
+                  "endLine": 63,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 14,
+                  "endLine": 67,
+                  "endColumn": 61
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 14,
+                  "endLine": 70,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 14,
+                  "endLine": 71,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 14,
+                  "endLine": 72,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 14,
+                  "endLine": 73,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 15,
+                  "endLine": 75,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 15,
+                  "endLine": 76,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 15,
+                  "endLine": 77,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 15,
+                  "endLine": 78,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 36,
+                  "endLine": 8,
+                  "endColumn": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 14,
+                  "endLine": 80,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 14,
+                  "endLine": 81,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 14,
+                  "endLine": 82,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 14,
+                  "endLine": 83,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 15,
+                  "endLine": 85,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 15,
+                  "endLine": 86,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 15,
+                  "endLine": 87,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 15,
+                  "endLine": 88,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 7,
+                  "endLine": 91,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 7,
+                  "endLine": 92,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 7,
+                  "endLine": 93,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 7,
+                  "endLine": 94,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 7,
+                  "endLine": 95,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 7,
+                  "endLine": 96,
+                  "endColumn": 56
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 7,
+                  "endLine": 97,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 7,
+                  "endLine": 98,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6885",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Math.clamp\" instead of a conditional expression."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampMethodsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 7,
+                  "endLine": 99,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

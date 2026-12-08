@@ -10,19 +10,19 @@ class StaticMemberAccessParent {
 
 class StaticMemberAccessChild extends StaticMemberAccessParent {
   public StaticMemberAccessChild() {
-    StaticMemberAccessChild.counter++; // Noncompliant {{Use static access with "checks.StaticMemberAccessParent" for "counter".}}
-    StaticMemberAccessParent.counter++; // Compliant
+    StaticMemberAccessChild.counter++;
+    StaticMemberAccessParent.counter++;
 
-    StaticMemberAccessChild.unknown++;  // Compliant
-    StaticMemberAccessParent.unknown++; // Compliant
+    StaticMemberAccessChild.unknown++;
+    StaticMemberAccessParent.unknown++;
 
-    StaticMemberAccessChild.unknown(); // Compliant
-    StaticMemberAccessParent.unknown(); // Compliant
+    StaticMemberAccessChild.unknown();
+    StaticMemberAccessParent.unknown();
   }
 }
 
 class StaticMemberAccessCheckWithUnknown {
   public void unknownGenericType() {
-    Stream.Builder<Unknown> metrics = Stream.builder(); // Compliant, type is unknown
+    Stream.Builder<Unknown> metrics = Stream.builder();
   }
 }

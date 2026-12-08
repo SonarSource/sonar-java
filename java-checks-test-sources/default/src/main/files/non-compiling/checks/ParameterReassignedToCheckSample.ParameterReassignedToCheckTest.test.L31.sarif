@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"a\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 5,
+                  "endLine": 43,
+                  "endColumn": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"a\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 5,
+                  "endLine": 45,
+                  "endColumn": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"dt\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 5,
+                  "endLine": 17,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"dt\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 5,
+                  "endLine": 6,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"e\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 7,
+                  "endLine": 50,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"e\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 7,
+                  "endLine": 84,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"myString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 5,
+                  "endLine": 18,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"s\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 7,
+                  "endLine": 107,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1226",
+          "level": "warning",
+          "message": {
+            "text": "Introduce a new variable instead of reusing the parameter \"s\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ParameterReassignedToCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 7,
+                  "endLine": 99,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

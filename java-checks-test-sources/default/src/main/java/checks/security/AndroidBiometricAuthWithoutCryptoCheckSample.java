@@ -12,8 +12,8 @@ class AndroidBiometricAuthWithoutCryptoCheckSample {
     Executor executor,
     BiometricPrompt.AuthenticationCallback callback) {
 
-    bp.authenticate(cancel, executor, callback); // Noncompliant {{Make sure performing a biometric authentication without a "CryptoObject" is safe here.}}
-//     ^^^^^^^^^^^^
+    bp.authenticate(cancel, executor, callback);
+
   }
 
   void android_crypto(
@@ -29,8 +29,8 @@ class AndroidBiometricAuthWithoutCryptoCheckSample {
   void androidx_no_crypto(
     androidx.biometric.BiometricPrompt bp, androidx.biometric.BiometricPrompt.PromptInfo info) {
 
-    bp.authenticate(info); // Noncompliant {{Make sure performing a biometric authentication without a "CryptoObject" is safe here.}}
-//     ^^^^^^^^^^^^
+    bp.authenticate(info);
+
   }
 
   void androidx_crypto(

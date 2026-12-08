@@ -5,94 +5,94 @@ class TestNGJavadocTagsCheckSample {
   /**
    * @test
    */
-  public void shouldValidateInput() { // Noncompliant {{Replace this "@test" Javadoc tag with the TestNG "@Test" annotation.}}
-//            ^^^^^^^^^^^^^^^^^^^
+  public void shouldValidateInput() {
+
   }
 
   /**
    * @beforeMethod
    */
-  public void setUp() { // Noncompliant {{Replace this "@beforeMethod" Javadoc tag with the TestNG "@BeforeMethod" annotation.}}
-//            ^^^^^
+  public void setUp() {
+
   }
 
   /**
    * @afterMethod
    */
-  public void tearDown() { // Noncompliant {{Replace this "@afterMethod" Javadoc tag with the TestNG "@AfterMethod" annotation.}}
-//            ^^^^^^^^
+  public void tearDown() {
+
   }
 
   /**
    * @beforeSuite
    */
-  public void suiteSetUp() { // Noncompliant {{Replace this "@beforeSuite" Javadoc tag with the TestNG "@BeforeSuite" annotation.}}
-//            ^^^^^^^^^^
+  public void suiteSetUp() {
+
   }
 
   /**
    * @afterSuite
    */
-  public void suiteTearDown() { // Noncompliant {{Replace this "@afterSuite" Javadoc tag with the TestNG "@AfterSuite" annotation.}}
-//            ^^^^^^^^^^^^^
+  public void suiteTearDown() {
+
   }
 
   /**
    * @beforeTest
    */
-  public void testSetUp() { // Noncompliant {{Replace this "@beforeTest" Javadoc tag with the TestNG "@BeforeTest" annotation.}}
-//            ^^^^^^^^^
+  public void testSetUp() {
+
   }
 
   /**
    * @afterTest
    */
-  public void testTearDown() { // Noncompliant {{Replace this "@afterTest" Javadoc tag with the TestNG "@AfterTest" annotation.}}
-//            ^^^^^^^^^^^^
+  public void testTearDown() {
+
   }
 
   /**
    * @beforeGroups
    */
-  public void groupSetUp() { // Noncompliant {{Replace this "@beforeGroups" Javadoc tag with the TestNG "@BeforeGroups" annotation.}}
-//            ^^^^^^^^^^
+  public void groupSetUp() {
+
   }
 
   /**
    * @afterGroups
    */
-  public void groupTearDown() { // Noncompliant {{Replace this "@afterGroups" Javadoc tag with the TestNG "@AfterGroups" annotation.}}
-//            ^^^^^^^^^^^^^
+  public void groupTearDown() {
+
   }
 
   /**
    * @dataProvider
    */
-  public Object[][] provideData() { // Noncompliant {{Replace this "@dataProvider" Javadoc tag with the TestNG "@DataProvider" annotation.}}
-//                  ^^^^^^^^^^^
+  public Object[][] provideData() {
+
     return new Object[][] {};
   }
 
   /**
    * @factory
    */
-  public Object[] createInstances() { // Noncompliant {{Replace this "@factory" Javadoc tag with the TestNG "@Factory" annotation.}}
-//                ^^^^^^^^^^^^^^^
+  public Object[] createInstances() {
+
     return new Object[] {};
   }
 
   /**
    * @Test
    */
-  public void caseInsensitiveUpperCase() { // Noncompliant {{Replace this "@Test" Javadoc tag with the TestNG "@Test" annotation.}}
-//            ^^^^^^^^^^^^^^^^^^^^^^^^
+  public void caseInsensitiveUpperCase() {
+
   }
 
   /**
    * @TEST
    */
-  public void caseInsensitiveAllCaps() { // Noncompliant {{Replace this "@TEST" Javadoc tag with the TestNG "@Test" annotation.}}
-//            ^^^^^^^^^^^^^^^^^^^^^^
+  public void caseInsensitiveAllCaps() {
+
   }
 
   /**
@@ -100,8 +100,8 @@ class TestNGJavadocTagsCheckSample {
    * @param input the input string
    * @test
    */
-  public void mixedWithStandardTags(String input) { // Noncompliant {{Replace this "@test" Javadoc tag with the TestNG "@Test" annotation.}}
-//            ^^^^^^^^^^^^^^^^^^^^^
+  public void mixedWithStandardTags(String input) {
+
   }
 
   /**
@@ -109,27 +109,27 @@ class TestNGJavadocTagsCheckSample {
    * @test
    * @beforeMethod
    */
-  public void multipleTestNGTags() { // Noncompliant {{Replace this "@test" Javadoc tag with the TestNG "@Test" annotation.}} [[secondary=112]]
-//            ^^^^^^^^^^^^^^^^^^
+  public void multipleTestNGTags() {
+
   }
 
   /** @test */
-  public void singleLineJavadoc() { // Noncompliant {{Replace this "@test" Javadoc tag with the TestNG "@Test" annotation.}}
-//            ^^^^^^^^^^^^^^^^^
+  public void singleLineJavadoc() {
+
   }
 
   /**
    * @beforeClass
    */
-  public void classSetUp() { // Noncompliant {{Replace this "@beforeClass" Javadoc tag with the TestNG "@BeforeClass" annotation.}}
-//            ^^^^^^^^^^
+  public void classSetUp() {
+
   }
 
   /**
    * @afterClass
    */
-  public void classTearDown() { // Noncompliant {{Replace this "@afterClass" Javadoc tag with the TestNG "@AfterClass" annotation.}}
-//            ^^^^^^^^^^^^^
+  public void classTearDown() {
+
   }
 
   /**
@@ -139,14 +139,14 @@ class TestNGJavadocTagsCheckSample {
    * public void exampleTest() {}
    * </pre>
    */
-  public void withPreBlock() { // compliant
+  public void withPreBlock() {
   }
 
   /**
    * How to use annotations:
    * {@code @Test public void test() {}}
    */
-  public void withCodeTag() { // compliant
+  public void withCodeTag() {
   }
 
   /**
@@ -156,7 +156,7 @@ class TestNGJavadocTagsCheckSample {
    * void example() {}
    * }
    */
-  public void withMultilineCodeTag() { // compliant
+  public void withMultilineCodeTag() {
   }
 
   // --- Compliant cases ---
@@ -166,7 +166,7 @@ class TestNGJavadocTagsCheckSample {
    * @return the result
    * @throws IllegalArgumentException if input is invalid
    */
-  public String standardJavadocTags(String input) { // compliant
+  public String standardJavadocTags(String input) {
     return input;
   }
 
@@ -175,42 +175,42 @@ class TestNGJavadocTagsCheckSample {
    * @since 1.0
    * @deprecated Use another method
    */
-  public void otherStandardTags() { // compliant
+  public void otherStandardTags() {
   }
 
-  public void noJavadoc() { // compliant
+  public void noJavadoc() {
   }
 
   /* @test - not a Javadoc comment */
-  public void blockComment() { // compliant
+  public void blockComment() {
   }
 
   // @test - not a Javadoc comment
-  public void lineComment() { // compliant
+  public void lineComment() {
   }
 
   /**
    * Processes input data.
    */
-  public void javadocWithoutTags() { // compliant
+  public void javadocWithoutTags() {
   }
 
   /**
    * @author John Doe
    * @version 1.0
    */
-  public void authorAndVersionTags() { // compliant
+  public void authorAndVersionTags() {
   }
 
   /**
    * @listeners - Type-only annotation, not applicable to methods
    */
-  public void typeOnlyTag() { // compliant
+  public void typeOnlyTag() {
   }
 
   /**
    * @parameters - Type-only annotation, not applicable to methods
    */
-  public void anotherTypeOnlyTag() { // compliant
+  public void anotherTypeOnlyTag() {
   }
 }

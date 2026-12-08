@@ -1,0 +1,725 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference - it refers to a capturing group that doesn\u0027t exist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 18,
+                  "endLine": 18,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference - it refers to a capturing group that doesn\u0027t exist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 18,
+                  "endLine": 20,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference - it refers to a capturing group that doesn\u0027t exist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 33,
+                  "endLine": 24,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference - it refers to a capturing group that doesn\u0027t exist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 24,
+                  "endLine": 31,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference - it refers to a capturing group that doesn\u0027t exist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 30,
+                  "endLine": 32,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 18,
+                  "endLine": 10,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 8,
+                  "endLine": 12,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 8,
+                  "endLine": 16,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 18,
+                  "endLine": 14,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 21,
+                  "endLine": 22,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 24,
+                  "endLine": 22,
+                  "endColumn": 27
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 25,
+                  "endLine": 23,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 31,
+                  "endLine": 23,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 18,
+                  "endLine": 26,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 27,
+                  "endLine": 26,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 29,
+                  "endLine": 27,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 18,
+                  "endLine": 27,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 21,
+                  "endLine": 28,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 24,
+                  "endLine": 28,
+                  "endColumn": 27
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 18,
+                  "endLine": 29,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 22,
+                  "endLine": 29,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 21,
+                  "endLine": 30,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 24,
+                  "endLine": 30,
+                  "endColumn": 27
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 19,
+                  "endLine": 33,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 18,
+                  "endLine": 33,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 19,
+                  "endLine": 34,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 18,
+                  "endLine": 34,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 21,
+                  "endLine": 35,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 26,
+                  "endLine": 35,
+                  "endColumn": 29
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 21,
+                  "endLine": 36,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 26,
+                  "endLine": 36,
+                  "endColumn": 29
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 54,
+                  "endLine": 58,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 57,
+                  "endLine": 58,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6001",
+          "level": "warning",
+          "message": {
+            "text": "Fix this backreference, so that it refers to a group that can be matched before it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 18,
+                  "endLine": 6,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImpossibleBackReferenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 8,
+                  "endLine": 8,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "This group is used in a backreference before it is defined"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

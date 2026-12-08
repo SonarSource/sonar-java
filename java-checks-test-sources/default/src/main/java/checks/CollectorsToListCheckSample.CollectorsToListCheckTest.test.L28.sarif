@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 160,
+                  "startColumn": 16,
+                  "endLine": 160,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 43,
+                  "endLine": 163,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 165,
+                  "startColumn": 52,
+                  "endLine": 165,
+                  "endColumn": 71
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 167,
+                  "startColumn": 45,
+                  "endLine": 167,
+                  "endColumn": 64
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 27,
+                  "endLine": 198,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 16,
+                  "endLine": 210,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 214,
+                  "startColumn": 27,
+                  "endLine": 214,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 16,
+                  "endLine": 28,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 16,
+                  "endLine": 39,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toList())\u0027 with \u0027Stream.toList()\u0027 and ensure that the list is unmodified."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 16,
+                  "endLine": 79,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toUnmodifiableList())\u0027 with \u0027Stream.toList()\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 16,
+                  "endLine": 35,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6204",
+          "level": "warning",
+          "message": {
+            "text": "Replace this usage of \u0027Stream.collect(Collectors.toUnmodifiableList())\u0027 with \u0027Stream.toList()\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectorsToListCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 16,
+                  "endLine": 43,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

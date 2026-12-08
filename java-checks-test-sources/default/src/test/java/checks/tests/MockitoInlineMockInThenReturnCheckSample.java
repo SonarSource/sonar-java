@@ -20,20 +20,20 @@ class MockitoInlineMockInThenReturnCheckSample {
   @Test
   void noncompliantInlineMock() {
     MyClass myMock = mock(MyClass.class);
-    when(myMock.foo()).thenReturn(mock(Foo.class)); // Noncompliant {{Extract this mock creation to a local variable.}}
-  //                              ^^^^^^^^^^^^^^^
+    when(myMock.foo()).thenReturn(mock(Foo.class));
+
   }
 
   @Test
   void compliantExtractedMock() {
     MyClass myMock = mock(MyClass.class);
     Foo fooMock = mock(Foo.class);
-    when(myMock.foo()).thenReturn(fooMock); // Compliant
+    when(myMock.foo()).thenReturn(fooMock);
   }
 
   @Test
   void compliantLiteralArg() {
     MyClass myMock = mock(MyClass.class);
-    when(myMock.foo()).thenReturn(null); // Compliant
+    when(myMock.foo()).thenReturn(null);
   }
 }

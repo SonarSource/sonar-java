@@ -2,12 +2,12 @@ package checks;
 
 class RawTypeCheckSample {
   class KnownParent {
-    public void method(Comparable arg1, String arg2) {} // Noncompliant
+    public void method(Comparable arg1, String arg2) {}
   }
 
   class ChildWithKnownHierarchy extends KnownParent {
     @Override
-    public int compare(Comparable first, Comparable second) { // Compliant because of the "@Override" annotation
+    public int compare(Comparable first, Comparable second) {
       checkNotNull(first);
       if (first == second) {
         return 0;
@@ -16,20 +16,20 @@ class RawTypeCheckSample {
       return second.compareTo(first);
     }
 
-    public void checkNotNull(Comparable left) { // Noncompliant
-//                           ^^^^^^^^^^
+    public void checkNotNull(Comparable left) {
+
     }
 
-    public void method(Comparable arg1, Unknown arg2) { // Compliant, unknown arg2 type, so may override
+    public void method(Comparable arg1, Unknown arg2) {
     }
   }
 
   class ChildWithUnknownHierarchy extends UnkownParent {
-    public void checkNotNull(Comparable left) { // Compliant, !private and !static, so may override
+    public void checkNotNull(Comparable left) {
     }
-    private void privateCheckNotNull(Comparable left) { // Noncompliant
+    private void privateCheckNotNull(Comparable left) {
     }
-    public static void staticCheckNotNull(Comparable left) { // Noncompliant
+    public static void staticCheckNotNull(Comparable left) {
     }
   }
 }

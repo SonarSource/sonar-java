@@ -27,24 +27,24 @@ public class StaticFieldInjectionNotSupportedCheckSample {
     @Autowired
     StaticInjectComponent(String s, String v){}
 
-    @javax.inject.Inject // Noncompliant {{Remove this injection annotation targeting the static field.}}
-  //^^^^^^^^^^^^^^^^^^^^
+    @javax.inject.Inject
+
     private static Integer staticInject1;
 
-    @Value("aValue") // Noncompliant
+    @Value("aValue")
     private static Integer staticValue;
 
-    @Inject // Noncompliant
+    @Inject
     public static String staticInject2;
 
-    @Autowired // Noncompliant
+    @Autowired
     static String staticAutowired;
 
-    @Autowired // Noncompliant
-    @Value("aValue") // Noncompliant
+    @Autowired
+    @Value("aValue")
     static String staticTwoAnnotation;
 
-    @Value("aValue") // Noncompliant
+    @Value("aValue")
     @AnAnnotation
     static String unrelatedAnnotation;
 
@@ -60,14 +60,14 @@ public class StaticFieldInjectionNotSupportedCheckSample {
     @Autowired
     public String instanceAutowired;
 
-    @Inject // Noncompliant {{Remove this injection annotation targeting the static method.}}
-  //^^^^^^^
+    @Inject
+
     static void staticInjectMethod(String s){}
 
-    @Autowired // Noncompliant
+    @Autowired
     static void staticAutowiredMethod(String s){}
 
-    @Value("aValue") // Noncompliant
+    @Value("aValue")
     static void staticValueMethod(String s){}
 
     @Inject
@@ -79,9 +79,9 @@ public class StaticFieldInjectionNotSupportedCheckSample {
     @Value("aValue")
     void instanceValueMethod(String s){}
 
-    static void staticValueParameter(@Value("aValue") String s){} // Noncompliant  {{Remove this injection annotation targeting the parameter.}}
-  //                                 ^^^^^^^^^^^^^^^^
-    static void staticAutowiredParameter(@Autowired String s){} // Noncompliant
+    static void staticValueParameter(@Value("aValue") String s){}
+
+    static void staticAutowiredParameter(@Autowired String s){}
 
     void instanceValueParameter(@Value("aValue") String s){}
   }

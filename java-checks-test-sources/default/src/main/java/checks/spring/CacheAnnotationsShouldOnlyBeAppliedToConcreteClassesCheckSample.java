@@ -10,10 +10,10 @@ import org.springframework.data.repository.Repository;
 
 public class CacheAnnotationsShouldOnlyBeAppliedToConcreteClassesCheckSample {
 
-  @Cacheable("aCache") // Noncompliant
+  @Cacheable("aCache")
   public interface InterfaceCacheable {
-    @Cacheable("aCache") // Noncompliant {{"@Cacheable" annotation should only be applied to concrete classes.}}
-  //^^^^^^^^^^^^^^^^^^^^
+    @Cacheable("aCache")
+
     String getData(String id);
   }
 
@@ -47,15 +47,15 @@ public class CacheAnnotationsShouldOnlyBeAppliedToConcreteClassesCheckSample {
   @Cacheable("aCache") // here we apply it on an annotation and not an interface. There is no problem.
   @interface MyAnnotation {}
 
-  @CacheConfig // Noncompliant {{"@CacheConfig" annotation should only be applied to concrete classes.}}
+  @CacheConfig
   public interface InterfaceCacheConfig { }
 
   @CacheConfig
   class ClassCacheConfig { }
 
-  @CachePut("aCache") // Noncompliant {{"@CachePut" annotation should only be applied to concrete classes.}}
+  @CachePut("aCache")
   public interface InterfaceCachePut {
-    @CachePut("aCache") // Noncompliant
+    @CachePut("aCache")
     String getData(String id);
   }
 
@@ -65,9 +65,9 @@ public class CacheAnnotationsShouldOnlyBeAppliedToConcreteClassesCheckSample {
     String getData(String id){return "";}
   }
 
-  @CacheEvict("aCache") // Noncompliant {{"@CacheEvict" annotation should only be applied to concrete classes.}}
+  @CacheEvict("aCache")
   public interface InterfaceCacheEvict {
-    @CacheEvict("aCache") // Noncompliant
+    @CacheEvict("aCache")
     String getData(String id);
   }
 
@@ -77,9 +77,9 @@ public class CacheAnnotationsShouldOnlyBeAppliedToConcreteClassesCheckSample {
     String getData(String id){return "";}
   }
 
-  @Caching // Noncompliant {{"@Caching" annotation should only be applied to concrete classes.}}
+  @Caching
   public interface InterfaceCaching {
-    @Caching // Noncompliant
+    @Caching
     String getData(String id);
   }
 
@@ -90,14 +90,14 @@ public class CacheAnnotationsShouldOnlyBeAppliedToConcreteClassesCheckSample {
   }
 
   interface MyRepository extends Repository<Integer, Integer> {
-    @Cacheable("aCache") // compliant, it is the only way to do it in repositories. I guess depending on proxy mode
+    @Cacheable("aCache")
     // repositories don't work at all
     Integer findById(Integer id);
 
-    @CachePut("aCache") // compliant
+    @CachePut("aCache")
     Integer findByIdCachePut(Integer id);
 
-    @CacheEvict("aCache") // compliant
+    @CacheEvict("aCache")
     Integer findByIdCacheEvict(Integer id);
 
     @org.springframework.cache.annotation.Cacheable("aCache")
@@ -105,10 +105,10 @@ public class CacheAnnotationsShouldOnlyBeAppliedToConcreteClassesCheckSample {
   }
 
   public interface MyCrudRepository extends CrudRepository<Integer, Integer> {
-    @CachePut("aCache") // compliant
+    @CachePut("aCache")
     Integer findByIdCachePut(Integer id);
 
-    @CacheEvict("aCache") // compliant
+    @CacheEvict("aCache")
     Integer findByIdCacheEvict(Integer id);
 
     @org.springframework.cache.annotation.Cacheable("aCache")

@@ -15,27 +15,27 @@ class DurationGetTemporalUnitCheckSample {
 
   long unsupported(Duration duration) {
     long result = 0;
-    result += duration.get(ChronoUnit.MINUTES); // Noncompliant {{"Duration.get()" only supports "SECONDS" and "NANOS"; use dedicated conversion methods instead.}}
-//                         ^^^^^^^^^^^^^^^^^^
-    result += duration.get(ChronoUnit.MILLIS); // Noncompliant {{"Duration.get()" only supports "SECONDS" and "NANOS"; use dedicated conversion methods instead.}}
-//                         ^^^^^^^^^^^^^^^^^
-    result += duration.get(MINUTES); // Noncompliant {{"Duration.get()" only supports "SECONDS" and "NANOS"; use dedicated conversion methods instead.}}
-//                         ^^^^^^^
-    result += duration.get(YEARS); // Noncompliant
-    result += duration.get(ChronoUnit.MICROS); // Noncompliant
-    result += duration.get(ChronoUnit.HOURS); // Noncompliant
-    result += duration.get(ChronoUnit.HALF_DAYS); // Noncompliant
-    result += duration.get(ChronoUnit.DAYS); // Noncompliant
-    result += duration.get(ChronoUnit.WEEKS); // Noncompliant
-    result += duration.get(ChronoUnit.MONTHS); // Noncompliant
-    result += duration.get(ChronoUnit.DECADES); // Noncompliant
-    result += duration.get(ChronoUnit.CENTURIES); // Noncompliant
-    result += duration.get(java.time.temporal.ChronoUnit.MILLENNIA); // Noncompliant
-    result += duration.get(ChronoUnit.ERAS); // Noncompliant
-    result += duration.get(ChronoUnit.FOREVER); // Noncompliant
+    result += duration.get(ChronoUnit.MINUTES);
 
-    result += duration.get((ChronoUnit.MINUTES)); // Noncompliant
-//                         ^^^^^^^^^^^^^^^^^^^^
+    result += duration.get(ChronoUnit.MILLIS);
+
+    result += duration.get(MINUTES);
+
+    result += duration.get(YEARS);
+    result += duration.get(ChronoUnit.MICROS);
+    result += duration.get(ChronoUnit.HOURS);
+    result += duration.get(ChronoUnit.HALF_DAYS);
+    result += duration.get(ChronoUnit.DAYS);
+    result += duration.get(ChronoUnit.WEEKS);
+    result += duration.get(ChronoUnit.MONTHS);
+    result += duration.get(ChronoUnit.DECADES);
+    result += duration.get(ChronoUnit.CENTURIES);
+    result += duration.get(java.time.temporal.ChronoUnit.MILLENNIA);
+    result += duration.get(ChronoUnit.ERAS);
+    result += duration.get(ChronoUnit.FOREVER);
+
+    result += duration.get((ChronoUnit.MINUTES));
+
     return result;
   }
 
@@ -74,10 +74,10 @@ class DurationGetTemporalUnitCheckSample {
 
   long customUnits(Duration duration) {
     long result = 0;
-    result += duration.get(CustomUnit.CUSTOM_MINUTES); // Noncompliant {{"Duration.get()" only supports "SECONDS" and "NANOS"; use dedicated conversion methods instead.}}
-//                         ^^^^^^^^^^^^^^^^^^^^^^^^^
-    result += duration.get(CUSTOM_MINUTES); // Noncompliant {{"Duration.get()" only supports "SECONDS" and "NANOS"; use dedicated conversion methods instead.}}
-//                         ^^^^^^^^^^^^^^
+    result += duration.get(CustomUnit.CUSTOM_MINUTES);
+
+    result += duration.get(CUSTOM_MINUTES);
+
     return result;
   }
 

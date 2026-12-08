@@ -9,57 +9,57 @@ import java.util.concurrent.TimeUnit;
 public class VirtualThreadNotSynchronizedCheckSample {
 
   void smoketest() {
-    Thread.startVirtualThread(() -> { // Noncompliant {{Use a platform thread instead of a virtual thread}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    Thread.startVirtualThread(() -> {
+
       synchronized(this) {
-//    ^^^^^^^^^^^^<
+
         System.out.println();
       }
     });
   }
 
   void runnableToCheckForSynchronized() {
-    Thread.startVirtualThread(() -> synchronizedMethod()); // Noncompliant
-    Thread.ofVirtual().start(() -> synchronizedMethod()); // Noncompliant
-    Thread.ofVirtual().unstarted(() -> synchronizedMethod()); // Noncompliant
+    Thread.startVirtualThread(() -> synchronizedMethod());
+    Thread.ofVirtual().start(() -> synchronizedMethod());
+    Thread.ofVirtual().unstarted(() -> synchronizedMethod());
 
     Thread.Builder builderToCheck = Thread.ofVirtual(); // Secondary
-    builderToCheck.start(() -> synchronizedMethod()); // Noncompliant
+    builderToCheck.start(() -> synchronizedMethod());
 
-    Executors.newVirtualThreadPerTaskExecutor().execute(() -> synchronizedMethod()); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^       ^^^^^^^^^^^^^^^^^^^^<
+    Executors.newVirtualThreadPerTaskExecutor().execute(() -> synchronizedMethod());
+
     ExecutorService executorToCheck = Executors.newVirtualThreadPerTaskExecutor();
-    executorToCheck.execute(() -> synchronizedMethod()); // Noncompliant
-    executorToCheck.submit(() -> synchronizedMethod()); // Noncompliant
-    executorToCheck.submit(() -> synchronizedMethodForCallable()); // Noncompliant
-    executorToCheck.submit(() -> synchronizedMethod(), 42); // Noncompliant
+    executorToCheck.execute(() -> synchronizedMethod());
+    executorToCheck.submit(() -> synchronizedMethod());
+    executorToCheck.submit(() -> synchronizedMethodForCallable());
+    executorToCheck.submit(() -> synchronizedMethod(), 42);
   }
 
   void runnableNotToCheckForSynchronized(){
-    Thread.ofPlatform().start(() -> synchronizedMethod()); // Compliant
-    Thread.ofPlatform().unstarted(() -> synchronizedMethod()); // Compliant
+    Thread.ofPlatform().start(() -> synchronizedMethod());
+    Thread.ofPlatform().unstarted(() -> synchronizedMethod());
 
-    Thread.Builder builderNotToCheck = Thread.ofPlatform(); // Compliant
-    builderNotToCheck.start(() -> synchronizedMethod()); // Compliant
+    Thread.Builder builderNotToCheck = Thread.ofPlatform();
+    builderNotToCheck.start(() -> synchronizedMethod());
 
-    Executors.newSingleThreadExecutor().execute(() -> synchronizedMethod()); // Compliant
+    Executors.newSingleThreadExecutor().execute(() -> synchronizedMethod());
     ExecutorService executorNotToCheck = Executors.newCachedThreadPool();
-    executorNotToCheck.execute(() -> synchronizedMethod()); // Compliant
-    executorNotToCheck.submit(() -> synchronizedMethod()); // Compliant
-    executorNotToCheck.submit(() -> synchronizedMethodForCallable()); // Compliant
-    executorNotToCheck.submit(() -> synchronizedMethod(), 42); // Compliant
+    executorNotToCheck.execute(() -> synchronizedMethod());
+    executorNotToCheck.submit(() -> synchronizedMethod());
+    executorNotToCheck.submit(() -> synchronizedMethodForCallable());
+    executorNotToCheck.submit(() -> synchronizedMethod(), 42);
   }
 
   void runnableToCheckForSynchronized(Thread.Builder.OfVirtual builderToCheck) {
-    builderToCheck.start(() -> synchronizedMethod()); // Noncompliant
+    builderToCheck.start(() -> synchronizedMethod());
   }
 
   void runnableNotToCheckForSynchronized(Thread.Builder.OfPlatform builderNotToCheck) {
-    builderNotToCheck.start(() -> synchronizedMethod()); // Compliant
+    builderNotToCheck.start(() -> synchronizedMethod());
   }
 
   void runnableNotToCheckForSynchronized(Thread.Builder builderNotToCheck) {
-    builderNotToCheck.start(() -> synchronizedMethod()); // Compliant
+    builderNotToCheck.start(() -> synchronizedMethod());
   }
 
   private synchronized void synchronizedMethod() {}
@@ -69,7 +69,7 @@ public class VirtualThreadNotSynchronizedCheckSample {
 
   private void methodWithSynchronizedBlock() {
     synchronized (this) {}
-//  ^^^^^^^^^^^^>
+
   }
 
   private void methodInvokingSynchronizedBlockL2() {
@@ -88,20 +88,20 @@ public class VirtualThreadNotSynchronizedCheckSample {
   }
 
   void testPropagationOfSynchronizedAttribute(boolean condition) {
-    Thread.startVirtualThread(() -> { // Noncompliant
+    Thread.startVirtualThread(() -> {
       synchronizedMethod();
     });
 
-    Thread.startVirtualThread(() -> { // Compliant
+    Thread.startVirtualThread(() -> {
       nonSynchronizedMethod();
     });
 
-    Thread.startVirtualThread(() -> { // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    Thread.startVirtualThread(() -> {
+
       methodWithSynchronizedBlock();
     });
 
-    Thread.startVirtualThread(() -> { // Noncompliant
+    Thread.startVirtualThread(() -> {
       if (condition) {
         System.out.println();
         synchronized (this) {
@@ -110,29 +110,29 @@ public class VirtualThreadNotSynchronizedCheckSample {
       }
     });
 
-    Thread.startVirtualThread(() -> { // Noncompliant
+    Thread.startVirtualThread(() -> {
       if (condition) {
         System.out.println();
         methodWithSynchronizedBlock();
       }
     });
 
-    Thread.startVirtualThread(() -> { // Compliant
+    Thread.startVirtualThread(() -> {
       if (condition) {
         System.out.println();
         nonSynchronizedMethod();
       }
     });
 
-    Thread.startVirtualThread(() -> { // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    Thread.startVirtualThread(() -> {
+
       methodInvokingSynchronizedBlockL4();
     });
   }
 
   void increaseCoverageNoVariableTree() {
-    builderNotToCheck.start(() -> synchronizedMethod()); // Compliant
-    executorNotToCheck.execute(() -> synchronizedMethod()); // Compliant
+    builderNotToCheck.start(() -> synchronizedMethod());
+    executorNotToCheck.execute(() -> synchronizedMethod());
   }
 
   private ExecutorService executorNotToCheck;
@@ -141,11 +141,11 @@ public class VirtualThreadNotSynchronizedCheckSample {
   void increaseCoverageVariableWithoutInitializer() {
     Thread.Builder builderToCheck;
     builderToCheck = Thread.ofVirtual();
-    builderToCheck.start(() -> synchronizedMethod()); // Compliant
+    builderToCheck.start(() -> synchronizedMethod());
   }
 
   void increaseCoverageSynchronizedAttributeAlreadyFound() {
-    Thread.startVirtualThread(() -> { // Noncompliant
+    Thread.startVirtualThread(() -> {
       synchronized(this) {}
       synchronized(this) {}
       synchronizedMethod();
@@ -153,7 +153,7 @@ public class VirtualThreadNotSynchronizedCheckSample {
   }
 
   void increaseCoverageMethodHasNoBlock(Fooable fooable) {
-    Thread.startVirtualThread(() -> { // Compliant
+    Thread.startVirtualThread(() -> {
       fooable.foo();
     });
   }
@@ -167,7 +167,7 @@ public class VirtualThreadNotSynchronizedCheckSample {
       super(2,4,20,TimeUnit.SECONDS, null);
     }
     void submit(RunnableFuture<Void> runnableFuture) {
-      execute( runnableFuture ); // Compliant, custom ThreadPoolExecutor
+      execute( runnableFuture );
     }
   }
 

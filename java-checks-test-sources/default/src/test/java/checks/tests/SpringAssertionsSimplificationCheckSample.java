@@ -21,43 +21,43 @@ public class SpringAssertionsSimplificationCheckSample {
   void couldBeSimplified() {
     ModelAndView mav = getMyModelAndView();
 
-    assertEquals("register", mav.getViewName()); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertViewName".}}
-//  ^^^^^^^^^^^^
-    assertTrue((Boolean) mav.getModelMap().get("myAttribute")); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertModelAttributeValue".}}
-//  ^^^^^^^^^^
-    assertFalse((Boolean) mav.getModelMap().get("myAttribute")); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertModelAttributeValue".}}
-    assertEquals(myObject, mav.getModelMap().get("myAttribute")); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertModelAttributeValue".}}
+    assertEquals("register", mav.getViewName());
 
-    assertEquals("register", mav.getView().toString()); // Compliant
-    helper(mav.getViewName()); // Compliant
-    helper(mav.getModelMap().get("myAttribute")); // Compliant
-    assertEquals(myObject, helper(mav.getModelMap())); // Compliant
+    assertTrue((Boolean) mav.getModelMap().get("myAttribute"));
+
+    assertFalse((Boolean) mav.getModelMap().get("myAttribute"));
+    assertEquals(myObject, mav.getModelMap().get("myAttribute"));
+
+    assertEquals("register", mav.getView().toString());
+    helper(mav.getViewName());
+    helper(mav.getModelMap().get("myAttribute"));
+    assertEquals(myObject, helper(mav.getModelMap()));
 
     ModelMap modelMap = mav.getModelMap();
-    assertTrue((Boolean) modelMap.get("myAttribute")); // Noncompliant
-    assertFalse((Boolean) modelMap.get("myAttribute")); // Noncompliant
-    assertEquals(myObject, modelMap.get("myAttribute")); // Noncompliant
+    assertTrue((Boolean) modelMap.get("myAttribute"));
+    assertFalse((Boolean) modelMap.get("myAttribute"));
+    assertEquals(myObject, modelMap.get("myAttribute"));
 
     Object o = modelMap.get("myAttribute");
 
     // AssertJ
-    assertThat(mav.getViewName()).isEqualTo("register"); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertViewName".}}
-//  ^^^^^^^^^^
-    assertThat((Boolean) mav.getModelMap().get("myAttribute")).isTrue(); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertModelAttributeValue".}}
-    assertThat((Boolean) mav.getModelMap().get("myAttribute")).isFalse(); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertModelAttributeValue".}}
-    assertThat(mav.getModelMap().get("myAttribute")).isEqualTo(myObject); // Noncompliant {{Replace this assertion by "ModelAndViewAssert.assertModelAttributeValue".}}
+    assertThat(mav.getViewName()).isEqualTo("register");
 
-    assertThat(mav.getViewName()).isNotNull(); // Compliant
-    assertThat(mav.getModelMap().get("myAttribute")).isInstanceOf(Boolean.class); // Compliant
+    assertThat((Boolean) mav.getModelMap().get("myAttribute")).isTrue();
+    assertThat((Boolean) mav.getModelMap().get("myAttribute")).isFalse();
+    assertThat(mav.getModelMap().get("myAttribute")).isEqualTo(myObject);
+
+    assertThat(mav.getViewName()).isNotNull();
+    assertThat(mav.getModelMap().get("myAttribute")).isInstanceOf(Boolean.class);
 
     // Fest
-    org.fest.assertions.Assertions.assertThat(mav.getViewName()).isEqualTo("register"); // Noncompliant
-    org.fest.assertions.Assertions.assertThat((Boolean) mav.getModelMap().get("myAttribute")).isTrue(); // Noncompliant
-    org.fest.assertions.Assertions.assertThat((Boolean) mav.getModelMap().get("myAttribute")).isFalse(); // Noncompliant
-    org.fest.assertions.Assertions.assertThat(mav.getModelMap().get("myAttribute")).isEqualTo(myObject); // Noncompliant
+    org.fest.assertions.Assertions.assertThat(mav.getViewName()).isEqualTo("register");
+    org.fest.assertions.Assertions.assertThat((Boolean) mav.getModelMap().get("myAttribute")).isTrue();
+    org.fest.assertions.Assertions.assertThat((Boolean) mav.getModelMap().get("myAttribute")).isFalse();
+    org.fest.assertions.Assertions.assertThat(mav.getModelMap().get("myAttribute")).isEqualTo(myObject);
 
-    org.fest.assertions.Assertions.assertThat(mav.getViewName()).isNotNull(); // Compliant
-    org.fest.assertions.Assertions.assertThat(mav.getModelMap().get("myAttribute")).isInstanceOf(Boolean.class); // Compliant
+    org.fest.assertions.Assertions.assertThat(mav.getViewName()).isNotNull();
+    org.fest.assertions.Assertions.assertThat(mav.getModelMap().get("myAttribute")).isInstanceOf(Boolean.class);
   }
 
   @Test

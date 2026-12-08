@@ -7,7 +7,7 @@ import java.sql.SQLException;
 abstract class PreparedStatementAndResultSetCheckSample extends UnknownClassFromSamePackage {
   abstract PreparedStatement getPreparedStatement(String s);
   void unknownQuery() throws SQLException {
-    PreparedStatement ps = getPreparedStatement(UNKNOWN_QUERY_FROM_UNKNOWN_PARENT); // Compliant
+    PreparedStatement ps = getPreparedStatement(UNKNOWN_QUERY_FROM_UNKNOWN_PARENT);
     ps.setDouble(2, 0.0);
   }
 

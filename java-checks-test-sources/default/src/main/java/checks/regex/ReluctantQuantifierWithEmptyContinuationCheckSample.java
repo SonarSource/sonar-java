@@ -10,64 +10,64 @@ public class ReluctantQuantifierWithEmptyContinuationCheckSample {
   void noncompliant(String str) {
     // ====== Reluctant quantifier that will only ever match the empty string ======
     // Partial match
-    Pattern.compile(".*?").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
-    Pattern.compile(".+?").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 1 repetition.}}
-    Pattern.compile(".{4}?").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 4 repetitions.}}
-    Pattern.compile(".{2,4}?").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 2 repetitions.}}
-    Pattern.compile(".*?x?").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
-//                   ^^^
-    Pattern.compile(".*?()").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
-    Pattern.compile(".*?x?^").matcher(str).find(); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
-    str.split(".*?x?^"); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
-    Matcher mPartial = Pattern.compile(".*?").matcher(str); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
+    Pattern.compile(".*?").matcher(str).find();
+    Pattern.compile(".+?").matcher(str).find();
+    Pattern.compile(".{4}?").matcher(str).find();
+    Pattern.compile(".{2,4}?").matcher(str).find();
+    Pattern.compile(".*?x?").matcher(str).find();
+
+    Pattern.compile(".*?()").matcher(str).find();
+    Pattern.compile(".*?x?^").matcher(str).find();
+    str.split(".*?x?^");
+    Matcher mPartial = Pattern.compile(".*?").matcher(str);
     mPartial.find();
-    RegExUtils.removeAll(str, ".*?"); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
-    Pattern p = Pattern.compile(".*?"); // Noncompliant {{Fix this reluctant quantifier that will only ever match 0 repetitions.}}
+    RegExUtils.removeAll(str, ".*?");
+    Pattern p = Pattern.compile(".*?");
     RegExUtils.removeAll(str, p);
 
     // ====== Unnecessarily reluctant quantifier ======
     // Full match (implicitly end with end anchor "$")
-    str.matches(".*?"); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    Matcher mFull = Pattern.compile(".*?").matcher(str); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+    str.matches(".*?");
+    Matcher mFull = Pattern.compile(".*?").matcher(str);
     mFull.matches();
-    str.matches(".*?()"); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    str.matches(".*?()*"); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    str.matches(".*?((?=))*"); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    str.matches(".*?(?!x)"); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+    str.matches(".*?()");
+    str.matches(".*?()*");
+    str.matches(".*?((?=))*");
+    str.matches(".*?(?!x)");
     // Followed explicitly by end anchor ("$")
-    Pattern.compile(".*?$").matcher(str).matches(); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    Pattern.compile(".*?()$").matcher(str).matches(); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+    Pattern.compile(".*?$").matcher(str).matches();
+    Pattern.compile(".*?()$").matcher(str).matches();
     // The match type does not change anything
-    Pattern.compile(".*?$").matcher(str).find(); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    Pattern.compile(".*?()$").matcher(str).find(); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+    Pattern.compile(".*?$").matcher(str).find();
+    Pattern.compile(".*?()$").matcher(str).find();
     // Even when the match type is both or unknown, the reluctant quantifier is still useless if we have an explicit "$"
-    Matcher mBoth = Pattern.compile(".*?$").matcher(str); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+    Matcher mBoth = Pattern.compile(".*?$").matcher(str);
     mBoth.find();
     mBoth.matches();
-    Pattern.compile(".*?$").matcher(str); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
-    Pattern.compile(".*?()$").matcher(str); // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+    Pattern.compile(".*?$").matcher(str);
+    Pattern.compile(".*?()$").matcher(str);
   }
   // Full match
-  @Email(regexp = ".*?") // Noncompliant {{Remove the '?' from this unnecessarily reluctant quantifier.}}
+  @Email(regexp = ".*?")
   void fullMatch() { }
 
-  @jakarta.validation.constraints.Email(regexp = ".*?") // Noncompliant
+  @jakarta.validation.constraints.Email(regexp = ".*?")
   void fullMatchJakarta() { }
 
   Matcher compliant(String str) {
     str.matches(".*?x");
     str.matches(".*?x?");
     str.split(".*?x");
-    str.matches("(.*?)x?"); // Compliant because the last x won't be included in the `.*?` if the string ends with x
+    str.matches("(.*?)x?");
     str.matches(".*?x*");
     Pattern.compile("(.*?)x?").matcher(str).matches();
-    Matcher m = Pattern.compile(".*?").matcher(str); // Compliant because it's used both for a full match and a partial match
+    Matcher m = Pattern.compile(".*?").matcher(str);
     m.find();
     m.matches();
 
-    Pattern.compile(".*?"); // Compliant because unused
+    Pattern.compile(".*?");
 
-    Matcher m2 = Pattern.compile(".*?").matcher(str); // Compliant because the matcher is returned so we may be using it for a full match later
+    Matcher m2 = Pattern.compile(".*?").matcher(str);
     return m2;
   }
 

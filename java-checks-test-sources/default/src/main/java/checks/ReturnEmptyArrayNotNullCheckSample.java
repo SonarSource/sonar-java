@@ -20,8 +20,8 @@ class ReturnEmptyArrayNotNullCheckSampleA {
   }
 
   public int[] f2() {
-    return null; // Noncompliant {{Return an empty array instead of null.}}
-//         ^^^^
+    return null;
+
   }
 
   public Object f3() {
@@ -29,7 +29,7 @@ class ReturnEmptyArrayNotNullCheckSampleA {
   }
 
   public Object f4()[] {
-    return null; // Noncompliant
+    return null;
   }
 
   public int[] f5(boolean cond) {
@@ -39,42 +39,42 @@ class ReturnEmptyArrayNotNullCheckSampleA {
       }
 
       public int[] g2() {
-        return null; // Noncompliant
+        return null;
       }
     };
     if (cond) {
       return new int[0];
     }
-    return null; // Noncompliant
+    return null;
   }
 
   public List f6() {
-    return null; // Noncompliant
+    return null;
   }
 
   public ArrayList f7() {
-    return null; // Noncompliant
+    return null;
   }
 
   public Set<Integer> f8(boolean cond) {
     if (cond) {
       return Collections.EMPTY_SET;
     }
-    return null; // Noncompliant {{Return an empty collection instead of null.}}
+    return null;
   }
 
   public <T> List<Integer>[] f9() {
-    return null; // Noncompliant {{Return an empty array instead of null.}}
+    return null;
   }
 
   public java.util.Collection f10() {
-    return null; // Noncompliant
+    return null;
   }
 }
 
 interface ReturnEmptyArrayNotNullCheckSampleB{
   default int[] a(){
-    return null; // Noncompliant
+    return null;
   }
 
   default int[] b(){
@@ -82,7 +82,7 @@ interface ReturnEmptyArrayNotNullCheckSampleB{
   }
 
   default List<String> c(){
-    return null; // Noncompliant
+    return null;
   }
 
   default List<String> d(){
@@ -90,7 +90,7 @@ interface ReturnEmptyArrayNotNullCheckSampleB{
   }
 
   default <T> int[] e(){
-    return null; // Noncompliant
+    return null;
   }
 
   default <T> int[] f(){
@@ -101,7 +101,7 @@ interface ReturnEmptyArrayNotNullCheckSampleB{
 class ReturnEmptyArrayNotNullCheckSampleC {
   @SuppressWarnings("Something")
   public int[] gul() {
-    return null; // Noncompliant
+    return null;
   }
 
   @Nullable
@@ -148,11 +148,11 @@ class ReturnEmptyArrayNotNullCheckSampleC {
 class ReturnEmptyArrayNotNullCheckSampleD implements ItemProcessor<Integer, List<String>> {
   @Override
   public List<String> process(Integer i) {
-    return null; // Compliant: ItemProcessor requires to return null value to stop the processing
+    return null;
   }
 
   public List<String> process2(Integer i) {
-    return null; // Noncompliant
+    return null;
   }
 }
 
@@ -163,14 +163,14 @@ interface ReturnEmptyArrayNotNullCheckSampleE {
 class ReturnEmptyArrayNotNullCheckSampleF implements ReturnEmptyArrayNotNullCheckSampleE {
   @Override
   public List<String> bar() {
-    return null; // Noncompliant
+    return null;
   }
 }
 
 class ReturnEmptyArrayNotNullCheckSampleG implements ItemProcessor<Integer, List<String>>, ReturnEmptyArrayNotNullCheckSampleE {
   @Override
   public List<String> bar() {
-    return null; // Noncompliant
+    return null;
   }
 
   @Override
@@ -182,10 +182,10 @@ class ReturnEmptyArrayNotNullCheckSampleG implements ItemProcessor<Integer, List
 class ReturnEmptyArrayNotNullCheckSampleH implements ItemProcessor<Integer, Integer[]> {
   @Override
   public Integer[] process(Integer a) {
-    return null; // Compliant
+    return null;
   }
 
   public int[] process(String a) {
-    return null; // Noncompliant
+    return null;
   }
 }

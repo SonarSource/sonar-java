@@ -1,0 +1,639 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 5,
+                  "endLine": 104,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 17,
+                  "endLine": 102,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"count\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 5,
+                  "endLine": 139,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 17,
+                  "endLine": 137,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"count\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 20,
+                  "endLine": 10,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Field \"note\" is not explicitly initialized by this copy constructor."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 17,
+                  "endLine": 11,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Field \"retries\" is not explicitly initialized by this copy constructor."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 21,
+                  "endLine": 12,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Field \"enabled\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 5,
+                  "endLine": 151,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 17,
+                  "endLine": 149,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"value\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 5,
+                  "endLine": 163,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 161,
+                  "startColumn": 17,
+                  "endLine": 161,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"value\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 187,
+                  "startColumn": 5,
+                  "endLine": 187,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 183,
+                  "startColumn": 17,
+                  "endLine": 183,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Field \"lambdaValue\" is not explicitly initialized by this copy constructor."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 184,
+                  "startColumn": 17,
+                  "endLine": 184,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Field \"localClassValue\" is not explicitly initialized by this copy constructor."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 17,
+                  "endLine": 185,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "Field \"anonymousClassValue\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 207,
+                  "startColumn": 5,
+                  "endLine": 207,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 205,
+                  "startColumn": 20,
+                  "endLine": 205,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Field \"label\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 222,
+                  "startColumn": 5,
+                  "endLine": 222,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 220,
+                  "startColumn": 17,
+                  "endLine": 220,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Field \"second\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 351,
+                  "startColumn": 7,
+                  "endLine": 351,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 349,
+                  "startColumn": 19,
+                  "endLine": 349,
+                  "endColumn": 29
+                }
+              },
+              "message": {
+                "text": "Field \"innerValue\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 361,
+                  "startColumn": 5,
+                  "endLine": 361,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 358,
+                  "startColumn": 17,
+                  "endLine": 358,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"value\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 381,
+                  "startColumn": 5,
+                  "endLine": 381,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 379,
+                  "startColumn": 17,
+                  "endLine": 379,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"value\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 5,
+                  "endLine": 48,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 15,
+                  "endLine": 46,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Field \"second\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 17,
+                  "endLine": 54,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"value\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9365",
+          "level": "warning",
+          "message": {
+            "text": "This copy constructor leaves eligible fields uninitialized; initialize them explicitly to distinguish omissions from intentional resets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 5,
+                  "endLine": 64,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CopyConstructorMissesFieldCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 17,
+                  "endLine": 62,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Field \"value\" is not explicitly initialized by this copy constructor."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

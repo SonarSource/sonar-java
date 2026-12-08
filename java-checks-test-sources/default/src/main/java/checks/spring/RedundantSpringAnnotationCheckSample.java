@@ -25,72 +25,72 @@ import org.springframework.web.bind.annotation.RestController;
 
 // === Stereotype redundancy ===
 
-@Component // Noncompliant {{Remove this "@Component" annotation, already implied by "@Service".}}
+@Component
 @Service
 class ComponentWithService {
 }
 
-@Component // Noncompliant {{Remove this "@Component" annotation, already implied by "@Repository".}}
+@Component
 @Repository
 class ComponentWithRepository {
 }
 
-@Component // Noncompliant {{Remove this "@Component" annotation, already implied by "@Controller".}}
+@Component
 @Controller
 class ComponentWithController {
 }
 
-@Component // Noncompliant {{Remove this "@Component" annotation, already implied by "@Configuration".}}
+@Component
 @Configuration
 class ComponentWithConfiguration {
 }
 
 // === RestController composition ===
 
-@Controller // Noncompliant {{Remove this "@Controller" annotation, already implied by "@RestController".}}
+@Controller
 @RestController
 class ControllerWithRestController {
 }
 
-@ResponseBody // Noncompliant {{Remove this "@ResponseBody" annotation, already implied by "@RestController".}}
+@ResponseBody
 @RestController
 class ResponseBodyWithRestController {
 }
 
 // === SpringBootApplication composition ===
 
-@Configuration // Noncompliant {{Remove this "@Configuration" annotation, already implied by "@SpringBootApplication".}}
+@Configuration
 @SpringBootApplication
 class ConfigurationWithSpringBootApp {
 }
 
-@EnableAutoConfiguration // Noncompliant {{Remove this "@EnableAutoConfiguration" annotation, already implied by "@SpringBootApplication".}}
+@EnableAutoConfiguration
 @SpringBootApplication
 class EnableAutoConfigWithSpringBootApp {
 }
 
-@ComponentScan // Noncompliant {{Remove this "@ComponentScan" annotation, already implied by "@SpringBootApplication".}}
+@ComponentScan
 @SpringBootApplication
 class ComponentScanWithSpringBootApp {
 }
 
-@SpringBootConfiguration // Noncompliant {{Remove this "@SpringBootConfiguration" annotation, already implied by "@SpringBootApplication".}}
+@SpringBootConfiguration
 @SpringBootApplication
 class SpringBootConfigWithSpringBootApp {
 }
 
 // === Multiple redundant annotations on same class ===
 
-@Configuration // Noncompliant {{Remove this "@Configuration" annotation, already implied by "@SpringBootApplication".}}
-@EnableAutoConfiguration // Noncompliant {{Remove this "@EnableAutoConfiguration" annotation, already implied by "@SpringBootApplication".}}
-@ComponentScan // Noncompliant {{Remove this "@ComponentScan" annotation, already implied by "@SpringBootApplication".}}
+@Configuration
+@EnableAutoConfiguration
+@ComponentScan
 @SpringBootApplication
 class AllRedundantWithSpringBootApp {
 }
 
 // === Spring Test redundancy ===
 
-@ExtendWith(SpringExtension.class) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@SpringBootTest".}}
+@ExtendWith(SpringExtension.class)
 @SpringBootTest
 class ExtendWithSpringExtAndSpringBootTest {
   @Test
@@ -98,28 +98,28 @@ class ExtendWithSpringExtAndSpringBootTest {
   }
 }
 
-@ExtendWith(SpringExtension.class) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@WebMvcTest".}}
+@ExtendWith(SpringExtension.class)
 @WebMvcTest
 class ExtendWithSpringExtAndWebMvcTest {
 }
 
-@ExtendWith(SpringExtension.class) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@DataJpaTest".}}
+@ExtendWith(SpringExtension.class)
 @DataJpaTest
 class ExtendWithSpringExtAndDataJpaTest {
 }
 
-@ExtendWith(SpringExtension.class) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@WebFluxTest".}}
+@ExtendWith(SpringExtension.class)
 @WebFluxTest
 class ExtendWithSpringExtAndWebFluxTest {
 }
 
-@Transactional // Noncompliant {{Remove this "@Transactional" annotation, already implied by "@DataJpaTest".}}
+@Transactional
 @DataJpaTest
 class TransactionalWithDataJpaTest {
 }
 
-@ExtendWith(SpringExtension.class) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@DataJpaTest".}}
-@Transactional // Noncompliant {{Remove this "@Transactional" annotation, already implied by "@DataJpaTest".}}
+@ExtendWith(SpringExtension.class)
+@Transactional
 @DataJpaTest
 class MultipleRedundantWithDataJpaTest {
 }
@@ -244,7 +244,7 @@ class EnableAutoConfigWithExcludeAndSpringBootApp {
 
 // === Compliant: Repeatable @ExtendWith — only SpringExtension instance reported, not MockitoExtension ===
 
-@ExtendWith(SpringExtension.class) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@SpringBootTest".}}
+@ExtendWith(SpringExtension.class)
 @ExtendWith(org.mockito.junit.jupiter.MockitoExtension.class)
 @SpringBootTest
 class RepeatableExtendWithSpringBootTest {
@@ -260,12 +260,12 @@ class RepeatableComponentScanWithSpringBootApp {
 
 // === @ExtendWith with single-element array syntax ===
 
-@ExtendWith({SpringExtension.class}) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@SpringBootTest".}}
+@ExtendWith({SpringExtension.class})
 @SpringBootTest
 class ExtendWithArraySingleSpringExtension {
 }
 
-@ExtendWith({SpringExtension.class}) // Noncompliant {{Remove this "@ExtendWith" annotation, already implied by "@WebMvcTest".}}
+@ExtendWith({SpringExtension.class})
 @WebMvcTest
 class ExtendWithArraySingleSpringExtensionWebMvc {
 }
@@ -286,7 +286,7 @@ class ExtendWithArraySingleMockitoExtension {
 
 // === Records with redundant annotations ===
 
-@Component // Noncompliant {{Remove this "@Component" annotation, already implied by "@Service".}}
+@Component
 @Service
 record OrderServiceRecord(String name) {
 }

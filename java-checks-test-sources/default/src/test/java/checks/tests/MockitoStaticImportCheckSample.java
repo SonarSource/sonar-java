@@ -24,41 +24,41 @@ class MockitoStaticImportCheckSample {
 
   @Test
   void noncompliant_mock() {
-    MyService service = Mockito.mock(MyService.class); // Noncompliant {{Use a static import for "mock".}}
+    MyService service = Mockito.mock(MyService.class);
     verify(service).getValue();
   }
 
   @Test
   void noncompliant_when() {
     MyService service = mock(MyService.class);
-    Mockito.when(service.getValue()).thenReturn(42); // Noncompliant {{Use a static import for "when".}}
+    Mockito.when(service.getValue()).thenReturn(42);
     verify(service).getValue();
   }
 
   @Test
   void noncompliant_spy_on_instance() {
     MyService service = mock(MyService.class);
-    MyService spied = Mockito.spy(service); // Noncompliant {{Use a static import for "spy".}}
+    MyService spied = Mockito.spy(service);
     verify(spied).getValue();
   }
 
   @Test
   void noncompliant_spy_on_class() {
-    MyService spied = Mockito.spy(MyService.class); // Noncompliant {{Use a static import for "spy".}}
+    MyService spied = Mockito.spy(MyService.class);
     verify(spied).getValue();
   }
 
   @Test
   void noncompliant_doReturn() {
     MyService spied = spy(MyService.class);
-    Mockito.doReturn(42).when(spied).getValue(); // Noncompliant {{Use a static import for "doReturn".}}
+    Mockito.doReturn(42).when(spied).getValue();
     verify(spied).getValue();
   }
 
   @Test
   void noncompliant_doThrow() {
     MyService spied = spy(MyService.class);
-    Mockito.doThrow(new RuntimeException()).when(spied).getValue(); // Noncompliant {{Use a static import for "doThrow".}}
+    Mockito.doThrow(new RuntimeException()).when(spied).getValue();
     verify(spied).getValue();
   }
 
@@ -66,7 +66,7 @@ class MockitoStaticImportCheckSample {
   void noncompliant_verify() {
     MyService service = mock(MyService.class);
     service.getValue();
-    Mockito.verify(service).getValue(); // Noncompliant {{Use a static import for "verify".}}
+    Mockito.verify(service).getValue();
   }
 
   @Test
@@ -74,13 +74,13 @@ class MockitoStaticImportCheckSample {
     MyService service = mock(MyService.class);
     service.getValue();
     service.getValue();
-    verify(service, Mockito.times(2)).getValue(); // Noncompliant {{Use a static import for "times".}}
+    verify(service, Mockito.times(2)).getValue();
   }
 
   @Test
   void noncompliant_never() {
     MyService service = mock(MyService.class);
-    verify(service, Mockito.never()).getValue(); // Noncompliant {{Use a static import for "never".}}
+    verify(service, Mockito.never()).getValue();
   }
 
 
@@ -89,25 +89,25 @@ class MockitoStaticImportCheckSample {
     MyService service = mock(MyService.class);
     service.getValue();
     service.getValue();
-    Mockito.verify(service, // Noncompliant {{Use a static import for "verify".}}
-      Mockito.times(2)) // Noncompliant {{Use a static import for "times".}}
+    Mockito.verify(service,
+      Mockito.times(2))
       .getValue();
   }
 
   @Test
   void noncompliant_verify_and_never() {
     MyService service = mock(MyService.class);
-    Mockito.verify(service, // Noncompliant {{Use a static import for "verify".}}
-      Mockito.never()) // Noncompliant {{Use a static import for "never".}}
+    Mockito.verify(service,
+      Mockito.never())
       .getValue();
   }
 
   @Test
   void noncompliant_mock_inside_when() {
-    Mockito.when( // Noncompliant {{Use a static import for "when".}}
-      Mockito.mock(MyService.class).getValue()) // Noncompliant {{Use a static import for "mock".}}
+    Mockito.when(
+      Mockito.mock(MyService.class).getValue())
       .thenReturn(42);
-    verify(Mockito.mock(MyService.class)).getValue(); // Noncompliant {{Use a static import for "mock".}}
+    verify(Mockito.mock(MyService.class)).getValue();
   }
 
   @Test
@@ -160,7 +160,7 @@ class MockitoStaticImportCheckSample {
 
   @Test
   void noncompliant_parameterized_type_witness() {
-    final List<MyService> mock = Mockito.<List<MyService>>mock(); // Noncompliant
+    final List<MyService> mock = Mockito.<List<MyService>>mock();
     verify(mock).size();
   }
 
@@ -171,7 +171,7 @@ class MockitoStaticImportCheckSample {
     void compliant_local_method_in_class() {
       MyService service = mock(MyService.class);
       service.getValue();
-      Mockito.verify(service).getValue(); // Compliant - local verify() shadows the static import
+      Mockito.verify(service).getValue();
     }
   }
 
@@ -181,7 +181,7 @@ class MockitoStaticImportCheckSample {
 
     void compliant_local_method_in_enum() {
       MyService service = mock(MyService.class);
-      Mockito.verify(service).getValue(); // Compliant
+      Mockito.verify(service).getValue();
     }
   }
 
@@ -190,7 +190,7 @@ class MockitoStaticImportCheckSample {
 
     default void compliant_local_method_in_interface() {
       MyService service = mock(MyService.class);
-      Mockito.verify(service).getValue(); // Compliant
+      Mockito.verify(service).getValue();
     }
   }
 
@@ -198,7 +198,7 @@ class MockitoStaticImportCheckSample {
     MyService mock(Class<MyService> myServiceClass) { return null; }
 
     void compliant_local_method_in_record() {
-      MyService service = Mockito.mock(MyService.class); // Compliant - local mock() is in scope
+      MyService service = Mockito.mock(MyService.class);
       verify(service).getValue();
     }
   }

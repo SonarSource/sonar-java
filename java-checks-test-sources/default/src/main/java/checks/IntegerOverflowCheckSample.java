@@ -10,25 +10,25 @@ import java.util.function.IntSupplier;
 
 class IntegerOverflowCheckSample {
 
-  int intAddition = Integer.MAX_VALUE + 1; // Noncompliant
-//                  ^^^^^^^^^^^^^^^^^^^^^
-  int intSubtraction = Integer.MIN_VALUE - 1; // Noncompliant
-//                     ^^^^^^^^^^^^^^^^^^^^^
-  int intMultiplication = 1_000_000 * 10_000; // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^
-  long longAddition = Long.MAX_VALUE + 1L; // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^
-  long longSubtraction = Long.MIN_VALUE - 1L; // Noncompliant
-//                       ^^^^^^^^^^^^^^^^^^^
-  long longMultiplication = 4_000_000_000L * 4_000_000_000L; // Noncompliant
-//                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  int intAddition = Integer.MAX_VALUE + 1;
 
-  int nested = Integer.MAX_VALUE + 1; // Noncompliant
-//             ^^^^^^^^^^^^^^^^^^^^^
-  int wrappedExact = (Integer.MAX_VALUE + 1) + Integer.MAX_VALUE; // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^^^
-  long wrappedLongExact = (Long.MAX_VALUE + 1L) + Long.MAX_VALUE; // Noncompliant
-//                         ^^^^^^^^^^^^^^^^^^^
+  int intSubtraction = Integer.MIN_VALUE - 1;
+
+  int intMultiplication = 1_000_000 * 10_000;
+
+  long longAddition = Long.MAX_VALUE + 1L;
+
+  long longSubtraction = Long.MIN_VALUE - 1L;
+
+  long longMultiplication = 4_000_000_000L * 4_000_000_000L;
+
+
+  int nested = Integer.MAX_VALUE + 1;
+
+  int wrappedExact = (Integer.MAX_VALUE + 1) + Integer.MAX_VALUE;
+
+  long wrappedLongExact = (Long.MAX_VALUE + 1L) + Long.MAX_VALUE;
+
   int nestedWithoutOverflow = (1 + 2) + 3;
 
   int exactIntMaximum = Integer.MAX_VALUE - 1;
@@ -36,8 +36,8 @@ class IntegerOverflowCheckSample {
   long exactLongMaximum = Long.MAX_VALUE - 1L;
   long widenedBefore = (long) Integer.MAX_VALUE + 1;
   long ownedByS2184 = Integer.MAX_VALUE + 1;
-  Object explicitResultCast = (long) (Integer.MAX_VALUE + 1); // Noncompliant
-//                                    ^^^^^^^^^^^^^^^^^^^^^
+  Object explicitResultCast = (long) (Integer.MAX_VALUE + 1);
+
   double ownedLongToDouble = Long.MAX_VALUE + 1L;
   float ownedLongToFloat = Long.MAX_VALUE + 1L;
   double assignedDouble;
@@ -52,12 +52,12 @@ class IntegerOverflowCheckSample {
     consumeTwo(0L, Integer.MAX_VALUE + 1);
     new Date((long) (Integer.MAX_VALUE + 1));
     Instant.ofEpochSecond((long) (Integer.MAX_VALUE + 1), 0L);
-    Instant.ofEpochSecond(0L, (long) (Integer.MAX_VALUE + 1)); // Noncompliant
-//                                    ^^^^^^^^^^^^^^^^^^^^^
-    Instant.ofEpochSecond((long) (Long.MAX_VALUE + 1L), 0L); // Noncompliant
-//                                ^^^^^^^^^^^^^^^^^^^
-    consumeObject((long) (Integer.MAX_VALUE + 1)); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^
+    Instant.ofEpochSecond(0L, (long) (Integer.MAX_VALUE + 1));
+
+    Instant.ofEpochSecond((long) (Long.MAX_VALUE + 1L), 0L);
+
+    consumeObject((long) (Integer.MAX_VALUE + 1));
+
   }
 
   void consume(long value) {
@@ -80,12 +80,12 @@ class IntegerOverflowCheckSample {
   }
 
   int midpoint(int low, int high) {
-    int result = (low + high) / 2; // Noncompliant
-//                ^^^^^^^^^^
-    double doubleResult = (low + high) / 2.0; // Noncompliant
-//                         ^^^^^^^^^^
-    float floatResult = (low + high) / 2f; // Noncompliant
-//                       ^^^^^^^^^^
+    int result = (low + high) / 2;
+
+    double doubleResult = (low + high) / 2.0;
+
+    float floatResult = (low + high) / 2f;
+
     int safe = low + (high - low) / 2;
     int shifted = (low + high) >>> 1;
     long widenedAverage = ((long) low + high) / 2;
@@ -96,8 +96,8 @@ class IntegerOverflowCheckSample {
 
   int boundedMidpoints(int low, String text, List<String> values) {
     int boundedAverage = (text.length() + values.size()) / 2;
-    int mixedAverage = (low + values.size()) / 2; // Noncompliant
-//                      ^^^^^^^^^^^^^^^^^^^
+    int mixedAverage = (low + values.size()) / 2;
+
     return boundedAverage + mixedAverage;
   }
 
@@ -124,12 +124,12 @@ class IntegerOverflowCheckSample {
     int invalidMask = (hashCode() & -1) + 1;
     int mapAndOrdinal = map.size() + day.ordinal();
     int bitCount = Integer.bitCount(hashCode()) * Integer.MAX_VALUE;
-    int alwaysAbove = (Integer.bitCount(hashCode()) + 2) * Integer.MAX_VALUE; // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    int alwaysBelow = Integer.MIN_VALUE - (Integer.bitCount(hashCode()) + 1); // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    long longBitCount = (Long.bitCount(System.nanoTime()) + 2L) * Long.MAX_VALUE; // Noncompliant
-//                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    int alwaysAbove = (Integer.bitCount(hashCode()) + 2) * Integer.MAX_VALUE;
+
+    int alwaysBelow = Integer.MIN_VALUE - (Integer.bitCount(hashCode()) + 1);
+
+    long longBitCount = (Long.bitCount(System.nanoTime()) + 2L) * Long.MAX_VALUE;
+
     long unsignedLow = System.nanoTime() & 0xFFFFFFFFL;
     long unsignedSquare = unsignedLow * unsignedLow;
     return safe + twoBounded + lengthPlusOne + possibleOverflow + wrappedUnknown + mask + reverseMask + invalidMask + mapAndOrdinal + bitCount
@@ -138,8 +138,8 @@ class IntegerOverflowCheckSample {
 
   int effectivelyFinal() {
     int value = Integer.MAX_VALUE;
-    return value + 1; // Noncompliant
-//         ^^^^^^^^^
+    return value + 1;
+
   }
 
   int reassigned() {
@@ -155,46 +155,46 @@ class IntegerOverflowCheckSample {
   long literalNegation() {
     int minimumLiteral = -2147483648;
     long minimumLongLiteral = -9223372036854775808L;
-    int belowMinimumLiteral = -2147483648 - 1; // Noncompliant
-//                            ^^^^^^^^^^^^^^^
+    int belowMinimumLiteral = -2147483648 - 1;
+
     return minimumLiteral + minimumLongLiteral + belowMinimumLiteral;
   }
 
   long parenthesizedSinks() {
-    long parenthesized = (Integer.MAX_VALUE + 1); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^
-    consume((Integer.MAX_VALUE + 1)); // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^^^^
-    return (Integer.MAX_VALUE + 1); // Noncompliant
-//          ^^^^^^^^^^^^^^^^^^^^^
+    long parenthesized = (Integer.MAX_VALUE + 1);
+
+    consume((Integer.MAX_VALUE + 1));
+
+    return (Integer.MAX_VALUE + 1);
+
   }
 
   long lambdaReturn() {
     IntSupplier supplier = () -> {
-      return Integer.MAX_VALUE + 1; // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^^^^
+      return Integer.MAX_VALUE + 1;
+
     };
     return supplier.getAsInt();
   }
 
   int ordinaryReturn() {
-    return Integer.MIN_VALUE - 1; // Noncompliant
-//         ^^^^^^^^^^^^^^^^^^^^^
+    return Integer.MIN_VALUE - 1;
+
   }
 
   Comparator<Integer> comparator = (left, right) -> left - right;
   Comparator<Integer> constantComparator = (left, right) -> Integer.MIN_VALUE - 1;
   Comparator<Integer> castComparator = (left, right) -> (int) (Integer.MIN_VALUE - 1);
-  IntBinaryOperator nonComparator = (left, right) -> Integer.MIN_VALUE - 1; // Noncompliant
-//                                                   ^^^^^^^^^^^^^^^^^^^^^
+  IntBinaryOperator nonComparator = (left, right) -> Integer.MIN_VALUE - 1;
+
 
   Comparator<Integer> blockComparator = (left, right) -> {
     return Integer.MIN_VALUE - 1;
   };
 
   Comparator<Integer> comparatorWithIntermediate = (left, right) -> {
-    int overflow = Integer.MIN_VALUE - 1; // Noncompliant
-//                 ^^^^^^^^^^^^^^^^^^^^^
+    int overflow = Integer.MIN_VALUE - 1;
+
     if (overflow == 0) {
       return 0;
     }
@@ -204,12 +204,12 @@ class IntegerOverflowCheckSample {
   int minimumNegation = -Integer.MIN_VALUE;
   long minimumLongNegation = -Long.MIN_VALUE;
   final int minimumAlias = Integer.MIN_VALUE;
-  int minimumAliasNegation = -minimumAlias; // Noncompliant
-//                           ^^^^^^^^^^^^^
-  int parenthesizedMinimumNegation = -(Integer.MIN_VALUE); // Noncompliant
-//                                   ^^^^^^^^^^^^^^^^^^^^
-  long widenedMinimumAliasNegation = -minimumAlias; // Noncompliant
-//                                   ^^^^^^^^^^^^^
+  int minimumAliasNegation = -minimumAlias;
+
+  int parenthesizedMinimumNegation = -(Integer.MIN_VALUE);
+
+  long widenedMinimumAliasNegation = -minimumAlias;
+
   Date minimumAliasTimestamp = new Date(-minimumAlias);
   Instant minimumAliasInstant = Instant.ofEpochMilli((long) -minimumAlias);
 

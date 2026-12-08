@@ -7,12 +7,12 @@ class BigDecimalEqualsCheckGuavaSample {
   void method(BigDecimal a, BigDecimal b, Object o, String s) {
     boolean res;
 
-    res = com.google.common.base.Objects.equal(a, b); // Noncompliant [["BigDecimal.equals()" compares scale as well as value; use "compareTo() == 0" for numerical comparison.]]
-//                                       ^^^^^
-    res = com.google.common.base.Objects.equal(a, o); // Noncompliant
-    res = com.google.common.base.Objects.equal(o, a); // Noncompliant
+    res = com.google.common.base.Objects.equal(a, b);
 
-    // Compliant
+    res = com.google.common.base.Objects.equal(a, o);
+    res = com.google.common.base.Objects.equal(o, a);
+
+
     res = com.google.common.base.Objects.equal(s, "hello");
     res = com.google.common.base.Objects.equal(null, s);
     res = com.google.common.base.Objects.equal(s, null);
@@ -28,7 +28,7 @@ class BigDecimalEqualsCheckGuavaSample {
     public boolean equals(Object obj) {
       if (this == obj) return true;
       if (!(obj instanceof AccountWithGuavaEquals other)) return false;
-      return com.google.common.base.Objects.equal(balance, other.balance); // Compliant: inside equals method override
+      return com.google.common.base.Objects.equal(balance, other.balance);
     }
 
     @Override

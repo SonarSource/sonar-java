@@ -7,8 +7,8 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import java.lang.reflect.Method;
 
-class NoncompliantBasic implements CacheKeyGenerator { // Noncompliant {{Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor.}}
-//    ^^^^^^^^^^^^^^^^^
+class NoncompliantBasic implements CacheKeyGenerator {
+
   private final ConfigService configService;
 
   public NoncompliantBasic(ConfigService configService) {
@@ -21,8 +21,8 @@ class NoncompliantBasic implements CacheKeyGenerator { // Noncompliant {{Make th
   }
 }
 
-class NoncompliantMultipleDependencies implements CacheKeyGenerator { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class NoncompliantMultipleDependencies implements CacheKeyGenerator {
+
   private final DatabaseService dbService;
   private final CacheConfig config;
 
@@ -37,8 +37,8 @@ class NoncompliantMultipleDependencies implements CacheKeyGenerator { // Noncomp
   }
 }
 
-class NoncompliantMultipleConstructors implements CacheKeyGenerator { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class NoncompliantMultipleConstructors implements CacheKeyGenerator {
+
   private final String prefix;
 
   public NoncompliantMultipleConstructors(String prefix) {
@@ -55,8 +55,8 @@ class NoncompliantMultipleConstructors implements CacheKeyGenerator { // Noncomp
   }
 }
 
-class NoncompliantPrivateConstructor implements CacheKeyGenerator { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class NoncompliantPrivateConstructor implements CacheKeyGenerator {
+
   private NoncompliantPrivateConstructor() {}
 
   @Override
@@ -99,8 +99,8 @@ class CompliantRequestScoped implements CacheKeyGenerator {
   }
 }
 
-class NoncompliantPublicWithExplicitConstructor implements CacheKeyGenerator { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class NoncompliantPublicWithExplicitConstructor implements CacheKeyGenerator {
+
   private final ConfigService configService;
 
   public NoncompliantPublicWithExplicitConstructor(ConfigService configService) {
@@ -113,16 +113,16 @@ class NoncompliantPublicWithExplicitConstructor implements CacheKeyGenerator { /
   }
 }
 
-class NoncompliantPackagePrivateImplicitConstructor implements CacheKeyGenerator { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class NoncompliantPackagePrivateImplicitConstructor implements CacheKeyGenerator {
+
   @Override
   public Object generate(Method method, Object... methodParams) {
     return methodParams[0];
   }
 }
 
-public class CacheKeyGeneratorInstantiableCheckSample implements CacheKeyGenerator { // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+public class CacheKeyGeneratorInstantiableCheckSample implements CacheKeyGenerator {
+
   private final String prefix;
 
   public CacheKeyGeneratorInstantiableCheckSample(String prefix) {

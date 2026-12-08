@@ -17,59 +17,59 @@ public class ExcessiveContentRequestCheckSample {
 
   void springCommonsMultipartResolver() {
     CommonsMultipartResolver multipartResolver = new CommonsMultipartResolver();
-    multipartResolver.setMaxUploadSize(8388609); // Noncompliant {{The content length limit of 8388609 bytes is greater than the defined limit of 8388608; make sure it is safe here.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    multipartResolver.setMaxUploadSize(8388609l); // Noncompliant
-    multipartResolver.setMaxUploadSize(8388609L); // Noncompliant
-    multipartResolver.setMaxUploadSize(10); // Compliant
-    multipartResolver.setMaxUploadSize(8388608); // Compliant
-    multipartResolver.setMaxUploadSize(8388608l); // Compliant
-    multipartResolver.setMaxUploadSize(8388608L); // Compliant
+    multipartResolver.setMaxUploadSize(8388609);
+
+    multipartResolver.setMaxUploadSize(8388609l);
+    multipartResolver.setMaxUploadSize(8388609L);
+    multipartResolver.setMaxUploadSize(10);
+    multipartResolver.setMaxUploadSize(8388608);
+    multipartResolver.setMaxUploadSize(8388608l);
+    multipartResolver.setMaxUploadSize(8388608L);
   }
 
   void springMultipartConfigFactory() {
     MultipartConfigFactory factory = new MultipartConfigFactory();
 
     // 2.0.2
-    factory.setMaxFileSize(8388609); // Noncompliant
-    factory.setMaxFileSize(8388609l); // Noncompliant
-    factory.setMaxFileSize(8388609L); // Noncompliant
-    factory.setMaxFileSize(8388608); // Compliant
-    factory.setMaxFileSize(8388608l); // Compliant
-    factory.setMaxFileSize(8388608L); // Compliant
+    factory.setMaxFileSize(8388609);
+    factory.setMaxFileSize(8388609l);
+    factory.setMaxFileSize(8388609L);
+    factory.setMaxFileSize(8388608);
+    factory.setMaxFileSize(8388608l);
+    factory.setMaxFileSize(8388608L);
 
-    factory.setMaxFileSize("8388609"); // Noncompliant
-    factory.setMaxFileSize("9MB"); // Noncompliant {{The content length limit of 9437184 bytes is greater than the defined limit of 8388608; make sure it is safe here.}}
-    factory.setMaxFileSize("9Mb"); // Noncompliant
-    factory.setMaxFileSize("9000KB"); // Noncompliant
-    factory.setMaxFileSize("8193KB"); // Noncompliant
+    factory.setMaxFileSize("8388609");
+    factory.setMaxFileSize("9MB");
+    factory.setMaxFileSize("9Mb");
+    factory.setMaxFileSize("9000KB");
+    factory.setMaxFileSize("8193KB");
 
-    factory.setMaxFileSize("8000KB"); // Compliant
-    factory.setMaxFileSize("8001KB"); // Compliant, still less than 8MB
-    factory.setMaxFileSize("8192KB"); // Compliant, equals 8MB
-    factory.setMaxFileSize("900KB"); // Compliant
-    factory.setMaxFileSize("9KB"); // Compliant
-    factory.setMaxFileSize("8388608"); // Compliant
-    factory.setMaxFileSize("8MB"); // Compliant
-    factory.setMaxFileSize("8Mb"); // Compliant
+    factory.setMaxFileSize("8000KB");
+    factory.setMaxFileSize("8001KB");
+    factory.setMaxFileSize("8192KB");
+    factory.setMaxFileSize("900KB");
+    factory.setMaxFileSize("9KB");
+    factory.setMaxFileSize("8388608");
+    factory.setMaxFileSize("8MB");
+    factory.setMaxFileSize("8Mb");
 
-    factory.setMaxFileSize(MAX_SIZE_NON_COMPLIANT); // Noncompliant
-    factory.setMaxFileSize(MAX_SIZE_NON_COMPLIANT_STRING); // Noncompliant
-    factory.setMaxFileSize(MAX_SIZE_NON_COMPLIANT_LONG); // Noncompliant
-    factory.setMaxFileSize(MAX_SIZE_COMPLIANT); // Compliant
-    factory.setMaxFileSize(MAX_SIZE_COMPLIANT_STRING); // Compliant
-    factory.setMaxFileSize(MAX_SIZE_COMPLIANT_LONG); // Compliant
+    factory.setMaxFileSize(MAX_SIZE_NON_COMPLIANT);
+    factory.setMaxFileSize(MAX_SIZE_NON_COMPLIANT_STRING);
+    factory.setMaxFileSize(MAX_SIZE_NON_COMPLIANT_LONG);
+    factory.setMaxFileSize(MAX_SIZE_COMPLIANT);
+    factory.setMaxFileSize(MAX_SIZE_COMPLIANT_STRING);
+    factory.setMaxFileSize(MAX_SIZE_COMPLIANT_LONG);
 
-    factory.setMaxFileSize("SomethingElse"); // Compliant
+    factory.setMaxFileSize("SomethingElse");
 
-    factory.setMaxFileSize("80000KB123"); // Compliant
+    factory.setMaxFileSize("80000KB123");
 
-    factory.setMaxRequestSize(8388609); // Noncompliant
-    factory.setMaxRequestSize("8388609"); // Noncompliant
+    factory.setMaxRequestSize(8388609);
+    factory.setMaxRequestSize("8388609");
     factory.setMaxRequestSize(8388608);
     factory.setMaxRequestSize("8388608");
 
-    String s = new String("9000KB"); // Compliant
+    String s = new String("9000KB");
   }
 
 }

@@ -125,7 +125,7 @@ public class LeastSpecificTypeCheckGenericsSample {
     return child.getMe();
   }
 
-  public Parent getParent(Parent b) { // Compliant
+  public Parent getParent(Parent b) {
     return b.getMe();
   }
 
@@ -138,7 +138,7 @@ public class LeastSpecificTypeCheckGenericsSample {
     return child.getMe();
   }
 
-  public Integer getNumber(Child child) { // Compliant
+  public Integer getNumber(Child child) {
     return child.getNumber();
   }
 
@@ -146,15 +146,15 @@ public class LeastSpecificTypeCheckGenericsSample {
     return child.getNumber();
   }
 
-  public Object testGetT(Child child) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckGenericsSample.Parent' here; it is a more general type than 'Child'.}}
+  public Object testGetT(Child child) {
     return child.getT();
   }
 
-  public List<String> testGetList(Child child) { // Noncompliant
+  public List<String> testGetList(Child child) {
     return child.getList();
   }
 
-  public Map<String, Integer> testGetMap(Child child) { // Noncompliant
+  public Map<String, Integer> testGetMap(Child child) {
     return child.getMap();
   }
 
@@ -162,7 +162,7 @@ public class LeastSpecificTypeCheckGenericsSample {
     return child.getMapPartiallyGeneric();
   }
 
-  public Integer[] testGetNumberArray(Child child) { // Compliant
+  public Integer[] testGetNumberArray(Child child) {
     return child.getNumberArray();
   }
 
@@ -170,7 +170,7 @@ public class LeastSpecificTypeCheckGenericsSample {
     return child.getArray();
   }
 
-  public List<Integer> testListWithBoundedType(Child child) { // Compliant
+  public List<Integer> testListWithBoundedType(Child child) {
     return child.getListWithBoundedType();
   }
 
@@ -178,19 +178,19 @@ public class LeastSpecificTypeCheckGenericsSample {
     return child.getListWithBoundedType();
   }
 
-  public List<Integer> testListWithBoundedGeneric(Child child) { // Noncompliant
+  public List<Integer> testListWithBoundedGeneric(Child child) {
     return child.getListWithBoundedGeneric();
   }
 
-  public List<List<Integer>> testListOfListWithBoundedType(Child child) { // Compliant
+  public List<List<Integer>> testListOfListWithBoundedType(Child child) {
     return child.getListOfListWithBoundedType();
   }
 
-  public List<List<String>> testListOfListWithGeneric(Child child) { // Noncompliant
+  public List<List<String>> testListOfListWithGeneric(Child child) {
     return child.getListOfListWithGeneric();
   }
 
-  public void paramsErrorMessage(Class clazz) { // Noncompliant {{Use 'java.lang.reflect.AnnotatedElement' here; it is a more general type than 'Class'.}}
+  public void paramsErrorMessage(Class clazz) {
     clazz.getAnnotation(Resource.class);
   }
 

@@ -14,7 +14,7 @@ public class CollectorsToListCheckSample {
 
   void lombok_val() {
     // Lombok val is not supported, in this case the symbolType of the collect method invocation is unknown
-    val unknownSymbolStream = Stream.of("A", "B", "C").collect(Collectors.toList()); // Compliant
+    val unknownSymbolStream = Stream.of("A", "B", "C").collect(Collectors.toList());
   }
 
   static class ListWrapper {
@@ -25,23 +25,23 @@ public class CollectorsToListCheckSample {
 
   void noncompliant() {
     List<String> list1 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Noncompliant {{Replace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()' and ensure that the list is unmodified.}}
-//             ^^^^^^^^^^^^^^^^^^^
+      .collect(Collectors.toList());
+
 
     // Not modifying the list
     list1.contains("B");
 
     List<String> list2 = Stream.of("A", "B", "C")
-      .collect(Collectors.toUnmodifiableList()); // Noncompliant {{Replace this usage of 'Stream.collect(Collectors.toUnmodifiableList())' with 'Stream.toList()'.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      .collect(Collectors.toUnmodifiableList());
+
 
     Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Noncompliant {{Replace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()' and ensure that the list is unmodified.}}
-//             ^^^^^^^^^^^^^^^^^^^
+      .collect(Collectors.toList());
+
 
     Stream.of("A", "B", "C")
-      .collect(Collectors.toUnmodifiableList()); // Noncompliant {{Replace this usage of 'Stream.collect(Collectors.toUnmodifiableList())' with 'Stream.toList()'.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      .collect(Collectors.toUnmodifiableList());
+
 
     List<List<String>> listOfLists = new ArrayList<>();
     // list1 appears in a call to List.add, but it is not the receiver, so it should not be interpreted as mutable:
@@ -54,29 +54,29 @@ public class CollectorsToListCheckSample {
 
   void compliant_collections_methods() {
     var myMutableList = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant
+      .collect(Collectors.toList());
     Collections.shuffle(myMutableList);
 
     var myMutableList2 = Stream.of("A", "B")
-      .collect(Collectors.toList()); // Compliant
+      .collect(Collectors.toList());
     Collections.rotate(myMutableList2, 2);
 
     var myMutableList3 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant
+      .collect(Collectors.toList());
     Collections.addAll(myMutableList3, "D", "E");
 
     var myMutableList4 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant
+      .collect(Collectors.toList());
     Collections.replaceAll(myMutableList4, "B", "D");
 
     var myMutableList5 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant
+      .collect(Collectors.toList());
     Collections.reverse(myMutableList5);
   }
 
   void noncompliant_collections_methods() {
     var myMutableList = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Noncompliant
+      .collect(Collectors.toList());
     Collections.max(myMutableList);
     Collections.frequency(myMutableList, "A");
     Collections.synchronizedList(myMutableList);
@@ -90,53 +90,53 @@ public class CollectorsToListCheckSample {
 
 
   void compliant() {
-    List<String> list1 = Stream.of("A", "B", "C").toList(); // Compliant
+    List<String> list1 = Stream.of("A", "B", "C").toList();
 
     List<String> list2 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, list2 needs to be mutable
+      .collect(Collectors.toList());
 
     list2.add("X");
 
     List<String> list3 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, list3 needs to be mutable
+      .collect(Collectors.toList());
 
     list3.retainAll(Arrays.asList("C", "D"));
 
     memberList = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, memberList needs to be mutable as its modified in addX
+      .collect(Collectors.toList());
 
     this.memberListAccessedWithThis = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, memberListAccessedWithThis needs to be mutable as its modified in addX
+      .collect(Collectors.toList());
 
-    arr[0] = Stream.of("A", "B", "C").collect(Collectors.toList()); // Compliant, list is modified in addX
+    arr[0] = Stream.of("A", "B", "C").collect(Collectors.toList());
 
-    listWrapper2.strings = Stream.of("A", "B", "C").collect(Collectors.toList()); // Compliant, list is modified in addX
+    listWrapper2.strings = Stream.of("A", "B", "C").collect(Collectors.toList());
 
     List<String> list4 = Stream.of("A", "B", "C")
-      .collect(Collectors.toCollection(ArrayList::new)); // Compliant because it's creating a specific list type instead of using toList
+      .collect(Collectors.toCollection(ArrayList::new));
 
     List<String> list5 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, list5 needs to be mutable
+      .collect(Collectors.toList());
 
     list5.removeIf(s -> true);
 
     List<String> list6 = Stream.of("B", "C", "D")
-      .collect(Collectors.toList()); // Compliant, list6 needs to be mutable
+      .collect(Collectors.toList());
 
     list6.add(0, "A");
 
     List<String> list7 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, list7 needs to be mutable
+      .collect(Collectors.toList());
 
     list7.add("D");
 
     List<String> list8 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, list8 needs to be mutable
+      .collect(Collectors.toList());
 
     list8.remove(0);
 
     List<String> list9 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, list9 needs to be mutable
+      .collect(Collectors.toList());
 
     list9.remove("C");
   }
@@ -157,14 +157,14 @@ public class CollectorsToListCheckSample {
 
   List<String> FPs() {
     List<String> list1 = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Noncompliant
+      .collect(Collectors.toList());
     addX(list1);
 
-    addX(Stream.of("A", "B", "C").collect(Collectors.toList())); // Noncompliant
+    addX(Stream.of("A", "B", "C").collect(Collectors.toList()));
 
-    memberList2 = Stream.of("A", "B", "C").collect(Collectors.toList()); // Noncompliant
+    memberList2 = Stream.of("A", "B", "C").collect(Collectors.toList());
 
-    return Stream.of("A", "B", "C").collect(Collectors.toList()); // Noncompliant
+    return Stream.of("A", "B", "C").collect(Collectors.toList());
   }
 
   void useFPs() {
@@ -191,26 +191,26 @@ public class CollectorsToListCheckSample {
   }
 
   Collection<CharSequence> upcast(Stream<String> stream) {
-    return stream.collect(Collectors.toList()); // Compliant
+    return stream.collect(Collectors.toList());
   }
 
   Collection<CharSequence> noUpcast(Stream<CharSequence> stream) {
-    return stream.collect(Collectors.toList()); // Noncompliant
+    return stream.collect(Collectors.toList());
   }
 
   Collection<CharSequence> upcastInlineStream() {
     return Stream.of(1, 2)
       .map(String::valueOf)
-      .collect(Collectors.toList()); // Compliant
+      .collect(Collectors.toList());
   }
 
   Collection rawReceiver() {
     return Stream.of(1, 2)
       .map(String::valueOf)
-      .collect(Collectors.toList()); // Noncompliant
+      .collect(Collectors.toList());
   }
 
   Object rawReceiverAndArgument(Stream stream) {
-    return stream.collect(Collectors.toList()); // Noncompliant
+    return stream.collect(Collectors.toList());
   }
 }

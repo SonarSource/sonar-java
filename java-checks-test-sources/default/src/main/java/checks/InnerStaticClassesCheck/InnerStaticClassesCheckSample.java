@@ -3,8 +3,8 @@ package checks.InnerStaticClassesCheck;
 class Fruit {
   private int value;
 
-  public class Seed { // Noncompliant {{Make this a "static" inner class.}}
-//             ^^^^
+  public class Seed {
+
     int germinationDays = 0;
     public Seed(int germinationDays) {
       this.germinationDays = germinationDays;
@@ -12,7 +12,7 @@ class Fruit {
     public int getGerminationDays() {
       return germinationDays;
     }
-    public class SeedI {  // Compliant, inner classes cannot be static
+    public class SeedI {
       int germinationDays = 0;
       public SeedI(int germinationDays) {
         this.germinationDays = germinationDays;
@@ -40,7 +40,7 @@ class Fruit {
         return germinationDays;
       }
     }
-    public class StaticSeedI2 { // Noncompliant {{Make this a "static" inner class.}}
+    public class StaticSeedI2 {
 
     }
   }
@@ -79,7 +79,7 @@ class Fruit {
     for (int i = 0; i < value; i++) {
       continue foo;
     }
-    Fruit fruit = new Fruit() { // compliant, we ignore anonymous classes
+    Fruit fruit = new Fruit() {
     };
   }
 
@@ -90,13 +90,13 @@ class Fruit {
   }
 
   public void noncompliant() {
-    class Seed implements Interface { // Noncompliant {{Extract this local class into a "static" inner class.}}
+    class Seed implements Interface {
       public void foo() {
         return;
       }
     }
 
-    Interface inter = new Interface() { // compliant, we ignore anonymous classes
+    Interface inter = new Interface() {
       public void foo() {
         return;
       }
@@ -111,36 +111,36 @@ class Bar {
 class A {
   private int fielda;
 
-  class B { // Compliant inner class refers to field.
+  class B {
     Bar foo() {
       return new Bar() {
         public String toString() { return ""+fielda;}
       };
     }
   }
-  class C { // Noncompliant
+  class C {
     Object foo() {
       return new Object();
     }
   }
   
-  class SubB extends B {  // Compliant since super class is not static
+  class SubB extends B {
     Bar foo() {
       return new Bar();
     }
   }
   
-  class SubSubB extends SubB {  // Compliant since super class is not static
+  class SubSubB extends SubB {
     Bar foo() {
       return new Bar();
     }
   }
   
-  class InnerObject extends Object { // Noncompliant
+  class InnerObject extends Object {
     
   }
   
-  class InnerArrayList extends java.util.ArrayList<String> { // Noncompliant
+  class InnerArrayList extends java.util.ArrayList<String> {
     
   }
 
@@ -152,7 +152,7 @@ class Extendable {
 
 class Foo extends Extendable {
 
-  class Inner { // Compliant field is refered.
+  class Inner {
     void plop(){
       System.out.println(field);
     }
@@ -161,7 +161,7 @@ class Foo extends Extendable {
 class A1 {
   private int field;
 
-  class B { // Noncompliant
+  class B {
     int foo;
     class C {
       Bar foo() {
@@ -176,7 +176,7 @@ class A1 {
 
   void usedInAnonymousClass() {
     final String myString = "";
-    method(new toImplement() { // Compliant my String is used.
+    method(new toImplement() {
       public void fun(String s) {
         myString.length();
       }
@@ -202,7 +202,7 @@ class A3 {
 }
 class A4 {
   public void m(int a) {
-    class B { // compliant cannot be made static
+    class B {
       int foo() {
         return a;
       }
@@ -212,11 +212,11 @@ class A4 {
 
 class Parent {
   static class Generic<T> {
-    abstract class A implements java.util.List<T> { } // Compliant
-    abstract class B extends A { } // Compliant
-    class C extends Generic<T> { } // Compliant
-    class C2 extends Other.Generic<T> { } // Compliant
-    abstract class D<T> implements java.util.List<T> { } // Noncompliant
+    abstract class A implements java.util.List<T> { }
+    abstract class B extends A { }
+    class C extends Generic<T> { }
+    class C2 extends Other.Generic<T> { }
+    abstract class D<T> implements java.util.List<T> { }
   }
 }
 class Other {
@@ -227,55 +227,55 @@ class Foo2 {
   private String string;
 
   public Foo2() {
-    class Bar { // Noncompliant {{Extract this local class into a "static" inner class.}}
+    class Bar {
     }
   }
 
   public void method() {
-    class Baz { // Noncompliant {{Extract this local class into a "static" inner class.}}
+    class Baz {
     }
   }
 
-  record InnerFoo2Record() { // Compliant
+  record InnerFoo2Record() {
   }
 
-  enum InnerEnum { // Compliant
+  enum InnerEnum {
     A, B, C;
   }
 
-  @interface InnerAnnotation { // Compliant
+  @interface InnerAnnotation {
   }
 }
 
 record FooRecord() {
   public FooRecord() {
-    class InnerBar { // Noncompliant {{Extract this local class into a "static" inner class.}}
+    class InnerBar {
     }
   }
 
   public void method() {
-    class InnerBaz { // Noncompliant {{Extract this local class into a "static" inner class.}}
+    class InnerBaz {
     }
   }
 
-  class InnerFoo { // Noncompliant
+  class InnerFoo {
   }
 
-  record InnerFooRecord() { // Compliant
+  record InnerFooRecord() {
   }
 
-  enum InnerEnum { // Compliant
+  enum InnerEnum {
     A, B, C;
   }
 
-  @interface InnerAnnotation { // Compliant
+  @interface InnerAnnotation {
   }
 }
 
 @interface FooAnnotation {
-  class InnerFoo { // Compliant
+  class InnerFoo {
   }
 
-  record InnerFooRecord() { // Compliant
+  record InnerFooRecord() {
   }
 }

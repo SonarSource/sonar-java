@@ -6,21 +6,21 @@ public class HiddenFieldCheckSample extends MyBaseClass {
   public int bar;
 
   {
-    int foo = this.foo; // Noncompliant {{Rename "foo" which hides the field declared at line 5.}}
-//      ^^^
-    int ok = 0; // Compliant
+    int foo = this.foo;
+
+    int ok = 0;
     System.out.println(foo + ok);
   }
 
-  public HiddenFieldCheckSample(int foo) { // Compliant
+  public HiddenFieldCheckSample(int foo) {
     this.foo = foo;
   }
 
-  public void setFoo(int foo) { // Compliant
+  public void setFoo(int foo) {
     this.foo = foo;
   }
 
-  public int setNinja(int foo) { // Compliant
+  public int setNinja(int foo) {
     this.foo = foo;
     return 0;
   }
@@ -29,10 +29,10 @@ public class HiddenFieldCheckSample extends MyBaseClass {
     return foo;
   }
 
-  public void method1(int foo) { // Compliant - parameter
-    int base1 = 0; // Compliant
-    int base2 = 0; // Compliant
-    int unrelated = 0; // Compliant
+  public void method1(int foo) {
+    int base1 = 0;
+    int base2 = 0;
+    int unrelated = 0;
     System.out.println(base1 + base2 + unrelated);
   }
 
@@ -42,8 +42,8 @@ public class HiddenFieldCheckSample extends MyBaseClass {
 
       @Override
       public void foo() {
-        int bar = 0; // Noncompliant {{Rename "bar" which hides the field declared at line 6.}}
-        int otherBase1 = 0; // Compliant - limitation
+        int bar = 0;
+        int otherBase1 = 0;
         System.out.println(bar + otherBase1);
       }
 
@@ -59,7 +59,7 @@ public class HiddenFieldCheckSample extends MyBaseClass {
     int myInnerClass1;
 
     public void foo() {
-      int bar = 0; // Noncompliant {{Rename "bar" which hides the field declared at line 58.}}
+      int bar = 0;
       System.out.println(bar);
     }
 
@@ -67,7 +67,7 @@ public class HiddenFieldCheckSample extends MyBaseClass {
 
       public void foo() {
         int foo = 0;
-        int myInnerClass1 = 0; // Noncompliant
+        int myInnerClass1 = 0;
         System.out.println(foo + myInnerClass1);
       }
 
@@ -90,8 +90,8 @@ class MyBaseClass {
   }
 
   public void method2() {
-    int base1 = 0; // Noncompliant
-    int base2 = 0; // Noncompliant
+    int base1 = 0;
+    int base2 = 0;
     System.out.println(base1 + base2);
   }
 
@@ -122,7 +122,7 @@ final class DataUtils {
 
     int size();
 
-    void swap(int foo, int j); // Compliant - parameter
+    void swap(int foo, int j);
 
     boolean isLess(int i, int j);
 
@@ -141,15 +141,15 @@ class FooHiddenField {
   }
 
   static {
-    int i = 0; // Compliant
+    int i = 0;
   }
 
   static void foo() {
-    int i = 0; // Compliant
+    int i = 0;
   }
 }
 
 class FieldWithLambda {
   Object p;
-  java.util.function.Consumer<String> f = p -> { }; // Noncompliant {{Rename "p" which hides the field declared at line 153.}}
+  java.util.function.Consumer<String> f = p -> { };
 }

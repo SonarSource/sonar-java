@@ -1,0 +1,1005 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename field \"BooL\" to prevent any misunderstanding/clash with field \"bool\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 184,
+                  "startColumn": 33,
+                  "endLine": 184,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename field \"myField\" to prevent any misunderstanding/clash with method \"myField\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 17,
+                  "endLine": 33,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 25,
+                  "endLine": 34,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"M\" to prevent any misunderstanding/clash with field \"m\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 10,
+                  "endLine": 133,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 10,
+                  "endLine": 124,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"WRONG\" to prevent any misunderstanding/clash with field \"wrong\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 12,
+                  "endLine": 115,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 10,
+                  "endLine": 106,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"aBcde\" to prevent any misunderstanding/clash with method \"Abcde\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 10,
+                  "endLine": 201,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 10,
+                  "endLine": 199,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"abCde\" to prevent any misunderstanding/clash with method \"Abcde\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 203,
+                  "startColumn": 10,
+                  "endLine": 203,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 10,
+                  "endLine": 199,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"abcDe\" to prevent any misunderstanding/clash with method \"Abcde\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 204,
+                  "startColumn": 10,
+                  "endLine": 204,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 10,
+                  "endLine": 199,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"abcdE\" to prevent any misunderstanding/clash with method \"Abcde\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 205,
+                  "startColumn": 10,
+                  "endLine": 205,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 10,
+                  "endLine": 199,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"equAls\" to prevent any misunderstanding/clash with method \"equals\" defined in superclass \"java.lang.Object\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 15,
+                  "endLine": 9,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"f1\" to prevent any misunderstanding/clash with field \"f1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 10,
+                  "endLine": 137,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 10,
+                  "endLine": 125,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"f2\" to prevent any misunderstanding/clash with field \"f2\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 8,
+                  "endLine": 141,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 14,
+                  "endLine": 125,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"f3\" to prevent any misunderstanding/clash with field \"f3\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 174,
+                  "startColumn": 10,
+                  "endLine": 174,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 18,
+                  "endLine": 125,
+                  "endColumn": 20
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"fOo\" to prevent any misunderstanding/clash with method \"foo\" defined in superclass \"checks.MembersDifferOnlyByCapitalizationCheckSample$A\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 15,
+                  "endLine": 62,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 15,
+                  "endLine": 21,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"finaliZe\" to prevent any misunderstanding/clash with method \"finalize\" defined in superclass \"java.lang.Object\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 18,
+                  "endLine": 11,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"foo\" to prevent any misunderstanding/clash with field \"foo\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 8,
+                  "endLine": 164,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 10,
+                  "endLine": 163,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"gUl\" to prevent any misunderstanding/clash with method \"gul\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 23,
+                  "endLine": 26,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 15,
+                  "endLine": 28,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"intCOMPONENT\" to prevent any misunderstanding/clash with method \"intComponent\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 190,
+                  "startColumn": 16,
+                  "endLine": 190,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"myMethoD\" to prevent any misunderstanding/clash with method \"myMethod\" defined in superclass \"checks.MembersDifferOnlyByCapitalizationCheckSample$A\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 15,
+                  "endLine": 58,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 15,
+                  "endLine": 13,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"myOtherMethoD\" to prevent any misunderstanding/clash with method \"myOtherMethod\" defined in interface \"checks.MembersDifferOnlyByCapitalizationCheckSample$MyInterface\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 15,
+                  "endLine": 24,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 18,
+                  "endLine": 46,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"stuff\" to prevent any misunderstanding/clash with field \"stuff\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 15,
+                  "endLine": 17,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 17,
+                  "endLine": 15,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"stuff\" to prevent any misunderstanding/clash with field \"stuff\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 15,
+                  "endLine": 19,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 17,
+                  "endLine": 15,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"tmp0\" to prevent any misunderstanding/clash with field \"tmp0\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 15,
+                  "endLine": 69,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 14,
+                  "endLine": 66,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"tmp2\" to prevent any misunderstanding/clash with field \"tmp2\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 8,
+                  "endLine": 85,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 7,
+                  "endLine": 80,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"tmp3\" to prevent any misunderstanding/clash with field \"tmp3\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 18,
+                  "endLine": 92,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 17,
+                  "endLine": 88,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"vAr2\" to prevent any misunderstanding/clash with method \"var2\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 15,
+                  "endLine": 55,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 15,
+                  "endLine": 53,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"valueof\" to prevent any misunderstanding/clash with method \"valueOf\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 24,
+                  "endLine": 101,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1845",
+          "level": "warning",
+          "message": {
+            "text": "Rename method \"var2\" to prevent any misunderstanding/clash with field \"var2\" defined in superclass \"checks.MembersDifferOnlyByCapitalizationCheckSample$A\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 15,
+                  "endLine": 53,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MembersDifferOnlyByCapitalizationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 15,
+                  "endLine": 7,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "Conflicting identifier"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

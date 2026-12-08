@@ -7,7 +7,7 @@ class FinalizerAttackCheckSample {
   static class SecurityService { // Secondary {{Non-final class}}
     private final String token;
 
-    public SecurityService(String token) throws IllegalArgumentException { // Noncompliant {{Make this class "final" or make this throwing constructor "private".}}
+    public SecurityService(String token) throws IllegalArgumentException {
       if (token == null) {
         throw new IllegalArgumentException("Invalid token");
       }
@@ -16,7 +16,7 @@ class FinalizerAttackCheckSample {
   }
 
   static class AuthProvider { // Secondary {{Non-final class}}
-    public AuthProvider(String credentials) throws Exception { // Noncompliant
+    public AuthProvider(String credentials) throws Exception {
       if (credentials.isEmpty()) {
         throw new Exception("Bad credentials");
       }
@@ -24,7 +24,7 @@ class FinalizerAttackCheckSample {
   }
 
   static class ResourceLoader { // Secondary {{Non-final class}}
-    ResourceLoader(String path) { // Noncompliant
+    ResourceLoader(String path) {
       if (path == null) {
         throw new NullPointerException();
       }
@@ -32,7 +32,7 @@ class FinalizerAttackCheckSample {
   }
 
   static class MultiConstructorService { // Secondary {{Non-final class}}
-    MultiConstructorService(int id) throws Exception { // Noncompliant
+    MultiConstructorService(int id) throws Exception {
       if (id < 0) {
         throw new Exception("Negative id");
       }
@@ -43,7 +43,7 @@ class FinalizerAttackCheckSample {
   }
 
   static class ProtectedConstructorService { // Secondary {{Non-final class}}
-    protected ProtectedConstructorService(String data) throws Exception { // Noncompliant
+    protected ProtectedConstructorService(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null data");
       }
@@ -51,7 +51,7 @@ class FinalizerAttackCheckSample {
   }
 
   static class ThrowsClauseOnly { // Secondary {{Non-final class}}
-    public ThrowsClauseOnly() throws Exception { // Noncompliant
+    public ThrowsClauseOnly() throws Exception {
     }
   }
 
@@ -95,7 +95,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: abstract class with throwing constructor (attacker can subclass) ---
 
   static abstract class AbstractService { // Secondary {{Non-final class}}
-    public AbstractService(String data) throws Exception { // Noncompliant
+    public AbstractService(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null");
       }
@@ -153,7 +153,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: sealed class with a non-sealed permitted subclass ---
 
   static sealed class SealedServiceWithNonSealed permits OpenSubclass { // Secondary {{Non-final class}}
-    public SealedServiceWithNonSealed(String data) throws Exception { // Noncompliant
+    public SealedServiceWithNonSealed(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null");
       }
@@ -161,7 +161,7 @@ class FinalizerAttackCheckSample {
   }
 
   static non-sealed class OpenSubclass extends SealedServiceWithNonSealed { // Secondary {{Non-final class}}
-    public OpenSubclass(String data) throws Exception { // Noncompliant
+    public OpenSubclass(String data) throws Exception {
       super(data);
     }
   }
@@ -175,7 +175,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: throw in constructor body without throws clause ---
 
   static class ConfigLoader { // Secondary {{Non-final class}}
-    public ConfigLoader(String config) { // Noncompliant
+    public ConfigLoader(String config) {
       if (config == null) {
         throw new IllegalStateException("Missing config");
       }
@@ -196,7 +196,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: nested throw in try block within constructor ---
 
   static class DatabaseConnection { // Secondary {{Non-final class}}
-    public DatabaseConnection(String url) { // Noncompliant
+    public DatabaseConnection(String url) {
       try {
         if (url == null) {
           throw new RuntimeException("Null URL");
@@ -236,7 +236,7 @@ class FinalizerAttackCheckSample {
 
   // --- Noncompliant: instance initializer throws, no explicit constructor ---
 
-  static class InitializerThrower { // Noncompliant {{Make this class "final" or add a private constructor, because initializers can throw.}}
+  static class InitializerThrower {
     { // Secondary {{Throwing initializer}}
       if (System.currentTimeMillis() == 0) {
         throw new RuntimeException("init");
@@ -294,7 +294,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: non-final finalize() does not protect ---
 
   static class NonFinalFinalize { // Secondary {{Non-final class}}
-    public NonFinalFinalize(String data) throws Exception { // Noncompliant
+    public NonFinalFinalize(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null");
       }
@@ -331,7 +331,7 @@ class FinalizerAttackCheckSample {
 
   // --- Noncompliant: multiple throwing instance initializers, no explicit constructor ---
 
-  static class MultipleThrowingInitializers { // Noncompliant {{Make this class "final" or add a private constructor, because initializers can throw.}}
+  static class MultipleThrowingInitializers {
     { // Secondary {{Throwing initializer}}
       if (System.currentTimeMillis() == 0) {
         throw new RuntimeException("init block 1");
@@ -377,7 +377,7 @@ class FinalizerAttackCheckSample {
       }
     }
 
-    public ConstructorAndThrowingInitializer(String data) throws Exception { // Noncompliant
+    public ConstructorAndThrowingInitializer(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null");
       }
@@ -393,14 +393,14 @@ class FinalizerAttackCheckSample {
       }
     }
 
-    public NonThrowingConstructorWithThrowingInit() { // Noncompliant
+    public NonThrowingConstructorWithThrowingInit() {
       // non-throwing, but the initializer block throws during construction
     }
   }
 
   // --- Noncompliant: abstract class with throwing initializer, no constructor ---
 
-  static abstract class AbstractWithThrowingInitializer { // Noncompliant {{Make this class "final" or add a private constructor, because initializers can throw.}}
+  static abstract class AbstractWithThrowingInitializer {
     { // Secondary {{Throwing initializer}}
       if (System.currentTimeMillis() == 0) {
         throw new RuntimeException("abstract init");
@@ -433,7 +433,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: sealed class with deep hierarchy ending in non-sealed ---
 
   static sealed class DeepSealedNonSealedBottom permits DeepSealedMid { // Secondary {{Non-final class}}
-    public DeepSealedNonSealedBottom(String data) throws Exception { // Noncompliant
+    public DeepSealedNonSealedBottom(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null");
       }
@@ -441,13 +441,13 @@ class FinalizerAttackCheckSample {
   }
 
   static sealed class DeepSealedMid extends DeepSealedNonSealedBottom permits DeepSealedOpen { // Secondary {{Non-final class}}
-    public DeepSealedMid(String data) throws Exception { // Noncompliant
+    public DeepSealedMid(String data) throws Exception {
       super(data);
     }
   }
 
   static non-sealed class DeepSealedOpen extends DeepSealedMid { // Secondary {{Non-final class}}
-    public DeepSealedOpen(String data) throws Exception { // Noncompliant
+    public DeepSealedOpen(String data) throws Exception {
       super(data);
     }
   }
@@ -524,7 +524,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: class with multiple constructors, some throwing ---
 
   static class PartiallyVulnerable { // Secondary {{Non-final class}}
-    PartiallyVulnerable(int x) throws Exception { // Noncompliant
+    PartiallyVulnerable(int x) throws Exception {
       if (x < 0) throw new Exception();
     }
 
@@ -533,7 +533,7 @@ class FinalizerAttackCheckSample {
     }
 
     PartiallyVulnerable(double d) {
-      // compliant: non-throwing
+
     }
   }
 
@@ -550,7 +550,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: abstract class with constructor that has throws clause only ---
 
   static abstract class AbstractThrowsClause { // Secondary {{Non-final class}}
-    protected AbstractThrowsClause() throws Exception { // Noncompliant
+    protected AbstractThrowsClause() throws Exception {
     }
   }
 
@@ -603,20 +603,20 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: non-final, non-private constructors where one has throw and one has throws clause ---
 
   static class BothThrowAndThrowsClause { // Secondary {{Non-final class}}
-    public BothThrowAndThrowsClause(int x) { // Noncompliant
+    public BothThrowAndThrowsClause(int x) {
       if (x < 0) {
         throw new IllegalArgumentException();
       }
     }
 
-    protected BothThrowAndThrowsClause(String s) throws Exception { // Noncompliant
+    protected BothThrowAndThrowsClause(String s) throws Exception {
     }
   }
 
   // --- Noncompliant: finalize(Object) is not zero-arg finalize, does not protect ---
 
   static class WrongFinalizeSignature { // Secondary {{Non-final class}}
-    public WrongFinalizeSignature(String s) throws Exception { // Noncompliant
+    public WrongFinalizeSignature(String s) throws Exception {
       if (s == null) throw new Exception();
     }
 
@@ -630,7 +630,7 @@ class FinalizerAttackCheckSample {
   static class FieldWithoutInitializer { // Secondary {{Non-final class}}
     private Object data;
 
-    public FieldWithoutInitializer() throws Exception { // Noncompliant
+    public FieldWithoutInitializer() throws Exception {
       throw new Exception();
     }
   }
@@ -684,7 +684,7 @@ class FinalizerAttackCheckSample {
     private MixedCtorsThrowingInit(int x) {
     }
 
-    public MixedCtorsThrowingInit(String s) { // Noncompliant
+    public MixedCtorsThrowingInit(String s) {
     }
   }
 
@@ -705,7 +705,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: class with final finalize() but non-empty body (can still resurrect object) ---
 
   static class FinalFinalizerNonEmpty { // Secondary {{Non-final class}}
-    public FinalFinalizerNonEmpty(String data) throws Exception { // Noncompliant
+    public FinalFinalizerNonEmpty(String data) throws Exception {
       if (data == null) {
         throw new Exception("Null");
       }
@@ -734,7 +734,7 @@ class FinalizerAttackCheckSample {
 
   static class OuterClass {
     static class InnerVulnerable { // Secondary {{Non-final class}}
-      public InnerVulnerable(String s) throws Exception { // Noncompliant
+      public InnerVulnerable(String s) throws Exception {
         if (s == null) throw new Exception();
       }
     }

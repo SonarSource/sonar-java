@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 18,
+                  "endLine": 22,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 30,
+                  "endLine": 26,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 31,
+                  "endLine": 28,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 30,
+                  "endLine": 30,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 33,
+                  "endLine": 32,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 32,
+                  "endLine": 34,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 18,
+                  "endLine": 47,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 30,
+                  "endLine": 51,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 31,
+                  "endLine": 53,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 30,
+                  "endLine": 55,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 33,
+                  "endLine": 57,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3751",
+          "level": "warning",
+          "message": {
+            "text": "Make this method non \"private\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RequestMappingMethodPublicCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 32,
+                  "endLine": 59,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

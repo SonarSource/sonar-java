@@ -20,20 +20,20 @@ public class ClassNameInClassTransformCheckSample {
   public byte[] transformClassFileNonCompliantDesc(Path path) throws IOException {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
-    return classFile.transformClass(classModel, classModel.thisClass(), classTransform); // Noncompliant {{Use `transformClass` overload without the class name.}} [[quickfixes=qf1]]
-//                                              ^^^^^^^^^^^^^^^^^^^^^^
+    return classFile.transformClass(classModel, classModel.thisClass(), classTransform);
+
 // fix@qf1 {{Remove second argument.}}
-// edit@qf1 [[sc=47;ec=73]] {{, }}
+
 
   }
 
   public byte[] transformClassFileNonCompliant(Path path) throws IOException {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
-    return classFile.transformClass(classModel, classModel.thisClass().asSymbol(), classTransform); // Noncompliant {{Use `transformClass` overload without the class name.}} [[quickfixes=qf2]]
-//                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return classFile.transformClass(classModel, classModel.thisClass().asSymbol(), classTransform);
+
 // fix@qf2 {{Remove second argument.}}
-// edit@qf2 [[sc=47;ec=84]] {{, }}
+
 
   }
 
@@ -41,8 +41,8 @@ public class ClassNameInClassTransformCheckSample {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
     return classFile.transformClass(classModel,
-      ClassDesc.ofInternalName(classModel.thisClass().asInternalName()), // Noncompliant {{Use `transformClass` overload without the class name.}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ClassDesc.ofInternalName(classModel.thisClass().asInternalName()),
+
       classTransform);
   }
 
@@ -50,8 +50,8 @@ public class ClassNameInClassTransformCheckSample {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
     return classFile.transformClass(classModel,
-      ClassDesc.ofInternalName(classModel.thisClass().name().stringValue()), // Noncompliant {{Use `transformClass` overload without the class name.}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ClassDesc.ofInternalName(classModel.thisClass().name().stringValue()),
+
       classTransform);
   }
 
@@ -59,15 +59,15 @@ public class ClassNameInClassTransformCheckSample {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
     return classFile.transformClass(classModel,
-      ClassDesc.ofDescriptor(classModel.thisClass().asSymbol().descriptorString()), // Noncompliant {{Use `transformClass` overload without the class name.}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ClassDesc.ofDescriptor(classModel.thisClass().asSymbol().descriptorString()),
+
       classTransform);
   }
 
   public byte[] transformClassFile(Path path) throws IOException {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
-    return classFile.transformClass(classModel, // Compliant
+    return classFile.transformClass(classModel,
       classTransform);
   }
 
@@ -75,7 +75,7 @@ public class ClassNameInClassTransformCheckSample {
     ClassFile classFile = ClassFile.of();
     ClassModel classModel = classFile.parse(path);
     return classFile.transformClass(classModel,
-      ClassDesc.ofInternalName(classModel.thisClass().asInternalName() + "Copy"), // Compliant
+      ClassDesc.ofInternalName(classModel.thisClass().asInternalName() + "Copy"),
       classTransform);
   }
 

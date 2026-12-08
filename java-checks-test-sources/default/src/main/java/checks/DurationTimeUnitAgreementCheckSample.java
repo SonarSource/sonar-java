@@ -78,37 +78,37 @@ class DurationTimeUnitAgreementCheckSample {
   }
 
   void noncompliantCases(Future<String> f, Duration d) throws Exception {
-    f.get(d.toMillis(), TimeUnit.SECONDS); // Noncompliant {{Change this TimeUnit to "MILLISECONDS" or convert the duration to seconds.}} [[quickfixes=qf1]]
-//                      ^^^^^^^^^^^^^^^^
+    f.get(d.toMillis(), TimeUnit.SECONDS);
+
     // fix@qf1 {{Change TimeUnit to "MILLISECONDS"}}
-    // edit@qf1 [[sc=34;ec=41]] {{MILLISECONDS}}
-    f.get(d.toNanos(), TimeUnit.MILLISECONDS); // Noncompliant {{Change this TimeUnit to "NANOSECONDS" or convert the duration to milliseconds.}}
-//                     ^^^^^^^^^^^^^^^^^^^^^
-    f.get(d.toSeconds(), TimeUnit.MINUTES); // Noncompliant {{Change this TimeUnit to "SECONDS" or convert the duration to minutes.}}
-//                       ^^^^^^^^^^^^^^^^
-    f.get(d.getSeconds(), TimeUnit.MINUTES); // Noncompliant {{Change this TimeUnit to "SECONDS" or convert the duration to minutes.}}
-//                        ^^^^^^^^^^^^^^^^
-    f.get(d.toMinutes(), TimeUnit.SECONDS); // Noncompliant {{Change this TimeUnit to "MINUTES" or convert the duration to seconds.}}
-//                       ^^^^^^^^^^^^^^^^
-    f.get(d.toHours(), TimeUnit.DAYS); // Noncompliant {{Change this TimeUnit to "HOURS" or convert the duration to days.}}
-//                     ^^^^^^^^^^^^^
-    f.get(d.toDays(), TimeUnit.HOURS); // Noncompliant {{Change this TimeUnit to "DAYS" or convert the duration to hours.}}
-//                    ^^^^^^^^^^^^^^
-    f.get(TimeUnit.SECONDS.convert(d), TimeUnit.MINUTES); // Noncompliant {{Change this TimeUnit to "SECONDS" or convert the duration to minutes.}}
-//                                     ^^^^^^^^^^^^^^^^
 
-    f.get(d.toMillis(), SECONDS); // Noncompliant {{Change this TimeUnit to "MILLISECONDS" or convert the duration to seconds.}} [[quickfixes=qf2]]
-//                      ^^^^^^^
+    f.get(d.toNanos(), TimeUnit.MILLISECONDS);
+
+    f.get(d.toSeconds(), TimeUnit.MINUTES);
+
+    f.get(d.getSeconds(), TimeUnit.MINUTES);
+
+    f.get(d.toMinutes(), TimeUnit.SECONDS);
+
+    f.get(d.toHours(), TimeUnit.DAYS);
+
+    f.get(d.toDays(), TimeUnit.HOURS);
+
+    f.get(TimeUnit.SECONDS.convert(d), TimeUnit.MINUTES);
+
+
+    f.get(d.toMillis(), SECONDS);
+
     // fix@qf2 {{Change TimeUnit to "MILLISECONDS"}}
-    // edit@qf2 [[sc=25;ec=32]] {{TimeUnit.MILLISECONDS}}
-    f.get(d.toNanos(), MILLISECONDS); // Noncompliant {{Change this TimeUnit to "NANOSECONDS" or convert the duration to milliseconds.}}
-//                     ^^^^^^^^^^^^
 
-    f.get((long) d.toMillis(), TimeUnit.SECONDS); // Noncompliant {{Change this TimeUnit to "MILLISECONDS" or convert the duration to seconds.}}
-//                             ^^^^^^^^^^^^^^^^
+    f.get(d.toNanos(), MILLISECONDS);
 
-    new CustomTimeout(d.toMillis(), TimeUnit.SECONDS); // Noncompliant {{Change this TimeUnit to "MILLISECONDS" or convert the duration to seconds.}}
-//                                  ^^^^^^^^^^^^^^^^
+
+    f.get((long) d.toMillis(), TimeUnit.SECONDS);
+
+
+    new CustomTimeout(d.toMillis(), TimeUnit.SECONDS);
+
   }
 
   void customMethod(long timeout, MyCustomEnum unit) {}

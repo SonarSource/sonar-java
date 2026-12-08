@@ -39,68 +39,68 @@ class S2201_IgnoredReturnValueCheckSample {
   void voidMethod() {}
   int intMethod() { return 0; }
   void foo() {
-    int a = intMethod(); //Compliant
-    intMethod(); //Compliant
-    voidMethod(); //Compliant
-    new S2201_IgnoredReturnValueCheckSample().intMethod();// Compliant
-    new S2201_IgnoredReturnValueCheckSample().voidMethod();// Compliant
-    Integer.valueOf("1").byteValue(); // Noncompliant {{The return value of "byteValue" must be used.}}
-    "plop".replace('p', 'b'); // Noncompliant {{The return value of "replace" must be used.}}
-//         ^^^^^^^
-    new RuntimeException("plop").getStackTrace()[0].getClassName(); // Noncompliant {{The return value of "getClassName" must be used.}}
+    int a = intMethod();
+    intMethod();
+    voidMethod();
+    new S2201_IgnoredReturnValueCheckSample().intMethod();
+    new S2201_IgnoredReturnValueCheckSample().voidMethod();
+    Integer.valueOf("1").byteValue();
+    "plop".replace('p', 'b');
+
+    new RuntimeException("plop").getStackTrace()[0].getClassName();
     a++;
     list.stream().filter(s -> s.length() > 4).map(String::length).forEach(i -> {System.out.println(i);});
 
-    DayOfWeek.of(5); // Noncompliant
-    Duration.ofDays(5); // Noncompliant
-    Instant.now(); // Noncompliant
-    LocalDate.now(); // Noncompliant
-    LocalDateTime.now(); // Noncompliant
-    LocalTime.now(); // Noncompliant
-    Month.of(11).minus(12); // Noncompliant
-    MonthDay.now().withMonth(11); // Noncompliant
-    OffsetDateTime.now().minusDays(2); // Noncompliant
-    OffsetTime.now(); // Noncompliant
-    Period.ofDays(2); // Noncompliant
-    Year.now(); // Noncompliant
-    YearMonth.now(); // Noncompliant
-    ZonedDateTime.now(); // Noncompliant
-    BigInteger.valueOf(12L).add(BigInteger.valueOf(12563159)); // Noncompliant
-    BigDecimal.valueOf(12L).add(BigDecimal.valueOf(12563159)); // Noncompliant
+    DayOfWeek.of(5);
+    Duration.ofDays(5);
+    Instant.now();
+    LocalDate.now();
+    LocalDateTime.now();
+    LocalTime.now();
+    Month.of(11).minus(12);
+    MonthDay.now().withMonth(11);
+    OffsetDateTime.now().minusDays(2);
+    OffsetTime.now();
+    Period.ofDays(2);
+    Year.now();
+    YearMonth.now();
+    ZonedDateTime.now();
+    BigInteger.valueOf(12L).add(BigInteger.valueOf(12563159));
+    BigDecimal.valueOf(12L).add(BigDecimal.valueOf(12563159));
 
     Optional<String> o = Optional.empty();
-    o.map(String::toString); // Noncompliant
+    o.map(String::toString);
     com.google.common.base.Optional<String> o2 = com.google.common.base.Optional.absent();
-    o2.transform(@Nullable String::toString); // Noncompliant
+    o2.transform(@Nullable String::toString);
 
     String s = "s";
-    s.intern(); // Compliant
+    s.intern();
 
     Character c = Character.valueOf('c');
-    c.toChars(0, new char[42], 21); // Compliant
-    s.getBytes(java.nio.charset.Charset.forName("UTF-8")); // Noncompliant
+    c.toChars(0, new char[42], 21);
+    s.getBytes(java.nio.charset.Charset.forName("UTF-8"));
 
-    list.size(); // Noncompliant
-    list.iterator(); // Noncompliant
-    list.contains(new Object()); // Noncompliant
-    list.toArray(); // Noncompliant
+    list.size();
+    list.iterator();
+    list.contains(new Object());
+    list.toArray();
 
-    set.containsAll(Collections.singletonList(new Object())); // Noncompliant
-    set.isEmpty(); // Noncompliant
+    set.containsAll(Collections.singletonList(new Object()));
+    set.isEmpty();
 
-    map.get("yolo"); // Noncompliant
-    map.getOrDefault("yolo", "yes"); // Noncompliant
-    map.size(); // Noncompliant
-    map.isEmpty(); // Noncompliant
-    hashmap.values(); // Noncompliant
-    hashmap.keySet(); // Noncompliant
-    hashmap.entrySet(); // Noncompliant
-    hashmap.containsValue(new Object()); // Noncompliant
-    hashmap.containsKey(new Object()); // Noncompliant
+    map.get("yolo");
+    map.getOrDefault("yolo", "yes");
+    map.size();
+    map.isEmpty();
+    hashmap.values();
+    hashmap.keySet();
+    hashmap.entrySet();
+    hashmap.containsValue(new Object());
+    hashmap.containsKey(new Object());
 
     Object[] arr = new Object[42];
 
-    set.add("hello"); // Compliant
+    set.add("hello");
     list.toArray(arr);
     map.put(new Object(), null);
   }
@@ -117,8 +117,8 @@ class S2201_IgnoredReturnValueCheckSample {
       // do nothing
     }
     try {
-      Integer.parseInt(textToCheck, 10); // Noncompliant
-      textToCheck.getBytes(java.nio.charset.Charset.forName("UTF-8")); // Noncompliant
+      Integer.parseInt(textToCheck, 10);
+      textToCheck.getBytes(java.nio.charset.Charset.forName("UTF-8"));
       return true;
     } finally {
       // do something
@@ -127,27 +127,27 @@ class S2201_IgnoredReturnValueCheckSample {
 
   private void putIfAbsentTest() {
     final java.util.concurrent.ConcurrentMap<String, String> map1 = new java.util.concurrent.ConcurrentHashMap<>();
-    map1.putIfAbsent("val", "val"); // Compliant, 'putIfAbsent' does have a side-effect
+    map1.putIfAbsent("val", "val");
   }
 
   void streamTerminals() {
-    Stream.of("a", "b", "c").toArray(); // Noncompliant
-    Stream.of("a", "b", "c").reduce((a,b) -> a+b); // Noncompliant
-    Stream.of("a", "b", "c").collect(Collectors.joining()); // Noncompliant
-    Stream.of("a", "b", "c").collect(Collectors.toList()); // Noncompliant
-    Stream.of("a", "b", "c").collect(Collectors.toCollection(ArrayList::new)); // Noncompliant
-    Stream.of("a", "b", "c").collect(Collectors.toCollection(() -> new ArrayList<>())); // Noncompliant
-    Stream.of("a", "b", "c").collect(Collectors.toMap(s -> s, s -> s, (s1,s2) -> s1+s2, HashMap::new)); // Noncompliant
-    Stream.of("a", "b", "c").collect(ArrayList::new, List::add, List::addAll); // Noncompliant
-    Stream.of("a", "b", "c").min(Comparator.naturalOrder()); // Noncompliant
-    Stream.of("a", "b", "c").max(Comparator.naturalOrder()); // Noncompliant
-    Stream.of("a", "b", "c").count(); // Noncompliant
-    Stream.of("a", "b", "c").anyMatch(s -> s.length() > 1); // Noncompliant
-    Stream.of("a", "b", "c").allMatch(String::isEmpty); // Noncompliant
-    Stream.of("a", "b", "c").noneMatch(String::isBlank); // Noncompliant
-    Stream.of("a", "b", "c").findFirst(); // Noncompliant
-    Stream.of("a", "b", "c").findAny(); // Noncompliant
-    Stream.of("a", "b", "c").toList(); // Noncompliant
+    Stream.of("a", "b", "c").toArray();
+    Stream.of("a", "b", "c").reduce((a,b) -> a+b);
+    Stream.of("a", "b", "c").collect(Collectors.joining());
+    Stream.of("a", "b", "c").collect(Collectors.toList());
+    Stream.of("a", "b", "c").collect(Collectors.toCollection(ArrayList::new));
+    Stream.of("a", "b", "c").collect(Collectors.toCollection(() -> new ArrayList<>()));
+    Stream.of("a", "b", "c").collect(Collectors.toMap(s -> s, s -> s, (s1,s2) -> s1+s2, HashMap::new));
+    Stream.of("a", "b", "c").collect(ArrayList::new, List::add, List::addAll);
+    Stream.of("a", "b", "c").min(Comparator.naturalOrder());
+    Stream.of("a", "b", "c").max(Comparator.naturalOrder());
+    Stream.of("a", "b", "c").count();
+    Stream.of("a", "b", "c").anyMatch(s -> s.length() > 1);
+    Stream.of("a", "b", "c").allMatch(String::isEmpty);
+    Stream.of("a", "b", "c").noneMatch(String::isBlank);
+    Stream.of("a", "b", "c").findFirst();
+    Stream.of("a", "b", "c").findAny();
+    Stream.of("a", "b", "c").toList();
 
     // We don't look inside anonymous classes or lambdas with a block body because getting the return value out of them
     // would be annoying and I don't expect this usage to come up much
@@ -160,17 +160,17 @@ class S2201_IgnoredReturnValueCheckSample {
     }));
 
     List < String > myList = new ArrayList<>();
-    Stream.of("a", "b", "c").collect(Collectors.toCollection(() -> myList)); // Compliant because we're writing to a variable via the supplier
+    Stream.of("a", "b", "c").collect(Collectors.toCollection(() -> myList));
 
     Map<String, String> myMap = new HashMap<>();
-    Stream.of("a", "b", "c").collect(Collectors.toMap(s -> s, s -> s, (s1, s2) -> s1+s2, () -> myMap)); // Compliant because we're writing to a variable via the supplier
+    Stream.of("a", "b", "c").collect(Collectors.toMap(s -> s, s -> s, (s1, s2) -> s1+s2, () -> myMap));
 
-    Stream.of("a", "b", "c").collect(() -> myList, List::add, List::addAll); // Compliant because we're writing to a variable via the supplier
+    Stream.of("a", "b", "c").collect(() -> myList, List::add, List::addAll);
 
     Stream.of("a", "b", "c").collect(this::makeList, List::add, List::addAll); // FN because we don't follow methods to check whether they return a new or existing collection
 
     Collector collector = Collectors.toCollection(() -> myList);
-    Stream.of("a", "b", "c").collect(collector); // Noncompliant
+    Stream.of("a", "b", "c").collect(collector);
   }
 
   List<String> makeList() {
@@ -178,6 +178,6 @@ class S2201_IgnoredReturnValueCheckSample {
   }
 
   void validateValue(Object o){
-    Optional.ofNullable(o).orElseThrow(); // Compliant: orElseThrow() is used for the side effect
+    Optional.ofNullable(o).orElseThrow();
   }
 }

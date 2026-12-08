@@ -52,13 +52,13 @@ class ForLoopVariableTypeCheckSample {
       }
       for (A _ : listOfB) {
       }
-      for (A a : listOfB) { // Noncompliant {{Change "A" to the type handled by the Collection.}}
-//         ^     ^^^^^^^<
+      for (A a : listOfB) {
+
         B b = (B) a;
       }
       for (Object _ : listOfB) {
       }
-      for (Object o : listOfB) { // Noncompliant {{Change "Object" to the type handled by the Collection.}}
+      for (Object o : listOfB) {
         B b = (B) o;
       }
 
@@ -66,7 +66,7 @@ class ForLoopVariableTypeCheckSample {
       }
       for (A b : C.getBs()) {
       }
-      for (A a : C.getBs()) { // Noncompliant {{Change "A" to the type handled by the Collection.}}
+      for (A a : C.getBs()) {
         B b = (B) a;
       }
 
@@ -74,7 +74,7 @@ class ForLoopVariableTypeCheckSample {
       }
       for (A a : C.getExtendedBs()) {
       }
-      for (A a : C.getExtendedBs()) { // Noncompliant {{Change "A" to the type handled by the Collection.}}
+      for (A a : C.getExtendedBs()) {
         B b = (B) a;
       }
       for (A a : C.getExtendedAs()) {
@@ -84,7 +84,7 @@ class ForLoopVariableTypeCheckSample {
       }
       for (A a : java.util.Collections.singletonList(new B())) {
       }
-      for (A a : java.util.Collections.singletonList(new B())) { // Noncompliant {{Change "A" to the type handled by the Collection.}}
+      for (A a : java.util.Collections.singletonList(new B())) {
         B b = (B) a;
       }
 
@@ -104,7 +104,7 @@ class ForLoopVariableTypeCheckSample {
       }
       for (Object s : setOfSetOfB) {
       }
-      for (Object s : setOfSetOfB) { // Noncompliant
+      for (Object s : setOfSetOfB) {
         B b = (B) s;
       }
 
@@ -216,12 +216,12 @@ class ForLoopVariableTypeCheckSample {
           return Collection.super.parallelStream();
         }
       }
-      for (Object o : new Foo()) { // Compliant: ignoring raw subtypes of j.u.Collection
+      for (Object o : new Foo()) {
         String s = (String) o;
       }
 
       int[] arrayOfInt = new int[0];
-      for (Object e : arrayOfInt) { // Noncompliant
+      for (Object e : arrayOfInt) {
         int i = (int) e;
       }
       for (Object o : arrayOfInt) {
@@ -248,7 +248,7 @@ class ForLoopVariableTypeCheckSample {
 
   class Wildcard {
     public void method(java.util.Collection<?> c) {
-      for (Object o : c) { // Compliant
+      for (Object o : c) {
         java.util.Map.Entry<?, ?> entry = (java.util.Map.Entry<?, ?>) o;
       }
     }
@@ -280,29 +280,29 @@ class ForLoopVariableTypeCheckSample {
       }
       for (I i : collectionOfK) {
       }
-      for (J j : collectionOfK) { // Noncompliant
+      for (J j : collectionOfK) {
         K k = (K) j;
       }
       for (J j : collectionOfK) {
         K k = (K) other;
       }
-      for (I i : collectionOfK) { // Noncompliant
+      for (I i : collectionOfK) {
         J j = (J) i;
         K k = (K) i;
       }
-      for (I i : collectionOfK) { // Noncompliant
+      for (I i : collectionOfK) {
         L l = (L) i;
       }
-      for (I i : collectionOfK) { // Noncompliant
+      for (I i : collectionOfK) {
         B b = (B) foo((L) i);
       }
-      for (I i : collectionOfK) { // Noncompliant
+      for (I i : collectionOfK) {
         I i2 = (K) i;
       }
       for (J j : collectionOfJ) {
         K k = (K) j;
       }
-      for (I i : collectionOfJ) { // Noncompliant
+      for (I i : collectionOfJ) {
         J j = (J) i;
       }
       for (J j : collectionOfJ) {

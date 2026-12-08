@@ -21,11 +21,11 @@ class NonSerializableWithoutAccessibleNoArgConstructor {
 
 class S2055_A extends NonSerializableWithoutConstructor implements Serializable {}
 class S2055_B extends NonSerializableWithAccessibleNoArgConstructor implements Serializable {}
-class S2055_C1 extends NonSerializableWithoutAccessibleNoArgConstructor implements Serializable { // Noncompliant {{Add a no-arg constructor to "NonSerializableWithoutAccessibleNoArgConstructor".}}
-//                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class S2055_C1 extends NonSerializableWithoutAccessibleNoArgConstructor implements Serializable {
+
   S2055_C1(String arg1) { super(arg1); }
 }
-class S2055_C2 extends NonSerializableWithoutAccessibleNoArgConstructor implements Serializable { // Compliant
+class S2055_C2 extends NonSerializableWithoutAccessibleNoArgConstructor implements Serializable {
   S2055_C2(String arg1) { super(arg1); }
   Object writeReplace() throws ObjectStreamException { return null; }
 }
@@ -67,14 +67,14 @@ class NonSerializableWithLombokNoArgsConstructor {
   }
 }
 
-class S2055_LombokPrivate extends NonSerializableWithLombokPrivateNoArgsConstructor implements Serializable { // Noncompliant {{Add a no-arg constructor to "NonSerializableWithLombokPrivateNoArgsConstructor".}}
-//                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class S2055_LombokPrivate extends NonSerializableWithLombokPrivateNoArgsConstructor implements Serializable {
+
   S2055_LombokPrivate(int field) {
     super(field);
   }
 }
 
-class S2055_LombokPublic extends NonSerializableWithLombokNoArgsConstructor implements Serializable { // Compliant
+class S2055_LombokPublic extends NonSerializableWithLombokNoArgsConstructor implements Serializable {
   S2055_LombokPublic(int field) {
     super(field);
   }

@@ -18,8 +18,8 @@ public class AutowiredOnMultipleConstructorsCheckSample {
     this.myService = myService;
   }
 
-  @Autowired // Noncompliant {{Remove this "@Autowired" annotation.}}
-//^^^^^^^^^^
+  @Autowired
+
   public AutowiredOnMultipleConstructorsCheckSample(List<Object> list, Object myService) {
     // ...
     this.myService = myService;
@@ -30,7 +30,7 @@ public class AutowiredOnMultipleConstructorsCheckSample {
     this.myService = myService;
   }
 
-  @Autowired // Noncompliant
+  @Autowired
   public AutowiredOnMultipleConstructorsCheckSample(Double d, Object myService) {
     // ...
     this.myService = myService;
@@ -43,7 +43,7 @@ class Test {
   private final Object myService;
 
   @Nullable
-  @Autowired // Compliant
+  @Autowired
   public Test(Object myService) {
     this.myService = myService;
   }
@@ -59,25 +59,25 @@ class MyComponent {
     // ...
   }
 
-  @Autowired // Noncompliant
+  @Autowired
   public MyComponent(Object myService, Integer i) {
     this.myService = myService;
     // ...
   }
 
-  @Autowired(required = true) // Noncompliant
+  @Autowired(required = true)
   public MyComponent(Object myService, Integer i, String s) {
     this.myService = myService;
     // ...
   }
 
-  @Nullable // Compliant
+  @Nullable
   public MyComponent(Object myService, int i) {
     this.myService = myService;
     // ...
   }
 
-  @Autowired(required = false) // Compliant
+  @Autowired(required = false)
   public MyComponent(Object myService, int i, String s) {
     this.myService = myService;
     // ...

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 5,
+                  "endLine": 15,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5,
+                  "endLine": 13,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Remove this accessibility bypass which will never succeed"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 5,
+                  "endLine": 21,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 5,
+                  "endLine": 24,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 5,
+                  "endLine": 27,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 5,
+                  "endLine": 28,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 5,
+                  "endLine": 30,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6216",
+          "level": "warning",
+          "message": {
+            "text": "Remove this private field update which will never succeed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AccessibilityChangeOnRecordsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 5,
+                  "endLine": 31,
+                  "endColumn": 58
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

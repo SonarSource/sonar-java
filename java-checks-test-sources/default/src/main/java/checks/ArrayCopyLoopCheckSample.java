@@ -11,14 +11,14 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public void coverageEdgeCase(Long[] arrWE) {
     Number[] result = new Number[arrWE.length];
     for (int i = 0; i < arrWE.length; i++) {
-      result[i] = arrWE[i]; // Noncompliant {{Use "Arrays.copyOf", "Arrays.asList", "Collections.addAll" or "System.arraycopy" instead.}}
+      result[i] = arrWE[i];
     }
   }
 
   public Integer[] classToClass(Long[] arrWE) {
     Integer[] result = new Integer[arrWE.length];
     for (int i = 0; i < arrWE.length; i++) {
-      result[i] = /* using auto boxing */ Integer.parseInt(String.valueOf(arrWE[i])); // Compliant
+      result[i] = /* using auto boxing */ Integer.parseInt(String.valueOf(arrWE[i]));
     }
     return result;
   }
@@ -26,7 +26,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public Long[] classToClassLong(Integer[] arr) {
     Long[] result = new Long[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto boxing */ Long.parseLong(String.valueOf(arr[i])); // Compliant
+      result[i] = /* using auto boxing */ Long.parseLong(String.valueOf(arr[i]));
     }
     return result;
   }
@@ -34,7 +34,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public Integer[] boxed(int[] arr) {
     Integer[] result = new Integer[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto boxing */ arr[i]; // Compliant
+      result[i] = /* using auto boxing */ arr[i];
     }
     return result;
   }
@@ -42,7 +42,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public int[] unboxed(Integer[] arr) {
     int[] result = new int[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto unboxing */ arr[i]; // Compliant
+      result[i] = /* using auto unboxing */ arr[i];
     }
     return result;
   }
@@ -50,7 +50,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public Long[] boxed(long[] arr) {
     Long[] result = new Long[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto boxing */ arr[i]; // Compliant
+      result[i] = /* using auto boxing */ arr[i];
     }
     return result;
   }
@@ -58,7 +58,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public long[] unboxed(Long[] arr) {
     long[] result = new long[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto unboxing */ arr[i]; // Compliant
+      result[i] = /* using auto unboxing */ arr[i];
     }
     return result;
   }
@@ -66,7 +66,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public Float[] boxed(float[] arr) {
     Float[] result = new Float[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto boxing */ arr[i]; // Compliant
+      result[i] = /* using auto boxing */ arr[i];
     }
     return result;
   }
@@ -74,7 +74,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public float[] unboxed(Float[] arr) {
     float[] result = new float[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto unboxing */ arr[i]; // Compliant
+      result[i] = /* using auto unboxing */ arr[i];
     }
     return result;
   }
@@ -82,7 +82,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public Double[] boxed(double[] arr) {
     Double[] result = new Double[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto boxing */ arr[i]; // Compliant
+      result[i] = /* using auto boxing */ arr[i];
     }
     return result;
   }
@@ -90,7 +90,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public double[] unboxed(Double[] arr) {
     double[] result = new double[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto unboxing */ arr[i]; // Compliant
+      result[i] = /* using auto unboxing */ arr[i];
     }
     return result;
   }
@@ -98,7 +98,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public Character[] boxed(char[] arr) {
     Character[] result = new Character[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto boxing */ arr[i]; // Compliant
+      result[i] = /* using auto boxing */ arr[i];
     }
     return result;
   }
@@ -106,7 +106,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
   public char[] unboxed(Character[] arr) {
     char[] result = new char[arr.length];
     for (int i = 0; i < arr.length; i++) {
-      result[i] = /* using auto unboxing */ arr[i]; // Compliant
+      result[i] = /* using auto unboxing */ arr[i];
     }
     return result;
   }
@@ -122,130 +122,130 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
     List<Integer> list = new ArrayList<>();
 
     for (int j = 0; j < src.length; ++j) {
-      dst[j] = src[j]; // Noncompliant {{Use "Arrays.copyOf", "Arrays.asList", "Collections.addAll" or "System.arraycopy" instead.}}
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; ++j) {
-      list.add(src[j]); // Noncompliant
+      list.add(src[j]);
     }
 
     while (i < src.length) {
-      dst[i] = src[i]; // Noncompliant
+      dst[i] = src[i];
       ++i;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       ++i;
     }
 
     for (Integer n : src) {
-      list.add(n); // Noncompliant
+      list.add(n);
     }
 
     for (Integer n : src)
-      list.add(n); // Noncompliant
+      list.add(n);
 
     for (Integer n : new Integer[]{1, 2, 3, 4, 5}) {
-      list.add(n); // Noncompliant
+      list.add(n);
     }
 
     for (; from < to; ++from) {
-      dst[from] = src[from]; // Noncompliant
+      dst[from] = src[from];
     }
 
     for (; from < to; ++from) {
-      list.add(src[from]); // Noncompliant
+      list.add(src[from]);
     }
 
     while (from < to) {
-      list.add(src[from]); // Noncompliant
+      list.add(src[from]);
       ++from;
     }
 
     for (int j = 0; j < 5; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < 5 + 3; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j++) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j += 1) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j = j + 1) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j = 1 + j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i++;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i += 1;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i = i + 1;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i = 1 + i;
     }
 
     do {
-      dst[i] = src[i]; // Noncompliant
+      dst[i] = src[i];
       i++;
     } while (i < src.length);
 
     do {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i++;
     } while (i < src.length);
 
     do {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i += 1;
     } while (i < src.length);
 
     do {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i = i + 1;
     } while (i < src.length);
 
     do {
-      list.add(src[i]); // Noncompliant
+      list.add(src[i]);
       i = 1 + i;
     } while (i < src.length);
 
     for (int j = 0; j != src.length; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j <= src.length - 1; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; src.length > j; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; src.length - 1 >= j; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (;;) break;
@@ -494,116 +494,116 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
     List<Integer> list = new ArrayList<>();
 
     for (int j = 0; j < src.length; ++j) {
-      dst[j] = src[j]; // Noncompliant {{Use "Arrays.copyOf", "Arrays.asList", "Collections.addAll" or "System.arraycopy" instead.}}
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; ++j) {
-      list.add(src[j]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[j]);
       // Collections.addAll(list, src); does not compile
       // Arrays.asList(src) will return a List<int[]>
     }
 
     do {
-      dst[i] = src[i]; // Noncompliant
+      dst[i] = src[i];
       ++i;
     } while (i < src.length);
 
     while (i < src.length) {
-      dst[i] = src[i]; // Noncompliant
+      dst[i] = src[i];
       ++i;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[i]);
       ++i;
     }
 
     for (int n : src) {
-      list.add(n); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(n);
     }
 
     for (int n : src)
-      list.add(n); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(n);
 
     for (int n : new int[]{1, 2, 3, 4, 5}) {
-      list.add(n); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(n);
     }
 
     for (int n : new Integer[]{1, 2, 3, 4, 5}) {
-      list.add(n); // Compliant, acceptable FN to avoid noise
+      list.add(n);
     }
 
     for (; from < to; ++from) {
-      dst[from] = src[from]; // Noncompliant
+      dst[from] = src[from];
     }
 
     for (; from < to; ++from) {
-      list.add(src[from]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[from]);
     }
 
     while (from < to) {
-      list.add(src[from]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[from]);
       ++from;
     }
 
     for (int j = 0; j < 5; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < 5 + 3; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j++) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j += 1) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j = j + 1) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j < src.length; j = 1 + j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[i]);
       i++;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[i]);
       i += 1;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[i]);
       i = i + 1;
     }
 
     while (i < src.length) {
-      list.add(src[i]); // Compliant, no helper can copy an array of primitive into a collection
+      list.add(src[i]);
       i = 1 + i;
     }
 
     for (int j = 0; j != src.length; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; j <= src.length - 1; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; src.length > j; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
 
     for (int j = 0; src.length - 1 >= j; ++j) {
-      dst[j] = src[j]; // Noncompliant
+      dst[j] = src[j];
     }
   }
 
@@ -615,7 +615,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
 
   private static void copyToSet(long[] array, Set<Long> set) {
     for (long labelId : array) {
-      set.add(labelId); // Compliant
+      set.add(labelId);
     }
   }
 
@@ -626,7 +626,7 @@ abstract class ArrayCopyLoopCheckSample implements Collection<Integer> {
 
     NonCollection nonCollection = new NonCollection();
     for (Integer i : array) {
-      nonCollection.add(i); // Compliant
+      nonCollection.add(i);
     }
   }
 

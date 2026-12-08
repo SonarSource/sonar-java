@@ -11,16 +11,16 @@ public class SpringAntMatcherOrderCheckSample {
     http
       .authorizeRequests()
         .antMatchers("/login/*me").permitAll()
-//                   ^^^^^^^^^^^^>
+
         .antMatchers("/login/admin").hasRole("ADMIN")
-        .antMatchers("/login/home").permitAll() // Noncompliant {{Reorder the URL patterns from most to less specific, the pattern "/login/home" should occurs before "/login/*me".}}
-//                   ^^^^^^^^^^^^^
+        .antMatchers("/login/home").permitAll()
+
         .antMatchers(
           "/lo?in",
-//        ^^^^^^^^>
+
           dynamicUrl,
-          "/login" // Noncompliant {{Reorder the URL patterns from most to less specific, the pattern "/login" should occurs before "/lo?in".}}
-//        ^^^^^^^^
+          "/login"
+
         ).permitAll();
 
     http
@@ -41,20 +41,20 @@ public class SpringAntMatcherOrderCheckSample {
     .and()
       .antMatcher("/root2")
         .authorizeRequests()
-          .antMatchers("/level1").permitAll(); // Noncompliant
+          .antMatchers("/level1").permitAll();
 
     http
       .antMatcher("/root1")
         .authorizeRequests()
           .antMatchers("/level1").permitAll()
-          .antMatchers("/level1").permitAll(); // Noncompliant
+          .antMatchers("/level1").permitAll();
 
     http
       .authorizeRequests()
         .antMatchers("/", "/index", "/secured/*/**", "/authenticate").permitAll()
-//                                  ^^^^^^^^^^^^^^^>
-        .antMatchers("/secured/*/index", "/secured/socket", "/secured/success").authenticated() // Noncompliant {{Reorder the URL patterns from most to less specific, the pattern "/secured/*/index" should occurs before "/secured/*/**".}}
-//                   ^^^^^^^^^^^^^^^^^^
+
+        .antMatchers("/secured/*/index", "/secured/socket", "/secured/success").authenticated()
+
         .anyRequest().authenticated();
 
     ExpressionUrlAuthorizationConfigurer<HttpSecurity>.ExpressionInterceptUrlRegistry authorizeRequests = http.authorizeRequests();

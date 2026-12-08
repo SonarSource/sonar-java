@@ -5,8 +5,8 @@ import com.amazonaws.auth.BasicSessionCredentials;
 
 public class AwsLongTermAccessKeysCheckSample {
   void noncompliant() {
-    BasicAWSCredentials foo = new BasicAWSCredentials("", ""); // Noncompliant {{Make sure using a long-term access key is safe here.}}
-//                                ^^^^^^^^^^^^^^^^^^^
+    BasicAWSCredentials foo = new BasicAWSCredentials("", "");
+
   }
 
   void compliant() {

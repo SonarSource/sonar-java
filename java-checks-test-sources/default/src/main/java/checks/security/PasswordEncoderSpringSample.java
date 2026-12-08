@@ -31,14 +31,14 @@ class SecurityConfig {
     auth.jdbcAuthentication()
       .dataSource(dataSource)
       .usersByUsernameQuery("SELECT * FROM users WHERE username = ?")
-      .passwordEncoder(new StandardPasswordEncoder()); // Noncompliant {{Use secure "PasswordEncoder" implementation.}}
+      .passwordEncoder(new StandardPasswordEncoder());
 
-    auth.userDetailsService(userDetailsService).passwordEncoder(new StandardPasswordEncoder()); // Noncompliant
+    auth.userDetailsService(userDetailsService).passwordEncoder(new StandardPasswordEncoder());
   }
 
   @Autowired
   public void jdbcAuthentication(AuthenticationManagerBuilder auth, DataSource dataSource, UserDetailsService userDetailsService) throws Exception {
-    auth.jdbcAuthentication() // Noncompliant {{Don't use the default "PasswordEncoder" relying on plain-text.}}
+    auth.jdbcAuthentication()
       .dataSource(dataSource)
       .usersByUsernameQuery("SELECT * FROM users WHERE username = ?");
   }
@@ -48,32 +48,32 @@ class SecurityConfig {
     auth.jdbcAuthentication()
       .dataSource(dataSource)
       .usersByUsernameQuery("SELECT * FROM users WHERE username = ?")
-      .passwordEncoder(new BCryptPasswordEncoder());  // Compliant - secure password encoder
+      .passwordEncoder(new BCryptPasswordEncoder());
   }
 
   @Autowired
   public void userDetailsService(AuthenticationManagerBuilder auth, DataSource dataSource, UserDetailsService userDetailsService) throws Exception {
-    auth.userDetailsService(userDetailsService); // Noncompliant
+    auth.userDetailsService(userDetailsService);
   }
 
   @Autowired
   public void userDetailsService2(AuthenticationManagerBuilder auth, DataSource dataSource, UserDetailsService userDetailsService) throws Exception {
-    auth.userDetailsService(userDetailsService).passwordEncoder(new Pbkdf2PasswordEncoder()); // Compliant - secure encoder
+    auth.userDetailsService(userDetailsService).passwordEncoder(new Pbkdf2PasswordEncoder());
   }
 
   @Autowired
   public void userDetailsService3(AuthenticationManagerBuilder auth, DataSource dataSource, UserDetailsService userDetailsService) throws Exception {
-    auth.userDetailsService(null); // Noncompliant
+    auth.userDetailsService(null);
   }
 
   @Autowired
   public void userDetailsService4(AuthenticationManagerBuilder auth, DataSource dataSource, UserDetailsService userDetailsService) throws Exception {
-    auth.userDetailsService(null).passwordEncoder(new Pbkdf2PasswordEncoder());  // Compliant
+    auth.userDetailsService(null).passwordEncoder(new Pbkdf2PasswordEncoder());
   }
 
   @Autowired
   public void ldapAuthentication(AuthenticationManagerBuilder auth) throws Exception {
-    auth.ldapAuthentication().passwordEncoder(new MessageDigestPasswordEncoder("MD5")); // Noncompliant
+    auth.ldapAuthentication().passwordEncoder(new MessageDigestPasswordEncoder("MD5"));
   }
 }
 
@@ -83,13 +83,13 @@ class RestControllerPasswordEncoderSample {
   @GetMapping(value = "/passwordEncoder2")
   public String passwordEncoder() {
     Map<String, PasswordEncoder> encoders = new HashMap<>();
-    encoders.put("noop", NoOpPasswordEncoder.getInstance()); // Noncompliant
-    encoders.put("md4", new Md4PasswordEncoder()); // Noncompliant
-    encoders.put("md5", new MessageDigestPasswordEncoder("md5")); // Noncompliant
-    encoders.put("SHA-1", new MessageDigestPasswordEncoder("SHA-1")); // Noncompliant
-    encoders.put("ldap", new LdapShaPasswordEncoder()); // Noncompliant
-    encoders.put("sha-256", new StandardPasswordEncoder()); // Noncompliant
-    encoders.put("scrypt", new SCryptPasswordEncoder(10,10,10,10,10)); // Noncompliant
+    encoders.put("noop", NoOpPasswordEncoder.getInstance());
+    encoders.put("md4", new Md4PasswordEncoder());
+    encoders.put("md5", new MessageDigestPasswordEncoder("md5"));
+    encoders.put("SHA-1", new MessageDigestPasswordEncoder("SHA-1"));
+    encoders.put("ldap", new LdapShaPasswordEncoder());
+    encoders.put("sha-256", new StandardPasswordEncoder());
+    encoders.put("scrypt", new SCryptPasswordEncoder(10,10,10,10,10));
 
     PasswordEncoder passwordEncoder = new DelegatingPasswordEncoder("noop", encoders);
 

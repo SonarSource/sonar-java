@@ -6,26 +6,26 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-public class JunitNestedAnnotationCheckSample { // Compliant, this class has some tests but it's not an inner class
+public class JunitNestedAnnotationCheckSample {
 
   @Test
   void a_test_in_a_non_inner_class() {
   }
 
-  class InnerClassWithoutTest { // Compliant, this inner class has no test
+  class InnerClassWithoutTest {
     void not_a_test() {
     }
   }
 
-  class NotAnnotatedInnerClassWithOneTest { // Noncompliant {{Add @Nested to this inner test class}}
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  class NotAnnotatedInnerClassWithOneTest {
+
     @ParameterizedTest
     @ValueSource(strings = { "a", "b", "c" })
     void test(String value) {
     }
   }
 
-  class NotAnnotatedInnerClassWithTwoTests { // Noncompliant
+  class NotAnnotatedInnerClassWithTwoTests {
     int field;
     @Test
     void test1() {
@@ -36,7 +36,7 @@ public class JunitNestedAnnotationCheckSample { // Compliant, this class has som
   }
 
   @Nested
-  class AnnotatedInnerClassWithOneTest { // Compliant
+  class AnnotatedInnerClassWithOneTest {
     @Test
     void test() {
     }
@@ -44,14 +44,14 @@ public class JunitNestedAnnotationCheckSample { // Compliant, this class has som
 
   // By default Maven Surefire Plugin does not execute static nested classes, but it's not a JUnit 5 problem,
   // it's a maven configuration problem that is not in the scope of this rule.
-  static class NotAnnotatedStaticNestedClassWithTests { // Compliant
+  static class NotAnnotatedStaticNestedClassWithTests {
     @Test
     void test() {
     }
   }
 
   @Nested
-  static class AnnotatedStaticNestedClassWithTests { // Noncompliant {{Remove @Nested from this static nested test class or convert it into an inner class}}
+  static class AnnotatedStaticNestedClassWithTests {
     @Test
     void test() {
     }
@@ -59,7 +59,7 @@ public class JunitNestedAnnotationCheckSample { // Compliant, this class has som
 
   class OutOfScope {
     void foo() {
-      new Object() { // Compliant, anonymous classes are out of scope of this rule
+      new Object() {
         @Test
         public String test() {
           return "";
@@ -67,20 +67,20 @@ public class JunitNestedAnnotationCheckSample { // Compliant, this class has som
       };
       class A {
         @Test
-        void test() { // Compliant, classes in method body are out of scope of this rule
+        void test() {
         }
       }
       Consumer<String> c = value -> {
         class B {
           @Test
-          void test() { // Compliant, classes in lambda body are out of scope of this rule
+          void test() {
           }
         }
       };
     }
   }
 
-  abstract class AbstractInner { // Compliant abstract classes do no not need to be annottated
+  abstract class AbstractInner {
     protected abstract String abstractMethod();
 
     @Test

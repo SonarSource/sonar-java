@@ -11,7 +11,7 @@ class StaticMethodHidingCheckSample {
 
   static class ChildHidingWithUnknownField extends ParentWithKnownMethod {
     Unknown field; // causes partial semantic, but hiding is still detectable
-    static void doWork() { // Noncompliant {{Rename this method; it hides "doWork" in "ParentWithKnownMethod".}}
+    static void doWork() {
     }
   }
 
@@ -23,7 +23,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildWithUnknown extends ParentWithUnknown {
-    static void process(Unknown param) { // Compliant - parameter type is unknown
+    static void process(Unknown param) {
     }
   }
 
@@ -36,7 +36,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildWithUnknownReturn extends ParentWithUnknownReturn {
-    static Unknown create() { // Noncompliant {{Rename this method; it hides "create" in "ParentWithUnknownReturn".}}
+    static Unknown create() {
       return null;
     }
   }

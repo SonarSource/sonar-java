@@ -9,90 +9,90 @@ class PasswordEncoderJavaxCryptoSample {
 
   public static class NoncompliantConstantIterations {
     private static final int PBKDF2_ITERATIONS = 120000;
-    //                                           ^^^^^^>
+
 
     public void noncompliantConstantIterations(String password, byte[] salt) throws Exception {
-      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, 256); // Noncompliant {{Use at least 210000 PBKDF2 iterations.}}
-      //                                                                ^^^^^^^^^^^^^^^^^
+      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, 256);
+
       SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
-      //                                                               ^^^^^^^^^^^^^^^^^^^^^^<
+
       secretKeyFactory.generateSecret(keySpec);
     }
   }
 
   public static class NoncompliantConstantAlgorithm {
     private static final String SHA512_ALGORITHM = "PBKDF2withHmacSHA512";
-    //                                             ^^^^^^^^^^^^^^^^^^^^^^>
+
 
     public void noncompliantConstantAlgorithm(String password, byte[] salt) throws Exception {
-      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Noncompliant {{Use at least 210000 PBKDF2 iterations.}}
-      //                                                                ^^^^^^
+      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
+
       SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(SHA512_ALGORITHM);
       secretKeyFactory.generateSecret(keySpec);
     }
   }
 
   public void noncompliantNoKeyLength(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000); // Noncompliant
-    //                                                                ^^^^^^
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000);
+
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
-    //                                                               ^^^^^^^^^^^^^^^^^^^^^^<
+
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void noncompliantIntLiteralIterationWithSha512(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Noncompliant {{Use at least 210000 PBKDF2 iterations.}}
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void noncompliantIntLiteralIterationWithSha256(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 300000, 256); // Noncompliant {{Use at least 600000 PBKDF2 iterations.}}
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 300000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA256");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void noncompliantIntLiteralIterationWithSha1(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 1_200_000, 256); // Noncompliant {{Use at least 1300000 PBKDF2 iterations.}}
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 1_200_000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA1");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void noncompliantLocalVariableIteration(String password, byte[] salt) throws Exception {
     int iterations = 120000;
-    //               ^^^^^^>
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256); // Noncompliant
-    //                                                                ^^^^^^^^^^
+
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256);
+
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
-    //                                                               ^^^^^^^^^^^^^^^^^^^^^^<
+
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void noncompliantLocalVariableIterationAndAlgorithm(String password, byte[] salt) throws Exception {
     String algorithm = "PBKDF2withHmacSHA512";
-    //                 ^^^^^^^^^^^^^^^^^^^^^^>
+
     int iterations = 120000;
-    //               ^^^^^^>
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256); // Noncompliant
-    //                                                                ^^^^^^^^^^
+
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256);
+
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(algorithm);
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void noncompliantComplexFlow(String password, byte[] salt) throws Exception {
     int iterations = 500_000;
-    //               ^^^^^^^>
+
     if (salt.length > 10) {
       System.out.print("Some flow between relevant code");
     }
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256); // Noncompliant
-    //                                                                ^^^^^^^^^^
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256);
+
     while (salt.length < 10) {
       if (salt.hashCode() == 42) {
         System.out.print("Some other flow between relevant code");
 
         SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA256");
-        //                                                               ^^^^^^^^^^^^^^^^^^^^^^<
+
         Runnable aLambda = () -> {
           try {
             secretKeyFactory.generateSecret(keySpec);
@@ -105,7 +105,7 @@ class PasswordEncoderJavaxCryptoSample {
   }
 
   public void noncompliantStringConcatenation(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Noncompliant
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmac" + "SHA512");
     secretKeyFactory.generateSecret(keySpec);
   }
@@ -117,39 +117,39 @@ class PasswordEncoderJavaxCryptoSample {
   }
 
   public void noncompliantInlineSecretKeyFactoryGetInstance(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Noncompliant
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     SecretKeyFactory.getInstance("PBKDF2withHmacSHA512").generateSecret(keySpec);
   }
 
   public void noncompliantEverythingInline(String password, byte[] salt) throws Exception {
     SecretKeyFactory.getInstance("PBKDF2withHmacSHA512").generateSecret(
-      //                         ^^^^^^^^^^^^^^^^^^^^^^>
-      new PBEKeySpec(password.toCharArray(), salt, 110000, 256) // Noncompliant
-      //                                           ^^^^^^
+
+      new PBEKeySpec(password.toCharArray(), salt, 110000, 256)
+
     );
   }
 
   public void noncompliantEverythingInlineWithLet(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 110000, 256); // Noncompliant
-    //                                                                ^^^^^^
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 110000, 256);
+
     SecretKeyFactory.getInstance("PBKDF2withHmacSHA512").generateSecret(keySpec);
-    //                           ^^^^^^^^^^^^^^^^^^^^^^<
+
   }
 
   public void noncompliantWithAliases(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Noncompliant
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     SecretKeyFactory.getInstance("PBKDF2withHmacSHA512").generateSecret(keySpec);
   }
 
   public static class NoncompliantFinalAndNonFinalInlineFieldIterationAndAlgorithm {
     private final int iteration = 110000;
-    //                            ^^^^^^>
+
     private String algorithm = "PBKDF2withHmacSHA512";
-    //                         ^^^^^^^^^^^^^^^^^^^^^^>
+
 
     public void test(String password, byte[] salt) throws Exception {
-      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iteration, 256); // Noncompliant
-      //                                                                ^^^^^^^^^
+      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iteration, 256);
+
       SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(algorithm);
       secretKeyFactory.generateSecret(keySpec);
     }
@@ -184,43 +184,43 @@ class PasswordEncoderJavaxCryptoSample {
   // region Compliant cases
 
   public void compliantIntLiteralAboveThresholdForSHA512(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 210000, 256); // Compliant: 210_000 >= 210_000
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 210000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void compliantIntLiteralAboveThresholdForSHA256(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 700000, 256); // Compliant: 700_000 >= 600_000
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 700000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA256");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void compliantIntLiteralAboveThresholdForSHA1(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 1_400_000, 256); // Compliant: 1_400_000 >= 1_300_000
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 1_400_000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA1");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void compliantUnknownAlgorithm(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Compliant: unknown algorithm
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("unknown");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void compliantComplexFlow(String password, byte[] salt) throws Exception {
     int iterations = salt.length > 10 ? 210000 : 60000;
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256); // Compliant: salt.size can be anything
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
     secretKeyFactory.generateSecret(keySpec);
   }
 
   public void compliantWithoutSecretKeyFactoryGenerateSecret(String password, byte[] salt) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Compliant: no generateSecret
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
   }
 
   public void compliantWithoutSecretKeyFactoryGetInstance(String password, byte[] salt, SecretKeyFactory secretKeyFactory) throws Exception {
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256); // Compliant: no getInstance
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, 120000, 256);
     secretKeyFactory.generateSecret(keySpec);
   }
 
@@ -229,7 +229,7 @@ class PasswordEncoderJavaxCryptoSample {
     PBEKeySpec keySpec2 = new PBEKeySpec(password.toCharArray(), salt, 220000, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
     // This is commented out: secretKeyFactory.generateSecret(keySpec1)
-    secretKeyFactory.generateSecret(keySpec2); // Compliant: keySpec2 has enough iterations
+    secretKeyFactory.generateSecret(keySpec2);
   }
 
   public static class CompliantFinalNonInlineExternallyDefinedFieldIterationAndAlgorithm {
@@ -242,7 +242,7 @@ class PasswordEncoderJavaxCryptoSample {
     }
 
     public void test(String password, byte[] salt) throws Exception {
-      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iteration, 256); // Compliant: unknown algorithm and iteration
+      PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iteration, 256);
       SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance(algorithm);
       secretKeyFactory.generateSecret(keySpec);
     }
@@ -252,7 +252,7 @@ class PasswordEncoderJavaxCryptoSample {
     int iterations = 10;
     iterations = 210000;
     // FP: we only look at the initialization
-    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256); // Noncompliant
+    PBEKeySpec keySpec = new PBEKeySpec(password.toCharArray(), salt, iterations, 256);
     SecretKeyFactory secretKeyFactory = SecretKeyFactory.getInstance("PBKDF2withHmacSHA512");
     secretKeyFactory.generateSecret(keySpec);
   }

@@ -1,0 +1,2857 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"AWTEventListener\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 357,
+                  "startColumn": 16,
+                  "endLine": 357,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"AWTEventListener\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 357,
+                        "startColumn": 16,
+                        "endLine": 358,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Class\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 17,
+                  "endLine": 137,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Class\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 137,
+                        "startColumn": 17,
+                        "endLine": 137,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"ExtendedNested\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 9,
+                  "endLine": 33,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"ExtendedNested\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 9,
+                        "endLine": 33,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"ExtendedNested\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 10,
+                  "endLine": 34,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"ExtendedNested\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 34,
+                        "startColumn": 10,
+                        "endLine": 34,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"ExtendedNested\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 11,
+                  "endLine": 35,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"ExtendedNested\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 35,
+                        "startColumn": 11,
+                        "endLine": 35,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"List\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 17,
+                  "endLine": 20,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"List\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 17,
+                        "endLine": 20,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"List\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 17,
+                  "endLine": 24,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"List\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 17,
+                        "endLine": 24,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"List\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 17,
+                  "endLine": 25,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"List\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 25,
+                        "startColumn": 17,
+                        "endLine": 25,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"List\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 21,
+                  "endLine": 82,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"List\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 82,
+                        "startColumn": 21,
+                        "endLine": 82,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"MyOtherClass\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 341,
+                  "startColumn": 13,
+                  "endLine": 341,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"MyOtherClass\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 341,
+                        "startColumn": 13,
+                        "endLine": 341,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Nested[][]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 21,
+                  "endLine": 29,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Nested[][]\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 21,
+                        "endLine": 29,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Nested\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 16,
+                  "endLine": 28,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Nested\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 16,
+                        "endLine": 28,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Nested\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 9,
+                  "endLine": 36,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Nested\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 36,
+                        "startColumn": 9,
+                        "endLine": 36,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Object[]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 255,
+                  "startColumn": 25,
+                  "endLine": 255,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Object[]\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 255,
+                        "startColumn": 25,
+                        "endLine": 255,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Object\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 18,
+                  "endLine": 103,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Object\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 103,
+                        "startColumn": 18,
+                        "endLine": 103,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"Object\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 18,
+                  "endLine": 136,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"Object\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 136,
+                        "startColumn": 18,
+                        "endLine": 136,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"String[]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 14,
+                  "endLine": 112,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"String[]\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 112,
+                        "startColumn": 14,
+                        "endLine": 112,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"String\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 191,
+                  "startColumn": 24,
+                  "endLine": 191,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"String\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 191,
+                        "startColumn": 24,
+                        "endLine": 191,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"String\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 17,
+                  "endLine": 27,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"String\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 17,
+                        "endLine": 27,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 469,
+                  "startColumn": 29,
+                  "endLine": 469,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 469,
+                        "startColumn": 29,
+                        "endLine": 469,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 473,
+                  "startColumn": 26,
+                  "endLine": 473,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 473,
+                        "startColumn": 26,
+                        "endLine": 473,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 480,
+                  "startColumn": 31,
+                  "endLine": 480,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 480,
+                        "startColumn": 31,
+                        "endLine": 480,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 481,
+                  "startColumn": 31,
+                  "endLine": 481,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 481,
+                        "startColumn": 31,
+                        "endLine": 481,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 485,
+                  "startColumn": 16,
+                  "endLine": 485,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 485,
+                        "startColumn": 16,
+                        "endLine": 485,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 486,
+                  "startColumn": 51,
+                  "endLine": 486,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 486,
+                        "startColumn": 51,
+                        "endLine": 486,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 503,
+                  "startColumn": 22,
+                  "endLine": 503,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 503,
+                        "startColumn": 22,
+                        "endLine": 503,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 504,
+                  "startColumn": 24,
+                  "endLine": 504,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 504,
+                        "startColumn": 24,
+                        "endLine": 504,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 17,
+                  "endLine": 63,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 17,
+                        "endLine": 63,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 17,
+                  "endLine": 65,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 17,
+                        "endLine": 65,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 17,
+                  "endLine": 68,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"double\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 17,
+                        "endLine": 68,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 466,
+                  "startColumn": 18,
+                  "endLine": 466,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 466,
+                        "startColumn": 18,
+                        "endLine": 466,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 467,
+                  "startColumn": 21,
+                  "endLine": 467,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 467,
+                        "startColumn": 21,
+                        "endLine": 467,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 468,
+                  "startColumn": 22,
+                  "endLine": 468,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 468,
+                        "startColumn": 22,
+                        "endLine": 468,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 471,
+                  "startColumn": 22,
+                  "endLine": 471,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 471,
+                        "startColumn": 22,
+                        "endLine": 471,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 472,
+                  "startColumn": 23,
+                  "endLine": 472,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 472,
+                        "startColumn": 23,
+                        "endLine": 472,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 474,
+                  "startColumn": 20,
+                  "endLine": 474,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 474,
+                        "startColumn": 20,
+                        "endLine": 474,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 476,
+                  "startColumn": 27,
+                  "endLine": 476,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 476,
+                        "startColumn": 27,
+                        "endLine": 476,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 477,
+                  "startColumn": 27,
+                  "endLine": 477,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 477,
+                        "startColumn": 27,
+                        "endLine": 477,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 478,
+                  "startColumn": 28,
+                  "endLine": 478,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 478,
+                        "startColumn": 28,
+                        "endLine": 478,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 479,
+                  "startColumn": 28,
+                  "endLine": 479,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 479,
+                        "startColumn": 28,
+                        "endLine": 479,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 483,
+                  "startColumn": 16,
+                  "endLine": 483,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 483,
+                        "startColumn": 16,
+                        "endLine": 483,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 484,
+                  "startColumn": 15,
+                  "endLine": 484,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 484,
+                        "startColumn": 15,
+                        "endLine": 484,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 486,
+                  "startColumn": 28,
+                  "endLine": 486,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 486,
+                        "startColumn": 28,
+                        "endLine": 486,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 486,
+                  "startColumn": 39,
+                  "endLine": 486,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 486,
+                        "startColumn": 39,
+                        "endLine": 486,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 501,
+                  "startColumn": 23,
+                  "endLine": 501,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 501,
+                        "startColumn": 23,
+                        "endLine": 501,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 505,
+                  "startColumn": 22,
+                  "endLine": 505,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 505,
+                        "startColumn": 22,
+                        "endLine": 505,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 506,
+                  "startColumn": 23,
+                  "endLine": 506,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 506,
+                        "startColumn": 23,
+                        "endLine": 506,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 507,
+                  "startColumn": 22,
+                  "endLine": 507,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 507,
+                        "startColumn": 22,
+                        "endLine": 507,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 16,
+                  "endLine": 64,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 16,
+                        "endLine": 64,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 16,
+                  "endLine": 66,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 16,
+                        "endLine": 66,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 16,
+                  "endLine": 67,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"float\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 16,
+                        "endLine": 67,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"int\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 400,
+                  "startColumn": 22,
+                  "endLine": 400,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"int\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 400,
+                        "startColumn": 22,
+                        "endLine": 400,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"int\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 401,
+                  "startColumn": 23,
+                  "endLine": 401,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"int\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 401,
+                        "startColumn": 23,
+                        "endLine": 401,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"int\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 402,
+                  "startColumn": 31,
+                  "endLine": 402,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"int\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 402,
+                        "startColumn": 31,
+                        "endLine": 402,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"int\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 499,
+                  "startColumn": 19,
+                  "endLine": 499,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"int\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 499,
+                        "startColumn": 19,
+                        "endLine": 499,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"int\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 13,
+                  "endLine": 53,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"int\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 13,
+                        "endLine": 53,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"long\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 500,
+                  "startColumn": 21,
+                  "endLine": 500,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"long\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 500,
+                        "startColumn": 21,
+                        "endLine": 500,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1905",
+          "level": "warning",
+          "message": {
+            "text": "Remove this unnecessary cast to \"long\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantTypeCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 502,
+                  "startColumn": 25,
+                  "endLine": 502,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the cast to \"long\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantTypeCastCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 502,
+                        "startColumn": 25,
+                        "endLine": 502,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

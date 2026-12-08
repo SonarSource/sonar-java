@@ -7,7 +7,7 @@ class ObjectFinalizeCheckSample {
 
     @Override
     protected void finalize() throws Throwable {
-      super.finalize();     // Compliant
+      super.finalize();
     }
 
     void finalize(int i) {}
@@ -17,15 +17,15 @@ class ObjectFinalizeCheckSample {
 
   void foo() throws Throwable {
     Foo foo = new Foo();
-    foo.finalize(); // Noncompliant {{Remove this call to finalize().}}
-//      ^^^^^^^^
-    x = foo.finalize[0];  // Compliant
-    foo.finalize(0);      // Compliant
-    foo.toString();       // Compliant
-    x = foo.finalize;     // Compliant
-    super.finalize(); // Noncompliant {{Remove this call to finalize().}}
-    this.finalize(); // Noncompliant {{Remove this call to finalize().}}
-    finalize(); // Noncompliant {{Remove this call to finalize().}}
+    foo.finalize();
+
+    x = foo.finalize[0];
+    foo.finalize(0);
+    foo.toString();
+    x = foo.finalize;
+    super.finalize();
+    this.finalize();
+    finalize();
   }
 
   public int bar() {

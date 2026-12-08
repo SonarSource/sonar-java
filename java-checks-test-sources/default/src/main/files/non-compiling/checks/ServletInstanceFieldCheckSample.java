@@ -12,5 +12,5 @@ class MyServlet extends HttpServlet {
 
 public class ServletInstanceFieldCheckSample extends HttpServlet {
   @javax.annotation.Resource
-  private javax.sql.DataSource myDB; // compliant annotated with Resource
+  private javax.sql.DataSource myDB;
 }

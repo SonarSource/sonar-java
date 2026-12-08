@@ -11,45 +11,45 @@ public class RawExceptionCheckSample {
     try {
       return readPrivilegedValue();
     } catch (PrivilegedActionException e) {
-      throw new RuntimeException("Failed to read", e.getCause()); // Compliant
+      throw new RuntimeException("Failed to read", e.getCause());
     }
   }
 
-  public void throwsThrowable() throws Throwable { // Noncompliant
-//                                     ^^^^^^^^^
-    throw new Throwable(); // Noncompliant
+  public void throwsThrowable() throws Throwable {
+
+    throw new Throwable();
   }
 
-  public void methodThrowingThrowable() throws Throwable { // Compliant
+  public void methodThrowingThrowable() throws Throwable {
     throwingExceptionMethod1();
   }
 
-  private void throwingExceptionMethod1() throws Throwable { // Noncompliant
-//                                               ^^^^^^^^^
+  private void throwingExceptionMethod1() throws Throwable {
+
   }
 
-  private void throwingExceptionMethod2() throws java.lang.Throwable { // Noncompliant
-//                                               ^^^^^^^^^^^^^^^^^^^
+  private void throwingExceptionMethod2() throws java.lang.Throwable {
+
   }
 
   public void throwsError() {
-    throw new Error(); // Noncompliant
-//            ^^^^^
+    throw new Error();
+
   }
 
-  public void throwsException() throws Exception { // Noncompliant {{Replace generic exceptions with specific library exceptions or a custom exception.}}
-    throw new Exception(); // Noncompliant
+  public void throwsException() throws Exception {
+    throw new Exception();
   }
 
   public void throwsRuntimeException() {
-    throw new RuntimeException(); // Noncompliant
+    throw new RuntimeException();
   }
 
   public String wrapsSpecificCheckedException() {
     try {
       return readFromBlockingSource();
     } catch (IOException | InterruptedException e) {
-      throw new RuntimeException(e); // Compliant
+      throw new RuntimeException(e);
     }
   }
 
@@ -57,9 +57,9 @@ public class RawExceptionCheckSample {
     try {
       return readFromBlockingSource();
     } catch (IOException e) {
-      throw new RuntimeException("Failed to read", e); // Compliant
+      throw new RuntimeException("Failed to read", e);
     } catch (InterruptedException e) {
-      throw new RuntimeException(e); // Compliant
+      throw new RuntimeException(e);
     }
   }
 
@@ -67,7 +67,7 @@ public class RawExceptionCheckSample {
     try {
       return readPrivilegedValue();
     } catch (PrivilegedActionException e) {
-      throw new RuntimeException("Failed to read", e.getCause()); // Compliant
+      throw new RuntimeException("Failed to read", e.getCause());
     }
   }
 
@@ -76,7 +76,7 @@ public class RawExceptionCheckSample {
       return invokeReflectively();
     } catch (InvocationTargetException e) {
       Throwable target = e.getTargetException();
-      throw new Error("Failed to invoke", target); // Compliant
+      throw new Error("Failed to invoke", target);
     }
   }
 
@@ -94,9 +94,9 @@ public class RawExceptionCheckSample {
     try {
       return readFromBlockingSource();
     } catch (IOException e) {
-      throw new RuntimeException("Failed to read"); // Noncompliant
+      throw new RuntimeException("Failed to read");
     } catch (InterruptedException e) {
-      throw new RuntimeException(e); // Compliant
+      throw new RuntimeException(e);
     }
   }
 
@@ -112,22 +112,22 @@ public class RawExceptionCheckSample {
     return "";
   }
 
-  public void throwsCustom() throws MyOtherException { // Compliant
-    throw new MyException(); // Compliant
+  public void throwsCustom() throws MyOtherException {
+    throw new MyException();
   }
 
-  class MyException extends RuntimeException { // Compliant
+  class MyException extends RuntimeException {
   }
 
-  class MyOtherException extends Exception { // Compliant
+  class MyOtherException extends Exception {
   }
 
   public void throwsValue() {
-    throw create(); // Compliant
+    throw create();
   }
 
   public RuntimeException create() {
-    return new RuntimeException(); // Compliant
+    return new RuntimeException();
   }
 
   public void exception() {
@@ -135,22 +135,22 @@ public class RawExceptionCheckSample {
       throwsException();
     } catch (Exception e) {
       if (e instanceof RuntimeException) {
-        throw (RuntimeException) e; // Compliant
+        throw (RuntimeException) e;
       }
     }
   }
 
   public RawExceptionCheckSample() throws
-     Throwable, // Noncompliant
-     Error, // Noncompliant
-     Exception { // Noncompliant {{Replace generic exceptions with specific library exceptions or a custom exception.}}
+     Throwable,
+     Error,
+     Exception {
      throw new
-         Throwable(); // Noncompliant
+         Throwable();
 
      }
 
   @Deprecated
-  public void throwsException2() throws Exception { // Noncompliant
+  public void throwsException2() throws Exception {
   }
 
   private class Nested {
@@ -159,7 +159,7 @@ public class RawExceptionCheckSample {
     }
   }
 
-  void forcedException() throws Exception { // Compliant - Nested() can throw Exception
+  void forcedException() throws Exception {
     new Nested();
   }
 }
@@ -172,18 +172,18 @@ class SubClass extends RawExceptionCheckSample {
   }
 
   @Override
-  public void throwsException() throws Exception { // Compliant because overrides.
+  public void throwsException() throws Exception {
     super.throwsException();
   }
 
   @Override
   @Deprecated
-  public void throwsException2() throws Exception { // Compliant because overrides.
+  public void throwsException2() throws Exception {
   }
 
   public static void main(String[] args) throws Exception { //should not raise issue SONARJAVA-671
   }
 
-  void main() throws Exception { // Compliant, because it is an instance main.
+  void main() throws Exception {
   }
 }

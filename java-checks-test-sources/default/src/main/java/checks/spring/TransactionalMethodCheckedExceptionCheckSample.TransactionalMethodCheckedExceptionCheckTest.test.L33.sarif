@@ -1,0 +1,4013 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 17,
+                  "endLine": 113,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 117,
+                  "startColumn": 17,
+                  "endLine": 117,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 17,
+                  "endLine": 121,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 17,
+                  "endLine": 125,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 17,
+                  "endLine": 129,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 17,
+                  "endLine": 133,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 17,
+                  "endLine": 137,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 17,
+                  "endLine": 153,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 3,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 3,
+                        "endLine": 108,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 203,
+                  "startColumn": 19,
+                  "endLine": 203,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 5,
+                  "endLine": 198,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 198,
+                        "startColumn": 5,
+                        "endLine": 198,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 198,
+                        "startColumn": 5,
+                        "endLine": 198,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 10,
+                  "endLine": 219,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 215,
+                  "startColumn": 3,
+                  "endLine": 215,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 215,
+                        "startColumn": 3,
+                        "endLine": 215,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 215,
+                        "startColumn": 3,
+                        "endLine": 215,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 267,
+                  "startColumn": 17,
+                  "endLine": 267,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 253,
+                  "startColumn": 3,
+                  "endLine": 253,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 253,
+                        "startColumn": 3,
+                        "endLine": 253,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 253,
+                        "startColumn": 3,
+                        "endLine": 253,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 341,
+                  "startColumn": 17,
+                  "endLine": 341,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 333,
+                  "startColumn": 3,
+                  "endLine": 333,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 333,
+                        "startColumn": 3,
+                        "endLine": 333,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 333,
+                        "startColumn": 3,
+                        "endLine": 333,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 348,
+                  "startColumn": 17,
+                  "endLine": 348,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 3,
+                  "endLine": 346,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 361,
+                  "startColumn": 17,
+                  "endLine": 361,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 3,
+                  "endLine": 346,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 369,
+                  "startColumn": 17,
+                  "endLine": 369,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 3,
+                  "endLine": 346,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 389,
+                  "startColumn": 17,
+                  "endLine": 389,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 3,
+                  "endLine": 346,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 411,
+                  "startColumn": 17,
+                  "endLine": 411,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 3,
+                  "endLine": 346,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 346,
+                        "startColumn": 3,
+                        "endLine": 346,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 465,
+                  "startColumn": 17,
+                  "endLine": 465,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 473,
+                  "startColumn": 17,
+                  "endLine": 473,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 479,
+                  "startColumn": 17,
+                  "endLine": 479,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.sql.SQLException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 485,
+                  "startColumn": 17,
+                  "endLine": 485,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 490,
+                  "startColumn": 17,
+                  "endLine": 490,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 500,
+                  "startColumn": 17,
+                  "endLine": 500,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 506,
+                  "startColumn": 17,
+                  "endLine": 506,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 513,
+                  "startColumn": 17,
+                  "endLine": 513,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 522,
+                  "startColumn": 17,
+                  "endLine": 522,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 528,
+                  "startColumn": 17,
+                  "endLine": 528,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 541,
+                  "startColumn": 17,
+                  "endLine": 541,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 559,
+                  "startColumn": 17,
+                  "endLine": 559,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 566,
+                  "startColumn": 17,
+                  "endLine": 566,
+                  "endColumn": 44
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes on the class-level @Transactional."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 579,
+                  "startColumn": 17,
+                  "endLine": 579,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 3,
+                  "endLine": 434,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "Class-level @Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 3,
+                        "endLine": 434,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 179,
+                  "startColumn": 15,
+                  "endLine": 179,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 178,
+                  "startColumn": 3,
+                  "endLine": 178,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 178,
+                        "startColumn": 3,
+                        "endLine": 178,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": "@org.springframework.transaction.annotation.Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 178,
+                        "startColumn": 3,
+                        "endLine": 178,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": "@org.springframework.transaction.annotation.Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 192,
+                  "startColumn": 15,
+                  "endLine": 192,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 191,
+                  "startColumn": 3,
+                  "endLine": 191,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 191,
+                        "startColumn": 37,
+                        "endLine": 191,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.io.IOException.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 191,
+                        "startColumn": 37,
+                        "endLine": 191,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.lang.Exception.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 225,
+                  "startColumn": 15,
+                  "endLine": 225,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 224,
+                  "startColumn": 3,
+                  "endLine": 224,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 224,
+                        "startColumn": 3,
+                        "endLine": 224,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "@MyTransactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 224,
+                        "startColumn": 3,
+                        "endLine": 224,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "@MyTransactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 15,
+                  "endLine": 231,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 230,
+                  "startColumn": 3,
+                  "endLine": 230,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 230,
+                        "startColumn": 29,
+                        "endLine": 230,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.io.IOException.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 230,
+                        "startColumn": 29,
+                        "endLine": 230,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.lang.Exception.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 15,
+                  "endLine": 25,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 3,
+                  "endLine": 24,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 3,
+                        "endLine": 24,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d {java.io.IOException.class, java.sql.SQLException.class})"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 3,
+                        "endLine": 24,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 294,
+                  "startColumn": 15,
+                  "endLine": 294,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 293,
+                  "startColumn": 3,
+                  "endLine": 293,
+                  "endColumn": 35
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 293,
+                        "startColumn": 34,
+                        "endLine": 293,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.io.IOException.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 293,
+                        "startColumn": 34,
+                        "endLine": 293,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.lang.Exception.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 300,
+                  "startColumn": 15,
+                  "endLine": 300,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 299,
+                  "startColumn": 3,
+                  "endLine": 299,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 299,
+                        "startColumn": 52,
+                        "endLine": 299,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.io.IOException.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 299,
+                        "startColumn": 52,
+                        "endLine": 299,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.lang.Exception.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 15,
+                  "endLine": 34,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 3,
+                  "endLine": 33,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 3,
+                        "endLine": 33,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 15,
+                  "endLine": 41,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 3,
+                  "endLine": 40,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 30,
+                        "endLine": 40,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.sql.SQLException.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 30,
+                        "endLine": 40,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ", rollbackFor \u003d java.lang.Exception.class"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 15,
+                  "endLine": 46,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 3,
+                  "endLine": 45,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 3,
+                        "endLine": 45,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d checks.spring.CustomCheckedException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 3,
+                        "endLine": 45,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 15,
+                  "endLine": 55,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 3,
+                  "endLine": 54,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 3,
+                        "endLine": 54,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 3,
+                        "endLine": 54,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 600,
+                  "startColumn": 15,
+                  "endLine": 600,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 599,
+                  "startColumn": 3,
+                  "endLine": 599,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 599,
+                        "startColumn": 3,
+                        "endLine": 599,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 599,
+                        "startColumn": 3,
+                        "endLine": 599,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8989",
+          "level": "warning",
+          "message": {
+            "text": "Specify rollback behavior for checked exceptions using \"rollbackFor\" or \"noRollbackFor\" attributes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 609,
+                  "startColumn": 15,
+                  "endLine": 609,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 608,
+                  "startColumn": 3,
+                  "endLine": 608,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "@Transactional annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add rollbackFor attribute"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 608,
+                        "startColumn": 3,
+                        "endLine": 608,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.io.IOException.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Add rollbackFor \u003d Exception.class"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "TransactionalMethodCheckedExceptionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 608,
+                        "startColumn": 3,
+                        "endLine": 608,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "@Transactional(rollbackFor \u003d java.lang.Exception.class)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

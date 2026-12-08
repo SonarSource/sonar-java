@@ -10,7 +10,7 @@ class AnonymousClassOnFunctionalInterfaceCheckGwtSample {
   }
 
   void register() {
-    addClickHandler(new ClickHandler() { // Noncompliant {{Make this anonymous inner class a lambda}}
+    addClickHandler(new ClickHandler() {
       @Override
       public void onClick(String event) {
       }

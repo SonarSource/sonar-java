@@ -47,8 +47,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway, inventoryService); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway, inventoryService);
+
     }
   }
 
@@ -61,8 +61,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -78,8 +78,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway, inventoryService); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway, inventoryService);
+
     }
   }
 
@@ -92,8 +92,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      this.orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      this.orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -106,8 +106,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -122,8 +122,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeEach
     void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -137,8 +137,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeEach
     void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -154,8 +154,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeEach
     void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway, inventoryService); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway, inventoryService);
+
     }
   }
 
@@ -169,14 +169,14 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUpFirst() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
 
     @Before
     public void setUpSecond() {
-      anotherProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      anotherProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -191,8 +191,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
     @BeforeEach
     void setUp() {
       MockitoAnnotations.openMocks(this);
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -205,8 +205,8 @@ public class MockitoInjectMocksShouldBeUsedSample {
     @Before
     public void setUp() {
       MockitoAnnotations.initMocks(this);
-      orderProcessor = new OrderProcessor(paymentGateway); // Noncompliant {{Use "@InjectMocks" to inject these mock fields instead of manually constructing the object.}}
-      //               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      orderProcessor = new OrderProcessor(paymentGateway);
+
     }
   }
 
@@ -225,7 +225,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new SameTypeDependenciesOrderProcessor(primaryGateway, backupGateway); // Compliant - two @Mock fields of the same type
+      orderProcessor = new SameTypeDependenciesOrderProcessor(primaryGateway, backupGateway);
     }
   }
 
@@ -238,7 +238,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
     private InventoryService inventoryService;
 
     @org.mockito.InjectMocks
-    private OrderProcessor orderProcessor; // Compliant - uses @InjectMocks
+    private OrderProcessor orderProcessor;
 
     @Before
     public void setUp() {
@@ -255,7 +255,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(); // Compliant - no args passed
+      orderProcessor = new OrderProcessor();
     }
   }
 
@@ -268,7 +268,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway, "real-name"); // Compliant - not all args are mock fields
+      orderProcessor = new OrderProcessor(paymentGateway, "real-name");
     }
   }
 
@@ -279,7 +279,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      OrderProcessor local = new OrderProcessor(paymentGateway); // Compliant - assigned to local variable, not a field
+      OrderProcessor local = new OrderProcessor(paymentGateway);
     }
   }
 
@@ -291,7 +291,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Compliant - class is not Mockito-managed
+      orderProcessor = new OrderProcessor(paymentGateway);
     }
   }
 
@@ -305,7 +305,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Compliant - paymentGateway is not a @Mock field
+      orderProcessor = new OrderProcessor(paymentGateway);
     }
   }
 
@@ -318,7 +318,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @org.junit.Test
     public void testSomething() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Compliant - not in a setup method
+      orderProcessor = new OrderProcessor(paymentGateway);
     }
   }
 
@@ -331,7 +331,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeAll
     static void setUp() {
-      orderProcessor = new OrderProcessor(); // Compliant - @BeforeAll is not a recognised setup annotation
+      orderProcessor = new OrderProcessor();
     }
   }
 
@@ -344,7 +344,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeEach
     void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Compliant - not a Mockito extension
+      orderProcessor = new OrderProcessor(paymentGateway);
     }
   }
 
@@ -357,12 +357,12 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeEach
     void setUp() {
-      orderProcessor = new OrderProcessor(); // Compliant - no mock args
+      orderProcessor = new OrderProcessor();
       Runnable r = new Runnable() {
         @Override
         public void run() {
           // assignment inside anonymous class body - visitClass override stops traversal here
-          OrderProcessor inner = new OrderProcessor(paymentGateway); // Compliant - inside anonymous class, not visited
+          OrderProcessor inner = new OrderProcessor(paymentGateway);
         }
       };
     }
@@ -378,7 +378,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @BeforeEach
     void setUp() {
-      orderProcessor = new OrderProcessor(this.paymentGateway); // Compliant - this.field args are not recognised
+      orderProcessor = new OrderProcessor(this.paymentGateway);
     }
   }
 
@@ -391,7 +391,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @Before
     public void setUp() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Compliant - not a Mockito runner
+      orderProcessor = new OrderProcessor(paymentGateway);
     }
   }
 
@@ -404,7 +404,7 @@ public class MockitoInjectMocksShouldBeUsedSample {
 
     @org.junit.Test
     public void test() {
-      orderProcessor = new OrderProcessor(paymentGateway); // Compliant - not in a @Before method
+      orderProcessor = new OrderProcessor(paymentGateway);
     }
   }
 }

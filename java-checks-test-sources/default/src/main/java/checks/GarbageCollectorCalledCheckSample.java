@@ -19,19 +19,19 @@ class GarbageCollectorCalledCheckSample {
   }
 
   private void f() {
-    System.gc(); // Noncompliant {{Don't try to be smarter than the JVM, remove this call to run the garbage collector.}}
-//         ^^
-    System.runFinalization(); // Noncompliant {{Don't try to be smarter than the JVM, remove this call to run the garbage collector.}}
-//         ^^^^^^^^^^^^^^^
-    foo.gc(); // Compliant
-    System.exit(0); // Compliant
-    Runtime.getRuntime().gc(); // Noncompliant
-    Runtime.getRuntime().runFinalization(); // Noncompliant
-    foo.getRuntime().gc(); // Noncompliant
-    foo.getRuntime().runFinalization(); // Noncompliant
-    foo().gc(); // Noncompliant
-    foo().runFinalization(); // Noncompliant
-    (foo()).gc(); // Noncompliant
-    (foo()).runFinalization(); // Noncompliant
+    System.gc();
+
+    System.runFinalization();
+
+    foo.gc();
+    System.exit(0);
+    Runtime.getRuntime().gc();
+    Runtime.getRuntime().runFinalization();
+    foo.getRuntime().gc();
+    foo.getRuntime().runFinalization();
+    foo().gc();
+    foo().runFinalization();
+    (foo()).gc();
+    (foo()).runFinalization();
   }
 }

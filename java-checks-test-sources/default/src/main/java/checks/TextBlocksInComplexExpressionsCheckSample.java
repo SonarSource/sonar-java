@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 
 class TextBlocksInComplexExpressionsCheckSample {
 
-  // Compliant
+
   Supplier<String> supplier = () -> """
     <project>
       <modelVersion>4.0.0</modelVersion>
@@ -24,8 +24,8 @@ class TextBlocksInComplexExpressionsCheckSample {
   void fun(List<String> listOfStrings) {
     listOfStrings.stream()
 
-      .map(str -> { // Noncompliant@+2 {{Move this text block out of the lambda body and refactor it to a local variable or a static final field.}}
-//^[sc=18;ec=13;sl=29;el=42]
+      .map(str -> {
+
         var b = !"""
           <project>
             <modelVersion>4.0.0</modelVersion>
@@ -49,7 +49,7 @@ class TextBlocksInComplexExpressionsCheckSample {
       });
 
     listOfStrings.stream()
- // Noncompliant@+1
+
       .map(str -> !"""
         <project>
           <modelVersion>4.0.0</modelVersion>
@@ -59,7 +59,7 @@ class TextBlocksInComplexExpressionsCheckSample {
         """.equals(str));
 
     listOfStrings.stream()
-      .map(str -> { // Compliant
+      .map(str -> {
         return !"""
               <groupId>com.mycompany.app</groupId>
               <artifactId>my-app</artifactId>
@@ -67,7 +67,7 @@ class TextBlocksInComplexExpressionsCheckSample {
       });
 
     listOfStrings.stream()
-      .map(str -> { // Noncompliant@+1
+      .map(str -> {
         return !"""
 
 
@@ -80,7 +80,7 @@ class TextBlocksInComplexExpressionsCheckSample {
       });
 
     listOfStrings.stream()
-      // Compliant
+
       .map(str -> !"""
         <project>
           <parent>
@@ -103,10 +103,10 @@ class TextBlocksInComplexExpressionsCheckSample {
       """;
 
     listOfStrings.stream()
-      .map(str -> !myTextBlock.equals(str)); // Compliant
+      .map(str -> !myTextBlock.equals(str));
 
     listOfStrings.stream()
-      .map(str -> "ABC\nABC\nABC\nABC\nABC\nABC"); // Compliant
+      .map(str -> "ABC\nABC\nABC\nABC\nABC\nABC");
   }
 
 }

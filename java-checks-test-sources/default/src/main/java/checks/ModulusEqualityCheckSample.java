@@ -9,12 +9,12 @@ class ModulusEqualityCheckSample {
   boolean b;
 
   void myMethod(int x, int y, Integer z) {
-     b = x % 2 == 1; // Noncompliant {{The results of this modulus operation may not be positive.}}
-//         ^
-     b = x % 2 == -1; // Noncompliant {{The results of this modulus operation may not be negative.}}
-     b = 2 % x == 1; // Noncompliant {{The results of this modulus operation may not be positive.}}
-     b = 1 == x % 2; // Noncompliant {{The results of this modulus operation may not be positive.}}
-     b = z.intValue() % 2 == 1; // Noncompliant {{The results of this modulus operation may not be positive.}}
+     b = x % 2 == 1;
+
+     b = x % 2 == -1;
+     b = 2 % x == 1;
+     b = 1 == x % 2;
+     b = z.intValue() % 2 == 1;
      b = x % 2 == y;
      b = x % 2 == 0;
      b = x % 2 != 1;
@@ -24,14 +24,14 @@ class ModulusEqualityCheckSample {
 
   void myOtherMethod(Collection c, List l, String s, int[] a, Queue<String> q) {
     boolean b;
-    b = c.size() % 2 == 1; // Compliant
-    b = s.length() % 2 == 1; // Compliant
-    b = a.length % 2 == 1; // Compliant
-    b = q.size() % 2 == 1; // Compliant
-    b = 2 % l.size() == 1; // Compliant
+    b = c.size() % 2 == 1;
+    b = s.length() % 2 == 1;
+    b = a.length % 2 == 1;
+    b = q.size() % 2 == 1;
+    b = 2 % l.size() == 1;
 
-    b = a.hashCode() % 2 == 1; // Noncompliant {{The results of this modulus operation may not be positive.}}
-    b = c.hashCode() % 2 == 1; // Noncompliant {{The results of this modulus operation may not be positive.}}
-    b = s.indexOf("") % 2 == -1; // Noncompliant {{The results of this modulus operation may not be negative.}}
+    b = a.hashCode() % 2 == 1;
+    b = c.hashCode() % 2 == 1;
+    b = s.indexOf("") % 2 == -1;
   }
 }

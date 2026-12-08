@@ -16,70 +16,70 @@ class PseudoRandomCheckSample {
 
     // Non static class, report only constructor
     // java.util.Random
-    Random random = new Random(); // Noncompliant {{Make sure that using this pseudorandom number generator is safe here.}}
-//                      ^^^^^^
+    Random random = new Random();
+
     byte[] bytes = new byte[20];
-    random.nextBytes(bytes); // Compliant
+    random.nextBytes(bytes);
 
     // org.apache.commons.lang.math.JVMRandom
-    JVMRandom jvmRandom = new JVMRandom(); // Noncompliant
+    JVMRandom jvmRandom = new JVMRandom();
     double rand3 = jvmRandom.nextDouble();
 
     // Static class, don't report constructor, only usage
     // java.lang.Math. Report only Math.random()
-    double rand1 = Math.random(); // Noncompliant
-//                      ^^^^^^
-    double abs = Math.abs(12); // Compliant
+    double rand1 = Math.random();
+
+    double abs = Math.abs(12);
 
     // java.util.concurrent.ThreadLocalRandom
-    int rand2 = ThreadLocalRandom.current().nextInt(); // Noncompliant
-//                                ^^^^^^^
+    int rand2 = ThreadLocalRandom.current().nextInt();
+
 
     // org.apache.commons.lang.math.RandomUtils
     RandomUtils randomUtils = new RandomUtils();
-    float rand4 = randomUtils.nextFloat(); // Noncompliant
-    float rand5 = RandomUtils.nextFloat(); // Noncompliant
+    float rand4 = randomUtils.nextFloat();
+    float rand5 = RandomUtils.nextFloat();
 
     // org.apache.commons.lang3.RandomUtils
     org.apache.commons.lang3.RandomUtils randomUtils2 = new org.apache.commons.lang3.RandomUtils();
-    float rand6 = randomUtils2.nextFloat(); // Noncompliant
-    float rand7 = org.apache.commons.lang3.RandomUtils.nextFloat(); // Noncompliant
+    float rand6 = randomUtils2.nextFloat();
+    float rand7 = org.apache.commons.lang3.RandomUtils.nextFloat();
 
     // org.apache.commons.lang.RandomStringUtils
     RandomStringUtils randomStringUtils = new RandomStringUtils();
-    String rand8 = randomStringUtils.random(1); // Noncompliant
-    String rand9 = RandomStringUtils.random(1); // Noncompliant
-    rand9 = random(1); // Noncompliant
-    rand9 = RandomStringUtils.random(1, 0, 0, false, false, null); // Noncompliant
-//                            ^^^^^^
+    String rand8 = randomStringUtils.random(1);
+    String rand9 = RandomStringUtils.random(1);
+    rand9 = random(1);
+    rand9 = RandomStringUtils.random(1, 0, 0, false, false, null);
+
     // Here we should raise an issue only on the `new Random`, not on the call to `random` itself
-    rand9 = RandomStringUtils.random(1, 0, 0, false, false, null, new Random()); // Noncompliant
-//                                                                    ^^^^^^
+    rand9 = RandomStringUtils.random(1, 0, 0, false, false, null, new Random());
+
     // Here there should be no issue because `random` will use the supplied secure source of randomness
-    rand9 = RandomStringUtils.random(1, 0, 0, false, false, null, new SecureRandom()); // Compliant
+    rand9 = RandomStringUtils.random(1, 0, 0, false, false, null, new SecureRandom());
 
     // org.apache.commons.lang3.RandomStringUtils
     org.apache.commons.lang3.RandomStringUtils randomStringUtils2 = new org.apache.commons.lang3.RandomStringUtils();
-    String rand10 = randomStringUtils.random(1); // Noncompliant
-    String rand11 = org.apache.commons.lang3.RandomStringUtils.random(1); // Noncompliant
-    rand11 = org.apache.commons.lang3.RandomStringUtils.random(1, 0, 0, false, false, null); // Noncompliant
-//                                                      ^^^^^^
-    // Here we should raise an issue only on the `new Random`, not on the call to `random` itself
-    rand11 = org.apache.commons.lang3.RandomStringUtils.random(1, 0, 0, false, false, null, new Random()); // Noncompliant
-//                                                                                              ^^^^^^
-    // Here there should be no issue because `random` will use the supplied secure source of randomness
-    rand11 = org.apache.commons.lang3.RandomStringUtils.random(1, 0, 0, false, false, null, new SecureRandom()); // Compliant
+    String rand10 = randomStringUtils.random(1);
+    String rand11 = org.apache.commons.lang3.RandomStringUtils.random(1);
+    rand11 = org.apache.commons.lang3.RandomStringUtils.random(1, 0, 0, false, false, null);
 
-    String rand12 = random(42).toLowerCase(Locale.ROOT); // Noncompliant
-//                  ^^^^^^
+    // Here we should raise an issue only on the `new Random`, not on the call to `random` itself
+    rand11 = org.apache.commons.lang3.RandomStringUtils.random(1, 0, 0, false, false, null, new Random());
+
+    // Here there should be no issue because `random` will use the supplied secure source of randomness
+    rand11 = org.apache.commons.lang3.RandomStringUtils.random(1, 0, 0, false, false, null, new SecureRandom());
+
+    String rand12 = random(42).toLowerCase(Locale.ROOT);
+
   }
 
   static String randomStringUtilsInstances(int value) {
     return switch (value) {
-      case 0 -> org.apache.commons.lang3.RandomStringUtils.secureStrong().next(42); // Compliant
-      case 42 -> org.apache.commons.lang3.RandomStringUtils.secure().next(42); // Compliant
-      default -> org.apache.commons.lang3.RandomStringUtils.insecure().next(42); // Noncompliant
-      //                                                    ^^^^^^^^
+      case 0 -> org.apache.commons.lang3.RandomStringUtils.secureStrong().next(42);
+      case 42 -> org.apache.commons.lang3.RandomStringUtils.secure().next(42);
+      default -> org.apache.commons.lang3.RandomStringUtils.insecure().next(42);
+
     };
   }
 

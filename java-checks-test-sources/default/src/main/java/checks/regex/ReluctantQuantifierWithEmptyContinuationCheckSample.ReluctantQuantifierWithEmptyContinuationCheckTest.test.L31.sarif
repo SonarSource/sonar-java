@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 22,
+                  "endLine": 13,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 22,
+                  "endLine": 17,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 22,
+                  "endLine": 19,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 22,
+                  "endLine": 20,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 16,
+                  "endLine": 21,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 41,
+                  "endLine": 22,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 32,
+                  "endLine": 24,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 0 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 34,
+                  "endLine": 25,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 1 repetition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 22,
+                  "endLine": 14,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 2 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 22,
+                  "endLine": 16,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Fix this reluctant quantifier that will only ever match 4 repetitions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 22,
+                  "endLine": 15,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 18,
+                  "endLine": 30,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 38,
+                  "endLine": 31,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 18,
+                  "endLine": 33,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 18,
+                  "endLine": 34,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 18,
+                  "endLine": 35,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 18,
+                  "endLine": 36,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 22,
+                  "endLine": 38,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 22,
+                  "endLine": 39,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 22,
+                  "endLine": 41,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 22,
+                  "endLine": 42,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 38,
+                  "endLine": 44,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 22,
+                  "endLine": 47,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 22,
+                  "endLine": 48,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 20,
+                  "endLine": 51,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6019",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \u0027?\u0027 from this unnecessarily reluctant quantifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierWithEmptyContinuationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 51,
+                  "endLine": 54,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

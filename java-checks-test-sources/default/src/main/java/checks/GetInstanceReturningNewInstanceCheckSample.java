@@ -11,9 +11,9 @@ class GetInstanceReturningNewInstanceCheckSample {
     private final Map<String, Boolean> flags = new HashMap<>();
 
     public static NoCache getInstance() {
-//                        ^^^^^^^^^^^>
-      return new NoCache(); // Noncompliant {{Rename this method, as "getInstance" is conventionally reserved for singletons, or make it return a cached instance instead of a new one.}}
-//           ^^^^^^^^^^^^^
+
+      return new NoCache();
+
     }
 
     void enable(String name) {
@@ -27,27 +27,27 @@ class GetInstanceReturningNewInstanceCheckSample {
     }
 
     static NoCacheWithArguments getInstance() {
-//                              ^^^^^^^^^^^>
-      return new NoCacheWithArguments("default"); // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      return new NoCacheWithArguments("default");
+
     }
   }
 
   static class GenericNoCache<T> {
 
     static <U> GenericNoCache<U> getInstance() {
-//                               ^^^^^^^^^^^>
-      return new GenericNoCache<>(); // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^^^^^
+
+      return new GenericNoCache<>();
+
     }
   }
 
   static class RawNoCache<T> {
 
     static RawNoCache getInstance() {
-//                    ^^^^^^^^^^^>
-      return new RawNoCache(); // Noncompliant
-//           ^^^^^^^^^^^^^^^^
+
+      return new RawNoCache();
+
     }
   }
 

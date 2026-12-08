@@ -1,28 +1,28 @@
 package checks;
-// Noncompliant@+3 {{replace HTML syntax with Markdown syntax in javadoc}}
+
 
 /// The javadoc in this class uses markdown comment (3 slashes) but uses some HTML tags.
 /// It makes some text appear in <b>bold</b>.
-//                               ^^^
+
 public class MarkdownJavadocSyntaxCheckSample {
 
-  // Noncompliant@+2
+
 
   /// Some text appears in <i>italic</i>.
-  //                       ^^^
+
   public void withItalic() {
     // Empty
   }
 
   /// Some text appears in _italic_.
-  public void withItalicMarkdown() { // Compliant
+  public void withItalicMarkdown() {
     // Empty
   }
 
-  // Noncompliant@+2
+
 
   /// Separate <p> paragraphs are created by simply using the {@code <p>} tag.
-  //           ^^^
+
   public void withParagraph() {
     // Empty
   }
@@ -30,18 +30,18 @@ public class MarkdownJavadocSyntaxCheckSample {
   /// Separate
   ///
   /// paragraphs are created by simply using the `<p>` tag.
-  public void withParagraphMarkdown() { // Compliant
+  public void withParagraphMarkdown() {
     // Empty
   }
 
-  // Noncompliant@+1
+
   /// For inline code snippets, it uses the {@code <code>} tag.
-  //                                        ^^^^^^^^^^^^^^
+
   public void withCode() {
     // Empty
     }
 
-  // Noncompliant@+2
+
   /// For larger blocks of code, the `<pre>` tag is used:
   /// <pre>
   /// public class Example {
@@ -62,22 +62,22 @@ public class MarkdownJavadocSyntaxCheckSample {
   ///}
   ///}
   ///```
-  public void withMarkdownBlock() { // Compliant
+  public void withMarkdownBlock() {
     // Empty
   }
 
-  // Noncompliant@+1
+
   /// {@link String#length()} links to the {@link java.lang.String#length()} method.
-  //  ^^^^^^^^^^^^^^^^^^^^^^^
+
   public void withLink() {
     // Empty
   }
 
   /// [String#length()] links to the [java.lang.String#length()] method.
-  public void withLinkMarkdown() { // Compliant
+  public void withLinkMarkdown() {
   }
 
-  // Noncompliant@+2
+
   /// Here is a list:
   /// <ul>
   ///   <li> Red </li>
@@ -92,11 +92,11 @@ public class MarkdownJavadocSyntaxCheckSample {
   /// * Red
   /// * Blue
   /// * Green
-  public void withListMarkdown() { // Compliant
+  public void withListMarkdown() {
     // Empty
   }
 
-  // Noncompliant@+2
+
   /// An ordered list:
   /// <ol>
   /// <li>one
@@ -113,7 +113,7 @@ public class MarkdownJavadocSyntaxCheckSample {
     return 0;
   }
 
-  // Noncompliant@+2
+
   /// Here is a table:
   /// <table>
   /// <tr>
@@ -139,12 +139,12 @@ public class MarkdownJavadocSyntaxCheckSample {
   /// |--------------|--------------|
   /// | Row 1, Col 1 | Row 1, Col 2 |
   /// | Row 2, Col 1 | Row 2, Col 2 |
-  public void withTableMarkdown() { // Compliant
+  public void withTableMarkdown() {
     // Empty
   }
 
   public void danglingComment() {
-    // Compliant, because this is not placed where it would be considered by JavaDocs.
+
 
     /// Some text in <i>italic</i>
   }

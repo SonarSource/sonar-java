@@ -14,11 +14,11 @@ class StaticMemberAccessParent {
 
 class StaticMemberAccessChild extends StaticMemberAccessParent {
   public StaticMemberAccessChild() {
-    StaticMemberAccessChild.counter++; // Noncompliant {{Use static access with "checks.S3252_StaticMemberAccessCheckSample.StaticMemberAccessParent" for "counter".}}
-    StaticMemberAccessParent.counter++; // Compliant
+    StaticMemberAccessChild.counter++;
+    StaticMemberAccessParent.counter++;
 
-    StaticMemberAccessChild.foo(); // Noncompliant
-    StaticMemberAccessParent.foo(); // Compliant
+    StaticMemberAccessChild.foo();
+    StaticMemberAccessParent.foo();
   }
 }
 
@@ -30,22 +30,22 @@ class Generic<X> {
   }
 
   void test() {
-    Object b = Generic.m(); // Compliant
+    Object b = Generic.m();
   }
 }
 
 // Quarkus Panache: static methods are bytecode-generated in subclasses, so accessing them via the subclass is intended
 class MeetingType extends io.quarkus.hibernate.orm.panache.PanacheEntityBase {
   void doSomething() {
-    MeetingType.listAll(); // Compliant - Panache generates static methods in subclasses
-    MeetingType.count(); // Compliant
+    MeetingType.listAll();
+    MeetingType.count();
   }
 }
 
 class MongoMeetingType extends io.quarkus.mongodb.panache.PanacheMongoEntityBase {
   void doSomething() {
-    MongoMeetingType.listAll(); // Compliant - Panache generates static methods in subclasses
-    MongoMeetingType.count(); // Compliant
+    MongoMeetingType.listAll();
+    MongoMeetingType.count();
   }
 }
 

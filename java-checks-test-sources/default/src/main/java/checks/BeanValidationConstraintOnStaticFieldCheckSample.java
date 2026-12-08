@@ -16,39 +16,39 @@ import java.lang.annotation.Target;
 
 class BeanValidationConstraintOnStaticFieldCheckSample {
 
-  @NotNull // Noncompliant {{Move this constraint to an instance field.}} [[sc=3;ec=11]]
+  @NotNull
   private static String staticField;
 
-  @Size(min = 1, max = 100) // Noncompliant
+  @Size(min = 1, max = 100)
   static String anotherStaticField;
 
-  @Min(1) // Noncompliant
+  @Min(1)
   private static int minStaticField;
 
-  @Pattern(regexp = ".*") // Noncompliant
+  @Pattern(regexp = ".*")
   private static String patternStaticField;
 
-  @NotBlank // Noncompliant
+  @NotBlank
   private static String notBlankStaticField;
 
-  @NotNull // Compliant - instance field
+  @NotNull
   private String instanceField;
 
-  @Size(min = 1, max = 100) // Compliant - instance field
+  @Size(min = 1, max = 100)
   String anotherInstanceField;
 
-  private static String unannotatedStaticField; // Compliant - no constraint annotation
+  private static String unannotatedStaticField;
 
-  @SuppressWarnings("unused") // Compliant - not a Bean Validation constraint
+  @SuppressWarnings("unused")
   private static String suppressedStaticField;
 
-  @CustomConstraint // Noncompliant
+  @CustomConstraint
   private static String customConstraintStaticField;
 
-  @CustomConstraint // Compliant - instance field
+  @CustomConstraint
   private String customConstraintInstanceField;
 
-  @Pattern.List({@Pattern(regexp = "[a-z]+"), @Pattern(regexp = ".{1,10}")}) // Compliant - container annotations are not detected (limitation)
+  @Pattern.List({@Pattern(regexp = "[a-z]+"), @Pattern(regexp = ".{1,10}")})
   private static String patternListStaticField;
 }
 

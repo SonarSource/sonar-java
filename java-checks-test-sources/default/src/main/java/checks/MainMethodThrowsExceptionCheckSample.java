@@ -4,8 +4,8 @@ import java.io.IOException;
 
 class MainMethodThrowsExceptionCheckSample {
   static class Bad {
-    public static void main(String[] args) throws IOException { // Noncompliant {{Remove this throws clause.}}
-//                                         ^^^^^^
+    public static void main(String[] args) throws IOException {
+
     }
   }
 

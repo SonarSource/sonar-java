@@ -9,8 +9,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record SimpleUser(String name) {
     SimpleUser {
-      if (name().isBlank()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//        ^^^^
+      if (name().isBlank()) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -18,8 +18,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record ThisAccess(String name) {
     ThisAccess {
-      if (this.name().isBlank()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//             ^^^^
+      if (this.name().isBlank()) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -27,8 +27,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record QualifiedThisAccess(String name) {
     QualifiedThisAccess {
-      if (QualifiedThisAccess.this.name().isBlank()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//                                 ^^^^
+      if (QualifiedThisAccess.this.name().isBlank()) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -36,16 +36,16 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record MultipleComponents(String first, String last, int age) {
     MultipleComponents {
-      if (first().isEmpty()) { // Noncompliant {{Replace this call to "first()" with the "first" parameter; the field is not assigned yet.}}
-//        ^^^^^
+      if (first().isEmpty()) {
+
         throw new IllegalArgumentException();
       }
-      if (this.last().isEmpty()) { // Noncompliant {{Replace this call to "last()" with the "last" parameter; the field is not assigned yet.}}
-//             ^^^^
+      if (this.last().isEmpty()) {
+
         throw new IllegalArgumentException();
       }
-      if (age() < 0) { // Noncompliant {{Replace this call to "age()" with the "age" parameter; the field is not assigned yet.}}
-//        ^^^
+      if (age() < 0) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -53,7 +53,7 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record CompliantDirectAccess(String name, int age) {
     CompliantDirectAccess {
-      if (name.isBlank() || age < 0) { // Compliant
+      if (name.isBlank() || age < 0) {
         throw new IllegalArgumentException();
       }
     }
@@ -61,8 +61,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record ExplicitAccessor(List<String> items) {
     ExplicitAccessor {
-      if (items().isEmpty()) { // Noncompliant {{Replace this call to "items()" with the "items" parameter; the field is not assigned yet.}}
-//        ^^^^^
+      if (items().isEmpty()) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -75,12 +75,12 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record CanonicalConstructor(String name) {
     CanonicalConstructor(String name) {
-      if (name().isBlank()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//        ^^^^
+      if (name().isBlank()) {
+
         throw new IllegalArgumentException();
       }
       this.name = name;
-      if (name().isBlank()) { // Compliant, the field is assigned
+      if (name().isBlank()) {
         throw new IllegalArgumentException();
       }
     }
@@ -89,12 +89,12 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
   record CanonicalMultipleComponents(String name, int age) {
     CanonicalMultipleComponents(String name, int age) {
       this.name = name.toLowerCase(Locale.ROOT);
-      if (name().isBlank() || age() < 0) { // Noncompliant {{Replace this call to "age()" with the "age" parameter; the field is not assigned yet.}}
-//                            ^^^
+      if (name().isBlank() || age() < 0) {
+
         throw new IllegalArgumentException();
       }
       this.age = age;
-      if (age() > 150) { // Compliant
+      if (age() > 150) {
         throw new IllegalArgumentException();
       }
     }
@@ -102,15 +102,15 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record CanonicalAccessorInAssignment(String name) {
     CanonicalAccessorInAssignment(String name) {
-      this.name = name().trim(); // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//                ^^^^
+      this.name = name().trim();
+
     }
   }
 
   record CanonicalParenthesizedAssignment(String name) {
     CanonicalParenthesizedAssignment(String name) {
       (this).name = name;
-      if (name().isBlank()) { // Compliant
+      if (name().isBlank()) {
         throw new IllegalArgumentException();
       }
     }
@@ -123,7 +123,7 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
       } else {
         this.name = name.trim();
       }
-      if (name().isEmpty()) { // Compliant
+      if (name().isEmpty()) {
         throw new IllegalArgumentException();
       }
     }
@@ -139,8 +139,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
       trimmed = name.trim();
       Holder holder = new Holder();
       holder.value = trimmed;
-      if (name().isEmpty()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//        ^^^^
+      if (name().isEmpty()) {
+
         throw new IllegalArgumentException();
       }
       this.name = trimmed;
@@ -157,8 +157,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
         }
       }
       Runnable lambda = () -> new Temporary();
-      if (name().isEmpty()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//        ^^^^
+      if (name().isEmpty()) {
+
         throw new IllegalArgumentException();
       }
       this.name = name;
@@ -169,7 +169,7 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
     FlexibleConstructorBody(String name, int ignored) {
       Objects.requireNonNull(name);
       this(name);
-      if (name().isBlank()) { // Compliant, the canonical constructor already ran
+      if (name().isBlank()) {
         throw new IllegalArgumentException();
       }
     }
@@ -177,8 +177,8 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record GenericRecord<T>(T value) {
     GenericRecord {
-      if (value() == null) { // Noncompliant {{Replace this call to "value()" with the "value" parameter; the field is not assigned yet.}}
-//        ^^^^^
+      if (value() == null) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -198,7 +198,7 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
   record DelegatingConstructor(String name) {
     DelegatingConstructor(String name, boolean flag) {
       this(name);
-      if (name().isBlank()) { // Compliant, the canonical constructor already ran
+      if (name().isBlank()) {
         throw new IllegalArgumentException();
       }
     }
@@ -206,9 +206,9 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record OtherMethodCall(String name) {
     OtherMethodCall {
-      helper(); // Compliant
-      validate(name); // Compliant
-      name("suffix"); // Compliant, not the accessor
+      helper();
+      validate(name);
+      name("suffix");
     }
 
     void helper() {
@@ -225,7 +225,7 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
   record AccessOnOtherInstance(String name) {
     AccessOnOtherInstance {
       AccessOnOtherInstance other = new AccessOnOtherInstance("other");
-      if (other.name().isBlank()) { // Compliant
+      if (other.name().isBlank()) {
         throw new IllegalArgumentException();
       }
     }
@@ -233,16 +233,16 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record OuterRecord(String outerName) {
     OuterRecord {
-      if (outerName().isBlank()) { // Noncompliant {{Replace this call to "outerName()" with the "outerName" parameter; the field is not assigned yet.}}
-//        ^^^^^^^^^
+      if (outerName().isBlank()) {
+
         throw new IllegalArgumentException();
       }
     }
 
     record InnerRecord(String innerName) {
       InnerRecord {
-        if (innerName().isBlank()) { // Noncompliant {{Replace this call to "innerName()" with the "innerName" parameter; the field is not assigned yet.}}
-//          ^^^^^^^^^
+        if (innerName().isBlank()) {
+
           throw new IllegalArgumentException();
         }
       }
@@ -253,23 +253,23 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
     DeferredCalls {
       class LocalClass {
         void localMethod() {
-          name(); // Compliant
+          name();
         }
       }
-      Runnable lambda = () -> name(); // Compliant
+      Runnable lambda = () -> name();
       Object anonymous = new Object() {
         String value() {
-          return name(); // Compliant
+          return name();
         }
       };
-      Supplier<String> reference = this::name; // Compliant
+      Supplier<String> reference = this::name;
     }
   }
 
   record WithCastAndParens(String name) {
     WithCastAndParens {
-      if (((WithCastAndParens) (this)).name().isBlank()) { // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//                                     ^^^^
+      if (((WithCastAndParens) (this)).name().isBlank()) {
+
         throw new IllegalArgumentException();
       }
     }
@@ -277,14 +277,14 @@ public class ConstructorsShouldNotAccessUninitializedValuesCheckSample {
 
   record InNewClassArgument(String name) {
     InNewClassArgument {
-      throw new IllegalArgumentException("bad name: " + name()); // Noncompliant {{Replace this call to "name()" with the "name" parameter; the field is not assigned yet.}}
-//                                                      ^^^^
+      throw new IllegalArgumentException("bad name: " + name());
+
     }
   }
 
   record NoComponents() {
     NoComponents {
-      // Compliant
+
     }
   }
 }

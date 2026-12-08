@@ -1,0 +1,603 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 148,
+                  "startColumn": 3,
+                  "endLine": 148,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 148,
+                        "startColumn": 4,
+                        "endLine": 148,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 154,
+                  "startColumn": 3,
+                  "endLine": 154,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 154,
+                        "startColumn": 4,
+                        "endLine": 154,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 5,
+                  "endLine": 164,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 164,
+                        "startColumn": 6,
+                        "endLine": 164,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 170,
+                  "startColumn": 3,
+                  "endLine": 170,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 170,
+                        "startColumn": 4,
+                        "endLine": 170,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 190,
+                  "startColumn": 1,
+                  "endLine": 190,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 190,
+                        "startColumn": 1,
+                        "endLine": 190,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 3,
+                  "endLine": 29,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 4,
+                        "endLine": 29,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 5,
+                  "endLine": 43,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 43,
+                        "startColumn": 5,
+                        "endLine": 43,
+                        "endColumn": 7
+                      },
+                      "insertedContent": {
+                        "text": "/**"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 5,
+                  "endLine": 52,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 52,
+                        "startColumn": 5,
+                        "endLine": 52,
+                        "endColumn": 7
+                      },
+                      "insertedContent": {
+                        "text": "/**"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 3,
+                  "endLine": 57,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 4,
+                        "endLine": 57,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 3,
+                  "endLine": 64,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 4,
+                        "endLine": 64,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 5,
+                  "endLine": 72,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 72,
+                        "startColumn": 6,
+                        "endLine": 72,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9355",
+          "level": "warning",
+          "message": {
+            "text": "This comment contains Javadoc or HTML tags, but isn\u0027t started with a double asterisk (/**); is it meant to be Javadoc?"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AlmostJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 3,
+                  "endLine": 12,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Convert to Javadoc comment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AlmostJavadocCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 4,
+                        "endLine": 8,
+                        "endColumn": 4
+                      },
+                      "insertedContent": {
+                        "text": "*"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

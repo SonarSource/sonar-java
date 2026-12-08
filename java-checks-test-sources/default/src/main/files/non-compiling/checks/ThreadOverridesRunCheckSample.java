@@ -2,7 +2,7 @@ package checks;
 
 class ThreadOverridesRunCheckSample {
   void foo(Runnable r) {
-    Thread t1 = new Thread(r) { // Compliant
+    Thread t1 = new Thread(r) {
       void doSomething() { /* do nothing */ }
     };
 
@@ -10,7 +10,7 @@ class ThreadOverridesRunCheckSample {
       void doSomething() { /* do nothing */ }
     };
 
-    Thread t3 = new Thread() { }; // Noncompliant
+    Thread t3 = new Thread() { };
   }
 
 }

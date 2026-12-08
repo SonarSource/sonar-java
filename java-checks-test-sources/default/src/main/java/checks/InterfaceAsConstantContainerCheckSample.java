@@ -3,24 +3,24 @@ package checks;
 interface InterfaceAsConstantContainerCheckSample {
 }
 
-interface InterfaceAsConstantContainerCheckSampleA { // Noncompliant {{Move constants defined in this interfaces to another class or enum.}}
-//        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+interface InterfaceAsConstantContainerCheckSampleA {
+
   int a = 0;
-//    ^<
+
   int b = 0;
-//    ^<
+
 }
 
 interface InterfaceAsConstantContainerCheckSampleB {
   void f();
 }
 
-interface InterfaceAsConstantContainerCheckSampleC { // Compliant
+interface InterfaceAsConstantContainerCheckSampleC {
   int a = 0;
   void f();
 }
 
-interface InterfaceAsConstantContainerCheckSampleD { // Compliant
+interface InterfaceAsConstantContainerCheckSampleD {
   void f();
   int a = 0;
 }
@@ -33,12 +33,12 @@ interface InterfaceAsConstantContainerCheckSampleE {
 interface InterfaceAsConstantContainerCheckSampleF {
   int f();
 
-  interface InterfaceAsConstantContainerCheckSampleG { // Compliant
+  interface InterfaceAsConstantContainerCheckSampleG {
     void f();
     int a = 0;
   }
 
-  interface InterfaceAsConstantContainerCheckSampleH { // Noncompliant
+  interface InterfaceAsConstantContainerCheckSampleH {
     int a = 0;
     ;
     int b = 0;
@@ -49,7 +49,7 @@ interface InterfaceAsConstantContainerCheckSampleI {
   ;
 }
 
-interface InterfaceAsConstantContainerCheckSampleWithParent extends InterfaceAsConstantContainerCheckSampleB { // Compliant
+interface InterfaceAsConstantContainerCheckSampleWithParent extends InterfaceAsConstantContainerCheckSampleB {
   // If the interface has a parent, you will be forced to implement methods, the interface represents more than a set of constants, it is therefore a legitimate use case.
   int a = 0;
 }

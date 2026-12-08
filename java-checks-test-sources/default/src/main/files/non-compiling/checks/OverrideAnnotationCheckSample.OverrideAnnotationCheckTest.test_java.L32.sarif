@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1161",
+          "level": "warning",
+          "message": {
+            "text": "Add the \"@Override\" annotation above this method signature"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OverrideAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 8,
+                  "endLine": 16,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add \"@Override\" annotation"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "OverrideAnnotationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 3,
+                        "endLine": 16,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "@Override\n  "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1161",
+          "level": "warning",
+          "message": {
+            "text": "Add the \"@Override\" annotation above this method signature"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OverrideAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 11,
+                  "endLine": 39,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add \"@Override\" annotation"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "OverrideAnnotationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 3,
+                        "endLine": 39,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "@Override\n  "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1161",
+          "level": "warning",
+          "message": {
+            "text": "Add the \"@Override\" annotation above this method signature"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OverrideAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 58,
+                  "endLine": 44,
+                  "endColumn": 78
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Add \"@Override\" annotation"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "OverrideAnnotationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 3,
+                        "endLine": 44,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "@Override\n  "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

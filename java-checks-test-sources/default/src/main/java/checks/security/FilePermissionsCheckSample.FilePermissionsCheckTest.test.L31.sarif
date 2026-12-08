@@ -1,0 +1,609 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 77,
+                  "endLine": 15,
+                  "endColumn": 99
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 77,
+                  "endLine": 17,
+                  "endColumn": 93
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 35,
+                  "endLine": 34,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 35,
+                  "endLine": 35,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 35,
+                  "endLine": 36,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 77,
+                  "endLine": 50,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 77,
+                  "endLine": 52,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 77,
+                  "endLine": 53,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 77,
+                  "endLine": 55,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 77,
+                  "endLine": 56,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 77,
+                  "endLine": 57,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 77,
+                  "endLine": 59,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 18,
+                  "endLine": 65,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 18,
+                  "endLine": 66,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 18,
+                  "endLine": 67,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 18,
+                  "endLine": 68,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 18,
+                  "endLine": 72,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 18,
+                  "endLine": 74,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 18,
+                  "endLine": 75,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 18,
+                  "endLine": 77,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 18,
+                  "endLine": 78,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 18,
+                  "endLine": 80,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 18,
+                  "endLine": 81,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 18,
+                  "endLine": 82,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 18,
+                  "endLine": 83,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 41,
+                  "endLine": 89,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2612",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this permission is safe."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FilePermissionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 61,
+                  "endLine": 91,
+                  "endColumn": 66
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

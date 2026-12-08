@@ -9,7 +9,7 @@ class Fields {
   private static final Set<String> UNKNOWN_SET = unknownMethod(new HashSet<>());
 
   public Set<String> unknownSet() {
-    return UNKNOWN_SET; // Compliant
+    return UNKNOWN_SET;
   }
 
 }

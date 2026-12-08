@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7190",
+          "level": "warning",
+          "message": {
+            "text": "@AfterTransaction method should not have parameters."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 33,
+                  "endLine": 30,
+                  "endColumn": 60
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 3,
+                  "endLine": 29,
+                  "endColumn": 20
+                }
+              },
+              "message": {
+                "text": "Annotation"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7190",
+          "level": "warning",
+          "message": {
+            "text": "@AfterTransaction method should return void."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 11,
+                  "endLine": 19,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 3,
+                  "endLine": 18,
+                  "endColumn": 20
+                }
+              },
+              "message": {
+                "text": "Annotation"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7190",
+          "level": "warning",
+          "message": {
+            "text": "@BeforeTransaction method should not have parameters."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 34,
+                  "endLine": 25,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 3,
+                  "endLine": 24,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Annotation"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7190",
+          "level": "warning",
+          "message": {
+            "text": "@BeforeTransaction method should return void."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 11,
+                  "endLine": 13,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BeforeAndAfterTransactionContractCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 3,
+                  "endLine": 11,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": "Annotation"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

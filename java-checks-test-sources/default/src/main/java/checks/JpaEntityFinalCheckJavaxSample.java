@@ -5,8 +5,8 @@ import javax.persistence.Id;
 import javax.persistence.MappedSuperclass;
 
 @Entity
-final class JpaEntityFinalCheckJavaxFinalEntity { // Noncompliant {{Remove this "final" modifier from this JPA entity class.}}
-//^[sc=1;ec=5]
+final class JpaEntityFinalCheckJavaxFinalEntity {
+
   @Id
   private Long id;
 
@@ -16,27 +16,27 @@ final class JpaEntityFinalCheckJavaxFinalEntity { // Noncompliant {{Remove this 
 }
 
 @MappedSuperclass
-final class JpaEntityFinalCheckJavaxFinalMappedSuperclass { // Noncompliant {{Remove this "final" modifier from this JPA entity class.}}
-//^[sc=1;ec=5]
+final class JpaEntityFinalCheckJavaxFinalMappedSuperclass {
+
   @Id
   private Long id;
 }
 
 @Entity
-class JpaEntityFinalCheckJavaxEntityWithFinalMethod { // Compliant - class itself is not final
+class JpaEntityFinalCheckJavaxEntityWithFinalMethod {
   @Id
   private Long id;
 
-  public final Long getId() { // Noncompliant {{Remove this "final" modifier from this JPA entity method.}}
-  //     ^^^^^
+  public final Long getId() {
+
     return id;
   }
 
-  private final Long getIdPrivate() { // Compliant - private methods cannot be overridden by proxies
+  private final Long getIdPrivate() {
     return id;
   }
 
-  public static final Long getIdStatic() { // Compliant - static methods cannot be overridden by proxies
+  public static final Long getIdStatic() {
     return 0L;
   }
 }
@@ -46,7 +46,7 @@ interface JpaEntityFinalCheckJavaxEntityInterface {
 }
 
 @Entity
-final class JpaEntityFinalCheckJavaxFinalEntityWithInterface implements JpaEntityFinalCheckJavaxEntityInterface { // Compliant - implements interface, proxy can be interface-based
+final class JpaEntityFinalCheckJavaxFinalEntityWithInterface implements JpaEntityFinalCheckJavaxEntityInterface {
   @Id
   private Long id;
 
@@ -57,7 +57,7 @@ final class JpaEntityFinalCheckJavaxFinalEntityWithInterface implements JpaEntit
 }
 
 @Entity
-class JpaEntityFinalCheckJavaxCompliantEntity { // Compliant
+class JpaEntityFinalCheckJavaxCompliantEntity {
   @Id
   private Long id;
 

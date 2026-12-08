@@ -5,14 +5,14 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class FieldDependencyInjectionCheckJakartaSample {
-  @Inject // Noncompliant
+  @Inject
   private String injected;
 
-  @Inject // Compliant
+  @Inject
   public FieldDependencyInjectionCheckJakartaSample(String injected) {
   }
 
-  @Inject // Compliant
+  @Inject
   public void setInjected(String injected) {
     this.injected = injected;
   }

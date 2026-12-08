@@ -8,37 +8,37 @@ public class ScheduledOnlyOnNoArgMethodCheckSample {
   }
 
   @Scheduled(fixedDelay = 5000)
-// ^^^^^^^^^ >
-  public void oneArg(int i) { // Noncompliant {{"@Scheduled" annotation should only be applied to no-arg methods}}
-//            ^^^^^^
+
+  public void oneArg(int i) {
+
   }
 
   @Scheduled(fixedDelay = 5000)
-// ^^^^^^^^^ >
-  public static void oneArgStatic(int i) { // Noncompliant {{"@Scheduled" annotation should only be applied to no-arg methods}}
-//                   ^^^^^^^^^^^^
+
+  public static void oneArgStatic(int i) {
+
   }
 
   @Scheduled(cron = "*/5 * * * * MON-FRI")
-// ^^^^^^^^^ >
-  public void oneArgCron(int i) { // Noncompliant {{"@Scheduled" annotation should only be applied to no-arg methods}}
-//            ^^^^^^^^^^
+
+  public void oneArgCron(int i) {
+
   }
 
   @Deprecated
   @Scheduled(fixedDelay = 5000)
-// ^^^^^^^^^ >
-  public int twoArgAndReturnType(int i, int j) { // Noncompliant {{"@Scheduled" annotation should only be applied to no-arg methods}}
-//           ^^^^^^^^^^^^^^^^^^^
+
+  public int twoArgAndReturnType(int i, int j) {
+
     return 0;
   }
 
   @Scheduled(fixedDelay = 5000)
-// ^^^^^^^^^ >
+
   @Scheduled(fixedDelay = 20000)
-// ^^^^^^^^^ >
-  public void repeated(int i) { // Noncompliant {{"@Scheduled" annotation should only be applied to no-arg methods}}
-//            ^^^^^^^^
+
+  public void repeated(int i) {
+
   }
 
   public int noAnnotation() {

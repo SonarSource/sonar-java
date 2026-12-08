@@ -5,15 +5,15 @@ import java.util.regex.Pattern;
 public class SingleCharCharacterClassCheckSample {
 
   void nonCompliant() {
-    Pattern.compile("[0]"); // Noncompliant {{Replace this character class by the character itself.}}
-    Pattern.compile("a[b]c"); // Noncompliant
-//                     ^
-    Pattern.compile("[ ]"); // Noncompliant
+    Pattern.compile("[0]");
+    Pattern.compile("a[b]c");
+
+    Pattern.compile("[ ]");
 
     // Nested character classes
-    Pattern.compile("[ab[c]de]"); // Noncompliant
-//                       ^
-    Pattern.compile("[[0]]"); // Noncompliant
+    Pattern.compile("[ab[c]de]");
+
+    Pattern.compile("[[0]]");
   }
 
   void compliant() {
@@ -38,11 +38,11 @@ public class SingleCharCharacterClassCheckSample {
     Pattern.compile("[{]");
 
     // "\", "^" and "[" can not be inside characters classes without escaping, the character class is redundant
-    Pattern.compile("[\\\\]"); // Noncompliant
-    Pattern.compile("[\\^]"); // Noncompliant
-    Pattern.compile("[\\[]"); // Noncompliant
+    Pattern.compile("[\\\\]");
+    Pattern.compile("[\\^]");
+    Pattern.compile("[\\[]");
     // "]" does not need to be escaped
-    Pattern.compile("[]]"); // Noncompliant
+    Pattern.compile("[]]");
     Pattern.compile("a]b");
   }
 }

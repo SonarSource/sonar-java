@@ -4,11 +4,11 @@ class DynamicClassLoadCheckSample {
 
   public void method() throws ClassNotFoundException, IllegalAccessException, InstantiationException {
     String className = System.getProperty("messageClassName");
-    Class clazz = Class.forName(className); // Noncompliant
-//                      ^^^^^^^
+    Class clazz = Class.forName(className);
+
 
     ClassLoader loader = null;
-    Object main = loader.loadClass(className).newInstance(); // Noncompliant
+    Object main = loader.loadClass(className).newInstance();
   }
 
   public static void main(String[] args) {

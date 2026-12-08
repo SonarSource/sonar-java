@@ -12,10 +12,10 @@ public class DefaultFinisherInGathererFactoryCheckSample {
         return true;
       }
       return downstream.push(number - state.get());
-    }, Gatherer.defaultFinisher()); // noncompliant {{Remove the default finisher from this Gatherer factory.}} [[quickfixes=qf1]]
-//     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    }, Gatherer.defaultFinisher());
+
 // fix@qf1 {{Remove finisher argument.}}
-// edit@qf1 [[sc=6;ec=34]] {{}}
+
 
 
   Gatherer<Integer, AtomicInteger, Integer> noncompliantGatherWithLambdaFinisher = Gatherer.ofSequential(
@@ -26,10 +26,10 @@ public class DefaultFinisherInGathererFactoryCheckSample {
         return true;
       }
       return downstream.push(number - state.get());
-    }, (state, number) -> { }); // noncompliant {{Remove the default finisher from this Gatherer factory.}} [[quickfixes=qf2]]
-//     ^^^^^^^^^^^^^^^^^^^^^^
+    }, (state, number) -> { });
+
 // fix@qf2 {{Remove finisher argument.}}
-// edit@qf2 [[sc=6;ec=30]] {{}}
+
 
   Gatherer<Integer, AtomicInteger, Integer> compliantGatherer = Gatherer.ofSequential(
     () -> new AtomicInteger(-1),

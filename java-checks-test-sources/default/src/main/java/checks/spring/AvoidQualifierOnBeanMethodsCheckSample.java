@@ -13,21 +13,21 @@ public class AvoidQualifierOnBeanMethodsCheckSample {
   @Configuration
   class Configuration1 {
     @Bean
-    @Qualifier("foo") // Noncompliant {{Remove this redundant "@Qualifier" annotation and rely on the @Bean method.}} [[quickfixes=qf1]]
-//  ^^^^^^^^^^^^^^^^^
+    @Qualifier("foo")
+
     // fix@qf1 {{Remove "@Qualifier"}}
-    // edit@qf1 [[sc=5;ec=22]] {{}}
+
     public String foo() {
       return "foo";
     }
 
     @Bean
-    @Qualifier(value = "bar") // Noncompliant
+    @Qualifier(value = "bar")
     public String bar() {
       return "bar";
     }
 
-    @Bean // Compliant
+    @Bean
     public String foobar() {
       return "foobar";
     }
@@ -36,18 +36,18 @@ public class AvoidQualifierOnBeanMethodsCheckSample {
   @Component
   class Component1 {
     @Bean("foo")
-    @Qualifier(CAPITALIZED_FOO) // Noncompliant
+    @Qualifier(CAPITALIZED_FOO)
     public String foo() {
       return "foo";
     }
 
     @Bean(name = "bar")
-    @Qualifier(value = "Bar") // Noncompliant
+    @Qualifier(value = "Bar")
     public String bar() {
       return "bar";
     }
 
-    @Bean("foobar") // Compliant
+    @Bean("foobar")
     public String foobar() {
       return "foobar";
     }
@@ -55,21 +55,21 @@ public class AvoidQualifierOnBeanMethodsCheckSample {
 
   class Class1 {
     @Bean("foo")
-    @Qualifier(FOO) // Noncompliant
+    @Qualifier(FOO)
     public String foo() {
       return "foo";
     }
 
     @Bean(name = "bar")
-    @Qualifier // Noncompliant {{Remove this redundant "@Qualifier" annotation and rely on the @Bean method.}} [[quickfixes=qf3]]
-//  ^^^^^^^^^^
+    @Qualifier
+
     // fix@qf3 {{Remove "@Qualifier"}}
-    // edit@qf3 [[sc=5;ec=15]] {{}}
+
     public String bar() {
       return "bar";
     }
 
-    @Bean("foobar") // Compliant
+    @Bean("foobar")
     public String foobar() {
       return "foobar";
     }

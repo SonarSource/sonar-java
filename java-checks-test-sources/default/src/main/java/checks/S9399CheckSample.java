@@ -10,88 +10,88 @@ class S9399CheckSample {
   private static int staticCount;
 
   void basicStaticLockOnInstanceField() {
-    synchronized (STATIC_LOCK) { // Noncompliant {{Use an instance-level lock to guard instance fields.}}
-//                ^^^^^^^^^^^
+    synchronized (STATIC_LOCK) {
+
       count++;
     }
   }
 
   void staticLockWithThisQualifiedAccess() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       this.name = "value";
     }
   }
 
   void staticLockGuardingMultipleInstanceFields() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       int x = count + name.length();
     }
   }
 
   void nonFinalStaticLock() {
-    synchronized (staticLock) { // Noncompliant
+    synchronized (staticLock) {
       count = 42;
     }
   }
 
   void classQualifiedStaticLock() {
-    synchronized (S9399CheckSample.STATIC_LOCK) { // Noncompliant
+    synchronized (S9399CheckSample.STATIC_LOCK) {
       count++;
     }
   }
 
   void staticLockOnStaticField() {
-    synchronized (STATIC_LOCK) { // Compliant - static lock guards static field
+    synchronized (STATIC_LOCK) {
       staticCount++;
     }
   }
 
   void instanceLockOnInstanceField() {
-    synchronized (instanceLock) { // Compliant - instance lock guards instance field
+    synchronized (instanceLock) {
       count++;
     }
   }
 
   void synchronizedOnThis() {
-    synchronized (this) { // Compliant - this is an instance lock
+    synchronized (this) {
       count++;
     }
   }
 
   void staticLockWithLocalVariablesOnly() {
-    synchronized (STATIC_LOCK) { // Compliant - no instance field access
+    synchronized (STATIC_LOCK) {
       int local = 0;
       local++;
     }
   }
 
   static void staticMethodWithStaticLock() {
-    synchronized (STATIC_LOCK) { // Compliant - static method, no instance fields accessible
+    synchronized (STATIC_LOCK) {
       staticCount++;
     }
   }
 
   void staticLockAccessingOtherObjectField(S9399CheckSample other) {
-    synchronized (STATIC_LOCK) { // Compliant - accessing field on a different object
+    synchronized (STATIC_LOCK) {
       other.count = 10;
     }
   }
 
   void staticLockMixedStaticAndInstance() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       staticCount++;
       count++;
     }
   }
 
   void staticLockWithMethodCallOnly() {
-    synchronized (STATIC_LOCK) { // Compliant - method call, not direct field access
+    synchronized (STATIC_LOCK) {
       toString();
     }
   }
 
   void staticLockWithFieldReadInCondition() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       if (count > 0) {
         staticCount++;
       }
@@ -99,7 +99,7 @@ class S9399CheckSample {
   }
 
   void staticLockWithInstanceMethodCall() {
-    synchronized (STATIC_LOCK) { // Compliant - instance method call, not direct field access
+    synchronized (STATIC_LOCK) {
       helper();
     }
   }
@@ -109,7 +109,7 @@ class S9399CheckSample {
   }
 
   void staticLockWithNonIdentifierQualifier(S9399CheckSample other) {
-    synchronized (STATIC_LOCK) { // Compliant - field access on result of method call, not on this instance
+    synchronized (STATIC_LOCK) {
       getOther().count++;
     }
   }
@@ -119,13 +119,13 @@ class S9399CheckSample {
   }
 
   void staticLockWithParenthesizedExpression() {
-    synchronized ((STATIC_LOCK)) { // Noncompliant
+    synchronized ((STATIC_LOCK)) {
       count++;
     }
   }
 
   void staticLockWithCastQualifier(Object o) {
-    synchronized (STATIC_LOCK) { // Compliant - field access on cast expression, not on this instance
+    synchronized (STATIC_LOCK) {
       ((S9399CheckSample) o).count++;
     }
   }
@@ -134,40 +134,40 @@ class S9399CheckSample {
     private int innerField;
 
     void innerStaticLockOnInnerField() {
-      synchronized (STATIC_LOCK) { // Noncompliant
+      synchronized (STATIC_LOCK) {
         innerField++;
       }
     }
   }
 
   void staticLockWithInnerClassInstantiation() {
-    synchronized (STATIC_LOCK) { // Compliant - no instance field access
+    synchronized (STATIC_LOCK) {
       InnerClass inner = new InnerClass();
     }
   }
 
   class InnerClassAccessingOuterField {
     void accessOuterField() {
-      synchronized (STATIC_LOCK) { // Noncompliant
+      synchronized (STATIC_LOCK) {
         count++;
       }
     }
 
     void accessOuterFieldViaQualifiedThis() {
-      synchronized (STATIC_LOCK) { // Noncompliant
+      synchronized (STATIC_LOCK) {
         S9399CheckSample.this.count++;
       }
     }
   }
 
   void staticLockWithLambdaAccessingField() {
-    synchronized (STATIC_LOCK) { // Compliant - field access is inside lambda, runs after lock is released
+    synchronized (STATIC_LOCK) {
       Runnable r = () -> count++;
     }
   }
 
   void staticLockWithAnonymousClassAccessingField() {
-    synchronized (STATIC_LOCK) { // Compliant - field access is inside anonymous class method
+    synchronized (STATIC_LOCK) {
       Runnable r = new Runnable() {
         @Override
         public void run() {
@@ -178,38 +178,38 @@ class S9399CheckSample {
   }
 
   void staticLockWithLambdaAndDirectAccess() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       count++;
       Runnable r = () -> name = "value";
     }
   }
 
   void staticLockWithThisPassedToMethod() {
-    synchronized (STATIC_LOCK) { // Compliant - this is not a field access
+    synchronized (STATIC_LOCK) {
       consume(this);
     }
   }
 
   void staticLockWithSuperCall() {
-    synchronized (STATIC_LOCK) { // Compliant - super.toString() is not a field access
+    synchronized (STATIC_LOCK) {
       super.toString();
     }
   }
 
   void staticLockWithLambdaPassedToForEach(java.util.List<Integer> list) {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       list.forEach(x -> count += x);
     }
   }
 
   void staticLockWithLambdaPassedToRemoveIf(java.util.List<Integer> list) {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       list.removeIf(x -> x == count);
     }
   }
 
   void staticLockWithLocalClassAccessingField() {
-    synchronized (STATIC_LOCK) { // Compliant - field access is inside local class method
+    synchronized (STATIC_LOCK) {
       class R implements Runnable {
         public void run() {
           count++;
@@ -219,7 +219,7 @@ class S9399CheckSample {
   }
 
   void staticLockWithLocalClassAndDirectAccess() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       count++;
       class R implements Runnable {
         public void run() {
@@ -232,7 +232,7 @@ class S9399CheckSample {
   private S9399_Holder holder;
 
   void staticLockWithQualifiedNewExpression() {
-    synchronized (STATIC_LOCK) { // Noncompliant
+    synchronized (STATIC_LOCK) {
       holder.new InnerHolder();
     }
   }
@@ -245,14 +245,14 @@ class S9399_SeparateClass {
   private int value;
 
   void compliantWithLocalVariable() {
-    synchronized (LOCK) { // Compliant - only a local variable is used, no instance field
+    synchronized (LOCK) {
       int temp = 5;
       System.out.println(temp);
     }
   }
 
   void noncompliantBasic() {
-    synchronized (LOCK) { // Noncompliant
+    synchronized (LOCK) {
       value = 10;
     }
   }
@@ -263,14 +263,14 @@ class S9399_ClassLiteralLock {
   private static int staticCount;
 
   void classLiteralLockOnInstanceField() {
-    synchronized (S9399_ClassLiteralLock.class) { // Noncompliant {{Use an instance-level lock to guard instance fields.}}
-//                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    synchronized (S9399_ClassLiteralLock.class) {
+
       count++;
     }
   }
 
   void classLiteralLockOnStaticField() {
-    synchronized (S9399_ClassLiteralLock.class) { // Compliant - static lock guards static field
+    synchronized (S9399_ClassLiteralLock.class) {
       staticCount++;
     }
   }
@@ -284,7 +284,7 @@ class S9399_ExternalLockUser {
   private int value;
 
   void externalStaticLockOnInstanceField() {
-    synchronized (S9399_ExternalLockHolder.SHARED_LOCK) { // Noncompliant
+    synchronized (S9399_ExternalLockHolder.SHARED_LOCK) {
       value++;
     }
   }
@@ -298,13 +298,13 @@ class S9399_SubClass extends S9399_BaseClass {
   private static final Object LOCK = new Object();
 
   void accessInheritedField() {
-    synchronized (LOCK) { // Noncompliant
+    synchronized (LOCK) {
       baseField++;
     }
   }
 
   void accessInheritedFieldViaSuperKeyword() {
-    synchronized (LOCK) { // Noncompliant
+    synchronized (LOCK) {
       super.baseField++;
     }
   }
@@ -314,7 +314,7 @@ class S9399_MethodCallLock {
   private int count;
 
   void synchronizedOnMethodCall() {
-    synchronized (getObject()) { // Compliant - not a static lock
+    synchronized (getObject()) {
       count++;
     }
   }
@@ -331,7 +331,7 @@ enum S9399_EnumWithLock {
   private int count;
 
   void lockedMethod() {
-    synchronized (LOCK) { // Noncompliant
+    synchronized (LOCK) {
       count++;
     }
   }
@@ -345,13 +345,13 @@ class S9399_OuterWithInnerLock {
   private int value;
 
   void nestedMemberSelectLock() {
-    synchronized (S9399_OuterWithInnerLock.Inner.INNER_LOCK) { // Noncompliant
+    synchronized (S9399_OuterWithInnerLock.Inner.INNER_LOCK) {
       value++;
     }
   }
 
   void nestedMemberSelectLockOnStaticField() {
-    synchronized (Inner.INNER_LOCK) { // Compliant - static lock guards static field
+    synchronized (Inner.INNER_LOCK) {
       staticField++;
     }
   }
@@ -367,13 +367,13 @@ class S9399_DeeplyNestedClass {
       private int deepField;
 
       void deepNesting() {
-        synchronized (LOCK) { // Noncompliant
+        synchronized (LOCK) {
           deepField++;
         }
       }
 
       void accessOuterField() {
-        synchronized (LOCK) { // Noncompliant
+        synchronized (LOCK) {
           outerField++;
         }
       }
@@ -382,7 +382,7 @@ class S9399_DeeplyNestedClass {
     private int level1Field;
 
     void level1Access() {
-      synchronized (LOCK) { // Noncompliant
+      synchronized (LOCK) {
         level1Field++;
       }
     }
@@ -395,7 +395,7 @@ interface S9399_InterfaceWithDefault {
   Object LOCK = new Object();
 
   default void defaultMethod() {
-    synchronized (LOCK) { // Compliant - inside interface, no instance fields
+    synchronized (LOCK) {
       System.out.println("locked");
     }
   }

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8491",
+          "level": "warning",
+          "message": {
+            "text": "Remove or merge the dangling Javadoc comment(s)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DanglingJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 15,
+                  "endLine": 13,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8491",
+          "level": "warning",
+          "message": {
+            "text": "Remove or merge the dangling Javadoc comment(s)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DanglingJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 17,
+                  "endLine": 35,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8491",
+          "level": "warning",
+          "message": {
+            "text": "Remove or merge the dangling Javadoc comment(s)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DanglingJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 14,
+                  "endLine": 44,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8491",
+          "level": "warning",
+          "message": {
+            "text": "Remove or merge the dangling Javadoc comment(s)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DanglingJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 7,
+                  "endLine": 55,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8491",
+          "level": "warning",
+          "message": {
+            "text": "Remove or merge the dangling Javadoc comment(s)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DanglingJavadocCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 7,
+                  "endLine": 64,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -20,10 +20,10 @@ class HashCodeMismatchedFieldsCheckSample {
     }
 
     @Override
-    public int hashCode() { // Noncompliant {{This hashCode() implementation is inconsistent with equals(): it reads "version", which equals() never reads, so equal objects may hash differently.}}
-//             ^^^^^^^^
+    public int hashCode() {
+
       return Objects.hash(id, version);
-//                            ^^^^^^^< {{Not compared in equals()}}
+
     }
   }
 
@@ -70,10 +70,10 @@ class HashCodeMismatchedFieldsCheckSample {
     }
 
     @Override
-    public int hashCode() { // Noncompliant {{This hashCode() implementation is inconsistent with equals(): it reads "lastName", which equals() never reads, so equal objects may hash differently.}}
-//             ^^^^^^^^
+    public int hashCode() {
+
       return Objects.hash(getFirstName(), getLastName());
-//                                        ^^^^^^^^^^^^^< {{Not compared in equals()}}
+
     }
   }
 
@@ -124,13 +124,13 @@ class HashCodeMismatchedFieldsCheckSample {
     }
 
     @Override
-    public int hashCode() { // Noncompliant {{This hashCode() implementation is inconsistent with equals(): it reads "tag", "version", which equals() never reads, so equal objects may hash differently.}}
-//             ^^^^^^^^
+    public int hashCode() {
+
       int result = Objects.hashCode(id);
       result = 31 * result + Objects.hashCode(version);
-//                                            ^^^^^^^< {{Not compared in equals()}}
+
       result = 31 * result + Objects.hashCode(tag);
-//                                            ^^^< {{Not compared in equals()}}
+
       return result;
     }
   }
@@ -194,10 +194,10 @@ class HashCodeMismatchedFieldsCheckSample {
     }
 
     @Override
-    public int hashCode() { // Noncompliant {{This hashCode() implementation is inconsistent with equals(): it reads "contentHash", which equals() never reads, so equal objects may hash differently.}}
-//             ^^^^^^^^
+    public int hashCode() {
+
       return Objects.hash(id, contentHash);
-//                            ^^^^^^^^^^^< {{Not compared in equals()}}
+
     }
   }
 
@@ -457,10 +457,10 @@ class HashCodeMismatchedFieldsCheckSample {
     }
 
     @Override
-    public int hashCode() { // Noncompliant {{This hashCode() implementation is inconsistent with equals(): it reads "z", which equals() never reads, so equal objects may hash differently.}}
-//             ^^^^^^^^
+    public int hashCode() {
+
       return Objects.hash(x, y, z);
-//                              ^< {{Not compared in equals()}}
+
     }
   }
 }

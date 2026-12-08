@@ -12,12 +12,12 @@ import play.mvc.Http.CookieBuilder;
 
 class SecureCookieCheckSample {
 
-  Cookie field1 = new Cookie("name", "value"); // Noncompliant
+  Cookie field1 = new Cookie("name", "value");
   HttpCookie field2 = new HttpCookie("name", "value");
-  javax.ws.rs.core.Cookie field3 = new javax.ws.rs.core.Cookie("name", "value"); // Noncompliant
+  javax.ws.rs.core.Cookie field3 = new javax.ws.rs.core.Cookie("name", "value");
   javax.ws.rs.core.Cookie cookie;
   NewCookie secureCookie = new NewCookie(cookie, "2", 3, true);
-  NewCookie unsecureCookie = new NewCookie(cookie, "2", 3, false); // Noncompliant
+  NewCookie unsecureCookie = new NewCookie(cookie, "2", 3, false);
   Cookie field4;
   Cookie field5;
   HttpCookie field6;
@@ -34,28 +34,28 @@ class SecureCookieCheckSample {
     Cookie secondParam,
     Cookie thirdParam,
     boolean param) {
-    firstParam.setSecure(false); // Noncompliant {{Make sure creating this cookie without the "secure" flag is safe here.}}
-//                      ^^^^^^^
+    firstParam.setSecure(false);
+
     secondParam.setSecure(true);
 
-    field5.setSecure(false); // Noncompliant
-    this.field4 = new Cookie("name", "value"); // Noncompliant
+    field5.setSecure(false);
+    this.field4 = new Cookie("name", "value");
 
     Cookie cookie = new Cookie("name", "value");
     cookie.setSecure(true);
 
-    Cookie cookie2 = new Cookie("name", "value"); // Noncompliant {{Make sure creating this cookie without the "secure" flag is safe here.}}
-//                       ^^^^^^
+    Cookie cookie2 = new Cookie("name", "value");
+
 
     Cookie cookie3 = new Cookie("name", "value");
-    cookie3.setSecure(false); // Noncompliant {{Make sure creating this cookie without the "secure" flag is safe here.}}
+    cookie3.setSecure(false);
 
     Cookie cookie5 = new Cookie("name", "value");
-    cookie5.setSecure(FALSE_CONSTANT); // Noncompliant
+    cookie5.setSecure(FALSE_CONSTANT);
 
     Cookie c6 = new Cookie("name", "value");
     if (param) {
-      c6.setSecure(false); // Noncompliant
+      c6.setSecure(false);
     }
     else {
       c6.setSecure(true);
@@ -63,96 +63,96 @@ class SecureCookieCheckSample {
 
     Cookie c7 = new Cookie("name", "value");
     boolean b = false;
-    c7.setSecure(b); // Noncompliant
+    c7.setSecure(b);
 
     Cookie c8 = new Cookie("name", "value");
     c8.setSecure(param);
 
-    Object c9 = new Cookie("name", "value"); // Noncompliant
+    Object c9 = new Cookie("name", "value");
 
     Cookie c10;
     c10 = new Cookie("name", "value");
     c10.setSecure(true);
 
     Object c12;
-    c12 = new Cookie("name", "value"); // Noncompliant {{Make sure creating this cookie without the "secure" flag is safe here.}}
-//            ^^^^^^
+    c12 = new Cookie("name", "value");
+
 
     Cookie c13 = new Cookie("name", "value");
     boolean value = false;
     c13.setSecure(!value);
 
-    return new Cookie("name", "value"); // Noncompliant
+    return new Cookie("name", "value");
   }
 
   HttpCookie getHttpCookie() {
     HttpCookie c1 = new HttpCookie("name", "value");
     c1.setSecure(true);
 
-    HttpCookie c2 = new HttpCookie("name", "value"); // Noncompliant
+    HttpCookie c2 = new HttpCookie("name", "value");
 
     HttpCookie c3 = new HttpCookie("name", "value");
-    c3.setSecure(false); // Noncompliant
+    c3.setSecure(false);
 
     HttpCookie c4 = new HttpCookie("name", "value");
-    c4.setSecure(FALSE_CONSTANT); // Noncompliant
+    c4.setSecure(FALSE_CONSTANT);
 
     HttpCookie c5;
     c5 = new HttpCookie("name", "value");
-    c5.setSecure(false); // Noncompliant
+    c5.setSecure(false);
 
-    return new HttpCookie("name", "value"); // Noncompliant
+    return new HttpCookie("name", "value");
   }
 
   NewCookie jaxRsNewCookie(javax.ws.rs.core.Cookie cookie) {
-    NewCookie c1 = new NewCookie(cookie); // Noncompliant
-    NewCookie c2 = new NewCookie(cookie, "2", 3, false); // Noncompliant
+    NewCookie c1 = new NewCookie(cookie);
+    NewCookie c2 = new NewCookie(cookie, "2", 3, false);
     NewCookie c3 = new NewCookie(cookie, "2", 3, true);
-    NewCookie c4 = new NewCookie(cookie, "2", 3, new Date(), false, true); // Noncompliant
+    NewCookie c4 = new NewCookie(cookie, "2", 3, new Date(), false, true);
     NewCookie c5 = new NewCookie(cookie, "2", 3, new Date(), true, false);
 
-    NewCookie c6 = new NewCookie("1", "2"); // Noncompliant
+    NewCookie c6 = new NewCookie("1", "2");
 
-    NewCookie c7 = new NewCookie("1", "2", "3", "4", "5", 6, false, true); // Noncompliant
+    NewCookie c7 = new NewCookie("1", "2", "3", "4", "5", 6, false, true);
     NewCookie c8 = new NewCookie("1", "2", "3", "4", "5", 6, true, true);
-    NewCookie c9 = new NewCookie("1", "2", "3", "4", 5, "6", 7, new Date(), false, true); // Noncompliant
+    NewCookie c9 = new NewCookie("1", "2", "3", "4", 5, "6", 7, new Date(), false, true);
     NewCookie c10 = new NewCookie("1", "2", "3", "4", 5, "6", 7, new Date(), true, false);
 
     NewCookie c11 = new NewCookie("1", "2", "3", "4", "5", 6, true);
-    NewCookie c12 = new NewCookie("1", "2", "3", "4", "5", 6, false); // Noncompliant
-    NewCookie c13 = new NewCookie("1", "2", "3", "4", "5", 6, false, false); // Noncompliant
+    NewCookie c12 = new NewCookie("1", "2", "3", "4", "5", 6, false);
+    NewCookie c13 = new NewCookie("1", "2", "3", "4", "5", 6, false, false);
     NewCookie c14 = new NewCookie("1", "2", "3", "4", "5", 6, true, false);
 
-    return new NewCookie(cookie); // Noncompliant
+    return new NewCookie(cookie);
   }
 
   SimpleCookie apacheShiro(SimpleCookie unknownCookie) {
-    SimpleCookie c1 = new SimpleCookie(unknownCookie); // Noncompliant
+    SimpleCookie c1 = new SimpleCookie(unknownCookie);
     SimpleCookie c2 = new SimpleCookie();
-    c2.setSecure(false); // Noncompliant
-    SimpleCookie c3 = new SimpleCookie(); // Noncompliant
-    SimpleCookie c4 = new SimpleCookie("name"); // Noncompliant
+    c2.setSecure(false);
+    SimpleCookie c3 = new SimpleCookie();
+    SimpleCookie c4 = new SimpleCookie("name");
     SimpleCookie c5 = new SimpleCookie("name");
     c5.setSecure(true);
-    return new SimpleCookie(); // Noncompliant
+    return new SimpleCookie();
   }
 
   SavedCookie springSavedCookie(javax.servlet.http.Cookie cookie) {
-    SavedCookie c1 = new SavedCookie(cookie); // Noncompliant
-    SavedCookie c2 = new SavedCookie("n", "v", "c", "d", 1, "p", false, 1); // Noncompliant
+    SavedCookie c1 = new SavedCookie(cookie);
+    SavedCookie c2 = new SavedCookie("n", "v", "c", "d", 1, "p", false, 1);
     SavedCookie c3 = new SavedCookie("n", "v", "c", "d", 1, "p", true, 1);
-    return new SavedCookie("n", "v", "c", "d", 1, "p", false, 1); // Noncompliant
+    return new SavedCookie("n", "v", "c", "d", 1, "p", false, 1);
   }
 
   void playFw(play.mvc.Http.Cookie.SameSite sameSite) {
-    play.mvc.Http.Cookie c11 = new play.mvc.Http.Cookie("1", "2", 3, "4", "5", false, true); // Noncompliant
+    play.mvc.Http.Cookie c11 = new play.mvc.Http.Cookie("1", "2", 3, "4", "5", false, true);
     play.mvc.Http.Cookie c12 = new play.mvc.Http.Cookie("1", "2", 3, "4", "5", true, false);
-    play.mvc.Http.Cookie c21 = new play.mvc.Http.Cookie("1", "2", 3, "4", "5", false, false, sameSite); // Noncompliant
+    play.mvc.Http.Cookie c21 = new play.mvc.Http.Cookie("1", "2", 3, "4", "5", false, false, sameSite);
     play.mvc.Http.Cookie c22 = new play.mvc.Http.Cookie("1", "2", 3, "4", "5", true, false, sameSite);
     play.mvc.Http.Cookie c4;
     c4 =  new play.mvc.Http.Cookie("1", "2", 3, "4", "5", true, true);
     CookieBuilder cb1 = play.mvc.Http.Cookie.builder("1", "2");
-    cb1.withSecure(false); // Noncompliant
+    cb1.withSecure(false);
     CookieBuilder cb2 = play.mvc.Http.Cookie.builder("1", "2");
     cb2.withSecure(true);
     play.mvc.Http.Cookie.builder("1", "2")
@@ -160,15 +160,15 @@ class SecureCookieCheckSample {
         .withPath("x")
         .withDomain("x")
         .withSecure(true)
-        .withSecure(false) // Noncompliant {{Make sure creating this cookie without the "secure" flag is safe here.}}
-//                 ^^^^^^^
+        .withSecure(false)
+
         .withSecure(true)
         .build();
     play.mvc.Http.Cookie c5 = play.mvc.Http.Cookie.builder("theme", "blue").withSecure(true).build();
   }
 
   play.mvc.Http.Cookie getC5() {
-    return new play.mvc.Http.Cookie("1", "2", 3, "4", "5", false, true); // Noncompliant
+    return new play.mvc.Http.Cookie("1", "2", 3, "4", "5", false, true);
   }
 
   play.mvc.Http.Cookie getC6() {
@@ -176,7 +176,7 @@ class SecureCookieCheckSample {
   }
 
   Http.CookieBuilder getC7() {
-    return play.mvc.Http.Cookie.builder("theme", "blue").withSecure(false); // Noncompliant
+    return play.mvc.Http.Cookie.builder("theme", "blue").withSecure(false);
   }
 
   void deleteCookieWithEmptyValue(HttpServletResponse response) {
@@ -192,24 +192,24 @@ class SecureCookieCheckSample {
   }
 
   void deleteCookieWithRealValue(String token, HttpServletResponse response) {
-    Cookie cookie = new Cookie("name", token); // Noncompliant
+    Cookie cookie = new Cookie("name", token);
     cookie.setMaxAge(0);
     response.addCookie(cookie);
   }
 
   void deleteCookieWithoutMaxAge(HttpServletResponse response) {
-    Cookie cookie = new Cookie("name", null); // Noncompliant
+    Cookie cookie = new Cookie("name", null);
     response.addCookie(cookie);
   }
 
   void deleteCookieWithNonZeroMaxAge(HttpServletResponse response) {
-    Cookie cookie = new Cookie("name", null); // Noncompliant
+    Cookie cookie = new Cookie("name", null);
     cookie.setMaxAge(60);
     response.addCookie(cookie);
   }
 
   void deleteCookieWithNonLiteralMaxAge(int maxAge, HttpServletResponse response) {
-    Cookie cookie = new Cookie("name", ""); // Noncompliant
+    Cookie cookie = new Cookie("name", "");
     cookie.setMaxAge(maxAge);
     response.addCookie(cookie);
   }
@@ -223,7 +223,7 @@ class SecureCookieCheckSample {
 
   void deleteCookieAssignedWithRealValue(String token, HttpServletResponse response) {
     Cookie cookie;
-    cookie = new Cookie("name", token); // Noncompliant
+    cookie = new Cookie("name", token);
     cookie.setMaxAge(0);
     response.addCookie(cookie);
   }
@@ -246,7 +246,7 @@ class SecureCookieCheckSample {
 
   void deleteCookieWithExplicitSetSecureFalseNoMaxAge(HttpServletResponse response) {
     Cookie cookie = new Cookie("refreshToken", null);
-    cookie.setSecure(false); // Noncompliant
+    cookie.setSecure(false);
     response.addCookie(cookie);
   }
 }
@@ -274,10 +274,10 @@ class SecureCookieCheckSampleB extends Cookie {
     return new SecureCookieCheckSampleB("name", "value"); // self-instantiation, compliant
   }
   Cookie cloneDifferentType() {
-    return new Cookie("name", "value"); // Noncompliant
+    return new Cookie("name", "value");
   }
   void fieldAccessReceiver() {
-    this.c.setSecure(false); // Noncompliant
+    this.c.setSecure(false);
   }
   Date codeCoverage(Cookie cookie) {
     SecureCookieCheckSample a = new SecureCookieCheckSample();
@@ -293,9 +293,9 @@ class SecureCookieCheckSampleB extends Cookie {
 
   class JavaNet {
     Cookie httpCookie(HttpServletResponse response) {
-      Cookie cookie = new Cookie("name", "value"); // Noncompliant
-      response.addCookie(new Cookie("name", "value")); // Noncompliant
-      return new Cookie("name", "value"); // Noncompliant
+      Cookie cookie = new Cookie("name", "value");
+      response.addCookie(new Cookie("name", "value"));
+      return new Cookie("name", "value");
     }
   }
 
@@ -305,7 +305,7 @@ class SecureCookieCheckSampleB extends Cookie {
     void httpCookie() {
       HttpCookie cookie = getCookie();
       if (cookie == null) {
-        cookie = new HttpCookie("name", "value"); // Noncompliant
+        cookie = new HttpCookie("name", "value");
       }
     }
   }

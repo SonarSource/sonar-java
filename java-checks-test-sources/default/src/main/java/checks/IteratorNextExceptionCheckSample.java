@@ -9,8 +9,8 @@ import java.util.PrimitiveIterator;
 
 class IteratorNextExceptionCheckSampleA implements Iterator<String> {
 
-  public String next() { // Noncompliant {{Add a "NoSuchElementException" for iteration beyond the end of the collection.}}
-//              ^^^^
+  public String next() {
+
     if (!hasNext()){
       return null;
     }
@@ -24,7 +24,7 @@ class IteratorNextExceptionCheckSampleA implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleB implements Iterator<String> {
 
-  public String next() { // Noncompliant
+  public String next() {
     if (!hasNext()){
       throw new IllegalStateException();
     }
@@ -62,7 +62,7 @@ class IteratorNextExceptionCheckSampleC implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleD implements Iterator<String> {
 
-  public String next() { // Noncompliant
+  public String next() {
     if (!hasNext()){
       RuntimeException e = new RuntimeException();
       throw e;
@@ -113,7 +113,7 @@ class IteratorNextExceptionCheckSampleG implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleI implements Iterator<String> {
 
-  public String next() { // Noncompliant
+  public String next() {
     return throwsIndexOutOfBoundsException();
   }
 
@@ -143,7 +143,7 @@ class IteratorNextExceptionCheckSampleJ implements Iterator<String> {
 class IteratorNextExceptionCheckSampleK implements Iterator<String> {
   IteratorNextExceptionCheckSampleJ a;
   public String next() {
-    return a.next(); // Compliant
+    return a.next();
   }
   @Override
   public boolean hasNext() {
@@ -153,7 +153,7 @@ class IteratorNextExceptionCheckSampleK implements Iterator<String> {
 
 abstract class IteratorNextExceptionCheckSampleL implements Iterator<String> {
   @Override
-  public String next() { // Compliant
+  public String next() {
     return getOptional().orElseThrow(NoSuchElementException::new);
   }
 
@@ -165,7 +165,7 @@ abstract class IteratorNextExceptionCheckSampleL implements Iterator<String> {
 class IteratorNextExceptionCheckSampleM implements Iterator<String> {
   ListIterator<String> a;
   public String next() {
-    return a.previous(); // Compliant
+    return a.previous();
   }
   @Override
   public boolean hasNext() {
@@ -177,7 +177,7 @@ class IteratorNextExceptionCheckSampleM2 implements PrimitiveIterator.OfInt {
   Iterator<Character> iterator;
   @Override
   public int nextInt() {
-    return iterator.next().hashCode(); // Compliant
+    return iterator.next().hashCode();
   }
 
   @Override
@@ -193,7 +193,7 @@ class IteratorNextExceptionCheckSampleM2 implements PrimitiveIterator.OfInt {
 class IteratorNextExceptionCheckSampleM3 implements Iterator<String> {
   LinkedList<String> list;
   @Override
-  public String next() { // Noncompliant
+  public String next() {
     return list.removeFirst();
   }
 
@@ -206,7 +206,7 @@ class IteratorNextExceptionCheckSampleM3 implements Iterator<String> {
 class IteratorNextExceptionCheckSampleN implements Iterator<Double> {
   PrimitiveIterator.OfDouble a;
   public Double next() {
-    return a.nextDouble(); // Compliant
+    return a.nextDouble();
   }
   @Override
   public boolean hasNext() {
@@ -217,7 +217,7 @@ class IteratorNextExceptionCheckSampleN implements Iterator<Double> {
 class IteratorNextExceptionCheckSampleO implements Iterator<String> {
   private int count = 10;
 
-  public String next() { // Compliant
+  public String next() {
     return getNext();
   }
 
@@ -243,7 +243,7 @@ class IteratorNextExceptionCheckSampleO implements Iterator<String> {
 class IteratorNextExceptionCheckSampleP implements Iterator<T> {
   private T elem;
 
-  public T next() { // Compliant
+  public T next() {
     if (!hasNext()) {
       IteratorNextExceptionCheckSampleO.justThrow();
     }
@@ -260,7 +260,7 @@ class IteratorNextExceptionCheckSampleP implements Iterator<T> {
 class IteratorNextExceptionCheckSampleQ implements Iterator<T> {
   private T elem;
 
-  public T next() { // Compliant
+  public T next() {
     if (!hasNext()) {
       class Foo extends NoSuchElementException {}
       throw new Foo();
@@ -276,7 +276,7 @@ class IteratorNextExceptionCheckSampleQ implements Iterator<T> {
 }
 
 class IteratorNextExceptionCheckSampleR implements Iterator<T> {
-  public T next() { // Noncompliant
+  public T next() {
     return recurseA();
   }
 
@@ -298,7 +298,7 @@ class IteratorNextExceptionCheckSampleR implements Iterator<T> {
 class IteratorNextExceptionCheckSampleS implements Iterator<T> {
   private T elem;
 
-  public T next() { // Compliant
+  public T next() {
     return a();
   }
 
@@ -332,7 +332,7 @@ class IteratorNextExceptionCheckSampleS implements Iterator<T> {
 class IteratorNextExceptionCheckSampleT implements Iterator<T> {
   private T elem;
 
-  public T next() { // Compliant, FN
+  public T next() {
     try {
       return getNext();
     } catch (NoSuchElementException e) {

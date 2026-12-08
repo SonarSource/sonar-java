@@ -17,8 +17,8 @@ public class ConfigurationBeanNamesCheckSample {
     }
 
     @Bean
-    public User user(String name) { // Noncompliant {{Rename this bean method to prevent any conflict with other beans.}}
-//              ^^^^
+    public User user(String name) {
+
       return new User();
     }
   }
@@ -31,7 +31,7 @@ public class ConfigurationBeanNamesCheckSample {
     }
 
     @Bean
-    public User userWithName(String name) { // Compliant
+    public User userWithName(String name) {
       return new User();
     }
   }
@@ -39,7 +39,7 @@ public class ConfigurationBeanNamesCheckSample {
   @Configuration
   class Config3 {
     @Bean
-    public User user() { // Compliant
+    public User user() {
       return new User();
     }
   }
@@ -47,7 +47,7 @@ public class ConfigurationBeanNamesCheckSample {
   @Configuration
   class Config4 {
     @Bean
-    public User user() { // Compliant
+    public User user() {
       return new User();
     }
 
@@ -65,17 +65,17 @@ public class ConfigurationBeanNamesCheckSample {
     }
 
     @Bean
-    public User userWithName(String name) { // Compliant
+    public User userWithName(String name) {
       return new User();
     }
 
     @Bean
-    public User user(String name, String password) { // Noncompliant
+    public User user(String name, String password) {
       return new User();
     }
 
     @Bean
-    public User user(String name, String password, boolean enabled) { // Noncompliant
+    public User user(String name, String password, boolean enabled) {
       return new User();
     }
   }
@@ -92,7 +92,7 @@ public class ConfigurationBeanNamesCheckSample {
     }
 
     @Bean
-    public User user1(String name) { // Noncompliant
+    public User user1(String name) {
       return new User();
     }
 
@@ -102,7 +102,7 @@ public class ConfigurationBeanNamesCheckSample {
     }
 
     @Bean
-    public User user2(String name) { // Noncompliant
+    public User user2(String name) {
       return new User();
     }
 

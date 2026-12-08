@@ -6,18 +6,18 @@ class InstanceofUsedOnExceptionCheckSample {
   private void withEalseIf() {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Noncompliant
+      if (e instanceof IOException) {
 
-      } else if (e instanceof IllegalArgumentException) { // Noncompliant
+      } else if (e instanceof IllegalArgumentException) {
 
       }
     }
 
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Compliant
+      if (e instanceof IOException) {
 
-      } else if (e instanceof IllegalArgumentException && anotherCondition()) { // Compliant, not possible to refactor in a nicer way
+      } else if (e instanceof IllegalArgumentException && anotherCondition()) {
 
       }
     }
@@ -26,8 +26,8 @@ class InstanceofUsedOnExceptionCheckSample {
   private void f(MyException foo) {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) {} // Noncompliant {{Replace the usage of the "instanceof" operator by a catch block.}}
-//          ^^^^^^^^^^
+      if (e instanceof IOException) {}
+
     }
     try {
     } catch (Exception e) {
@@ -48,7 +48,7 @@ class InstanceofUsedOnExceptionCheckSample {
     try {
     } catch (Exception e) {
       if (e
-        instanceof IOException) {} // Noncompliant
+        instanceof IOException) {}
     }
     Object e = 0;
     if (e instanceof Integer) {}
@@ -57,20 +57,20 @@ class InstanceofUsedOnExceptionCheckSample {
   private void withMoreCode() {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { } // Compliant, refactoring results in duplication
+      if (e instanceof IOException) { }
       doSomething();
     }
 
     try {
     } catch (Exception e) {
       doSomething();
-      if (e instanceof IOException) { } // Compliant
+      if (e instanceof IOException) { }
     }
 
     try {
     } catch (Exception e) {
       doSomething();
-      if (e instanceof IOException) { } // Compliant
+      if (e instanceof IOException) { }
       doSomethingElse();
     }
   }
@@ -78,17 +78,17 @@ class InstanceofUsedOnExceptionCheckSample {
   private void withoutTrivialInstanceOf() {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Compliant, all or nothing, if one block can not be created, we do not report an issue.
+      if (e instanceof IOException) {
         doSomething();
       }
-      if (e instanceof IllegalArgumentException && anotherCondition()) { // Compliant, not possible to refactor in a nicer way
+      if (e instanceof IllegalArgumentException && anotherCondition()) {
         doSomethingElse();
       }
     }
 
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Noncompliant
+      if (e instanceof IOException) {
         doSomething();
       } else {
         doSomethingElse();
@@ -99,7 +99,7 @@ class InstanceofUsedOnExceptionCheckSample {
     } catch (Exception e) {
       if (anotherCondition()) {
         doSomething();
-        if (e instanceof IOException) { // Compliant, nested, not trivial to refactor
+        if (e instanceof IOException) {
           doSomethingElse();
         }
       }
@@ -110,7 +110,7 @@ class InstanceofUsedOnExceptionCheckSample {
       if (anotherCondition()) {
         doSomething();
       }
-      if (e instanceof IllegalArgumentException) { // Compliant, can not refactor without code duplication
+      if (e instanceof IllegalArgumentException) {
         doSomethingElse();
       }
     }
@@ -119,20 +119,20 @@ class InstanceofUsedOnExceptionCheckSample {
   private void withElseIf() {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Noncompliant
+      if (e instanceof IOException) {
         doSomething();
-      } else if (e instanceof IllegalArgumentException) { // Noncompliant
+      } else if (e instanceof IllegalArgumentException) {
         doSomethingElse();
       }
     }
 
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Compliant
+      if (e instanceof IOException) {
         doSomething();
-      } else if (e instanceof IllegalArgumentException && anotherCondition()) { // Compliant, not possible to refactor in a nicer way
+      } else if (e instanceof IllegalArgumentException && anotherCondition()) {
         doSomethingElse();
-      } else if (e instanceof MyException) { // Compliant
+      } else if (e instanceof MyException) {
         doSomething();
       }
     }
@@ -141,7 +141,7 @@ class InstanceofUsedOnExceptionCheckSample {
   private void withThrow() throws IllegalAccessException {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Noncompliant
+      if (e instanceof IOException) {
         throw new IllegalAccessException("");
       }
       throw e;
@@ -149,7 +149,7 @@ class InstanceofUsedOnExceptionCheckSample {
 
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Noncompliant
+      if (e instanceof IOException) {
         doSomething();
       }
       throw e;
@@ -157,7 +157,7 @@ class InstanceofUsedOnExceptionCheckSample {
 
     try {
     } catch (Exception e) {
-      if (e instanceof IOException && anotherCondition()) { // Compliant, not possible to refactor in a nicer way
+      if (e instanceof IOException && anotherCondition()) {
         throw new IllegalAccessException("");
       }
       throw e;
@@ -167,7 +167,7 @@ class InstanceofUsedOnExceptionCheckSample {
   private int withReturn() {
     try {
     } catch (Exception e) {
-      if (e instanceof IOException) { // Noncompliant
+      if (e instanceof IOException) {
         return 1;
       }
       return 2;
@@ -175,7 +175,7 @@ class InstanceofUsedOnExceptionCheckSample {
 
     try {
     } catch (Exception e) {
-      if (e instanceof IOException && anotherCondition()) { // Compliant, not possible to refactor in a nicer way
+      if (e instanceof IOException && anotherCondition()) {
         return 1;
       }
       return 2;

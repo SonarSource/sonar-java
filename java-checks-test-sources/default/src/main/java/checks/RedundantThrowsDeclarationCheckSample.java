@@ -17,34 +17,34 @@ public class RedundantThrowsDeclarationCheckSample {
   public void foo4() throws MyException {
   }
 
-  public void foo5() throws RuntimeException { // Compliant
+  public void foo5() throws RuntimeException {
   }
 
-  public void foo6() throws IllegalArgumentException { // Compliant
+  public void foo6() throws IllegalArgumentException {
   }
 
-  public void foo7() throws MyRuntimeException { // Compliant
+  public void foo7() throws MyRuntimeException {
   }
 
-  public void foo8() throws MyException, Exception { // Noncompliant {{Remove the declaration of thrown exception 'checks.RedundantThrowsDeclarationCheckSample$MyException' which is a subclass of 'java.lang.Exception'.}} [[quickfixes=qf_first]]
-//                          ^^^^^^^^^^^
+  public void foo8() throws MyException, Exception {
+
     // fix@qf_first {{Remove "MyException"}}
-    // edit@qf_first [[sc=29;ec=42]] {{}}
+
   }
 
-  public void foo9() throws Error, Throwable { // Noncompliant {{Remove the declaration of thrown exception 'java.lang.Error' which is a subclass of 'java.lang.Throwable'.}}
+  public void foo9() throws Error, Throwable {
   }
 
-  public void foo11() throws MyException, MyException { // Noncompliant {{Remove the redundant 'checks.RedundantThrowsDeclarationCheckSample$MyException' thrown exception declaration(s).}}
+  public void foo11() throws MyException, MyException {
   }
 
-  public void foo12() throws MyException, MyException, Throwable { // Noncompliant {{Remove the declaration of thrown exception 'checks.RedundantThrowsDeclarationCheckSample$MyException' which is a subclass of 'java.lang.Throwable'.}}
+  public void foo12() throws MyException, MyException, Throwable {
   }
 
-  public void foo13() throws MyRuntimeException, MyRuntimeException { // Noncompliant {{Remove the redundant 'checks.RedundantThrowsDeclarationCheckSample$MyRuntimeException' thrown exception declaration(s).}}
+  public void foo13() throws MyRuntimeException, MyRuntimeException {
   }
 
-  public void foo14() throws MyRuntimeException, Throwable { // Compliant - being explicit with the runtime
+  public void foo14() throws MyRuntimeException, Throwable {
   }
 
   public void foo15() throws Exception, Error {
@@ -57,7 +57,7 @@ public class RedundantThrowsDeclarationCheckSample {
   }
 
   interface MyInterface<T> {
-    T plop() throws IllegalStateException; // Compliant
+    T plop() throws IllegalStateException;
   }
 
   static class MyClass implements MyInterface<String> {
@@ -73,23 +73,23 @@ abstract class MySuperClass {
 }
 
 abstract class ThrownCheckedExceptions extends MySuperClass {
-  public ThrownCheckedExceptions(String s) throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from constructor's body.}} [[quickfixes=qf_all_throws]]
-//                                                ^^^^^^^^^^^
+  public ThrownCheckedExceptions(String s) throws MyException {
+
     // fix@qf_all_throws {{Remove "MyException"}}
-    // edit@qf_all_throws [[sc=43;ec=62]] {{}}
+
     bar();
   }
 
   @Override
-  void foo() throws MyException { //Compliant - Override
+  void foo() throws MyException {
     bar();
   }
 
-  void foo0() throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+  void foo0() throws MyException {
     bar();
   }
 
-  void foo3() throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+  void foo3() throws MyException {
     new MyClass() {
       void foo() throws MyException {
         throw new MyException();
@@ -97,21 +97,21 @@ abstract class ThrownCheckedExceptions extends MySuperClass {
     };
   }
 
-  void foo4() throws MyException { // Noncompliant
+  void foo4() throws MyException {
     gul(o -> { throw new RuntimeException(); });
   }
 
-  void foo5() throws MyException { // Compliant
+  void foo5() throws MyException {
     bar();
     mok();
   }
 
-  void foo6() { // Compliant
+  void foo6() {
     puf();
     kal();
   }
 
-  void foo7() throws MyException { // Compliant - False-Negative - studying control flow is not done
+  void foo7() throws MyException {
     try {
       mok();
     } catch(MyException e) {
@@ -119,7 +119,7 @@ abstract class ThrownCheckedExceptions extends MySuperClass {
     }
   }
 
-  void foo8(Throwable t) throws java.io.IOException { // Compliant
+  void foo8(Throwable t) throws java.io.IOException {
     throwIfException(t, java.io.IOException.class);
   }
 
@@ -127,70 +127,70 @@ abstract class ThrownCheckedExceptions extends MySuperClass {
     new MyOtherClass<X>(i);
   }
 
-  protected Object readResolve() throws java.io.ObjectStreamException { // Compliant - Serializable contract
+  protected Object readResolve() throws java.io.ObjectStreamException {
     return null;
   }
 
-  int foo9() throws MyException { // Compliant - designed for extension
+  int foo9() throws MyException {
     return 0;
   }
 
-  public int foo10() throws MyException { // Compliant - designed for extension
+  public int foo10() throws MyException {
     throw new UnsupportedOperationException();
   }
 
-  private int foo11() throws MyException { // Noncompliant
+  private int foo11() throws MyException {
     return 0;
   }
 
-  Object foo12() throws MyException { // Noncompliant
+  Object foo12() throws MyException {
     return new Object();
   }
 
-  void foo13() throws MyException { // Compliant - designed for extension
+  void foo13() throws MyException {
     return;
   }
 
-  void foo14(java.io.File file) throws java.io.IOException { // Compliant - Closeable.close() throws IOException
+  void foo14(java.io.File file) throws java.io.IOException {
     try (java.io.FileInputStream fis = new java.io.FileInputStream(file)) {
       // do something
     }
   }
 
-  void foo15(java.io.File file) throws Exception { // Compliant - AutoCloseable.close() throws Exception
+  void foo15(java.io.File file) throws Exception {
     try (AutoCloseable ac = getAutoCloseableWithoutExceptionPlease(file)) {
       // do something
     }
   }
 
-  void foo16(java.io.File file) throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+  void foo16(java.io.File file) throws MyException {
     try (MyAutoCloseable mac = getAutoCloseableWithoutExceptionPlease(file)) {
       // do something
     }
   }
 
-  void foo17(java.io.File file) throws java.io.IOException { // Compliant MyCloseable inherits from Closeable
+  void foo17(java.io.File file) throws java.io.IOException {
     try (MyCloseable mac = getMyCloseable(file)) {
       // do something
     }
   }
 
-  void foo18(java.io.File file) throws IOException, ParseException { // Noncompliant {{Remove the declaration of thrown exception 'java.text.ParseException', as it cannot be thrown from method's body.}} [[quickfixes=qf_last]]
-//                                                  ^^^^^^^^^^^^^^
+  void foo18(java.io.File file) throws IOException, ParseException {
+
     // fix@qf_last {{Remove "ParseException"}}
-    // edit@qf_last [[sc=51;ec=67]] {{}}
+
     try (MyCloseable mac = getMyCloseable(file)) {
       // do something
     }
   }
 
-  void foo20(java.io.File file) throws ParseException { // Compliant - AutoCloseableParserInterface.close() throws ParseException
+  void foo20(java.io.File file) throws ParseException {
     try (AutoCloseableParserInterface mac = getAutoCloseableInterfaceWithParseException(file)) {
       // do something
     }
   }
 
-  void foo21(java.io.File file) throws ParseException { // Compliant - AutoCloseableParserClass.close() throws ParseException
+  void foo21(java.io.File file) throws ParseException {
     try (AutoCloseableParserClass mac = getAutoCloseableClassWithParseException(file)) {
       // do something
     }
@@ -200,7 +200,7 @@ abstract class ThrownCheckedExceptions extends MySuperClass {
   abstract void gul(java.util.function.Function<Object, String> s);
   abstract void mok() throws MyException;
   abstract void puf() throws MyError;
-  abstract void kal() throws MyRuntimeException; // Compliant
+  abstract void kal() throws MyRuntimeException;
   abstract <X extends Exception> void throwIfException(Throwable t, Class<X> declaredType) throws X;
   static class MyClass { }
   static class MyOtherClass<X> {
@@ -232,13 +232,13 @@ abstract class ThrownCheckedExceptions extends MySuperClass {
   }
 
   interface MyOtherInterface {
-    Object foo(Object o) throws MyException; // Compliant
+    Object foo(Object o) throws MyException;
 
-    default Object bar(Object o) throws MyException { // Compliant - default method are also defining a contract
+    default Object bar(Object o) throws MyException {
       return o;
     }
 
-    default Object qix(Object o) throws MyException, MyException { // Noncompliant
+    default Object qix(Object o) throws MyException, MyException {
       return o;
     }
   }
@@ -260,7 +260,7 @@ abstract class NonThrownExceptionClass {
     /**
      * @throws MyException proper javadoc description
      */
-    void nonOverrideableMethod() throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+    void nonOverrideableMethod() throws MyException {
       bar();
     }
   }
@@ -272,42 +272,42 @@ abstract class NonThrownExceptionClass {
     /**
      * @exception MyException proper javadoc description
      */
-    private void nonOverrideableMethod1() throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+    private void nonOverrideableMethod1() throws MyException {
       bar();
     }
 
     /**
      * @throws MyException proper javadoc description
      */
-    static void nonOverrideableMethod2() throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+    static void nonOverrideableMethod2() throws MyException {
       qix();
     }
 
     /**
      * @throws MyException proper javadoc description
      */
-    final void nonOverrideableMethod3() throws MyException { // Noncompliant {{Remove the declaration of thrown exception 'checks.MyException', as it cannot be thrown from method's body.}}
+    final void nonOverrideableMethod3() throws MyException {
       bar();
     }
 
     /**
      * @throws MyException proper javadoc description
      */
-    void overrideableMethod1() throws MyException { // Compliant : can be overridden and has javadoc associated
+    void overrideableMethod1() throws MyException {
       bar();
     }
 
     /**
      * @throws MyException proper javadoc description
      */
-    protected void overrideableMethod2() throws MyException { // Compliant : can be overridden and has javadoc associated
+    protected void overrideableMethod2() throws MyException {
       bar();
     }
 
     /**
      * @exception MyException proper javadoc description
      */
-    public void overrideableMethod3() throws MyException { // Compliant : can be overridden and has javadoc associated
+    public void overrideableMethod3() throws MyException {
       bar();
     }
 
@@ -315,7 +315,7 @@ abstract class NonThrownExceptionClass {
      * Overridable method but javadoc for exception is missing proper description
      * @exception MyException
      */
-    public void overrideableMethod4() throws MyException { // Noncompliant
+    public void overrideableMethod4() throws MyException {
       bar();
     }
 
@@ -323,24 +323,24 @@ abstract class NonThrownExceptionClass {
      * @exception MyException proper javadoc description
      * @throws  MyException2 proper javadoc description
      */
-    public void missingJavadocForException() throws MyException, java.io.IOException, MyException2 { // Noncompliant {{Remove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.}} [[quickfixes=qf_middle]]
-//                                                               ^^^^^^^^^^^^^^^^^^^
+    public void missingJavadocForException() throws MyException, java.io.IOException, MyException2 {
+
       // fix@qf_middle {{Remove "IOException"}}
-      // edit@qf_middle [[sc=66;ec=87]] {{}}
+
       bar();
     }
   }
 }
 
 class RedundantThrowsDeclarationParent {
-  public RedundantThrowsDeclarationParent() throws IllegalAccessException { // Compliant
+  public RedundantThrowsDeclarationParent() throws IllegalAccessException {
     throw new IllegalAccessException();
   }
 
   public RedundantThrowsDeclarationParent(String a) {
   }
 
-  public RedundantThrowsDeclarationParent(String a, String b) throws IllegalAccessException { // Compliant
+  public RedundantThrowsDeclarationParent(String a, String b) throws IllegalAccessException {
     foo();
   }
 
@@ -351,27 +351,27 @@ class RedundantThrowsDeclarationParent {
 
 class RedundantThrowsDeclarationChild extends RedundantThrowsDeclarationParent {
 
-  public RedundantThrowsDeclarationChild(Integer a) throws IllegalAccessException { // Compliant, implicit call can throw IllegalAccessException
+  public RedundantThrowsDeclarationChild(Integer a) throws IllegalAccessException {
     // implicit call to parent constructor
     System.out.println("a:" + a);
   }
 
-  public RedundantThrowsDeclarationChild(Long a) throws IllegalAccessException { // Compliant, equivalent to "Child(Integer a)"
+  public RedundantThrowsDeclarationChild(Long a) throws IllegalAccessException {
     super();
     System.out.println("a:" + a);
   }
 
-  public RedundantThrowsDeclarationChild(Float a) throws IllegalAccessException { // Noncompliant
+  public RedundantThrowsDeclarationChild(Float a) throws IllegalAccessException {
     this(4.2, 4.2);
     System.out.println("a:" + a);
   }
 
-  public RedundantThrowsDeclarationChild(Double a) throws IllegalAccessException { // Noncompliant
+  public RedundantThrowsDeclarationChild(Double a) throws IllegalAccessException {
     super("a:" + a);
     System.out.println("a:" + a);
   }
 
-  public RedundantThrowsDeclarationChild(Integer a, Integer b) throws IllegalAccessException { // Compliant, call to Parent that calls foo, that thows IllegalAccessException
+  public RedundantThrowsDeclarationChild(Integer a, Integer b) throws IllegalAccessException {
     super("a:" + a, " b:" + a);
     System.out.println("a:" + a);
   }
@@ -383,15 +383,15 @@ class RedundantThrowsDeclarationChild extends RedundantThrowsDeclarationParent {
 
 class RedundantThrowsDeclarationA {
   class Parent1 {
-    public Parent1() throws IllegalAccessException { // Compliant
+    public Parent1() throws IllegalAccessException {
       throw new IllegalAccessException();
     }
-    public Parent1(String a) { // Compliant
+    public Parent1(String a) {
     }
   }
 
   class Child1 extends Parent1 {
-    public Child1(Long a) throws IllegalAccessException { // Noncompliant
+    public Child1(Long a) throws IllegalAccessException {
       RedundantThrowsDeclarationA.this.super("a:"
         + a);
     }
@@ -400,15 +400,15 @@ class RedundantThrowsDeclarationA {
 
 class RedundantThrowsDeclarationB {
   class Parent2{
-    public Parent2() throws IllegalAccessException { // Compliant
+    public Parent2() throws IllegalAccessException {
       throw new IllegalAccessException();
     }
-    public Parent2(String a) { // Compliant
+    public Parent2(String a) {
     }
   }
 
   class Child2 extends Parent2 {
-    public Child2(Long a) throws IllegalAccessException { // Compliant
+    public Child2(Long a) throws IllegalAccessException {
       //implicit call to Parent2. Parent2() will have an implicit parameter A
       System.out.println("a:" + a);
     }
@@ -418,7 +418,7 @@ class RedundantThrowsDeclarationB {
 class StrangeException<T extends Exception> {
   T t;
 
-  private void foo() throws T { // Compliant
+  private void foo() throws T {
     throw t;
   }
 

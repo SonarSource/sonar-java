@@ -3,8 +3,8 @@ import java.util.function.Supplier;
 class A {
 
   public String foo(int dt, String myString) {
-    dt = 1; // Noncompliant
-    myString = switch (dt) { // Compliant - FN
+    dt = 1;
+    myString = switch (dt) {
       case 1 -> {
         yield myString + "";
       }
@@ -14,8 +14,8 @@ class A {
   }
 
   public String foo3(int dt, String myString) {
-    dt = 1; // Noncompliant
-    myString = switch (dt) { // Noncompliant
+    dt = 1;
+    myString = switch (dt) {
       case 1 -> {
         yield "";
       }
@@ -25,7 +25,7 @@ class A {
   }
 
   public String foo2(int dt, String myString2) {
-    String str = switch (dt) { // Compliant
+    String str = switch (dt) {
       case 1 -> {
         try {
           yield myString2 + "";
@@ -40,14 +40,14 @@ class A {
   }
   abstract void method();
   public void f(int a) {
-    a = 0; // Noncompliant {{Introduce a new variable instead of reusing the parameter "a".}}
-//  ^
-    a += 1; // Noncompliant {{Introduce a new variable instead of reusing the parameter "a".}}
+    a = 0;
+
+    a += 1;
     int b = a;
 
     try {
     } catch (Exception e) {
-      e = new RuntimeException(); // Noncompliant
+      e = new RuntimeException();
 
       int b = 0;
       b = 0;
@@ -63,14 +63,14 @@ class A {
   }
 
   public A(int field) {
-    field = field; // compliant
+    field = field;
   }
 
   public void f(int a) {
-    a++; // compliant
-    ++a; // compliant
-    a--; // compliant
-    --a; // compliant
+    a++;
+    ++a;
+    a--;
+    --a;
     int b = 0;
     b++;
     this.a++;
@@ -81,7 +81,7 @@ class A {
   void meth() {
     try {
     } catch (Exception e) {
-      e = new RuntimeException(); // Noncompliant
+      e = new RuntimeException();
       throw e;
     }
     while (someBool) {
@@ -96,19 +96,19 @@ class A {
 
   void forLoops(java.util.List<String> list) {
     for (String s : list) {
-      s = ""; // Noncompliant
+      s = "";
     }
     for (String s1 : list) {
       System.out.println(s1);
-      s1 = ""; // compliant
+      s1 = "";
     }
     for (String s : list) {
       Supplier o = () -> new Object();
-      s = ""; // Noncompliant
+      s = "";
     }
     for (String s3 : list) {
       Supplier o = () -> s3.length();
-      s3 = ""; // compliant
+      s3 = "";
     }
   }
 

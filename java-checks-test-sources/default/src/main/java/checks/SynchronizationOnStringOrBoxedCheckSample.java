@@ -22,29 +22,29 @@ public class SynchronizationOnStringOrBoxedCheckSample {
   
   void method1() {
     
-    synchronized(bLock) { // Noncompliant {{Synchronize on a new "Object" instead.}}
-//               ^^^^^
+    synchronized(bLock) {
+
       // ...
     }
-    synchronized(iLock) { // Noncompliant
+    synchronized(iLock) {
       // ...
     }
-    synchronized(sLock) { // Noncompliant
+    synchronized(sLock) {
       // ...
     }
-    synchronized(opLock) { // Noncompliant
+    synchronized(opLock) {
       // ...
     }
-    synchronized(opIntLock) { // Noncompliant
+    synchronized(opIntLock) {
       // ...
     }
-    synchronized(opLongLock) { // Noncompliant
+    synchronized(opLongLock) {
       // ...
     }
-    synchronized(opDoubleLock) { // Noncompliant
+    synchronized(opDoubleLock) {
       // ...
     }
-    synchronized(zoneId) { // Noncompliant
+    synchronized(zoneId) {
       // ...
     }
     synchronized(oLock) {

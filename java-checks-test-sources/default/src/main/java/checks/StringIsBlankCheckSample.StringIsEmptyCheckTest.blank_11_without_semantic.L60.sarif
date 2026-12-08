@@ -1,0 +1,887 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not. Use this if Unicode whitespace should be treated as blank and control characters as non-blank."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 9,
+                  "endLine": 75,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\" (Unicode whitespace is treated as blank, control characters as non-blank)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 75,
+                        "startColumn": 11,
+                        "endLine": 75,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not. Use this if Unicode whitespace should be treated as blank and control characters as non-blank."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 9,
+                  "endLine": 79,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\" (Unicode whitespace is treated as blank, control characters as non-blank)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 79,
+                        "startColumn": 9,
+                        "endLine": 79,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 79,
+                        "startColumn": 11,
+                        "endLine": 79,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not. Use this if Unicode whitespace should be treated as blank and control characters as non-blank."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 9,
+                  "endLine": 84,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\" (Unicode whitespace is treated as blank, control characters as non-blank)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 9,
+                        "endLine": 84,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 16,
+                        "endLine": 84,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not. Use this if Unicode whitespace should be treated as blank and control characters as non-blank."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 9,
+                  "endLine": 89,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\" (Unicode whitespace is treated as blank, control characters as non-blank)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 25,
+                        "endLine": 89,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 11,
+                        "endLine": 13,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 9,
+                  "endLine": 17,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 17,
+                        "startColumn": 11,
+                        "endLine": 17,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 9,
+                  "endLine": 23,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 9,
+                        "endLine": 23,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 11,
+                        "endLine": 23,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 9,
+                  "endLine": 28,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 9,
+                        "endLine": 28,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 11,
+                        "endLine": 28,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 9,
+                  "endLine": 33,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 9,
+                        "endLine": 33,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 11,
+                        "endLine": 33,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 9,
+                  "endLine": 40,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 9,
+                        "endLine": 40,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 16,
+                        "endLine": 40,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 9,
+                  "endLine": 45,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 9,
+                        "endLine": 45,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 16,
+                        "endLine": 45,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 9,
+                  "endLine": 52,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 52,
+                        "startColumn": 9,
+                        "endLine": 52,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 52,
+                        "startColumn": 12,
+                        "endLine": 52,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 9,
+                  "endLine": 64,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 25,
+                        "endLine": 64,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 9,
+                  "endLine": 68,
+                  "endColumn": 44
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 23,
+                        "endLine": 68,
+                        "endColumn": 44
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isBlank()\" to check whether a \"String\" is blank or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 9,
+                  "endLine": 9,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isBlank()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 11,
+                        "endLine": 9,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "isBlank()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsBlankCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsBlankCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 21,
+                        "endLine": 58,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

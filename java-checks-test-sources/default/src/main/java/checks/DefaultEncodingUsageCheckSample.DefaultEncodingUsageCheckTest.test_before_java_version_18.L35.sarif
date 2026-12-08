@@ -1,0 +1,1775 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 35,
+                  "endLine": 159,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 166,
+                  "startColumn": 31,
+                  "endLine": 166,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"copy\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 13,
+                  "endLine": 96,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"copy\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 13,
+                  "endLine": 97,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"getBytes\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 8,
+                  "endLine": 30,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"getBytes\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 8,
+                  "endLine": 31,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"readFileToString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 15,
+                  "endLine": 116,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"readLines\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 15,
+                  "endLine": 118,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"readLines\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 13,
+                  "endLine": 98,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toByteArray\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 13,
+                  "endLine": 99,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toCharArray\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 13,
+                  "endLine": 100,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toInputStream\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 13,
+                  "endLine": 101,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toInputStream\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 13,
+                  "endLine": 102,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 13,
+                  "endLine": 103,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 13,
+                  "endLine": 104,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 13,
+                  "endLine": 105,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"toString\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 41,
+                  "endLine": 32,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"writeLines\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 13,
+                  "endLine": 112,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"writeStringToFile\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 15,
+                  "endLine": 121,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"write\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 13,
+                  "endLine": 107,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"write\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 13,
+                  "endLine": 108,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"write\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 13,
+                  "endLine": 109,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"write\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 13,
+                  "endLine": 110,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"write\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 15,
+                  "endLine": 119,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of \"write\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 15,
+                  "endLine": 120,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileReader(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 9,
+                  "endLine": 34,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileReader(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 30,
+                  "endLine": 59,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileReader(FileDescriptor)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 9,
+                  "endLine": 36,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileReader(FileDescriptor)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 30,
+                  "endLine": 62,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileReader(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 9,
+                  "endLine": 33,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileReader(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 30,
+                  "endLine": 63,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 9,
+                  "endLine": 37,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 30,
+                  "endLine": 68,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(File,boolean)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 9,
+                  "endLine": 38,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(File,boolean)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 30,
+                  "endLine": 71,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(FileDescriptor)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 9,
+                  "endLine": 39,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(FileDescriptor)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 30,
+                  "endLine": 70,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 9,
+                  "endLine": 40,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 30,
+                  "endLine": 74,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(String,boolean)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 9,
+                  "endLine": 41,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"FileWriter(String,boolean)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 30,
+                  "endLine": 75,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"Formatter(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 9,
+                  "endLine": 54,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"Formatter(OutputStream)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 9,
+                  "endLine": 55,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"Formatter(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 9,
+                  "endLine": 53,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"InputStreamReader(InputStream)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 9,
+                  "endLine": 43,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"OutputStreamWriter(OutputStream)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 9,
+                  "endLine": 44,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintStream(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 9,
+                  "endLine": 45,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintStream(OutputStream)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 9,
+                  "endLine": 46,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintStream(OutputStream,boolean)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 9,
+                  "endLine": 47,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintStream(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 9,
+                  "endLine": 48,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintWriter(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 9,
+                  "endLine": 49,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintWriter(OutputStream)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 9,
+                  "endLine": 50,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintWriter(OutputStream,boolean)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 9,
+                  "endLine": 51,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"PrintWriter(String)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 9,
+                  "endLine": 52,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"Scanner(File)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 9,
+                  "endLine": 56,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"Scanner(InputStream)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 9,
+                  "endLine": 57,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"String(byte[])\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 9,
+                  "endLine": 28,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Remove this use of constructor \"String(byte[],int,int)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9,
+                  "endLine": 29,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 33,
+                  "endLine": 126,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 33,
+                  "endLine": 127,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 34,
+                  "endLine": 129,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 30,
+                  "endLine": 130,
+                  "endColumn": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 33,
+                  "endLine": 131,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 32,
+                  "endLine": 132,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 41,
+                  "endLine": 133,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 30,
+                  "endLine": 134,
+                  "endColumn": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 29,
+                  "endLine": 135,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 27,
+                  "endLine": 136,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 27,
+                  "endLine": 137,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 27,
+                  "endLine": 138,
+                  "endColumn": 58
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 34,
+                  "endLine": 139,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 41,
+                  "endLine": 140,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 35,
+                  "endLine": 141,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 30,
+                  "endLine": 142,
+                  "endColumn": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 143,
+                  "startColumn": 45,
+                  "endLine": 143,
+                  "endColumn": 58
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 38,
+                  "endLine": 147,
+                  "endColumn": 69
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 31,
+                  "endLine": 149,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 41,
+                  "endLine": 150,
+                  "endColumn": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 151,
+                  "startColumn": 41,
+                  "endLine": 151,
+                  "endColumn": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1943",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"null\" with actual charset."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DefaultEncodingUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 47,
+                  "endLine": 152,
+                  "endColumn": 78
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

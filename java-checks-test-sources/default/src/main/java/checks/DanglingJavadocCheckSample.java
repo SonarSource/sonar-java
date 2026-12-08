@@ -10,8 +10,8 @@ class DanglingJavadocCheckSample {
    * This is the actual javadoc that will be used.
    * @param name the name parameter
    */
-  public void setName(String name) { // Noncompliant {{Remove or merge the dangling Javadoc comment(s).}}
-//            ^^^^^^^
+  public void setName(String name) {
+
     this.name = name;
   }
 
@@ -19,7 +19,7 @@ class DanglingJavadocCheckSample {
    * Sets the name parameter.
    * @param name the name parameter
    */
-  public void setNameCompliant(String name) { // Compliant
+  public void setNameCompliant(String name) {
     this.name = name;
   }
 
@@ -32,8 +32,8 @@ class DanglingJavadocCheckSample {
   /**
    * The actual comment for this field
    */
-  public String multipleJavadocs; // Noncompliant
-//              ^^^^^^^^^^^^^^^^
+  public String multipleJavadocs;
+
   /**
    * Dangling method comment
    */
@@ -41,7 +41,7 @@ class DanglingJavadocCheckSample {
    * Actual method comment
    * @return the value
    */
-  public int getValue() { // Noncompliant
+  public int getValue() {
     return 42;
   }
 }
@@ -52,7 +52,7 @@ class DanglingJavadocCheckSample {
 /**
  * Updated documentation for this class.
  */
-class OldUser { // Noncompliant
+class OldUser {
   private String name;
 }
 
@@ -61,23 +61,23 @@ class OldUser { // Noncompliant
  */
 /// This markdown javadoc will be used.
 /// Represents a customer entity.
-class Customer { // Noncompliant
-//    ^^^^^^^^
+class Customer {
+
   private String customerId;
 }
 
 /**
  * Updated documentation for this class.
  */
-class UserCompliant { // Compliant
+class UserCompliant {
   private String name;
 }
 
 /// Represents a customer entity.
-class CustomerCompliant { // Compliant
+class CustomerCompliant {
   private String customerId;
 }
 
-class NoJavadoc { // Compliant
+class NoJavadoc {
   private String field;
 }

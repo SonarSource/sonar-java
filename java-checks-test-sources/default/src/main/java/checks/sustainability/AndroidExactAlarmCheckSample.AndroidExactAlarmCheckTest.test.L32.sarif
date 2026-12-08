@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use \"setAndAllowWhileIdle\" instead of \"setExactAndAllowWhileIdle\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 18,
+                  "endLine": 28,
+                  "endColumn": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use \"set\" instead of \"setExact\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 18,
+                  "endLine": 11,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use \"set\" instead of \"setExact\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 18,
+                  "endLine": 20,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use alarm windows of 10 minutes or more instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 44,
+                  "endLine": 37,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use alarm windows of 10 minutes or more instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 44,
+                  "endLine": 41,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use alarm windows of 10 minutes or more instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 44,
+                  "endLine": 44,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use alarm windows of 10 minutes or more instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 44,
+                  "endLine": 55,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6891",
+          "level": "warning",
+          "message": {
+            "text": "Use alarm windows of 10 minutes or more instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AndroidExactAlarmCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 44,
+                  "endLine": 63,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

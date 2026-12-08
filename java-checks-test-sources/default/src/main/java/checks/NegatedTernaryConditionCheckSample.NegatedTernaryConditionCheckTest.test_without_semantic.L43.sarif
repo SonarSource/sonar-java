@@ -1,0 +1,1151 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 12,
+                  "endLine": 107,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 12,
+                        "endLine": 107,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 20,
+                        "endLine": 107,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": "y"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 30,
+                        "endLine": 107,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "(x \u003d 1)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 11,
+                  "endLine": 116,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 11,
+                        "endLine": 116,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": " flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 19,
+                        "endLine": 116,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "2"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 23,
+                        "endLine": 116,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 11,
+                  "endLine": 125,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 125,
+                        "startColumn": 11,
+                        "endLine": 125,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": " (verbose \u0026\u0026 flag)"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 125,
+                        "startColumn": 32,
+                        "endLine": 125,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "2"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 125,
+                        "startColumn": 36,
+                        "endLine": 125,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 12,
+                  "endLine": 15,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 12,
+                        "endLine": 15,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "verbose"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 23,
+                        "endLine": 15,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "\"long\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 33,
+                        "endLine": 15,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": "\"short\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 12,
+                  "endLine": 24,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 18,
+                        "endLine": 24,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "\u003d\u003d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 25,
+                        "endLine": 24,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "\"none\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 34,
+                        "endLine": 24,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "\"some\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 12,
+                  "endLine": 33,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 12,
+                        "endLine": 33,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "items.isEmpty()"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 31,
+                        "endLine": 33,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "\"none\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 46,
+                        "endLine": 33,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "items.get(0)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 12,
+                  "endLine": 42,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 42,
+                        "startColumn": 12,
+                        "endLine": 42,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "\"SHIPPED\".equals(state)"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 42,
+                        "startColumn": 39,
+                        "endLine": 42,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "\"Shipped\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 42,
+                        "startColumn": 51,
+                        "endLine": 42,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": "\"Pending\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 12,
+                  "endLine": 47,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 12,
+                        "endLine": 47,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "verbose"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 25,
+                        "endLine": 47,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "\"long\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 35,
+                        "endLine": 47,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": "\"short\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 12,
+                  "endLine": 56,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 12,
+                        "endLine": 56,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "(verbose \u0026\u0026 flag)"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 33,
+                        "endLine": 56,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "\"long\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 43,
+                        "endLine": 56,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": "\"short\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 20,
+                  "endLine": 65,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 20,
+                        "endLine": 65,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": "flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 28,
+                        "endLine": 65,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\"on\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 36,
+                        "endLine": 65,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "\"off\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 27,
+                  "endLine": 71,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 71,
+                        "startColumn": 27,
+                        "endLine": 71,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 71,
+                        "startColumn": 35,
+                        "endLine": 71,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "\"on\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 71,
+                        "startColumn": 43,
+                        "endLine": 71,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": "\"off\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 23,
+                  "endLine": 76,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 76,
+                        "startColumn": 23,
+                        "endLine": 76,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 76,
+                        "startColumn": 31,
+                        "endLine": 76,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "\"on\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 76,
+                        "startColumn": 39,
+                        "endLine": 76,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "\"off\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 12,
+                  "endLine": 81,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 81,
+                        "startColumn": 12,
+                        "endLine": 81,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "verbose"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 83,
+                        "startColumn": 9,
+                        "endLine": 83,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "(count !\u003d 0 ? \"some\" : \"none\")"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 9,
+                        "endLine": 84,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": "\"short\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 10,
+                  "endLine": 84,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 16,
+                        "endLine": 84,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "\u003d\u003d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 23,
+                        "endLine": 84,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "\"none\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 32,
+                        "endLine": 84,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "\"some\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 12,
+                  "endLine": 89,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 12,
+                        "endLine": 89,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 20,
+                        "endLine": 89,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": "y"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 28,
+                        "endLine": 89,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "(x \u003d 1)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9435",
+          "level": "warning",
+          "message": {
+            "text": "Invert this negated condition and swap the two branches of the ternary."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NegatedTernaryConditionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 12,
+                  "endLine": 98,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Invert the condition and swap the branches"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NegatedTernaryConditionCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 12,
+                        "endLine": 98,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "flag"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 20,
+                        "endLine": 98,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "y"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 29,
+                        "endLine": 98,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "(x +\u003d 1)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

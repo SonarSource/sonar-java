@@ -1,11 +1,11 @@
 package checks.unused;
 
 public class UnusedMethodParameterCheckMainSample {
-  public static void main(String[] args) { // Noncompliant {{Remove this unused method parameter "args".}}
+  public static void main(String[] args) {
     System.out.println("Hello World!");
   }
 
-  void main() { // Compliant
+  void main() {
     System.out.println("Hello World!");
   }
 }

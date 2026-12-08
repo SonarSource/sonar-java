@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 26,
+                  "endLine": 10,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 26,
+                        "endLine": 10,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "foo"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 5,
+                        "endLine": 10,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "\"\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 6,
+                  "endLine": 14,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 6,
+                        "endLine": 14,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "foo(\"\",\"\",\"\")"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 5,
+                        "endLine": 12,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "\"\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 28,
+                  "endLine": 50,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 28,
+                        "endLine": 50,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "foooo"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 5,
+                        "endLine": 50,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "\"\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 6,
+                  "endLine": 59,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 6,
+                        "endLine": 59,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "foo()\n    .bar()"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 5,
+                        "endLine": 57,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "\"\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"bar\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 18,
+                  "endLine": 37,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"bar\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 18,
+                        "endLine": 37,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "foooo"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 5,
+                        "endLine": 37,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "\"bar\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"bat\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 47,
+                  "endLine": 68,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"bat\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 47,
+                        "endLine": 68,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "s"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 38,
+                        "endLine": 68,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": "\"bat\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"probably too long to put in context menu\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 18,
+                  "endLine": 44,
+                  "endColumn": 60
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"probably \"... on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 18,
+                        "endLine": 44,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": "foooo"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 5,
+                        "endLine": 44,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "\"probably too long to put in context menu\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1132",
+          "level": "warning",
+          "message": {
+            "text": "Move the \"qux\" string literal on the left side of this string comparison."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringLiteralInsideEqualsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 16,
+                  "endLine": 6,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move \"qux\" on the left side of .equals"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringLiteralInsideEqualsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 6,
+                        "startColumn": 16,
+                        "endLine": 6,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "foo"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 6,
+                        "startColumn": 5,
+                        "endLine": 6,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "\"qux\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

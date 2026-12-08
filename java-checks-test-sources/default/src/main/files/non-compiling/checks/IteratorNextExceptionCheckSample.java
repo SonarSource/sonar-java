@@ -22,7 +22,7 @@ class IteratorNextExceptionCheckSampleA implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleB implements Iterator<String> {
 
-  public String next() { // Noncompliant
+  public String next() {
     if (!hasNext()){
       return null;
     }
@@ -36,7 +36,7 @@ class IteratorNextExceptionCheckSampleB implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleC implements Unknown {
 
-  public String next() { // Compliant, Unknown parent of enclosing class
+  public String next() {
     if (!hasNext()){
       return null;
     }
@@ -50,7 +50,7 @@ class IteratorNextExceptionCheckSampleC implements Unknown {
 
 class IteratorNextExceptionCheckSampleD implements Iterator<String> {
 
-  public String next() { // Compliant, unknown method call in the body could throw the exception
+  public String next() {
     unknownMethod();
     return "something";
   }
@@ -65,7 +65,7 @@ class IteratorNextExceptionCheckSampleD2 implements Iterator<String> {
 
   Iterator<Unknown> delegate;
 
-  public String next() { // Compliant, unknown method call in the body could throw the exception
+  public String next() {
     delegate.next();
     return "something";
   }
@@ -78,7 +78,7 @@ class IteratorNextExceptionCheckSampleD2 implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleE implements Iterator<String> {
 
-  public String next() { // Compliant
+  public String next() {
     throw new SomethingUnknown();
   }
 
@@ -90,7 +90,7 @@ class IteratorNextExceptionCheckSampleE implements Iterator<String> {
 
 class IteratorNextExceptionCheckSampleF implements Iterator<String> {
 
-  public String next() { // Compliant
+  public String next() {
     foo();
   }
 

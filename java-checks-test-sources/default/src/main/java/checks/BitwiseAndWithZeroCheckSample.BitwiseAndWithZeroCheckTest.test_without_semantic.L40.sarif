@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 20,
+                  "endLine": 16,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 16,
+                  "endLine": 17,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 20,
+                  "endLine": 20,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 20,
+                  "endLine": 21,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 20,
+                  "endLine": 22,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 27,
+                  "endLine": 25,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 27,
+                  "endLine": 26,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 20,
+                  "endLine": 29,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 20,
+                  "endLine": 30,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 20,
+                  "endLine": 33,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 11,
+                  "endLine": 36,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 11,
+                  "endLine": 37,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 11,
+                  "endLine": 38,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 20,
+                  "endLine": 41,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 18,
+                  "endLine": 42,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 11,
+                  "endLine": 43,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 16,
+                  "endLine": 46,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9344",
+          "level": "warning",
+          "message": {
+            "text": "Remove this bitwise AND with zero; the result is always zero."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BitwiseAndWithZeroCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 16,
+                  "endLine": 47,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

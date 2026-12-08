@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @Deprecated annotation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 7,
+                  "endLine": 126,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @Deprecated annotation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 15,
+                  "endLine": 22,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 16,
+                  "endLine": 102,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 7,
+                  "endLine": 119,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 11,
+                  "endLine": 140,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 15,
+                  "endLine": 16,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 15,
+                  "endLine": 38,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 14,
+                  "endLine": 45,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 15,
+                  "endLine": 53,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 14,
+                  "endLine": 71,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 29,
+                  "endLine": 88,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1123",
+          "level": "warning",
+          "message": {
+            "text": "Add the missing @deprecated Javadoc tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MissingDeprecatedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 14,
+                  "endLine": 9,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

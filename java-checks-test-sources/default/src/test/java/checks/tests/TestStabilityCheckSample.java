@@ -4,16 +4,16 @@ import org.testng.annotations.Test;
 
 public class TestStabilityCheckSample {
 
-  @Test(successPercentage = 80, invocationCount = 10) // Noncompliant {{Make this test stable and remove this "successPercentage" argument.}}
-//      ^^^^^^^^^^^^^^^^^^^^^^
+  @Test(successPercentage = 80, invocationCount = 10)
+
   public void flakyTest() {
   }
 
-  @Test // Compliant
+  @Test
   public void normalTest() {
   }
 
-  @Test(invocationCount = 10) // Compliant
+  @Test(invocationCount = 10)
   public void normalTestDoubled() {
   }
 

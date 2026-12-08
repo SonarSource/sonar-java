@@ -14,50 +14,50 @@ import javax.xml.ws.WebServiceRef;
 
 @Stateless
 class StatelessWithMutableFields {
-  private int requestCount;           // Noncompliant {{Remove this mutable instance field or replace it with a local variable, a "static final" constant, or an injected resource.}}
-  //          ^^^^^^^^^^^^
-  private String lastClientId;        // Noncompliant
-  private Object cachedResult = null; // Noncompliant
-  public int publicField;             // Noncompliant
-  protected int protectedField;       // Noncompliant
+  private int requestCount;
+
+  private String lastClientId;
+  private Object cachedResult = null;
+  public int publicField;
+  protected int protectedField;
 }
 
 @Stateless
 class StatelessWithSafeFields {
-  private static final int MAX_RETRIES = 3; // Compliant - static final constant
-  private static int sharedCounter;          // Compliant - static field
-  private final String name = "service";     // Compliant - final field
+  private static final int MAX_RETRIES = 3;
+  private static int sharedCounter;
+  private final String name = "service";
 
   @EJB
-  private StatelessWithSafeFields ejbRef;    // Compliant - injected EJB
+  private StatelessWithSafeFields ejbRef;
 
   @Inject
-  private Object cdiBean;                    // Compliant - CDI injection
+  private Object cdiBean;
 
   @PersistenceContext
-  private EntityManager em;                  // Compliant - injected persistence context
+  private EntityManager em;
 
   @PersistenceUnit
-  private EntityManagerFactory emf;          // Compliant - injected persistence unit
+  private EntityManagerFactory emf;
 
   @Resource
-  private javax.sql.DataSource dataSource;   // Compliant - injected resource
+  private javax.sql.DataSource dataSource;
 
   @WebServiceRef
-  private Object wsRef;                      // Compliant - injected web service reference
+  private Object wsRef;
 }
 
 @Stateful
 class StatefulWithMutableFields {
-  private int requestCount; // Compliant - @Stateful beans are designed to hold state
+  private int requestCount;
   private String lastClientId;
 }
 
 @Singleton
 class SingletonWithMutableFields {
-  private int requestCount; // Compliant - not a @Stateless bean
+  private int requestCount;
 }
 
 class PlainClassWithMutableFields {
-  private int requestCount; // Compliant - not an EJB at all
+  private int requestCount;
 }

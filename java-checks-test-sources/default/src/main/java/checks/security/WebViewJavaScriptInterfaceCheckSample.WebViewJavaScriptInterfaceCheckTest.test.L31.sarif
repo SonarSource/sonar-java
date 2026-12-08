@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 5,
+                  "endLine": 35,
+                  "endColumn": 74
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 5,
+                  "endLine": 37,
+                  "endColumn": 75
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 5,
+                  "endLine": 38,
+                  "endColumn": 77
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 5,
+                  "endLine": 40,
+                  "endColumn": 74
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 5,
+                  "endLine": 42,
+                  "endColumn": 79
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 5,
+                  "endLine": 45,
+                  "endColumn": 73
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 5,
+                  "endLine": 47,
+                  "endColumn": 75
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 5,
+                  "endLine": 48,
+                  "endColumn": 74
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 30,
+                  "endLine": 53,
+                  "endColumn": 110
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 5,
+                  "endLine": 55,
+                  "endColumn": 98
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 85
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5,
+                  "endLine": 57,
+                  "endColumn": 86
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 7,
+                  "endLine": 59,
+                  "endColumn": 76
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 7,
+                  "endLine": 62,
+                  "endColumn": 76
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 5,
+                  "endLine": 66,
+                  "endColumn": 80
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 5,
+                  "endLine": 69,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7409",
+          "level": "warning",
+          "message": {
+            "text": "Exposing a Javascript interface can expose sensitive information to attackers. Make sure it is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "WebViewJavaScriptInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 5,
+                  "endLine": 72,
+                  "endColumn": 90
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

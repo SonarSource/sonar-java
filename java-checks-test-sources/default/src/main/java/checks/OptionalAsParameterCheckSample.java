@@ -14,33 +14,33 @@ import org.springframework.web.bind.annotation.RequestParam;
 class OptionalAsParameterCheckSample {
 
   @GetMapping("/{id}")
-  ResponseEntity<Foo> getFoo(@PathVariable Optional<Long> id, @RequestParam(value = "name") Optional<String> name, @RequestParam(value = "bar") Optional<Integer> bar) { // Compliant
+  ResponseEntity<Foo> getFoo(@PathVariable Optional<Long> id, @RequestParam(value = "name") Optional<String> name, @RequestParam(value = "bar") Optional<Integer> bar) {
     return new ResponseEntity<>(new Foo(), HttpStatus.OK);
   }
 
-  void foo(@Nullable OptionalAsParameterCheckSample a) {} // Compliant
+  void foo(@Nullable OptionalAsParameterCheckSample a) {}
 
-  void foo(Optional<OptionalAsParameterCheckSample> a) {} // Noncompliant {{Specify a "OptionalAsParameterCheckSample" parameter instead.}}
-//         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  void bar(Optional o) {} // Noncompliant {{Specify a type instead.}}
-//         ^^^^^^^^
+  void foo(Optional<OptionalAsParameterCheckSample> a) {}
 
-  void foo(com.google.common.base.Optional<OptionalAsParameterCheckSample> a) {} // Noncompliant {{Specify a "OptionalAsParameterCheckSample" parameter instead.}}
-//         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  void bar(com.google.common.base.Optional o) {} // Noncompliant {{Specify a type instead.}}
-//         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  void bar(Optional o) {}
 
-  void foo(OptionalInt i) {} // Noncompliant {{Specify a "int" parameter instead.}}
-//         ^^^^^^^^^^^
-  void foo(OptionalLong l) {} // Noncompliant {{Specify a "long" parameter instead.}}
-//         ^^^^^^^^^^^^
-  void foo(OptionalDouble d) {} // Noncompliant {{Specify a "double" parameter instead.}}
-//         ^^^^^^^^^^^^^^
+
+  void foo(com.google.common.base.Optional<OptionalAsParameterCheckSample> a) {}
+
+  void bar(com.google.common.base.Optional o) {}
+
+
+  void foo(OptionalInt i) {}
+
+  void foo(OptionalLong l) {}
+
+  void foo(OptionalDouble d) {}
+
 }
 
 class Child extends OptionalAsParameterCheckSample {
   @Override
-  void foo(Optional<OptionalAsParameterCheckSample> a) {} // Compliant, as this method is overriding.
+  void foo(Optional<OptionalAsParameterCheckSample> a) {}
 
-  void bar(Optional o) {} // Compliant, as this method is overriding.
+  void bar(Optional o) {}
 }

@@ -3,7 +3,7 @@ package checks;
 class MethodOnlyCallsSuperCheckSample {
   abstract class A extends Unknown {
     // When the parent method is Unknown, we should not report anything
-    private int f4() { // Compliant
+    private int f4() {
       return super.f4();
     }
 
@@ -26,7 +26,7 @@ class MethodOnlyCallsSuperCheckSample {
 
     @Override
     @Override
-    private <T> void f21() { // Compliant
+    private <T> void f21() {
       super.f21();
     }
 
@@ -35,7 +35,7 @@ class MethodOnlyCallsSuperCheckSample {
 
   class C extends A {
     @Override
-    void bar2() { // Compliant (but does not compile... can not reduce visibility [protected -> package])
+    void bar2() {
       super.bar2();
     }
 

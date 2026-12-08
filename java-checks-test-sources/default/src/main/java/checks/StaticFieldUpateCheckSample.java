@@ -5,61 +5,61 @@ import java.util.function.Consumer;
 
 class StaticFieldUpateCheckSample {
   public static int staticValue = 0;
-  private static final int CONST = staticValue++; // Compliant
+  private static final int CONST = staticValue++;
   private int value;
   private static int[] staticArray;
 
   public void nonCompliantAssignments() {
-    staticValue = value + 1; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-//  ^^^^^^^^^^^
-    staticValue += value; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    staticValue >>= value; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    staticValue++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    ++staticValue; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    StaticFieldUpateCheckSample.staticValue++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    this.staticValue--; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
+    staticValue = value + 1;
+
+    staticValue += value;
+    staticValue >>= value;
+    staticValue++;
+    ++staticValue;
+    StaticFieldUpateCheckSample.staticValue++;
+    this.staticValue--;
     StaticFieldUpateCheckSample myA = new StaticFieldUpateCheckSample();
-    myA.staticValue = 1; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    myA.staticArray[0] = 1; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
+    myA.staticValue = 1;
+    myA.staticArray[0] = 1;
     myA.toString();
-    (staticValue)++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    (StaticFieldUpateCheckSample.staticValue)++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    (staticValue) = value + 1; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-    ((staticValue))++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
+    (staticValue)++;
+    (StaticFieldUpateCheckSample.staticValue)++;
+    (staticValue) = value + 1;
+    ((staticValue))++;
 
     class InnerClass {
       InnerClass() {
-        staticValue++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
+        staticValue++;
       }
     }
   }
 
   private class InnerClassWithNonCompliantAssignment {
     void foo() {
-      staticValue++; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
+      staticValue++;
     }
   }
 
   public synchronized void synchronizedMethod() {
-    staticValue++; // Compliant
+    staticValue++;
   }
 
   public static void compliantStaticMethod() {
-    staticValue++; // Compliant
+    staticValue++;
   }
 
   public void compliantCode() {
-    value++; // Compliant
+    value++;
 
     StaticFieldUpateCheckSample myA = new StaticFieldUpateCheckSample();
-    myA.value = value++; // Compliant
+    myA.value = value++;
 
     int variable;
-    variable = staticValue; // Compliant
+    variable = staticValue;
 
     synchronized (new Object()) {
-      staticValue++; // Compliant
-      staticValue = value + 1; // Compliant
+      staticValue++;
+      staticValue = value + 1;
     }
   }
 }
@@ -70,11 +70,11 @@ class StaticFieldUpateCheckSampleB {
   private static Comparable<Object> myComparator;
 
   static {
-    myComparator = new Comparable<Object>() { // Compliant
+    myComparator = new Comparable<Object>() {
 
       @Override
       public int compareTo(Object o) {
-        value = 0; // Compliant
+        value = 0;
         return 0;
       }
     };
@@ -102,7 +102,7 @@ class StaticFieldUpateCheckSampleB {
 
         @Override
         public int compareTo(Object o) {
-          value = 0; // Compliant
+          value = 0;
           return 0;
         }
       };

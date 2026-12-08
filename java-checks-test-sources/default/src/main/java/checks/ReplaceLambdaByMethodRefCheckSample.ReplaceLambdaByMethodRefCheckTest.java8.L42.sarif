@@ -1,0 +1,2759 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck.Nested::new\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 315,
+                  "startColumn": 37,
+                  "endLine": 315,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck.Nested::new\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 315,
+                        "startColumn": 35,
+                        "endLine": 315,
+                        "endColumn": 63
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck.Nested::new"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck.this::notStatic\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 384,
+                  "startColumn": 47,
+                  "endLine": 384,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck.this::notStatic\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 384,
+                        "startColumn": 37,
+                        "endLine": 384,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck.this::notStatic"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck.this::notStatic\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 395,
+                  "startColumn": 47,
+                  "endLine": 395,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck.this::notStatic\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 395,
+                        "startColumn": 37,
+                        "endLine": 395,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck.this::notStatic"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck.this::notStatic\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 408,
+                  "startColumn": 49,
+                  "endLine": 408,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck.this::notStatic\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 408,
+                        "startColumn": 39,
+                        "endLine": 408,
+                        "endColumn": 72
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck.this::notStatic"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck::staticMethod\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 292,
+                  "startColumn": 37,
+                  "endLine": 292,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck::staticMethod\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 292,
+                        "startColumn": 35,
+                        "endLine": 292,
+                        "endColumn": 65
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck::staticMethod"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck::staticMethod\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 41,
+                  "endLine": 296,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck::staticMethod\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 296,
+                        "startColumn": 35,
+                        "endLine": 296,
+                        "endColumn": 63
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck::staticMethod"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027CastCheck::staticMethod\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 400,
+                  "startColumn": 47,
+                  "endLine": 400,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"CastCheck::staticMethod\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 400,
+                        "startColumn": 37,
+                        "endLine": 400,
+                        "endColumn": 73
+                      },
+                      "insertedContent": {
+                        "text": "CastCheck::staticMethod"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Character.class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 259,
+                  "startColumn": 19,
+                  "endLine": 259,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Character.class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 259,
+                        "startColumn": 10,
+                        "endLine": 259,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "Character.class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Character.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 202,
+                  "startColumn": 17,
+                  "endLine": 202,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Character.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 202,
+                        "startColumn": 13,
+                        "endLine": 202,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "Character.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Integer::toString\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 471,
+                  "startColumn": 18,
+                  "endLine": 471,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Integer::toString\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 471,
+                        "startColumn": 11,
+                        "endLine": 471,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "Integer::toString"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027List.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 186,
+                  "startColumn": 17,
+                  "endLine": 186,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 186,
+                        "startColumn": 13,
+                        "endLine": 186,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "List.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027List.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 195,
+                  "startColumn": 17,
+                  "endLine": 195,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 195,
+                        "startColumn": 13,
+                        "endLine": 195,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "List.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027List[].class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 17,
+                  "endLine": 198,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List[].class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 198,
+                        "startColumn": 13,
+                        "endLine": 198,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": "List[].class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Nested.this::takeInt\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 378,
+                  "startColumn": 47,
+                  "endLine": 378,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Nested.this::takeInt\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 378,
+                        "startColumn": 37,
+                        "endLine": 378,
+                        "endColumn": 68
+                      },
+                      "insertedContent": {
+                        "text": "Nested.this::takeInt"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Nested::doSomething\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 425,
+                  "startColumn": 45,
+                  "endLine": 425,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Nested::doSomething\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 425,
+                        "startColumn": 43,
+                        "endLine": 425,
+                        "endColumn": 63
+                      },
+                      "insertedContent": {
+                        "text": "Nested::doSomething"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Nested::doSomething\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 430,
+                  "startColumn": 60,
+                  "endLine": 430,
+                  "endColumn": 62
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Nested::doSomething\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 430,
+                        "startColumn": 58,
+                        "endLine": 430,
+                        "endColumn": 78
+                      },
+                      "insertedContent": {
+                        "text": "Nested::doSomething"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Nested::doSomething\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 434,
+                  "startColumn": 80,
+                  "endLine": 434,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Nested::doSomething\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 434,
+                        "startColumn": 58,
+                        "endLine": 434,
+                        "endColumn": 118
+                      },
+                      "insertedContent": {
+                        "text": "Nested::doSomething"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Nested::new\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 311,
+                  "startColumn": 37,
+                  "endLine": 311,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Nested::new\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 311,
+                        "startColumn": 35,
+                        "endLine": 311,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "Nested::new"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027NestedStatic.NestedInNested::new\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 320,
+                  "startColumn": 37,
+                  "endLine": 320,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"NestedStatic.NestedInNested::new\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 320,
+                        "startColumn": 35,
+                        "endLine": 320,
+                        "endColumn": 74
+                      },
+                      "insertedContent": {
+                        "text": "NestedStatic.NestedInNested::new"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::isNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 36,
+                  "endLine": 118,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::isNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 118,
+                        "startColumn": 29,
+                        "endLine": 118,
+                        "endColumn": 55
+                      },
+                      "insertedContent": {
+                        "text": "Objects::isNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::isNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 36,
+                  "endLine": 119,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::isNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 119,
+                        "startColumn": 29,
+                        "endLine": 119,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "Objects::isNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::isNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 31,
+                  "endLine": 120,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::isNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 120,
+                        "startColumn": 29,
+                        "endLine": 120,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": "Objects::isNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::isNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 345,
+                  "startColumn": 31,
+                  "endLine": 345,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::isNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 345,
+                        "startColumn": 29,
+                        "endLine": 345,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "Objects::isNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::nonNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 32,
+                  "endLine": 115,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::nonNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 115,
+                        "startColumn": 29,
+                        "endLine": 115,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "Objects::nonNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::nonNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 36,
+                  "endLine": 116,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::nonNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 29,
+                        "endLine": 116,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "Objects::nonNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::nonNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 117,
+                  "startColumn": 31,
+                  "endLine": 117,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::nonNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 117,
+                        "startColumn": 29,
+                        "endLine": 117,
+                        "endColumn": 55
+                      },
+                      "insertedContent": {
+                        "text": "Objects::nonNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027Objects::nonNull\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 341,
+                  "startColumn": 36,
+                  "endLine": 341,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"Objects::nonNull\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 341,
+                        "startColumn": 29,
+                        "endLine": 341,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "Objects::nonNull"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String.class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 18,
+                  "endLine": 231,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String.class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 231,
+                        "startColumn": 9,
+                        "endLine": 231,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "String.class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String.class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 13,
+                  "endLine": 266,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String.class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 266,
+                        "startColumn": 9,
+                        "endLine": 268,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "String.class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String.class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 353,
+                  "startColumn": 18,
+                  "endLine": 353,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String.class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 353,
+                        "startColumn": 9,
+                        "endLine": 353,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "String.class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 179,
+                  "startColumn": 16,
+                  "endLine": 179,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 179,
+                        "startColumn": 12,
+                        "endLine": 179,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "String.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 206,
+                  "startColumn": 16,
+                  "endLine": 206,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 206,
+                        "startColumn": 12,
+                        "endLine": 208,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "String.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 349,
+                  "startColumn": 16,
+                  "endLine": 349,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 349,
+                        "startColumn": 12,
+                        "endLine": 349,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "String.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String::toLowerCase\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 326,
+                  "startColumn": 14,
+                  "endLine": 326,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String::toLowerCase\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 326,
+                        "startColumn": 12,
+                        "endLine": 326,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "String::toLowerCase"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String::toLowerCase\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 330,
+                  "startColumn": 14,
+                  "endLine": 330,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String::toLowerCase\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 330,
+                        "startColumn": 12,
+                        "endLine": 333,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "String::toLowerCase"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String::toLowerCase\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 25,
+                  "endLine": 56,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String::toLowerCase\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 23,
+                        "endLine": 56,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "String::toLowerCase"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027String::toLowerCase\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 25,
+                  "endLine": 57,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"String::toLowerCase\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 23,
+                        "endLine": 57,
+                        "endColumn": 55
+                      },
+                      "insertedContent": {
+                        "text": "String::toLowerCase"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027System.out::println\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 37,
+                  "endLine": 27,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"System.out::println\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 35,
+                        "endLine": 27,
+                        "endColumn": 61
+                      },
+                      "insertedContent": {
+                        "text": "System.out::println"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027System.out::println\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 37,
+                  "endLine": 28,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"System.out::println\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 35,
+                        "endLine": 30,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "System.out::println"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027System.out::println\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 336,
+                  "startColumn": 18,
+                  "endLine": 336,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"System.out::println\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 336,
+                        "startColumn": 16,
+                        "endLine": 336,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "System.out::println"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA.class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 235,
+                  "startColumn": 19,
+                  "endLine": 235,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA.class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 235,
+                        "startColumn": 10,
+                        "endLine": 235,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "TestA.class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA.class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 182,
+                  "startColumn": 17,
+                  "endLine": 182,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA.class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 182,
+                        "startColumn": 13,
+                        "endLine": 182,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "TestA.class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA[].class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 244,
+                  "startColumn": 19,
+                  "endLine": 244,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA[].class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 244,
+                        "startColumn": 10,
+                        "endLine": 244,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "TestA[].class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA[].class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 17,
+                  "endLine": 189,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA[].class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 189,
+                        "startColumn": 13,
+                        "endLine": 189,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "TestA[].class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA[][].class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 248,
+                  "startColumn": 19,
+                  "endLine": 248,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA[][].class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 248,
+                        "startColumn": 10,
+                        "endLine": 248,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "TestA[][].class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA[][].class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 357,
+                  "startColumn": 19,
+                  "endLine": 357,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA[][].class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 357,
+                        "startColumn": 10,
+                        "endLine": 357,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": "TestA[][].class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestA[][].class::isInstance\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 192,
+                  "startColumn": 17,
+                  "endLine": 192,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestA[][].class::isInstance\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 192,
+                        "startColumn": 13,
+                        "endLine": 192,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "TestA[][].class::isInstance"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestInteger::bar\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 557,
+                  "startColumn": 34,
+                  "endLine": 557,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestInteger::bar\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 557,
+                        "startColumn": 17,
+                        "endLine": 557,
+                        "endColumn": 55
+                      },
+                      "insertedContent": {
+                        "text": "TestInteger::bar"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestObject::foo\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 517,
+                  "startColumn": 50,
+                  "endLine": 517,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestObject::foo\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 517,
+                        "startColumn": 39,
+                        "endLine": 517,
+                        "endColumn": 69
+                      },
+                      "insertedContent": {
+                        "text": "TestObject::foo"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027TestObject::foo\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 549,
+                  "startColumn": 52,
+                  "endLine": 549,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"TestObject::foo\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 549,
+                        "startColumn": 40,
+                        "endLine": 549,
+                        "endColumn": 72
+                      },
+                      "insertedContent": {
+                        "text": "TestObject::foo"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027\"x1\"::equals\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 362,
+                  "startColumn": 34,
+                  "endLine": 362,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"\"x1\"::equals\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 362,
+                        "startColumn": 31,
+                        "endLine": 362,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "\"x1\"::equals"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027char.class::cast\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 258,
+                  "startColumn": 19,
+                  "endLine": 258,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"char.class::cast\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 258,
+                        "startColumn": 10,
+                        "endLine": 258,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": "char.class::cast"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027n::takeInt\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 305,
+                  "startColumn": 37,
+                  "endLine": 305,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"n::takeInt\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 305,
+                        "startColumn": 35,
+                        "endLine": 305,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "n::takeInt"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027this::notStatic\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 300,
+                  "startColumn": 37,
+                  "endLine": 300,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"this::notStatic\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 300,
+                        "startColumn": 35,
+                        "endLine": 300,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "this::notStatic"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027this::square\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 16,
+                  "endLine": 20,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"this::square\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 14,
+                        "endLine": 20,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "this::square"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1612",
+          "level": "warning",
+          "message": {
+            "text": "Replace this lambda with method reference \u0027this::square\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 16,
+                  "endLine": 22,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"this::square\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ReplaceLambdaByMethodRefCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 14,
+                        "endLine": 24,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "this::square"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

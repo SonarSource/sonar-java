@@ -1,35 +1,35 @@
 package checks;
 
-class TooManyMethodsCheckSample { // Noncompliant {{class "TooManyMethodsCheckSample" has 6 methods, which is greater than the 4 authorized. Split it into smaller classes.}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^
+class TooManyMethodsCheckSample {
+
   TooManyMethodsCheckSample () {}
-//^^^^^^^^^^^^^^^^^^^^^^^^^<
+
   void method1() {}
-//     ^^^^^^^<
+
   public void method2() {}
-//            ^^^^^^^<
+
   void method3() {}
-//     ^^^^^^^<
+
   public void method4() {}
-//            ^^^^^^^<
+
   void method5() {}
-//     ^^^^^^^<
+
 }
 
-record TooManyMethodsRecord() { // Noncompliant {{record "TooManyMethodsRecord" has 6 methods, which is greater than the 4 authorized. Split it into smaller records.}}
-//     ^^^^^^^^^^^^^^^^^^^^
+record TooManyMethodsRecord() {
+
   TooManyMethodsRecord {}
-//^^^^^^^^^^^^^^^^^^^^<
+
   void m1() {}
-//     ^^<
+
   void m2() {}
-//     ^^<
+
   void m3() {}
-//     ^^<
+
   void m4() {}
-//     ^^<
+
   void m5() {}
-//     ^^<
+
 }
 
 class TooManyMethodsCheckSampleA {
@@ -39,7 +39,7 @@ class TooManyMethodsCheckSampleA {
   public void method4() {}
 }
 
-enum TooManyMethodsCheckSampleB { // Noncompliant {{enum "TooManyMethodsCheckSampleB" has 5 methods, which is greater than the 4 authorized. Split it into smaller enums.}}
+enum TooManyMethodsCheckSampleB {
   TooManyMethodsCheckSampleA;
   void method1() {}
   public void method2() {}
@@ -48,7 +48,7 @@ enum TooManyMethodsCheckSampleB { // Noncompliant {{enum "TooManyMethodsCheckSam
   public void method5() {}
 }
 
-interface TooManyMethodsCheckSampleC { // Noncompliant {{interface "TooManyMethodsCheckSampleC" has 5 methods, which is greater than the 4 authorized. Split it into smaller interfaces.}}
+interface TooManyMethodsCheckSampleC {
   void method1();
   void method2();
   void method3();
@@ -57,7 +57,7 @@ interface TooManyMethodsCheckSampleC { // Noncompliant {{interface "TooManyMetho
 }
 
 class TooManyMethodsCheckSampleE {
-  TooManyMethodsCheckSampleC c = new TooManyMethodsCheckSampleC() { // Noncompliant {{Anonymous class "TooManyMethodsCheckSampleC" has 10 methods, which is greater than the 4 authorized. Split it into smaller classes.}}
+  TooManyMethodsCheckSampleC c = new TooManyMethodsCheckSampleC() {
     @Override public void method1() {}
     @Override public void method2() {}
     public void method3() {} // override, but without annotation
@@ -70,7 +70,7 @@ class TooManyMethodsCheckSampleE {
     public void method10() {}
   };
 
-  TooManyMethodsCheckSampleC c2 = new TooManyMethodsCheckSampleC() { // compliant : only overridden methods, some without annotation
+  TooManyMethodsCheckSampleC c2 = new TooManyMethodsCheckSampleC() {
     /* @Override */ public void method1() {}
     /* @Override */ public void method2() {}
     @Override public void method3() {}
@@ -79,7 +79,7 @@ class TooManyMethodsCheckSampleE {
   };
 }
 
-@interface TooManyMethodsCheckSampleD { // Noncompliant {{interface "TooManyMethodsCheckSampleD" has 5 methods, which is greater than the 4 authorized. Split it into smaller interfaces.}}
+@interface TooManyMethodsCheckSampleD {
   String method1();
   public String method2();
   String method3();

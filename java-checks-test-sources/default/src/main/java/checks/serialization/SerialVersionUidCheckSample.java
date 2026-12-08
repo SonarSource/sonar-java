@@ -7,18 +7,18 @@ class SerialVersionUidCheckSampleA implements Cloneable {}
 class SerialVersionUidCheckSampleB implements Serializable {
   private static final long serialVersionUID = 1L;
 }
-class SerialVersionUidCheckSampleC implements Serializable {} // Noncompliant {{Add a "static final long serialVersionUID" field to this class.}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-class SerialVersionUidCheckSampleD extends SerialVersionUidCheckSampleC {} // Noncompliant {{Add a "static final long serialVersionUID" field to this class.}}
+class SerialVersionUidCheckSampleC implements Serializable {}
+
+class SerialVersionUidCheckSampleD extends SerialVersionUidCheckSampleC {}
 class SerialVersionUidCheckSampleE implements Serializable {
-  private final long serialVersionUID = 1L; // Noncompliant {{Make this "serialVersionUID" field "static".}}
+  private final long serialVersionUID = 1L;
 }
 class SerialVersionUidCheckSampleF implements Serializable {
-  private static long serialVersionUID = 1L; // Noncompliant {{Make this "serialVersionUID" field "final".}}
-//                    ^^^^^^^^^^^^^^^^
+  private static long serialVersionUID = 1L;
+
 }
 class SerialVersionUidCheckSampleG implements Serializable {
-  private static int serialVersionUID = 1; // Noncompliant {{Make this "serialVersionUID" field "final long".}}
+  private static int serialVersionUID = 1;
 }
 class SerialVersionUidCheckSampleH implements Serializable {
   void serialVersionUID() {}
@@ -32,11 +32,11 @@ class MyAwtButton extends java.awt.Button {
 }
 
 class SerialVersionUidCheckSampleOuter {
-  class SerialVersionUidCheckSampleInner implements Serializable {} // Noncompliant
+  class SerialVersionUidCheckSampleInner implements Serializable {}
 }
 
 @SuppressWarnings("serial")
-class SerialVersionUidCheckSampleJ implements Serializable {} // Noncompliant
+class SerialVersionUidCheckSampleJ implements Serializable {}
 
 enum SerialVersionUidCheckSampleMyEnum {
   FOO {
@@ -46,14 +46,14 @@ enum SerialVersionUidCheckSampleMyEnum {
   void fun(){}
 }
 
-record RecordWithoutSerializationField(Object unused) implements Serializable { // Compliant
+record RecordWithoutSerializationField(Object unused) implements Serializable {
 }
 
-record RecordWithSerializationField(Object unused) implements Serializable { // Compliant
+record RecordWithSerializationField(Object unused) implements Serializable {
   static final long serialVersionUID = 2L;
 }
 
-record RecordWithSerializationFieldAndAnnotation(Object unused) implements Serializable { // Compliant
+record RecordWithSerializationFieldAndAnnotation(Object unused) implements Serializable {
   @Serial
   static final long serialVersionUID = 2L;
 }

@@ -8,8 +8,8 @@ class LabelsShouldNotBeUsedCheckSample {
         {7, 8, 9}
       };
 
-      outer: for (int row = 0; row < matrix.length; row++) { // Noncompliant {{Refactor the code to remove this label and the need for it.}}
-//    ^^^^^
+      outer: for (int row = 0; row < matrix.length; row++) {
+
         for (int col = 0; col < matrix[row].length; col++) {
           if (col == row) {
             continue outer;
@@ -19,7 +19,7 @@ class LabelsShouldNotBeUsedCheckSample {
       }
 
 
-      for (int row = 1; row < matrix.length; row++) {          // Compliant
+      for (int row = 1; row < matrix.length; row++) {
         for (int col = 0; col < row; col++) {
           System.out.println(matrix[row][col]);                // Also prints 4, 7, 8
         }

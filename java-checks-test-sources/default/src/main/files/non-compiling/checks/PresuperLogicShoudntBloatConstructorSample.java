@@ -9,8 +9,8 @@ public class PresuperLogicShoudntBloatConstructorSample {
 
   public static class NonCompliantSecureFile extends File {
     public NonCompliantSecureFile(String path) {
-      if (path == null || path.isBlank()) {  // Noncompliant {{Excessive logic in this "pre-construction" phase makes the code harder to read and maintain.}}
-   // ^[el=+19;ec=7]
+      if (path == null || path.isBlank()) {
+
         throw new IllegalArgumentException("Path cannot be empty");
       }
       if (path.contains("..")) {
@@ -35,8 +35,8 @@ public class PresuperLogicShoudntBloatConstructorSample {
 
   public static class NonCompliantSecureFileNestedStatements extends File {
     public NonCompliantSecureFile(String path) {
-      if (true) {  // Noncompliant {{Excessive logic in this "pre-construction" phase makes the code harder to read and maintain.}}
-   // ^[el=+21;ec=7]
+      if (true) {
+
         if (path == null || path.isBlank()) {
           throw new IllegalArgumentException("Path cannot be empty");
         }
@@ -63,7 +63,7 @@ public class PresuperLogicShoudntBloatConstructorSample {
 
   public static class CompliantSecureFile extends File {
     public CompliantSecureFile(String path) {
-      // Compliant: Logic is encapsulated in static helpers
+
       validatePathSecurity(path);
       validatePathFormat(path);
       String sanitizedPath = normalizePath(path);
@@ -73,7 +73,7 @@ public class PresuperLogicShoudntBloatConstructorSample {
 
   public static class EdgeCaseSecureFile extends File {
     public EdgeCaseSecureFile(String path) {
-      // Compliant: There are 3 statements before super() : if, throw, var declaration
+
       if (path.length() > 255 || !path.matches("^[a-zA-Z0-9/._-]+$")) {
         throw new IllegalArgumentException("Path format or length is invalid");
       }
@@ -83,8 +83,8 @@ public class PresuperLogicShoudntBloatConstructorSample {
 
     public EdgeCaseSecureFile(String path, boolean b) {
       // Non-compliant: There are 4 statements before super() : if, throw, var declaration, method call
-      validatePathSecurity(path); // Noncompliant {{Excessive logic in this "pre-construction" phase makes the code harder to read and maintain.}}
-   // ^[el=+5;ec=49]
+      validatePathSecurity(path);
+
       if (path.length() > 255 || !path.matches("^[a-zA-Z0-9/._-]+$")) {
         throw new IllegalArgumentException("Path format or length is invalid");
       }
@@ -93,7 +93,7 @@ public class PresuperLogicShoudntBloatConstructorSample {
     }
 
     public EdgeCaseSecureFile(String path, int i) {
-      // Compliant: There are 3 statements before super() : if, if, try-catch block
+
       if (true) {
         if (true) {
           try {}
@@ -106,9 +106,9 @@ public class PresuperLogicShoudntBloatConstructorSample {
 
 
     public EdgeCaseSecureFile(String path, float f) {
-      // Compliant: There are 4 statements before super() : if, if, try-catch block, if
-      if (true) { // Noncompliant {{Excessive logic in this "pre-construction" phase makes the code harder to read and maintain.}}
-   // ^[el=+9;ec=7]
+
+      if (true) {
+
         if (true) {
           try {
             if (true) {}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5810",
+          "level": "warning",
+          "message": {
+            "text": "Replace the return type by void."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "JUnit5SilentlyIgnoreClassAndMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 3,
+                  "endLine": 8,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with void"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "JUnit5SilentlyIgnoreClassAndMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 3,
+                        "endLine": 8,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "void"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 35,
+                        "endLine": 8,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

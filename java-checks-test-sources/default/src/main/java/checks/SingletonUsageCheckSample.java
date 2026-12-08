@@ -5,15 +5,15 @@ import java.io.Serial;
 // TODO: check code snippet license
 public class SingletonUsageCheckSample {
 
-  public static class EagerInitializedSingleton { // Noncompliant {{A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context.}}
-//                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  public static class EagerInitializedSingleton {
+
 
     private static final EagerInitializedSingleton instance = new EagerInitializedSingleton();
-//                                                 ^^^^^^^^<
+
 
     // private constructor to avoid client applications using the constructor
     private EagerInitializedSingleton(){}
-//          ^^^^^^^^^^^^^^^^^^^^^^^^^<
+
 
     public static EagerInitializedSingleton getInstance() {
       return instance;
@@ -24,20 +24,20 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class StaticBlockSingleton { // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^^
+  public static class StaticBlockSingleton {
+
 
     private static StaticBlockSingleton instance;
-//                                      ^^^^^^^^<
+
 
     private StaticBlockSingleton(){}
-//          ^^^^^^^^^^^^^^^^^^^^<
+
 
     // static block initialization for exception handling
     static {
       try {
         instance = new StaticBlockSingleton();
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
       } catch (Exception e) {
         throw new RuntimeException("Exception occurred in creating singleton instance");
       }
@@ -52,7 +52,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class LazyInitializedSingleton { // Noncompliant
+  public static class LazyInitializedSingleton {
 
     private static LazyInitializedSingleton instance;
 
@@ -71,7 +71,7 @@ public class SingletonUsageCheckSample {
   }
 
 
-  public static class ThreadSafeSingleton { // Noncompliant
+  public static class ThreadSafeSingleton {
 
     private static ThreadSafeSingleton instance;
 
@@ -89,7 +89,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class BillPughSingleton { // Noncompliant
+  public static class BillPughSingleton {
 
     private BillPughSingleton(){}
 
@@ -106,8 +106,8 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public enum EnumSingleton { // Noncompliant {{An Enum-based Singleton implementation was detected. Make sure the use of the Singleton pattern is required and an Enum-based implementation is the right one for the context.}}
-//            ^^^^^^^^^^^^^
+  public enum EnumSingleton {
+
 
     INSTANCE;
 
@@ -120,7 +120,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class SerializedSingleton implements java.io.Serializable { // Noncompliant
+  public static class SerializedSingleton implements java.io.Serializable {
 
     private static final long serialVersionUID = -7604766932017737115L;
 
@@ -141,7 +141,7 @@ public class SingletonUsageCheckSample {
 
   }
 
-  public static class MultipleStaticFieldsOfDifferentTypesDoNotPreventDetection { // Noncompliant
+  public static class MultipleStaticFieldsOfDifferentTypesDoNotPreventDetection {
     public static final MultipleStaticFieldsOfDifferentTypesDoNotPreventDetection ONE = new MultipleStaticFieldsOfDifferentTypesDoNotPreventDetection();
     public static final String MESSAGE = "Hello, World!";
     private int value;
@@ -155,7 +155,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class PublicConstructorWithParameters { // Compliant the constructor is public and takes parameters
+  public static class PublicConstructorWithParameters {
     public static final PublicConstructorWithParameters INSTANCE = new PublicConstructorWithParameters(42);
     private int value;
 
@@ -187,7 +187,7 @@ public class SingletonUsageCheckSample {
     int sides();
   }
 
-  enum Shape implements WithSides { // Compliant because single enum constants are not singletons
+  enum Shape implements WithSides {
     TRIANGLE(3),;
     private int sides;
 
@@ -201,7 +201,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  enum EnumWithPrivateInstanceMethodAndFields { // Compliant there are non-private fields or methods
+  enum EnumWithPrivateInstanceMethodAndFields {
     INSTANCE();
     private int value;
     private EnumWithPrivateInstanceMethodAndFields() {
@@ -213,7 +213,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  static class ClassWithPrivateInstanceMethodAndFields { // Compliant there are non-private fields or methods
+  static class ClassWithPrivateInstanceMethodAndFields {
     public static final ClassWithPrivateInstanceMethodAndFields INSTANCE = new ClassWithPrivateInstanceMethodAndFields();
     private int value;
     private ClassWithPrivateInstanceMethodAndFields() {
@@ -225,7 +225,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class TooManyConstructors { // Compliant
+  public static class TooManyConstructors {
     public static final TooManyConstructors INSTANCE = new TooManyConstructors();
     private int field;
 
@@ -238,7 +238,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class SinglePrivateConstructorWithParameter { // Compliant
+  public static class SinglePrivateConstructorWithParameter {
     public static final SinglePrivateConstructorWithParameter INSTANCE = new SinglePrivateConstructorWithParameter(42);
     private int field;
 
@@ -251,7 +251,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class LackNonPublicFieldOrInstanceMethod { // Compliant
+  public static class LackNonPublicFieldOrInstanceMethod {
     public static final LackNonPublicFieldOrInstanceMethod INSTANCE = new LackNonPublicFieldOrInstanceMethod();
     private int field;
 
@@ -260,7 +260,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class Numbers { // Compliant because there are multiple constant instances of the same type and not a singleton
+  public static class Numbers {
     public static final Numbers ONE = new Numbers();
     public static final Numbers POSITIVE_ONE = new Numbers();
     private int value;
@@ -274,7 +274,7 @@ public class SingletonUsageCheckSample {
     }
   }
 
-  public static class MultipleReassignmentsPossible { // Compliant
+  public static class MultipleReassignmentsPossible {
     private static MultipleReassignmentsPossible INSTANCE = new MultipleReassignmentsPossible();
     private int value;
 

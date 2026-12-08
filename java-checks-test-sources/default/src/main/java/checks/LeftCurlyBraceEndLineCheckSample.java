@@ -11,18 +11,18 @@ class LeftCurlyBraceEndLineCheckSample {
   
   private static final int MY_CONST;
   static
-  { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
-//^
+  {
+
     MY_CONST = 0;
   }
   
   public enum MyEnum {
     A(1)
     // Duplicated issue...
-    { // Noncompliant 2
+    {
     },
     B(2),
-    C(42) {                             // Compliant
+    C(42) {
     };
     
     int value;
@@ -32,72 +32,72 @@ class LeftCurlyBraceEndLineCheckSample {
     }
   }
   
-  public LeftCurlyBraceEndLineCheckSample() {                       // Compliant
+  public LeftCurlyBraceEndLineCheckSample() {
   }
   
   public void bar() throws Exception
-  { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+  {
     class InnerClass
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
   }
   
   void doStuff(boolean test, MyEnum myEnum, List myList) throws IOException
-  { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+  {
     if (test)
       System.out.println();
     
-    if (test) {                         // Compliant
+    if (test) {
     } else
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
     
     switch (myEnum)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
       case A:
         break;
       default:
         break;
     }
     
-    do {                                // Compliant
+    do {
     } while(test);
     
     while (test)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
     
     for (int i = 0; i < 10; i++)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
     
-    for (Object object : myList) {      // Compliant
+    for (Object object : myList) {
     }
     
     synchronized (myList)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
     
     try
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     } catch(Exception e)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
     
     try (FileInputStream fis = new FileInputStream(""))
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     } finally
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
     }
     
     Closeable c = new Closeable()
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
       @Override
       public void close() throws IOException {
       }
     };
     
-    Closeable c2 = new Closeable() {    // Compliant
+    Closeable c2 = new Closeable() {
       @Override
       public void close() throws IOException {
         
@@ -105,21 +105,21 @@ class LeftCurlyBraceEndLineCheckSample {
     };
     
     LABEL:
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
       doSomethingElse();
     }
   }
   
-  public void myMethod(boolean something, boolean something3, boolean something4, boolean param1, boolean param2, boolean param3) {              // Compliant
+  public void myMethod(boolean something, boolean something3, boolean something4, boolean param1, boolean param2, boolean param3) {
     if(something)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
       doSomethingElse();
-    } else {                            // Compliant
+    } else {
       doSomethingElse();
     }
     if( param1 && param2 && param3
       && something3 && something4)
-    { // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+    {
       doSomethingElse();
     }
   }
@@ -127,40 +127,40 @@ class LeftCurlyBraceEndLineCheckSample {
   private void doSomethingElse() {
   }
 
-  {                                     // Compliant
+  {
     System.out.println("static intializer");
   }
 
   public void foo() {
-    {                                   // Compliant
+    {
     }
   }
 }
 
-class LeftCurlyBraceEndLineCheckSampleBar extends LeftCurlyBraceEndLineCheckSample {                 // Compliant
+class LeftCurlyBraceEndLineCheckSampleBar extends LeftCurlyBraceEndLineCheckSample {
 }
 
-class LeftCurlyBraceEndLineCheckSampleReBar extends checks.LeftCurlyBraceEndLineCheckSample {         // Compliant
+class LeftCurlyBraceEndLineCheckSampleReBar extends checks.LeftCurlyBraceEndLineCheckSample {
 }
 
 abstract class Dul implements Closeable
-{ // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+{
 }
 
 class Goo<T>
-{ // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+{
 }
 
 abstract class MyList<E> implements List<E>
-{ // Noncompliant {{Move this left curly brace to the end of previous line of code.}}
+{
 }
 
 @Properties(
-{                                       // Compliant
+{
 })
 class Exceptions {
   int[] numbers = new int[]
-{ 0, 1 };                               // Compliant
+{ 0, 1 };
 }
 
 /**

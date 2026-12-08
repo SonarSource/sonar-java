@@ -11,8 +11,8 @@ public class OneToManyMappingCheckSample {
 
   @Entity
   class Author {
-    @OneToMany // Noncompliant {{Add "mappedBy" or "@JoinColumn" to this "@OneToMany" relationship.}}
-//  ^^^^^^^^^^
+    @OneToMany
+
     private List<Book> books;
   }
 
@@ -22,7 +22,7 @@ public class OneToManyMappingCheckSample {
     private Author author;
   }
 
-  // Compliant: uses mappedBy
+
   @Entity
   class AuthorWithMappedBy {
     @OneToMany(mappedBy = "author")
@@ -36,7 +36,7 @@ public class OneToManyMappingCheckSample {
     private AuthorWithMappedBy author;
   }
 
-  // Compliant: uses @JoinColumn on the @OneToMany field
+
   @Entity
   class AuthorWithJoinColumn {
     @OneToMany
@@ -51,7 +51,7 @@ public class OneToManyMappingCheckSample {
 
   @Entity
   class AuthorUnidirectional {
-    @OneToMany // Noncompliant
+    @OneToMany
     private List<AnotherBook> books;
   }
 
@@ -60,7 +60,7 @@ public class OneToManyMappingCheckSample {
     // No reference back
   }
 
-  // Compliant: uses @JoinTable (explicit join table mapping)
+
   @Entity
   class AuthorWithJoinTable {
     @OneToMany
@@ -78,7 +78,7 @@ public class OneToManyMappingCheckSample {
   class AuthorPropertyAccess {
     private List<BookPropertyAccess> books;
 
-    @OneToMany // Noncompliant
+    @OneToMany
     public List<BookPropertyAccess> getBooks() {
       return books;
     }

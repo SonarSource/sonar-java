@@ -8,30 +8,30 @@ public class CollectorsToListCheckSequencedSample {
 
   void noncompliant() {
     List<String> list = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Noncompliant {{Replace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()' and ensure that the list is unmodified.}}
-//             ^^^^^^^^^^^^^^^^^^^
+      .collect(Collectors.toList());
+
 
     list.getFirst();
   }
 
   void compliant() {
     List<String> addFirst = Stream.of("B", "C", "D")
-      .collect(Collectors.toList()); // Compliant, addFirst needs to be mutable
+      .collect(Collectors.toList());
 
     addFirst.addFirst("A");
 
     List<String> addLast = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, addLast needs to be mutable
+      .collect(Collectors.toList());
 
     addLast.addLast("D");
 
     List<String> removeFirst = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, removeFirst needs to be mutable
+      .collect(Collectors.toList());
 
     removeFirst.removeFirst();
 
     List<String> removeLast = Stream.of("A", "B", "C")
-      .collect(Collectors.toList()); // Compliant, removeLast needs to be mutable
+      .collect(Collectors.toList());
 
     removeLast.removeLast();
   }

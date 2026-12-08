@@ -6,39 +6,39 @@ public class StringConcatToTextBlockCheckSample {
   
   public static void main(String[] args) {
 
-    String s = "<html>\n" + // Noncompliant {{Replace this String concatenation with Text block.}}
-//             ^[el=+6;ec=24]
+    String s = "<html>\n" +
+
                "    <body>\n" +
                "        <tag>\n" +
                "        </tag>\n" +
                "    </body>\n" +
                "</html>";
 
-    String s333 = "<html>\\n" + // Compliant
+    String s333 = "<html>\\n" +
                "    <body>\\n" +
                "        <tag>\\n" +
                "        </tag>\\n" +
                "    </body>\\n" +
                "</html>";
 
-    String s1 = "<html>\n" + // Noncompliant {{Replace this String concatenation with Text block.}}
-//              ^[el=+6;ec=24]
+    String s1 = "<html>\n" +
+
                "    <body>" +
                "        <tag>" +
                "        </tag>" +
                "    </body>\n" +
                "</html>";
 
-    String s2 = "<html>" + // Noncompliant {{Replace this String concatenation with Text block.}}
-//              ^[el=+6;ec=24]
+    String s2 = "<html>" +
+
                "    <body>\n" +  
                "        <tag>" +
                "        </tag>" +
                "    </body>\n" +
                "</html>";
 
-    String s3 = "<html>" + // Noncompliant {{Replace this String concatenation with Text block.}}
-//              ^[el=+7;ec=24]
+    String s3 = "<html>" +
+
                "    <body>\n" +  
                "        <tag>" +
                 123 +
@@ -46,7 +46,7 @@ public class StringConcatToTextBlockCheckSample {
                "    </body>\n" +
                "</html>";
 
-    String s4 = "<html>" + // Compliant, only 2 lines in output
+    String s4 = "<html>" +
                "    <body>\n" +  
                "        <tag>" +
                "        </tag>" +
@@ -56,7 +56,7 @@ public class StringConcatToTextBlockCheckSample {
     int i1 = 100 + 250;
     int i2 = 100;
 
-    String s5 = "<html>\n" + // Compliant, variable inside
+    String s5 = "<html>\n" +
                 "    <body>\n" +
                 "        <tag>\n" +
                 i2 +
@@ -64,7 +64,7 @@ public class StringConcatToTextBlockCheckSample {
                 "    </body>\n" +
                 "</html>";
 
-    String s6 = "<html>\n" + // Compliant, constant inside
+    String s6 = "<html>\n" +
                 "    <body>" +
                 "        <tag>\n" +
                 SOME_INT +
@@ -74,26 +74,26 @@ public class StringConcatToTextBlockCheckSample {
     
     System.out.println(SOME_INT);
 
-    System.out.println("\\n-" + // Compliant, no EOL here
+    System.out.println("\\n-" +
       "\\n-\\n");
 
-    System.out.println("-\n-\n-\n-\n-" + // Compliant, too small lines
+    System.out.println("-\n-\n-\n-\n-" +
       "\n-\n");
 
-    System.out.println("<html>\n" + // Noncompliant
+    System.out.println("<html>\n" +
       "    <body>\n" +
       (
-        "        <tag>\n" + // Compliant, already reported
+        "        <tag>\n" +
           "          xxx\n" +
           "        </tag>\n"
       ) +
       "    </body>\n" +
       "</html>");
 
-    String e = "aaaaaabcdeeeeeeeeeef\n" + "abcdef\n"; // Noncompliant
-    String f = "aaaaaaaaaaaaaaabcdef\nabc" + "def\n"; // Noncompliant
-    String h = "123456\n1234567777777777777777777777\n" + "\n"; // Noncompliant
-    String g = "1234567\n123456777777777777777777777\n" + "\n"; // Noncompliant
+    String e = "aaaaaabcdeeeeeeeeeef\n" + "abcdef\n";
+    String f = "aaaaaaaaaaaaaaabcdef\nabc" + "def\n";
+    String h = "123456\n1234567777777777777777777777\n" + "\n";
+    String g = "1234567\n123456777777777777777777777\n" + "\n";
 
   }
 }

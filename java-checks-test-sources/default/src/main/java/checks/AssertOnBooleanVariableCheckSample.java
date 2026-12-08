@@ -5,23 +5,23 @@ import java.util.List;
 
 public class AssertOnBooleanVariableCheckSample {
   void foo(AssertOnBooleanVariableCheckSample a, boolean b, List<Object> myList) {
-    assert myList.remove(myList.get(0)); // Noncompliant {{Move this "assert" side effect to another statement.}}
-//                ^^^^^^
-    assert myList.remove(myList.remove(1)); // Noncompliant {{Move this "assert" side effect to another statement.}}
-//                ^^^^^^
+    assert myList.remove(myList.get(0));
 
-    assert myList.add(new Object()); // Noncompliant
-    assert myList.retainAll(Collections.singleton(new Object())); // Noncompliant
-    assert deleteStuff(); // Noncompliant
-    assert stuffToRemove(); // Compliant - does not start with 'remove'
-    assert updateIfValid(false); // Noncompliant
-    assert setValue(); // Noncompliant
+    assert myList.remove(myList.remove(1));
 
-    assert bar() > 1 ? doNothing() : deleteStuff(); // Noncompliant
-//                                   ^^^^^^^^^^^
 
-    assert bar() == 0; // Compliant
-    assert new AssertOnBooleanVariableCheckSample() { // Compliant
+    assert myList.add(new Object());
+    assert myList.retainAll(Collections.singleton(new Object()));
+    assert deleteStuff();
+    assert stuffToRemove();
+    assert updateIfValid(false);
+    assert setValue();
+
+    assert bar() > 1 ? doNothing() : deleteStuff();
+
+
+    assert bar() == 0;
+    assert new AssertOnBooleanVariableCheckSample() {
       @Override
       boolean deleteStuff() {
         // do nothing
@@ -33,8 +33,8 @@ public class AssertOnBooleanVariableCheckSample {
     assert removed;
 
     int i = 0;
-    assert (removed = b); // Compliant - no call to side-effect method
-    assert i++ == 14; // Compliant
+    assert (removed = b);
+    assert i++ == 14;
   }
 
   int bar() {

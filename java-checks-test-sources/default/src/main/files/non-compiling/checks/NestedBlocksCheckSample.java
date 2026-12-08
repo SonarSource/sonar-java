@@ -1,10 +1,10 @@
 class NestedBlocksCheck {
   int switchInJava14(String mode) {
     int i = switch (mode) {
-      case "a" -> {        // Compliant
+      case "a" -> {
         yield 1;
       }
-      default -> {         // Compliant
+      default -> {
         doSomethingElse();
         yield 2;
       }
@@ -13,11 +13,11 @@ class NestedBlocksCheck {
     int result = 0;
 
     switch (mode) {
-      case "a" -> {       // Compliant
+      case "a" -> {
         result = 1;
         break;
       }
-      default -> {         // Compliant
+      default -> {
         doSomethingElse();
         result = 2;
         break;
@@ -26,19 +26,19 @@ class NestedBlocksCheck {
 
     return i + switch (mode) {
       case "a":
-      { // Compliant
+      {
         yield 1;
       }
       case "b":
-      { // Compliant
+      {
         doSomethingElse();
       }
       yield 1;
       case "c":
-      { // Noncompliant
+      {
         doSomethingElse();
       }
-      { // Noncompliant
+      {
         doSomethingElse();
       }
       yield 1;

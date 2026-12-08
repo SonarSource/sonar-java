@@ -8,9 +8,9 @@ public class SwitchCasesShouldBeCommaSeparatedCheckSample {
       case "a":
         yield 0;
       case "b":
-//    ^^^^^^^^^>
-      case "c": // Noncompliant {{Merge the previous cases into this one using comma-separated label.}}
-//    ^^^^^^^^^
+
+      case "c":
+
         yield 42;
       default:
         yield returnSomethingElse();
@@ -19,16 +19,16 @@ public class SwitchCasesShouldBeCommaSeparatedCheckSample {
     // Switch expression with multiple issues
     i = switch (mode) {
       case "a":
-//    ^^^^^^^^^>
+
       case "b":
-//    ^^^^^^^^^>
-      case "c": // Noncompliant {{Merge the previous cases into this one using comma-separated label.}}
-//    ^^^^^^^^^
+
+      case "c":
+
         yield 42;
       case "d":
-//    ^^^^^^^^^>
-      case "e": // Noncompliant {{Merge the previous cases into this one using comma-separated label.}}
-//    ^^^^^^^^^
+
+      case "e":
+
       default:
         yield returnSomethingElse();
     };

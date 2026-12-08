@@ -33,78 +33,78 @@ public class DateTimeConversionsCheckSample {
   private ZoneOffset zoneOffset;
 
   void instant() {
-    Instant.from(date); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^
-    Instant.from(time); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^
-    Instant.from(dateTime); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^^^^^
-    Instant.from(DayOfWeek.MONDAY); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^^^^^^^^^^^^^
-    Instant.from(Month.JANUARY); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^^^^^^^^^^
-    Instant.from(monthDay); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^^^^^
-    Instant.from(year); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^
-    Instant.from(yearMonth); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^^^^^^
-    Instant.from((TemporalAccessor) date); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type to an instant.}}
-//               ^^^^^^^^^^^^^^^^^^^^^^^
+    Instant.from(date);
 
-    Instant.from(zonedDateTime); // Compliant
-    Instant.from(temporalAccessor); // Compliant
-    Instant.from(offsetDateTime); // Compliant
-    Instant.from(zonedDateTime); // Compliant
-    Instant.from(date.atStartOfDay(ZoneId.systemDefault())); // Compliant
-    date.atStartOfDay(zoneId).toInstant(); // Compliant
-    date.atStartOfDay().toInstant(ZoneOffset.UTC); // Compliant
+    Instant.from(time);
+
+    Instant.from(dateTime);
+
+    Instant.from(DayOfWeek.MONDAY);
+
+    Instant.from(Month.JANUARY);
+
+    Instant.from(monthDay);
+
+    Instant.from(year);
+
+    Instant.from(yearMonth);
+
+    Instant.from((TemporalAccessor) date);
+
+
+    Instant.from(zonedDateTime);
+    Instant.from(temporalAccessor);
+    Instant.from(offsetDateTime);
+    Instant.from(zonedDateTime);
+    Instant.from(date.atStartOfDay(ZoneId.systemDefault()));
+    date.atStartOfDay(zoneId).toInstant();
+    date.atStartOfDay().toInstant(ZoneOffset.UTC);
   }
 
   void localDateTimeTypes() {
-    LocalDate.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                 ^^^^^^^
-    LocalTime.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                 ^^^^^^^
-    LocalDateTime.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                     ^^^^^^^
-    DayOfWeek.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                 ^^^^^^^
-    Month.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//             ^^^^^^^
-    MonthDay.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                ^^^^^^^
-    Year.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//            ^^^^^^^
-    YearMonth.from(instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                 ^^^^^^^
-    LocalDate.from((TemporalAccessor) instant); // Noncompliant {{Provide explicit timezone information when converting from an instant to a local date/time type.}}
-//                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    LocalDate.from(instant);
 
-    LocalDateTime.from(ZonedDateTime.now()); // Compliant
-    LocalDate.from(instant.atZone(zoneId)); // Compliant
-    LocalTime.from(instant.atZone(zoneId)); // Compliant
-    LocalDateTime.ofInstant(instant, zoneId); // Compliant
-    LocalDateTime.from(instant.atOffset(zoneOffset)); // Compliant
-    Year.from(instant.atZone(zoneId)); // Compliant
+    LocalTime.from(instant);
+
+    LocalDateTime.from(instant);
+
+    DayOfWeek.from(instant);
+
+    Month.from(instant);
+
+    MonthDay.from(instant);
+
+    Year.from(instant);
+
+    YearMonth.from(instant);
+
+    LocalDate.from((TemporalAccessor) instant);
+
+
+    LocalDateTime.from(ZonedDateTime.now());
+    LocalDate.from(instant.atZone(zoneId));
+    LocalTime.from(instant.atZone(zoneId));
+    LocalDateTime.ofInstant(instant, zoneId);
+    LocalDateTime.from(instant.atOffset(zoneOffset));
+    Year.from(instant.atZone(zoneId));
   }
 
   void zoneAwareDateTimeTypes() {
-    ZonedDateTime.from(instant); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type or an instant to a timezone aware type.}}
-//                     ^^^^^^^
-    ZonedDateTime.from(dateTime); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type or an instant to a timezone aware type.}}
-//                     ^^^^^^^^
-    OffsetDateTime.from(instant); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type or an instant to a timezone aware type.}}
-//                      ^^^^^^^
-    OffsetTime.from(instant); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type or an instant to a timezone aware type.}}
-//                  ^^^^^^^
-    ZonedDateTime.from(((TemporalAccessor) instant)); // Noncompliant {{Provide explicit timezone information when converting from a local date/time type or an instant to a timezone aware type.}}
-//                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ZonedDateTime.from(instant);
 
-    ZonedDateTime.ofInstant(instant, zoneId); // Compliant
-    ZonedDateTime.from(dateTime.atZone(zoneId)); // Compliant
-    OffsetDateTime.from(instant.atOffset(ZoneOffset.UTC)); // Compliant
-    OffsetTime.from(instant.atOffset(ZoneOffset.UTC)); // Compliant
+    ZonedDateTime.from(dateTime);
+
+    OffsetDateTime.from(instant);
+
+    OffsetTime.from(instant);
+
+    ZonedDateTime.from(((TemporalAccessor) instant));
+
+
+    ZonedDateTime.ofInstant(instant, zoneId);
+    ZonedDateTime.from(dateTime.atZone(zoneId));
+    OffsetDateTime.from(instant.atOffset(ZoneOffset.UTC));
+    OffsetTime.from(instant.atOffset(ZoneOffset.UTC));
   }
 
 }

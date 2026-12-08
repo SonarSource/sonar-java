@@ -5,11 +5,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class SpringBootSanityTest {
-  // Compliant, first time we encounter a spring sanity test
+
   @Test
   void contextLoads() {}
 
-  // Noncompliant@+2
+
   @Test
   void unnecessarySecondEmptyMethod() {
   }
@@ -17,7 +17,7 @@ class SpringBootSanityTest {
 
 @SpringBootTest
 class OtherSpringBootTest {
-  // Noncompliant@+2
+
   @Test
   void unnecessaryThirdEmptyMethod() {
   }

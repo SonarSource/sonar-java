@@ -10,92 +10,92 @@ import org.testng.annotations.DataProvider;
 class TestNGDataProviderReturnTypeCheckSample {
 
   @DataProvider
-  public Object[][] validTwoDimensionalArray() { // Compliant
+  public Object[][] validTwoDimensionalArray() {
     return new Object[][] {{"a", 1}, {"b", 2}};
   }
 
   @DataProvider
-  public Iterator<Object[]> validIterator() { // Compliant
+  public Iterator<Object[]> validIterator() {
     return Arrays.asList(new Object[] {"a"}, new Object[] {"b"}).iterator();
   }
 
   @DataProvider
-  public Object[] validOneDimensionalArray() { // Compliant
+  public Object[] validOneDimensionalArray() {
     return new Object[] {new Object[] {"a"}, new Object[] {"b"}};
   }
 
   @DataProvider
-  public List<String> returnsList() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^^^^^^^^^
+  public List<String> returnsList() {
+
     return Arrays.asList("a", "b");
   }
 
   @DataProvider
-  public Stream<String> returnsStream() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^^^^^^^^^^^
+  public Stream<String> returnsStream() {
+
     return Stream.of("a", "b");
   }
 
   @DataProvider
-  public String[] returnsStringArray() { // Compliant - String[] is assignable to Object[] at runtime
+  public String[] returnsStringArray() {
     return new String[] {"a", "b"};
   }
 
   @DataProvider
-  public int[][] returnsIntArray2D() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^^^^
+  public int[][] returnsIntArray2D() {
+
     return new int[][] {{1, 2}, {3, 4}};
   }
 
   @DataProvider
-  public String[][] returnsStringArray2D() { // Compliant - String[][] is assignable to Object[][] at runtime
+  public String[][] returnsStringArray2D() {
     return new String[][] {{"a"}, {"b"}};
   }
 
   @DataProvider
-  public Iterator<String> returnsIteratorOfString() { // Compliant - Iterator<String> works at runtime via TestNG
+  public Iterator<String> returnsIteratorOfString() {
     return Arrays.asList("a", "b").iterator();
   }
 
   @DataProvider
-  public Iterator<Object> returnsIteratorOfObject() { // Compliant - TestNG converts via OneToTwoDimIterator
+  public Iterator<Object> returnsIteratorOfObject() {
     return Arrays.<Object>asList("a", "b").iterator();
   }
 
   @DataProvider
-  public Object returnsObject() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^^^
+  public Object returnsObject() {
+
     return new Object();
   }
 
   @DataProvider
-  public void returnsVoid() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^
+  public void returnsVoid() {
+
   }
 
   @DataProvider
-  public Collection<Object[]> returnsCollection() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^^^^^^^^^^^^^^^^^
+  public Collection<Object[]> returnsCollection() {
+
     return Arrays.<Object[]>asList(new Object[] {"a"});
   }
 
   @DataProvider
-  public List<Object[]> returnsListOfObjectArray() { // Noncompliant {{Change this return type to "Object[][]", "Iterator<Object[]>", "Iterator<Object>", or "Object[]".}}
-//       ^^^^^^^^^^^^^^
+  public List<Object[]> returnsListOfObjectArray() {
+
     return Arrays.<Object[]>asList(new Object[] {"a"});
   }
 
-  public List<String> notAnnotated() { // Compliant - no @DataProvider
+  public List<String> notAnnotated() {
     return Arrays.asList("a", "b");
   }
 
-  public String[] notAnnotatedArray() { // Compliant - no @DataProvider
+  public String[] notAnnotatedArray() {
     return new String[] {"a", "b"};
   }
 
   @DataProvider
   @SuppressWarnings("rawtypes")
-  public Iterator returnsRawIterator() { // Compliant - raw Iterator works at runtime
+  public Iterator returnsRawIterator() {
     return Arrays.asList(new Object[] {"a"}, new Object[] {"b"}).iterator();
   }
 }

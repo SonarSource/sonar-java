@@ -17,21 +17,21 @@ class LambdaA {
     run.run();
     IntStream.range(1, 5)
         .map((x) -> x * x)
-        .map(x -> square(x)) // Noncompliant {{Replace this lambda with method reference 'this::square'.}}
-//             ^^
-        .map(x -> { // Noncompliant
+        .map(x -> square(x))
+
+        .map(x -> {
           return square(x);
         })
-        .map(this::square) //Compliant
+        .map(this::square)
         .forEach(System.out::println);
-    IntStream.range(1, 5).forEach(x -> System.out.println(x)); // Noncompliant
-    IntStream.range(1, 5).forEach(x -> { // Noncompliant
+    IntStream.range(1, 5).forEach(x -> System.out.println(x));
+    IntStream.range(1, 5).forEach(x -> {
           System.out.println(x);
         });
-    IntStream.range(1, 5).forEach(x -> {return;}); // Compliant
+    IntStream.range(1, 5).forEach(x -> {return;});
 
-    Arrays.asList("bar").stream().filter(string -> string.startsWith("b")); // Compliant
-    Arrays.asList(new LambdaA()).stream().filter(a -> a.coolerThan(0, a)); // Compliant
+    Arrays.asList("bar").stream().filter(string -> string.startsWith("b"));
+    Arrays.asList(new LambdaA()).stream().filter(a -> a.coolerThan(0, a));
 
     biConsumer((x, y) -> { ; });
     biConsumer((x, y) -> { ;; });
@@ -40,8 +40,8 @@ class LambdaA {
   void generics() {
     Stream.of(Integer.valueOf(42)).forEach(x -> new java.util.ArrayList<String>(x)); // false-negative, generics are not supported
     Stream.of(Integer.valueOf(42)).forEach(x -> new java.util.ArrayList<>(x)); // false-negative, generics are not supported
-    Stream.of(Integer.valueOf(42)).forEach(java.util.ArrayList<String>::new); // Compliant
-    Stream.of(Integer.valueOf(42)).forEach(java.util.ArrayList::new); // Compliant
+    Stream.of(Integer.valueOf(42)).forEach(java.util.ArrayList<String>::new);
+    Stream.of(Integer.valueOf(42)).forEach(java.util.ArrayList::new);
   }
 
   void biConsumer(BiConsumer consumer) {
@@ -53,14 +53,14 @@ class LambdaA {
   void foo(List<String> list, String a) {
     list.stream().map(String::toLowerCase).close();
 
-    list.stream().map(s -> s.toLowerCase()).close(); // Noncompliant
-    list.stream().map(s -> { return s.toLowerCase(); }).close(); // Noncompliant
+    list.stream().map(s -> s.toLowerCase()).close();
+    list.stream().map(s -> { return s.toLowerCase(); }).close();
 
-    list.stream().map(s -> new String()).close(); // Compliant
-    list.stream().map(s -> a.toLowerCase()).close(); // Compliant
-    list.stream().map(s -> s.toLowerCase().toUpperCase()).close(); // Compliant
-    list.stream().forEach(s -> fun()); // Compliant
-    list.stream().reduce((x, y) -> x.toLowerCase()); // Compliant
+    list.stream().map(s -> new String()).close();
+    list.stream().map(s -> a.toLowerCase()).close();
+    list.stream().map(s -> s.toLowerCase().toUpperCase()).close();
+    list.stream().forEach(s -> fun());
+    list.stream().reduce((x, y) -> x.toLowerCase());
   }
 
   int square(int x) {
@@ -112,23 +112,23 @@ class LambdaA {
   }
 
   void nullChecks(List<String> strings, String s2) {
-    strings.stream().filter(s1 -> s1 != null); // Noncompliant {{Replace this lambda with method reference 'Objects::nonNull'.}}
-    strings.stream().filter(string -> string != null); // Noncompliant {{Replace this lambda with method reference 'Objects::nonNull'.}}
-    strings.stream().filter(s -> { return s != null; }); // Noncompliant {{Replace this lambda with method reference 'Objects::nonNull'.}}
-    strings.stream().filter(string -> (string) == null); // Noncompliant {{Replace this lambda with method reference 'Objects::isNull'.}}
-    strings.stream().filter(string -> null == string); // Noncompliant {{Replace this lambda with method reference 'Objects::isNull'.}}
-    strings.stream().filter(s -> (((s == null)))); // Noncompliant {{Replace this lambda with method reference 'Objects::isNull'.}}
+    strings.stream().filter(s1 -> s1 != null);
+    strings.stream().filter(string -> string != null);
+    strings.stream().filter(s -> { return s != null; });
+    strings.stream().filter(string -> (string) == null);
+    strings.stream().filter(string -> null == string);
+    strings.stream().filter(s -> (((s == null))));
 
-    strings.stream().filter(Objects::nonNull); // Compliant
-    strings.stream().filter(Objects::isNull); // Compliant
+    strings.stream().filter(Objects::nonNull);
+    strings.stream().filter(Objects::isNull);
 
-    strings.stream().filter(s -> s != null); // Compliant, shorter
-    strings.stream().filter(s -> s == null); // Compliant, shorter
+    strings.stream().filter(s -> s != null);
+    strings.stream().filter(s -> s == null);
 
-    strings.stream().filter(s -> (((s == s2)))); // Compliant
-    strings.stream().filter(s -> (((s2 == s)))); // Compliant
-    strings.stream().filter(s -> (((s2 == null)))); // Compliant
-    strings.stream().filter(s -> (((null == null)))); // Compliant
+    strings.stream().filter(s -> (((s == s2))));
+    strings.stream().filter(s -> (((s2 == s))));
+    strings.stream().filter(s -> (((s2 == null))));
+    strings.stream().filter(s -> (((null == null))));
   }
 
   void append(StringBuilder sb, List<Object> list) {
@@ -143,7 +143,7 @@ class LambdaD {
   void bar(java.util.function.Supplier<String> supplier) { /* ... */ }
 
   void test(Object param) {
-    bar(() -> new LambdaD(param).foo()); // Compliant - this is not equivalent to the next line
+    bar(() -> new LambdaD(param).foo());
     bar(new LambdaD(param)::foo);
   }
 }
@@ -176,193 +176,193 @@ class CastCheck {
   void barbar9(java.util.function.Predicate<Object> f) { /* ... */ }
 
   void testInstanceOf(Object param) {
-    barbar((o) -> o instanceof String); // Noncompliant {{Replace this lambda with method reference 'String.class::isInstance'.}}
-    barbar(String.class::isInstance); // Compliant
+    barbar((o) -> o instanceof String);
+    barbar(String.class::isInstance);
 
-    barbar4((o) -> o instanceof TestA); // Noncompliant {{Replace this lambda with method reference 'TestA.class::isInstance'.}}
-    barbar4(TestA.class::isInstance); //Compliant
+    barbar4((o) -> o instanceof TestA);
+    barbar4(TestA.class::isInstance);
 
-    barbar3(List.class::isInstance); //Compliant
-    barbar3((o) -> o instanceof List); // Noncompliant {{Replace this lambda with method reference 'List.class::isInstance'.}}
+    barbar3(List.class::isInstance);
+    barbar3((o) -> o instanceof List);
 
-    barbar5(TestA[].class::isInstance); //Compliant
-    barbar5((o) -> o instanceof TestA[]); // Noncompliant {{Replace this lambda with method reference 'TestA[].class::isInstance'.}}
+    barbar5(TestA[].class::isInstance);
+    barbar5((o) -> o instanceof TestA[]);
 
-    barbar6(TestA[][].class::isInstance); //Compliant
-    barbar6((o) -> o instanceof TestA[][]); // Noncompliant {{Replace this lambda with method reference 'TestA[][].class::isInstance'.}}
+    barbar6(TestA[][].class::isInstance);
+    barbar6((o) -> o instanceof TestA[][]);
 
-    barbar7(List.class::isInstance); //Compliant
-    barbar7((o) -> o instanceof List ); // Noncompliant {{Replace this lambda with method reference 'List.class::isInstance'.}}
+    barbar7(List.class::isInstance);
+    barbar7((o) -> o instanceof List );
 
-    barbar8(List[].class::isInstance); //Compliant
-    barbar8((o) -> o instanceof List[] ); // Noncompliant {{Replace this lambda with method reference 'List[].class::isInstance'.}}
+    barbar8(List[].class::isInstance);
+    barbar8((o) -> o instanceof List[] );
 
-    barbar9(char.class::isInstance); //Compliant
-    barbar9(Character.class::isInstance); //Compliant
-    barbar9((o) -> o instanceof Character); // Noncompliant {{Replace this lambda with method reference 'Character.class::isInstance'.}}
+    barbar9(char.class::isInstance);
+    barbar9(Character.class::isInstance);
+    barbar9((o) -> o instanceof Character);
   }
 
   void testInstanceOf2(Object param) {
-    barbar((o) -> { // Noncompliant {{Replace this lambda with method reference 'String.class::isInstance'.}}
+    barbar((o) -> {
       return o instanceof String;
     });
   }
 
   void testInstanceOf3(Object param) {
-    barbar2((a, b) -> { // Compliant
+    barbar2((a, b) -> {
       return a instanceof String;
     });
   }
 
   void testInstanceOf4(Object param) {
-    barbar(o -> { // Compliant
+    barbar(o -> {
       return o instanceof String && true;
     });
   }
 
   void testInstanceOf5(Object param) {
     Object o2 =  new Object();
-    barbar(o -> { // Compliant
+    barbar(o -> {
       return o2 instanceof String;
     });
   }
 
   void testCasts(Object param) {
-    bar((object) -> (String) object); // Noncompliant {{Replace this lambda with method reference 'String.class::cast'.}}
-    bar((o) -> (String) o); // Compliant, shorter
-    bar(String.class::cast); // Compliant
+    bar((object) -> (String) object);
+    bar((o) -> (String) o);
+    bar(String.class::cast);
 
-    bar4((object) -> (TestA) object); // Noncompliant {{Replace this lambda with method reference 'TestA.class::cast'.}}
-    bar4((o) -> (TestA) o); // Compliant, shorter
+    bar4((object) -> (TestA) object);
+    bar4((o) -> (TestA) o);
     bar4(TestA.class::cast);
 
-    bar3(List.class::cast); //Compliant
-    bar3((o) -> (List<String>) o); // Compliant, there is no 'List<String>.class::cast'
+    bar3(List.class::cast);
+    bar3((o) -> (List<String>) o);
 
-    bar5(TestA[].class::cast); //Compliant
-    bar5((o) -> (TestA[]) o); // Compliant, shorter
-    bar5((object) -> (TestA[]) object); // Noncompliant {{Replace this lambda with method reference 'TestA[].class::cast'.}}
+    bar5(TestA[].class::cast);
+    bar5((o) -> (TestA[]) o);
+    bar5((object) -> (TestA[]) object);
 
-    bar6(TestA[][].class::cast); //Compliant
-    bar6((o) -> (TestA[][]) o); // Compliant, shorter
-    bar6((object) -> (TestA[][]) object); // Noncompliant {{Replace this lambda with method reference 'TestA[][].class::cast'.}}
+    bar6(TestA[][].class::cast);
+    bar6((o) -> (TestA[][]) o);
+    bar6((object) -> (TestA[][]) object);
 
-    bar7(List.class::cast); //Compliant
-    bar7((o) -> (List<TestA[][]>) o); // Compliant, there is no 'List<TestA[][]>.class::cast'
+    bar7(List.class::cast);
+    bar7((o) -> (List<TestA[][]>) o);
 
-    bar8(List[].class::cast); //Compliant
-    bar8((o) -> (List<TestA[][]>[]) o); // Compliant, there is no 'List<TestA[][]>[].class::cast'
+    bar8(List[].class::cast);
+    bar8((o) -> (List<TestA[][]>[]) o);
 
-    bar9(char.class::cast); //Compliant
-    bar9(Character.class::cast); //Compliant
-    bar9((object) -> (char) object); // Noncompliant {{Replace this lambda with method reference 'char.class::cast'.}}
-    bar9((object) -> (Character) object); // Noncompliant {{Replace this lambda with method reference 'Character.class::cast'.}}
+    bar9(char.class::cast);
+    bar9(Character.class::cast);
+    bar9((object) -> (char) object);
+    bar9((object) -> (Character) object);
 
-    "abc".chars().mapToObj(i -> (char) i); // Compliant, char::cast takes an Object as its argument causing i to be implicitly converted to Integer,
+    "abc".chars().mapToObj(i -> (char) i);
     "abc".chars().mapToObj(char.class::cast); // since casting Integer to char is invalid, this change would turn a valid cast into an invalid one
   }
 
   void testCasts2(Object param) {
-    bar((o) -> { // Noncompliant {{Replace this lambda with method reference 'String.class::cast'.}}
+    bar((o) -> {
       return (String)o;
     });
   }
 
   void testCasts3(Object param) {
-    bar2((a, b) -> { // Compliant
+    bar2((a, b) -> {
       return (String)a;
     });
   }
 
   void testCasts4(Object param) {
-    bar(o -> { // Compliant
+    bar(o -> {
       return (String)o.getClass().getCanonicalName();
     });
   }
 
   void testCasts5(Object param) {
     Object o2 =  new Object();
-    bar(o -> { // Compliant
+    bar(o -> {
       return (String)o2;
     });
   }
 
   void quickFixes(List<String> strings) {
-    IntStream.range(1, 5).forEach(x -> staticMethod(x)); // Compliant, shorter
-    IntStream.range(1, 5).forEach(x -> CastCheck.staticMethod(x)); // Noncompliant {{Replace this lambda with method reference 'CastCheck::staticMethod'.}} [[quickfixes=qf1]]
-//                                  ^^
+    IntStream.range(1, 5).forEach(x -> staticMethod(x));
+    IntStream.range(1, 5).forEach(x -> CastCheck.staticMethod(x));
+
     // fix@qf1 {{Replace with "CastCheck::staticMethod"}}
-    // edit@qf1 [[sc=35;ec=65]] {{CastCheck::staticMethod}}
-    IntStream.range(1, 5).forEach(param -> staticMethod(param)); // Noncompliant {{Replace this lambda with method reference 'CastCheck::staticMethod'.}} [[quickfixes=qf2]]
-//                                      ^^
+
+    IntStream.range(1, 5).forEach(param -> staticMethod(param));
+
     // fix@qf2 {{Replace with "CastCheck::staticMethod"}}
-    // edit@qf2 [[sc=35;ec=63]] {{CastCheck::staticMethod}}
-    IntStream.range(1, 5).forEach(x -> notStatic(x)); // Noncompliant {{Replace this lambda with method reference 'this::notStatic'.}} [[quickfixes=qf3]]
-//                                  ^^
+
+    IntStream.range(1, 5).forEach(x -> notStatic(x));
+
     // fix@qf3 {{Replace with "this::notStatic"}}
-    // edit@qf3 [[sc=35;ec=52]] {{this::notStatic}}
+
     Nested n = new Nested(1);
-    IntStream.range(1, 5).forEach(x -> n.takeInt(x)); // Noncompliant {{Replace this lambda with method reference 'n::takeInt'.}} [[quickfixes=qf4]]
-//                                  ^^
+    IntStream.range(1, 5).forEach(x -> n.takeInt(x));
+
     // fix@qf4 {{Replace with "n::takeInt"}}
-    // edit@qf4 [[sc=35;ec=52]] {{n::takeInt}}
+
     IntStream.range(1, 5).forEach(x -> NestedStatic.takeIntStatic(x)); // FN, do not report an issue because NestedStatic is not final
 
-    IntStream.range(1, 5).forEach(x -> new Nested(x)); // Noncompliant {{Replace this lambda with method reference 'Nested::new'.}} [[quickfixes=qf_new_class]]
-//                                  ^^
-    // fix@qf_new_class {{Replace with "Nested::new"}}
-    // edit@qf_new_class [[sc=35;ec=53]] {{Nested::new}}
-    IntStream.range(1, 5).forEach(x -> new CastCheck.Nested(x)); // Noncompliant {{Replace this lambda with method reference 'CastCheck.Nested::new'.}} [[quickfixes=qf_new_class2]]
-//                                  ^^
-    // fix@qf_new_class2 {{Replace with "CastCheck.Nested::new"}}
-    // edit@qf_new_class2 [[sc=35;ec=63]] {{CastCheck.Nested::new}}
+    IntStream.range(1, 5).forEach(x -> new Nested(x));
 
-    IntStream.range(1, 5).forEach(x -> new NestedStatic.NestedInNested(x)); // Noncompliant {{Replace this lambda with method reference 'NestedStatic.NestedInNested::new'.}} [[quickfixes=qf_new_class3]]
-//                                  ^^
+    // fix@qf_new_class {{Replace with "Nested::new"}}
+
+    IntStream.range(1, 5).forEach(x -> new CastCheck.Nested(x));
+
+    // fix@qf_new_class2 {{Replace with "CastCheck.Nested::new"}}
+
+
+    IntStream.range(1, 5).forEach(x -> new NestedStatic.NestedInNested(x));
+
     // fix@qf_new_class3 {{Replace with "NestedStatic.NestedInNested::new"}}
-    // edit@qf_new_class3 [[sc=35;ec=74]] {{NestedStatic.NestedInNested::new}}
+
 
     strings.stream()
-      .map(s -> s.toLowerCase()) // Noncompliant {{Replace this lambda with method reference 'String::toLowerCase'.}} [[quickfixes=qf5]]
-//           ^^
+      .map(s -> s.toLowerCase())
+
       // fix@qf5 {{Replace with "String::toLowerCase"}}
-      // edit@qf5 [[sc=12;ec=32]] {{String::toLowerCase}}
-      .map(s -> { // Noncompliant [[quickfixes=qf6]]
-//           ^^
+
+      .map(s -> {
+
         return s.toLowerCase();
       })
       // fix@qf6 {{Replace with "String::toLowerCase"}}
-      // edit@qf6 [[sc=12;el=+3;ec=8]] {{String::toLowerCase}}
-      .forEach(x -> System.out.println(x)); // Noncompliant {{Replace this lambda with method reference 'System.out::println'.}} [[quickfixes=qf7]]
-//               ^^
+
+      .forEach(x -> System.out.println(x));
+
     // fix@qf7 {{Replace with "System.out::println"}}
-    // edit@qf7 [[sc=16;ec=42]] {{System.out::println}}
 
-    strings.stream().filter(string -> string != null); // Noncompliant [[quickfixes=qf_null1]]
-//                                 ^^
+
+    strings.stream().filter(string -> string != null);
+
     // fix@qf_null1 {{Replace with "Objects::nonNull"}}
-    // edit@qf_null1 [[sc=29;ec=53]] {{Objects::nonNull}}
-    strings.stream().filter(s -> (s) == null); // Noncompliant [[quickfixes=qf_null2]]
-//                            ^^
-    // fix@qf_null2 {{Replace with "Objects::isNull"}}
-    // edit@qf_null2 [[sc=29;ec=45]] {{Objects::isNull}}
-    barbar((o) -> o instanceof String); // Noncompliant [[quickfixes=qf_instance_of]]
-//             ^^
-    // fix@qf_instance_of {{Replace with "String.class::isInstance"}}
-    // edit@qf_instance_of [[sc=12;ec=38]] {{String.class::isInstance}}
-    bar((object) -> (String) object); // Noncompliant [[quickfixes=qf_cast1]]
-//               ^^
-    // fix@qf_cast1 {{Replace with "String.class::cast"}}
-    // edit@qf_cast1 [[sc=9;ec=36]] {{String.class::cast}}
-    bar6((object) -> (TestA[][]) object); // Noncompliant [[quickfixes=qf_cast2]]
-//                ^^
-    // fix@qf_cast2 {{Replace with "TestA[][].class::cast"}}
-    // edit@qf_cast2 [[sc=10;ec=40]] {{TestA[][].class::cast}}
 
-    strings.stream().allMatch(it -> "x1".equals(it)); // Noncompliant {{Replace this lambda with method reference '"x1"::equals'.}} [[quickfixes=qf_str_lit]]
-//                               ^^
+    strings.stream().filter(s -> (s) == null);
+
+    // fix@qf_null2 {{Replace with "Objects::isNull"}}
+
+    barbar((o) -> o instanceof String);
+
+    // fix@qf_instance_of {{Replace with "String.class::isInstance"}}
+
+    bar((object) -> (String) object);
+
+    // fix@qf_cast1 {{Replace with "String.class::cast"}}
+
+    bar6((object) -> (TestA[][]) object);
+
+    // fix@qf_cast2 {{Replace with "TestA[][].class::cast"}}
+
+
+    strings.stream().allMatch(it -> "x1".equals(it));
+
     // fix@qf_str_lit {{Replace with ""x1"::equals"}}
-    // edit@qf_str_lit [[sc=31;ec=52]] {{"x1"::equals}}
+
   }
 
   int notStatic(int x) {
@@ -375,16 +375,16 @@ class CastCheck {
 
   class Nested {
     {
-      IntStream.range(1, 5).forEach(parameter -> takeInt(parameter)); // Noncompliant {{Replace this lambda with method reference 'Nested.this::takeInt'.}} [[quickfixes=qf_init]]
-//                                            ^^
+      IntStream.range(1, 5).forEach(parameter -> takeInt(parameter));
+
       // Could be simpler: "this::takeInt", but add the class name since we can not get the enclosing method
       // fix@qf_init {{Replace with "Nested.this::takeInt"}}
-      // edit@qf_init [[sc=37;ec=68]] {{Nested.this::takeInt}}
 
-      IntStream.range(1, 5).forEach(parameter -> notStatic(parameter)); // Noncompliant {{Replace this lambda with method reference 'CastCheck.this::notStatic'.}} [[quickfixes=qf_init2]]
-//                                            ^^
+
+      IntStream.range(1, 5).forEach(parameter -> notStatic(parameter));
+
       // fix@qf_init2 {{Replace with "CastCheck.this::notStatic"}}
-      // edit@qf_init2 [[sc=37;ec=70]] {{CastCheck.this::notStatic}}
+
     }
 
     Nested(int x) {
@@ -392,23 +392,23 @@ class CastCheck {
     }
 
     void quickFixInNestedClass() {
-      IntStream.range(1, 5).forEach(parameter -> notStatic(parameter)); // Noncompliant {{Replace this lambda with method reference 'CastCheck.this::notStatic'.}} [[quickfixes=qf_this]]
-//                                            ^^
-      // fix@qf_this {{Replace with "CastCheck.this::notStatic"}}
-      // edit@qf_this [[sc=37;ec=70]] {{CastCheck.this::notStatic}}
+      IntStream.range(1, 5).forEach(parameter -> notStatic(parameter));
 
-      IntStream.range(1, 5).forEach(parameter -> staticMethod(parameter)); // Noncompliant {{Replace this lambda with method reference 'CastCheck::staticMethod'.}} [[quickfixes=qf_this2]]
-//                                            ^^
+      // fix@qf_this {{Replace with "CastCheck.this::notStatic"}}
+
+
+      IntStream.range(1, 5).forEach(parameter -> staticMethod(parameter));
+
       // fix@qf_this2 {{Replace with "CastCheck::staticMethod"}}
-      // edit@qf_this2 [[sc=37;ec=73]] {{CastCheck::staticMethod}}
+
     }
 
     class NestedDeeper {
       void quickFixInNestedClass() {
-        IntStream.range(1, 5).forEach(parameter -> notStatic(parameter)); // Noncompliant {{Replace this lambda with method reference 'CastCheck.this::notStatic'.}} [[quickfixes=qf_this3]]
-//                                              ^^
+        IntStream.range(1, 5).forEach(parameter -> notStatic(parameter));
+
         // fix@qf_this3 {{Replace with "CastCheck.this::notStatic"}}
-        // edit@qf_this3 [[sc=39;ec=72]] {{CastCheck.this::notStatic}}
+
       }
     }
 
@@ -422,19 +422,19 @@ class CastCheck {
   }
 
   void quickFixInNestedClass() {
-    Stream.of(new NestedExtend()).forEach(x -> x.doSomething()); // Noncompliant [[quickfixes=qf_method_override]]
-//                                          ^^
-    // fix@qf_method_override {{Replace with "Nested::doSomething"}}
-    // edit@qf_method_override [[sc=43;ec=63]] {{Nested::doSomething}}
+    Stream.of(new NestedExtend()).forEach(x -> x.doSomething());
 
-    Stream.of(new NestedExtendOverrideTakeInt()).forEach(x -> x.doSomething()); // Noncompliant [[quickfixes=qf_method_override3]]
-//                                                         ^^
+    // fix@qf_method_override {{Replace with "Nested::doSomething"}}
+
+
+    Stream.of(new NestedExtendOverrideTakeInt()).forEach(x -> x.doSomething());
+
     // fix@qf_method_override3 {{Replace with "Nested::doSomething"}}
-    // edit@qf_method_override3 [[sc=58;ec=78]] {{Nested::doSomething}}
-    Stream.of(new NestedExtendOverrideTakeInt()).forEach(parameterWithLongName -> parameterWithLongName.doSomething()); // Noncompliant [[quickfixes=qf_method_override2]]
-//                                                                             ^^
+
+    Stream.of(new NestedExtendOverrideTakeInt()).forEach(parameterWithLongName -> parameterWithLongName.doSomething());
+
     // fix@qf_method_override2 {{Replace with "Nested::doSomething"}}
-    // edit@qf_method_override2 [[sc=58;ec=118]] {{Nested::doSomething}}
+
   }
 
   class NestedExtend extends Nested {
@@ -468,10 +468,10 @@ class CastCheck {
 
 class LambdaB {
   void intToString() {
-    apply((i, r) -> Integer.toString(i, r)); // Noncompliant [[quickfixes=qf_int_to_str2]]
-//               ^^
+    apply((i, r) -> Integer.toString(i, r));
+
     // fix@qf_int_to_str2 {{Replace with "Integer::toString"}}
-    // edit@qf_int_to_str2 [[sc=11;ec=43]] {{Integer::toString}}
+
   }
 
   String apply(BiFunction<Integer, Integer, String> f) {
@@ -481,7 +481,7 @@ class LambdaB {
 
 class MultiArityTest {
   void test() {
-    BiFunction<MultiArityTest, Integer, String> test = (mat, i) -> foo(mat, i); // Compliant, both methods have the same reference and cannot be disambiguated
+    BiFunction<MultiArityTest, Integer, String> test = (mat, i) -> foo(mat, i);
   }
   String foo(int x) { return Integer.toString(x); }
   static String foo(MultiArityTest mat, int x) { return Integer.toString(x); }
@@ -514,10 +514,10 @@ class TestNumber extends TestObject {
   }
 
   void test() {
-    Optional.of(new TestNumber()).map(testNumber -> testNumber.foo()); // Noncompliant [[quickfixes=qf_supertype]]
-//                                               ^^
+    Optional.of(new TestNumber()).map(testNumber -> testNumber.foo());
+
     // fix@qf_supertype {{Replace with "TestObject::foo"}}
-    // edit@qf_supertype [[sc=39;ec=69]] {{TestObject::foo}}
+
   }
 }
 class TestInteger extends TestNumber {
@@ -546,19 +546,19 @@ class TestInteger extends TestNumber {
   }
 
   void test() {
-    Optional.of(new TestInteger()).map(testInteger -> testInteger.foo()); // Noncompliant [[quickfixes=qf_supertype2]]
-//                                                 ^^
+    Optional.of(new TestInteger()).map(testInteger -> testInteger.foo());
+
     // fix@qf_supertype2 {{Replace with "TestObject::foo"}}
-    // edit@qf_supertype2 [[sc=40;ec=72]] {{TestObject::foo}}
-    Optional.of(new TestInteger()).map(testInteger -> TestNumber.foo(testInteger)); // Compliant, method reference is ambiguous
-    Optional.of(new TestInteger()).map(testInteger -> testInteger.spam()); // Compliant, method reference is ambiguous
-    Optional.of(new TestInteger()).map(testInteger -> (foo().length() % 23 == 0 ? testInteger : (TestObject) null).spam(testInteger)); // Compliant, method reference is ambiguous
-    Optional.of(new TestInteger()).map(testInteger -> testInteger.eggs()); // Compliant, method reference is ambiguous
-    consumeBoth((testInteger, s) -> testInteger.bar(s)); // Noncompliant [[quickfixes=qf_2args]]
-//                               ^^
+
+    Optional.of(new TestInteger()).map(testInteger -> TestNumber.foo(testInteger));
+    Optional.of(new TestInteger()).map(testInteger -> testInteger.spam());
+    Optional.of(new TestInteger()).map(testInteger -> (foo().length() % 23 == 0 ? testInteger : (TestObject) null).spam(testInteger));
+    Optional.of(new TestInteger()).map(testInteger -> testInteger.eggs());
+    consumeBoth((testInteger, s) -> testInteger.bar(s));
+
     // fix@qf_2args {{Replace with "TestInteger::bar"}}
-    // edit@qf_2args [[sc=17;ec=55]] {{TestInteger::bar}}
-    consumeBoth((testInteger, s) -> testInteger.bar("test")); // Compliant
+
+    consumeBoth((testInteger, s) -> testInteger.bar("test"));
   }
 }
 

@@ -4,29 +4,29 @@ import javax.validation.constraints.Email;
 
 public class AnchorPrecedenceCheckSample {
 
-  @Email(regexp = "^a|b|c$") // Noncompliant
-//                 ^^^^^^^
+  @Email(regexp = "^a|b|c$")
+
   String email;
 
-  @jakarta.validation.constraints.Email(regexp = "^a|b|c$") // Noncompliant
-//                                                ^^^^^^^
+  @jakarta.validation.constraints.Email(regexp = "^a|b|c$")
+
   String email2;
 
   void noncompliant(String str) {
-    str.matches("^a|b|c$"); // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
-//               ^^^^^^^
-    str.matches("^a|b|cd"); // Noncompliant
-//               ^^^^^^^
-    str.matches("(?i)^a|b|cd"); // Noncompliant
-//               ^^^^^^^^^^^
-    str.matches("(?i:^a|b|cd)"); // Noncompliant
-//                   ^^^^^^^
-    str.matches("a|b|c$"); // Noncompliant
-//               ^^^^^^
-    str.matches("\\Aa|b|c\\Z"); // Noncompliant
-//               ^^^^^^^^^^^
-    str.matches("\\Aa|b|c\\z"); // Noncompliant
-//               ^^^^^^^^^^^
+    str.matches("^a|b|c$");
+
+    str.matches("^a|b|cd");
+
+    str.matches("(?i)^a|b|cd");
+
+    str.matches("(?i:^a|b|cd)");
+
+    str.matches("a|b|c$");
+
+    str.matches("\\Aa|b|c\\Z");
+
+    str.matches("\\Aa|b|c\\z");
+
   }
 
   void compliant(String str) {

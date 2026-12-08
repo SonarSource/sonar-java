@@ -4,7 +4,7 @@ import javax.annotation.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Compliant
+public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample {
 
   public AutowiredOnConstructorWhenMultipleConstructorsCheckSample() {
   }
@@ -16,8 +16,8 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class SpringComponent { // Noncompliant {{Add @Autowired or @Inject to one of the constructors.}}
-//      ^^^^^^^^^^^^^^^
+  class SpringComponent {
+
 
     public SpringComponent() {
     }
@@ -30,7 +30,7 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class CompliantSpringComponent { // Compliant
+  class CompliantSpringComponent {
 
     @Autowired
     public CompliantSpringComponent() {
@@ -44,7 +44,7 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class ComponentWithJavaxInjectConstructor { // Compliant
+  class ComponentWithJavaxInjectConstructor {
 
     @javax.inject.Inject
     public ComponentWithJavaxInjectConstructor() {
@@ -55,7 +55,7 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class ComponentWithJakartaInjectConstructor { // Compliant
+  class ComponentWithJakartaInjectConstructor {
 
     @jakarta.inject.Inject
     public ComponentWithJakartaInjectConstructor() {
@@ -66,8 +66,8 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class ComponentWithInjectField { // Noncompliant {{Add @Autowired or @Inject to one of the constructors.}}
-//      ^^^^^^^^^^^^^^^^^^^^^^^^
+  class ComponentWithInjectField {
+
 
     @javax.inject.Inject
     private String dependency;
@@ -80,7 +80,7 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class ComponentWithOtherAnnotations { // Noncompliant
+  class ComponentWithOtherAnnotations {
 
     public ComponentWithOtherAnnotations() {
     }
@@ -94,14 +94,14 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
   }
 
   @Component
-  class ComponentWithOneConstructorWithAutowired { // Compliant
+  class ComponentWithOneConstructorWithAutowired {
 
     public ComponentWithOneConstructorWithAutowired() {
     }
   }
 
   @Nullable
-  class ClassWithSomeOtherAnnotation { // Compliant
+  class ClassWithSomeOtherAnnotation {
 
     public ClassWithSomeOtherAnnotation() {
     }
@@ -115,7 +115,7 @@ public class AutowiredOnConstructorWhenMultipleConstructorsCheckSample { // Comp
 
   @Nullable
   @Component
-  class ClassWithTwoAnnotations { // Noncompliant
+  class ClassWithTwoAnnotations {
 
     public ClassWithTwoAnnotations() {
     }

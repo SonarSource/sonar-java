@@ -4,33 +4,33 @@ class SelfAssignmentCheckSample {
   static int staticField = 0;
   
   static {
-    staticField = staticField; // Noncompliant
+    staticField = staticField;
   }
   
   int a, c = 0;
   int[] b = {0};
 
-  int m = a = a; // Noncompliant [[quickfixes=!]]
-//          ^
+  int m = a = a;
 
-  int x = a = a = a; // Noncompliant [[quickfixes=!]]
-//              ^
 
-  int s = getS(); // Compliant
+  int x = a = a = a;
+
+
+  int s = getS();
 
   int getS() {
     return 0;
   }
 
   void method() {
-    a = a; // Noncompliant {{Remove or correct this useless self-assignment.}}
-//    ^
-    this.a = this.a; // Noncompliant
-    this.a = a; // Noncompliant {{Remove or correct this useless self-assignment.}}
-//         ^
-    b[0] = b[0]; // Noncompliant
-    a = c = c; // Noncompliant
-    b[fun()] = b[fun()]; // Noncompliant
+    a = a;
+
+    this.a = this.a;
+    this.a = a;
+
+    b[0] = b[0];
+    a = c = c;
+    b[fun()] = b[fun()];
   }
 
   void method2(SelfAssignmentCheckSample c, int a) {
@@ -49,7 +49,7 @@ class SelfAssignmentCheckSampleB {
 
   class SelfAssignmentCheckSampleC {
     void fun() {
-      SelfAssignmentCheckSampleB.b = b; // Noncompliant
+      SelfAssignmentCheckSampleB.b = b;
     }
   }
 
@@ -67,10 +67,10 @@ class SelfAssignmentCheckC {
   String a;
 
   public SelfAssignmentCheckC(String a) {
-    a = a; // Noncompliant {{Remove or correct this useless self-assignment.}} [[quickfixes=qf1]]
-//    ^
+    a = a;
+
     // fix@qf1 {{Disambiguate this self-assignment}}
-    // edit@qf1 [[sc=5;ec=5]] {{this.}}
+
   }
 }
 
@@ -81,30 +81,30 @@ class SelfAssignmentCheckD {
   String c;
 
   public SelfAssignmentCheckD(String a, String b, String d) {
-    a = a; // Noncompliant {{Remove or correct this useless self-assignment.}} [[quickfixes=qf2]]
-//    ^
+    a = a;
+
     // fix@qf2 {{Disambiguate this self-assignment}}
-    // edit@qf2 [[sc=5;ec=5]] {{this.}}
 
-    c = c; // Noncompliant {{Remove or correct this useless self-assignment.}} [[quickfixes=qf3]]
-//    ^
+
+    c = c;
+
     // fix@qf3 {{Remove this useless self-assignment}}
-    // edit@qf3 [[sc=5;ec=11]] {{}}
 
-    this.c = c; // Noncompliant {{Remove or correct this useless self-assignment.}} [[quickfixes=qf4]]
-//         ^
+
+    this.c = c;
+
     // fix@qf4 {{Remove this useless self-assignment}}
-    // edit@qf4 [[sc=5;ec=16]] {{}}
 
-    d = d; // Noncompliant {{Remove or correct this useless self-assignment.}} [[quickfixes=qf5]]
-//    ^
+
+    d = d;
+
     // fix@qf5 {{Remove this useless self-assignment}}
-    // edit@qf5 [[sc=5;ec=11]] {{}}
 
-    this.a = getA(); // Compliant
 
-    this.b = b; // Compliant
-    this.c = b; // Compliant
+    this.a = getA();
+
+    this.b = b;
+    this.c = b;
   }
 
   String getA() {
@@ -115,23 +115,23 @@ class SelfAssignmentCheckD {
 interface SelfAssignmentCheckE {
 
   int c = 3;
-  int a = c; // Compliant
+  int a = c;
   default void method() {
     int b = 3;
-    int m = b; // Compliant
-    b = b; // Noncompliant
+    int m = b;
+    b = b;
   }
 
   default void method1(int b) {
     int a;
-    b = b; // Noncompliant
-    a = b; // Compliant
+    b = b;
+    a = b;
   }
 }
 
 record SelfAssignmentCheckSampleRecord(int x) {
   void method(int a) {
-    a = a; // Noncompliant
+    a = a;
   }
 }
 
@@ -139,6 +139,6 @@ record SelfAssignmentCheckSampleRecord(int x) {
 enum SelfAssignmentCheckSampleEnum {
   A, B;
   void method(int a) {
-    a = a; // Noncompliant
+    a = a;
   }
 }

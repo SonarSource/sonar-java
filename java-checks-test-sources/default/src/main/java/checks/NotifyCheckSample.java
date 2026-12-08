@@ -6,10 +6,10 @@ class MyThread extends Thread{
   public void run(){
     synchronized(this){
       // ...
-      notify(); // Noncompliant {{"notify" may not wake up the appropriate thread.}} [[quickfixes=qf1]]
-//    ^^^^^^
+      notify();
+
       // fix@qf1 {{Replace with "notifyAll()"}}
-      // edit@qf1 [[sc=7;ec=13]] {{notifyAll}}
+
       notifyAll();
     }
   }

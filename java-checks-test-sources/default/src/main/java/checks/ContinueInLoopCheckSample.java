@@ -7,7 +7,7 @@ public class ContinueInLoopCheckSample {
   void unlabeledContinueInForLoop(String[] items) {
     for (int i = 0; i < items.length; i++) {
       if (items[i] == null) {
-        continue; // Noncompliant {{Remove this "continue" statement.}}
+        continue;
       }
       process(items[i]);
     }
@@ -16,7 +16,7 @@ public class ContinueInLoopCheckSample {
   void unlabeledContinueInForEachLoop(List<String> items) {
     for (String item : items) {
       if (item.isEmpty()) {
-        continue; // Noncompliant
+        continue;
       }
       process(item);
     }
@@ -27,7 +27,7 @@ public class ContinueInLoopCheckSample {
     while (i < data.length) {
       i++;
       if (data[i - 1] < 0) {
-        continue; // Noncompliant
+        continue;
       }
       process(String.valueOf(data[i - 1]));
     }
@@ -37,7 +37,7 @@ public class ContinueInLoopCheckSample {
     int i = 0;
     do {
       if (data[i] == 0) {
-        continue; // Noncompliant
+        continue;
       }
       process(String.valueOf(data[i]));
     } while (++i < data.length);
@@ -48,7 +48,7 @@ public class ContinueInLoopCheckSample {
     for (int[] row : matrix) {
       for (int value : row) {
         if (value < 0) {
-          continue outer; // Noncompliant
+          continue outer;
         }
         process(String.valueOf(value));
       }
@@ -58,10 +58,10 @@ public class ContinueInLoopCheckSample {
   void multipleContinuesInOneLoop(List<String> items) {
     for (String item : items) {
       if (item == null) {
-        continue; // Noncompliant
+        continue;
       }
       if (item.startsWith("#")) {
-        continue; // Noncompliant
+        continue;
       }
       process(item);
     }
@@ -71,7 +71,7 @@ public class ContinueInLoopCheckSample {
     for (String item : items) {
       if (flag) {
         if (item == null) {
-          continue; // Noncompliant
+          continue;
         }
       }
       process(item);
@@ -80,7 +80,7 @@ public class ContinueInLoopCheckSample {
 
   void compliantInvertedCondition(String[] items) {
     for (int i = 0; i < items.length; i++) {
-      if (items[i] != null) { // compliant
+      if (items[i] != null) {
         process(items[i]);
       }
     }
@@ -89,7 +89,7 @@ public class ContinueInLoopCheckSample {
   void compliantBreakOnly(List<String> items) {
     for (String item : items) {
       if ("STOP".equals(item)) {
-        break; // compliant
+        break;
       }
       process(item);
     }
@@ -98,14 +98,14 @@ public class ContinueInLoopCheckSample {
   void compliantReturnOnly(List<String> items) {
     for (String item : items) {
       if ("target".equals(item)) {
-        return; // compliant
+        return;
       }
     }
   }
 
   void compliantEmptyLoop(int count) {
     for (int i = 0; i < count; i++) {
-      // compliant - no jump statement
+
     }
   }
 

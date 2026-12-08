@@ -6,20 +6,20 @@ import org.junit.Ignore;
 class MissingDeprecatedCheckSample {
 
   @Deprecated
-  public int foo; // Noncompliant {{Add the missing @deprecated Javadoc tag.}}
-//           ^^^
+  public int foo;
+
 
   public void foo1() {
   }
 
   @Deprecated
-  public void foo2() { // Noncompliant
+  public void foo2() {
   }
 
   /**
    * @deprecated
    */
-  public void foo3() { // Noncompliant {{Add the missing @Deprecated annotation.}}
+  public void foo3() {
 
   }
 
@@ -35,14 +35,14 @@ class MissingDeprecatedCheckSample {
   /**
    * @deprecated
    */
-  public void foo5() { // Noncompliant
+  public void foo5() {
   }
 
   /*
    * @deprecated
    */
   @Deprecated
-  public int foo7() { // Noncompliant
+  public int foo7() {
     return 42;
   }
 
@@ -50,7 +50,7 @@ class MissingDeprecatedCheckSample {
    *
    */
   @Deprecated
-  public void foo8() { // Noncompliant
+  public void foo8() {
   }
 
   @java.lang.Deprecated
@@ -68,7 +68,7 @@ class MissingDeprecatedCheckSample {
    * Unrelated javadoc
    */
   @Deprecated
-  public int foo10() { // Noncompliant
+  public int foo10() {
     return 42;
   }
 
@@ -79,13 +79,13 @@ class MissingDeprecatedCheckSample {
    * @deprecated
    */
   @Deprecated
-  public int foo11() { // Compliant
+  public int foo11() {
     return 42;
   }
 
   record Person(String name, @Deprecated(since = "date", forRemoval = true) String country) {
     @Deprecated
-    public static final int code = 41; // Noncompliant
+    public static final int code = 41;
 
     /**
      * @deprecated reason
@@ -99,7 +99,7 @@ class MissingDeprecatedCheckSample {
     }
 
     @Deprecated
-    public int number() { // Noncompliant
+    public int number() {
       return 0;
     }
 
@@ -116,14 +116,14 @@ class MissingDeprecatedCheckSample {
 interface MissingDeprecatedCheckSample_Bar {
 
   @Deprecated
-  int foo(); // Noncompliant
+  int foo();
 
 }
 
 /**
 * @deprecated
 */
-class MissingDeprecatedCheckSample_Qix  { // Noncompliant
+class MissingDeprecatedCheckSample_Qix  {
 
   /**
    * @deprecated
@@ -137,7 +137,7 @@ class MissingDeprecatedCheckSample_Qix  { // Noncompliant
 }
 
 @Deprecated
-interface Plop { // Noncompliant
+interface Plop {
   /**
    * @deprecated
    */

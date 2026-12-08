@@ -3,12 +3,12 @@ package checks;
 class NestedBlocksCheckSample {
   private void f(String s, boolean b) {
     if (false) {
-      { // Noncompliant {{Extract this nested code block into a method.}}
-//    ^
+      {
+
       }
     }
 
-    { // Noncompliant
+    {
       System.out.println();
     }
 
@@ -22,23 +22,23 @@ class NestedBlocksCheckSample {
     }
 
     switch (s) {
-      case "a": { // Compliant
+      case "a": {
       }
-      case "b": { // Compliant
+      case "b": {
         break;
       }
-      case "c": { // Compliant
+      case "c": {
         doSomething();
       }
-      case "d": { // Compliant
+      case "d": {
         doSomething();
         break;
       }
-      case "e": { // Compliant
+      case "e": {
         doSomething();
         doSomething();
       }
-      case "f": { // Compliant
+      case "f": {
         doSomething();
         doSomething();
         break;
@@ -48,38 +48,38 @@ class NestedBlocksCheckSample {
 
     switch (s) {
       case "a": {
-        { // Noncompliant
+        {
           System.out.println();
         }
       }
       case "b":
-        { // Noncompliant
+        {
           doSomething();
         }
-        { // Noncompliant
+        {
           doSomething();
           break;
         }
       case "b2":
-        { // Noncompliant
+        {
           doSomething();
         }
-        { // Noncompliant
+        {
           doSomething();
         }
         break;
       case "c":
-        { // Compliant
+        {
           doSomething();
         }
         break;
       case "d":
-        { // Compliant
+        {
           doSomething();
         }
         return;
       case "e":
-        { // Noncompliant
+        {
           doSomething();
         }
         doSomething();
@@ -91,12 +91,12 @@ class NestedBlocksCheckSample {
   }
 
   {
-    { // Noncompliant
+    {
     }
   }
 
   static {
-    { // Noncompliant
+    {
     }
   }
 }

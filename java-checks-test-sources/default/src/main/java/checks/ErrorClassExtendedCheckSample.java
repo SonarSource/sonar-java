@@ -1,33 +1,33 @@
 package checks;
 
-class ErrorClassExtendedCheckSampleA extends Error { // Noncompliant {{Extend "java.lang.Exception" or one of its subclasses.}}
-//                                           ^^^^^
+class ErrorClassExtendedCheckSampleA extends Error {
+
 }
 
-class ErrorClassExtendedCheckSampleB extends java.lang.Error { // Noncompliant
-//                                           ^^^^^^^^^^^^^^^
+class ErrorClassExtendedCheckSampleB extends java.lang.Error {
+
 }
 
-class ErrorClassExtendedCheckSampleC { // Compliant
+class ErrorClassExtendedCheckSampleC {
 }
 
-class ErrorClassExtendedCheckSampleD extends Exception { // Compliant
+class ErrorClassExtendedCheckSampleD extends Exception {
 }
 
-class ErrorClassExtendedCheckSampleF extends java.lang.Exception { // Compliant
+class ErrorClassExtendedCheckSampleF extends java.lang.Exception {
 }
 
-class ErrorClassExtendedCheckSampleG extends java.lang.OutOfMemoryError { // Noncompliant
+class ErrorClassExtendedCheckSampleG extends java.lang.OutOfMemoryError {
 }
 
-class ErrorClassExtendedCheckSampleH extends OutOfMemoryError { // Noncompliant
+class ErrorClassExtendedCheckSampleH extends OutOfMemoryError {
 }
 
-class ErrorClassExtendedCheckSampleI extends StackOverflowError { // Noncompliant
+class ErrorClassExtendedCheckSampleI extends StackOverflowError {
 }
 
-class ErrorClassExtendedCheckSampleJ extends IllegalStateException { // Compliant
+class ErrorClassExtendedCheckSampleJ extends IllegalStateException {
 }
 
-class ErrorClassExtendedCheckSampleK extends java.lang.IllegalStateException { // Compliant
+class ErrorClassExtendedCheckSampleK extends java.lang.IllegalStateException {
 }

@@ -1,0 +1,741 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[\\\\S\\\\s]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 18,
+                  "endLine": 51,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[\\\\S\\\\s]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 18,
+                  "endLine": 53,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[\\\\s\\\\S]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 18,
+                  "endLine": 46,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e\\\\d]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 19,
+                  "endLine": 16,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e\\\\d]{2,5}+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 19,
+                  "endLine": 24,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e\\\\s]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 19,
+                  "endLine": 14,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e\\\\s]{2,5}+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 19,
+                  "endLine": 22,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e\\\\w]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 19,
+                  "endLine": 18,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e\\\\w]{2,5}+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 19,
+                  "endLine": 26,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 22,
+                  "endLine": 65,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 19,
+                  "endLine": 12,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 19,
+                  "endLine": 67,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 20,
+                  "endLine": 69,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 19,
+                  "endLine": 7,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]{2,5}+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 19,
+                  "endLine": 20,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\u003e]{2,}+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 19,
+                  "endLine": 29,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\\\"]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 20,
+                  "endLine": 31,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\\\\]]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 21,
+                  "endLine": 41,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^\\\\x{1F4A9}]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 18,
+                  "endLine": 63,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc\\\\W]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 18,
+                  "endLine": 81,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc\\\\W]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 18,
+                  "endLine": 75,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc\\\\d]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 18,
+                  "endLine": 79,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc\\\\d]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 18,
+                  "endLine": 73,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc\\\\s]*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 18,
+                  "endLine": 77,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc\\\\s]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 18,
+                  "endLine": 71,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[^abc]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 18,
+                  "endLine": 43,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[abc\\\\S]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 18,
+                  "endLine": 83,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[abc\\\\s]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 18,
+                  "endLine": 85,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"[abc]++\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 18,
+                  "endLine": 61,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"\\\\P{L}*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 18,
+                  "endLine": 37,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"\\\\W*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 18,
+                  "endLine": 33,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"\\\\p{L}*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 18,
+                  "endLine": 39,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5857",
+          "level": "warning",
+          "message": {
+            "text": "Replace this use of a reluctant quantifier with \"\\\\w*+\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ReluctantQuantifierCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 18,
+                  "endLine": 35,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

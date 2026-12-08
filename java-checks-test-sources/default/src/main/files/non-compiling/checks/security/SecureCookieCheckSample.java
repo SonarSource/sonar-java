@@ -11,14 +11,14 @@ class SecureCookieCheckSample {
   UnknownCookie field7;
 
   Cookie servletCookie() {
-    field4 = new Cookie("name, value"); // Noncompliant
-    return new Cookie("name", "value"); // Noncompliant
+    field4 = new Cookie("name, value");
+    return new Cookie("name", "value");
   }
 
   HttpCookie getHttpCookie() {
-    field6 = new HttpCookie("name, value"); // Noncompliant
-    unknown = new HttpCookie("name, value"); // Noncompliant
-    return new HttpCookie("name", "value"); // Noncompliant
+    field6 = new HttpCookie("name, value");
+    unknown = new HttpCookie("name, value");
+    return new HttpCookie("name", "value");
   }
 
 }

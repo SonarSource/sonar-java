@@ -1,9 +1,9 @@
 package checks;
 
-public class DepthOfInheritanceTreeCheckSample extends One { // Noncompliant {{This class has 3 parents which is greater than 2 authorized.}}
+public class DepthOfInheritanceTreeCheckSample extends One {
 
   void foo() {
-    Object o = new DepthOfInheritanceTreeCheckSample() {}; // Noncompliant {{This class has 4 parents which is greater than 2 authorized.}}
+    Object o = new DepthOfInheritanceTreeCheckSample() {};
   }
 }
 
@@ -11,9 +11,9 @@ class One extends Two {}
 class Two {}
 
 enum Any {
-  enumConst { // Compliant - enum constant are not considered (level=3: enumConst -> Any -> Enum<Any> -> Object)
+  enumConst {
 
-    class Dit2 extends One {} // Noncompliant
+    class Dit2 extends One {}
 
     @Override
     public String getString() {

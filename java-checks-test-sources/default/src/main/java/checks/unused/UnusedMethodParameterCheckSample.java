@@ -19,10 +19,10 @@ import org.apache.struts.actions.BaseAction;
 class UnusedMethodParameterCheck extends B {
   void doSomething() { }
 
-  void doSomething(int a, int b) { // Noncompliant {{Remove this unused method parameter "b".}} [[quickfixes=qf_1_1]]
-//                            ^
+  void doSomething(int a, int b) {
+
     // fix@qf_1_1 {{Remove "b"}}
-    // edit@qf_1_1 [[sc=25;ec=32]] {{}}
+
     compute(a);
   }
 
@@ -57,31 +57,31 @@ class C extends B {
 }
 
 class D extends C {
-  void foo(int a, // Noncompliant {{Remove these unused method parameters "a", "b", "d", "e".}} [[quickfixes=qf_2_1,qf_2_2,qf_2_3,qf_2_4]]
+  void foo(int a,
            @Nullable Object b,
            int c,
            int d,
            @Nullable Object e) {
-//             ^@-4
-//                          ^@-4<
-//             ^@-3<
-//                          ^@-3<
+
+
+
+
     // fix@qf_2_1 {{Remove "a"}}
-    // edit@qf_2_1 [[sl=+0;sc=12;el=+1;ec=12]] {{}}
+
     // fix@qf_2_2 {{Remove "b"}}
-    // edit@qf_2_2 [[sl=+1;sc=12;el=+2;ec=12]] {{}}
+
     // fix@qf_2_3 {{Remove "d"}}
-    // edit@qf_2_3 [[sl=+3;sc=12;el=+4;ec=12]] {{}}
+
     // fix@qf_2_4 {{Remove "e"}}
-    // edit@qf_2_4 [[sl=+3;sc=17;el=+4;ec=30]] {{}}
+
     System.out.println(c);
   }
 }
 class E extends C {
-  void bar(int a){ // Noncompliant {{Remove this unused method parameter "a".}} [[quickfixes=qf_3_1]]
-//             ^
+  void bar(int a){
+
     // fix@qf_3_1 {{Remove "a"}}
-    // edit@qf_3_1 [[sc=12;ec=17]] {{}}
+
     System.out.println("");
   }
 }
@@ -89,16 +89,16 @@ interface inter {
   default void foo(int a) {
     System.out.println(a);
   }
-  default void bar(int a) { System.out.println("");} // Compliant - designed for extension
+  default void bar(int a) { System.out.println("");}
   void qix(int a);
 }
 class F {
   public static void main(String[] args) { }
-  public static int main(boolean[] args) { System.out.println(""); return 0; } // Noncompliant
-  public static void main(int[] args) { System.out.println("");} // Noncompliant
-  public static Object main(long arg) { System.out.println(""); return null; } // Noncompliant
-  public static void main(String args) { System.out.println("");} // Noncompliant
-  public static void main(Double[] args) { System.out.println("");} // Noncompliant
+  public static int main(boolean[] args) { System.out.println(""); return 0; }
+  public static void main(int[] args) { System.out.println("");}
+  public static Object main(long arg) { System.out.println(""); return null; }
+  public static void main(String args) { System.out.println("");}
+  public static void main(Double[] args) { System.out.println("");}
 }
 
 class G implements inter {
@@ -106,12 +106,12 @@ class G implements inter {
     System.out.println("plop");
   }
 
-  private void writeObject(ObjectOutputStream out) // Compliant
+  private void writeObject(ObjectOutputStream out)
       throws IOException {
     throw new NotSerializableException(getClass().getName());
   }
 
-  private void readObject(ObjectInputStream in) // Compliant
+  private void readObject(ObjectInputStream in)
       throws IOException, ClassNotFoundException {
     throw new NotSerializableException(getClass().getName());
   }
@@ -131,11 +131,11 @@ class OpenForExtension {
     throw new UnsupportedOperationException("not implemented");
   }
 
-  private void baz(int arg) { // Noncompliant
+  private void baz(int arg) {
     //no-op
   }
 
- // Noncompliant@+1
+
   private void qiz(int arg1, int arg2) {
 
   }
@@ -146,11 +146,11 @@ class OpenForExtension {
 }
 
 class MethodFromSerialization {
-  private void writeObject(ObjectOutputStream out) throws MyException { // Compliant
+  private void writeObject(ObjectOutputStream out) throws MyException {
     throw new MyException();
   }
 
-  private void readObject(ObjectInputStream in) throws MyException { // Compliant
+  private void readObject(ObjectInputStream in) throws MyException {
     throw new MyException();
   }
 
@@ -158,76 +158,76 @@ class MethodFromSerialization {
 }
 
 class Annotations {
-  public void foo(@Observes Object event, int arg2) { // Compliant
+  public void foo(@Observes Object event, int arg2) {
     System.out.println(arg2);
   }
 
-  public void bar(@Nonnull Object event, int arg2) { // Noncompliant {{Remove this unused method parameter "event".}}
-//                                ^^^^^
+  public void bar(@Nonnull Object event, int arg2) {
+
     System.out.println(arg2);
   }
 
   @MyAnnotation
-  void qix(int a, int b) { // Compliant
+  void qix(int a, int b) {
     System.out.println(a);
   }
 
   @SuppressWarnings("proprietary")
-  void unknownWarning(int unused) { // Compliant
+  void unknownWarning(int unused) {
   }
 
   @SuppressWarnings({"rawtypes", "proprietary"})
-  void unknownWarningCombinedWithKnown(List list, int unused) { // Compliant
+  void unknownWarningCombinedWithKnown(List list, int unused) {
     List<String> strings = (List<String>) list;
   }
 
   @SuppressWarnings({"rawtypes", "unchecked"})
-  void foobar(List list, int unused) { // Noncompliant {{Remove this unused method parameter "unused".}}
-//                           ^^^^^^
+  void foobar(List list, int unused) {
+
     List<String> strings = (List<String>) list;
   }
 
   @SuppressWarnings("unchecked")
-  void uncheckedFoobar(List<?> list, int unused) { // Noncompliant {{Remove this unused method parameter "unused".}}
-//                                       ^^^^^^
+  void uncheckedFoobar(List<?> list, int unused) {
+
     List<String> strings = (List<String>) list;
   }
 }
 
 class StrutsAction extends Action {
-  void foo(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response, String s) { // Compliant
+  void foo(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response, String s) {
     System.out.println(s);
   }
 
-  void bar(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response, String unused) { // Noncompliant {{Remove this unused method parameter "unused".}}
+  void bar(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response, String unused) {
     System.out.println("");
   }
 
-  void qix(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) { // Compliant
+  void qix(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) {
     System.out.println("");
   }
 
-  void qiz(ActionMapping mapping, ActionForm form) { // Compliant
+  void qiz(ActionMapping mapping, ActionForm form) {
     System.out.println("");
   }
 }
 
 class StrutsAction2 extends BaseAction {
-  void foo(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response, String unused) { // Noncompliant {{Remove this unused method parameter "unused".}}
+  void foo(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response, String unused) {
     System.out.println("");
   }
 
-  void bar(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) { // Compliant
+  void bar(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) {
     System.out.println("");
   }
 
-  void qiz(ActionMapping mapping, ActionForm form, HttpServletRequest request, Object unusedResponse) { // Noncompliant {{Remove this unused method parameter "unusedResponse".}}
+  void qiz(ActionMapping mapping, ActionForm form, HttpServletRequest request, Object unusedResponse) {
     System.out.println("");
   }
 }
 
 class NotStrutsAction {
-  void bar(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) { // Noncompliant {{Remove this unused method parameter "response".}}
+  void bar(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) {
     System.out.println(mapping);
     System.out.println(form);
     System.out.println(request);
@@ -241,14 +241,14 @@ class DocumentedMethod {
    * @param secondArg proper javadoc description
    * @param fourthArg proper javadoc description
    */
-  void foo(String firstArg, int secondArg, double thirdArg, float fourthArg) { // Noncompliant {{Remove this unused method parameter "thirdArg".}}
+  void foo(String firstArg, int secondArg, double thirdArg, float fourthArg) {
     System.out.println();
   }
 
   /**
    * @param firstArg proper javadoc description
    */
-  protected void bar(String firstArg) { // Compliant - parameter has proper javadoc
+  protected void bar(String firstArg) {
     System.out.println();
   }
 
@@ -256,28 +256,28 @@ class DocumentedMethod {
    * Overridable method, but a proper javadoc description is missing for unused parameter
    * @param firstArg
    */
-  public void foobar(String firstArg) { // Noncompliant
+  public void foobar(String firstArg) {
     System.out.println();
   }
 
   /**
    * @param firstArg proper javadoc description
    */
-  private void nonOverrideableMethod(String firstArg) { // Noncompliant {{Remove this unused method parameter "firstArg".}}
+  private void nonOverrideableMethod(String firstArg) {
     System.out.println();
   }
 
   /**
    * @param firstArg proper javadoc description
    */
-  static void nonOverrideableMethod(int firstArg) { // Noncompliant {{Remove this unused method parameter "firstArg".}}
+  static void nonOverrideableMethod(int firstArg) {
     System.out.println();
   }
 
   /**
    * @param firstArg proper javadoc description
    */
-  final void nonOverrideableMethod(Object firstArg) { // Noncompliant {{Remove this unused method parameter "firstArg".}}
+  final void nonOverrideableMethod(Object firstArg) {
     System.out.println();
   }
 }
@@ -286,7 +286,7 @@ final class FinalDocumentedMethod {
   /**
    * @param firstArg proper javadoc description
    */
-  void nonOverrideableMethod(int firstArg) { // Noncompliant {{Remove this unused method parameter "firstArg".}}
+  void nonOverrideableMethod(int firstArg) {
     System.out.println();
   }
 }
@@ -299,23 +299,23 @@ class Parent {
 final class FinalClass extends Parent {
 
   @Override
-  public void foo(Object param) { // Compliant
+  public void foo(Object param) {
     // do nothing
   }
 
-  void barPackage(Object o) { // Noncompliant
+  void barPackage(Object o) {
     // do something
   }
 
-  protected void barProtected(Object o) { // Noncompliant
+  protected void barProtected(Object o) {
     // do something
   }
 
-  public void barPublic(Object o) { // Noncompliant
+  public void barPublic(Object o) {
     // do something
   }
 
-  private void barPrivate(Object o) { // Noncompliant
+  private void barPrivate(Object o) {
     // do something
   }
 }
@@ -324,9 +324,9 @@ final class FinalClass extends Parent {
 
 class UnknownUsage {
   static class Member {
-    private Member(String firstName, String lastName, String memberID) { } // Noncompliant
+    private Member(String firstName, String lastName, String memberID) { }
 
-    public static LastNameBuilder member(String firstName) { // Compliant
+    public static LastNameBuilder member(String firstName) {
       return lastName -> memberID -> new Member(firstName, lastName, memberID);
     }
 
@@ -350,61 +350,61 @@ class UsingMethodReference {
     bar("hello", "world"); // other irrelevant usage
   }
 
-  private String bar(String a, String b) { // Compliant - used as method reference
+  private String bar(String a, String b) {
     System.out.println(a);
     return a;
   }
 }
 
 class JakartaAnnotations {
-  void fooBar(int a, // Noncompliant {{Remove these unused method parameters "a", "b", "d", "e".}}
-//                ^
+  void fooBar(int a,
+
     @jakarta.annotation.Nullable Boolean b,
-//                                       ^<
+
     int c,
     int d,
-//      ^<
+
     @jakarta.annotation.Nullable Object e) {
-//                                      ^<
+
     System.out.println(c);
   }
-  public void foo(@jakarta.enterprise.event.Observes Object event, int arg2) { // Compliant
+  public void foo(@jakarta.enterprise.event.Observes Object event, int arg2) {
     System.out.println(arg2);
   }
 
-  public void bar(@jakarta.annotation.Nonnull Object event, int arg2) { // Noncompliant {{Remove this unused method parameter "event".}}
-//                                                   ^^^^^
+  public void bar(@jakarta.annotation.Nonnull Object event, int arg2) {
+
     System.out.println(arg2);
   }
 }
 
 
 class JakartaStrutsAction extends Action {
-  void foo(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response, String s) { // Compliant
+  void foo(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response, String s) {
     System.out.println(s);
   }
 
-  void bar(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response, String unused) { // Noncompliant {{Remove this unused method parameter "unused".}}
+  void bar(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response, String unused) {
     System.out.println("");
   }
 
-  void qix(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) { // Compliant
+  void qix(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) {
     System.out.println("");
   }
 }
 
 class JakartaStrutsAction2 extends BaseAction {
-  void foo(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response, String unused) { // Noncompliant {{Remove this unused method parameter "unused".}}
+  void foo(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response, String unused) {
     System.out.println("");
   }
 
-  void bar(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) { // Compliant
+  void bar(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) {
     System.out.println("");
   }
 }
 
 class JakartaNotStrutsAction {
-  void bar(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) { // Noncompliant {{Remove this unused method parameter "response".}}
+  void bar(ActionMapping mapping, ActionForm form, jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) {
     System.out.println(mapping);
     System.out.println(form);
     System.out.println(request);

@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"r--------\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 15,
+                  "endLine": 22,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"r--r--r--\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 15,
+                  "endLine": 24,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rw-------\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 15,
+                  "endLine": 25,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rw-r-----\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 15,
+                  "endLine": 26,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rw-r--r--\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 15,
+                  "endLine": 27,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rw-rw----\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 15,
+                  "endLine": 28,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rw-rw-r--\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 15,
+                  "endLine": 29,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rw-rw-rw-\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 15,
+                  "endLine": 30,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rwx------\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 15,
+                  "endLine": 31,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rwxr-x---\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 16,
+                  "endLine": 32,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rwxr-xr-x\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 16,
+                  "endLine": 33,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rwxrwx---\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 16,
+                  "endLine": 34,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rwxrwxr-x\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 16,
+                  "endLine": 35,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "If this is a file permission mode, use the symbolic permission string \"rwxrwxrwx\"; otherwise use the decimal value. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 16,
+                  "endLine": 36,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 11,
+                  "endLine": 16,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 11,
+                  "endLine": 17,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 11,
+                  "endLine": 18,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 11,
+                  "endLine": 19,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 11,
+                  "endLine": 20,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 16,
+                  "endLine": 37,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 16,
+                  "endLine": 38,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 16,
+                  "endLine": 39,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 21,
+                  "endLine": 49,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 11,
+                  "endLine": 5,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1314",
+          "level": "warning",
+          "message": {
+            "text": "Use decimal values instead of octal ones. If an octal value is intended, use the more explicit \"0_\" prefix."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OctalValuesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 21,
+                  "endLine": 50,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

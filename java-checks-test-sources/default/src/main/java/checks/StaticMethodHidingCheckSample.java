@@ -20,8 +20,8 @@ class StaticMethodHidingCheckSample {
   }
 
   static class Dog extends Animal {
-    static void describe() { // Noncompliant {{Rename this method; it hides "describe" in "Animal".}}
-//              ^^^^^^^^
+    static void describe() {
+
     }
   }
 
@@ -38,11 +38,11 @@ class StaticMethodHidingCheckSample {
   }
 
   static class CustomFormatter extends Formatter {
-    static String format(String input) { // Noncompliant {{Rename this method; it hides "format" in "Formatter".}}
+    static String format(String input) {
       return input.trim();
     }
 
-    static String format(String input, int width) { // Noncompliant {{Rename this method; it hides "format" in "Formatter".}}
+    static String format(String input, int width) {
       return input.trim();
     }
   }
@@ -55,12 +55,12 @@ class StaticMethodHidingCheckSample {
   }
 
   static class Middle extends Base {
-    static void process() { // Noncompliant {{Rename this method; it hides "process" in "Base".}}
+    static void process() {
     }
   }
 
   static class Leaf extends Middle {
-    static void process() { // Noncompliant {{Rename this method; it hides "process" in "Middle".}}
+    static void process() {
     }
   }
 
@@ -72,7 +72,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildA extends ParentA {
-    static void compute(String x) { // Compliant - different param type
+    static void compute(String x) {
     }
   }
 
@@ -84,7 +84,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildB extends ParentB {
-    static void compute(int x, int y) { // Compliant - different param count
+    static void compute(int x, int y) {
     }
   }
 
@@ -97,7 +97,7 @@ class StaticMethodHidingCheckSample {
 
   static class ChildC extends ParentC {
     @Override
-    void display() { // Compliant - instance method override
+    void display() {
     }
   }
 
@@ -109,7 +109,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class Unrelated2 {
-    static void helper() { // Compliant - no inheritance relationship
+    static void helper() {
     }
   }
 
@@ -121,7 +121,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildD extends ParentD {
-    static void calculateExtended() { // Compliant - different name
+    static void calculateExtended() {
     }
   }
 
@@ -133,7 +133,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildE extends ParentE {
-    static void internalHelper() { // Compliant - parent method is private
+    static void internalHelper() {
     }
   }
 
@@ -145,7 +145,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class Printer implements Printable {
-    static void print() { // Compliant - interface static methods are not inherited
+    static void print() {
     }
   }
 
@@ -157,7 +157,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class GenericChild extends GenericParent<Integer> {
-    static void transform(List<String> items) { // Noncompliant {{Rename this method; it hides "transform" in "GenericParent".}}
+    static void transform(List<String> items) {
     }
   }
 
@@ -176,7 +176,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class GrandChild extends IntermediateParent {
-    static void legacy() { // Noncompliant {{Rename this method; it hides "legacy" in "GrandParent".}}
+    static void legacy() {
     }
   }
 
@@ -184,7 +184,7 @@ class StaticMethodHidingCheckSample {
   // Covers the branch where declaration() returns null
 
   static class MyThread extends Thread {
-    public static void sleep(long millis) throws InterruptedException { // Noncompliant {{Rename this method; it hides "sleep" in "Thread".}}
+    public static void sleep(long millis) throws InterruptedException {
     }
   }
 
@@ -195,7 +195,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildWithMethodSameNameAsField extends ParentWithField {
-    static void action() { // Compliant - parent has a field, not a method
+    static void action() {
     }
   }
 
@@ -210,7 +210,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ChildWithStaticMethod extends ParentWithInstanceMethod {
-    static void doWork(String s) { // Noncompliant {{Rename this method; it hides "doWork" in "ParentWithInstanceMethod".}}
+    static void doWork(String s) {
     }
   }
 
@@ -225,10 +225,10 @@ class StaticMethodHidingCheckSample {
   }
 
   static class MultiChild extends MultiParent {
-    static void first() { // Noncompliant {{Rename this method; it hides "first" in "MultiParent".}}
+    static void first() {
     }
 
-    static void second() { // Noncompliant {{Rename this method; it hides "second" in "MultiParent".}}
+    static void second() {
     }
   }
 
@@ -245,12 +245,12 @@ class StaticMethodHidingCheckSample {
 
   static class DeprecatingChild extends DeprecatingParent {
     @Deprecated
-    static void oldMethod() { // Compliant - intentional hiding with @Deprecated
+    static void oldMethod() {
       throw new UnsupportedOperationException();
     }
 
     @Deprecated
-    static String convert(String input) { // Compliant - intentional hiding with @Deprecated
+    static String convert(String input) {
       throw new UnsupportedOperationException();
     }
   }
@@ -264,7 +264,7 @@ class StaticMethodHidingCheckSample {
 
   static class DoNotCallChild extends DoNotCallParent {
     @DoNotCall("Use alternative method")
-    static void unsafeMethod() { // Compliant - intentional hiding with @DoNotCall
+    static void unsafeMethod() {
       throw new UnsupportedOperationException();
     }
   }
@@ -279,7 +279,7 @@ class StaticMethodHidingCheckSample {
 
   static class InlineMeChild extends InlineMeParent {
     @InlineMe(replacement = "InlineMeParent.newFormat(input)")
-    static String oldFormat(String input) { // Compliant - intentional hiding with @InlineMe
+    static String oldFormat(String input) {
       return input;
     }
   }
@@ -293,7 +293,7 @@ class StaticMethodHidingCheckSample {
 
   static class ObsoleteChild extends ObsoleteParent {
     @ApiStatus.Obsolete
-    static void oldApi() { // Compliant - intentional hiding with @ApiStatus.Obsolete
+    static void oldApi() {
     }
   }
 
@@ -306,7 +306,7 @@ class StaticMethodHidingCheckSample {
 
   static class ScheduledForRemovalChild extends ScheduledForRemovalParent {
     @ApiStatus.ScheduledForRemoval
-    static void legacyMethod() { // Compliant - intentional hiding with @ApiStatus.ScheduledForRemoval
+    static void legacyMethod() {
     }
   }
 
@@ -320,7 +320,7 @@ class StaticMethodHidingCheckSample {
   static class CombinedChild extends CombinedParent {
     @Deprecated
     @DoNotCall("Use newApi instead")
-    static void legacyApi() { // Compliant - intentional hiding with @Deprecated and @DoNotCall
+    static void legacyApi() {
       throw new UnsupportedOperationException();
     }
   }
@@ -333,7 +333,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class PlainChild extends PlainParent {
-    static void compute() { // Noncompliant {{Rename this method; it hides "compute" in "PlainParent".}}
+    static void compute() {
     }
   }
 
@@ -365,23 +365,23 @@ class StaticMethodHidingCheckSample {
   }
 
   static class ImmutableSetLike extends ImmutableCollectionLike {
-    static ImmutableSetLike of() { // Compliant - covariant static factory
+    static ImmutableSetLike of() {
       return new ImmutableSetLike();
     }
 
-    static List<String> copyOf(Collection<String> elements) { // Noncompliant {{Rename this method; it hides "copyOf" in "ImmutableCollectionLike".}}
+    static List<String> copyOf(Collection<String> elements) {
       return new ArrayList<>(elements);
     }
 
-    static Object create() { // Noncompliant {{Rename this method; it hides "create" in "ImmutableCollectionLike".}}
+    static Object create() {
       return new Object();
     }
 
-    static String helper() { // Noncompliant {{Rename this method; it hides "helper" in "ImmutableCollectionLike".}}
+    static String helper() {
       return "";
     }
 
-    static Builder builder() { // Compliant - covariant static factory returning a nested type
+    static Builder builder() {
       return new Builder();
     }
 
@@ -396,7 +396,7 @@ class StaticMethodHidingCheckSample {
   }
 
   static class SameReturnChild extends SameReturnParent {
-    static Integer value() { // Noncompliant {{Rename this method; it hides "value" in "SameReturnParent".}}
+    static Integer value() {
       return 2;
     }
   }
@@ -414,11 +414,11 @@ class StaticMethodHidingCheckSample {
   }
 
   public static class ChildTestCase extends ParentTestCase {
-    public static Test suite() { // Compliant - JUnit 3 suite
+    public static Test suite() {
       return new TestSuite(ChildTestCase.class);
     }
 
-    public static Test other() { // Noncompliant {{Rename this method; it hides "other" in "ParentTestCase".}}
+    public static Test other() {
       return new TestSuite(ChildTestCase.class);
     }
   }
@@ -430,7 +430,7 @@ class StaticMethodHidingCheckSample {
   }
 
   public static class ChildTestSuiteCase extends ParentTestSuiteCase {
-    public static TestSuite suite() { // Compliant - JUnit 3 suite
+    public static TestSuite suite() {
       return new TestSuite(ChildTestSuiteCase.class);
     }
   }

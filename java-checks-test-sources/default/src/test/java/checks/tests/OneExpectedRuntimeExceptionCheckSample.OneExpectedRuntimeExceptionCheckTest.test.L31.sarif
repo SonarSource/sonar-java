@@ -1,0 +1,2191 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 5,
+                  "endLine": 100,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 7,
+                  "endLine": 102,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 9,
+                  "endLine": 104,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 5,
+                  "endLine": 112,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 7,
+                  "endLine": 113,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 11,
+                  "endLine": 113,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 5,
+                  "endLine": 119,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 7,
+                  "endLine": 120,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 7,
+                  "endLine": 121,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 5,
+                  "endLine": 127,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 128,
+                  "startColumn": 7,
+                  "endLine": 128,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 7,
+                  "endLine": 129,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 5,
+                  "endLine": 135,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 7,
+                  "endLine": 136,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 7,
+                  "endLine": 137,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 196,
+                  "startColumn": 8,
+                  "endLine": 196,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 198,
+                  "startColumn": 15,
+                  "endLine": 198,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 200,
+                  "startColumn": 11,
+                  "endLine": 200,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 8,
+                  "endLine": 210,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 33,
+                  "endLine": 210,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 37,
+                  "endLine": 210,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 215,
+                  "startColumn": 8,
+                  "endLine": 215,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 215,
+                  "startColumn": 33,
+                  "endLine": 215,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 215,
+                  "startColumn": 37,
+                  "endLine": 215,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 8,
+                  "endLine": 219,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 33,
+                  "endLine": 219,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 37,
+                  "endLine": 219,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 223,
+                  "startColumn": 8,
+                  "endLine": 223,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 223,
+                  "startColumn": 33,
+                  "endLine": 223,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 223,
+                  "startColumn": 37,
+                  "endLine": 223,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 232,
+                  "startColumn": 8,
+                  "endLine": 232,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 232,
+                  "startColumn": 25,
+                  "endLine": 232,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 232,
+                  "startColumn": 29,
+                  "endLine": 232,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 235,
+                  "startColumn": 8,
+                  "endLine": 235,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 235,
+                  "startColumn": 29,
+                  "endLine": 235,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 235,
+                  "startColumn": 33,
+                  "endLine": 235,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 246,
+                  "startColumn": 5,
+                  "endLine": 246,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 246,
+                  "startColumn": 56,
+                  "endLine": 246,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 246,
+                  "startColumn": 75,
+                  "endLine": 246,
+                  "endColumn": 78
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 248,
+                  "startColumn": 5,
+                  "endLine": 248,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 248,
+                  "startColumn": 56,
+                  "endLine": 248,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 248,
+                  "startColumn": 75,
+                  "endLine": 248,
+                  "endColumn": 78
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 254,
+                  "startColumn": 5,
+                  "endLine": 254,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 254,
+                  "startColumn": 56,
+                  "endLine": 254,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 254,
+                  "startColumn": 97,
+                  "endLine": 254,
+                  "endColumn": 100
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 5,
+                  "endLine": 257,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 56,
+                  "endLine": 257,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 101,
+                  "endLine": 257,
+                  "endColumn": 104
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 260,
+                  "startColumn": 5,
+                  "endLine": 260,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 260,
+                  "startColumn": 56,
+                  "endLine": 260,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 260,
+                  "startColumn": 100,
+                  "endLine": 260,
+                  "endColumn": 103
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 260,
+                  "startColumn": 108,
+                  "endLine": 260,
+                  "endColumn": 111
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 5,
+                  "endLine": 263,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 56,
+                  "endLine": 263,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 80,
+                  "endLine": 263,
+                  "endColumn": 82
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 83,
+                  "endLine": 263,
+                  "endColumn": 86
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 5,
+                  "endLine": 266,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 56,
+                  "endLine": 266,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 79,
+                  "endLine": 266,
+                  "endColumn": 81
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 82,
+                  "endLine": 266,
+                  "endColumn": 85
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 5,
+                  "endLine": 269,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 56,
+                  "endLine": 269,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 79,
+                  "endLine": 269,
+                  "endColumn": 81
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 82,
+                  "endLine": 269,
+                  "endColumn": 85
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 90,
+                  "endLine": 269,
+                  "endColumn": 93
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 276,
+                  "startColumn": 5,
+                  "endLine": 276,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 276,
+                  "startColumn": 56,
+                  "endLine": 276,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 276,
+                  "startColumn": 79,
+                  "endLine": 276,
+                  "endColumn": 90
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 276,
+                  "startColumn": 91,
+                  "endLine": 276,
+                  "endColumn": 104
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 277,
+                  "startColumn": 5,
+                  "endLine": 277,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 277,
+                  "startColumn": 56,
+                  "endLine": 277,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 277,
+                  "startColumn": 79,
+                  "endLine": 277,
+                  "endColumn": 91
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 277,
+                  "startColumn": 92,
+                  "endLine": 277,
+                  "endColumn": 105
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 5,
+                  "endLine": 278,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 56,
+                  "endLine": 278,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 79,
+                  "endLine": 278,
+                  "endColumn": 88
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 278,
+                  "startColumn": 89,
+                  "endLine": 278,
+                  "endColumn": 102
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 279,
+                  "startColumn": 5,
+                  "endLine": 279,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 279,
+                  "startColumn": 56,
+                  "endLine": 279,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 279,
+                  "startColumn": 79,
+                  "endLine": 279,
+                  "endColumn": 88
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 279,
+                  "startColumn": 89,
+                  "endLine": 279,
+                  "endColumn": 92
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 279,
+                  "startColumn": 97,
+                  "endLine": 279,
+                  "endColumn": 100
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 5,
+                  "endLine": 48,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 53,
+                  "endLine": 48,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 65,
+                  "endLine": 48,
+                  "endColumn": 73
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5,
+                  "endLine": 57,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 53,
+                  "endLine": 57,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 57,
+                  "endLine": 57,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 5,
+                  "endLine": 58,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 53,
+                  "endLine": 58,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 57,
+                  "endLine": 58,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 5,
+                  "endLine": 59,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 53,
+                  "endLine": 59,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 57,
+                  "endLine": 59,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 5,
+                  "endLine": 60,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 11,
+                  "endLine": 61,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 9,
+                  "endLine": 62,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 5,
+                  "endLine": 64,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 11,
+                  "endLine": 66,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 9,
+                  "endLine": 68,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 22,
+                  "endLine": 71,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 70,
+                  "endLine": 71,
+                  "endColumn": 73
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 74,
+                  "endLine": 71,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 22,
+                  "endLine": 72,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 81,
+                  "endLine": 72,
+                  "endColumn": 84
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 85,
+                  "endLine": 72,
+                  "endColumn": 88
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 5,
+                  "endLine": 73,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 48,
+                  "endLine": 73,
+                  "endColumn": 51
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 52,
+                  "endLine": 73,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 5,
+                  "endLine": 74,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 48,
+                  "endLine": 74,
+                  "endColumn": 69
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 70,
+                  "endLine": 74,
+                  "endColumn": 91
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 5,
+                  "endLine": 94,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 53,
+                  "endLine": 94,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 65,
+                  "endLine": 94,
+                  "endColumn": 69
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5778",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 5,
+                  "endLine": 95,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 53,
+                  "endLine": 95,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedRuntimeExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 65,
+                  "endLine": 95,
+                  "endColumn": 69
+                }
+              },
+              "message": {
+                "text": "May throw a runtime exception"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

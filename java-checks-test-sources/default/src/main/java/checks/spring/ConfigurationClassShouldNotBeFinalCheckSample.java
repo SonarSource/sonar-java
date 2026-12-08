@@ -7,7 +7,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.stereotype.Component;
 
 @Configuration
-final class BasicFinalConfig { // Noncompliant {{Remove the "final" modifier from this "@Configuration" class.}}
+final class BasicFinalConfig {
 
   @Bean
   public String dataSource() {
@@ -16,7 +16,7 @@ final class BasicFinalConfig { // Noncompliant {{Remove the "final" modifier fro
 }
 
 @Configuration
-final class FinalConfigMultipleBeans { // Noncompliant
+final class FinalConfigMultipleBeans {
 
   @Bean
   public String foo() {
@@ -31,7 +31,7 @@ final class FinalConfigMultipleBeans { // Noncompliant
 
 @Configuration
 @EnableScheduling
-final class FinalConfigOtherAnnotations { // Noncompliant
+final class FinalConfigOtherAnnotations {
 
   @Bean
   public String scheduler() {
@@ -41,7 +41,7 @@ final class FinalConfigOtherAnnotations { // Noncompliant
 
 class OuterClass {
   @Configuration
-  public static final class NestedFinalConfig { // Noncompliant
+  public static final class NestedFinalConfig {
 
     @Bean
     public String taskScheduler() {
@@ -51,7 +51,7 @@ class OuterClass {
 }
 
 @Configuration(proxyBeanMethods = true)
-final class FinalConfigProxyEnabled { // Noncompliant
+final class FinalConfigProxyEnabled {
 
   @Bean
   public String dataSource() {
@@ -121,7 +121,7 @@ class OuterClassCompliant {
 // Meta-annotations like @SpringBootApplication are intentionally not detected by this rule
 // to avoid complexity with determining proxyBeanMethods for composed annotations
 @SpringBootApplication
-final class FinalSpringBootApplication { // Compliant - meta-annotations not detected
+final class FinalSpringBootApplication {
 
   @Bean
   public String appBean() {

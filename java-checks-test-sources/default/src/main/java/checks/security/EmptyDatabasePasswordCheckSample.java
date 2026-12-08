@@ -10,29 +10,29 @@ import static checks.security.EmptyDatabasePasswordCheckVariables.NON_EMPTY_PASS
 
 class EmptyDatabasePasswordCheckSample {
   void foo(Properties connectionProps, String unknown) throws SQLException {
-    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", ""); // Noncompliant {{Add password protection to this database.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", "");
+
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", "Foo");
 
     String pwd = "";
-//               ^^>
-    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", pwd); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", pwd);
+
 
     String pwd2 = "foo";
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", pwd2);
 
     String pRef = "";
-//                ^^>
+
     String pwd3 = pRef;
-//                ^^^^>
-    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", pwd3); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", pwd3);
+
 
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", getPassword());
 
-    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", EMPTY_PASSWORD); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", EMPTY_PASSWORD);
+
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", NON_EMPTY_PASSWORD);
 
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", unknown);
@@ -40,15 +40,15 @@ class EmptyDatabasePasswordCheckSample {
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", null);
 
     DriverManager.getConnection("jdbc:db2://myhost:5021/mydb:user=dbadm;password=foo");
-    DriverManager.getConnection("jdbc:db2://myhost:5021/mydb:user=dbadm;password="); // Noncompliant
-    DriverManager.getConnection("jdbc:db2://myhost:5021/mydb:password=;user=dbadm"); // Noncompliant
+    DriverManager.getConnection("jdbc:db2://myhost:5021/mydb:user=dbadm;password=");
+    DriverManager.getConnection("jdbc:db2://myhost:5021/mydb:password=;user=dbadm");
 
     DriverManager.getConnection("jdbc:mysql://localhost:3306?user=dbadm&password=foo");
-    DriverManager.getConnection("jdbc:mysql://localhost:3306?user=dbadm&password="); // Noncompliant
-    DriverManager.getConnection("jdbc:mysql://localhost:3306?password=&user=dbadm"); // Noncompliant
+    DriverManager.getConnection("jdbc:mysql://localhost:3306?user=dbadm&password=");
+    DriverManager.getConnection("jdbc:mysql://localhost:3306?password=&user=dbadm");
 
     String string = "jdbc:db2://myhost:5021/mydb:user=dbadm;password=";
-    DriverManager.getConnection(string); // Noncompliant
+    DriverManager.getConnection(string);
 
     String url = null;
     DriverManager.getConnection(url);
@@ -67,7 +67,7 @@ class EmptyDatabasePasswordCheckSample {
 
     DriverManager.getConnection("jdbc:oracle:oci8:scott/tiger@myhost");
 
-    DriverManager.getConnection("jdbc:oracle:oci8:   /@myhost"); // Compliant even though the URL is not accepted by the driver
+    DriverManager.getConnection("jdbc:oracle:oci8:   /@myhost");
 
     DriverManager.getConnection("jdbc:derby:memory:myDB;create=true", "AppLogin", unknown);
 
@@ -80,21 +80,21 @@ class EmptyDatabasePasswordCheckSample {
 
   void missingPassword() throws SQLException {
     // empty (password=)
-    DriverManager.getConnection("jdbc:mysql://address=(host=myhost1)(port=1111)(user=sandy)(password=),address=(host=myhost2)(port=2222)(user=finn)(password=)/db"); // Noncompliant
+    DriverManager.getConnection("jdbc:mysql://address=(host=myhost1)(port=1111)(user=sandy)(password=),address=(host=myhost2)(port=2222)(user=finn)(password=)/db");
     // empty ,password=)
-    DriverManager.getConnection("jdbc:mysql://[(host=myhost1,port=1111,user=sandy,password=secret),(host=myhost2,port=2222,user=finn,password=)]/db"); // Noncompliant
+    DriverManager.getConnection("jdbc:mysql://[(host=myhost1,port=1111,user=sandy,password=secret),(host=myhost2,port=2222,user=finn,password=)]/db");
 
     // empty &password= at the end
-    DriverManager.getConnection("jdbc:mysql://localhost:1111/db?user=user&password="); // Noncompliant
+    DriverManager.getConnection("jdbc:mysql://localhost:1111/db?user=user&password=");
     // empty ?password=&
-    DriverManager.getConnection("jdbc:mysql://localhost:1111/db?password=&user=user"); // Noncompliant
+    DriverManager.getConnection("jdbc:mysql://localhost:1111/db?password=&user=user");
 
 
 
     // empty ;password=;
-    DriverManager.getConnection("jdbc:derby:sample;password=;user=jill"); // Noncompliant
+    DriverManager.getConnection("jdbc:derby:sample;password=;user=jill");
     // empty ;password= at the end
-    DriverManager.getConnection("jdbc:derby:sample;user=jill;password="); // Noncompliant
+    DriverManager.getConnection("jdbc:derby:sample;user=jill;password=");
   }
 
   void compliantNoPassword() throws SQLException {

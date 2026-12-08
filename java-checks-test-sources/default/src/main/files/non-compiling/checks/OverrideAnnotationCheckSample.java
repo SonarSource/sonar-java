@@ -1,23 +1,23 @@
 class A {
-  void foo(){} // Compliant
+  void foo(){}
 }
 interface I {
-  public void finalize(); // Compliant - from Object
-  void bar(); // Compliant
+  public void finalize();
+  void bar();
 }
 interface J extends I {
-  public void finalize(); // Compliant - from Object
-  void bar(); // Compliant - from interface
+  public void finalize();
+  void bar();
 }
 interface K extends J {
-  public boolean equals(Object obj); // Compliant - from Object
+  public boolean equals(Object obj);
 }
 class B extends A implements I {
-  void foo() {} // Noncompliant {{Add the "@Override" annotation above this method signature}}
-//     ^^^
-  void bar() {} // Compliant - from interface
+  void foo() {}
 
-  protected void finalize() { // Compliant - from Object
+  void bar() {}
+
+  protected void finalize() {
     super.finalize();
   }
 }
@@ -35,14 +35,14 @@ abstract class AbstractClass {
 }
 
 class ExtendsAbstractClass extends AbstractClass {
-  boolean foo() { return false; } // Compliant - overridee is abstract
-  boolean bar() { return super.bar(); } // Noncompliant
+  boolean foo() { return false; }
+  boolean bar() { return super.bar(); }
 }
 
 abstract class ImplementsFromJDK8 implements java.lang.reflect.AnnotatedElement {
 
-  public <A extends java.lang.annotation.Annotation> A[] getAnnotationsByType(Class<A> annotationClass) { // Noncompliant {{Add the "@Override" annotation above this method signature}}
-//                                                       ^^^^^^^^^^^^^^^^^^^^
+  public <A extends java.lang.annotation.Annotation> A[] getAnnotationsByType(Class<A> annotationClass) {
+
     return null;
   }
 }

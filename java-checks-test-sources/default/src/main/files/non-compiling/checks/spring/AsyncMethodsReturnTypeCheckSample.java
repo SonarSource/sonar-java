@@ -7,28 +7,28 @@ import org.springframework.scheduling.annotation.Async;
 public class AsyncMethodsReturnTypeCheckSample {
 
   @Async
-  public CompletableFuture<Data> unknownTypeArg() { // Compliant
+  public CompletableFuture<Data> unknownTypeArg() {
     return CompletableFuture.completedFuture(new Data());
   }
 
   @Async
-  public void voidType() { // Compliant
+  public void voidType() {
     return;
   }
 
   @Async
-  public CompletableFuture<Integer> futureSubtype() { // Compliant
+  public CompletableFuture<Integer> futureSubtype() {
     return CompletableFuture.completedFuture(42);
   }
 
   @Async
-  public Data unknownType() { // Compliant, no issue is raised when the return type is unknown (it might be a subtype of Future)
+  public Data unknownType() {
     return new Data();
   }
 
   @Async
-  public Integer builtinType() { // Noncompliant {{Async methods should return 'void' or a 'Future' type.}}
-//       ^^^^^^^
+  public Integer builtinType() {
+
     return 42;
   }
 

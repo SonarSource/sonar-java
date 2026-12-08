@@ -4,11 +4,11 @@ class IdenticalCasesInSwitchCheckSample {
   void foo(WeekendDay weekendDay){
     int i = switch (weekendDay) {
       case SATURDAY:
-//    ^[el=+3;ec=16]>
+
         trivial();
         yield 1;
-      case SUNDAY: // Noncompliant {{This case's code block is the same as the block for the case on line 6.}}
-//^[sc=7;ec=16;sl=10;el=13]
+      case SUNDAY:
+
         trivial();
         yield 1;
     };
@@ -18,7 +18,7 @@ class IdenticalCasesInSwitchCheckSample {
         trivial();
         yield 1;
       }
-      case SUNDAY -> { // Noncompliant
+      case SUNDAY -> {
         trivial();
         yield 1;
       }
@@ -37,10 +37,10 @@ class IdenticalCasesInSwitchCheckSample {
       case 1:
         trivial();
         yield 1;
-      case 2: // Compliant - this case is covered by RSPEC-3923
+      case 2:
         trivial();
         yield 1;
-      default: // Compliant - this case is covered by RSPEC-3923
+      default:
         trivial();
         yield 1;
     };

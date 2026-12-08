@@ -1,0 +1,869 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 3,
+                  "endLine": 10,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 3,
+                  "endLine": 9,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 10,
+                        "endLine": 10,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 3,
+                  "endLine": 120,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 3,
+                  "endLine": 119,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 120,
+                        "startColumn": 10,
+                        "endLine": 120,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property_jspecify:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 3,
+                  "endLine": 13,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 3,
+                  "endLine": 14,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 10,
+                        "endLine": 13,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 3,
+                  "endLine": 18,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 3,
+                  "endLine": 17,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 18,
+                        "endLine": 18,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 3,
+                  "endLine": 22,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 3,
+                  "endLine": 21,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 10,
+                        "endLine": 22,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 3,
+                  "endLine": 28,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 3,
+                  "endLine": 27,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 18,
+                        "endLine": 28,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 3,
+                  "endLine": 45,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 3,
+                  "endLine": 44,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 41,
+                        "startColumn": 61,
+                        "endLine": 41,
+                        "endColumn": 88
+                      },
+                      "insertedContent": {
+                        "text": "\"${non.compliant.constant:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Set null as default value locally"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 18,
+                        "endLine": 45,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "\"${non.compliant.constant:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 3,
+                  "endLine": 54,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 3,
+                  "endLine": 53,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 44,
+                        "endLine": 50,
+                        "endColumn": 71
+                      },
+                      "insertedContent": {
+                        "text": "\"${non.compliant.constant:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": {
+                "text": "Set null as default value locally"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 10,
+                        "endLine": 54,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": "\"${non.compliant.constant:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this field."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 3,
+                  "endLine": 60,
+                  "endColumn": 79
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 3,
+                  "endLine": 59,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value locally"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 60,
+                        "startColumn": 10,
+                        "endLine": 60,
+                        "endColumn": 78
+                      },
+                      "insertedContent": {
+                        "text": "\"${myPropertyWithoutDefault:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 29,
+                  "endLine": 33,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 19,
+                  "endLine": 33,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 36,
+                        "endLine": 33,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 19,
+                  "endLine": 37,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 52,
+                  "endLine": 37,
+                  "endColumn": 61
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 34,
+                        "endLine": 37,
+                        "endColumn": 50
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6816",
+          "level": "warning",
+          "message": {
+            "text": "Provide a default null value for this parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 3,
+                  "endLine": 72,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 42,
+                  "endLine": 73,
+                  "endColumn": 51
+                }
+              },
+              "message": {
+                "text": "The nullable annotation"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Set null as default value"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "NullableInjectedFieldsHaveDefaultValueSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 72,
+                        "startColumn": 10,
+                        "endLine": 72,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "\"${my.property:#{null}}\""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

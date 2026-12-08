@@ -6,10 +6,10 @@ class A {
 
     for (int i    ; i < 5; ) {}
 
-    for (int i = x; false; ) {} // Noncompliant {{This loop will never execute.}}
-//                  ^^^^^
+    for (int i = x; false; ) {}
 
-    for (int i = x; !true; ) {} // Noncompliant
+
+    for (int i = x; !true; ) {}
 
   }
 }

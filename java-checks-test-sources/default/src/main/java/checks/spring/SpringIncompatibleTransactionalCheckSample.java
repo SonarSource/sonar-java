@@ -15,7 +15,7 @@ public class SpringIncompatibleTransactionalCheckSample {
 
   @Transactional
   public void springTransactionalDefault() {
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^>
+
   }
 
   @Transactional
@@ -23,13 +23,13 @@ public class SpringIncompatibleTransactionalCheckSample {
   }
 
   public void nonTransactional() {
-    springTransactionalDefault(); // Noncompliant {{"springTransactionalDefault's" @Transactional requirement is incompatible with the one for this method.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    springTransactionalDefault();
+
     unexpectedStaticMethodAnnotatedWithTransactional(); // ignore static methods, Spring does not support @Transactional on static methods.
 
     other.springTransactionalDefault();
     getOther().springTransactionalDefault();
-    this.springTransactionalDefault(); // Noncompliant
+    this.springTransactionalDefault();
 
     equals(other);
     this.equals(other);
@@ -45,13 +45,13 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
 
   public void nonTransactional() {
     nonTransactional();
-    transactional(); // Noncompliant
-    mandatory(); // Noncompliant
-    nested(); // Noncompliant
+    transactional();
+    mandatory();
+    nested();
     never();
     notSupported();
-    required(); // Noncompliant
-    requiresNew(); // Noncompliant
+    required();
+    requiresNew();
     supports();
   }
 
@@ -60,11 +60,11 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
     nonTransactional();
     transactional();
     mandatory();
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
+    nested();
+    never();
+    notSupported();
     required();
-    requiresNew(); // Noncompliant
+    requiresNew();
     supports();
   }
 
@@ -73,11 +73,11 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
     nonTransactional();
     transactional();
     mandatory();
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
+    nested();
+    never();
+    notSupported();
     required();
-    requiresNew(); // Noncompliant
+    requiresNew();
     supports();
   }
 
@@ -86,11 +86,11 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
     nonTransactional();
     transactional();
     mandatory();
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
+    nested();
+    never();
+    notSupported();
     required();
-    requiresNew(); // Noncompliant
+    requiresNew();
     supports();
   }
 
@@ -99,37 +99,37 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
     nonTransactional();
     transactional();
     mandatory();
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
+    nested();
+    never();
+    notSupported();
     required();
-    requiresNew(); // Noncompliant
+    requiresNew();
     supports();
   }
 
   @Transactional(propagation = Propagation.NEVER)
   public void never() {
     nonTransactional();
-    transactional(); // Noncompliant
-    mandatory(); // Noncompliant
-    nested(); // Noncompliant
+    transactional();
+    mandatory();
+    nested();
     never();
     notSupported();
-    required(); // Noncompliant
-    requiresNew(); // Noncompliant
+    required();
+    requiresNew();
     supports();
   }
 
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
   public void notSupported() {
     nonTransactional();
-    transactional(); // Noncompliant
-    mandatory(); // Noncompliant
-    nested(); // Noncompliant
+    transactional();
+    mandatory();
+    nested();
     never();
     notSupported();
-    required(); // Noncompliant
-    requiresNew(); // Noncompliant
+    required();
+    requiresNew();
     supports();
   }
 
@@ -138,11 +138,11 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
     nonTransactional();
     transactional();
     mandatory();
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
+    nested();
+    never();
+    notSupported();
     required();
-    requiresNew(); // Noncompliant
+    requiresNew();
     supports();
   }
 
@@ -151,24 +151,24 @@ class SpringIncompatibleTransactionalCheckSampleIncompatibilityMatrix {
     nonTransactional();
     transactional();
     mandatory();
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
+    nested();
+    never();
+    notSupported();
     required();
-    requiresNew(); // Noncompliant
+    requiresNew();
     supports();
   }
 
   @Transactional(propagation = Propagation.SUPPORTS)
   public void supports() {
     nonTransactional();
-    transactional(); // Noncompliant
-    mandatory(); // Noncompliant
-    nested(); // Noncompliant
-    never(); // Noncompliant
-    notSupported(); // Noncompliant
-    required(); // Noncompliant
-    requiresNew(); // Noncompliant
+    transactional();
+    mandatory();
+    nested();
+    never();
+    notSupported();
+    required();
+    requiresNew();
     supports();
   }
 
@@ -178,8 +178,8 @@ class SpringIncompatibleTransactionalCheckSampleSupportJavaxTransactional {
 
   public void nonTransactional() {
 
-    javaxTransactionalDefault(); // Noncompliant
-    javaxTransactionalRequired(); // Noncompliant
+    javaxTransactionalDefault();
+    javaxTransactionalRequired();
     javaxTransactionalNotSupported();
     javaxTransactionalNever();
   }
@@ -265,7 +265,7 @@ abstract class SpringIncompatibleTransactionalCheckSampleAbstractClass {
 
   @Transactional(propagation = Propagation.REQUIRED)
   public void methodB() {
-    methodA(); // Noncompliant
+    methodA();
   }
 
 }
@@ -279,7 +279,7 @@ class SpringIncompatibleTransactionalCheckSampleComplexMethodInvocation {
 
   @Transactional(propagation = Propagation.REQUIRED)
   public int methodB() {
-    methodA().length(); // Noncompliant
+    methodA().length();
     return 1;
   }
 
@@ -364,8 +364,8 @@ class SpringIncompatibleTransactionalCheckSampleSupportTransactionTemplate {
     // self-invocations that require a transaction would still be problematic. Resolving the template's propagation
     // statically requires data-flow / symbolic-execution techniques and is out of scope for this rule.
     transactionTemplate.executeWithoutResult(status -> {
-      retry(id); // compliant - inside a TransactionTemplate callback: a transaction is already active
-      retryNew(id); // compliant - self-invocation reports are suppressed inside TransactionTemplate callbacks
+      retry(id);
+      retryNew(id);
     });
     transactionTemplate.execute(status -> {
       retry(id);
@@ -373,7 +373,7 @@ class SpringIncompatibleTransactionalCheckSampleSupportTransactionTemplate {
       return id.toString();
     });
 
-    retry(id); // Noncompliant {{"retry's" @Transactional requirement is incompatible with the one for this method.}} [[secondary=354]]
-    retryNew(id); // Noncompliant {{"retryNew's" @Transactional requirement is incompatible with the one for this method.}} [[secondary=358]]
+    retry(id);
+    retryNew(id);
   }
 }

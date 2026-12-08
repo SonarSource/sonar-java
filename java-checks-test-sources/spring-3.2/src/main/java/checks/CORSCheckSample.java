@@ -10,35 +10,35 @@ public class CORSCheckSample {
 
   private void additional_Spring_5_3_methods() {
     CorsConfiguration configuration = new CorsConfiguration();
-    configuration.setAllowedOrigins(Arrays.asList("*")); // Noncompliant
-    configuration.setAllowedOrigins(List.of("*")); // Noncompliant
-    configuration.setAllowedOrigins(List.of("com.mycompany")); // Compliant
-    configuration.setAllowedOriginPatterns(List.of("*")); // Noncompliant
+    configuration.setAllowedOrigins(Arrays.asList("*"));
+    configuration.setAllowedOrigins(List.of("*"));
+    configuration.setAllowedOrigins(List.of("com.mycompany"));
+    configuration.setAllowedOriginPatterns(List.of("*"));
 
     CorsRegistration registration = new CorsRegistration("");
-    registration.allowedOrigins("*"); // Noncompliant
-    registration.allowedOriginPatterns("*"); // Noncompliant
+    registration.allowedOrigins("*");
+    registration.allowedOriginPatterns("*");
     registration.allowedOriginPatterns("com.mycompany/*"); // Complaint
 
     CorsRegistry registry = new CorsRegistry();
-    registry.addMapping("*"); // Noncompliant
-    registry.addMapping("com.mycompany"); // Compliant
+    registry.addMapping("*");
+    registry.addMapping("com.mycompany");
     registry.addMapping("com.mycompany/*"); // Complaint
   }
 
   private void coverage() {
     CorsConfiguration configuration = new CorsConfiguration();
-    configuration.setAllowedOrigins(List.of("com.mycompany", "*", "com.yourcompany")); // Noncompliant
-    configuration.setAllowedOrigins(List.of("com.mycompany", "com.yourcompany")); // Compliant
-    configuration.setAllowedOrigins(List.of()); // Compliant
-    configuration.setAllowedOrigins(getList()); // Compliant
+    configuration.setAllowedOrigins(List.of("com.mycompany", "*", "com.yourcompany"));
+    configuration.setAllowedOrigins(List.of("com.mycompany", "com.yourcompany"));
+    configuration.setAllowedOrigins(List.of());
+    configuration.setAllowedOrigins(getList());
     var list = List.of("com.mycompany", "*", "com.yourcompany");
-    configuration.setAllowedOrigins(list); // Compliant
+    configuration.setAllowedOrigins(list);
 
     CorsRegistration registration = new CorsRegistration("");
-    registration.allowedOrigins("com.mycompany", "*", "com.yourcompany"); // Noncompliant
-    registration.allowedOrigins("com.mycompany", "com.yourcompany"); // Compliant
-    registration.allowedOrigins(); // Compliant
+    registration.allowedOrigins("com.mycompany", "*", "com.yourcompany");
+    registration.allowedOrigins("com.mycompany", "com.yourcompany");
+    registration.allowedOrigins();
   }
 
   private static List<String> getList() {

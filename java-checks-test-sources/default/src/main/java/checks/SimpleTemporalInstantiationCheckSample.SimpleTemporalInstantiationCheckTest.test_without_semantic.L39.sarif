@@ -1,0 +1,1779 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 12,
+                  "endLine": 106,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 106,
+                        "startColumn": 12,
+                        "endLine": 106,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 12,
+                  "endLine": 109,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 109,
+                        "startColumn": 12,
+                        "endLine": 109,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 17,
+                  "endLine": 20,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 17,
+                        "endLine": 20,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 17,
+                  "endLine": 21,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 17,
+                        "endLine": 21,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 17,
+                  "endLine": 25,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 25,
+                        "startColumn": 17,
+                        "endLine": 25,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 17,
+                  "endLine": 26,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 26,
+                        "startColumn": 17,
+                        "endLine": 26,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 17,
+                  "endLine": 27,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 17,
+                        "endLine": 27,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 17,
+                  "endLine": 52,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 52,
+                        "startColumn": 17,
+                        "endLine": 52,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 17,
+                  "endLine": 70,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 70,
+                        "startColumn": 17,
+                        "endLine": 70,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 17,
+                  "endLine": 73,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 17,
+                        "endLine": 73,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 17,
+                  "endLine": 88,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 88,
+                        "startColumn": 17,
+                        "endLine": 88,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 17,
+                  "endLine": 91,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now()"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 91,
+                        "startColumn": 17,
+                        "endLine": 91,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"Asia/Tokyo\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 17,
+                  "endLine": 67,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"Asia/Tokyo\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 17,
+                        "endLine": 67,
+                        "endColumn": 66
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"Asia/Tokyo\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 17,
+                  "endLine": 100,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 100,
+                        "startColumn": 17,
+                        "endLine": 100,
+                        "endColumn": 59
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 17,
+                  "endLine": 103,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 103,
+                        "startColumn": 17,
+                        "endLine": 103,
+                        "endColumn": 54
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 12,
+                  "endLine": 115,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 115,
+                        "startColumn": 12,
+                        "endLine": 115,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 12,
+                  "endLine": 118,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 118,
+                        "startColumn": 12,
+                        "endLine": 118,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 12,
+                  "endLine": 121,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 121,
+                        "startColumn": 12,
+                        "endLine": 121,
+                        "endColumn": 54
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 12,
+                  "endLine": 124,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 124,
+                        "startColumn": 12,
+                        "endLine": 124,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 12,
+                  "endLine": 127,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 127,
+                        "startColumn": 12,
+                        "endLine": 127,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 17,
+                  "endLine": 55,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 17,
+                        "endLine": 55,
+                        "endColumn": 61
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 17,
+                  "endLine": 79,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 79,
+                        "startColumn": 17,
+                        "endLine": 79,
+                        "endColumn": 61
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 17,
+                  "endLine": 82,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 82,
+                        "startColumn": 17,
+                        "endLine": 82,
+                        "endColumn": 58
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 17,
+                  "endLine": 85,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 17,
+                        "endLine": 85,
+                        "endColumn": 59
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 17,
+                  "endLine": 94,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 94,
+                        "startColumn": 17,
+                        "endLine": 94,
+                        "endColumn": 61
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(ZoneId.of(\"UTC\"))\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 17,
+                  "endLine": 97,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(ZoneId.of(\"UTC\"))"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 97,
+                        "startColumn": 17,
+                        "endLine": 97,
+                        "endColumn": 58
+                      },
+                      "insertedContent": {
+                        "text": "now(ZoneId.of(\"UTC\"))"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 17,
+                  "endLine": 30,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 17,
+                        "endLine": 30,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 17,
+                  "endLine": 31,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 17,
+                        "endLine": 31,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 17,
+                  "endLine": 32,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 32,
+                        "startColumn": 17,
+                        "endLine": 32,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 17,
+                  "endLine": 39,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 17,
+                        "endLine": 39,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 17,
+                  "endLine": 43,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 43,
+                        "startColumn": 17,
+                        "endLine": 43,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 17,
+                  "endLine": 44,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 17,
+                        "endLine": 44,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(clock)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 17,
+                  "endLine": 45,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(clock)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 17,
+                        "endLine": 45,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "now(clock)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(zoneId)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 12,
+                  "endLine": 112,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(zoneId)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 112,
+                        "startColumn": 12,
+                        "endLine": 112,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "now(zoneId)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(zoneId)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 17,
+                  "endLine": 61,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(zoneId)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 17,
+                        "endLine": 61,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "now(zoneId)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8695",
+          "level": "warning",
+          "message": {
+            "text": "Replace with \"now(zoneId)\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SimpleTemporalInstantiationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 17,
+                  "endLine": 76,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with now(zoneId)"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SimpleTemporalInstantiationCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 76,
+                        "startColumn": 17,
+                        "endLine": 76,
+                        "endColumn": 44
+                      },
+                      "insertedContent": {
+                        "text": "now(zoneId)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

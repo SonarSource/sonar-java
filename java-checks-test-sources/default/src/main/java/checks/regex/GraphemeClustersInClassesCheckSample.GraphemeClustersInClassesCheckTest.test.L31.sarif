@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 22,
+                  "endLine": 11,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 27,
+                  "endLine": 11,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 25,
+                  "endLine": 14,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 26,
+                  "endLine": 14,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 22,
+                  "endLine": 22,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 25,
+                  "endLine": 22,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 8,
+                  "endLine": 24,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 10,
+                  "endLine": 24,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 25,
+                  "endLine": 26,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 26,
+                  "endLine": 26,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 22,
+                  "endLine": 27,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 23,
+                  "endLine": 27,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 22,
+                  "endLine": 28,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 23,
+                  "endLine": 28,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 1 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 22,
+                  "endLine": 8,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 30,
+                  "endLine": 8,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 2 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 22,
+                  "endLine": 21,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 28,
+                  "endLine": 21,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 28,
+                  "endLine": 21,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 3 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 22,
+                  "endLine": 16,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 29,
+                  "endLine": 16,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 29,
+                  "endLine": 16,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 29,
+                  "endLine": 16,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5868",
+          "level": "warning",
+          "message": {
+            "text": "Extract 3 Grapheme Cluster(s) from this character class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 54,
+                  "endLine": 44,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 61,
+                  "endLine": 44,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 61,
+                  "endLine": 44,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "GraphemeClustersInClassesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 61,
+                  "endLine": 44,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

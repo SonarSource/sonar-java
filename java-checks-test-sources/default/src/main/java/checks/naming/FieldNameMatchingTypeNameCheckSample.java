@@ -1,8 +1,8 @@
 package checks.naming;
 
 class A {
-  String A; // Noncompliant {{Rename field "A"}}
-//       ^
+  String A;
+
   public String B;
   void A() {
   }
@@ -10,13 +10,13 @@ class A {
 class B extends A {
 }
 class aClass {
-  String AcLass; // Noncompliant
-//       ^^^^^^
-  aClass AClass; // Noncompliant
+  String AcLass;
+
+  aClass AClass;
   void method() {
     String AcLaSS;
   }
 }
 class AnotherClass {
-  static AnotherClass anotherClass; //compliant for singletons
+  static AnotherClass anotherClass;
 }

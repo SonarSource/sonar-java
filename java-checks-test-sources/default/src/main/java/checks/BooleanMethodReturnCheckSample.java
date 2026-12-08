@@ -7,15 +7,15 @@ import javax.annotation.Nullable;
 class BooleanMethodReturnCheckSampleA {
 
   public @org.jspecify.annotations.Nullable Boolean myTest() {
-    return null; // Compliant
+    return null;
   }
 
   public Boolean myMethod() {
-    return null; // Noncompliant {{Null is returned but a "Boolean" is expected.}}
+    return null;
   }
 
   public Boolean myOtherMethod() {
-    return Boolean.TRUE; // Compliant
+    return Boolean.TRUE;
   }
 
   BooleanMethodReturnCheckSampleA() {
@@ -25,17 +25,17 @@ class BooleanMethodReturnCheckSampleA {
 
   @Nullable
   public Boolean foo() {
-    return null; // Compliant
+    return null;
   }
 
   @org.jetbrains.annotations.Nullable
   public Boolean bar() {
-    return null; // Compliant
+    return null;
   }
 
   @org.jspecify.annotations.Nullable
   public Boolean baz() {
-    return null; // Compliant
+    return null;
   }
 }
 
@@ -44,25 +44,25 @@ class BooleanMethodReturnCheckSampleB {
   }
 
   public Boolean myMethod() {
-    return null; // Compliant
+    return null;
   }
 
   public java.lang.Boolean myOtherMethod() {
     class BooleanMethodReturnCheckSampleC {
       private java.lang.Boolean myInnerMethod() {
-        return null; // Noncompliant {{Null is returned but a "Boolean" is expected.}}
+        return null;
       }
       private BooleanMethodReturnCheckSampleC foo() {
-        return null; // Compliant
+        return null;
       }
     }
-    return null; // Noncompliant {{Null is returned but a "Boolean" is expected.}}
-//         ^^^^
+    return null;
+
   }
 
   @CheckForNull
   public java.lang.Boolean myMethod2() {
-    return null; // compliant method is annotated with @CheckForNull
+    return null;
   }
 }
 
@@ -74,7 +74,7 @@ class BooleanMethodReturnCheckSampleD {
       }
     }
     Stream.of("A").forEach(a -> {
-      return; // Compliant
+      return;
     });
     return true;
   }

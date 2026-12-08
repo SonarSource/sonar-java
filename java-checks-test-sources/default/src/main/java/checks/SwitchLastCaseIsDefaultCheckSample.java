@@ -5,40 +5,40 @@ import java.time.DayOfWeek;
 class SwitchLastCaseIsDefaultCheckSample {
   void foo(MyEnum myEnum, DayOfWeek dow) {
     
-    switch (myEnum) { // Compliant
+    switch (myEnum) {
       case A, B:
         break;
       case C:
         break;
     }
     
-    switch (0) { // Noncompliant {{Add a default case to this switch.}}
-//  ^^^^^^
+    switch (0) {
+
     }
 
-    switch (0) { // Noncompliant
+    switch (0) {
       case 0:
     }
 
-    switch (0) { // Compliant
+    switch (0) {
       default:
     }
 
-    switch (myEnum) { // Noncompliant {{Complete cases by adding the missing enum constants or add a default case to this switch.}}
+    switch (myEnum) {
       case A:
         break;
       case B:
         break;
     }
 
-    switch (myEnum) { // Compliant
+    switch (myEnum) {
       case A:
       case B:
       case C:
         break;
     }
 
-    switch (myEnum) { // Compliant
+    switch (myEnum) {
       case A:
       case B:
         break;
@@ -46,7 +46,7 @@ class SwitchLastCaseIsDefaultCheckSample {
         break;
     }
 
-    switch (dow) { // Noncompliant {{Complete cases by adding the missing enum constants or add a default case to this switch.}}
+    switch (dow) {
       case FRIDAY:
         break;
       case MONDAY:
@@ -60,7 +60,7 @@ class SwitchLastCaseIsDefaultCheckSample {
   record Phoenix() implements Animal { }
 
   static void sealedClass(Animal animal) {
-    switch (animal) { // Compliant
+    switch (animal) {
       case Cat ignored -> { }
       case Dog ignored -> { }
       case Phoenix ignored -> { }
@@ -68,14 +68,14 @@ class SwitchLastCaseIsDefaultCheckSample {
   }
 
   static void incompleteSealedClass(Animal animal) {
-    switch (animal) { // Compliant
+    switch (animal) {
       case Cat ignored -> { }
       default -> { }
     }
   }
 
   static void typePattern(Object object) {
-    switch (object) { // Compliant
+    switch (object) {
       case String s -> { }
       case Number n -> { }
       case Object o -> { } // alternative to default
@@ -83,14 +83,14 @@ class SwitchLastCaseIsDefaultCheckSample {
   }
 
   static void typePatternWithDefault(CharSequence cs) {
-    switch (cs) { // Compliant
+    switch (cs) {
       case String s -> { }
       case CharSequence c -> { } // type of the expression
     }
   }
 
   static void typePatternWithDefault(Object object) {
-    switch (object) { // Compliant
+    switch (object) {
       case String s -> { }
       case Number n -> { }
       default -> { }
@@ -100,7 +100,7 @@ class SwitchLastCaseIsDefaultCheckSample {
   record MyRecord(int x, int y) { }
 
   static void recordSwitch1(MyRecord object) {
-    switch (object) { // Compliant
+    switch (object) {
       case MyRecord(int x, int y) when x > 42 -> { }
       case MyRecord(int x, int y) -> { }
     }

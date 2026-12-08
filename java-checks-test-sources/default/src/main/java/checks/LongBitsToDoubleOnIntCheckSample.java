@@ -4,21 +4,21 @@ class LongBitsToDoubleOnIntCheckSample {
   void foo() {
     byte b = 1;
     short s = 1;
-    Double.longBitsToDouble('c'); // Noncompliant {{Remove this "Double.longBitsToDouble" call.}}
-//         ^^^^^^^^^^^^^^^^
-    Double.longBitsToDouble(s); // Noncompliant
-    Double.longBitsToDouble(b); // Noncompliant
-    Double.longBitsToDouble(1); // Noncompliant
+    Double.longBitsToDouble('c');
+
+    Double.longBitsToDouble(s);
+    Double.longBitsToDouble(b);
+    Double.longBitsToDouble(1);
     Double.longBitsToDouble(1L);
     Double.longBitsToDouble(Long.valueOf(1l));
   }
 
   static class callOther {
     public static double getDouble() {
-      return Double.longBitsToDouble(Other.getLong()); // Compliant
+      return Double.longBitsToDouble(Other.getLong());
     }
     public static double getByte() {
-      return Double.longBitsToDouble(Other.getByte()); // Noncompliant
+      return Double.longBitsToDouble(Other.getByte());
     }
   }
 

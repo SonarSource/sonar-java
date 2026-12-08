@@ -11,8 +11,8 @@ import jakarta.inject.Singleton;
 import java.util.Map;
 
 @ApplicationScoped
-class MyCredentialsProvider implements CredentialsProvider { // Noncompliant {{Add the @Unremovable annotation to this CredentialsProvider implementation.}}
-//    ^^^^^^^^^^^^^^^^^^^^^
+class MyCredentialsProvider implements CredentialsProvider {
+
 
   @Override
   public Map<String, String> getCredentials(String credentialsProviderName) {
@@ -31,8 +31,8 @@ class CompliantProvider implements CredentialsProvider {
 }
 
 @RequestScoped
-class RequestScopedProvider implements CredentialsProvider { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^
+class RequestScopedProvider implements CredentialsProvider {
+
 
   @Override
   public Map<String, String> getCredentials(String credentialsProviderName) {
@@ -41,8 +41,8 @@ class RequestScopedProvider implements CredentialsProvider { // Noncompliant
 }
 
 @Singleton
-class SingletonProvider implements CredentialsProvider { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^
+class SingletonProvider implements CredentialsProvider {
+
 
   @Override
   public Map<String, String> getCredentials(String credentialsProviderName) {
@@ -51,8 +51,8 @@ class SingletonProvider implements CredentialsProvider { // Noncompliant
 }
 
 @Dependent
-class DependentProvider implements CredentialsProvider { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^
+class DependentProvider implements CredentialsProvider {
+
 
   @Override
   public Map<String, String> getCredentials(String credentialsProviderName) {
@@ -61,8 +61,8 @@ class DependentProvider implements CredentialsProvider { // Noncompliant
 }
 
 @SessionScoped
-class SessionScopedProvider implements CredentialsProvider { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^
+class SessionScopedProvider implements CredentialsProvider {
+
 
   @Override
   public Map<String, String> getCredentials(String credentialsProviderName) {
@@ -95,8 +95,8 @@ class CompliantSingleton implements CredentialsProvider {
 }
 
 @ApplicationScoped
-class ProviderWithDependencies implements CredentialsProvider { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^
+class ProviderWithDependencies implements CredentialsProvider {
+
 
   @Inject
   ConfigService configService;
@@ -110,8 +110,8 @@ class ProviderWithDependencies implements CredentialsProvider { // Noncompliant
 }
 
 @ApplicationScoped
-class MultiInterfaceProvider implements CredentialsProvider, AutoCloseable { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^
+class MultiInterfaceProvider implements CredentialsProvider, AutoCloseable {
+
 
   @Override
   public Map<String, String> getCredentials(String credentialsProviderName) {

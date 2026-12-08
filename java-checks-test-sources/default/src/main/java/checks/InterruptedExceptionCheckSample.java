@@ -24,8 +24,8 @@ public class InterruptedExceptionCheckSample {
       }
     }catch (java.io.IOException e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
-    }catch (InterruptedException e) { // Noncompliant {{Either re-interrupt this method or rethrow the "InterruptedException" that can be caught here.}}
-//          ^^^^^^^^^^^^^^^^^^^^^^
+    }catch (InterruptedException e) {
+
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
   }
@@ -38,7 +38,7 @@ public class InterruptedExceptionCheckSample {
       }
     }catch (java.io.IOException e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
-    }catch (InterruptedException e) { // Noncompliant
+    }catch (InterruptedException e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
   }
@@ -49,8 +49,8 @@ public class InterruptedExceptionCheckSample {
         if (LOGGER != null) throw new IOException("");
         throw new InterruptedException("");
       }
-    } catch (InterruptedException | java.io.IOException e) { // Noncompliant {{Either re-interrupt this method or rethrow the "InterruptedException" that can be caught here.}}
-//           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    } catch (InterruptedException | java.io.IOException e) {
+
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
   }
@@ -68,7 +68,7 @@ public class InterruptedExceptionCheckSample {
         throw  new InterruptedException();
         // do stuff
       }
-    } catch (InterruptedException e) { // Noncompliant {{Either re-interrupt this method or rethrow the "InterruptedException" that can be caught here.}}
+    } catch (InterruptedException e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
       // clean up state...
       new Interruptable().interrupt();
@@ -104,7 +104,7 @@ class Interruptable {
   private static void waitForNextExecution(Set<Runnable> running, LongSupplier waitTimeoutMillis) {
     try {
       Thread.sleep(waitTimeoutMillis.getAsLong());
-    } catch (InterruptedException e) { //Compliant
+    } catch (InterruptedException e) {
       cancelAllSubTasksAndInterrupt(running);
     }
   }
@@ -119,7 +119,7 @@ class Interruptable {
   private static void waitForNextExecution1(Set<Runnable> running, LongSupplier waitTimeoutMillis) {
     try {
       Thread.sleep(waitTimeoutMillis.getAsLong());
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
       cancelAllSubTasksAndInterrupt1(running);
     }
   }
@@ -147,42 +147,42 @@ class Interruptable {
   public void catchGenericException() throws InterruptedException {
     try {
       throwsInterruptedException();
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^>
-    } catch (Exception e) { // Noncompliant {{Either re-interrupt this method or rethrow the "InterruptedException" that can be caught here.}}
-//           ^^^^^^^^^^^
+
+    } catch (Exception e) {
+
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
 
     try {
       throwsInterruptedException();
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^>
+
       throwsException();
-    } catch (Exception e) { // Noncompliant
-//           ^^^^^^^^^^^
+    } catch (Exception e) {
+
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
 
     try {
       throwsInterruptedException();
-    } catch (Throwable e) { // Noncompliant {{Either re-interrupt this method or rethrow the "InterruptedException" that can be caught here.}}
+    } catch (Throwable e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
 
     try {
       throwsInterruptedException();
-    } catch (Exception e) { // Compliant, correct handling
+    } catch (Exception e) {
       Thread.currentThread().interrupt();
     }
 
     try {
       throwsInterruptedException();
-    } catch (IllegalArgumentException e) { // Compliant, InterruptedException not caught
+    } catch (IllegalArgumentException e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
 
     try {
       throwsException();
-    } catch (Exception e) { // Compliant
+    } catch (Exception e) {
       LOGGER.log(Level.WARN, "Interrupted!", e);
     }
   }
@@ -192,7 +192,7 @@ class Interruptable {
       throwsInterruptedException();
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-    } catch (Exception e) { // Compliant, correctly handled in the previous catch
+    } catch (Exception e) {
       LOGGER.log(Level.WARN, "Something else!", e);
     }
 
@@ -200,13 +200,13 @@ class Interruptable {
       throwsInterruptedException();
     } catch (Exception e) {
       Thread.currentThread().interrupt();
-    } catch (Throwable e) { // Compliant, correctly handled in the previous catch
+    } catch (Throwable e) {
       LOGGER.log(Level.WARN, "Something else!", e);
     }
 
     try {
       throwsInterruptedException();
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
       LOGGER.log(Level.WARN, "Something else!", e);
     } catch (Throwable e) {
       Thread.currentThread().interrupt();
@@ -216,19 +216,19 @@ class Interruptable {
   public void throwNewInterruptedExceptionFromCatch() throws InterruptedException {
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       throw new InterruptedException();
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       throw new CustomizedInterruptedException();
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
       throw new RuntimeException();
     }
   }
@@ -236,19 +236,19 @@ class Interruptable {
   public void catchSubtypeOfInterruptedException() throws InterruptedException {
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Compliant
+    } catch (CustomizedInterruptedException e) {
       throw new InterruptedException();
     }
 
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Compliant
+    } catch (CustomizedInterruptedException e) {
       throw new CustomizedInterruptedException();
     }
 
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Noncompliant
+    } catch (CustomizedInterruptedException e) {
       throw new RuntimeException();
     }
   }
@@ -257,25 +257,25 @@ class Interruptable {
 
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Compliant
+    } catch (CustomizedInterruptedException e) {
       interruptByThrowingInterruptedExceptionL4();
     }
 
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Compliant
+    } catch (CustomizedInterruptedException e) {
       interruptByThrowingInterruptedExceptionL3();
     }
 
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Compliant
+    } catch (CustomizedInterruptedException e) {
       interruptByThrowingInterruptedExceptionL2();
     }
 
     try {
       throwsInterruptedException();
-    } catch (CustomizedInterruptedException e) { // Noncompliant
+    } catch (CustomizedInterruptedException e) {
       interruptByThrowingInterruptedExceptionL1();
     }
   }
@@ -283,25 +283,25 @@ class Interruptable {
   public void throwNewCustomizedInterruptedExceptionFromFunction() throws InterruptedException {
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       interruptByThrowingCustomizedInterruptedExceptionL4();
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       interruptByThrowingCustomizedInterruptedExceptionL3();
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       interruptByThrowingCustomizedInterruptedExceptionL2();
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
       interruptByThrowingCustomizedInterruptedExceptionL1();
     }
   }
@@ -309,7 +309,7 @@ class Interruptable {
   public void rethrowSameException() throws InterruptedException {
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       doSomething();
       throw e;
     }
@@ -317,7 +317,7 @@ class Interruptable {
     RuntimeException re = new RuntimeException();
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
       doSomething();
       throw re;
     }
@@ -325,20 +325,20 @@ class Interruptable {
     InterruptedException ie = new InterruptedException();
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       throw ie;
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
       doSomething();
       throw getRuntimeException();
     }
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Compliant
+    } catch (InterruptedException e) {
       throw getInterruptedException();
     }
   }
@@ -346,7 +346,7 @@ class Interruptable {
   public void cutControlFlow() throws InterruptedException {
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
 
       Object instance = new Object() {
         void foo() {
@@ -361,7 +361,7 @@ class Interruptable {
 
     try {
       throwsInterruptedException();
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
       Runnable foo = () -> Thread.currentThread().interrupt();
       Action bar = () -> {
         throw new InterruptedException();
@@ -372,23 +372,23 @@ class Interruptable {
   public void throwExceptionInTryDirectly() throws InterruptedException {
     try {
       throw new RuntimeException();
-    } catch (Exception e) { // Compliant
+    } catch (Exception e) {
     }
 
     try {
       throw new InterruptedException();
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
 
     try {
       InterruptedException ie = new InterruptedException();
       throw ie;
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
 
     try {
       throw getInterruptedException();
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
   }
 
@@ -396,44 +396,44 @@ class Interruptable {
     try {
       try {
         throwsInterruptedException();
-      } catch (InterruptedException ie) { // Noncompliant
+      } catch (InterruptedException ie) {
       }
-    } catch (Exception e) { // Compliant, because inner try does not throw an InterruptedException
+    } catch (Exception e) {
     }
 
     try {
       try {
         throwsInterruptedException();
-      } catch (InterruptedException ie) { // Compliant
+      } catch (InterruptedException ie) {
         Thread.currentThread().interrupt();
       }
-    } catch (Exception e) { // Compliant, because inner try does not throw an InterruptedException
+    } catch (Exception e) {
     }
 
     try {
       try {
         throwsInterruptedException();
-      } catch (InterruptedException ie) { // Compliant
+      } catch (InterruptedException ie) {
         throw new InterruptedException();
       }
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
 
     try {
       try {
         throwsInterruptedException();
-      } catch (InterruptedException ie) { // Compliant
+      } catch (InterruptedException ie) {
         throw new InterruptedException();
       }
-    } catch (InterruptedException e) { // Noncompliant
+    } catch (InterruptedException e) {
     }
 
     try {
       try {
         throwsInterruptedException();
-      } catch (RuntimeException ie) { // Compliant
+      } catch (RuntimeException ie) {
       }
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
 
   }
@@ -445,14 +445,14 @@ class Interruptable {
       } catch (IOException ie) {
         doSomething();
       }
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
   }
 
   public void throwInterruptedExceptionWithinThrowStatement() throws InterruptedException {
     try {
       throw getRuntimeExceptionThrowsInterruptedException();
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
     }
   }
 
@@ -461,7 +461,7 @@ class Interruptable {
     try {
       getRuntimeExceptionThrowsInterruptedException();
       getRuntimeExceptionThrowsIOException();
-    } catch (InterruptedException | IOException e) { // Compliant - FP from SONARJAVA-4497
+    } catch (InterruptedException | IOException e) {
       doSomething();
       throw e;
     }

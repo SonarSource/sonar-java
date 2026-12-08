@@ -10,15 +10,15 @@ import java.util.stream.Stream;
 public class ForStatelessGatherersOmitInitializerCheckSample {
   void nonCompliantSingleReturnNull() {
     Gatherer<Integer, ?, Integer> lambdaNull = Gatherer.<Integer, Void, Integer>ofSequential(
-      () -> null, // Noncompliant  {{Replace `Gatherer.ofSequential(initializer, integrator)` with `Gatherer.ofSequential(integrator)`}}
-    //      ^^^^
+      () -> null,
+
       (_, element, downstream) -> downstream.push(element)
     );
     Stream.of(1, 2, 3).gather(lambdaNull).forEach(System.out::println);
 
     Gatherer<Integer, ?, Integer> defaultInitializer = Gatherer.<Integer, Void, Integer>ofSequential(
-      Gatherer.defaultInitializer(), // Noncompliant
-    //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      Gatherer.defaultInitializer(),
+
       (_, element, downstream) -> downstream.push(element)
     );
     Stream.of(1, 2, 3).gather(lambdaNull).forEach(System.out::println);
@@ -26,8 +26,8 @@ public class ForStatelessGatherersOmitInitializerCheckSample {
     Gatherer<Integer, ?, Integer> lambdaWithBody = Gatherer.<Integer, Void, Integer>ofSequential(
       () -> {
         System.out.println("initializer");
-        return null; // Noncompliant
-    //  ^^^^^^^^^^^^
+        return null;
+
       },
       (_, element, downstream) -> downstream.push(element)
     );
@@ -37,14 +37,14 @@ public class ForStatelessGatherersOmitInitializerCheckSample {
 
   void nonCompliantSingleReturnOptional() {
     Gatherer<Integer, ?, Integer> trivial = Gatherer.<Integer, Optional<Object>, Integer>ofSequential(
-      () -> Optional.empty(), // Noncompliant
-    //      ^^^^^^^^^^^^^^^^
+      () -> Optional.empty(),
+
       (_, element, downstream) -> downstream.push(element)
     );
     Stream.of(1, 2, 3).gather(trivial).forEach(System.out::println);
 
     Gatherer<Integer, ?, Integer> finisher = Gatherer.<Integer, Optional<Long>, Integer>ofSequential(
-      () -> Optional.empty(), // Noncompliant {{Replace `Gatherer.ofSequential(initializer, integrator, finisher)` with `Gatherer.ofSequential(integrator, finisher)`}}
+      () -> Optional.empty(),
       (_, element, downstream) -> downstream.push(element),
       (_, downstream) -> System.out.println("finisher")
     );
@@ -92,11 +92,11 @@ public class ForStatelessGatherersOmitInitializerCheckSample {
     Gatherer<Integer, ?, Integer> g = Gatherer.<Integer, Void, Integer>ofSequential(
       () -> {
         if (condition) {
-          return null; // Noncompliant {{Replace `Gatherer.ofSequential(initializer, integrator)` with `Gatherer.ofSequential(integrator)`}}
-      //  ^^^^^^^^^^^^
+          return null;
+
         }
         return null;
-      //^^^^^^^^^^^^< {{}}
+
       },
       (_, element, downstream) -> downstream.push(element)
     );

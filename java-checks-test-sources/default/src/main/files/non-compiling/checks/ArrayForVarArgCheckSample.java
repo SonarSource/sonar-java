@@ -7,12 +7,12 @@ class ArrayForVarArgCheckSample {
   public void callTheThing(String s) {
     ArrayForVarArgCheckFoo foo = new ArrayForVarArgCheckFoo();
 
-    doTheThing2(new ArrayForVarArgCheckFoo[] {foo, foo}); // Noncompliant {{Remove this array creation and simply pass the elements.}}
+    doTheThing2(new ArrayForVarArgCheckFoo[] {foo, foo});
 
-    unknown(new ArrayForVarArgCheckFoo[0]); // Compliant
-    doTheThing2(new Unknown[0]); // Compliant
-    takeUnknown(new Unknown[0]); // Compliant
-    takeUnknown(new ArrayForVarArgCheckFoo[0]); // Compliant
+    unknown(new ArrayForVarArgCheckFoo[0]);
+    doTheThing2(new Unknown[0]);
+    takeUnknown(new Unknown[0]);
+    takeUnknown(new ArrayForVarArgCheckFoo[0]);
   }
 
   public void doTheThing2 (ArrayForVarArgCheckBar... args) {

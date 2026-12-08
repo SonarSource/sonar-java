@@ -76,61 +76,61 @@ class PersistentEntityUsedAsRequestParameterCheckSample {
     }
 
     @RequestMapping(path = "/foo", method = RequestMethod.POST)
-    public void foo1(Foo foo) { // Noncompliant {{Replace this persistent entity with a simple POJO or DTO object.}}
-//                       ^^^
+    public void foo1(Foo foo) {
+
     }
 
     @GetMapping
-    public void foo2(Foo foo) { // Noncompliant
+    public void foo2(Foo foo) {
     }
 
     @PostMapping
-    public void foo3(Foo foo) { // Noncompliant
+    public void foo3(Foo foo) {
     }
 
     @PostMapping
-    public void foo31(@PathVariable("id") Foo foo) { // Compliant, lookup will be done via id, object cannot be forged on client side.
+    public void foo31(@PathVariable("id") Foo foo) {
     }
 
     @RequestMapping
     public void foo32(
-      @PathVariable Foo foo, // Compliant
-      Doc doc) { // Noncompliant
+      @PathVariable Foo foo,
+      Doc doc) {
     }
 
     @PostMapping
-    public void foo33(@PathVariable final Foo foo) { // Compliant
+    public void foo33(@PathVariable final Foo foo) {
     }
 
     @PutMapping
-    public void foo4(ElasticsearchDoc doc) { // Noncompliant
+    public void foo4(ElasticsearchDoc doc) {
     }
 
     @DeleteMapping
-    public void foo5(Foo foo) { // Noncompliant
+    public void foo5(Foo foo) {
     }
 
     @PatchMapping
-    public void foo6(Doc Doc) { // Noncompliant
+    public void foo6(Doc Doc) {
     }
 
     @RequestMapping
     public void foo7(
       String x,
-      Foo foo, // Noncompliant
-      Doc doc) { // Noncompliant
+      Foo foo,
+      Doc doc) {
     }
 
     @PostMapping
-    public void jakartaFoo1(JakartaFoo jakartaFoo) { // Noncompliant
+    public void jakartaFoo1(JakartaFoo jakartaFoo) {
     }
 
     @GetMapping
-    public void jakartaFoo2(JakartaFoo jakartaFoo) { // Noncompliant
+    public void jakartaFoo2(JakartaFoo jakartaFoo) {
     }
 
     @PostMapping
-    public void jakartaFoo3(@PathVariable("id") final JakartaFoo jakartaFoo) { // Compliant
+    public void jakartaFoo3(@PathVariable("id") final JakartaFoo jakartaFoo) {
     }
 
     @PostMapping
@@ -194,12 +194,12 @@ class PersistentEntityUsedAsRequestParameterCheckSample {
   @Controller
   class WishListController {
     @PostMapping(path = "/saveForLater")
-    public String saveForLater(Wish wish) {  // Compliant, Wish has annotated static method
+    public String saveForLater(Wish wish) {
       return "";
     }
 
     @PostMapping(path = "/saveForLater2")
-    public String saveForLater2(WishConstruct wish) { // Compliant, WishConstruct has annotated constructor
+    public String saveForLater2(WishConstruct wish) {
       return "";
     }
   }
@@ -210,7 +210,7 @@ class PersistentEntityUsedAsRequestParameterCheckSample {
   @Controller
   class CustomAnnotationController {
     @GetMapping("/campaign")
-    public void campaign(@PartnerCampaign Foo foo) { // Noncompliant
+    public void campaign(@PartnerCampaign Foo foo) {
     }
   }
 }

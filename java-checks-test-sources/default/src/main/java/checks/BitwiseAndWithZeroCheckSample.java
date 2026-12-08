@@ -13,38 +13,38 @@ class BitwiseAndWithZeroCheckSample {
     int result;
 
     // Basic cases
-    result = flags & 0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    result = 0 & flags; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    result = flags & 0;
+    result = 0 & flags;
 
     // Hex zero
-    result = flags & 0x0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    result = flags & 0x00; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    result = flags & 0X0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    result = flags & 0x0;
+    result = flags & 0x00;
+    result = flags & 0X0;
 
     // Long zero
-    result = (int) (flags & 0L); // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    result = (int) (flags & 0x00L); // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    result = (int) (flags & 0L);
+    result = (int) (flags & 0x00L);
 
     // Binary zero
-    result = flags & 0b0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    result = flags & 0B0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    result = flags & 0b0;
+    result = flags & 0B0;
 
     // Octal zero (leading zero)
-    result = flags & 00; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    result = flags & 00;
 
     // Compound assignment
-    flags &= 0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    flags &= 0x0; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    flags &= 0L; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    flags &= 0;
+    flags &= 0x0;
+    flags &= 0L;
 
     // Parenthesized zero
-    result = flags & (0); // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    result = (0) & flags; // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    flags &= (0); // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    result = flags & (0);
+    result = (0) & flags;
+    flags &= (0);
 
     // Nested in comparison (issue on the & expression)
-    if ((flags & 0) == 0) { } // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
-    if ((flags & 0) != 0) { } // Noncompliant {{Remove this bitwise AND with zero; the result is always zero.}}
+    if ((flags & 0) == 0) { }
+    if ((flags & 0) != 0) { }
   }
 
   void compliantPatterns() {

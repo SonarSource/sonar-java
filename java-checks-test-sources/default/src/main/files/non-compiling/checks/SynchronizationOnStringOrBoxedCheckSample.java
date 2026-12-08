@@ -29,49 +29,49 @@ class A {
   void method1() {
     list3 = List.of();
 
-    synchronized(42) { // Noncompliant
+    synchronized(42) {
       // ...
     }
-    synchronized(list) { // Noncompliant
+    synchronized(list) {
       // ...
     }
-    synchronized(list1) { // Noncompliant
+    synchronized(list1) {
       // ...
     }
-    synchronized(list2) {  // Compliant
+    synchronized(list2) {
       // ...
     }
-    synchronized(list3) {  // Compliant
+    synchronized(list3) {
       // ...
     }
-    synchronized(list4) {  // Compliant
+    synchronized(list4) {
       // ...
     }
-    synchronized(set) { // Noncompliant
+    synchronized(set) {
       // ...
     }
-    synchronized(set1) { // Noncompliant
+    synchronized(set1) {
       // ...
     }
-    synchronized(map) { // Noncompliant
+    synchronized(map) {
       // ...
     }
-    synchronized(map1) { // Noncompliant
+    synchronized(map1) {
       // ...
     }
-    synchronized(entry) { // Noncompliant
+    synchronized(entry) {
       // ...
     }
-    synchronized(map2) { // Noncompliant
+    synchronized(map2) {
       // ...
     }
-    synchronized(processHandle) { // Noncompliant
+    synchronized(processHandle) {
       // ...
     }
-    synchronized(List.of("", "b","c")) { // Noncompliant
+    synchronized(List.of("", "b","c")) {
       // ...
     }
-    synchronized(list5) {  // Compliant
+    synchronized(list5) {
       // ...
     }
   }

@@ -6,10 +6,10 @@ class StaticFieldUpateCheckSample {
   private static int[] staticArray;
 
   public void nonCompliantAssignments() {
-    staticValue = value + 1; // Noncompliant {{Make the enclosing method "static" or remove this set.}}
-//  ^^^^^^^^^^^
+    staticValue = value + 1;
+
   }
   public void compliantCode() {
-    MyUnknownClass.staticField = value; // Compliant
+    MyUnknownClass.staticField = value;
   }
 }

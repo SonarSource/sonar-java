@@ -16,59 +16,59 @@ abstract class AssignmentInSubExpressionCheckSample {
   }
 
   AssignmentInSubExpressionCheckSample foo() {
-    int a = 0;                   // Compliant
-    a = 0;                       // Compliant
-    System.out.println(a);       // Compliant
-    System.out.println(a = 0); // Noncompliant {{Extract the assignment out of this expression.}}
-//                       ^
-    System.out.println(a += 0); // Noncompliant {{Extract the assignment out of this expression.}}
-//                       ^^
-    System.out.println(a == 0);  // Compliant
+    int a = 0;
+    a = 0;
+    System.out.println(a);
+    System.out.println(a = 0);
 
-    a = b = 0;                   // Compliant
-    a += foo[i];                 // Compliant
+    System.out.println(a += 0);
+
+    System.out.println(a == 0);
+
+    a = b = 0;
+    a += foo[i];
 
     _stack[
-           index = 0 // Noncompliant
+           index = 0
            ] = node;
 
-    while ((foo = bar()) != null) { // Compliant
+    while ((foo = bar()) != null) {
     }
 
-    if ((plop = something) != null) { // Compliant
+    if ((plop = something) != null) {
     }
 
-    if ((a = b = 0) != 1) { // Noncompliant
+    if ((a = b = 0) != 1) {
     }
 
-    while ((foo = bar()) == null) { // Compliant
+    while ((foo = bar()) == null) {
     }
 
-    while ((foo = bar())[0] <= 0) { // Compliant
+    while ((foo = bar())[0] <= 0) {
     }
 
-    while ((foo = bar())[0] < 0) { // Compliant
+    while ((foo = bar())[0] < 0) {
     }
 
-    while ((foo = bar())[0] >= 0) { // Compliant
+    while ((foo = bar())[0] >= 0) {
     }
 
-    while ((foo = bar())[0] > 0) { // Compliant
+    while ((foo = bar())[0] > 0) {
     }
 
-    while ((obj = foo()).index != 0) { // Compliant
+    while ((obj = foo()).index != 0) {
     }
 
-    while ((a += 0) > 42) { // Compliant
+    while ((a += 0) > 42) {
     }
 
     i = a + 0;
-    i = (a = bar()[0]) + 5; // Noncompliant
+    i = (a = bar()[0]) + 5;
 
-    while (null != (foo = bar())) { // Compliant
+    while (null != (foo = bar())) {
     }
 
-    if ((a += b) > 0) { // Noncompliant
+    if ((a += b) > 0) {
     }
 
     return null;
@@ -77,11 +77,11 @@ abstract class AssignmentInSubExpressionCheckSample {
   boolean field;
   EventBus eventBus;
 
-  @MyAnnotation(value = "toto") // Compliant
+  @MyAnnotation(value = "toto")
   int[] bar() {
     eventBus.register(event -> field = !field);
     eventBus.register(event -> { field = !field; });
-    eventBus.register(event -> { if(field = !field) return; }); // Noncompliant
+    eventBus.register(event -> { if(field = !field) return; });
     return null;
   }
 
@@ -91,7 +91,7 @@ abstract class AssignmentInSubExpressionCheckSample {
 
   void sonarJava1516() {
     Set<Integer> ids;
-    while ((ids = getNextIds()).size() > 0) { // Compliant
+    while ((ids = getNextIds()).size() > 0) {
       defaultValue();
     }
   }
@@ -101,7 +101,7 @@ abstract class AssignmentInSubExpressionCheckSample {
   void sonarJava1516_bis(List<Integer> ids) {
     Integer a;
     while (!ids.isEmpty()) {
-      int x = (a = ids.remove(0)) + 5; // Noncompliant
+      int x = (a = ids.remove(0)) + 5;
     }
   }
 
@@ -110,9 +110,9 @@ abstract class AssignmentInSubExpressionCheckSample {
   char[] lineBuffer;
 
   void sonarJava2193() {
-    int i = j = 0; // Compliant
+    int i = j = 0;
     int l = i;
-    int k = (l += 1); // Compliant
+    int k = (l += 1);
     double a = b = c = defaultValue();
     byte[] result;
     result = (bresult = new byte[len]);
@@ -125,9 +125,9 @@ abstract class AssignmentInSubExpressionCheckSample {
     private Integer field = 0;
 
     void fun(List<Integer> list) {
-      list.forEach(e -> field += e); // Compliant : ignore assignment expression in lambda
-      list.forEach(e -> SonarJava2821.this.field &= e); // Compliant : ignore assignment expression in lambda
-      list.forEach(e -> field = field + e); // Compliant : ignore assignment expression in lambda
+      list.forEach(e -> field += e);
+      list.forEach(e -> SonarJava2821.this.field &= e);
+      list.forEach(e -> field = field + e);
     }
   }
 
@@ -141,11 +141,11 @@ abstract class AssignmentInSubExpressionCheckSample {
       String temp2 = "";
 
       switch (RAND.nextInt(10)) {
-        case 1 -> temp = "partial"; // Compliant
-        case 2 -> temp = "whole"; // Compliant
-        case 3, 5 -> temp = "none"; // Compliant
+        case 1 -> temp = "partial";
+        case 2 -> temp = "whole";
+        case 3, 5 -> temp = "none";
         case 7 -> {
-          System.out.println(a = 0); // Noncompliant
+          System.out.println(a = 0);
         }
         default -> {
           temp = "empty";
@@ -178,9 +178,9 @@ abstract class AssignmentInSubExpressionCheckSample {
     private String b;
     void qix() {
       String s = switch (RAND.nextInt(10)) {
-        case 1 -> b = "wrong assigment"; // Noncompliant
+        case 1 -> b = "wrong assigment";
         case 2 -> {
-          b = "valid assignment"; // Compliant
+          b = "valid assignment";
           yield "actual value being returned";
         }
         default -> "defautl value";

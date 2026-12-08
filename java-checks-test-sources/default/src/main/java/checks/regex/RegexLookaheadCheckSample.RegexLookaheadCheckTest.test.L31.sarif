@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 14,
+                  "endLine": 12,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 14,
+                  "endLine": 14,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 14,
+                  "endLine": 15,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 14,
+                  "endLine": 24,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 14,
+                  "endLine": 25,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 14,
+                  "endLine": 26,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 14,
+                  "endLine": 27,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 14,
+                  "endLine": 49,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 18,
+                  "endLine": 58,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6002",
+          "level": "warning",
+          "message": {
+            "text": "Remove or fix this lookahead assertion that can never be true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RegexLookaheadCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 27,
+                  "endLine": 66,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

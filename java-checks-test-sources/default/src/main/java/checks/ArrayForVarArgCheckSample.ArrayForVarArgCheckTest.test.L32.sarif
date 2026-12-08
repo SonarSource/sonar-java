@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Disambiguate this call by either casting as \"Object\" or \"Object[]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 15,
+                  "endLine": 52,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Disambiguate this call by either casting as \"Object\" or \"Object[]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 15,
+                  "endLine": 53,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Disambiguate this call by either casting as \"Object\" or \"Object[]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 15,
+                  "endLine": 54,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Disambiguate this call by either casting as \"Object\" or \"Object[]\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 15,
+                  "endLine": 55,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 31,
+                  "endLine": 101,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 19,
+                  "endLine": 13,
+                  "endColumn": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 19,
+                  "endLine": 16,
+                  "endColumn": 101
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 16,
+                  "endLine": 19,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 17,
+                  "endLine": 26,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 35,
+                  "endLine": 35,
+                  "endColumn": 61
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 60,
+                  "endLine": 37,
+                  "endColumn": 90
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 9,
+                  "endLine": 38,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 39,
+                  "endLine": 40,
+                  "endColumn": 69
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation and simply pass the elements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 40,
+                  "endLine": 45,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 16,
+                  "endLine": 22,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 16,
+                  "endLine": 23,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 17,
+                  "endLine": 28,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 35,
+                  "endLine": 32,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 40,
+                  "endLine": 46,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3878",
+          "level": "warning",
+          "message": {
+            "text": "Remove this array creation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayForVarArgCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 13,
+                  "endLine": 86,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

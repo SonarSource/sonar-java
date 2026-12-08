@@ -7,14 +7,14 @@ import javax.annotation.Nullable;
 
 class PrivateFieldShouldBeFinalCheckSample {
 
-  private String assignedInConstructor; // Noncompliant {{Make this private field "final", it is never reassigned.}} [[secondary=41;quickfixes=qf1]]
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  private String assignedInConstructor;
+
   // fix@qf1 {{Add the "final" modifier}}
-  // edit@qf1 [[sc=11;ec=11]] {{final }}
-  private List<String> assignedAtDeclaration = new ArrayList<>(); // Noncompliant
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  private int assignedInInitializerBlock; // Noncompliant [[secondary=37]]
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  private List<String> assignedAtDeclaration = new ArrayList<>();
+
+  private int assignedInInitializerBlock;
+
 
   private int reassignedInMethod;
   private int incrementedInMethod;
@@ -88,8 +88,8 @@ class PrivateFieldShouldBeFinalCheckSample {
 
 class AssignedInEveryConstructor {
 
-  private String value; // Noncompliant [[secondary=96,101]]
-//^^^^^^^^^^^^^^^^^^^^^
+  private String value;
+
   private String assignedInOnlyOneConstructor;
 
   AssignedInEveryConstructor() {
@@ -176,7 +176,7 @@ class InitializerBlockOfAnonymousClass {
 
 class ReturnInAnonymousClass {
 
-  private Runnable task; // Noncompliant [[secondary=182]]
+  private Runnable task;
 
   ReturnInAnonymousClass(boolean enabled) {
     this.task = new Runnable() {
@@ -212,7 +212,7 @@ class EmptyConstructor {
 
 class MultiVariableDeclaration {
 
-  private int shared, alsoShared = 1; // Noncompliant [[secondary=218;quickfixes=!]]
+  private int shared, alsoShared = 1;
 
   MultiVariableDeclaration(int value) {
     this.shared = value;
@@ -229,7 +229,7 @@ class MultiVariableDeclaration {
 
 class EmptyAndNonExpressionConstructors {
 
-  private String value; // Noncompliant [[secondary=235,240]]
+  private String value;
 
   EmptyAndNonExpressionConstructors() {
     this.value = "empty";
@@ -276,8 +276,8 @@ class AnnotatedFields {
 enum EnumWithPrivateField {
   INSTANCE("name");
 
-  private String label; // Noncompliant [[secondary=284]]
-//^^^^^^^^^^^^^^^^^^^^^
+  private String label;
+
   private int counter;
 
   EnumWithPrivateField(String label) {
@@ -333,9 +333,9 @@ record RecordSample(String component) {
 
 class UnaryReads {
 
-  private boolean enabled; // Noncompliant
-  private int offset; // Noncompliant
-  private int negated; // Noncompliant
+  private boolean enabled;
+  private int offset;
+  private int negated;
 
   UnaryReads(boolean enabled, int offset, int negated) {
     this.enabled = enabled;
@@ -352,7 +352,7 @@ class ReadBeforeAssignment {
 
   private int readByAnotherFieldInitializer;
   private int readEarlierInConstructor;
-  private int readLaterInConstructor; // Noncompliant
+  private int readLaterInConstructor;
   private final int copy = readByAnotherFieldInitializer;
 
   ReadBeforeAssignment() {
@@ -390,8 +390,8 @@ class ReadInInitializerBlockBeforeWrite {
 
 class ReadFromNestedClassInitializer {
 
-  private int readByAnonymousClass; // Noncompliant
-  private int readByInnerClass; // Noncompliant
+  private int readByAnonymousClass;
+  private int readByInnerClass;
 
   ReadFromNestedClassInitializer(int value) {
     this.readByAnonymousClass = value;
@@ -415,7 +415,7 @@ class ReadFromNestedClassInitializer {
 
 class CopyConstructor {
 
-  private int coordinate; // Noncompliant
+  private int coordinate;
 
   CopyConstructor(CopyConstructor other) {
     this.coordinate = other.coordinate;
@@ -446,7 +446,7 @@ class SelfReferencingAssignment {
 
 class ReadInDelegatingConstructor {
 
-  private String value; // Noncompliant
+  private String value;
 
   ReadInDelegatingConstructor(String value) {
     this.value = value;
@@ -464,7 +464,7 @@ class ReadInDelegatingConstructor {
 
 class CStyleArrayDeclaration {
 
-  private int sharedWithArrayFragment[], alsoSharedWithArrayFragment; // Noncompliant
+  private int sharedWithArrayFragment[], alsoSharedWithArrayFragment;
 
   CStyleArrayDeclaration(int value) {
     this.sharedWithArrayFragment = new int[value];

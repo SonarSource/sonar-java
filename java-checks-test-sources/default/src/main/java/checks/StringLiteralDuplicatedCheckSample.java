@@ -8,12 +8,12 @@ public class StringLiteralDuplicatedCheckSample {
     System.out.println("aaaaa");
     System.out.println("bbbbb");
     System.out.println("bbbbb");
-    System.out.println("ccccc"); // Noncompliant {{Define a constant instead of duplicating this literal "ccccc" 3 times.}}
-//                     ^^^^^^^
     System.out.println("ccccc");
-//                     ^^^^^^^<
+
     System.out.println("ccccc");
-//                     ^^^^^^^<
+
+    System.out.println("ccccc");
+
     System.out.println("dddd");
     System.out.println("dddd");
   }
@@ -40,11 +40,11 @@ class ConstantAlreadyDefined {
   private static final String REPORT_WITHOUT_THRESHOLD = "blabla";
 
   void test() {
-    System.out.println("constant"); // Noncompliant {{Use already-defined constant 'A' instead of duplicating its value here.}}
-//                     ^^^^^^^^^^
     System.out.println("constant");
-//                     ^^^^^^^^^^<
-    System.out.println("blabla"); // Noncompliant {{Use already-defined constant 'REPORT_WITHOUT_THRESHOLD' instead of duplicating its value here.}}
+
+    System.out.println("constant");
+
+    System.out.println("blabla");
   }
 
   public ConstantAlreadyDefined setProject(Proj project) {
@@ -75,12 +75,12 @@ class ConstantAlreadyDefined {
 }
 
 class CompleteCoverage {
-  private final String notConstant = "blablah"; // Noncompliant {{Define a constant instead of duplicating this literal "blablah" 3 times.}}
-//                                   ^^^^^^^^^
+  private final String notConstant = "blablah";
+
   private final String notConstant2 = "blablah";
-//                                    ^^^^^^^^^<
+
   static String notConstant3 = "blablah";
-//                             ^^^^^^^^^<
+
   String notConstant4;
   int notString = 42;
 
@@ -90,10 +90,10 @@ class CompleteCoverage {
 class IgnoreLiteralFragments {
 
   private final String sqlStatement1 =
-    " SELECT " + // Compliant, because part of fragmented literal
-    "   c.id, " + // Compliant, because part of fragmented literal
+    " SELECT " +
+    "   c.id, " +
     "   c.name, " +
-    " FROM customers c " + // Compliant, because part of fragmented literal
+    " FROM customers c " +
     " WHERE max_number IS NULL";
 
   private final String sqlStatement2 =
@@ -149,29 +149,29 @@ class DuplicatedExceptionArguments {
 
   private Throwable constructButDoNotThrow(int r) {
     if (r == 0) {
-      return new NullPointerException("build message"); // Noncompliant {{Define a constant instead of duplicating this literal "build message" 3 times.}}
-//                                    ^^^^^^^^^^^^^^^
+      return new NullPointerException("build message");
+
     } else if (r == 1) {
       return new IllegalArgumentException("build message");
-//                                        ^^^^^^^^^^^^^^^<
+
     } else {
       return new AssertionError("build message");
-//                              ^^^^^^^^^^^^^^^<
+
     }
   }
 
   public static void constructAndThenThrow(int r) {
     if (r == 0) {
-      var first = new IllegalArgumentException("this is a repeated message"); // Noncompliant
-//                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      var first = new IllegalArgumentException("this is a repeated message");
+
       throw first;
     } else if (r < 0) {
       var second = new IllegalArgumentException("this is a repeated message");
-//                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
       throw second;
     } else {
       var third = new IllegalArgumentException("this is a repeated message");
-//                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
       throw third;
     }
   }
@@ -193,14 +193,14 @@ class DuplicatedExceptionArguments {
   // This case could be revisited if it does not complicate the implementation.
   private void areNonCompliantWhenPassedToMethod(int r) {
     if (r == 0) {
-      throw new IllegalArgumentException(transform("nested string 2", "AAA")); // Noncompliant {{Define a constant instead of duplicating this literal "nested string 2" 3 times.}}
-//                                                 ^^^^^^^^^^^^^^^^^
+      throw new IllegalArgumentException(transform("nested string 2", "AAA"));
+
     } else if (r == 1) {
       throw new IllegalArgumentException(transform("nested string 2", "BBB"));
-//                                                 ^^^^^^^^^^^^^^^^^<
+
     } else if (r == 2) {
       throw new IllegalArgumentException(transform("nested string 2", "CCC"));
-//                                                 ^^^^^^^^^^^^^^^^^<
+
     }
   }
 
@@ -217,7 +217,7 @@ class DuplicatedExceptionArguments {
   public static final String NOT_IMPLEMENTED_MESSAGE = "Will do it on Tuesday!";
 
   private int reportConstantsForArguments(int k) {
-    throw new RuntimeException("Will do it on Tuesday!"); // Noncompliant {{Use already-defined constant 'NOT_IMPLEMENTED_MESSAGE' instead of duplicating its value here.}}
+    throw new RuntimeException("Will do it on Tuesday!");
   }
 
   private void devNull(String s, int i) {
@@ -225,17 +225,17 @@ class DuplicatedExceptionArguments {
 
   private void reportCorrectCount(int r) {
     if (r == 1) {
-      throw new RuntimeException("message shared between exception and fun calls"); // Noncompliant {{Define a constant instead of duplicating this literal "message shared between exception and fun calls" 4 times.}}
-//                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      throw new RuntimeException("message shared between exception and fun calls");
+
     } else if (r == 2) {
       devNull("message shared between exception and fun calls", 2);
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
     } else if  (r == 3) {
       devNull("message shared between exception and fun calls", 3);
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
     } else {
       devNull("message shared between exception and fun calls", 4);
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
     }
   }
 }

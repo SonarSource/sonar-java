@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6241",
+          "level": "warning",
+          "message": {
+            "text": "Set the region explicitly on this builder."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AwsRegionShouldBeSetExplicitlyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 25,
+                  "endLine": 18,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6241",
+          "level": "warning",
+          "message": {
+            "text": "Set the region explicitly on this builder."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AwsRegionShouldBeSetExplicitlyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 5,
+                  "endLine": 22,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6241",
+          "level": "warning",
+          "message": {
+            "text": "Set the region explicitly on this builder."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AwsRegionShouldBeSetExplicitlyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 33,
+                  "endLine": 28,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

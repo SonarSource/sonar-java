@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9350",
+          "level": "warning",
+          "message": {
+            "text": "This equals() implementation compares mismatched members; pairing \"a\" with \"b\" breaks the equality contract."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EqualsMismatchedMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 14,
+                  "endLine": 14,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EqualsMismatchedMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 14,
+                  "endLine": 14,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Compared member on this"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "EqualsMismatchedMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 19,
+                  "endLine": 14,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Compared member on the other instance"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

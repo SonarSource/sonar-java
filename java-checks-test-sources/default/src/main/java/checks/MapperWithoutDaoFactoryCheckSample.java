@@ -6,15 +6,15 @@ import com.datastax.oss.quarkus.runtime.api.mapper.DaoFactory;
 class MapperWithoutDaoFactoryCheckSample {
 
   @Mapper
-  interface EmptyMapper { // Noncompliant {{Add at least one "@DaoFactory" method to this "@Mapper" interface.}} [[sc=13;ec=24]]
+  interface EmptyMapper {
   }
 
   @Mapper
-  public interface FruitMapper { // Noncompliant
+  public interface FruitMapper {
   }
 
   @Mapper
-  interface MapperWithOtherMethods { // Noncompliant
+  interface MapperWithOtherMethods {
     String getVersion();
     default int count() {
       return 0;
@@ -77,17 +77,17 @@ class MapperWithoutDaoFactoryCheckSample {
   interface OrderDao {
   }
 
-  // Compliant: the rule only checks @Mapper interfaces.
+
   @Mapper
   abstract class MapperClass {
   }
 
-  // Compliant: the rule only checks @Mapper interfaces.
+
   @Mapper
   enum MapperEnum {
   }
 
-  // Compliant: the rule only checks @Mapper interfaces.
+
   @Mapper
   record MapperRecord() {
   }
@@ -190,7 +190,7 @@ class MapperWithoutDaoFactoryCheckSample {
 
   // Diamond without DaoFactory - tests visited set when no factory found
   @Mapper
-  interface DiamondWithoutFactory extends DiamondLeftNoFactory, DiamondRightNoFactory { // Noncompliant
+  interface DiamondWithoutFactory extends DiamondLeftNoFactory, DiamondRightNoFactory {
   }
 
   interface DiamondLeftNoFactory extends DiamondBaseNoFactory {

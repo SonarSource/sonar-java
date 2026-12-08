@@ -9,7 +9,7 @@ import org.springframework.data.annotation.Id;
 
 class RecordInsteadOfClassCheckPackagePrefixSample {
 
-  final class ClassWithSpringValueAnnotation { // Compliant, beans factory annotations are in scope
+  final class ClassWithSpringValueAnnotation {
     @Value("${record.sum}")
     private final int sum;
 
@@ -18,14 +18,14 @@ class RecordInsteadOfClassCheckPackagePrefixSample {
   }
 
   @ConfigurationProperties("record")
-  final class ClassWithConfigurationPropertiesAnnotation { // Compliant, boot context properties annotations are in scope
+  final class ClassWithConfigurationPropertiesAnnotation {
     private final int sum;
 
     ClassWithConfigurationPropertiesAnnotation(int sum) { this.sum = sum; }
     int getSum() { return sum; }
   }
 
-  final class ClassWithSpringDataAnnotationField { // Compliant, spring data annotations are in scope
+  final class ClassWithSpringDataAnnotationField {
     @Id
     private final int sum;
 
@@ -34,7 +34,7 @@ class RecordInsteadOfClassCheckPackagePrefixSample {
   }
 
   @Introspected
-  final class ClassWithMicronautCoreAnnotation { // Compliant, Micronaut core annotations are in scope
+  final class ClassWithMicronautCoreAnnotation {
     private final int sum;
 
     ClassWithMicronautCoreAnnotation(int sum) { this.sum = sum; }
@@ -42,14 +42,14 @@ class RecordInsteadOfClassCheckPackagePrefixSample {
   }
 
   @Configuration
-  final class ClassWithSpringConfigurationAnnotation { // Noncompliant {{Refactor this class declaration to use 'record ClassWithSpringConfigurationAnnotation(int sum)'.}}
+  final class ClassWithSpringConfigurationAnnotation {
     private final int sum;
 
     ClassWithSpringConfigurationAnnotation(int sum) { this.sum = sum; }
     int getSum() { return sum; }
   }
 
-  final class ClassWithMicronautHttpGetter { // Noncompliant {{Refactor this class declaration to use 'record ClassWithMicronautHttpGetter(int sum)'.}}
+  final class ClassWithMicronautHttpGetter {
     private final int sum;
 
     ClassWithMicronautHttpGetter(int sum) { this.sum = sum; }

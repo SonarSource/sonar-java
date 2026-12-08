@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 7,
+                  "endLine": 111,
+                  "endColumn": 63
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 7,
+                  "endLine": 123,
+                  "endColumn": 78
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 7,
+                  "endLine": 148,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 7,
+                  "endLine": 151,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 7,
+                  "endLine": 152,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 160,
+                  "startColumn": 7,
+                  "endLine": 166,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 7,
+                  "endLine": 23,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 7,
+                  "endLine": 91,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8433",
+          "level": "warning",
+          "message": {
+            "text": "Move this validation logic before the super() or this() call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "FlexibleConstructorBodyValidationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 7,
+                  "endLine": 99,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

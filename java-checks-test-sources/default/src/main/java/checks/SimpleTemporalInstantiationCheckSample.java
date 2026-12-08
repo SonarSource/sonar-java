@@ -16,115 +16,115 @@ public class SimpleTemporalInstantiationCheckSample {
   static Temporal[] method(Instant instant, ZoneId zoneId, Clock clock) {
     return new Temporal[]{
 
-      LocalDate.now(), // Compliant
-      LocalDate.from(Instant.now()),  // Noncompliant
-      LocalDate.from(LocalDate.now()),  // Noncompliant [[quickfixes=qf0]]
-      //        ^^^^
+      LocalDate.now(),
+      LocalDate.from(Instant.now()),
+      LocalDate.from(LocalDate.now()),
+
       // fix@qf0 {{Replace with now()}}
-      // edit@qf0 [[sc=17;ec=38]] {{now()}}
-      LocalDate.from(LocalTime.now()),  // Noncompliant
-      LocalDate.from(YearMonth.now()),  // Noncompliant
-      LocalDate.from(Year.now()),  // Noncompliant
+
+      LocalDate.from(LocalTime.now()),
+      LocalDate.from(YearMonth.now()),
+      LocalDate.from(Year.now()),
 
 
-      LocalDate.from(Instant.now(clock)),  // Noncompliant
-      LocalDate.from(ZonedDateTime.now(clock)),  // Noncompliant
-      LocalDate.from(OffsetDateTime.now(clock)),  // Noncompliant
-      LocalDate.from(clock.instant()),  // Compliant, limitation of the rule
-      LocalDate.now(clock),  // Compliant
-      LocalTime.now(clock),  // Compliant
-      YearMonth.now(clock),  // Compliant
-      Year.now(clock),  // Compliant
+      LocalDate.from(Instant.now(clock)),
+      LocalDate.from(ZonedDateTime.now(clock)),
+      LocalDate.from(OffsetDateTime.now(clock)),
+      LocalDate.from(clock.instant()),
+      LocalDate.now(clock),
+      LocalTime.now(clock),
+      YearMonth.now(clock),
+      Year.now(clock),
 
-      LocalDate.from(LocalDate.now(clock)),  // Noncompliant [[quickfixes=qf1]]
-      //        ^^^^
+      LocalDate.from(LocalDate.now(clock)),
+
       // fix@qf1 {{Replace with now(clock)}}
-      // edit@qf1 [[sc=17;ec=43]] {{now(clock)}}
-      LocalDate.from(LocalTime.now(clock)),  // Noncompliant
-      LocalDate.from(YearMonth.now(clock)),  // Noncompliant
-      LocalDate.from(Year.now(clock)),  // Noncompliant
 
-      LocalDate.from(instant),  // Compliant
-      LocalDate.from(instant.atZone(ZoneId.of("UTC"))), // Compliant
-      LocalDate.from(zonedDateTime()), // Compliant
+      LocalDate.from(LocalTime.now(clock)),
+      LocalDate.from(YearMonth.now(clock)),
+      LocalDate.from(Year.now(clock)),
 
-      LocalDate.now(), // Compliant
-      LocalDate.from(LocalDate.now()), // Noncompliant {{Replace with "now()".}}
+      LocalDate.from(instant),
+      LocalDate.from(instant.atZone(ZoneId.of("UTC"))),
+      LocalDate.from(zonedDateTime()),
 
-      LocalDate.now(ZoneId.of("UTC")), // Compliant
-      LocalDate.from(Instant.now().atZone(ZoneId.of("UTC"))), // Noncompliant {{Replace with "now(ZoneId.of("UTC"))".}} [[quickfixes=qf2]]
-      //        ^^^^
+      LocalDate.now(),
+      LocalDate.from(LocalDate.now()),
+
+      LocalDate.now(ZoneId.of("UTC")),
+      LocalDate.from(Instant.now().atZone(ZoneId.of("UTC"))),
+
       // fix@qf2 {{Replace with now(ZoneId.of("UTC"))}}
-      // edit@qf2 [[sc=17;ec=61]] {{now(ZoneId.of("UTC"))}}
 
-      LocalDate.now(ZoneId.of("UTC")), // Compliant
-      LocalDate.from(ZonedDateTime.now(zoneId)), // Noncompliant {{Replace with "now(zoneId)".}} [[quickfixes=qf3]]
-      //        ^^^^
+
+      LocalDate.now(ZoneId.of("UTC")),
+      LocalDate.from(ZonedDateTime.now(zoneId)),
+
       // fix@qf3 {{Replace with now(zoneId)}}
-      // edit@qf3 [[sc=17;ec=48]] {{now(zoneId)}}
 
-      LocalDate.now(ZoneId.of("UTC")), // Compliant
-      LocalDate.from(OffsetDateTime.now(ZoneId.of("Asia/Tokyo"))), // Noncompliant
 
-      LocalTime.now(), // Compliant
-      LocalTime.from(Instant.now()),  // Noncompliant
+      LocalDate.now(ZoneId.of("UTC")),
+      LocalDate.from(OffsetDateTime.now(ZoneId.of("Asia/Tokyo"))),
 
-      LocalTime.now(), // Compliant
-      LocalTime.from(LocalTime.now()),  // Noncompliant
+      LocalTime.now(),
+      LocalTime.from(Instant.now()),
 
-      LocalTime.now(zoneId), // Compliant
-      LocalTime.from(LocalTime.now(zoneId)),  // Noncompliant
+      LocalTime.now(),
+      LocalTime.from(LocalTime.now()),
 
-      LocalTime.now(ZoneId.of("UTC")), // Compliant
-      LocalTime.from(Instant.now().atZone(ZoneId.of("UTC"))), // Noncompliant
+      LocalTime.now(zoneId),
+      LocalTime.from(LocalTime.now(zoneId)),
 
-      LocalTime.now(ZoneId.of("UTC")), // Compliant
-      LocalTime.from(ZonedDateTime.now(ZoneId.of("UTC"))), // Noncompliant
+      LocalTime.now(ZoneId.of("UTC")),
+      LocalTime.from(Instant.now().atZone(ZoneId.of("UTC"))),
 
-      LocalTime.now(ZoneId.of("UTC")), // Compliant
-      LocalTime.from(OffsetDateTime.now(ZoneId.of("UTC"))), // Noncompliant
+      LocalTime.now(ZoneId.of("UTC")),
+      LocalTime.from(ZonedDateTime.now(ZoneId.of("UTC"))),
 
-      YearMonth.now(), // Compliant
-      YearMonth.from(Instant.now()),  // Noncompliant
+      LocalTime.now(ZoneId.of("UTC")),
+      LocalTime.from(OffsetDateTime.now(ZoneId.of("UTC"))),
 
-      YearMonth.now(), // Compliant
-      YearMonth.from(YearMonth.now()),  // Noncompliant
+      YearMonth.now(),
+      YearMonth.from(Instant.now()),
 
-      YearMonth.now(ZoneId.of("UTC")), // Compliant
-      YearMonth.from(Instant.now().atZone(ZoneId.of("UTC"))), // Noncompliant
+      YearMonth.now(),
+      YearMonth.from(YearMonth.now()),
 
-      YearMonth.now(ZoneId.of("UTC")), // Compliant
-      YearMonth.from(ZonedDateTime.now(ZoneId.of("UTC"))), // Noncompliant
+      YearMonth.now(ZoneId.of("UTC")),
+      YearMonth.from(Instant.now().atZone(ZoneId.of("UTC"))),
 
-      YearMonth.now(ZoneId.of("UTC")), // Compliant
-      YearMonth.from(OffsetDateTime.now(ZoneId.of("UTC"))), // Noncompliant
+      YearMonth.now(ZoneId.of("UTC")),
+      YearMonth.from(ZonedDateTime.now(ZoneId.of("UTC"))),
 
-      YearMonth.now(ZoneId.of("UTC")), // Compliant
-      YearMonth.from(LocalDate.now(ZoneId.of("UTC"))), // Noncompliant
+      YearMonth.now(ZoneId.of("UTC")),
+      YearMonth.from(OffsetDateTime.now(ZoneId.of("UTC"))),
 
-      Year.now(), // Compliant
-      Year.from(Instant.now()),  // Noncompliant
+      YearMonth.now(ZoneId.of("UTC")),
+      YearMonth.from(LocalDate.now(ZoneId.of("UTC"))),
 
-      Year.now(), // Compliant
-      Year.from(Year.now()),  // Noncompliant
+      Year.now(),
+      Year.from(Instant.now()),
 
-      Year.now(zoneId), // Compliant
-      Year.from(Year.now(zoneId)),  // Noncompliant
+      Year.now(),
+      Year.from(Year.now()),
 
-      Year.now(ZoneId.of("UTC")), // Compliant
-      Year.from(Instant.now().atZone(ZoneId.of("UTC"))), // Noncompliant
+      Year.now(zoneId),
+      Year.from(Year.now(zoneId)),
 
-      Year.now(ZoneId.of("UTC")), // Compliant
-      Year.from(ZonedDateTime.now(ZoneId.of("UTC"))), // Noncompliant
+      Year.now(ZoneId.of("UTC")),
+      Year.from(Instant.now().atZone(ZoneId.of("UTC"))),
 
-      Year.now(ZoneId.of("UTC")), // Compliant
-      Year.from(OffsetDateTime.now(ZoneId.of("UTC"))), // Noncompliant
+      Year.now(ZoneId.of("UTC")),
+      Year.from(ZonedDateTime.now(ZoneId.of("UTC"))),
 
-      Year.now(ZoneId.of("UTC")), // Compliant
-      Year.from(LocalDate.now(ZoneId.of("UTC"))), // Noncompliant
+      Year.now(ZoneId.of("UTC")),
+      Year.from(OffsetDateTime.now(ZoneId.of("UTC"))),
 
-      Year.now(ZoneId.of("UTC")), // Compliant
-      Year.from(YearMonth.now(ZoneId.of("UTC"))) // Noncompliant
+      Year.now(ZoneId.of("UTC")),
+      Year.from(LocalDate.now(ZoneId.of("UTC"))),
+
+      Year.now(ZoneId.of("UTC")),
+      Year.from(YearMonth.now(ZoneId.of("UTC")))
     };
   }
 

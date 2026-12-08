@@ -7,10 +7,10 @@ class Switch {
         break;
       case 1:
         break;
-      foo: // Noncompliant {{Remove this misleading "foo" label.}}
-//    ^^^
+      foo:
+
       break;
-      bar: // Noncompliant
+      bar:
       break;
       case 2:
         int a = 0;
@@ -22,7 +22,7 @@ class Switch {
     switch (str) {
       case "NEW":
       case "NEW_WITH_AT_LEAST_ONE_WORD": {
-        newSwitch: // Noncompliant
+        newSwitch:
         switch (ch) {
           // Empty word
           case ',':

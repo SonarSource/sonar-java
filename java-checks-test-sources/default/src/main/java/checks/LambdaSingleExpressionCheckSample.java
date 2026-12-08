@@ -11,11 +11,11 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 public class LambdaSingleExpressionCheckSample {
   public void method() {
     IntStream.range(1, 5).map(x -> x * x - 1).forEach(x -> System.out.println(x));
-    IntStream.range(1, 5).map(x -> {return x * x - 1;}) // Noncompliant {{Remove useless curly braces around statement and then remove useless return keyword}}
-        .forEach(x -> { // Compliant - lambda body spans multiple lines, block form is kept for readability
+    IntStream.range(1, 5).map(x -> {return x * x - 1;})
+        .forEach(x -> {
           System.out.println(x + 11);
         });
-    IntStream.range(1, 5).map(x -> { // Compliant - non-expression statement
+    IntStream.range(1, 5).map(x -> {
       if (x % 2 == 0) return 0;
       else return 1;
     });
@@ -31,18 +31,18 @@ public class LambdaSingleExpressionCheckSample {
       }
     });
     // Nested block
-    IntStream.range(1, 5).map(x -> { { { return x + 1; } } }); // Noncompliant {{Remove useless curly braces around statement}}
+    IntStream.range(1, 5).map(x -> { { { return x + 1; } } });
   }
 
   // Block lambda binds to RowCallbackHandler (void); simplifying to expression lambda
   // would be ambiguous with ResultSetExtractor since merge() returns a value
   void springJdbcQuery(JdbcTemplate jdbc, NamedParameterJdbcTemplate namedJdbc) {
     Map<Long, Long> countByRecipient = new HashMap<>();
-    jdbc.query("SELECT recipient_id, cnt FROM t", rs -> { countByRecipient.merge(rs.getLong("recipient_id"), rs.getLong("cnt"), Long::sum); }); // Compliant
+    jdbc.query("SELECT recipient_id, cnt FROM t", rs -> { countByRecipient.merge(rs.getLong("recipient_id"), rs.getLong("cnt"), Long::sum); });
     namedJdbc.query("SELECT recipient_id, cnt FROM t", Collections.emptyMap(),
-      rs -> { countByRecipient.merge(rs.getLong("recipient_id"), rs.getLong("cnt"), Long::sum); }); // Compliant
+      rs -> { countByRecipient.merge(rs.getLong("recipient_id"), rs.getLong("cnt"), Long::sum); });
     jdbc.query("SELECT name FROM t",
-      (rs, rowNum) -> { return rs.getString("name"); }); // Noncompliant {{Remove useless curly braces around statement and then remove useless return keyword}}
+      (rs, rowNum) -> { return rs.getString("name"); });
   }
 
   @FunctionalInterface

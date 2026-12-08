@@ -1,0 +1,3599 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 12,
+                  "endLine": 10,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 8,
+                        "endLine": 10,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 16,
+                  "endLine": 100,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 100,
+                        "startColumn": 9,
+                        "endLine": 100,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 100,
+                        "startColumn": 12,
+                        "endLine": 100,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 9,
+                  "endLine": 106,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 106,
+                        "startColumn": 9,
+                        "endLine": 106,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 12,
+                  "endLine": 11,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 5,
+                        "endLine": 11,
+                        "endColumn": 5
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 8,
+                        "endLine": 11,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 9,
+                  "endLine": 110,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 110,
+                        "startColumn": 9,
+                        "endLine": 110,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 9,
+                  "endLine": 114,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 114,
+                        "startColumn": 9,
+                        "endLine": 114,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 9,
+                  "endLine": 118,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 118,
+                        "startColumn": 9,
+                        "endLine": 118,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 5,
+                  "endLine": 12,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 5,
+                        "endLine": 12,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5,
+                  "endLine": 13,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 5,
+                        "endLine": 13,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 5,
+                        "endLine": 14,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 5,
+                  "endLine": 15,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 5,
+                        "endLine": 15,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 6,
+                  "endLine": 16,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 5,
+                        "endLine": 16,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 160,
+                  "startColumn": 16,
+                  "endLine": 160,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 160,
+                        "startColumn": 12,
+                        "endLine": 160,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 16,
+                  "endLine": 164,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 164,
+                        "startColumn": 12,
+                        "endLine": 164,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 16,
+                  "endLine": 171,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 173,
+                  "startColumn": 16,
+                  "endLine": 173,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 16,
+                  "endLine": 176,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 176,
+                        "startColumn": 9,
+                        "endLine": 176,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 180,
+                  "startColumn": 16,
+                  "endLine": 180,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 180,
+                        "startColumn": 9,
+                        "endLine": 180,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 9,
+                  "endLine": 185,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 185,
+                        "startColumn": 13,
+                        "endLine": 185,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 9,
+                  "endLine": 189,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 189,
+                        "startColumn": 9,
+                        "endLine": 189,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 9,
+                  "endLine": 193,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 193,
+                        "startColumn": 9,
+                        "endLine": 193,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 197,
+                  "startColumn": 9,
+                  "endLine": 197,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 197,
+                        "startColumn": 14,
+                        "endLine": 197,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 6,
+                  "endLine": 20,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 5,
+                        "endLine": 20,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 237,
+                  "startColumn": 30,
+                  "endLine": 237,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 239,
+                  "startColumn": 29,
+                  "endLine": 239,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 239,
+                        "startColumn": 9,
+                        "endLine": 239,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 5,
+                  "endLine": 24,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 10,
+                        "endLine": 24,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 248,
+                  "startColumn": 26,
+                  "endLine": 248,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 248,
+                        "startColumn": 24,
+                        "endLine": 248,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 248,
+                        "startColumn": 16,
+                        "endLine": 248,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "!\u003d"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 14,
+                  "endLine": 25,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 259,
+                  "startColumn": 34,
+                  "endLine": 259,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 259,
+                        "startColumn": 32,
+                        "endLine": 259,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 259,
+                        "startColumn": 14,
+                        "endLine": 259,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 47,
+                  "endLine": 269,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 269,
+                        "startColumn": 45,
+                        "endLine": 269,
+                        "endColumn": 54
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 269,
+                        "startColumn": 44,
+                        "endLine": 269,
+                        "endColumn": 44
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 269,
+                        "startColumn": 27,
+                        "endLine": 269,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 269,
+                        "startColumn": 24,
+                        "endLine": 269,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 269,
+                        "startColumn": 15,
+                        "endLine": 269,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "\u003d\u003d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 269,
+                        "startColumn": 12,
+                        "endLine": 269,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "("
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 282,
+                  "startColumn": 66,
+                  "endLine": 282,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 64,
+                        "endLine": 282,
+                        "endColumn": 73
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 63,
+                        "endLine": 282,
+                        "endColumn": 63
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 46,
+                        "endLine": 282,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 43,
+                        "endLine": 282,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 25,
+                        "endLine": 282,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 22,
+                        "endLine": 282,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 14,
+                        "endLine": 282,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "\u003d\u003d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 282,
+                        "startColumn": 12,
+                        "endLine": 282,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "("
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 76,
+                  "endLine": 301,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 74,
+                        "endLine": 301,
+                        "endColumn": 83
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 57,
+                        "endLine": 301,
+                        "endColumn": 57
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 54,
+                        "endLine": 301,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 46,
+                        "endLine": 301,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "\u003d\u003d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 41,
+                        "endLine": 301,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 32,
+                        "endLine": 301,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 28,
+                        "endLine": 301,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 12,
+                        "endLine": 301,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 19,
+                  "endLine": 46,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 46,
+                        "startColumn": 17,
+                        "endLine": 46,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 19,
+                  "endLine": 50,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 17,
+                        "endLine": 50,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 11,
+                        "endLine": 50,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 25,
+                  "endLine": 55,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 22,
+                        "endLine": 55,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 11,
+                        "endLine": 55,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 17,
+                        "endLine": 55,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "||"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 25,
+                  "endLine": 61,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 22,
+                        "endLine": 61,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 17,
+                        "endLine": 61,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "\u0026\u0026"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 12,
+                  "endLine": 7,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 7,
+                        "startColumn": 5,
+                        "endLine": 7,
+                        "endColumn": 5
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 7,
+                        "startColumn": 8,
+                        "endLine": 7,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 16,
+                  "endLine": 87,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 87,
+                        "startColumn": 9,
+                        "endLine": 87,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 87,
+                        "startColumn": 12,
+                        "endLine": 87,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 12,
+                  "endLine": 9,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 8,
+                        "endLine": 9,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 16,
+                  "endLine": 92,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 92,
+                        "startColumn": 12,
+                        "endLine": 92,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literal."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 16,
+                  "endLine": 96,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 96,
+                        "startColumn": 12,
+                        "endLine": 96,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 9,
+                  "endLine": 123,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 17,
+                  "endLine": 123,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 123,
+                        "startColumn": 9,
+                        "endLine": 123,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 9,
+                  "endLine": 127,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 18,
+                  "endLine": 127,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 127,
+                        "startColumn": 9,
+                        "endLine": 127,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 9,
+                  "endLine": 131,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 18,
+                  "endLine": 131,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 131,
+                        "startColumn": 9,
+                        "endLine": 131,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 9,
+                  "endLine": 135,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 17,
+                  "endLine": 135,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 135,
+                        "startColumn": 9,
+                        "endLine": 135,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 9,
+                  "endLine": 140,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 17,
+                  "endLine": 140,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 140,
+                        "startColumn": 9,
+                        "endLine": 140,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 9,
+                  "endLine": 144,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 18,
+                  "endLine": 144,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 144,
+                        "startColumn": 9,
+                        "endLine": 144,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 148,
+                  "startColumn": 9,
+                  "endLine": 148,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 148,
+                  "startColumn": 18,
+                  "endLine": 148,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 148,
+                        "startColumn": 9,
+                        "endLine": 148,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 9,
+                  "endLine": 152,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 17,
+                  "endLine": 152,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 152,
+                        "startColumn": 9,
+                        "endLine": 152,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 202,
+                  "startColumn": 9,
+                  "endLine": 202,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 202,
+                  "startColumn": 17,
+                  "endLine": 202,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 202,
+                        "startColumn": 9,
+                        "endLine": 202,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 206,
+                  "startColumn": 9,
+                  "endLine": 206,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 206,
+                  "startColumn": 18,
+                  "endLine": 206,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 206,
+                        "startColumn": 9,
+                        "endLine": 206,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 9,
+                  "endLine": 210,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 17,
+                  "endLine": 210,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 210,
+                        "startColumn": 9,
+                        "endLine": 210,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 214,
+                  "startColumn": 9,
+                  "endLine": 214,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 214,
+                  "startColumn": 18,
+                  "endLine": 214,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 214,
+                        "startColumn": 9,
+                        "endLine": 214,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 9,
+                  "endLine": 219,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 17,
+                  "endLine": 219,
+                  "endColumn": 21
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 219,
+                        "startColumn": 9,
+                        "endLine": 219,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 223,
+                  "startColumn": 9,
+                  "endLine": 223,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 223,
+                  "startColumn": 18,
+                  "endLine": 223,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 223,
+                        "startColumn": 9,
+                        "endLine": 223,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 227,
+                  "startColumn": 9,
+                  "endLine": 227,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 227,
+                  "startColumn": 17,
+                  "endLine": 227,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 227,
+                        "startColumn": 9,
+                        "endLine": 227,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 9,
+                  "endLine": 231,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 18,
+                  "endLine": 231,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 231,
+                        "startColumn": 9,
+                        "endLine": 231,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "false"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 5,
+                  "endLine": 26,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 13,
+                  "endLine": 26,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 26,
+                        "startColumn": 5,
+                        "endLine": 26,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "true"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 19,
+                  "endLine": 35,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 7,
+                  "endLine": 37,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 35,
+                        "startColumn": 16,
+                        "endLine": 37,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 19,
+                  "endLine": 41,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 27,
+                  "endLine": 41,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Simplify the expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BooleanLiteralCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 41,
+                        "startColumn": 16,
+                        "endLine": 41,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 41,
+                        "startColumn": 11,
+                        "endLine": 41,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 19,
+                  "endLine": 68,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 26,
+                  "endLine": 68,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1125",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unnecessary boolean literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 19,
+                  "endLine": 70,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanLiteralCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 27,
+                  "endLine": 70,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

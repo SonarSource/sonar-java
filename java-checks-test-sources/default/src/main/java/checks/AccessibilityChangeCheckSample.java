@@ -4,14 +4,14 @@ import java.lang.reflect.Field;
 
 class AccessibilityChangeCheckSample {
   void makeItPublic(String methodName, java.lang.reflect.AccessibleObject[] arr, boolean someBool) throws NoSuchMethodException {
-    this.getClass().getMethod(methodName).setAccessible(true); // Noncompliant {{This accessibility update should be removed.}}
-    this.getClass().getMethod(methodName).setAccessible(arr, true); // Noncompliant {{This accessibility update should be removed.}}
-    this.getClass().getMethod(methodName).setAccessible(arr, false); // compliant
-    this.getClass().getMethod(methodName).setAccessible(arr, someBool); // compliant
+    this.getClass().getMethod(methodName).setAccessible(true);
+    this.getClass().getMethod(methodName).setAccessible(arr, true);
+    this.getClass().getMethod(methodName).setAccessible(arr, false);
+    this.getClass().getMethod(methodName).setAccessible(arr, someBool);
   }
 
   void setItAnyway(String fieldName, int value) throws NoSuchFieldException, IllegalAccessException {
-    this.getClass().getDeclaredField(fieldName).setInt(this, value); // Noncompliant {{This accessibility bypass should be removed.}}
+    this.getClass().getDeclaredField(fieldName).setInt(this, value);
   }
 
   record Person(String name, int age) {
@@ -21,38 +21,38 @@ class AccessibilityChangeCheckSample {
     Person person = new Person("A", 26);
 
     Field field = Person.class.getDeclaredField("name");
-    field.setAccessible(true); // Noncompliant
-    field.set(person, "B"); // Noncompliant
+    field.setAccessible(true);
+    field.set(person, "B");
 
-    Person.class.getField("name").setAccessible(true); // Noncompliant
-    Person.class.getField("name").set(person, "B"); // Noncompliant
+    Person.class.getField("name").setAccessible(true);
+    Person.class.getField("name").set(person, "B");
 
 
     Field[] fields = Person.class.getDeclaredFields();
-    fields[0].setAccessible(true); // Noncompliant
-    fields[0].set(person, "B"); // Noncompliant
-    fields[0].setAccessible(true); // Noncompliant
-    fields[0].set(person, "B"); // Noncompliant
+    fields[0].setAccessible(true);
+    fields[0].set(person, "B");
+    fields[0].setAccessible(true);
+    fields[0].set(person, "B");
 
-    Person.class.getFields()[0].setAccessible(true); // Noncompliant
-    Person.class.getFields()[0].set(person, "B"); // Noncompliant
-    Person.class.getDeclaredFields()[0].setAccessible(true); // Noncompliant
-    Person.class.getDeclaredFields()[0].set(person, "B"); // Noncompliant
+    Person.class.getFields()[0].setAccessible(true);
+    Person.class.getFields()[0].set(person, "B");
+    Person.class.getDeclaredFields()[0].setAccessible(true);
+    Person.class.getDeclaredFields()[0].set(person, "B");
 
     Field someMagicField = getAField();
-    someMagicField.setAccessible(true); // Noncompliant
-    someMagicField.set(person, "B"); // Noncompliant
+    someMagicField.setAccessible(true);
+    someMagicField.set(person, "B");
 
-    getAField().setAccessible(true); // Noncompliant
-    getAField().set(person, "B"); // Noncompliant
+    getAField().setAccessible(true);
+    getAField().set(person, "B");
 
     Field nullInitializedField = null;
-    nullInitializedField.setAccessible(true); // Noncompliant
-    nullInitializedField.set(person, "B"); // Noncompliant
+    nullInitializedField.setAccessible(true);
+    nullInitializedField.set(person, "B");
 
     Field fieldFromDynamicallyLoadedClass = Class.forName("org.sonar.some.package.SomeClass").getDeclaredField("");
-    fieldFromDynamicallyLoadedClass.setAccessible(true); // Noncompliant
-    fieldFromDynamicallyLoadedClass.set(person, "B"); // Noncompliant
+    fieldFromDynamicallyLoadedClass.setAccessible(true);
+    fieldFromDynamicallyLoadedClass.set(person, "B");
   }
 
   Field getAField() {

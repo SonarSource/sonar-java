@@ -26,65 +26,65 @@ class RedundantRangeCheckCheckSample {
   }
 
   void testNoncompliant(int x) {
-    if (x >= 0 && x >= 5) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^
+    if (x >= 0 && x >= 5) {
+
       System.out.println(x);
     }
 
-    if (x >= 5 && x >= 0) { // Noncompliant {{Remove this redundant range check.}}
-//                ^^^^^^
+    if (x >= 5 && x >= 0) {
+
       System.out.println(x);
     }
 
-    if (x > 0 && x >= 0) { // Noncompliant {{Remove this redundant range check.}}
-//               ^^^^^^
+    if (x > 0 && x >= 0) {
+
       System.out.println(x);
     }
 
-    if (x >= 0 && x > 0) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^
+    if (x >= 0 && x > 0) {
+
       System.out.println(x);
     }
 
-    if (x <= 10 && x <= 5) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^^
+    if (x <= 10 && x <= 5) {
+
       System.out.println(x);
     }
 
-    if (x <= 5 && x <= 10) { // Noncompliant {{Remove this redundant range check.}}
-//                ^^^^^^^
+    if (x <= 5 && x <= 10) {
+
       System.out.println(x);
     }
 
-    if (x < 10 && x < 5) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^
+    if (x < 10 && x < 5) {
+
       System.out.println(x);
     }
 
-    if (x < 5 && x < 10) { // Noncompliant {{Remove this redundant range check.}}
-//               ^^^^^^
+    if (x < 5 && x < 10) {
+
       System.out.println(x);
     }
 
-    if (x >= 0 && x >= 5 && x >= 10) { // Noncompliant {{Remove this redundant range check.}} {{Remove this redundant range check.}}
+    if (x >= 0 && x >= 5 && x >= 10) {
       System.out.println(x);
     }
 
-    if ((x >= 0 && x >= 5) && x >= 10) { // Noncompliant {{Remove this redundant range check.}} {{Remove this redundant range check.}}
+    if ((x >= 0 && x >= 5) && x >= 10) {
       System.out.println(x);
     }
 
-    if ((x >= 0) && (x >= 5)) { // Noncompliant {{Remove this redundant range check.}}
+    if ((x >= 0) && (x >= 5)) {
       System.out.println(x);
     }
   }
 
   void testLiteralOnLeft(int x) {
-    if (5 < x && 10 < x) { // Noncompliant {{Remove this redundant range check.}}
+    if (5 < x && 10 < x) {
       System.out.println(x);
     }
 
-    if (0 <= x && 5 <= x) { // Noncompliant {{Remove this redundant range check.}}
+    if (0 <= x && 5 <= x) {
       System.out.println(x);
     }
 
@@ -93,32 +93,32 @@ class RedundantRangeCheckCheckSample {
   }
 
   void testIdenticalComparisons(int x) {
-    if (x > 5 && x > 5) { // compliant - S1764 handles identical comparisons
+    if (x > 5 && x > 5) {
       System.out.println(x);
     }
   }
 
   void testLongLiterals(int x) {
-    if (x >= 0L && x >= 5L) { // Noncompliant {{Remove this redundant range check.}}
+    if (x >= 0L && x >= 5L) {
       System.out.println(x);
     }
   }
 
   void testSignedConstants(int x) {
-    if (x >= -10 && x >= -5) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^^^
+    if (x >= -10 && x >= -5) {
+
       System.out.println(x);
     }
-    if (x >= -5 && x >= -10) { // Noncompliant {{Remove this redundant range check.}}
-//                 ^^^^^^^^
+    if (x >= -5 && x >= -10) {
+
       System.out.println(x);
     }
-    if (x <= +10 && x <= +5) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^^^
+    if (x <= +10 && x <= +5) {
+
       System.out.println(x);
     }
-    if (x >= -10 && x >= 5) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^^^
+    if (x >= -10 && x >= 5) {
+
       System.out.println(x);
     }
   }
@@ -128,39 +128,39 @@ class RedundantRangeCheckCheckSample {
     }
     if (getVal() >= 0 && getVal() >= 5) {
     }
-    if (x >= 0 && y >= 0 && x >= 5) { // Noncompliant {{Remove this redundant range check.}}
+    if (x >= 0 && y >= 0 && x >= 5) {
     }
   }
 
   void testMixedOperators(int x) {
-    if (x > 5 && x >= 3) { // Noncompliant {{Remove this redundant range check.}}
+    if (x > 5 && x >= 3) {
       System.out.println(x);
     }
-    if (x >= 5 && x > 3) { // Noncompliant {{Remove this redundant range check.}}
+    if (x >= 5 && x > 3) {
       System.out.println(x);
     }
-    if (x < 5 && x <= 8) { // Noncompliant {{Remove this redundant range check.}}
+    if (x < 5 && x <= 8) {
       System.out.println(x);
     }
-    if (x <= 5 && x < 8) { // Noncompliant {{Remove this redundant range check.}}
+    if (x <= 5 && x < 8) {
       System.out.println(x);
     }
   }
 
   void testSideEffects(int size) {
-    if (size >= 0 && refresh() && size >= 5) { // compliant - side effects between comparisons
+    if (size >= 0 && refresh() && size >= 5) {
     }
-    if (size >= 0 && !refresh() && size >= 5) { // compliant - nested side effect in negation
+    if (size >= 0 && !refresh() && size >= 5) {
     }
-    if (size++ > 3 && size >= 0) { // compliant - side effect in increment
+    if (size++ > 3 && size >= 0) {
     }
-    if (size >= 0 && size >= 5 && refresh()) { // Noncompliant {{Remove this redundant range check.}}
-//      ^^^^^^^^^
+    if (size >= 0 && size >= 5 && refresh()) {
+
     }
   }
 
   void testNonSyntacticallyIdentical(int x) {
-    if (x >= 5 && 5 <= x) { // Noncompliant {{Remove this redundant range check.}}
+    if (x >= 5 && 5 <= x) {
       System.out.println(x);
     }
   }

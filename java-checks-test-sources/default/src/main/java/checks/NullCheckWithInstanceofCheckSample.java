@@ -12,43 +12,43 @@ class NullCheckWithInstanceofCheckSample {
   }
 
   void foo1(Object x) {
-    if (x != null && x instanceof A) { // Noncompliant {{Remove this unnecessary null check; "instanceof" returns false for nulls.}}
-//      ^^^^^^^^^
+    if (x != null && x instanceof A) {
+
     }
-    if (x instanceof A) { // Compliant
+    if (x instanceof A) {
     }
-    if (x == null || !(x instanceof A)) { // Noncompliant {{Remove this unnecessary null check; "instanceof" returns false for nulls.}}
+    if (x == null || !(x instanceof A)) {
     }
-    if (x instanceof A || x == null) { // Compliant
+    if (x instanceof A || x == null) {
     }
-    if (!(x instanceof A) || x == null) { // Noncompliant {{Remove this unnecessary null check; "instanceof" returns false for nulls.}}
-//                           ^^^^^^^^^
+    if (!(x instanceof A) || x == null) {
+
     }
-    if (getObject((A) c) instanceof A) { // Compliant
+    if (getObject((A) c) instanceof A) {
     }
-    if (getObject((A) c) instanceof A && getObject((A) c) != null) { // Noncompliant
+    if (getObject((A) c) instanceof A && getObject((A) c) != null) {
     }
 
     // coverage
     NullCheckWithInstanceofCheckSample alpha = new NullCheckWithInstanceofCheckSample();
-    if (alpha.a != null && !(alpha instanceof NullCheckWithInstanceofCheckSample)) { // Compliant
+    if (alpha.a != null && !(alpha instanceof NullCheckWithInstanceofCheckSample)) {
     }
-    if (alpha.a == null && (alpha instanceof NullCheckWithInstanceofCheckSample)) { // Compliant
+    if (alpha.a == null && (alpha instanceof NullCheckWithInstanceofCheckSample)) {
     }
-    if (alpha.a == 1 && (alpha instanceof NullCheckWithInstanceofCheckSample)) { // Compliant
+    if (alpha.a == 1 && (alpha instanceof NullCheckWithInstanceofCheckSample)) {
     }
   }
 
   void foo2(NullCheckWithInstanceofCheckSample a) {
-    if (a.c == null || a.c instanceof NullCheckWithInstanceofCheckSample) { // Compliant
-    } else if (a.c != null) { // Compliant
-    } else if (a != null && a.c instanceof NullCheckWithInstanceofCheckSample) { // Compliant
-    } else if (null != a && a instanceof NullCheckWithInstanceofCheckSample) { // Noncompliant
-    } else if (null == a || !(a instanceof NullCheckWithInstanceofCheckSample)) { // Noncompliant {{Remove this unnecessary null check; "instanceof" returns false for nulls.}}
-//             ^^^^^^^^^
-    } else if (a.c != null && a.c instanceof NullCheckWithInstanceofCheckSample) { // Noncompliant
+    if (a.c == null || a.c instanceof NullCheckWithInstanceofCheckSample) {
+    } else if (a.c != null) {
+    } else if (a != null && a.c instanceof NullCheckWithInstanceofCheckSample) {
+    } else if (null != a && a instanceof NullCheckWithInstanceofCheckSample) {
+    } else if (null == a || !(a instanceof NullCheckWithInstanceofCheckSample)) {
+
+    } else if (a.c != null && a.c instanceof NullCheckWithInstanceofCheckSample) {
     }
-    while (a != null && a instanceof NullCheckWithInstanceofCheckSample) { // Noncompliant
+    while (a != null && a instanceof NullCheckWithInstanceofCheckSample) {
       // ...
     }
   }
@@ -57,7 +57,7 @@ class NullCheckWithInstanceofCheckSample {
     new Thread() {
       @Override
       public void run() {
-        if (a != null && a instanceof NullCheckWithInstanceofCheckSample) { // Noncompliant
+        if (a != null && a instanceof NullCheckWithInstanceofCheckSample) {
           System.out.println("blah");
         }
       }
@@ -67,7 +67,7 @@ class NullCheckWithInstanceofCheckSample {
   public boolean foo4(Object obj) {
     if (obj instanceof Entry) {
       Entry<?, ?> entry = (Entry<?, ?>) obj;
-      return entry.getKey() != null // Compliant
+      return entry.getKey() != null
         && entry.getValue() instanceof Map
         && entry.toString() != null;
     }

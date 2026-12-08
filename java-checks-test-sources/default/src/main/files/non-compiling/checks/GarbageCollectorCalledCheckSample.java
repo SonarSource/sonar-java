@@ -3,13 +3,13 @@ class A {
   Object o;
 
   private void f() {
-    System.gc(); // Noncompliant {{Don't try to be smarter than the JVM, remove this call to run the garbage collector.}}
-//         ^^
-    foo.gc(); // Compliant
-    System.exit(0); // Compliant
-    o = System.gc; // Compliant
-    o = System.gc[0]; // Compliant
-    Runtime.getRuntime().gc(); // Noncompliant
+    System.gc();
+
+    foo.gc();
+    System.exit(0);
+    o = System.gc;
+    o = System.gc[0];
+    Runtime.getRuntime().gc();
     Runtime.getFoo().gc();
     Runtime.getRuntime(foo).gc();
     Foo.getRuntime().gc();

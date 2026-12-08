@@ -15,8 +15,8 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   class WeakNightVoter implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Noncompliant {{"vote" method should return at least one time ACCESS_DENIED.}}
-//             ^^^^
+    public int vote(Authentication authentication, Object object, Collection collection) {
+
       Calendar calendar = Calendar.getInstance();
       int currentHour = calendar.get(Calendar.HOUR_OF_DAY);
       if(currentHour >= 8 && currentHour <= 19) {
@@ -26,7 +26,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
       return ACCESS_ABSTAIN;
     }
 
-    public int vote(Object object, Collection collection) { // Compliant, not a vote method
+    public int vote(Object object, Collection collection) {
       return ACCESS_GRANTED;
     }
 
@@ -43,14 +43,14 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   class StrongNightVoter implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Compliant
+    public int vote(Authentication authentication, Object object, Collection collection) {
       Calendar calendar = Calendar.getInstance();
       int currentHour = calendar.get(Calendar.HOUR_OF_DAY);
       if(currentHour >= 8 && currentHour <= 19) {
         return ACCESS_GRANTED;
       }
       // employees are not allowed to connect during the night
-      return ACCESS_DENIED; // Compliant
+      return ACCESS_DENIED;
     }
 
     @Override
@@ -83,7 +83,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
     private String targetDomainObject;
 
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Compliant, FN, we don't detect that getVote does not return ACCESS_ABSTAIN
+    public int vote(Authentication authentication, Object object, Collection collection) {
       if(targetDomainObject.endsWith("target")) {
         return getVote(authentication);
       }
@@ -101,7 +101,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   abstract class ReturnVariableCompliant implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Compliant
+    public int vote(Authentication authentication, Object object, Collection collection) {
       int access = ACCESS_DENIED;
       if(testAccess(authentication, object, collection)) {
         access = ACCESS_GRANTED;
@@ -112,7 +112,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   abstract class ReturnVariableGranted implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Compliant, FN
+    public int vote(Authentication authentication, Object object, Collection collection) {
       int access = ACCESS_ABSTAIN;
       if(testAccess(authentication, object, collection)) {
         access = ACCESS_GRANTED;
@@ -123,7 +123,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   abstract class ReturnVariableComplex implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Compliant
+    public int vote(Authentication authentication, Object object, Collection collection) {
       int access = ACCESS_ABSTAIN;
       if(testAccess(authentication, object, collection)) {
         access = getVote(authentication);
@@ -136,7 +136,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   abstract class ReturnQualifiedName implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Noncompliant
+    public int vote(Authentication authentication, Object object, Collection collection) {
       if(testAccess(authentication, object, collection)) {
         return AccessDecisionVoter.ACCESS_GRANTED;
       } else if (collection.isEmpty()) {
@@ -149,7 +149,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
   // Return literals, but nothing complex, still make sense to recommend returning ACCESS_DENIED, and not own int.
   abstract class ReturnSomethingElse implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Noncompliant
+    public int vote(Authentication authentication, Object object, Collection collection) {
       if (collection.isEmpty()) {
         return 1;
       } else if (object.equals("a")) {
@@ -161,7 +161,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
   abstract class ThrowException implements AccessDecisionVoter {
     @Override
-    public int vote(Authentication authentication, Object object, Collection collection) { // Compliant, Exceptions are considered as strong decision
+    public int vote(Authentication authentication, Object object, Collection collection) {
       if (collection.isEmpty()) {
         throw new UnauthorizedException();
       }
@@ -174,8 +174,8 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class MyPermissionEvaluatorNonCompliant implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) { // Noncompliant {{"hasPermission" method should return at least one time false.}}
-//                 ^^^^^^^^^^^^^
+    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) {
+
       Object user = authentication.getPrincipal();
       if(user.equals(permission)) {
         return true;
@@ -184,7 +184,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
     }
 
     @Override
-    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) { // Noncompliant
+    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
       Object user = authentication.getPrincipal();
       if(user.equals(s)) {
         return true;
@@ -196,7 +196,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class MyPermissionEvaluatorCompliant implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) { // Compliant
+    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) {
       Object user = authentication.getPrincipal();
       if(user.equals(permission)) {
         return true;
@@ -205,7 +205,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
     }
 
     @Override
-    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) { // Compliant
+    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
       Object user = authentication.getPrincipal();
       if(user.equals(s)) {
         return false;
@@ -217,12 +217,12 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class OneTrivialReturn implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) { // Compliant
+    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) {
       return false;
     }
 
     @Override
-    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) { // Noncompliant
+    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
       return true;
     }
   }
@@ -230,12 +230,12 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class NonTrivialReturn implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) { // Compliant
+    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) {
       return getPermission(authentication);
     }
 
     @Override
-    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) { // Compliant
+    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
       if (s.endsWith("s")) {
         return true;
       } else {
@@ -255,7 +255,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class NonTrivialReturn2 implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) { // Compliant
+    public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) {
       boolean hasPermission = true;
       if (permission.equals("+")) {
         hasPermission = false;
@@ -265,7 +265,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
 
     @Override
     public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
-      // Compliant, FN, but boolean variable always equals to true will be reported by others rules
+
       boolean hasPermission = true;
       if (s.equals("+")) {
         hasPermission = true;
@@ -277,7 +277,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class ReturnInOtherScope implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object o, Object o1) { // Noncompliant
+    public boolean hasPermission(Authentication authentication, Object o, Object o1) {
       if (o.equals(o1)) {
         Predicate<String> p = s -> {
           return false; // Not in the same scope!
@@ -288,16 +288,16 @@ public class AuthorizationsStrongDecisionsCheckSample {
     }
 
     @Override
-    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) { // Noncompliant
+    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
       if (o.equals(s)) {
         PermissionEvaluator evaluator = new PermissionEvaluator() {
           @Override
-          public boolean hasPermission(Authentication authentication, Object o, Object o1) { // Noncompliant
+          public boolean hasPermission(Authentication authentication, Object o, Object o1) {
             return true;
           }
 
           @Override
-          public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) { // Compliant
+          public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
             return false;
           }
         };
@@ -310,7 +310,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
   class ThrowsException implements PermissionEvaluator {
 
     @Override
-    public boolean hasPermission(Authentication authentication, Object o, Object o1) {   // Compliant, Exceptions are considered as strong decision
+    public boolean hasPermission(Authentication authentication, Object o, Object o1) {
       if (o1.equals("+")) {
         throw new UnauthorizedException();
       }
@@ -318,7 +318,7 @@ public class AuthorizationsStrongDecisionsCheckSample {
     }
 
     @Override
-    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {   // Compliant, Exceptions are considered as strong decision
+    public boolean hasPermission(Authentication authentication, Serializable serializable, String s, Object o) {
       if (s.equals("+")) {
         throw new UnauthorizedException();
       }

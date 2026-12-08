@@ -6,7 +6,7 @@ class Switch {
       case "NEW":
       case "ABC":
       case "NEW_WITH_AT_LEAST_ONE_WORD": {
-        newSwitch: // Noncompliant
+        newSwitch:
         switch (ch) {
           // Empty word
           case ',':

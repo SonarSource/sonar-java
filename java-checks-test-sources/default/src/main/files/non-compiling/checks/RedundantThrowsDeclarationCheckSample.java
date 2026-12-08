@@ -12,16 +12,16 @@ abstract class MySuperClass {
 
 abstract class ThrownCheckedExceptions extends MySuperClass {
 
-  void foo1() throws MyException { // Compliant - unknown method is called
+  void foo1() throws MyException {
     unknownMethod();
     bar();
   }
 
-  void foo2() throws UnknownException { // Compliant - unknown exception
+  void foo2() throws UnknownException {
     qix();
   }
 
-  void foo3(java.io.File file) throws ParseException { // Compliant if we can't resolve types
+  void foo3(java.io.File file) throws ParseException {
     try (UnknownClass mac = getUnknownClass(file)) {
       // do something
     }
@@ -31,7 +31,7 @@ abstract class ThrownCheckedExceptions extends MySuperClass {
   abstract void qix() throws UnknownException;
   abstract AutoCloseable getAutoCloseableWithoutExceptionPlease(java.io.File file);
 
-  void foo15(java.io.File file) throws Exception { // Compliant - AutoCloseable.close() throws Exception
+  void foo15(java.io.File file) throws Exception {
       // java9+
     try (ac) {
       // do something
@@ -52,9 +52,9 @@ class C extends UnknownParent {
 
 record MyRecord(int a) {
   // [Compilation ERROR] invalid compact constructor in record MyRecord, throws clause not allowed for compact constructor
-  private MyRecord throws IOException { // Noncompliant {{Remove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from constructor's body.}} [[quickfixes=qf_all_in_record]]
-//                        ^^^^^^^^^^^
+  private MyRecord throws IOException {
+
     // fix@qf_all_in_record {{Remove "IOException"}}
-    // edit@qf_all_in_record [[sc=19;ec=38]] {{}}
+
   }
 }

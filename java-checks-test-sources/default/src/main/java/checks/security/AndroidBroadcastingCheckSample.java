@@ -13,19 +13,19 @@ public class AndroidBroadcastingCheckSample {
                         BroadcastReceiver resultReceiver, Handler scheduler, int initialCode,
                         String initialData, Bundle initialExtras,
                         String broadcastPermission) {
-    context.sendBroadcast(intent); // Noncompliant {{Make sure that broadcasting intents is safe here.}}
-    context.sendBroadcastAsUser(intent, user); // Noncompliant
+    context.sendBroadcast(intent);
+    context.sendBroadcastAsUser(intent, user);
 
     // Broadcasting intent with "null" for receiverPermission
-    context.sendBroadcast(intent, null); // Noncompliant
-    context.sendBroadcastAsUser(intent, user, null); // Noncompliant
-    context.sendOrderedBroadcast(intent, null); // Noncompliant
-    context.sendOrderedBroadcastAsUser(intent, user, null, resultReceiver, scheduler, initialCode, initialData, initialExtras); // Noncompliant
+    context.sendBroadcast(intent, null);
+    context.sendBroadcastAsUser(intent, user, null);
+    context.sendOrderedBroadcast(intent, null);
+    context.sendOrderedBroadcastAsUser(intent, user, null, resultReceiver, scheduler, initialCode, initialData, initialExtras);
 
-    context.sendStickyBroadcast(intent); // Noncompliant
-    context.sendStickyBroadcastAsUser(intent, user); // Noncompliant
-    context.sendStickyOrderedBroadcast(intent, resultReceiver, scheduler, initialCode, initialData, initialExtras); // Noncompliant
-    context.sendStickyOrderedBroadcastAsUser(intent, user, resultReceiver, scheduler, initialCode, initialData, initialExtras); // Noncompliant
+    context.sendStickyBroadcast(intent);
+    context.sendStickyBroadcastAsUser(intent, user);
+    context.sendStickyOrderedBroadcast(intent, resultReceiver, scheduler, initialCode, initialData, initialExtras);
+    context.sendStickyOrderedBroadcastAsUser(intent, user, resultReceiver, scheduler, initialCode, initialData, initialExtras);
 
     context.sendBroadcast(intent, broadcastPermission); // Ok
     context.sendBroadcastAsUser(intent, user, broadcastPermission); // Ok
@@ -35,8 +35,8 @@ public class AndroidBroadcastingCheckSample {
   }
 
   void callThroughActivity(MyActivity myActivity, Intent intent) {
-    myActivity.sendBroadcast(intent); // Noncompliant
-    getActivity().sendBroadcast(intent); // Noncompliant
+    myActivity.sendBroadcast(intent);
+    getActivity().sendBroadcast(intent);
   }
 
   Activity getActivity() {
@@ -45,7 +45,7 @@ public class AndroidBroadcastingCheckSample {
 
   class MyActivity extends Activity {
     public void doSomething(Intent intent) {
-      this.sendStickyBroadcast(intent); // Noncompliant
+      this.sendStickyBroadcast(intent);
     }
   }
 }

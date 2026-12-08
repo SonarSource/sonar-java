@@ -8,17 +8,17 @@ class ForLoopIncrementAndUpdateCheckSample {
     int i = 0, j = 0, k = 0, l = 0;
     int[] m = new int[10];
 
-    for (i = 0; j < 10 && l < 10 && i < 50; k++) { // Compliant
+    for (i = 0; j < 10 && l < 10 && i < 50; k++) {
       unknown++;
     }
 
-    for (; unknown(); l++) {} // Compliant
+    for (; unknown(); l++) {}
 
-    for (i = 0; i< 10; j++, m[0]++) { // Noncompliant
+    for (i = 0; i< 10; j++, m[0]++) {
       i++;
     }
 
-    for (i = 0; i< 10; unknown++) { // Noncompliant
+    for (i = 0; i< 10; unknown++) {
       i++;
     }
   }

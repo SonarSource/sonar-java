@@ -1,0 +1,1247 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5,
+                  "endLine": 57,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 7,
+                  "endLine": 59,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 9,
+                  "endLine": 61,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 5,
+                  "endLine": 69,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 7,
+                  "endLine": 70,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 25,
+                  "endLine": 70,
+                  "endColumn": 41
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 5,
+                  "endLine": 76,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 7,
+                  "endLine": 77,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 7,
+                  "endLine": 78,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 5,
+                  "endLine": 84,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 7,
+                  "endLine": 85,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 24,
+                  "endLine": 85,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 5,
+                  "endLine": 91,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 7,
+                  "endLine": 92,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 24,
+                  "endLine": 92,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 5,
+                  "endLine": 98,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 7,
+                  "endLine": 99,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 24,
+                  "endLine": 99,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 166,
+                  "startColumn": 8,
+                  "endLine": 166,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 168,
+                  "startColumn": 13,
+                  "endLine": 168,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 170,
+                  "startColumn": 9,
+                  "endLine": 170,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 8,
+                  "endLine": 176,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 33,
+                  "endLine": 176,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 51,
+                  "endLine": 176,
+                  "endColumn": 67
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 8,
+                  "endLine": 185,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 33,
+                  "endLine": 185,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 51,
+                  "endLine": 185,
+                  "endColumn": 67
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 8,
+                  "endLine": 189,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 33,
+                  "endLine": 189,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 51,
+                  "endLine": 189,
+                  "endColumn": 67
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 8,
+                  "endLine": 193,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 33,
+                  "endLine": 193,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 51,
+                  "endLine": 193,
+                  "endColumn": 67
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 8,
+                  "endLine": 201,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 25,
+                  "endLine": 201,
+                  "endColumn": 42
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 43,
+                  "endLine": 201,
+                  "endColumn": 59
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 204,
+                  "startColumn": 8,
+                  "endLine": 204,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 204,
+                  "startColumn": 29,
+                  "endLine": 204,
+                  "endColumn": 46
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 204,
+                  "startColumn": 47,
+                  "endLine": 204,
+                  "endColumn": 63
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 5,
+                  "endLine": 22,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 43,
+                  "endLine": 22,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 61,
+                  "endLine": 22,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 5,
+                  "endLine": 23,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 43,
+                  "endLine": 23,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 61,
+                  "endLine": 23,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 5,
+                  "endLine": 24,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 43,
+                  "endLine": 24,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 61,
+                  "endLine": 24,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 5,
+                  "endLine": 25,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 13,
+                  "endLine": 26,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 11,
+                  "endLine": 27,
+                  "endColumn": 27
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 5,
+                  "endLine": 29,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 11,
+                  "endLine": 31,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 9,
+                  "endLine": 33,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 22,
+                  "endLine": 36,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 60,
+                  "endLine": 36,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 78,
+                  "endLine": 36,
+                  "endColumn": 94
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 22,
+                  "endLine": 37,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 71,
+                  "endLine": 37,
+                  "endColumn": 88
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 89,
+                  "endLine": 37,
+                  "endColumn": 105
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 5,
+                  "endLine": 38,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 41,
+                  "endLine": 38,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 56,
+                  "endLine": 38,
+                  "endColumn": 72
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5783",
+          "level": "warning",
+          "message": {
+            "text": "Refactor the code of the lambda to not have multiple invocations throwing the same checked exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 5,
+                  "endLine": 39,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 41,
+                  "endLine": 39,
+                  "endColumn": 65
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OneExpectedCheckedExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 66,
+                  "endLine": 39,
+                  "endColumn": 82
+                }
+              },
+              "message": {
+                "text": "Throws an exception"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

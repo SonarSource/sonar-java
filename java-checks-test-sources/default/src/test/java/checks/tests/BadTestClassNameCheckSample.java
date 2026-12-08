@@ -2,37 +2,37 @@ package checks.tests;
 
 import org.junit.Test;
 
-class BadTestClassNameCheckSample { // Noncompliant {{Rename class "BadTestClassNameCheckSample" to match the regular expression: '^((Test|IT)[a-zA-Z0-9_]+|[A-Z][a-zA-Z0-9_]*(Test|Tests|TestCase|IT|ITCase))$'}}
+class BadTestClassNameCheckSample {
   @Test
   void foo() {}
 }
 
-abstract class AbstractBadTestClassNameCheckSample { // compliant
+abstract class AbstractBadTestClassNameCheckSample {
   @Test
   void foo() {}
 }
 
-class BadTestClassName_Check { // Noncompliant
+class BadTestClassName_Check {
   @Test
   void foo() {}
 }
 
-class BadTestClassNameCheckSampleTest { // Compliant
+class BadTestClassNameCheckSampleTest {
   @org.testng.annotations.Test
   void foo() {}
 }
 
-class BadTestClassNameCheckSampleSomeTests { // Compliant
+class BadTestClassNameCheckSampleSomeTests {
   @Test
   void foo() {}
 }
 
-class Bad_Test_Class_Name_Check_Some_Tests { // Compliant
+class Bad_Test_Class_Name_Check_Some_Tests {
   @Test
   void foo() {}
 }
 
-class BadTestClassNameCheckSample2 { // Compliant
+class BadTestClassNameCheckSample2 {
   void foo() {}
 
   BadTestClassNameCheckSample a = new BadTestClassNameCheckSample() {};
@@ -63,12 +63,12 @@ class BadTestClassNameCheckSampleITCase {
   }
 }
 
-class JUnit5Noncompliant1 { // Noncompliant
+class JUnit5Noncompliant1 {
   @org.junit.jupiter.api.Test
   void foo() {}
 }
 
-class JUnit5Noncompliant2 { // Noncompliant
+class JUnit5Noncompliant2 {
   @org.junit.jupiter.api.RepeatedTest(2)
   void foo() {}
 }
@@ -81,7 +81,7 @@ class JunitNestedTest {
   }
 }
 
-class JunitNested { // Noncompliant
+class JunitNested {
   @org.junit.jupiter.api.Nested
   class Negative {
     @org.junit.jupiter.api.Test

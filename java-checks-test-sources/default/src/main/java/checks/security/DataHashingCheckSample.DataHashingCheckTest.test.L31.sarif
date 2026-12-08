@@ -1,0 +1,2171 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 45,
+                  "endLine": 106,
+                  "endColumn": 56
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 28,
+                  "endLine": 107,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 65,
+                  "endLine": 112,
+                  "endColumn": 76
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 41,
+                  "endLine": 113,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 41,
+                  "endLine": 114,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 41,
+                  "endLine": 115,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 72,
+                  "endLine": 120,
+                  "endColumn": 83
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 77,
+                  "endLine": 124,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 128,
+                  "startColumn": 39,
+                  "endLine": 128,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 47,
+                  "endLine": 130,
+                  "endColumn": 58
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 36,
+                  "endLine": 132,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 30,
+                  "endLine": 134,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 9,
+                  "endLine": 141,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 9,
+                  "endLine": 142,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 143,
+                  "startColumn": 9,
+                  "endLine": 143,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 9,
+                  "endLine": 144,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 9,
+                  "endLine": 145,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 9,
+                  "endLine": 146,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 9,
+                  "endLine": 147,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 148,
+                  "startColumn": 25,
+                  "endLine": 148,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 9,
+                  "endLine": 149,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 9,
+                  "endLine": 150,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 42,
+                  "endLine": 158,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 160,
+                  "startColumn": 42,
+                  "endLine": 160,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 162,
+                  "startColumn": 42,
+                  "endLine": 162,
+                  "endColumn": 56
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 184,
+                  "startColumn": 17,
+                  "endLine": 184,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 17,
+                  "endLine": 185,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 186,
+                  "startColumn": 17,
+                  "endLine": 186,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 187,
+                  "startColumn": 17,
+                  "endLine": 187,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 57,
+                  "endLine": 233,
+                  "endColumn": 69
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 243,
+                  "startColumn": 17,
+                  "endLine": 243,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 244,
+                  "startColumn": 38,
+                  "endLine": 244,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 251,
+                  "startColumn": 38,
+                  "endLine": 251,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 38,
+                  "endLine": 257,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 262,
+                  "startColumn": 17,
+                  "endLine": 262,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 17,
+                  "endLine": 263,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 264,
+                  "startColumn": 17,
+                  "endLine": 264,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 265,
+                  "startColumn": 17,
+                  "endLine": 265,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 17,
+                  "endLine": 266,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 267,
+                  "startColumn": 36,
+                  "endLine": 267,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 268,
+                  "startColumn": 85,
+                  "endLine": 268,
+                  "endColumn": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 274,
+                  "startColumn": 17,
+                  "endLine": 274,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 280,
+                  "startColumn": 17,
+                  "endLine": 280,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 286,
+                  "startColumn": 17,
+                  "endLine": 286,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 24,
+                  "endLine": 29,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 292,
+                  "startColumn": 17,
+                  "endLine": 292,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 17,
+                  "endLine": 296,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 297,
+                  "startColumn": 19,
+                  "endLine": 297,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 24,
+                  "endLine": 31,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 24,
+                  "endLine": 32,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 24,
+                  "endLine": 33,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 335,
+                  "startColumn": 33,
+                  "endLine": 335,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 340,
+                  "startColumn": 40,
+                  "endLine": 340,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 348,
+                  "startColumn": 54,
+                  "endLine": 348,
+                  "endColumn": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 24,
+                  "endLine": 35,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 24,
+                  "endLine": 36,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 24,
+                  "endLine": 37,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 374,
+                  "startColumn": 40,
+                  "endLine": 374,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 24,
+                  "endLine": 38,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 381,
+                  "startColumn": 40,
+                  "endLine": 381,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 388,
+                  "startColumn": 40,
+                  "endLine": 388,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 24,
+                  "endLine": 39,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 395,
+                  "startColumn": 40,
+                  "endLine": 395,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 24,
+                  "endLine": 40,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 402,
+                  "startColumn": 40,
+                  "endLine": 402,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 24,
+                  "endLine": 41,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 24,
+                  "endLine": 42,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 420,
+                  "startColumn": 40,
+                  "endLine": 420,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 428,
+                  "startColumn": 40,
+                  "endLine": 428,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 24,
+                  "endLine": 43,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 437,
+                  "startColumn": 40,
+                  "endLine": 437,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 24,
+                  "endLine": 44,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 443,
+                  "startColumn": 40,
+                  "endLine": 443,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 449,
+                  "startColumn": 40,
+                  "endLine": 449,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 456,
+                  "startColumn": 40,
+                  "endLine": 456,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 22,
+                  "endLine": 48,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 22,
+                  "endLine": 49,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 22,
+                  "endLine": 50,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 22,
+                  "endLine": 52,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 22,
+                  "endLine": 53,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 22,
+                  "endLine": 54,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 17,
+                  "endLine": 56,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 17,
+                  "endLine": 57,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 17,
+                  "endLine": 58,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 17,
+                  "endLine": 59,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 17,
+                  "endLine": 60,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 17,
+                  "endLine": 61,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 17,
+                  "endLine": 62,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 17,
+                  "endLine": 63,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 5,
+                  "endLine": 68,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 36,
+                  "endLine": 69,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 36,
+                  "endLine": 70,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 24,
+                  "endLine": 72,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 24,
+                  "endLine": 73,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 24,
+                  "endLine": 74,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 24,
+                  "endLine": 78,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 22,
+                  "endLine": 80,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4790",
+          "level": "warning",
+          "message": {
+            "text": "Make sure this weak hash algorithm is not used in a sensitive context here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DataHashingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 24,
+                  "endLine": 83,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

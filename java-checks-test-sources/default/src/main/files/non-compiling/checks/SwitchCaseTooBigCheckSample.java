@@ -9,8 +9,8 @@ class SwitchCaseTooBigCheckSample {
         System.out.println(); // 3
         System.out.println(); // 4
         yield 1; // 5
-      case 1: // Noncompliant {{Reduce this switch case number of lines from 7 to at most 5, for example by extracting code into methods.}}
-//    ^^^^^^^
+      case 1:
+
         System.out.println(); // 1
         System.out.println(); // 2
         System.out.println(); // 3
@@ -18,13 +18,13 @@ class SwitchCaseTooBigCheckSample {
         System.out.println(); // 5
         System.out.println(); // 6
         yield 1;              // 7
-      case 2: { System.out.println(); // Noncompliant
+      case 2: { System.out.println();
         System.out.println();           // 2
         System.out.println();           // 3
         System.out.println();           // 4
         System.out.println();           // 5
         System.out.println(); }         // 6
-      case 3: // compliant : empty spaces and comments do not count in loc
+      case 3:
         System.out.println();           // 1
         /* foo */                       // 2
 
@@ -32,7 +32,7 @@ class SwitchCaseTooBigCheckSample {
         );                              // 5
         /* tata */                      // 6
       case 4: // 1
-      case 5: // Compliant: only comments 1
+      case 5:
         // 2
         // 3
         // 4
@@ -41,7 +41,7 @@ class SwitchCaseTooBigCheckSample {
       case 6:
 
 
-      case 7: // Noncompliant {{Reduce this switch case number of lines from 6 to at most 5, for example by extracting code into methods.}}
+      case 7:
         // my empty comment  (does not count)
         System.out.println();   // 1
         System.out.println();   // 2
@@ -49,7 +49,7 @@ class SwitchCaseTooBigCheckSample {
         System.out.println();   // 4
         System.out.println();   // 5
         System.out.println();   // 6
-      default: // Noncompliant
+      default:
         System.out.println("");  // 1
         System.out.println("");  // 2
         System.out.println("");  // 3
@@ -59,7 +59,7 @@ class SwitchCaseTooBigCheckSample {
     };
 
     int j = switch (myVariable) {
-      case 0 ->  { System.out.println(); // Noncompliant
+      case 0 ->  { System.out.println();
         System.out.println();             // 2
         System.out.println();             // 3
         System.out.println();             // 4

@@ -26,8 +26,8 @@ class ThrowsFromFinallyCheckSample {
     } catch (Exception e) {
       throw new IllegalAccessError();
     } finally {
-      throw new IllegalAccessError(); // Noncompliant {{Refactor this code to not throw exceptions in finally blocks.}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      throw new IllegalAccessError();
+
     }
   }
 
@@ -38,7 +38,7 @@ class ThrowsFromFinallyCheckSample {
       throw new IllegalAccessError();
     } finally {
       if (foo()) {
-        throw new IllegalAccessError(); // Noncompliant
+        throw new IllegalAccessError();
       }
 
       new ThrowsFromFinallyCheckSample() {
@@ -47,7 +47,7 @@ class ThrowsFromFinallyCheckSample {
         }
       };
       try { } catch (Exception e){ }
-      throw new IllegalAccessError(); // Noncompliant
+      throw new IllegalAccessError();
     }
   }
 

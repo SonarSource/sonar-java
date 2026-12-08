@@ -1,0 +1,1165 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 9,
+                  "endLine": 102,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 102,
+                        "startColumn": 11,
+                        "endLine": 102,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 9,
+                  "endLine": 106,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 106,
+                        "startColumn": 9,
+                        "endLine": 106,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 106,
+                        "startColumn": 18,
+                        "endLine": 106,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 11,
+                        "endLine": 13,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 9,
+                  "endLine": 17,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 17,
+                        "startColumn": 11,
+                        "endLine": 17,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 9,
+                  "endLine": 22,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 9,
+                        "endLine": 22,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 11,
+                        "endLine": 22,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 9,
+                  "endLine": 27,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 9,
+                        "endLine": 27,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 11,
+                        "endLine": 27,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 9,
+                  "endLine": 32,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 32,
+                        "startColumn": 9,
+                        "endLine": 32,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 32,
+                        "startColumn": 11,
+                        "endLine": 32,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 9,
+                  "endLine": 39,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 9,
+                        "endLine": 39,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 16,
+                        "endLine": 39,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 9,
+                  "endLine": 44,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 9,
+                        "endLine": 44,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 16,
+                        "endLine": 44,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 9,
+                  "endLine": 49,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 9,
+                        "endLine": 49,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 15,
+                        "endLine": 49,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 9,
+                  "endLine": 54,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 9,
+                        "endLine": 54,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 16,
+                        "endLine": 54,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 9,
+                  "endLine": 59,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 9,
+                        "endLine": 59,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 15,
+                        "endLine": 59,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 9,
+                  "endLine": 64,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 9,
+                        "endLine": 64,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "!"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 16,
+                        "endLine": 64,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 9,
+                  "endLine": 70,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 70,
+                        "startColumn": 9,
+                        "endLine": 70,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 70,
+                        "startColumn": 12,
+                        "endLine": 70,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 9,
+                  "endLine": 76,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 76,
+                        "startColumn": 25,
+                        "endLine": 76,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 28,
+                  "endLine": 81,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 81,
+                        "startColumn": 30,
+                        "endLine": 81,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 9,
+                  "endLine": 86,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 86,
+                        "startColumn": 11,
+                        "endLine": 86,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 9,
+                  "endLine": 9,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 11,
+                        "endLine": 9,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 9,
+                  "endLine": 90,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 11,
+                        "endLine": 90,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 9,
+                  "endLine": 94,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 94,
+                        "startColumn": 11,
+                        "endLine": 94,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7158",
+          "level": "warning",
+          "message": {
+            "text": "Use \"isEmpty()\" to check whether a \"String\" is empty or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StringIsEmptyCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 9,
+                  "endLine": 98,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StringIsEmptyCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 11,
+                        "endLine": 98,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": "isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

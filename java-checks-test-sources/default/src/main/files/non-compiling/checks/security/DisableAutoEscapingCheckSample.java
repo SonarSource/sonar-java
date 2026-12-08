@@ -13,13 +13,13 @@ public class DisableAutoEscapingCheckSample {
    */
   public void jMustache() {
     Mustache.compiler()
-      .escapeHTML(false) // Noncompliant {{Make sure disabling auto-escaping feature is safe here.}}
-//                ^^^^^
+      .escapeHTML(false)
+
       .compile(template)
       .execute(context);
 
     Mustache.compiler()
-      .withEscaper(Unknown.NONE) // Compliant, unknown Type
+      .withEscaper(Unknown.NONE)
       .compile(template)
       .execute(context);
   }

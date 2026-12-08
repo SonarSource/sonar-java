@@ -5,14 +5,14 @@ import static java.util.regex.Pattern.compile;
 public class SuperfluousCurlyBraceCheckSample {
 
   void noncompliant() {
-    compile("ab{1,1}c"); // Noncompliant {{Remove this unnecessary quantifier.}}
-//             ^^^^^
-    compile("ab{1}c"); // Noncompliant {{Remove this unnecessary quantifier.}}
-//             ^^^
-    compile("ab{0,0}c"); // Noncompliant {{Remove this unnecessarily quantified expression.}}
-//            ^^^^^^
-    compile("ab{0}c"); // Noncompliant {{Remove this unnecessarily quantified expression.}}
-//            ^^^^
+    compile("ab{1,1}c");
+
+    compile("ab{1}c");
+
+    compile("ab{0,0}c");
+
+    compile("ab{0}c");
+
   }
 
   void compliant() {

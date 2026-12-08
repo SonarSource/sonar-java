@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 6,
+                  "endLine": 144,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 6,
+                  "endLine": 145,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 6,
+                  "endLine": 146,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 148,
+                  "startColumn": 10,
+                  "endLine": 148,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 41,
+                  "endLine": 153,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 40,
+                  "endLine": 18,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 15,
+                  "endLine": 20,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 50,
+                  "endLine": 27,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 50,
+                  "endLine": 31,
+                  "endColumn": 69
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 15,
+                  "endLine": 36,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 40,
+                  "endLine": 40,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 15,
+                  "endLine": 41,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 15,
+                  "endLine": 45,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S112",
+          "level": "warning",
+          "message": {
+            "text": "Replace generic exceptions with specific library exceptions or a custom exception."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RawExceptionCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 17,
+                  "endLine": 97,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

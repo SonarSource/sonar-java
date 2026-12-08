@@ -19,8 +19,8 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean compositeBean() {
-      return new CompositeBean(simpleBean()); // Noncompliant {{Replace this bean method invocation with a dependency injection.}}
-//                             ^^^^^^^^^^^^
+      return new CompositeBean(simpleBean());
+
     }
 
     @Bean
@@ -31,8 +31,8 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean anotherCompositeBean() {
-      return new CompositeBean(anotherSimpleBean()); // Noncompliant {{Replace this bean method invocation with a dependency injection.}}
-//                             ^^^^^^^^^^^^^^^^^^^
+      return new CompositeBean(anotherSimpleBean());
+
     }
 
     @Bean
@@ -43,8 +43,8 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean yetAnotherCompositeBean() {
-      return new CompositeBean(yetAnotherSimpleBean()); // Noncompliant {{Replace this bean method invocation with a dependency injection.}}
-//                             ^^^^^^^^^^^^^^^^^^^^^^
+      return new CompositeBean(yetAnotherSimpleBean());
+
     }
   }
 
@@ -62,13 +62,13 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
     }
 
     @Bean
-    public CompositeBean compositeBean(SimpleBean simpleBean) { // Compliant, the simpleBean is injected in the context and used by every compositeBean
+    public CompositeBean compositeBean(SimpleBean simpleBean) {
       return new CompositeBean(simpleBean);
     }
 
     @Bean
     public CompositeBean compositeBeanWithPrototypeDependency() {
-      return new CompositeBean(prototypeBean()); // Compliant, beans with a prototype scope are not singletons (ie a new instance is created on each call)
+      return new CompositeBean(prototypeBean());
     }
     @Bean
     public NamedBean namedBean() {
@@ -89,7 +89,7 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean compositeBean() {
-      return new CompositeBean(simpleBean()); // Compliant, call will be proxied and the singleton instance will be returned
+      return new CompositeBean(simpleBean());
     }
   }
 
@@ -102,7 +102,7 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean compositeBean() {
-      return new CompositeBean(simpleBean()); // Compliant, call will be proxied and the singleton instance will be returned
+      return new CompositeBean(simpleBean());
     }
   }
 
@@ -114,7 +114,7 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean compositeBean() {
-      return new CompositeBean(simpleBean()); // Compliant, call to a method that is not a bean
+      return new CompositeBean(simpleBean());
     }
   }
 
@@ -149,7 +149,7 @@ public class DirectBeanMethodInvocationWithoutProxyCheckSample {
 
     @Bean
     public CompositeBean compositeBean() {
-      return new CompositeBean(simpleBean()); // Compliant because this is not annotated with Configuration
+      return new CompositeBean(simpleBean());
     }
   }
 

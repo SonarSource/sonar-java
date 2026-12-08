@@ -2,8 +2,8 @@ package checks;
 
 class SwitchWithTooManyCasesCheckSample {
   void foo() {
-    switch (1) { // Noncompliant {{Reduce the number of non-empty switch cases from 35 to at most 30.}}
-//  ^^^^^^
+    switch (1) {
+
       case 1:
         System.out.println("");
       case 2:
@@ -80,7 +80,7 @@ class SwitchWithTooManyCasesCheckSample {
       default:
         System.out.println("");
     }
-    switch (1) { // Compliant
+    switch (1) {
       case 1:
         System.out.println("");
       case 2:

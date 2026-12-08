@@ -16,21 +16,21 @@ class TernaryOperatorSameOperationCheckNoSemanticSample {
     String y = "y";
 
     // Method invocations - Noncompliant
-    String m1 = condition ? foo(a) : foo(b); // Noncompliant {{Move the conditional expression inside this operation.}}
+    String m1 = condition ? foo(a) : foo(b);
 
-    String m2 = condition ? this.foo(a) : this.foo(b); // Noncompliant
-    String m3 = condition ? obj.foo(a) : obj.foo(b); // Noncompliant
+    String m2 = condition ? this.foo(a) : this.foo(b);
+    String m3 = condition ? obj.foo(a) : obj.foo(b);
 
     // Method invocations with multiple args where some differ - Noncompliant
-    String m5 = condition ? foo(a, x) : foo(b, x); // Noncompliant
+    String m5 = condition ? foo(a, x) : foo(b, x);
 
     // Method invocations with multiple args where all differ - Compliant
-    String m6 = condition ? foo(a, x) : foo(b, y); // Compliant - more than one argument differs
+    String m6 = condition ? foo(a, x) : foo(b, y);
 
     // Method invocations - Compliant (different operations or same arguments)
-    String c1 = condition ? foo(a) : bar(b); // Compliant - different methods
-    String c2 = condition ? foo(a) : foo(a); // Compliant - same arguments
-    String c3 = condition ? foo(a) : foo(a, b); // Compliant - different number of arguments
+    String c1 = condition ? foo(a) : bar(b);
+    String c2 = condition ? foo(a) : foo(a);
+    String c3 = condition ? foo(a) : foo(a, b);
   }
 
   void testNewClass() {
@@ -38,12 +38,12 @@ class TernaryOperatorSameOperationCheckNoSemanticSample {
     String b = "b";
 
     // New class - Noncompliant
-    Object n1 = condition ? new Foo(a) : new Foo(b); // Noncompliant {{Move the conditional expression inside this operation.}}
+    Object n1 = condition ? new Foo(a) : new Foo(b);
 
     // New class - Compliant
-    Object c4 = condition ? new Foo(a) : new Bar(b); // Compliant - different classes
-    Object c5 = condition ? new Foo(a) : new Foo(a); // Compliant - same arguments
-    Object c6 = condition ? new Foo(a) : new Foo(a, b); // Compliant - different arguments count
+    Object c4 = condition ? new Foo(a) : new Bar(b);
+    Object c5 = condition ? new Foo(a) : new Foo(a);
+    Object c6 = condition ? new Foo(a) : new Foo(a, b);
   }
 
   void testArrayAccess() {
@@ -53,11 +53,11 @@ class TernaryOperatorSameOperationCheckNoSemanticSample {
     int j = 1;
 
     // Array access - Noncompliant
-    String a1 = condition ? arr[i] : arr[j]; // Noncompliant {{Move the conditional expression inside this operation.}}
+    String a1 = condition ? arr[i] : arr[j];
 
     // Array access - Compliant
-    String c7 = condition ? arr[i] : arr[i]; // Compliant - same index
-    String c8 = condition ? arr[i] : otherArr[j]; // Compliant - different arrays
+    String c7 = condition ? arr[i] : arr[i];
+    String c8 = condition ? arr[i] : otherArr[j];
   }
 
   void testNewClassWithClassBody() {
@@ -65,8 +65,8 @@ class TernaryOperatorSameOperationCheckNoSemanticSample {
     String b = "b";
 
     // Anonymous class body - Compliant even without semantics
-    Object ac1 = condition ? new Foo(a) { } : new Foo(b) { }; // Compliant - anonymous class bodies
-    Object ac2 = condition ? new Foo(a) { } : new Foo(b); // Compliant - one has class body
+    Object ac1 = condition ? new Foo(a) { } : new Foo(b) { };
+    Object ac2 = condition ? new Foo(a) { } : new Foo(b);
   }
 
   // Private methods used in ternary

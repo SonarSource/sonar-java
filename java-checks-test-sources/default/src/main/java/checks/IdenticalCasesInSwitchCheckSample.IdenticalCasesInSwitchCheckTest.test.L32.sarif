@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This branch\u0027s code block is the same as the block for the branch on line 147."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 157,
+                  "startColumn": 22,
+                  "endLine": 161,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 15,
+                  "endLine": 151,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This branch\u0027s code block is the same as the block for the branch on line 147."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 161,
+                  "startColumn": 12,
+                  "endLine": 165,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 15,
+                  "endLine": 151,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This branch\u0027s code block is the same as the block for the branch on line 177."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 179,
+                  "startColumn": 20,
+                  "endLine": 179,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 177,
+                  "startColumn": 15,
+                  "endLine": 177,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This branch\u0027s code block is the same as the block for the branch on line 181."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 186,
+                  "startColumn": 20,
+                  "endLine": 190,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 181,
+                  "startColumn": 15,
+                  "endLine": 185,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This branch\u0027s code block is the same as the block for the branch on line 191."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 196,
+                  "startColumn": 20,
+                  "endLine": 200,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 191,
+                  "startColumn": 20,
+                  "endLine": 195,
+                  "endColumn": 6
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 107."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 7,
+                  "endLine": 114,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 7,
+                  "endLine": 110,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 37."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 7,
+                  "endLine": 42,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 7,
+                  "endLine": 39,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 46."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 7,
+                  "endLine": 53,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 7,
+                  "endLine": 49,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 46."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 7,
+                  "endLine": 56,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 7,
+                  "endLine": 49,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 7,
+                  "endLine": 19,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 7,
+                  "endLine": 10,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 7,
+                  "endLine": 24,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 7,
+                  "endLine": 10,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 80."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 7,
+                  "endLine": 85,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 7,
+                  "endLine": 82,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1871",
+          "level": "warning",
+          "message": {
+            "text": "This case\u0027s code block is the same as the block for the case on line 96."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 7,
+                  "endLine": 103,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IdenticalCasesInSwitchCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 7,
+                  "endLine": 99,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Original"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

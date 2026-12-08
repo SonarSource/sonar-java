@@ -7,22 +7,22 @@ class ScheduledThreadPoolExecutorMaximumPoolSizeCheckSample {
 
   void directCall() {
     ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(5);
-    executor.setMaximumPoolSize(10); // Noncompliant {{Remove this "setMaximumPoolSize" call; it has no effect on ScheduledThreadPoolExecutor.}}
-//           ^^^^^^^^^^^^^^^^^^
+    executor.setMaximumPoolSize(10);
+
   }
 
   void afterOtherConfig() {
     ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(5);
     executor.setCorePoolSize(8);
-    executor.setMaximumPoolSize(10); // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^
+    executor.setMaximumPoolSize(10);
+
   }
 
   void variableArgument() {
     int maxSize = 20;
     ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(5);
-    executor.setMaximumPoolSize(maxSize); // Noncompliant
-//           ^^^^^^^^^^^^^^^^^^
+    executor.setMaximumPoolSize(maxSize);
+
   }
 
   ScheduledThreadPoolExecutor createPool() {
@@ -30,34 +30,34 @@ class ScheduledThreadPoolExecutorMaximumPoolSizeCheckSample {
   }
 
   void methodReturnedInstance() {
-    createPool().setMaximumPoolSize(10); // Noncompliant
-//               ^^^^^^^^^^^^^^^^^^
+    createPool().setMaximumPoolSize(10);
+
   }
 
   void onSubtype() {
     CustomScheduledExecutor custom = new CustomScheduledExecutor(5);
-    custom.setMaximumPoolSize(10); // Noncompliant
-//         ^^^^^^^^^^^^^^^^^^
+    custom.setMaximumPoolSize(10);
+
   }
 
-  // Compliant cases
+
 
   void setCorePoolSizeOnScheduled() {
     ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(5);
-    executor.setCorePoolSize(10); // Compliant - correct way to control pool size
+    executor.setCorePoolSize(10);
   }
 
   void setMaximumPoolSizeOnThreadPoolExecutor() {
     ThreadPoolExecutor executor = new ThreadPoolExecutor(5, 10, 60L,
       java.util.concurrent.TimeUnit.SECONDS,
       new java.util.concurrent.LinkedBlockingQueue<>());
-    executor.setMaximumPoolSize(20); // Compliant - has effect on ThreadPoolExecutor
+    executor.setMaximumPoolSize(20);
   }
 
   void otherConfigOnScheduled() {
     ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(5);
-    executor.setKeepAliveTime(60L, java.util.concurrent.TimeUnit.SECONDS); // Compliant
-    executor.allowCoreThreadTimeOut(true); // Compliant
+    executor.setKeepAliveTime(60L, java.util.concurrent.TimeUnit.SECONDS);
+    executor.allowCoreThreadTimeOut(true);
   }
 
   static class CustomScheduledExecutor extends ScheduledThreadPoolExecutor {

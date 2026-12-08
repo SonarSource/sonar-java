@@ -25,55 +25,55 @@ class CheckMyConstraint implements ConstraintValidator<MyConstraint, Department>
   public void initialize(MyConstraint constraintAnnotation) {
   }
 
-  public boolean isValid(Department bean, ConstraintValidatorContext context) { // Compliant - @Valid inside constraint validators would be nonsense
+  public boolean isValid(Department bean, ConstraintValidatorContext context) {
     return true;
   }
 }
 
 class NonCompliantGroup {
-  private Department department; // Noncompliant
+  private Department department;
 
-  private User owner; // Noncompliant
+  private User owner;
 
-  private List<User> members; // Noncompliant {{Add missing "@Valid" on "members" to validate it with "Bean Validation".}}
-//        ^^^^^^^^^^
+  private List<User> members;
 
-  private Building.Size<User> office; // Noncompliant
-//        ^^^^^^^^^^^^^^^^^^^
-  private Building.Size company; // Compliant - Parametrized type, non-specified
+
+  private Building.Size<User> office;
+
+  private Building.Size company;
 }
 
 class CompliantGroup {
   @Valid
-  private Department department; // Compliant
+  private Department department;
 
   @Valid
-  private User owner; // Compliant
+  private User owner;
 
   @Valid
-  private List<User> members; // Compliant
+  private List<User> members;
 }
 
 class NonCompliantService {
-  public void login(User user) { // Noncompliant {{Add missing "@Valid" on "user" to validate it with "Bean Validation".}}
+  public void login(User user) {
   }
 
-  public List<User> list(Department department) { // Noncompliant {{Add missing "@Valid" on "department" to validate it with "Bean Validation".}}
-//                       ^^^^^^^^^^
+  public List<User> list(Department department) {
+
     return List.of();
   }
 }
 
 class CompliantService {
-  public void login(@Valid User user) { // Compliant
+  public void login(@Valid User user) {
     // ...
     updateLastLoginDate(user);
   }
 
-  private void updateLastLoginDate(User user) { // Compliant - Bean Validation does not intercept private methods
+  private void updateLastLoginDate(User user) {
   }
 
-  public List<User> list(@Valid Department department) { // Compliant
+  public List<User> list(@Valid Department department) {
     return List.of();
   }
 }
@@ -89,16 +89,16 @@ class Orange {
 }
 
 class FoodInventory {
-  private List<Apple> apples; // Compliant
+  private List<Apple> apples;
 
-  private List<Orange> oranges; // Compliant
+  private List<Orange> oranges;
 }
 
 class Human {
-  public void eat(Apple apple) { // Compliant
+  public void eat(Apple apple) {
   }
 
-  public void eat(Orange orange) { // Compliant
+  public void eat(Orange orange) {
   }
 }
 

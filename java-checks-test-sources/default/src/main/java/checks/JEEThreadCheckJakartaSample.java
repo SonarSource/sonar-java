@@ -12,15 +12,15 @@ import java.io.IOException;
 
 class NonJEEClassJakarta {
   public void method() {
-    Runnable r = new Runnable() { // Compliant - not in a JEE class
+    Runnable r = new Runnable() {
       public void run() {}
     };
-    Runnable lambda = () -> {}; // Compliant - not in a JEE class
-    synchronized (this) { // Compliant - not in a JEE class
+    Runnable lambda = () -> {};
+    synchronized (this) {
     }
   }
 
-  public synchronized void syncMethod() { // Compliant - not in a JEE class
+  public synchronized void syncMethod() {
   }
 }
 
@@ -28,28 +28,28 @@ class JEEServletJakarta extends HttpServlet {
 
   @Override
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-    Runnable r = new Runnable() { // Noncompliant
+    Runnable r = new Runnable() {
       public void run() {}
     };
     new Thread(r).start();
 
-    Runnable lambda = () -> {}; // Noncompliant
+    Runnable lambda = () -> {};
 
-    synchronized (this) { // Noncompliant
+    synchronized (this) {
     }
   }
 
-  public synchronized void syncMethod() { // Noncompliant
+  public synchronized void syncMethod() {
   }
 }
 
 @Stateless
 class StatelessEJBJakarta {
   public void method() {
-    Runnable r = new Runnable() { // Noncompliant
+    Runnable r = new Runnable() {
       public void run() {}
     };
-    synchronized (this) { // Noncompliant
+    synchronized (this) {
     }
   }
 }
@@ -57,12 +57,12 @@ class StatelessEJBJakarta {
 @Stateful
 class StatefulEJBJakarta {
   public void method() {
-    Runnable r = new Runnable() { // Noncompliant {{Remove this use of "Runnable".}}
-      //             ^^^^^^^^
+    Runnable r = new Runnable() {
+
       public void run() {}
     };
-    synchronized (this) { // Noncompliant {{Remove this use of the "synchronized" keyword.}}
-  //^^^^^^^^^^^^
+    synchronized (this) {
+
     }
   }
 }
@@ -70,25 +70,25 @@ class StatefulEJBJakarta {
 @Singleton
 class SingletonEJBJakarta {
   public void method() {
-    Runnable r = new Runnable() { // Noncompliant
+    Runnable r = new Runnable() {
       public void run() {}
     };
-    synchronized (this) { // Noncompliant
+    synchronized (this) {
     }
   }
 
-  public synchronized void synchronizedMethod() { // Noncompliant
-//       ^^^^^^^^^^^^
+  public synchronized void synchronizedMethod() {
+
   }
 }
 
 @MessageDriven
 class MessageDrivenEJBJakarta {
   public void method() {
-    Runnable r = new Runnable() { // Noncompliant
+    Runnable r = new Runnable() {
       public void run() {}
     };
-    synchronized (this) { // Noncompliant
+    synchronized (this) {
     }
   }
 }

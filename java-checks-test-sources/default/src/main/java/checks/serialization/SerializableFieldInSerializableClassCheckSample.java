@@ -30,10 +30,10 @@ import org.springframework.stereotype.Component;
 class Address {
 }
 class Person implements Serializable {
-  Address address; // Noncompliant {{Make non-static "address" transient or serializable.}}
-//        ^^^^^^^
+  Address address;
+
   SerializableFieldInSerializableClassCheckSampleA a;
-  static Address address2;//Compliant : static field
+  static Address address2;
   transient Address address3;
 }
 enum SerializableFieldInSerializableClassCheckSampleA {
@@ -43,73 +43,73 @@ enum SerializableFieldInSerializableClassCheckSampleA {
 }
 
 class Person2 implements Serializable {
-  Address address; //Compliant: read/write methods are implemented
+  Address address;
   transient Address address2;
   private void writeObject(java.io.ObjectOutputStream out) throws java.io.IOException {}
   private void readObject(java.io.ObjectInputStream in) throws java.io.IOException, ClassNotFoundException {}
 }
 interface MyCustomInterface extends Serializable {}
 class Person3 implements MyCustomInterface {
-  Address address; // Noncompliant {{Make non-static "address" transient or serializable.}}
+  Address address;
 }
 class Person4<T extends Serializable, S extends Address> implements MyCustomInterface {
-  T t; //Compliant
-  S s; // Noncompliant {{Make non-static "s" transient or serializable.}}
+  T t;
+  S s;
 }
 class Person5 implements Serializable {
-  int[][] matrix; //Compliant
-  Integer integer; //Compliant
+  int[][] matrix;
+  Integer integer;
 }
 
 class SerializableFieldInSerializableClassCheckSampleB<T> {}
 
 class Person6<E, F extends Serializable> implements Serializable {
-  private SerializableFieldInSerializableClassCheckSampleB<Object> bs; // Noncompliant
-  private List<Person6> persons; // Compliant
-  private List things; // Noncompliant {{Make non-static "things" transient or serializable.}}
-  private List<MyObject> objects; // Noncompliant {{Make non-static "objects" transient or serializable.}}
-  private List<? extends MyObject> otherObjects; // Noncompliant {{Make non-static "otherObjects" transient or serializable.}}
-  private List<? extends Person6> otherPersons; // Compliant
-  private List<? extends E> otherThings; // Noncompliant {{Make non-static "otherThings" transient or serializable.}}
-  private List<? extends F> otherSerializableThings; // Compliant
-  private List<?> otherUnknown; // Noncompliant {{Make non-static "otherUnknown" transient or serializable.}}
+  private SerializableFieldInSerializableClassCheckSampleB<Object> bs;
+  private List<Person6> persons;
+  private List things;
+  private List<MyObject> objects;
+  private List<? extends MyObject> otherObjects;
+  private List<? extends Person6> otherPersons;
+  private List<? extends E> otherThings;
+  private List<? extends F> otherSerializableThings;
+  private List<?> otherUnknown;
   private List<? super F> super1;
-  private List<? super E> super2; // Noncompliant
+  private List<? super E> super2;
 
-  public List<Person6> persons1; // Noncompliant {{Make non-static "persons1" private or transient.}}
-  transient public List<Person6> persons2; // Compliant - transient
-  private List<Person6> persons3 = new ArrayList<>(); // Compliant - ArrayList is serializable
-  private List<Person6> persons4 = new MyNonSerializableList<>(); // Noncompliant
+  public List<Person6> persons1;
+  transient public List<Person6> persons2;
+  private List<Person6> persons3 = new ArrayList<>();
+  private List<Person6> persons4 = new MyNonSerializableList<>();
 }
 
 class Person6_1<T extends MySimpleInterface & Serializable> implements Serializable {
-  T t; //Compliant
+  T t;
 }
 
 class Person6_2<T extends Serializable & MySimpleInterface> implements Serializable {
-  T t; //Compliant
+  T t;
 }
 
 class Person7 implements Serializable {
-  private Map<Object, Object> both; // Noncompliant {{Make non-static "both" transient or serializable.}}
-  private Map<String, Object> right; // Noncompliant {{Make non-static "right" transient or serializable.}}
-  private Map<Object, String> left; // Noncompliant {{Make non-static "left" transient or serializable.}}
-  private Map<String, String> ok; // Compliant
+  private Map<Object, Object> both;
+  private Map<String, Object> right;
+  private Map<Object, String> left;
+  private Map<String, String> ok;
 
-  private Map<String, List<String>> nestedOk; // Compliant
-  private Map<String, List<Object>> nestedLeft; // Noncompliant {{Make non-static "nestedLeft" transient or serializable.}}
+  private Map<String, List<String>> nestedOk;
+  private Map<String, List<Object>> nestedLeft;
 
-  private Map<String, String> nok1 = new MyNonSerializableMap<>(); // Noncompliant
-  private MyNonSerializableMap<String, String> nok2; // Noncompliant
+  private Map<String, String> nok1 = new MyNonSerializableMap<>();
+  private MyNonSerializableMap<String, String> nok2;
 
   void foo() {
-    ok = new MyNonSerializableMap<>(); // Noncompliant
-    nok2 = new MyNonSerializableMap<>(); // Noncompliant
-    ok = nok2; // Noncompliant
-    ok = null; // Compliant
-    ok = bar(); // Compliant
-    ok = MyAbstractNonSerializableMap.foo(); // Noncompliant
-    ok = new HashMap<>(); // Compliant
+    ok = new MyNonSerializableMap<>();
+    nok2 = new MyNonSerializableMap<>();
+    ok = nok2;
+    ok = null;
+    ok = bar();
+    ok = MyAbstractNonSerializableMap.foo();
+    ok = new HashMap<>();
     if (ok.isEmpty()) {
       Object myVar = ok;
     }
@@ -121,27 +121,27 @@ class Person7 implements Serializable {
 }
 
 class Person8 implements Serializable {
-  @Inject Address address; // Compliant field is injected
-  @jakarta.inject.Inject Address jakartaAddress; // Compliant
+  @Inject Address address;
+  @jakarta.inject.Inject Address jakartaAddress;
 
-  @EJB Address address2; // Compliant
+  @EJB Address address2;
 
-  @Inject Address address3; // Compliant
-  @jakarta.inject.Inject Address jakartaAddress4; // Compliant
+  @Inject Address address3;
+  @jakarta.inject.Inject Address jakartaAddress4;
 
-  @EJB Address address4; // Compliant
+  @EJB Address address4;
 
-  @Deprecated Address address5; // Noncompliant
+  @Deprecated Address address5;
 }
 
 class Person9999 implements Serializable {
-  Address address; // Compliant field is injected
-  @EJB Address address2; // Compliant
+  Address address;
+  @EJB Address address2;
 
-  Address address3; // Compliant
-  @EJB Address address4; // Compliant
+  Address address3;
+  @EJB Address address4;
 
-  @Deprecated Address address5; // Noncompliant
+  @Deprecated Address address5;
 
   @Inject
   public Person9999(Address address) {
@@ -159,7 +159,7 @@ class Person9999 implements Serializable {
 }
 
 class Person999 implements Serializable {
-  Address address; // Noncompliant
+  Address address;
 
   @Inject
   public Person999(Address address) {
@@ -167,7 +167,7 @@ class Person999 implements Serializable {
 }
 
 class JakartaPerson999 implements Serializable {
-  Address address; // Noncompliant
+  Address address;
 
   @jakarta.inject.Inject
   public JakartaPerson999(Address address) {
@@ -175,7 +175,7 @@ class JakartaPerson999 implements Serializable {
 }
 
 class Person99 implements Serializable {
-  Address address; // Compliant
+  Address address;
 
   @Inject
   public Person99(Address _address) {
@@ -186,7 +186,7 @@ class Person99 implements Serializable {
 }
 
 class JakartaPerson99 implements Serializable {
-  Address address; // Compliant
+  Address address;
 
   @jakarta.inject.Inject
   public JakartaPerson99(Address _address) {
@@ -197,8 +197,8 @@ class JakartaPerson99 implements Serializable {
 }
 
 class Person777 implements Serializable {
-  Address address; // Compliant
-  Address address1; // Noncompliant
+  Address address;
+  Address address1;
 
   public Person777(Address _address, Address _address1) {
     int i = 0;
@@ -216,8 +216,8 @@ class Person777 implements Serializable {
 }
 
 class JakartaPerson777 implements Serializable {
-  Address address; // Compliant
-  Address address1; // Noncompliant
+  Address address;
+  Address address1;
 
   public JakartaPerson777(Address _address, Address _address1) {
     int i = 0;
@@ -235,13 +235,13 @@ class JakartaPerson777 implements Serializable {
 }
 
 class IncompleteSerializableMethods1 implements Serializable {
-  Address address; // Noncompliant
+  Address address;
   private void writeObject(java.io.ObjectOutputStream out) {}
   private void readObject(java.io.ObjectInputStream in) throws java.io.IOException {}
 }
 
 class IncompleteSerializableMethods2 implements Serializable {
-  Address address; // Noncompliant
+  Address address;
   private void writeObject(java.io.ObjectOutputStream out) throws ClassCastException {} // wrong thrown type
   private void readObject(java.io.ObjectInputStream in) throws java.io.IOException, ClassNotFoundException {}
 }
@@ -250,9 +250,9 @@ class MyServlet extends javax.servlet.http.HttpServlet {
 }
 
 class Person9 implements Serializable {
-  private HashMap<Object, Object> both2; // Noncompliant
-  private ArrayList<Object> objects2; // Noncompliant
-  private ArrayList<String> lines = null; // Compliant: ArrayList, String, and null are serializable
+  private HashMap<Object, Object> both2;
+  private ArrayList<Object> objects2;
+  private ArrayList<String> lines = null;
 }
 
 class MyObject {
@@ -453,13 +453,13 @@ class MyAbstractNonSerializableMap<K,V> extends MyNonSerializableMap<K,V> {
 }
 
 class A implements java.io.Serializable {
-  private NonSerializableInterface field = new SerializableImpl(); // Noncompliant
-  private final NonSerializableInterface field1 = new SerializableImpl(); // Compliant, is final
-  private NonSerializableInterface field2; // Noncompliant
-  private NonSerializableInterface field3 = init(); // Noncompliant
-  private NonSerializableInterface field4 = initWithSerializable(); // Noncompliant
-  private final NonSerializableInterface field5 = initWithSerializable(); // Compliant, is final
-  private final NonSerializableInterface field6 = init(); // Noncompliant
+  private NonSerializableInterface field = new SerializableImpl();
+  private final NonSerializableInterface field1 = new SerializableImpl();
+  private NonSerializableInterface field2;
+  private NonSerializableInterface field3 = init();
+  private NonSerializableInterface field4 = initWithSerializable();
+  private final NonSerializableInterface field5 = initWithSerializable();
+  private final NonSerializableInterface field6 = init();
 
   private NonSerializableInterface init() {
     throw new RuntimeException();
@@ -490,7 +490,7 @@ class MyBean {
 class WicketComponentWithSpringBean extends GenericPanel<String> {
 
   @SpringBean
-  private MyBean myBean; // Compliant
+  private MyBean myBean;
 
   public WicketComponentWithSpringBean(String id) {
     super(id);
@@ -498,27 +498,27 @@ class WicketComponentWithSpringBean extends GenericPanel<String> {
 }
 
 class GuavaImmutable implements Serializable {
-  ImmutableList<String> immutableList; // Compliant
-  ImmutableSet<String> immutableSet; // Compliant
-  ImmutableCollection<String> immutableCollection; // Compliant
-  ImmutableMap<String, String> immutableMap; // Compliant
-  ImmutableBiMap<String, String> immutableBiMap; // Compliant
-  ImmutableMultiset<String> immutableMultiset; // Compliant
+  ImmutableList<String> immutableList;
+  ImmutableSet<String> immutableSet;
+  ImmutableCollection<String> immutableCollection;
+  ImmutableMap<String, String> immutableMap;
+  ImmutableBiMap<String, String> immutableBiMap;
+  ImmutableMultiset<String> immutableMultiset;
 
-  ImmutableRangeMap<String, String> immutableRangeMap; // Compliant
-  ImmutableRangeSet<String> immutableRangeSet; // Compliant
-  ImmutableTable<String, String, String> immutableTable; // Compliant
-  ImmutableMultimap<String, String> immutableMultimap; // Compliant
+  ImmutableRangeMap<String, String> immutableRangeMap;
+  ImmutableRangeSet<String> immutableRangeSet;
+  ImmutableTable<String, String, String> immutableTable;
+  ImmutableMultimap<String, String> immutableMultimap;
 }
 
 @Stateful
 class ResourceAnnotationMakesClassSerializable implements Serializable
 {
   @Resource
-  private Object first; // Compliant
+  private Object first;
   @javax.annotation.Resource
-  private Object second; // Compliant
+  private Object second;
 
   @jakarta.annotation.Resource
-  private Object third; // Compliant
+  private Object third;
 }

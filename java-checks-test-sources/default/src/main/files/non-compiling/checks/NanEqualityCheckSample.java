@@ -6,13 +6,13 @@ class NanEqualityCheckSample {
 
   void unknownNaN() {
     double x = 1.0;
-    if (x == NaN) { } // Compliant - NaN symbol is unknown, cannot determine type
-    if (NaN == x) { } // Compliant
+    if (x == NaN) { }
+    if (NaN == x) { }
   }
 
   void unknownMemberSelect() {
     double x = 1.0;
-    if (x == UnknownType.NaN) { } // Compliant - UnknownType is not resolvable
+    if (x == UnknownType.NaN) { }
   }
 
 }

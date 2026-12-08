@@ -9,8 +9,8 @@ abstract class AbstractClassNoFieldShouldBeInterfaceCheckA {
 
   abstract void method();
 }
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckB { // Noncompliant {{Convert the abstract class "AbstractClassNoFieldShouldBeInterfaceCheckB" into an interface.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckB {
+
   int method(){
     return 1;
   }
@@ -48,7 +48,7 @@ abstract class AbstractClassNoFieldShouldBeInterfaceCheckG {
   }
 }
 
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckCar { // Compliant - has private methods
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckCar {
   public void start() {
     turnOnLights();
     startEngine();
@@ -62,13 +62,13 @@ abstract class AbstractClassNoFieldShouldBeInterfaceCheckCar { // Compliant - ha
 
 // Issue will be filtered by GoogleAutoFilter
 @AutoValue
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckFoo { // Compliant - FN due to unknown annotation
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckFoo {
   static AbstractClassNoFieldShouldBeInterfaceCheckFoo create(String name) {
     return new AbstractClassNoFieldShouldBeInterfaceCheckFooImplem();
   }
   abstract String name();
   @AutoValue.Builder
-  abstract static class Builder { // Compliant - FN due to unknown annotation
+  abstract static class Builder {
     abstract Builder namer(String name);
   }
 }
@@ -82,23 +82,23 @@ class AbstractClassNoFieldShouldBeInterfaceCheckFooImplem extends AbstractClassN
 
 // Issue will be filtered by GoogleAutoFilter
 @AutoOneOf(AbstractClassNoFieldShouldBeInterfaceCheckStringOrInteger.Kind.class)
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckStringOrInteger { // Compliant - FN due to unknown annotation
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckStringOrInteger {
   public enum Kind {
     STRING, INTEGER
   }
 }
 
 @Value.Immutable
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckBar { // Compliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckBar {
   abstract String name();
 }
 
 @org.immutables.value.Value.Immutable
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckWithFullAnnotation { // Compliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckWithFullAnnotation {
   abstract String name();
 }
 
 @creedthoughts.org.immutables.value.Value.Immutable
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckWithFullAnnotation2 { // Compliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckWithFullAnnotation2 {
   abstract String name();
 }

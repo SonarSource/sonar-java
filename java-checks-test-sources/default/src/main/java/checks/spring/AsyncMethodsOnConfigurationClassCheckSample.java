@@ -7,18 +7,18 @@ import org.springframework.scheduling.annotation.Async;
 @Configuration
 public class AsyncMethodsOnConfigurationClassCheckSample {
 
-  @Async // Noncompliant {{Remove this "@Async" annotation from this method.}} [[quickfixes=qf1]]
-//^^^^^^
+  @Async
+
   // fix@qf1 {{Remove "@Async"}}
-  // edit@qf1 [[sc=3;ec=9]] {{}}
+
   public void asyncMethod() {
   }
 
-  public void method() { // Compliant
+  public void method() {
   }
 
   @Nullable
-  @Async // Noncompliant
+  @Async
   public void someMethod() {
   }
 
@@ -26,7 +26,7 @@ public class AsyncMethodsOnConfigurationClassCheckSample {
 
 class NotAConfigurationClass {
 
-  @Async // Compliant
+  @Async
   public void asyncMethod() {
   }
 

@@ -4,18 +4,18 @@ import io.quarkus.cache.CacheResult;
 
 public class QuarkusCacheResultOnVoidMethodCheckSample {
 
-  @CacheResult(cacheName = "my-cache") // Noncompliant
+  @CacheResult(cacheName = "my-cache")
   public void processData(UnknownType key) {
   }
 
   @CacheResult(cacheName = "my-cache")
-  public UnknownType getData(String key) { // Compliant - unknown return type, cannot determine if void
+  public UnknownType getData(String key) {
   }
 
   @CacheResult(cacheName = "my-cache")
-  public unknownReturnType computeValue(String input) { // Compliant - unknown return type
+  public unknownReturnType computeValue(String input) {
   }
 
-  public void methodWithoutAnnotation(UnknownType param) { // Compliant
+  public void methodWithoutAnnotation(UnknownType param) {
   }
 }

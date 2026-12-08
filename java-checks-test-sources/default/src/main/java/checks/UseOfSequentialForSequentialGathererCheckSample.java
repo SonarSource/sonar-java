@@ -12,16 +12,16 @@ public class UseOfSequentialForSequentialGathererCheckSample {
     Gatherer<Integer, AtomicInteger, Integer> defaultCombiner = Gatherer.of(
       AtomicInteger::new,
       (state, element, downstream) -> downstream.push(element - state.getAndSet(element)),
-      Gatherer.defaultCombiner(),  // Noncompliant {{Replace `Gatherer.of(initializer, integrator, combiner, finisher)` with `ofSequential(initializer, integrator, finisher)`}}
-    //^^^^^^^^^^^^^^^^^^^^^^^^^^
+      Gatherer.defaultCombiner(),
+
       Gatherer.defaultFinisher());
 
     Gatherer<Integer, AtomicInteger, Integer> throwException = Gatherer.of(
       AtomicInteger::new,
       (state, element, downstream) -> downstream.push(element - state.getAndSet(element)),
       (s1, s2) -> {
-        throw new IllegalStateException(); // Noncompliant
-    //  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        throw new IllegalStateException();
+
       },
       Gatherer.defaultFinisher());
 

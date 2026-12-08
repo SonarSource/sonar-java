@@ -20,51 +20,51 @@ public class SpringComponentSpecializationCheckSample {
 
   // Service patterns
 
-  @Component // Noncompliant {{Use @Service instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class CustomerServiceImpl {
   }
 
-  @Component // Noncompliant {{Use @Service instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class OrderService {
   }
 
-  @Component // Noncompliant {{Use @Service instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class PaymentServiceFacade {
   }
 
   // Repository patterns
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class ProductRepository {
   }
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class UserRepositoryImpl {
   }
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class OrderDao {
   }
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class CustomerDao {
   }
 
   // RestController patterns - with request mapping methods
 
-  @Component // Noncompliant {{Use @RestController instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class FooBarRestController {
     @GetMapping("/foo")
     public String foo() { return "foo"; }
   }
 
-  @Component // Noncompliant {{Use @RestController instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class ApiRestController {
     @RequestMapping("/api")
     public String api() { return "api"; }
   }
 
-  @Component // Noncompliant {{Use @RestController instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class UserRestControllerImpl {
     @PostMapping("/users")
     public void createUser() { }
@@ -72,19 +72,19 @@ public class SpringComponentSpecializationCheckSample {
 
   // Controller patterns - with request mapping methods
 
-  @Component // Noncompliant {{Use @Controller instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class HomeController {
     @GetMapping("/home")
     public String home() { return "home"; }
   }
 
-  @Component // Noncompliant {{Use @Controller instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class LoginControllerImpl {
     @PostMapping("/login")
     public String login() { return "login"; }
   }
 
-  // Compliant - Controllers without request mapping methods (FP fix)
+
 
   @Component
   public class BatchController {
@@ -100,7 +100,7 @@ public class SpringComponentSpecializationCheckSample {
     public void runTask() { }
   }
 
-  // Compliant - Controllers implementing non-web framework interfaces
+
 
   @Component
   public class StartupController implements ApplicationRunner {
@@ -114,7 +114,7 @@ public class SpringComponentSpecializationCheckSample {
     public void run(String... args) { }
   }
 
-  // Compliant - Controllers with request mappings but implementing HealthIndicator
+
   @Component
   public class HealthCheckController implements HealthIndicator {
     @GetMapping("/health")
@@ -124,7 +124,7 @@ public class SpringComponentSpecializationCheckSample {
     public org.springframework.boot.actuate.health.Health health() { return null; }
   }
 
-  // Compliant - Controllers with request mappings but implementing ReactiveHealthIndicator
+
   @Component
   public class ReactiveHealthCheckController implements ReactiveHealthIndicator {
     @GetMapping("/health/reactive")
@@ -134,7 +134,7 @@ public class SpringComponentSpecializationCheckSample {
     public reactor.core.publisher.Mono<org.springframework.boot.actuate.health.Health> health() { return null; }
   }
 
-  // Compliant - Controllers with request mappings but annotated with @Endpoint
+
   @Component
   @Endpoint(id = "custom")
   public class CustomEndpointController {
@@ -142,7 +142,7 @@ public class SpringComponentSpecializationCheckSample {
     public String custom() { return "custom"; }
   }
 
-  // Compliant - Controllers with request mappings but annotated with @RestControllerEndpoint
+
   @Component
   @RestControllerEndpoint(id = "restEndpoint")
   public class ActuatorRestController {
@@ -150,7 +150,7 @@ public class SpringComponentSpecializationCheckSample {
     public String restEndpoint() { return "rest"; }
   }
 
-  // Compliant - Controllers with request mappings but annotated with @ControllerEndpoint
+
   @Component
   @ControllerEndpoint(id = "controllerEndpoint")
   public class ActuatorController {
@@ -165,7 +165,7 @@ public class SpringComponentSpecializationCheckSample {
     public String status() { return "ok"; }
   }
 
-  @Component // Noncompliant {{Use @RestController instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class StatusRestController extends BaseRestController {
   }
 
@@ -174,11 +174,11 @@ public class SpringComponentSpecializationCheckSample {
     public String submit() { return "submitted"; }
   }
 
-  @Component // Noncompliant {{Use @Controller instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class FormController extends BaseController {
   }
 
-  // Compliant - Controller subclass without inherited mapping methods
+
 
   public abstract class BaseProcessController {
     public void process() { }
@@ -188,7 +188,7 @@ public class SpringComponentSpecializationCheckSample {
   public class TaskController extends BaseProcessController {
   }
 
-  // Compliant - Redundant annotation: @Component alongside a specialized stereotype
+
 
   @Component
   @Service
@@ -210,7 +210,7 @@ public class SpringComponentSpecializationCheckSample {
   public class RedundantRepositoryAnnotation {
   }
 
-  // Compliant - Correct annotations used
+
 
   @Service
   public class CustomerServiceImplCorrect {
@@ -253,39 +253,39 @@ public class SpringComponentSpecializationCheckSample {
 
   // Case variations
 
-  @Component // Noncompliant {{Use @Service instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class userservice {
   }
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public class USERREPOSITORY {
   }
 
   @Component
   public class maincontroller {
-    // Compliant - no request mapping methods
+
   }
 
   @Component
   public class apirestcontroller {
-    // Compliant - no request mapping methods
+
   }
 
   // Interface patterns
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public interface UserRepository {
   }
 
-  @Component // Noncompliant {{Use @Service instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public interface PaymentService {
   }
 
-  @Component // Noncompliant {{Use @Repository instead of @Component, or rename this type if the @Component annotation is intentional}}
+  @Component
   public interface ProductDao {
   }
 
-  // Compliant interfaces - correct annotations used
+
 
   @Repository
   public interface CategoryRepository {
@@ -295,7 +295,7 @@ public class SpringComponentSpecializationCheckSample {
   public interface NotificationService {
   }
 
-  // Compliant interfaces - generic names
+
 
   @Component
   public interface EventListener {

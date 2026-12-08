@@ -3,12 +3,12 @@ package checks;
 class ImmediatelyReturnedVariableCheckSample {
 
   public long computeDurationInMilliseconds(long hours, long minutes, long seconds) {
-    long duration = (((hours * 60) + minutes) * 60 + seconds ) * 1000 ; // Noncompliant {{Immediately return this expression instead of assigning it to the temporary variable "duration".}}
+    long duration = (((hours * 60) + minutes) * 60 + seconds ) * 1000 ;
     return duration;
   }
 
   public void doSomething() {
-    RuntimeException myException = new RuntimeException(); // Noncompliant {{Immediately throw this expression instead of assigning it to the temporary variable "myException".}}
+    RuntimeException myException = new RuntimeException();
     throw myException;
   }
 
@@ -60,56 +60,56 @@ class ImmediatelyReturnedVariableCheckSample {
 
   Object SuppressWarnings() {
     @SuppressWarnings("unchecked")
-    Object a = myMethod(); // compliant, the variable is annotated.
+    Object a = myMethod();
     return a;
   }
 
   public long testQuickFixes(long hours, long minutes, long seconds) {
-    long duration = (((hours * 60) + minutes) * 60 + seconds ) * 1000; // Noncompliant [[quickfixes=qf1]]
+    long duration = (((hours * 60) + minutes) * 60 + seconds ) * 1000;
     return duration;
-//                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@-1
+
     // fix@qf1 {{Inline expression}}
-    // edit@qf1 [[sc=5;ec=21]] {{return }}
-    // edit@qf1 [[sc=71;el=+1;ec=21]] {{}}
+
+
   }
 
   public long testQuickFixesWithSpaces(long hours, long minutes, long seconds) {
-    long duration = (((hours * 60) + minutes) * 60 + seconds ) * 1000; // Noncompliant [[quickfixes=qf2]]
+    long duration = (((hours * 60) + minutes) * 60 + seconds ) * 1000;
 
 
     return duration;
-//                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@-3
+
     // fix@qf2 {{Inline expression}}
-    // edit@qf2 [[sc=5;ec=21]] {{return }}
-    // edit@qf2 [[sc=71;el=+3;ec=21]] {{}}
+
+
   }
 
   public long testQuickFixesThrow() {
-    RuntimeException myException = new RuntimeException(); // Noncompliant [[quickfixes=qf3]]
+    RuntimeException myException = new RuntimeException();
     throw myException;
-//                                 ^^^^^^^^^^^^^^^^^^^^^^@-1
+
     // fix@qf3 {{Inline expression}}
-    // edit@qf3 [[sc=5;ec=36]] {{throw }}
-    // edit@qf3 [[sc=59;el=+1;ec=23]] {{}}
+
+
   }
 
   public long testQuickFixesWithFinalVariable(long hours) {
-    final long duration = hours * 60; // Noncompliant [[quickfixes=qf4]]
+    final long duration = hours * 60;
     return duration;
-//                        ^^^^^^^^^^@-1
+
     // fix@qf4 {{Inline expression}}
-    // edit@qf4 [[sc=5;ec=27]] {{return }}
-    // edit@qf4 [[sc=38;el=+1;ec=21]] {{}}
+
+
   }
 
   public long testQuickFixesInitOnNextLine(long hours) {
     final long duration =
-      hours * 60; // Noncompliant [[quickfixes=qf5]]
+      hours * 60;
     return duration;
-//    ^^^^^^^^^^@-1
+
     // fix@qf5 {{Inline expression}}
-    // edit@qf5 [[sl=-1;sc=5;ec=7]] {{return }}
-    // edit@qf5 [[sc=18;el=+1;ec=21]] {{}}
+
+
   }
 
   private Object myMethod() {

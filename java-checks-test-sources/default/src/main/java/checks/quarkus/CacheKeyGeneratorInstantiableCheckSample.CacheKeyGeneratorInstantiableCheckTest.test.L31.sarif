@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 7,
+                  "endLine": 10,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 7,
+                  "endLine": 102,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 7,
+                  "endLine": 116,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 14,
+                  "endLine": 124,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 7,
+                  "endLine": 24,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 7,
+                  "endLine": 40,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8909",
+          "level": "warning",
+          "message": {
+            "text": "Make this class a CDI bean by adding a scope annotation, or add a public no-args constructor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CacheKeyGeneratorInstantiableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 7,
+                  "endLine": 58,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

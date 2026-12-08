@@ -6,14 +6,14 @@ import javax.validation.constraints.Email;
 public class EscapeSequenceControlCharacterCheckSample {
 
   void nonCompliant() {
-    Pattern.compile("\\ca"); // Noncompliant {{Remove or replace this problematic use of \c.}}
-//                   ^^^^
-    Pattern.compile("ab\\cbde"); // Noncompliant
-//                     ^^^^
-    Pattern.compile("\\cb"); // Noncompliant
-    Pattern.compile("\\cx"); // Noncompliant
-    Pattern.compile("\\c!"); // Noncompliant
-    Pattern.compile("\\c-"); // Noncompliant
+    Pattern.compile("\\ca");
+
+    Pattern.compile("ab\\cbde");
+
+    Pattern.compile("\\cb");
+    Pattern.compile("\\cx");
+    Pattern.compile("\\c!");
+    Pattern.compile("\\c-");
   }
 
   void compliant() {
@@ -32,8 +32,8 @@ public class EscapeSequenceControlCharacterCheckSample {
     Pattern.compile("\\\\ca");
   }
 
-  @Email(regexp = "\\ca") // Noncompliant
-//                 ^^^^
+  @Email(regexp = "\\ca")
+
   String email;
 
 }

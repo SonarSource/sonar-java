@@ -9,12 +9,12 @@ class ForLoopIncrementAndUpdateCheckSample {
     A a = new A(), p, h = new A();
     int[] m = new int[1000];
 
-    for (i = 0; i< 10; j++, m[0]++) { // Noncompliant {{Move the update of "i" into this loop's update clause.}}
-//  ^^^
+    for (i = 0; i< 10; j++, m[0]++) {
+
       i++;
-//    ^^^<
+
     }
-    for (i = 0; i< 10; j++) { // Compliant - i is updated multiple times
+    for (i = 0; i< 10; j++) {
       if (blah()) {
         i++;
       } else {
@@ -22,33 +22,33 @@ class ForLoopIncrementAndUpdateCheckSample {
       }
     }
 
-    for (i = 0; i< 10; i++, j++) {} // Compliant
-    for (i = 0; i< 10; i++) {} // Compliant
-    for (i = 0; k< 10 && l<10 ; l++) {} // Compliant condition is using one of the incrementer
-    for (i = 0; k< 10 && l<10 ; i++, j++, l++) {} // Compliant
-    for (i = 0; k< 10 ; i++, j++, l++) {} // Compliant
-    for (i = 0; k< 10 && l<10; i++, j++) { // Noncompliant {{Move the update of "k" into this loop's update clause.}}
-//  ^^^
+    for (i = 0; i< 10; i++, j++) {}
+    for (i = 0; i< 10; i++) {}
+    for (i = 0; k< 10 && l<10 ; l++) {}
+    for (i = 0; k< 10 && l<10 ; i++, j++, l++) {}
+    for (i = 0; k< 10 ; i++, j++, l++) {}
+    for (i = 0; k< 10 && l<10; i++, j++) {
+
       l -= 42;
       k++;
-//    ^^^<
+
     }
-    for (i = 0; k< 10 && l<10; i++, j++) { // Noncompliant {{Move the update of "k","l" into this loop's update clause.}}
-//  ^^^
+    for (i = 0; k< 10 && l<10; i++, j++) {
+
       l--;
-//    ^^^<
+
       k++;
-//    ^^^<
+
     }
-    for (i = 0; i< 10; i+= 2) {} // Compliant
-    for (i = 0; i< 10; a.myField+= 2) {} // Compliant
-    for (i = 0; i< 10; a.myField++) {} // Compliant
-    for (i = 0; a.myField < 10; a.myField++) {} // Compliant
-    for (i = 0; a.myField < 10; j++) { // Noncompliant {{Move the update of "myField" into this loop's update clause.}}
+    for (i = 0; i< 10; i+= 2) {}
+    for (i = 0; i< 10; a.myField+= 2) {}
+    for (i = 0; i< 10; a.myField++) {}
+    for (i = 0; a.myField < 10; a.myField++) {}
+    for (i = 0; a.myField < 10; j++) {
       (a.myField)++;
     }
 
-    for (i = 0; j < 10 && l < 10 && i < 50; k++) { // Compliant
+    for (i = 0; j < 10 && l < 10 && i < 50; k++) {
       m[0]++;
       m[l++] = 0;
       if (blah()) {
@@ -57,15 +57,15 @@ class ForLoopIncrementAndUpdateCheckSample {
     }
 
     for(i = 0; i<10; foo()) {}
-    for (; !a.foo(); l++) {} // Compliant - no update in body
-    for (; blah(); l++) {} // Compliant - no update in body
-    for (; (p = h.next()) != null; h = p) {} // Compliant
-    for (; new A().foo(); l++) {} // Compliant
+    for (; !a.foo(); l++) {}
+    for (; blah(); l++) {}
+    for (; (p = h.next()) != null; h = p) {}
+    for (; new A().foo(); l++) {}
 
-    for (Enumeration serverIds = a.next().keys(); serverIds.hasMoreElements();) {} // Compliant
-    for (ExecutionState current = state; !current.equals(this); current = current.parentState) {} // Compliant
-    for (Integer integer = 0; integer.longValue() < 100L ; integer += 1) {} // Compliant
-    for (int inc = 2; ; inc++) { // Compliant
+    for (Enumeration serverIds = a.next().keys(); serverIds.hasMoreElements();) {}
+    for (ExecutionState current = state; !current.equals(this); current = current.parentState) {}
+    for (Integer integer = 0; integer.longValue() < 100L ; integer += 1) {}
+    for (int inc = 2; ; inc++) {
       if (someCondition(inc)) {
         return something;
       }
