@@ -196,16 +196,18 @@ public class PatternMatchUsingIfCheck extends IssuableSubscriptionVisitor implem
   }
 
   private JavaQuickFix computeQuickFix(List<Case> cases, IfStatementTree topLevelIfStat) {
+    var scrutinee = cases.get(0).scrutinee();
+    var defaultLabel = nullReachesElse(cases, scrutinee) ? "case null, default" : "default";
     var canLiftReturn = cases.stream().allMatch(caze -> exprWhenReturnLifted(caze) != null);
     var baseIndent = topLevelIfStat.firstToken().range().start().column() - 1;
     var sb = new StringBuilder();
     if (canLiftReturn) {
       sb.append("return ");
     }
-    sb.append("switch (").append(cases.get(0).scrutinee().name()).append(") {\n");
+    sb.append("switch (").append(scrutinee.name()).append(") {\n");
     for (Case caze : cases) {
       sb.append(" ".repeat(baseIndent + INDENT));
-      writeCase(caze, sb, baseIndent, canLiftReturn);
+      writeCase(caze, sb, baseIndent, canLiftReturn, defaultLabel);
       sb.append("\n");
     }
     sb.append(" ".repeat(baseIndent)).append("}");
@@ -216,7 +218,14 @@ public class PatternMatchUsingIfCheck extends IssuableSubscriptionVisitor implem
     return JavaQuickFix.newQuickFix(ISSUE_MESSAGE).addTextEdit(edit).build();
   }
 
-  private void writeCase(Case caze, StringBuilder sb, int baseIndent, boolean canLiftReturn) {
+  private static boolean nullReachesElse(List<Case> cases, IdentifierTree scrutinee) {
+    var scrutineeType = scrutinee.symbolType();
+    boolean unboxesInEquality = scrutineeType.isPrimitiveWrapper() && hasValidScrutineeTypeForNonPatternSwitch(scrutinee)
+      && cases.stream().anyMatch(EqualityCase.class::isInstance);
+    return !scrutineeType.isPrimitive() && !unboxesInEquality;
+  }
+
+  private void writeCase(Case caze, StringBuilder sb, int baseIndent, boolean canLiftReturn, String defaultLabel) {
     if (caze instanceof PatternMatchCase patternMatchCase) {
       sb.append("case ").append(QuickFixHelper.contentForTree(patternMatchCase.pattern, context));
       if (!patternMatchCase.guards().isEmpty()) {
@@ -228,7 +237,7 @@ public class PatternMatchUsingIfCheck extends IssuableSubscriptionVisitor implem
       sb.append("case ");
       join(equalityCase.constants, ", ", sb);
     } else {
-      sb.append("default");
+      sb.append(defaultLabel);
     }
     sb.append(" -> ");
     if (canLiftReturn) {

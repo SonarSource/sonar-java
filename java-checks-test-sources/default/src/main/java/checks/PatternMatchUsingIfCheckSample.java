@@ -88,7 +88,7 @@ public class PatternMatchUsingIfCheckSample {
   }
 
   // fix@qf1 {{Replace the chain of if/else with a switch expression.}}
-  // edit@qf1 [[sl=+0;el=+12;sc=5;ec=6]] {{return switch (expr) {\n      case Plus plus when plus.lhs.equals(ZERO) && plus.rhs.equals(ZERO) -> 0;\n      case Plus plus -> badCompute(plus.lhs) + badCompute(plus.rhs);\n      case Minus(var l, Expr r) when r.equals(ZERO) -> badCompute(l);\n      case Minus(var l, Expr r) -> badCompute(l) - badCompute(r);\n      case Const(var i) -> i;\n      default -> throw new AssertionError();\n    };}}
+  // edit@qf1 [[sl=+0;el=+12;sc=5;ec=6]] {{return switch (expr) {\n      case Plus plus when plus.lhs.equals(ZERO) && plus.rhs.equals(ZERO) -> 0;\n      case Plus plus -> badCompute(plus.lhs) + badCompute(plus.rhs);\n      case Minus(var l, Expr r) when r.equals(ZERO) -> badCompute(l);\n      case Minus(var l, Expr r) -> badCompute(l) - badCompute(r);\n      case Const(var i) -> i;\n      case null, default -> throw new AssertionError();\n    };}}
   int badCompute(Expr expr) {
     // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf1]]
     if (expr instanceof Plus plus && plus.lhs.equals(ZERO) && plus.rhs.equals(ZERO)) {
@@ -103,6 +103,47 @@ public class PatternMatchUsingIfCheckSample {
       return i;
     } else {
       throw new AssertionError();
+    }
+  }
+
+  // fix@qf13 {{Replace the chain of if/else with a switch expression.}}
+  // edit@qf13 [[sl=+0;el=+6;sc=5;ec=6]] {{switch (value) {\n      case String s -> {\n        result = s.length();\n      }\n      case Integer i -> {\n        result = i;\n      }\n      case null, default -> {\n        result = -1;\n      }\n    }}}
+  int patternSwitchStatement(Object value) {
+    int result;
+    // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf13]]
+    if (value instanceof String s) {
+      result = s.length();
+    } else if (value instanceof Integer i) {
+      result = i;
+    } else {
+      result = -1;
+    }
+    return result;
+  }
+
+  // fix@qf14 {{Replace the chain of if/else with a switch expression.}}
+  // edit@qf14 [[sl=+0;el=+6;sc=5;ec=6]] {{return switch (value) {\n      case Integer i when i > 10 -> "large";\n      case 0 -> "zero";\n      default -> "other";\n    };}}
+  String mixedBoxedSwitch(Integer value) {
+    // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf14]]
+    if (value instanceof Integer i && i > 10) {
+      return "large";
+    } else if (value == 0) {
+      return "zero";
+    } else {
+      return "other";
+    }
+  }
+
+  // fix@qf15 {{Replace the chain of if/else with a switch expression.}}
+  // edit@qf15 [[sl=+0;el=+6;sc=5;ec=6]] {{return switch (value) {\n      case String s when s.isEmpty() -> "empty";\n      case "a" -> "a";\n      case null, default -> "other";\n    };}}
+  String mixedStringSwitch(String value) {
+    // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf15]]
+    if (value instanceof String s && s.isEmpty()) {
+      return "empty";
+    } else if (value == "a") {
+      return "a";
+    } else {
+      return "other";
     }
   }
 
@@ -310,7 +351,7 @@ public class PatternMatchUsingIfCheckSample {
   }
 
   // fix@qf4 {{Replace the chain of if/else with a switch expression.}}
-  // edit@qf4 [[sl=+0;el=+6;sc=5;ec=6]] {{return switch (b) {\n      case Bar.B1 -> "b1";\n      case Bar.B2, B3, Bar.B4 -> "b234";\n      default -> "b5";\n    };}}
+  // edit@qf4 [[sl=+0;el=+6;sc=5;ec=6]] {{return switch (b) {\n      case Bar.B1 -> "b1";\n      case Bar.B2, B3, Bar.B4 -> "b234";\n      case null, default -> "b5";\n    };}}
   static String badBar1(Bar b) {
     // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf4]]
     if (b == Bar.B1) {
@@ -323,7 +364,7 @@ public class PatternMatchUsingIfCheckSample {
   }
 
   // fix@qf9 {{Replace the chain of if/else with a switch expression.}}
-  // edit@qf9 [[sl=+0;el=+6;sc=5;ec=6]] {{switch (b) {\n      case Bar.B1 -> {\n        return "b1";\n      }\n      case Bar.B2, B3, Bar.B4 -> {\n        return "b234";\n      }\n      default -> {\n        s = "b5";\n      }\n    }}}
+  // edit@qf9 [[sl=+0;el=+6;sc=5;ec=6]] {{switch (b) {\n      case Bar.B1 -> {\n        return "b1";\n      }\n      case Bar.B2, B3, Bar.B4 -> {\n        return "b234";\n      }\n      case null, default -> {\n        s = "b5";\n      }\n    }}}
   static String badBar2(Bar b) {
     String s;
     // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf9]]
@@ -338,7 +379,7 @@ public class PatternMatchUsingIfCheckSample {
   }
 
   // fix@qf11 {{Replace the chain of if/else with a switch expression.}}
-  // edit@qf11 [[sl=+0;el=+8;sc=5;ec=6]] {{switch (b) {\n      case Bar.B1 -> {\n        var res = 0;\n        res += 1;\n        return res;\n      }\n      case Bar.B2 -> {\n        return 42;\n      }\n      default -> {\n        return 25;\n      }\n    }}}
+  // edit@qf11 [[sl=+0;el=+8;sc=5;ec=6]] {{switch (b) {\n      case Bar.B1 -> {\n        var res = 0;\n        res += 1;\n        return res;\n      }\n      case Bar.B2 -> {\n        return 42;\n      }\n      case null, default -> {\n        return 25;\n      }\n    }}}
   static int badBar3(Bar b){
     String s;
     // Noncompliant@+1 [[sl=+1;el=+1;sc=5;ec=7;quickfixes=qf11]]
