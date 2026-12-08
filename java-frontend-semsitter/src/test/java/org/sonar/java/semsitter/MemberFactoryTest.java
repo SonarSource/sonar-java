@@ -62,7 +62,8 @@ class MemberFactoryTest {
 
   @Test
   void type_parameters_are_named_after_their_id() {
-    assertThat(sema.resolve("p.A<T>").name()).isEqualTo("T");
+    assertThat(sema.resolve("p.A<T>::<T>").name()).isEqualTo("T");
+    assertThat(sema.resolve("p.A<T>").name()).isEqualTo("A");
     assertThat(factory.typeParameter("p.A<T").name()).isEqualTo("p.A<T");
   }
 

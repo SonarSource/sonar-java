@@ -101,7 +101,7 @@ final class LibraryMembers {
       return;
     }
     JSymbol symbol;
-    if ("type".equals(kind) && id.indexOf('<') >= 0) {
+    if (SemaFacts.isDeclaredTypeParameter(dump, sema.facts.get(id))) {
       symbol = new JTypeSymbol(sema, id, name, true);
     } else if ("type".equals(kind)) {
       symbol = new JTypeSymbol(sema, id, simpleName(erase(id)), false);

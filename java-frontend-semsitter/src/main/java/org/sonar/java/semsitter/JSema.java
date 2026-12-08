@@ -179,7 +179,7 @@ final class JSema implements Sema {
       String id = element.getId();
       if (!id.isEmpty()) {
         dumpSymbols.put(id, element);
-        if ("type".equals(element.getKind()) && id.indexOf('<') < 0) {
+        if ("type".equals(element.getKind()) && !SemaFacts.isDeclaredTypeParameter(element, facts.get(id))) {
           caches.binaryNames.binaryName(erase(id));
         }
       }
@@ -301,11 +301,11 @@ final class JSema implements Sema {
       libraryMembers().linkDumpSymbol(id);
       return symbols.getOrDefault(id, unknownSymbol);
     }
+    if (SemaFacts.isTypeParameterId(id)) {
+      return memberFactory().typeParameter(id);
+    }
     if (id.indexOf('#') >= 0) {
       return memberFactory().createMember(id);
-    }
-    if (id.indexOf('<') >= 0) {
-      return memberFactory().typeParameter(id);
     }
     return typeSymbol(erase(id));
   }

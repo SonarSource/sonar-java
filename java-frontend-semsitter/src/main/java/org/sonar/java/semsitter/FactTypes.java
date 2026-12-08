@@ -336,10 +336,12 @@ final class FactTypes {
     Map<String, List<String>> index = new HashMap<>();
     for (Map.Entry<String, org.sonarsource.semsitter.wire.Symbol> entry : sema.dumpSymbols.entrySet()) {
       String key = entry.getKey();
-      if ("type".equals(entry.getValue().getKind()) && key.endsWith(">")) {
+      if (SemaFacts.isDeclaredTypeParameter(entry.getValue(), sema.facts.get(key))) {
+        int sep = key.lastIndexOf("::<");
         int open = key.lastIndexOf('<');
-        if (open > 0 && key.length() > open + 2) {
-          index.computeIfAbsent(key.substring(0, open), k -> new ArrayList<>()).add(key);
+        int ownerEnd = sep > 0 ? sep : open;
+        if (ownerEnd > 0 && open == SemaFacts.matchingAngleOpen(key)) {
+          index.computeIfAbsent(key.substring(0, ownerEnd), k -> new ArrayList<>()).add(key);
         }
       }
     }
