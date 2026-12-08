@@ -173,6 +173,28 @@ class FactTypesTest {
   }
 
   @Test
+  void structured_type_terms_build_parameterized_array_and_wildcard_types() {
+    Type listOfString = types.typeFromName("java::{instance}(java.util.List<E>;java.lang.String)");
+    assertThat(listOfString.fullyQualifiedName()).isEqualTo("java.util.List");
+    assertThat(listOfString.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.String");
+
+    Type arrayOfList = types.typeFromName("java::{array}({instance}(java.util.List<E>;{wildcard}(java.lang.Number;@bound_kind=extends)))");
+    assertThat(arrayOfList.isArray()).isTrue();
+    Type element = ((Type.ArrayType) arrayOfList).elementType();
+    assertThat(element.fullyQualifiedName()).isEqualTo("java.util.List");
+    assertThat(element.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Number");
+
+    Type unbounded = types.typeFromName("java::{instance}(java.lang.Class<T>;{wildcard}(@bound_kind=unbounded))");
+    assertThat(unbounded.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Object");
+
+    Type superWildcard = types.typeFromName("java::{instance}(java.util.List<E>;{wildcard}(java.lang.Integer;@bound_kind=super))");
+    assertThat(superWildcard.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Object");
+
+    assertThat(types.typeFromName("java::{instance}()").isUnknown()).isTrue();
+    assertThat(types.typeFromName("java::{unknown}(java.lang.String)").isUnknown()).isTrue();
+  }
+
+  @Test
   void parameter_placeholders_are_shared_per_method_and_position_unless_annotated() {
     JMethodSymbol method = new JMethodSymbol(sema, "p.A#m(int)", "m");
     JMethodSymbol annotated = new JMethodSymbol(sema, "p.A#a(int)", "a");
