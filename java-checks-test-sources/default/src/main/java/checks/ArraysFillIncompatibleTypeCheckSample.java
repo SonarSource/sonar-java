@@ -14,93 +14,93 @@ class ArraysFillIncompatibleTypeCheckSample {
       short s, int i, Long[] longs, Long longObj, Short shortObj, boolean flag, boolean outer,
       InterfaceA[] ifaceAArray, InterfaceB ifaceB, InterfaceB[] ifaceBArray, InterfaceA[][] ifaceA2D,
       NonFinalBase nonFinalBase, NonFinalBase[] nonFinalBaseArray, NonFinalBase[][] nonFinalBase2D) {
-    Arrays.fill(textBuffer, "default"); // Compliant
-    Arrays.fill(textBuffer, 0, 5, "default"); // Compliant
-    Arrays.fill(textBuffer, null); // Compliant: null can be stored in reference array
-    Arrays.fill(null, "x"); // Compliant: first argument is null, not an array
-    Arrays.fill(numbers, 0); // Compliant: primitive int boxed to Integer
-    Arrays.fill(numBuffer, 42); // Compliant: Integer is a Number
-    Arrays.fill(objBuffer, 42); // Compliant: Integer is an Object
-    Arrays.fill(objBuffer, "string"); // Compliant
-    Arrays.fill(textBuffer, true ? "a" : "b"); // Compliant
+    Arrays.fill(textBuffer, "default");
+    Arrays.fill(textBuffer, 0, 5, "default");
+    Arrays.fill(textBuffer, null);
+    Arrays.fill(null, "x");
+    Arrays.fill(numbers, 0);
+    Arrays.fill(numBuffer, 42);
+    Arrays.fill(objBuffer, 42);
+    Arrays.fill(objBuffer, "string");
+    Arrays.fill(textBuffer, true ? "a" : "b");
 
     // Supertype filling value (may be compatible instance at runtime)
-    Arrays.fill(textBuffer, charSeq); // Compliant: CharSequence could be a String at runtime
-    Arrays.fill(numbers, objVal); // Compliant: Object could be an Integer at runtime
+    Arrays.fill(textBuffer, charSeq);
+    Arrays.fill(numbers, objVal);
 
     // Differently-parameterized generic types (erased to raw List at runtime)
-    Arrays.fill(listArray, intList); // Compliant: erased types are both List
+    Arrays.fill(listArray, intList);
 
     // Numeric ternary promotion
-    Arrays.fill(numbers, true ? s : i); // Compliant: ternary promoted to int, which boxes to Integer
-    Arrays.fill(longs, flag ? 0 : longObj); // Compliant: promoted to long, which boxes to Long
-    Arrays.fill(numbers, flag ? shortObj : i); // Compliant: promoted to int, which boxes to Integer
+    Arrays.fill(numbers, true ? s : i);
+    Arrays.fill(longs, flag ? 0 : longObj);
+    Arrays.fill(numbers, flag ? shortObj : i);
 
     // Overlapping interfaces and non-final classes
-    Arrays.fill(ifaceAArray, ifaceB); // Compliant: unrelated interfaces can share an implementation
-    Arrays.fill(nonFinalBaseArray, ifaceB); // Compliant: non-final class subclass can implement interface
-    Arrays.fill(ifaceAArray, nonFinalBase); // Compliant: non-final class subclass can implement interface
-    Arrays.fill(ifaceA2D, ifaceBArray); // Compliant: array component types can share implementation
-    Arrays.fill(nonFinalBase2D, ifaceBArray); // Compliant: array component types can share implementation
+    Arrays.fill(ifaceAArray, ifaceB);
+    Arrays.fill(nonFinalBaseArray, ifaceB);
+    Arrays.fill(ifaceAArray, nonFinalBase);
+    Arrays.fill(ifaceA2D, ifaceBArray);
+    Arrays.fill(nonFinalBase2D, ifaceBArray);
 
     // Nested reference and primitive ternaries
-    Arrays.fill(textBuffer, flag ? (outer ? "a" : "b") : "c"); // Compliant: all branches compatible
-    Arrays.fill(numbers, flag ? (outer ? s : i) : 42); // Compliant: promoted numeric ternary inside reference ternary
+    Arrays.fill(textBuffer, flag ? (outer ? "a" : "b") : "c");
+    Arrays.fill(numbers, flag ? (outer ? s : i) : 42);
 
     int[] primitiveInts = new int[5];
-    Arrays.fill(primitiveInts, 10); // Compliant: primitive array overload
-    Arrays.fill(primitiveInts, 0, 2, 10); // Compliant: primitive array overload
+    Arrays.fill(primitiveInts, 10);
+    Arrays.fill(primitiveInts, 0, 2, 10);
   }
 
   void noncompliantExamples(String[] textBuffer, Integer[] numbers, Number[] numBuffer,
       boolean flag, boolean outer, boolean inner, InterfaceA[] ifaceAArray, InterfaceB ifaceB,
       InterfaceB[] ifaceBArray, NonFinalBase[] nonFinalBaseArray, UnrelatedClass unrelatedVal, String[][] str2D,
       int[] intArray) {
-    Arrays.fill(textBuffer, 42); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(textBuffer, 0, 5, 42); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(numbers, "default"); // Noncompliant {{An array of type "Integer[]" cannot be filled with a value of type "String".}}
-//         ^^^^ ^^^^^^^<
-    Arrays.fill(numbers, 2.0d); // Noncompliant {{An array of type "Integer[]" cannot be filled with a value of type "double".}}
-//         ^^^^ ^^^^^^^<
-    Arrays.fill(numBuffer, "text"); // Noncompliant {{An array of type "Number[]" cannot be filled with a value of type "String".}}
-//         ^^^^ ^^^^^^^^^<
-    Arrays.fill(textBuffer, true ? "a" : 123); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(textBuffer, true ? 456 : "b"); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(textBuffer, true ? 123 : 456); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(textBuffer, ifaceB); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "InterfaceB".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(ifaceAArray, "string"); // Noncompliant {{An array of type "InterfaceA[]" cannot be filled with a value of type "String".}}
-//         ^^^^ ^^^^^^^^^^^<
-    Arrays.fill(nonFinalBaseArray, unrelatedVal); // Noncompliant {{An array of type "NonFinalBase[]" cannot be filled with a value of type "UnrelatedClass".}}
-//         ^^^^ ^^^^^^^^^^^^^^^^^<
-    Arrays.fill(str2D, ifaceBArray); // Noncompliant {{An array of type "String[][]" cannot be filled with a value of type "InterfaceB[]".}}
-//         ^^^^ ^^^^^<
-    Arrays.fill(str2D, "hello"); // Noncompliant {{An array of type "String[][]" cannot be filled with a value of type "String".}}
-//         ^^^^ ^^^^^<
-    Arrays.fill(textBuffer, ifaceBArray); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "InterfaceB[]".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(str2D, intArray); // Noncompliant {{An array of type "String[][]" cannot be filled with a value of type "int[]".}}
-//         ^^^^ ^^^^^<
-    Arrays.fill(textBuffer, flag ? (outer ? 42 : "ok") : "ok"); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
-    Arrays.fill(textBuffer, flag ? "ok" : (inner ? 42 : "ok")); // Noncompliant {{An array of type "String[]" cannot be filled with a value of type "int".}}
-//         ^^^^ ^^^^^^^^^^<
+    Arrays.fill(textBuffer, 42);
+
+    Arrays.fill(textBuffer, 0, 5, 42);
+
+    Arrays.fill(numbers, "default");
+
+    Arrays.fill(numbers, 2.0d);
+
+    Arrays.fill(numBuffer, "text");
+
+    Arrays.fill(textBuffer, true ? "a" : 123);
+
+    Arrays.fill(textBuffer, true ? 456 : "b");
+
+    Arrays.fill(textBuffer, true ? 123 : 456);
+
+    Arrays.fill(textBuffer, ifaceB);
+
+    Arrays.fill(ifaceAArray, "string");
+
+    Arrays.fill(nonFinalBaseArray, unrelatedVal);
+
+    Arrays.fill(str2D, ifaceBArray);
+
+    Arrays.fill(str2D, "hello");
+
+    Arrays.fill(textBuffer, ifaceBArray);
+
+    Arrays.fill(str2D, intArray);
+
+    Arrays.fill(textBuffer, flag ? (outer ? 42 : "ok") : "ok");
+
+    Arrays.fill(textBuffer, flag ? "ok" : (inner ? 42 : "ok"));
+
   }
 
   <T> void generics(T[] array, T value, String[] stringArray, T[][] array2D, T[] valueArray) {
-    Arrays.fill(array, value); // Compliant: type variable
-    Arrays.fill(array, "test"); // Compliant: type variable array
-    Arrays.fill(stringArray, value); // Compliant: filling type is type variable
-    Arrays.fill(array2D, valueArray); // Compliant: type variable element
+    Arrays.fill(array, value);
+    Arrays.fill(array, "test");
+    Arrays.fill(stringArray, value);
+    Arrays.fill(array2D, valueArray);
   }
 
   void primitive2D(int[][] a, String[] v) {
-    Arrays.fill(a, v); // Noncompliant {{An array of type "int[][]" cannot be filled with a value of type "String[]".}}
-//         ^^^^ ^<
+    Arrays.fill(a, v);
+
   }
 }

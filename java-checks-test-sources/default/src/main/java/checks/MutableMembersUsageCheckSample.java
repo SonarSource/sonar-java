@@ -36,19 +36,19 @@ class MutableMembersUsageCheckSample {
   private Map<String, String> hashMap = new HashMap<>();
 
   public Map<String, String> getHashMap() {
-    return hashMap; // Noncompliant
+    return hashMap;
   }
 
   private ImmutableMap<String, String> immutableMap;
 
   public Map<String, String> getImmutableMap() {
-    return immutableMap; // Compliant
+    return immutableMap;
   }
 
   private Map<String, String> immutableMap2 = ImmutableMap.of("abc", "abc");
 
   public Map<String, String> getImmutableMap2() {
-    return immutableMap2; // Compliant
+    return immutableMap2;
   }
 
   private static final Set<String> unmodifiableFromStream =
@@ -94,7 +94,7 @@ class MutableMembersUsageCheckSample {
 
   // A known false-positive as it's hard to identify that the result of the stream.collect() is actually unmodifiable
   public Map<Integer, Set<String>> getUnmodifiableFromStream4() {
-    return unmodifiableFromStream4; // Noncompliant
+    return unmodifiableFromStream4;
   }
 
   // The following collections are immutable and therefore compliant.
@@ -130,17 +130,17 @@ class MutableMembersUsageCheckSample {
   }
 
   public String[] getStrings() {
-    return strings; // Noncompliant {{Return a copy of "strings".}}
-//         ^^^^^^^
+    return strings;
+
   }
 
   public void setStringsFromGiven(String[] given) {
-    strings = given; // Noncompliant {{Store a copy of "given".}}
-//            ^^^^^
+    strings = given;
+
   }
 
   public List<String> getMutableList() {
-    return mutableList; // Noncompliant {{Return a copy of "mutableList".}}
+    return mutableList;
   }
 
   public List<String> getImmutableList() {
@@ -160,7 +160,7 @@ class MutableMembersUsageCheckSample {
   }
 
   public Set<String> getCheckedSet() {
-    return checkedSet; // Noncompliant
+    return checkedSet;
   }
 
   public List<String> getCustomImmutableList1() {
@@ -208,7 +208,7 @@ class MutableMembersUsageCheckSample {
   }
 
   public void other(String[] given) {
-    String[] doSomething = given; // Compliant, not stored in a member
+    String[] doSomething = given;
     return;
   }
 
@@ -219,23 +219,23 @@ class MutableMembersUsageCheckSample {
   public int[] useButDoNotStoreInMember(int[] arr1, int[] arr2) {
     int[] tmp;
     if (arr1.length >= arr2.length) {
-      tmp = arr1; // Compliant
+      tmp = arr1;
     } else {
-      tmp = arr2; // Compliant
+      tmp = arr2;
     }
     return tmp;
   }
 
   public int[] useButDoNotStoreInMember2(int[] arr1, int[] arr2) {
-    int[] tmp = arr1; // Compliant
+    int[] tmp = arr1;
     if (arr1.length < arr2.length) {
-      tmp = arr2; // Compliant
+      tmp = arr2;
     }
     return tmp;
   }
 
   public void setStrings(String[] strings) {
-    this.strings = strings; // Noncompliant {{Store a copy of "strings".}}
+    this.strings = strings;
     String[] local = new String[0];
     this.strings = local;
   }
@@ -245,7 +245,7 @@ class MutableMembersUsageCheckSample {
   }
 
   public List<String> foo() {
-    return list; // Noncompliant
+    return list;
   }
 
   public List<String> foo2() {
@@ -266,7 +266,7 @@ class MutableMembersUsageCheckSample2 {
   }
 
   public void setStrings(String[] strings) {
-    this.strings = strings.clone(); // Compliant
+    this.strings = strings.clone();
   }
 }
 
@@ -280,7 +280,7 @@ class MutableClass {
   }
 
   public Date getDate() {
-    return d; // Noncompliant {{Return a copy of "d".}}
+    return d;
   }
 
   public Date getDateOK() {
@@ -299,7 +299,7 @@ class MutableClass2 {
   }
 
   public Date[] getDate() {
-    return this.date; // Noncompliant {{Return a copy of "date".}}
+    return this.date;
   }
 
   public Date[] getDateOK() {
@@ -330,7 +330,7 @@ class ReturnRef {
   }
 
   public Hashtable<Integer, String> getValues() {
-    return ht; // Noncompliant {{Return a copy of "ht".}}
+    return ht;
   }
 
   private Hashtable<Integer, String> getValuesOK() {
@@ -360,27 +360,27 @@ class MutableMembersUsageCheckSampleFields {
   private static List<String> unmodifiable_static_not_final = Collections.unmodifiableList(Arrays.asList("A", "B", "C"));
 
   public List<String> foo1() {
-    return UNMODIFIABLE; // Compliant
+    return UNMODIFIABLE;
   }
 
   public List<String> foo2() {
-    return UNMODIFIABLE2; // Compliant
+    return UNMODIFIABLE2;
   }
 
   public Collection<String> foo3() {
-    return UNMODIFIABLE3; // Compliant
+    return UNMODIFIABLE3;
   }
 
   public List<String> bar1() {
-    return unmodifiable_static_not_final; // Compliant, private variable only assigned to immutable collections
+    return unmodifiable_static_not_final;
   }
 
   public List<String> bar2() {
-    return MODIFIABLE; // Noncompliant
+    return MODIFIABLE;
   }
 
   public List<String> bar3() {
-    return MODIFIABLE2; // Noncompliant
+    return MODIFIABLE2;
   }
 
   private static ImmutableCollection getImmutableCollection() {
@@ -395,7 +395,7 @@ class MutableMembersUsageCheckSampleFields {
     }
 
     public List<String> getList() {
-      return list; // Compliant, final and only assigned in constructor
+      return list;
     }
   }
 
@@ -411,7 +411,7 @@ class MutableMembersUsageCheckSampleFields {
     }
 
     public List<String> getList() {
-      return list; // Noncompliant
+      return list;
     }
   }
 
@@ -430,15 +430,15 @@ class MutableMembersUsageCheckSampleFields {
     }
 
     public List<String> foo1() {
-      return UNMODIFIABLE; // Compliant, only assigned unmodifiable collections
+      return UNMODIFIABLE;
     }
 
     public List<String> foo2() {
-      return UNMODIFIABLE2; // Compliant, only assigned unmodifiable collections
+      return UNMODIFIABLE2;
     }
 
     public List<String> foo3() {
-      return UNMODIFIABLE3; // Compliant, only assigned unmodifiable collections
+      return UNMODIFIABLE3;
     }
   }
 }
@@ -461,19 +461,19 @@ class MutableMembersUsageCheckSampleEmptyArrayExample {
   }
 
   public int[] getValues3() {
-    return NOT_EMPTY; // Noncompliant
+    return NOT_EMPTY;
   }
 
   public int[][][] getValues4() {
-    return NOT_EMPTY_SEVERAL_DIMS; // Noncompliant
+    return NOT_EMPTY_SEVERAL_DIMS;
   }
 
   public int[] getValues5() {
-    return NOT_EMPTY_INIT; // Noncompliant
+    return NOT_EMPTY_INIT;
   }
 
   public char[] getValues6() {
-    return PLUS_SIGN; // Noncompliant
+    return PLUS_SIGN;
   }
 
   private static int foo() {
@@ -503,11 +503,11 @@ class MutableMembersUsageCheckSampleImmutableInsideConstructors {
   }
 
   public List<String> getList() {
-    return list; // Compliant - field is immutable
+    return list;
   }
 
   public Collection<String> getCollection() {
-    return collection; // Compliant - field is immutable
+    return collection;
   }
 
   private static ImmutableCollection<String> getImmutableCollection() {
@@ -521,7 +521,7 @@ enum MyEnumWithAMutableMember {
   private final int[] arg;
 
   MyEnumWithAMutableMember(int[] arg) {
-    this.arg = arg; // Compliant
+    this.arg = arg;
   }
 }
 
@@ -529,7 +529,7 @@ class MyClassWithAMutableMember {
   private final int[] arg;
 
   MyClassWithAMutableMember(int[] arg) {
-    this.arg = arg; // Noncompliant
+    this.arg = arg;
   }
 }
 
@@ -541,23 +541,23 @@ class Java9Methods {
   private static final Set<String> IMMUTABLE_COPY_SET = Set.copyOf(new HashSet<>());
 
   public List<Integer> immutableList() {
-    return IMMUTABLE_LIST; // Compliant
+    return IMMUTABLE_LIST;
   }
 
   public List<Integer> immutableListCopy() {
-    return IMMUTABLE_COPY_LIST; // Compliant
+    return IMMUTABLE_COPY_LIST;
   }
 
   public Set<String> immutableSet() {
-    return IMMUTABLE_SET; // Compliant
+    return IMMUTABLE_SET;
   }
 
   public Set<String> immutableSetCopy() {
-    return IMMUTABLE_COPY_SET; // Compliant
+    return IMMUTABLE_COPY_SET;
   }
 
   public List<String> modifiable() {
-    return MODIFIABLE; // Noncompliant
+    return MODIFIABLE;
   }
 
 }
@@ -568,9 +568,9 @@ class SetThroughPrivateMethods {
   private List<Integer> list;
 
   private SetThroughPrivateMethods(final byte[] buf, final Map<String, String> map) {
-    this.map = map; // Noncompliant
-    this.buf = buf; // Compliant: callers have to go through `of` which makes a clone of the parameter
-    this.list = new ArrayList<>(); // Compliant: not set from a parameter of this method
+    this.map = map;
+    this.buf = buf;
+    this.list = new ArrayList<>();
   }
 
   public static SetThroughPrivateMethods of(final byte[] buf) {
@@ -583,7 +583,7 @@ class SetThroughPrivateMethods {
 
   private void set(final byte[] buf) {
     // It is possible to call `set` from outside the class using `setBuf`
-    this.buf = buf;  // Noncompliant
+    this.buf = buf;
   }
 
   private void setBuffer(final byte[] buf) {
@@ -595,7 +595,7 @@ class SetThroughPrivateMethods {
   }
 
   private void internalSet(byte[] buf) {
-    this.buf = buf; // Compliant: this is only callable by private methods
+    this.buf = buf;
   }
 
   private void internalSetBuffer(byte[] buf) {
@@ -618,7 +618,7 @@ class SetThroughPrivateMethods {
     if (i > 0) {
       cycleA(l, i - 1);
     }
-    list = l; // Noncompliant
+    list = l;
   }
 }
 
@@ -627,11 +627,11 @@ class ReturnedAndPassedThrough {
   private byte[] data = new byte[10];
 
   private byte[] getDataInternal() {
-    return data; // Noncompliant
+    return data;
   }
 
   private byte[] getSecureDataInternal() {
-    return data; // Compliant: only called by `getSecureData()` which performs a copy.
+    return data;
   }
 
   public byte[] getSecureData() {
@@ -648,9 +648,9 @@ class ReturnedAndPassedThrough {
 
   public byte[] getDataWithTwoReturns() {
     if (data.length > 5) {
-      return data; // Noncompliant
+      return data;
     }
-    return data; // Noncompliant
+    return data;
   }
 }
 

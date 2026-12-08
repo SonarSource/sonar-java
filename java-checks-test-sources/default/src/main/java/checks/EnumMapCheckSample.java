@@ -10,25 +10,25 @@ class EnumMapCheckSample {
   public enum COLOR {
     RED, GREEN, BLUE, ORANGE;
   }
-  Map<COLOR, String> moodMapWithNullKey = new HashMap<COLOR, String>();  // compliant because using null literal as a key.
-  Map<COLOR, String> moodMapWithNullKey2 = new HashMap<COLOR, String>();  // compliant because using null literal as a key.
+  Map<COLOR, String> moodMapWithNullKey = new HashMap<COLOR, String>();
+  Map<COLOR, String> moodMapWithNullKey2 = new HashMap<COLOR, String>();
   public void noncompliant() {
-    Map<COLOR, String> moodMap = new HashMap<COLOR, String>(); // Noncompliant
-//                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    new HashMap<COLOR, String>(); // Noncompliant
-    Map<COLOR, String> moodMap2 = new HashMap<>(); // Noncompliant
-    Map<EnumMapCheckSample.COLOR, String> moodMap3 = new HashMap(); // Noncompliant
-    Map moodMap4 = (new HashMap<COLOR, String>()); // Noncompliant
+    Map<COLOR, String> moodMap = new HashMap<COLOR, String>();
+
+    new HashMap<COLOR, String>();
+    Map<COLOR, String> moodMap2 = new HashMap<>();
+    Map<EnumMapCheckSample.COLOR, String> moodMap3 = new HashMap();
+    Map moodMap4 = (new HashMap<COLOR, String>());
 
     Map<COLOR, String> map;
-    map = new HashMap<>(); // Noncompliant
-//        ^^^^^^^^^^^^^^^
+    map = new HashMap<>();
+
   }
 
   public void compliant() {
     Map<COLOR, String> enummap = new EnumMap<COLOR, String>(COLOR.class);
     Map<String, String> otherMap = new HashMap<String, String>();
-    Map<COLOR, Integer> myMap = new LinkedHashMap<>(); // compliant, preserve insertion order
+    Map<COLOR, Integer> myMap = new LinkedHashMap<>();
     Map<java.lang.String, String> otherMap2 = new HashMap<>();
     Map otherMap3 = new HashMap();
     Map otherMap4;

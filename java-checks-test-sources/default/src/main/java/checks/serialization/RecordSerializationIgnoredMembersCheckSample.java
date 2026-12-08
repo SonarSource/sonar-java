@@ -13,15 +13,15 @@ import java.io.Serializable;
 public class RecordSerializationIgnoredMembersCheckSample {
 
   record NoncompliantRecord() implements Serializable, Externalizable {
-    private static final ObjectStreamField[] serialPersistentFields = new ObjectStreamField[0]; // Noncompliant {{Remove this field that will be ignored during record serialization.}}
-//                                           ^^^^^^^^^^^^^^^^^^^^^^
+    private static final ObjectStreamField[] serialPersistentFields = new ObjectStreamField[0];
 
-    private void writeObject(ObjectOutputStream out) throws IOException { } // Noncompliant {{Remove this method that will be ignored during record serialization.}}
-//               ^^^^^^^^^^^
-    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException { } // Noncompliant
-    private void readObjectNoData() throws ObjectStreamException { } // Noncompliant
-    @Override public void writeExternal(ObjectOutput out) throws IOException { } // Noncompliant
-    @Override public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException { } // Noncompliant
+
+    private void writeObject(ObjectOutputStream out) throws IOException { }
+
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException { }
+    private void readObjectNoData() throws ObjectStreamException { }
+    @Override public void writeExternal(ObjectOutput out) throws IOException { }
+    @Override public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException { }
   }
 
   record CompliantRecord1() implements Serializable {

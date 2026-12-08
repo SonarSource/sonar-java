@@ -6,36 +6,36 @@ class TwoLocksWaitCheckSample {
 
   public TwoLocksWaitCheckSample() throws Exception {
     synchronized (this.mon1) {
-//  ^^^^^^^^^^^^>
+
       System.out.println("Hello");
       synchronized (this.mon2) {
-//    ^^^^^^^^^^^^>
-        this.mon2.wait(); // Noncompliant {{Don't use "wait()" here; multiple locks are held.}}
-//      ^^^^^^^^^^^^^^^^
+
+        this.mon2.wait();
+
       }
     }
   }
 
   public synchronized void method() throws Exception {
-//       ^^^^^^^^^^^^>
+
     synchronized (this.mon2) {
-//  ^^^^^^^^^^^^>
-      this.mon2.wait(); // Noncompliant {{Don't use "wait()" here; multiple locks are held.}}
-//    ^^^^^^^^^^^^^^^^
+
+      this.mon2.wait();
+
     }
   }
 
   public synchronized void waitsWithTimeoutAreOK() throws Exception {
     synchronized (this) {
-      wait(10); // Compliant - wait with timeout is fishy, but perhaps OK
-      wait(10, 1000); // Compliant - another kind of wait with timeout
+      wait(10);
+      wait(10, 1000);
     }
   }
 
   void lambdas() {
     synchronized (mon1) {
       synchronized (mon2) {
-        new MyThread(() -> wait()).run(); // Compliant
+        new MyThread(() -> wait()).run();
       }
     }
   }

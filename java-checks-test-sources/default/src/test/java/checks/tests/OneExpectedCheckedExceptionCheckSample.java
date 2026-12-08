@@ -19,61 +19,61 @@ public class OneExpectedCheckedExceptionCheckSample {
   @Test
   public void testG() {
     // Do you expect g() or f() throwing the exception?
-    assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)) ); // Noncompliant
-    assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)), "Message"); // Noncompliant
-    assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)), () -> "message"); // Noncompliant
-    assertThrows(IOException.class, () -> { // Noncompliant {{Refactor the code of the lambda to not have multiple invocations throwing the same checked exception.}}
+    assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)) );
+    assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)), "Message");
+    assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)), () -> "message");
+    assertThrows(IOException.class, () -> {
         if (throwIOException2(1) ==
           throwIOException(1)) {}
       } );
-    assertThrows(IOException.class, () -> // Noncompliant
-//  ^^^^^^^^^^^^
+    assertThrows(IOException.class, () ->
+
       new ThrowingIOException(
-//        ^^^^^^^^^^^^^^^^^^^<
+
         throwIOException(1)
-//      ^^^^^^^^^^^^^^^^<
+
       ) );
-    org.junit.Assert.assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)) ); // Noncompliant
-    org.junit.Assert.assertThrows("Message", IOException.class, () -> throwIOException2(throwIOException(1)) ); // Noncompliant
-    assertThrows(Exception.class, () -> throwException(throwIOException(1)) ); // Noncompliant
-    assertThrows(Exception.class, () -> throwIOAndOtherException(throwIOException(1)) ); // Noncompliant
+    org.junit.Assert.assertThrows(IOException.class, () -> throwIOException2(throwIOException(1)) );
+    org.junit.Assert.assertThrows("Message", IOException.class, () -> throwIOException2(throwIOException(1)) );
+    assertThrows(Exception.class, () -> throwException(throwIOException(1)) );
+    assertThrows(Exception.class, () -> throwIOAndOtherException(throwIOException(1)) );
 
-    assertThrows(Exception.class, () -> throwIOAndOtherException(1) ); // Compliant, only one method can throw
-    assertThrows(IOException.class, () -> throwIOException(1)); // Compliant, only one method can throw IOException
-    assertThrows(IOException.class, () -> new ThrowingNothing(throwIOException(1))); // Compliant
-    assertThrows(IOException.class, () -> throwNothing(throwIOException2(1))); // Compliant, only one method can throw IOException
-    assertThrows(IOException.class, () -> throwIOException(throwException(1))); // Compliant, only one method can throw IOException
-    assertThrows(IllegalStateException.class, () -> {throwRuntimeException();throwRuntimeException();}); // Compliant, not a checked exception
+    assertThrows(Exception.class, () -> throwIOAndOtherException(1) );
+    assertThrows(IOException.class, () -> throwIOException(1));
+    assertThrows(IOException.class, () -> new ThrowingNothing(throwIOException(1)));
+    assertThrows(IOException.class, () -> throwNothing(throwIOException2(1)));
+    assertThrows(IOException.class, () -> throwIOException(throwException(1)));
+    assertThrows(IllegalStateException.class, () -> {throwRuntimeException();throwRuntimeException();});
 
-    assertThrows(myException, () -> throwIOException2(throwIOException(1))); // Compliant, FN
-    assertThrows(this.myException, () -> throwIOException2(throwIOException(1))); // Compliant, FN
-    assertThrows(IOException.class, exec); // Compliant, FN
-    assertThrows(IOException.class, exec); // Compliant, FN
-    assertEquals(IOException.class, (Executable)(() -> throwIOException2(throwIOException(1))) ); // Compliant
+    assertThrows(myException, () -> throwIOException2(throwIOException(1)));
+    assertThrows(this.myException, () -> throwIOException2(throwIOException(1)));
+    assertThrows(IOException.class, exec);
+    assertThrows(IOException.class, exec);
+    assertEquals(IOException.class, (Executable)(() -> throwIOException2(throwIOException(1))) );
   }
 
   @Test
   public void testGTryCatchIdiom() {
-    try { // Noncompliant {{Refactor the body of this try/catch to not have multiple invocations throwing the same checked exception.}}
-//  ^^^
+    try {
+
       throwIOException2(
-//    ^^^^^^^^^^^^^^^^^<
+
         throwIOException(1)
-//      ^^^^^^^^^^^^^^^^<
+
       );
       Assert.fail("Expected an IOException to be thrown");
     } catch (IOException e) {
       // Test exception message...
     }
 
-    try { // Noncompliant
+    try {
       throwIOException2(throwIOException(1));
       Assert.fail("Expected an IOException to be thrown");
     } catch (IllegalStateException e) { // IllegalStateException is a RuntimeException
     } catch (IOException e) {
     }
 
-    try { // Noncompliant
+    try {
       throwIOException2(1);
       throwExecutionException(1);
       Assert.fail("Expected an IOException to be thrown");
@@ -81,72 +81,72 @@ public class OneExpectedCheckedExceptionCheckSample {
     } catch (ExecutionException e) {
     }
 
-    try { // Noncompliant
+    try {
       throwIOException(throwException(1));
       org.junit.jupiter.api.Assertions.fail();
     } catch (Exception e) {
       // Test exception message...
     }
 
-    try { // Noncompliant
+    try {
       throwIOException(throwException(1));
       org.assertj.core.api.Assertions.fail("Exception expected");
     } catch (Exception e) {
       // Test exception message...
     }
 
-    try { // Noncompliant
+    try {
       throwIOException(throwException(1));
       org.assertj.core.api.Assertions.failBecauseExceptionWasNotThrown(Exception.class);
     } catch (Exception e) {
       // Test exception message...
     }
 
-    try { // Compliant, only one method can throw IOException
+    try {
       throwNothing(throwIOException2(1));
       Assert.fail("Expected an IOException to be thrown");
     } catch (IOException e) {
       // Test exception message...
     }
 
-    try { // Compliant, not a checked exception
+    try {
       throwRuntimeException();
       throwRuntimeException();
       Assert.fail("Expected an IOException to be thrown");
     } catch (IllegalStateException e) { // IllegalStateException is a RuntimeException
     }
 
-    try { // Compliant, not a checked exception
+    try {
       throwError();
       throwError();
       Assert.fail("Expected an IOException to be thrown");
     } catch (Error e) { // Error not checked
     }
 
-    try { // Compliant, not a try catch idiom
+    try {
       throwIOException2(throwIOException(1));
     } catch (IOException e) {
     }
 
-    try { // Compliant, not a try catch idiom
+    try {
       throwIOException2(throwIOException(1));
       boolean fail = true;
     } catch (IOException e) {
     }
 
-    try { // Compliant, not a try catch idiom
+    try {
       throwIOException2(throwIOException(1));
       boolean fail;
       fail = true;
     } catch (IOException e) {
     }
 
-    try { // Compliant
+    try {
       // Empty
     } catch (IllegalStateException e) {
     }
 
-    try { // Compliant, only one method can actually raise the exception.
+    try {
       throwIOException(1);
       class Nested {
         void f() throws IOException {
@@ -163,45 +163,45 @@ public class OneExpectedCheckedExceptionCheckSample {
   public void test_AssertJ() {
 
     Throwable thrown = org.assertj.core.api.Assertions
-      .catchThrowableOfType( // Noncompliant {{Refactor the code of the lambda to not have multiple invocations throwing the same checked exception.}}
-//     ^^^^^^^^^^^^^^^^^^^^
+      .catchThrowableOfType(
+
       () -> throwIOException2(
-//          ^^^^^^^^^^^^^^^^^<
+
         throwIOException(1)),
-//      ^^^^^^^^^^^^^^^^<
+
       IOException.class);
     org.assertj.core.api.Assertions.assertThat(thrown).hasMessage("error");
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> throwIOException2(throwIOException(1))) // Noncompliant
+      .assertThatThrownBy(() -> throwIOException2(throwIOException(1)))
       .as("description")
       .isInstanceOf(IOException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> throwIOException2(throwIOException(1))) // Compliant, unchecked exception
+      .assertThatThrownBy(() -> throwIOException2(throwIOException(1)))
       .isInstanceOf(IllegalStateException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> throwIOException2(throwIOException(1))) // Noncompliant
+      .assertThatThrownBy(() -> throwIOException2(throwIOException(1)))
       .isExactlyInstanceOf(IOException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> throwIOException2(throwIOException(1))) // Noncompliant
+      .assertThatThrownBy(() -> throwIOException2(throwIOException(1)))
       .isOfAnyClassIn(IndexOutOfBoundsException.class, IOException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> throwIOException2(throwIOException(1))) // Noncompliant
+      .assertThatThrownBy(() -> throwIOException2(throwIOException(1)))
       .isInstanceOfAny(IOException.class);
 
     org.assertj.core.api.Assertions
-      .assertThatThrownBy(() -> throwIOException2(throwIOException(1))) // Compliant, expected exception type list is empty
+      .assertThatThrownBy(() -> throwIOException2(throwIOException(1)))
       .isInstanceOfAny();
 
     assertThatExceptionOfType(IOException.class)
-      .isThrownBy(() -> throwIOException2(throwIOException(1))); // Noncompliant
+      .isThrownBy(() -> throwIOException2(throwIOException(1)));
 
     org.assertj.core.api.Assertions
-      .assertThatCode(() -> throwIOException2(throwIOException(1))) // Noncompliant
+      .assertThatCode(() -> throwIOException2(throwIOException(1)))
       .isInstanceOf(IOException.class);
 
     thrown = org.assertj.core.api.Assertions

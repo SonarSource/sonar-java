@@ -2,45 +2,45 @@ package checks;
 
 class OctalEscapeSequenceFollowedByDigitCheckSample {
   void testNoncompliant() {
-    String s1 = "\128"; // Noncompliant {{Remove this octal escape sequence or separate it from the following digit.}}
-    String s2 = "\09"; // Noncompliant
-    String s3 = "\7778"; // Noncompliant
-    String s4 = "\1234"; // Noncompliant
-    String s5 = "\789"; // Noncompliant
-    String s6 = "\0000"; // Noncompliant
-    String s7 = "\7777"; // Noncompliant
-    String s8 = "a\128b"; // Noncompliant
-    String s9 = "\12\3456"; // Noncompliant
-    String s10 = "\456"; // Noncompliant
+    String s1 = "\128";
+    String s2 = "\09";
+    String s3 = "\7778";
+    String s4 = "\1234";
+    String s5 = "\789";
+    String s6 = "\0000";
+    String s7 = "\7777";
+    String s8 = "a\128b";
+    String s9 = "\12\3456";
+    String s10 = "\456";
   }
 
   void testCompliant() {
-    String s1 = "\12"; // Compliant
-    String s2 = "\12a"; // Compliant
-    String s3 = "\\128"; // Compliant
-    String s4 = "128"; // Compliant
-    String s5 = "\u0041"; // Compliant
-    String s6 = "\n"; // Compliant
-    String s7 = "\\08"; // Compliant
-    String s8 = "\12" + "8"; // Compliant
-    String s9 = "\1\2"; // Compliant
-    String s10 = ""; // Compliant - empty string
-    String s11 = "\377"; // Compliant - max octal at end of string
-    String s12 = "\377a"; // Compliant - max octal followed by non-digit
-    String s13 = "\t9"; // Compliant - non-octal escape followed by digit
-    String s14 = "\n0"; // Compliant - non-octal escape followed by digit
-    String s15 = "\\\\8"; // Compliant - double escaped backslash followed by digit
-    String s16 = "\1"; // Compliant - single octal at end
-    String s17 = "abc"; // Compliant - no escapes
-    String s18 = "\45"; // Compliant
-    String s19 = "\45a"; // Compliant
+    String s1 = "\12";
+    String s2 = "\12a";
+    String s3 = "\\128";
+    String s4 = "128";
+    String s5 = "\u0041";
+    String s6 = "\n";
+    String s7 = "\\08";
+    String s8 = "\12" + "8";
+    String s9 = "\1\2";
+    String s10 = "";
+    String s11 = "\377";
+    String s12 = "\377a";
+    String s13 = "\t9";
+    String s14 = "\n0";
+    String s15 = "\\\\8";
+    String s16 = "\1";
+    String s17 = "abc";
+    String s18 = "\45";
+    String s19 = "\45a";
   }
 
   void testNoncompliantTextBlock() {
     String tb1 = """
-      \128"""; // Noncompliant@-1
+      \128""";
     String tb2 = """
-      \09"""; // Noncompliant@-1
+      \09""";
   }
 
   void testCompliantTextBlock() {
@@ -55,11 +55,11 @@ class OctalEscapeSequenceFollowedByDigitCheckSample {
   }
 
   void testCharacterLiteral() {
-    char c1 = '\12'; // Compliant
-    char c2 = '\1'; // Compliant
+    char c1 = '\12';
+    char c2 = '\1';
   }
 
   void testNoncompliantMaxOctal() {
-    String s1 = "\3778"; // Noncompliant
+    String s1 = "\3778";
   }
 }

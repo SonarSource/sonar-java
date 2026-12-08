@@ -7,13 +7,13 @@ class FinalizerAttackCheckSample {
   // However, this sealed class also permits a non-sealed type that IS resolvable.
 
   static sealed class SealedWithUnknown permits UnknownType, KnownNonSealed { // Secondary {{Non-final class}}
-    public SealedWithUnknown(String s) throws Exception { // Noncompliant
+    public SealedWithUnknown(String s) throws Exception {
       if (s == null) throw new Exception();
     }
   }
 
   static non-sealed class KnownNonSealed extends SealedWithUnknown { // Secondary {{Non-final class}}
-    KnownNonSealed(String s) throws Exception { // Noncompliant
+    KnownNonSealed(String s) throws Exception {
       super(s);
     }
   }
@@ -21,7 +21,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: sealed class permitting only unknown types (conservatively unsafe) ---
 
   static sealed class SealedWithOnlyUnknown permits AnotherUnknownType { // Secondary {{Non-final class}}
-    public SealedWithOnlyUnknown(String s) throws Exception { // Noncompliant
+    public SealedWithOnlyUnknown(String s) throws Exception {
       if (s == null) throw new Exception();
     }
   }
@@ -29,7 +29,7 @@ class FinalizerAttackCheckSample {
   // --- Noncompliant: non-final class with throwing constructor (basic case) ---
 
   static class BasicThrowing { // Secondary {{Non-final class}}
-    public BasicThrowing() throws Exception { // Noncompliant
+    public BasicThrowing() throws Exception {
       throw new Exception();
     }
   }

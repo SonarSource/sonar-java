@@ -55,7 +55,7 @@ public class TooManyAssertionsNonCompilingCheck {
   }
 
   @Test
-  public void verifyRestAssured() { // Compliant, considered as one assertion, can be revisited in the future and considered as false negative
+  public void verifyRestAssured() {
     given().when().get("/garage").then()
       .body("name",equalTo("Acme garage"))
       .body("info.slots",equalTo(150))

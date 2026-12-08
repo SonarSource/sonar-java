@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2151",
+          "level": "warning",
+          "message": {
+            "text": "Remove this call to \"Runtime.runFinalizersOnExit()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RunFinalizersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 13,
+                  "endLine": 5,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2151",
+          "level": "warning",
+          "message": {
+            "text": "Remove this call to \"System.runFinalizersOnExit()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RunFinalizersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 12,
+                  "endLine": 7,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

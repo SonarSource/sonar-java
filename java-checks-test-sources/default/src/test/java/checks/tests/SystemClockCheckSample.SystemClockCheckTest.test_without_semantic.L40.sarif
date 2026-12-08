@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 19,
+                  "endLine": 39,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 32,
+                  "endLine": 41,
+                  "endColumn": 68
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 49,
+                  "endLine": 48,
+                  "endColumn": 66
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 31,
+                  "endLine": 50,
+                  "endColumn": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 59,
+                  "endLine": 57,
+                  "endColumn": 84
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 57,
+                  "endLine": 59,
+                  "endColumn": 93
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 17,
+                  "endLine": 72,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 25,
+                  "endLine": 76,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 26,
+                  "endLine": 78,
+                  "endColumn": 69
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8692",
+          "level": "warning",
+          "message": {
+            "text": "Do not use the system clock in tests."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SystemClockCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 26,
+                  "endLine": 80,
+                  "endColumn": 67
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

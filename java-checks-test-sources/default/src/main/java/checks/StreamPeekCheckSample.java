@@ -9,13 +9,13 @@ class StreamPeekCheckSample {
   void foo(){
     Stream.of("one", "two", "three", "four")
       .filter(e -> e.length() > 3)
-      .peek(e -> System.out.println("Filtered value: " + e)); // Noncompliant {{Remove this use of "Stream.peek".}}
-//     ^^^^
+      .peek(e -> System.out.println("Filtered value: " + e));
+
     IntStream.of(1, 2, 3)
-      .peek(e -> System.out.println(e)); // Noncompliant
+      .peek(e -> System.out.println(e));
     LongStream.of(1, 2, 3)
-      .peek(e -> System.out.println(e)); // Noncompliant
+      .peek(e -> System.out.println(e));
     DoubleStream.of(1., 2., 3.)
-      .peek(e -> System.out.println(e)); // Noncompliant
+      .peek(e -> System.out.println(e));
   }
 }

@@ -7,14 +7,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class SuperfluousResponseBodyAnnotationCheckSample {
-  @ResponseBody // Noncompliant {{Remove this superfluous "@ResponseBody" annotation.}}
-//^^^^^^^^^^^^^
+  @ResponseBody
+
   @GetMapping("foo")
   public String get() {
     return "Hello world!";
   }
 
-  @ResponseBody // Noncompliant
+  @ResponseBody
   @GetMapping("bar")
   private String get2() {
     return "Hello world!";
@@ -26,7 +26,7 @@ public class SuperfluousResponseBodyAnnotationCheckSample {
   }
 
   class InnerClass {
-    @ResponseBody // Compliant
+    @ResponseBody
     @GetMapping("foo")
     public String get() {
       return "Hello world!";
@@ -36,7 +36,7 @@ public class SuperfluousResponseBodyAnnotationCheckSample {
 
 @Controller
 class RegularController {
-  @ResponseBody // Compliant
+  @ResponseBody
   @GetMapping("foo")
   public String get() {
     return "Hello world!";
@@ -49,7 +49,7 @@ class RegularController {
 }
 
 class NotAController {
-  @ResponseBody // Compliant
+  @ResponseBody
   @GetMapping("foo")
   public String get() {
     return "Hello world!";

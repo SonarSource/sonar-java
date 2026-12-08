@@ -4,14 +4,14 @@ public class SwitchAtLeastThreeCasesCheckSample {
   record MyRecord(int x, int y) {}
 
   static void recordSwitch1(Object object) {
-    switch (object) { // Compliant
+    switch (object) {
       case String x when x.length() > 42 -> { }
       default -> { }
     }
   }
 
   static void recordSwitch2(Object object) {
-    switch (object) { // Compliant
+    switch (object) {
       case MyRecord(int x, int y) -> { }
       default -> { }
     }
@@ -23,14 +23,14 @@ public class SwitchAtLeastThreeCasesCheckSample {
     record Circle() implements Shape {}
 
     default void foo(Shape shape) {
-      switch (shape) { // Compliant because of type pattern matching
+      switch (shape) {
         case Box ignored -> { }
         case Circle ignored -> System.out.println();
       }
     }
 
     default void goo(Shape shape) {
-      switch (shape) { // Compliant because of type pattern matching
+      switch (shape) {
         case Box ignored -> { }
         default -> System.out.println();
       }
@@ -41,8 +41,8 @@ public class SwitchAtLeastThreeCasesCheckSample {
   private static void doSomethingElse() {}
 
   public void f(int variable) {
-    switch (variable) { // Noncompliant {{Replace this "switch" statement by "if" statements to increase readability.}}
-//  ^^^^^^
+    switch (variable) {
+
       case 0:
         doSomething();
         break;
@@ -70,7 +70,7 @@ public class SwitchAtLeastThreeCasesCheckSample {
         break;
     }
 
-    switch (variable) { // Noncompliant
+    switch (variable) {
     }
 
     if (variable == 0) {
@@ -112,7 +112,7 @@ public class SwitchAtLeastThreeCasesCheckSample {
   public int switchOverSmallEnum3(SmallEnum smallEnum) {
     int ret = -1;
     // This example is not compliant due to the presence of a default case.
-    switch (smallEnum) { // Noncompliant
+    switch (smallEnum) {
       case ONE:
         ret = 1;
         break;
@@ -129,7 +129,7 @@ public class SwitchAtLeastThreeCasesCheckSample {
 
   public String switchOverLargeEnum(LargeEnum largeEnum) {
     String mood = "excited";
-    switch (largeEnum) { // Noncompliant
+    switch (largeEnum) {
       case FRIDAY:
         mood = "love";
         break;
@@ -160,7 +160,7 @@ public class SwitchAtLeastThreeCasesCheckSample {
 
   public int switchSmallEnumWithMethods1(SmallEnumWithMethods largeEnum) {
     int ret = -1;
-    switch (largeEnum) { // Compliant
+    switch (largeEnum) {
       case PRIVATE:
         ret = 1;
         break;
@@ -172,7 +172,7 @@ public class SwitchAtLeastThreeCasesCheckSample {
   }
 
   public void switchSmallEnumWithMethods2(SmallEnumWithMethods largeEnum) {
-    switch (largeEnum) { // Compliant
+    switch (largeEnum) {
       case PRIVATE, PUBLIC:
         System.out.println("Same, Same");
     }

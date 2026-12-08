@@ -1,0 +1,609 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"max\" is not always less than \"min\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 25,
+                  "endLine": 37,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 20,
+                  "endLine": 37,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "min argument"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap \"max\" and \"min\" arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "MathClampRangeCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 25,
+                        "endLine": 37,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": "10L"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 20,
+                        "endLine": 37,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "0L"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"max\" is not equals to \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 24,
+                  "endLine": 24,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 16,
+                  "endLine": 24,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"max\" is not equals to \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 24,
+                  "endLine": 25,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 16,
+                  "endLine": 25,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"max\" is not equals to \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 25,
+                  "endLine": 29,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 16,
+                  "endLine": 29,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"max\" is not equals to \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 24,
+                  "endLine": 30,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 16,
+                  "endLine": 30,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"min\" is not always less than \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 21,
+                  "endLine": 45,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 16,
+                  "endLine": 45,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap \"min\" and \"value\" arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "MathClampRangeCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 21,
+                        "endLine": 45,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": "10L"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 16,
+                        "endLine": 45,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"min\" is not equals to \"max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 20,
+                  "endLine": 21,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 24,
+                  "endLine": 21,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "max argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"min\" is not equals to \"max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 20,
+                  "endLine": 27,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 26,
+                  "endLine": 27,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "max argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"min\" is not equals to \"max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 20,
+                  "endLine": 32,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 49,
+                  "endLine": 32,
+                  "endColumn": 76
+                }
+              },
+              "message": {
+                "text": "max argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"min\" is not equals to \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 20,
+                  "endLine": 23,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 16,
+                  "endLine": 23,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"min\" is not equals to \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 22,
+                  "endLine": 28,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 16,
+                  "endLine": 28,
+                  "endColumn": 20
+                }
+              },
+              "message": {
+                "text": "value argument"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6913",
+          "level": "warning",
+          "message": {
+            "text": "Change the \"clamp(value,min,max)\"\u0027s arguments so \"value\" is not always less than \"max\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 16,
+                  "endLine": 44,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MathClampRangeCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 23,
+                  "endLine": 44,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "max argument"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap \"value\" and \"max\" arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "MathClampRangeCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 16,
+                        "endLine": 44,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "10"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 23,
+                        "endLine": 44,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

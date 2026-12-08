@@ -12,7 +12,7 @@ class PreparedStatementInsideLoopCheckSample {
 
   void prepareStatementNoncompliant(Connection conn, List<Integer> ids) throws SQLException {
     for (int id : ids) {
-      PreparedStatement ps = conn.prepareStatement("SELECT * FROM t WHERE id = ?"); // Noncompliant {{Move this "prepareStatement" call outside the loop.}}
+      PreparedStatement ps = conn.prepareStatement("SELECT * FROM t WHERE id = ?");
       ps.setInt(1, id);
       ps.execute();
       ps.close();
@@ -20,37 +20,37 @@ class PreparedStatementInsideLoopCheckSample {
 
     int i = 0;
     while (i++ < ids.size()) {
-      conn.prepareStatement("SELECT * FROM t WHERE id = ?"); // Noncompliant
+      conn.prepareStatement("SELECT * FROM t WHERE id = ?");
     }
 
     for (int id : ids) {
-      conn.prepareStatement(CONSTANT_SQL); // Noncompliant
+      conn.prepareStatement(CONSTANT_SQL);
     }
 
     String invariantSql = "SELECT * FROM t WHERE id = ?";
     for (int id : ids) {
-      conn.prepareStatement(invariantSql); // Noncompliant
+      conn.prepareStatement(invariantSql);
     }
   }
 
   void forInitializer(Connection conn) throws SQLException {
-    for (PreparedStatement ps = conn.prepareStatement("SELECT 1"); ps != null; ) { // Compliant: initializer runs once
+    for (PreparedStatement ps = conn.prepareStatement("SELECT 1"); ps != null; ) {
       break;
     }
-    for (; conn.prepareStatement("SELECT 1") != null; ) { // Noncompliant
+    for (; conn.prepareStatement("SELECT 1") != null; ) {
       break;
     }
   }
 
   void forEachExpression(Connection conn) throws SQLException {
-    for (PreparedStatement p : List.of(conn.prepareStatement("SELECT 1"))) { // Compliant: expression evaluated once
+    for (PreparedStatement p : List.of(conn.prepareStatement("SELECT 1"))) {
       p.close();
     }
   }
 
   void forEachExpressionInsideOuterLoop(Connection conn, List<Integer> ids) throws SQLException {
     for (int id : ids) {
-      for (PreparedStatement p : List.of(conn.prepareStatement("SELECT 1"))) { // Noncompliant
+      for (PreparedStatement p : List.of(conn.prepareStatement("SELECT 1"))) {
         p.close();
       }
     }
@@ -71,13 +71,13 @@ class PreparedStatementInsideLoopCheckSample {
   void sqlVariesPerIteration(List<String> sqls, Connection conn) throws SQLException {
     for (int i = 0; i < sqls.size(); i++) {
       String sql = sqls.get(i);
-      conn.prepareStatement(sql); // Compliant - sql changes per iteration
+      conn.prepareStatement(sql);
     }
   }
 
   void mutableFieldSql(Connection conn, List<Integer> ids) throws SQLException {
     for (int id : ids) {
-      conn.prepareStatement(mutableSql); // Compliant - non-final field may be mutated via member select or method call
+      conn.prepareStatement(mutableSql);
     }
   }
 
@@ -85,20 +85,20 @@ class PreparedStatementInsideLoopCheckSample {
     String sql = "SELECT * FROM t WHERE id = ?";
     for (int id : ids) {
       sql = "SELECT * FROM t WHERE id = " + id; // reassigned each iteration
-      conn.prepareStatement(sql); // Compliant - sql changes per iteration
+      conn.prepareStatement(sql);
     }
   }
 
   void doWhileLoop(Connection conn, List<Integer> ids) throws SQLException {
     int i = 0;
     do {
-      conn.prepareStatement("SELECT * FROM t WHERE id = ?"); // Noncompliant
+      conn.prepareStatement("SELECT * FROM t WHERE id = ?");
     } while (i++ < ids.size());
   }
 
   void nonConstantArg(Connection conn, List<String> sqls) throws SQLException {
     for (String sql : sqls) {
-      conn.prepareStatement(sql.trim()); // Compliant - method call result is not a constant
+      conn.prepareStatement(sql.trim());
     }
   }
 
@@ -106,7 +106,7 @@ class PreparedStatementInsideLoopCheckSample {
     boolean inverse = false;
     for (int id : ids) {
       if (!inverse) { // non-increment unary expression
-        conn.prepareStatement("SELECT * FROM t WHERE id = ?"); // Noncompliant
+        conn.prepareStatement("SELECT * FROM t WHERE id = ?");
       }
     }
   }
@@ -116,7 +116,7 @@ class PreparedStatementInsideLoopCheckSample {
     for (int id : ids) {
       counters[0] = id; // assignment to non-identifier target
       counters[1]++;    // increment on non-identifier target
-      conn.prepareStatement("SELECT * FROM t WHERE id = ?"); // Noncompliant
+      conn.prepareStatement("SELECT * FROM t WHERE id = ?");
     }
   }
 }

@@ -22,16 +22,16 @@ class LocalVariablesShouldNotSpanSwitchCaseGroupsCheckSample {
     switch (selector) {
       case 0:
       case 1:
-        int value = 0; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=13;ec=18;flows=statementCase2,statementDefault]]
+        int value = 0;
         consume(value);
         break;
       case 2:
-        value = 2; // flow@statementCase2 [[sc=9;ec=14]] {{Accessed from this later case group.}}
+        value = 2;
         value++;
         consume(value);
         break;
       default:
-        value = 3; // flow@statementDefault [[sc=9;ec=14]] {{Accessed from this later case group.}}
+        value = 3;
         consume(value);
     }
   }
@@ -39,7 +39,7 @@ class LocalVariablesShouldNotSpanSwitchCaseGroupsCheckSample {
   int switchExpression(int selector) {
     return switch (selector) {
       case 0:
-        int priority = 1; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=13;ec=21;secondary=+3]]
+        int priority = 1;
         yield priority;
       case 1:
         priority = 2;
@@ -52,8 +52,8 @@ class LocalVariablesShouldNotSpanSwitchCaseGroupsCheckSample {
   void multipleDeclarations(int selector) {
     switch (selector) {
       case 0:
-        int first = 0; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=13;ec=18;secondary=+5]]
-        int second = 0; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=13;ec=19;secondary=+5]]
+        int first = 0;
+        int second = 0;
         break;
       default:
         first = 1;
@@ -64,7 +64,7 @@ class LocalVariablesShouldNotSpanSwitchCaseGroupsCheckSample {
   void accessInsideNestedBlock(int selector) {
     switch (selector) {
       case 0:
-        int value = 0; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=13;ec=18;secondary=+4]]
+        int value = 0;
         break;
       default: {
         value = 1;
@@ -141,13 +141,13 @@ class LocalVariablesShouldNotSpanSwitchCaseGroupsCheckSample {
   void nestedSwitchesAreIndependent(int selector) {
     switch (selector) {
       case 0:
-        int outer = 0; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=13;ec=18;secondary=+5]]
+        int outer = 0;
         break;
       default:
         switch (selector + 1) {
           case 1:
             outer = 1;
-            int nested = 0; // Noncompliant {{Declare a separate variable in each case group; sharing this local variable across groups obscures its scope.}} [[sc=17;ec=23;secondary=+3]]
+            int nested = 0;
             break;
           default:
             nested = 1;

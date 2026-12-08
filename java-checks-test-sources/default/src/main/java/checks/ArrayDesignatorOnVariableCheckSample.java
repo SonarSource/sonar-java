@@ -3,80 +3,80 @@ package checks;
 class ArrayDesignatorOnVariableCheckSample {
   int[] a,
         b,
-        c[][][][][], // Noncompliant {{Move the array designators [][][][][] to the type.}}
-//      ^^^^^^^^^^^
-        d[], // Noncompliant [[quickfixes=!]]
-//      ^^^
+        c[][][][][],
+
+        d[],
+
         e,
-        f // Noncompliant [[quickfixes=!]]
-//      ^[sc=9;ec=10;sl=11;el=13]
+        f
+
         [];
 
   interface B {
-    int a[] = null; // Noncompliant [[quickfixes=qf1]]
-//      ^^^
+    int a[] = null;
+
     // fix@qf1 {{Move [] to the variable type}}
-    // edit@qf1 [[sc=10;ec=12]] {{}}
-    // edit@qf1 [[sc=8;ec=8]]{{[]}}
-    int[] b = null; // Compliant
+
+
+    int[] b = null;
   }
 
   class C {
     private void foo(
       int[] a,
-      int b[]) { // Noncompliant [[quickfixes=qf2]]
-//        ^^^
-      // fix@qf2 {{Move [] to the variable type}}
-      // edit@qf2 [[sc=12;ec=14]] {{}}
-      // edit@qf2 [[sc=10;ec=10]]{{[]}}
+      int b[]) {
 
-      for (String c[] : new String[0][]) { // Noncompliant [[quickfixes=qf3]]
-//                ^^^
+      // fix@qf2 {{Move [] to the variable type}}
+
+
+
+      for (String c[] : new String[0][]) {
+
         // fix@qf3 {{Move [] to the variable type}}
-        // edit@qf3 [[sc=20;ec=22]] {{}}
-        // edit@qf3 [[sc=18;ec=18]]{{[]}}
+
+
       }
 
-      for (String d[] = new String[0];;) { // Noncompliant [[quickfixes=qf4]]
-//                ^^^
+      for (String d[] = new String[0];;) {
+
         // fix@qf4 {{Move [] to the variable type}}
-        // edit@qf4 [[sc=20;ec=22]] {{}}
-        // edit@qf4 [[sc=18;ec=18]]{{[]}}
+
+
         break;
       }
 
-      for (String[] f : new String[0][]) { // Compliant
+      for (String[] f : new String[0][]) {
       }
 
       {
         int g;
-        int h[]; // Noncompliant [[quickfixes=qf5]]
-//          ^^^
+        int h[];
+
         // fix@qf5 {{Move [] to the variable type}}
-        // edit@qf5 [[sc=14;ec=16]] {{}}
-        // edit@qf5 [[sc=12;ec=12]]{{[]}}
+
+
         int i;
         bar();
-        int l[], m; // Noncompliant [[quickfixes=!]]
-//          ^^^
-        int[] n[][]; // Noncompliant [[quickfixes=qf6]]
-//            ^^^^^
+        int l[], m;
+
+        int[] n[][];
+
         // fix@qf6 {{Move [][] to the variable type}}
-        // edit@qf6 [[sc=16;ec=20]] {{}}
-        // edit@qf6 [[sc=14;ec=14]]{{[][]}}
-        int[] o[][][]; // Noncompliant [[quickfixes=qf7]]
-//            ^^^^^^^
+
+
+        int[] o[][][];
+
         // fix@qf7 {{Move [][][] to the variable type}}
-        // edit@qf7 [[sc=16;ec=22]] {{}}
-        // edit@qf7 [[sc=14;ec=14]]{{[][][]}}
+
+
       }
     }
 
-    private int bar()[] { // Compliant
+    private int bar()[] {
       return new int[0];
     }
 
-    private int lum(int... a) {// Compliant
+    private int lum(int... a) {
       return 0;
     }
 

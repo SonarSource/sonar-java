@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1310",
+          "level": "warning",
+          "message": {
+            "text": "Remove usage of this \"NOPMD\" suppression comment filter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NoPmdTagPresenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1310",
+          "level": "warning",
+          "message": {
+            "text": "Remove usage of this \"NOPMD\" suppression comment filter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NoPmdTagPresenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1310",
+          "level": "warning",
+          "message": {
+            "text": "Remove usage of this \"NOPMD\" suppression comment filter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NoPmdTagPresenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1310",
+          "level": "warning",
+          "message": {
+            "text": "Remove usage of this \"NOPMD\" suppression comment filter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NoPmdTagPresenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1310",
+          "level": "warning",
+          "message": {
+            "text": "Remove usage of this \"NOPMD\" suppression comment filter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NoPmdTagPresenceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

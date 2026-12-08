@@ -1,6 +1,6 @@
 class UnusedMethodParameterCheck {
 
-  public void unknownAnnotatedParameter(@Unknown Object agr1, int arg2) { // Compliant, unknown annotation on parameter
+  public void unknownAnnotatedParameter(@Unknown Object agr1, int arg2) {
     System.out.println(arg2);
   }
 
@@ -11,35 +11,35 @@ class UnusedMethodParameterCheck {
 
   class ChildWithKnownHierarchy extends KnownParent {
 
-    public void nonOverringMethod(Object arg1, int arg2) { // Noncompliant
+    public void nonOverringMethod(Object arg1, int arg2) {
       System.out.println(arg2);
     }
 
-    public void method(Object arg1, int arg2) { // Compliant, overriding
+    public void method(Object arg1, int arg2) {
       System.out.println(arg2);
     }
 
-    public void methodWithUnknowParameterType(Unknown arg1, int arg2) { // Compliant, overriding
+    public void methodWithUnknowParameterType(Unknown arg1, int arg2) {
       System.out.println(arg2);
     }
 
-    public void method(Unknown arg1, int arg2) { // Compliant, false-negative due to the Unknown type
+    public void method(Unknown arg1, int arg2) {
       System.out.println(arg2);
     }
 
-    public void methodWithUnknowParameterType(Exception arg1, int arg2) { // Noncompliant
+    public void methodWithUnknowParameterType(Exception arg1, int arg2) {
       System.out.println(arg2);
     }
   }
 
   class ChildWithUnknownHierarchy extends UnkownParent {
-    public void method(Object arg1, int arg2) { // Compliant, !private and !static, so may override
+    public void method(Object arg1, int arg2) {
       System.out.println(arg2);
     }
-    private void privateMethod(Object arg1, int arg2) { // Noncompliant
+    private void privateMethod(Object arg1, int arg2) {
       System.out.println(arg2);
     }
-    public static void staticMethod(Object arg1, int arg2) { // Noncompliant
+    public static void staticMethod(Object arg1, int arg2) {
       System.out.println(arg2);
     }
   }

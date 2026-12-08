@@ -1,0 +1,1113 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertDoesNotThrow() instead of try/catch and fail() in the catch block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 7,
+                  "endLine": 137,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertDoesNotThrow() instead of try/catch and fail() in the catch block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 134,
+                        "startColumn": 5,
+                        "endLine": 134,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 137,
+                        "startColumn": 7,
+                        "endLine": 137,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 136,
+                        "startColumn": 7,
+                        "endLine": 139,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").withFailMessage(\"failed\").doesNotThrowAnyException();"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertDoesNotThrow() instead of try/catch and fail() in the catch block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 7,
+                  "endLine": 25,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertDoesNotThrow() instead of try/catch and fail() in the catch block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 5,
+                        "endLine": 22,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertDoesNotThrow(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 25,
+                        "startColumn": 7,
+                        "endLine": 25,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 24,
+                        "startColumn": 7,
+                        "endLine": 27,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 7,
+                  "endLine": 100,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 5,
+                        "endLine": 98,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Exception.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 100,
+                        "startColumn": 7,
+                        "endLine": 100,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 102,
+                        "startColumn": 7,
+                        "endLine": 104,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 7,
+                  "endLine": 108,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 106,
+                        "startColumn": 5,
+                        "endLine": 106,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Throwable.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 7,
+                        "endLine": 108,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 110,
+                        "startColumn": 15,
+                        "endLine": 110,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 7,
+                  "endLine": 114,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 5,
+                        "endLine": 113,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Throwable.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 114,
+                        "startColumn": 7,
+                        "endLine": 114,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 6,
+                        "endLine": 116,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ", \"failed\");"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 9,
+                        "endLine": 113,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "{"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 67,
+                        "endLine": 113,
+                        "endColumn": 68
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 69,
+                        "endLine": 113,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": ";"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 7,
+                  "endLine": 12,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 5,
+                        "endLine": 10,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Exception.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 7,
+                        "endLine": 12,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 7,
+                        "endLine": 16,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 7,
+                  "endLine": 127,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 126,
+                        "startColumn": 5,
+                        "endLine": 126,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 127,
+                        "startColumn": 7,
+                        "endLine": 127,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 129,
+                        "startColumn": 7,
+                        "endLine": 131,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").isInstanceOf(Exception.class);"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 7,
+                  "endLine": 31,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 5,
+                        "endLine": 29,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Exception.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 7,
+                        "endLine": 31,
+                        "endColumn": 51
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 7,
+                        "endLine": 35,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ", \"expected exception\");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 7,
+                  "endLine": 39,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 5,
+                        "endLine": 37,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Exception.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 7,
+                        "endLine": 39,
+                        "endColumn": 57
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 41,
+                        "startColumn": 7,
+                        "endLine": 43,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ", \"expected exception\");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 7,
+                  "endLine": 47,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 5,
+                        "endLine": 45,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThrows(Exception.class, () -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 7,
+                        "endLine": 47,
+                        "endColumn": 59
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 7,
+                        "endLine": 51,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ", \"expected exception\");"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 7,
+                  "endLine": 55,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 5,
+                        "endLine": 53,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 7,
+                        "endLine": 55,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 7,
+                        "endLine": 59,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").withFailMessage(\"expected exception\").isInstanceOf(Exception.class);"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 7,
+                  "endLine": 67,
+                  "endColumn": 65
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 5,
+                        "endLine": 65,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 7,
+                        "endLine": 67,
+                        "endColumn": 66
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 69,
+                        "startColumn": 7,
+                        "endLine": 71,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").withFailMessage(\"expected exception\").isInstanceOf(Exception.class);"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 7,
+                  "endLine": 75,
+                  "endColumn": 100
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 5,
+                        "endLine": 73,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 75,
+                        "startColumn": 7,
+                        "endLine": 75,
+                        "endColumn": 101
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 77,
+                        "startColumn": 7,
+                        "endLine": 79,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").withFailMessage(IllegalStateException.class).isInstanceOf(Exception.class);"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 7,
+                  "endLine": 83,
+                  "endColumn": 78
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 81,
+                        "startColumn": 5,
+                        "endLine": 81,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 83,
+                        "startColumn": 7,
+                        "endLine": 83,
+                        "endColumn": 79
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 7,
+                        "endLine": 87,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").withFailMessage(\"expected exception\").isInstanceOf(Exception.class);"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8714",
+          "level": "warning",
+          "message": {
+            "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 7,
+                  "endLine": 91,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use assertThrows() instead of try/catch and fail() in the try block."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertThrowsInsteadOfTryCatchFailCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 5,
+                        "endLine": 89,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "assertThatCode(() -\u003e "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 91,
+                        "startColumn": 7,
+                        "endLine": 91,
+                        "endColumn": 83
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 93,
+                        "startColumn": 7,
+                        "endLine": 95,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": ").withFailMessage(\"expected exception\").isInstanceOf(Exception.class);"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

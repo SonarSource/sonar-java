@@ -5,19 +5,19 @@ import javax.persistence.Version;
 import org.eclipse.jdt.annotation.NonNull;
 
 class AA {
-  int hashcode() { // Noncompliant {{Either override Object.hashCode(), or totally rename the method to prevent any confusion.}}
+  int hashcode() {
     return 0;
   }
 
-  int hashcode(int a, int b) { // Noncompliant
+  int hashcode(int a, int b) {
     return a + b;
   }
 
-  void equal() { // Noncompliant {{Either override Object.equals(Object obj), or totally rename the method to prevent any confusion.}}
-//     ^^^^^
+  void equal() {
+
   }
 
-  int equal(Object obj) { // Noncompliant
+  int equal(Object obj) {
     return 0;
   }
 
@@ -25,17 +25,17 @@ class AA {
     return false;
   }
 
-  void tostring() { // Noncompliant {{Either override Object.toString(), or totally rename the method to prevent any confusion.}}
-//     ^^^^^^^^
+  void tostring() {
+
   }
 
-  public String toString() { // Compliant
+  public String toString() {
     return "";
   }
 }
 
 class C implements I {
-  public void hashcode() { // Compliant - method is overriding and we can not do anything about its name here
+  public void hashcode() {
   }
 
   @Override
@@ -44,33 +44,33 @@ class C implements I {
   }
 
   @Override
-  public int equal() { // Compliant - method is overriding and we can not do anything about its name here
+  public int equal() {
     return 0;
   }
 }
 
 class D implements I2 {
-  public <T> int hashcode() { // Compliant
+  public <T> int hashcode() {
     return 0;
   }
 
   @Override
-  public String tostring() { // Compliant
+  public String tostring() {
     return null;
   }
 }
 
 interface I {
-  void hashcode(); // Noncompliant
+  void hashcode();
 
   int foo();
   
-  int equal(); // Noncompliant
+  int equal();
 }
 
 interface I2 {
   @Version
   @NonNull
-  <T> int hashcode(); // Noncompliant
-  String tostring(); // Noncompliant
+  <T> int hashcode();
+  String tostring();
 }

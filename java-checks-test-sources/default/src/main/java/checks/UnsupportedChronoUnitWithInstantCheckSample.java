@@ -15,36 +15,36 @@ class UnsupportedChronoUnitWithInstantCheckSample {
   private static final TemporalUnit STORED_UNIT = ChronoUnit.MONTHS;
 
   void unsupported(Instant instant, Instant end) {
-    instant.plus(1, ChronoUnit.WEEKS); // Noncompliant {{"WEEKS" is unsupported by Instant and causes an UnsupportedTemporalTypeException.}}
-//                  ^^^^^^^^^^^^^^^^
-    instant.plus(1, ChronoUnit.MONTHS); // Noncompliant {{"MONTHS" is unsupported by Instant and causes an UnsupportedTemporalTypeException.}}
-//                  ^^^^^^^^^^^^^^^^^
-    instant.plus(1, YEARS); // Noncompliant {{"YEARS" is unsupported by Instant and causes an UnsupportedTemporalTypeException.}}
-//                  ^^^^^
-    instant.plus(1, ChronoUnit.DECADES); // Noncompliant
-    instant.plus(1, ChronoUnit.CENTURIES); // Noncompliant
-    instant.plus(1, java.time.temporal.ChronoUnit.MILLENNIA); // Noncompliant
-    instant.plus(1, ChronoUnit.ERAS); // Noncompliant
-    instant.plus(1, ChronoUnit.FOREVER); // Noncompliant
+    instant.plus(1, ChronoUnit.WEEKS);
 
-    instant.minus(1, ChronoUnit.WEEKS); // Noncompliant
-    instant.minus(1, ChronoUnit.MONTHS); // Noncompliant
-    instant.minus(1, ChronoUnit.YEARS); // Noncompliant
-    instant.minus(1, ChronoUnit.DECADES); // Noncompliant
-    instant.minus(1, ChronoUnit.CENTURIES); // Noncompliant
-    instant.minus(1, ChronoUnit.MILLENNIA); // Noncompliant
-    instant.minus(1, ChronoUnit.ERAS); // Noncompliant
-    instant.minus(1, ChronoUnit.FOREVER); // Noncompliant
+    instant.plus(1, ChronoUnit.MONTHS);
 
-    instant.until(end, ChronoUnit.WEEKS); // Noncompliant
-    instant.until(end, (ChronoUnit.MONTHS)); // Noncompliant
-//                     ^^^^^^^^^^^^^^^^^^^
-    instant.until(end, ChronoUnit.YEARS); // Noncompliant
-    instant.until(end, ChronoUnit.DECADES); // Noncompliant
-    instant.until(end, ChronoUnit.CENTURIES); // Noncompliant
-    instant.until(end, ChronoUnit.MILLENNIA); // Noncompliant
-    instant.until(end, ChronoUnit.ERAS); // Noncompliant
-    instant.until(end, ChronoUnit.FOREVER); // Noncompliant
+    instant.plus(1, YEARS);
+
+    instant.plus(1, ChronoUnit.DECADES);
+    instant.plus(1, ChronoUnit.CENTURIES);
+    instant.plus(1, java.time.temporal.ChronoUnit.MILLENNIA);
+    instant.plus(1, ChronoUnit.ERAS);
+    instant.plus(1, ChronoUnit.FOREVER);
+
+    instant.minus(1, ChronoUnit.WEEKS);
+    instant.minus(1, ChronoUnit.MONTHS);
+    instant.minus(1, ChronoUnit.YEARS);
+    instant.minus(1, ChronoUnit.DECADES);
+    instant.minus(1, ChronoUnit.CENTURIES);
+    instant.minus(1, ChronoUnit.MILLENNIA);
+    instant.minus(1, ChronoUnit.ERAS);
+    instant.minus(1, ChronoUnit.FOREVER);
+
+    instant.until(end, ChronoUnit.WEEKS);
+    instant.until(end, (ChronoUnit.MONTHS));
+
+    instant.until(end, ChronoUnit.YEARS);
+    instant.until(end, ChronoUnit.DECADES);
+    instant.until(end, ChronoUnit.CENTURIES);
+    instant.until(end, ChronoUnit.MILLENNIA);
+    instant.until(end, ChronoUnit.ERAS);
+    instant.until(end, ChronoUnit.FOREVER);
   }
 
   void supported(Instant instant, Instant end) {

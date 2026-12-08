@@ -10,12 +10,12 @@ class Main {
 
     X509TrustManager trustManager = new X509TrustManager() {
       @Override
-      public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Compliant, to avoid FP, assumes it throws exceptions
+      public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
         unResolvedMethod();
       }
 
       @Override
-      public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Noncompliant
+      public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
       }
 
       @Override

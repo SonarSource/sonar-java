@@ -18,7 +18,7 @@ class Utilities {
     register(Boolean.TYPE, new Toto());
   }
 
-  private Unknown unknown() { // Compliant because we should not make any decision on an unknown class
+  private Unknown unknown() {
     return new Unknown("", "");
   }
   
@@ -27,7 +27,7 @@ class Utilities {
 class UtilitiesExtension extends Utilities {
   public UtilitiesExtension() {
   }
-  private void method() { // Compliant
+  private void method() {
     publicMethod();
   }
 }
@@ -40,31 +40,31 @@ class LifecycleAnnotations {
   private static int counter = 0;
 
   @javax.annotation.PostConstruct
-  private void initPostConstruct() { // Compliant - lifecycle method
+  private void initPostConstruct() {
     System.out.println("PostConstruct");
   }
 
   @jakarta.annotation.PreDestroy
-  private void cleanupPreDestroy() { // Compliant - lifecycle method
+  private void cleanupPreDestroy() {
     System.out.println("PreDestroy");
   }
 
   @javax.ejb.PostActivate
-  private void activatePostActivate() { // Compliant - lifecycle method
+  private void activatePostActivate() {
     System.out.println("PostActivate");
   }
 
   @jakarta.ejb.PrePassivate
-  private void passivatePrePassivate() { // Compliant - lifecycle method
+  private void passivatePrePassivate() {
     System.out.println("PrePassivate");
   }
 
   @io.quarkus.runtime.Startup
-  private void startupMethod() { // Compliant - Quarkus startup method
+  private void startupMethod() {
     System.out.println("Startup");
   }
 
-  private void regularMethod() { // Noncompliant {{Make "regularMethod" a "static" method.}}
+  private void regularMethod() {
     counter++;
   }
 }

@@ -6,18 +6,18 @@ public class DirtyContextShouldUseCorrectControlModeCheckSample {
 
   @interface MyAnnotation{}
 
-  @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD, hierarchyMode = DirtiesContext.HierarchyMode.EXHAUSTIVE) // Noncompliant {{Replace methodMode with classMode.}}
-//                ^^^^^^^^^^
+  @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD, hierarchyMode = DirtiesContext.HierarchyMode.EXHAUSTIVE)
+
   public static class WrongContextMode {
-    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS, hierarchyMode = DirtiesContext.HierarchyMode.EXHAUSTIVE) // Noncompliant {{Replace classMode with methodMode.}}
-  //                ^^^^^^^^^
+    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS, hierarchyMode = DirtiesContext.HierarchyMode.EXHAUSTIVE)
+
     public void wrongMode() {}
 
     @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD)
     public void correctMode() {}
 
 
-    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS) // Noncompliant
+    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
     @MyAnnotation
     public void additionalAnnotation(){}
 
@@ -28,14 +28,14 @@ public class DirtyContextShouldUseCorrectControlModeCheckSample {
 
   @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
   public static class CorrectContextMode {
-    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS) // Noncompliant
+    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
     public void wrongMode() {}
 
     @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD)
     public void correctMode() {}
 
 
-    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS) // Noncompliant
+    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
     @MyAnnotation
     public void additionalAnnotation(){}
   }
@@ -44,7 +44,7 @@ public class DirtyContextShouldUseCorrectControlModeCheckSample {
   public static class HierarchyMode {}
 
   @MyAnnotation
-  @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD) // Noncompliant
+  @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD)
   public class AdditionalAnnotation {}
 
 
@@ -55,9 +55,9 @@ public class DirtyContextShouldUseCorrectControlModeCheckSample {
   // and the computing time would be too costly compared to the benefit
   public static class MyWrongDirtyContext {}
 
-  @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD) // Noncompliant
+  @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD)
   record WrongRecordContext() {
-    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS) // Noncompliant
+    @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
     public void wrongMode() {}
 
     @DirtiesContext(methodMode = DirtiesContext.MethodMode.AFTER_METHOD)

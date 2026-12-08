@@ -1,0 +1,1441 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BiPredicate\u003cA, A2\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 5,
+                  "endLine": 301,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BinaryOperator\u003cBoolean\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 302,
+                  "startColumn": 5,
+                  "endLine": 302,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BinaryOperator\u003cInteger[][][]\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 7,
+                  "endLine": 269,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BinaryOperator\u003cString\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 7,
+                  "endLine": 88,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BooleanSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 7,
+                  "endLine": 158,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BooleanSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 285,
+                  "startColumn": 16,
+                  "endLine": 285,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 285,
+                  "startColumn": 44,
+                  "endLine": 285,
+                  "endColumn": 61
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027BooleanSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 304,
+                  "startColumn": 5,
+                  "endLine": 304,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleBinaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 7,
+                  "endLine": 159,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 7,
+                  "endLine": 38,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleFunction\u003cA2\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 7,
+                  "endLine": 75,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoublePredicate\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 7,
+                  "endLine": 53,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 7,
+                  "endLine": 50,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleToIntFunction\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 7,
+                  "endLine": 77,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleToLongFunction\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 7,
+                  "endLine": 78,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027DoubleUnaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 7,
+                  "endLine": 56,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntBinaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 16,
+                  "endLine": 149,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 30,
+                  "endLine": 149,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 7,
+                  "endLine": 32,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 360,
+                  "startColumn": 5,
+                  "endLine": 360,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntFunction\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 7,
+                  "endLine": 73,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntPredicate\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 7,
+                  "endLine": 52,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 207,
+                  "startColumn": 16,
+                  "endLine": 207,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 207,
+                  "startColumn": 38,
+                  "endLine": 207,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 218,
+                  "startColumn": 16,
+                  "endLine": 218,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 218,
+                  "startColumn": 39,
+                  "endLine": 218,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 16,
+                  "endLine": 23,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 29,
+                  "endLine": 23,
+                  "endColumn": 46
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 364,
+                  "startColumn": 5,
+                  "endLine": 364,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 7,
+                  "endLine": 49,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntToLongFunction\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 376,
+                  "startColumn": 5,
+                  "endLine": 376,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntUnaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 313,
+                  "startColumn": 15,
+                  "endLine": 313,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntUnaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 368,
+                  "startColumn": 5,
+                  "endLine": 368,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntUnaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 7,
+                  "endLine": 55,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027IntUnaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 7,
+                  "endLine": 83,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongBinaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 165,
+                  "startColumn": 7,
+                  "endLine": 165,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 18,
+                  "endLine": 30,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 32,
+                  "endLine": 30,
+                  "endColumn": 46
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 7,
+                  "endLine": 44,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongFunction\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 7,
+                  "endLine": 74,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongPredicate\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 7,
+                  "endLine": 54,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongSupplier\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 7,
+                  "endLine": 51,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongToDoubleFunction\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 7,
+                  "endLine": 79,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongToIntFunction\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 7,
+                  "endLine": 80,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027LongUnaryOperator\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 7,
+                  "endLine": 58,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ObjDoubleConsumer\u003cAA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 7,
+                  "endLine": 62,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ObjIntConsumer\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 7,
+                  "endLine": 59,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ObjIntConsumer\u003cString\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 354,
+                  "startColumn": 5,
+                  "endLine": 354,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ObjLongConsumer\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 7,
+                  "endLine": 61,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027Predicate\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 297,
+                  "startColumn": 5,
+                  "endLine": 297,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027Predicate\u003cString\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 372,
+                  "startColumn": 5,
+                  "endLine": 372,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ToIntFunction\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 7,
+                  "endLine": 64,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ToIntFunction\u003cObject\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 346,
+                  "startColumn": 5,
+                  "endLine": 346,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027ToLongFunction\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 7,
+                  "endLine": 65,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027UnaryOperator\u003cA3\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 143,
+                  "startColumn": 7,
+                  "endLine": 143,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027UnaryOperator\u003cA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 7,
+                  "endLine": 82,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027UnaryOperator\u003cAA\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 146,
+                  "startColumn": 5,
+                  "endLine": 146,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027UnaryOperator\u003cBoolean\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 5,
+                  "endLine": 296,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027UnaryOperator\u003cEntry\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 173,
+                  "startColumn": 26,
+                  "endLine": 173,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 173,
+                  "startColumn": 40,
+                  "endLine": 173,
+                  "endColumn": 136
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interface \u0027UnaryOperator\u003cInteger\u003e\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 370,
+                  "startColumn": 5,
+                  "endLine": 370,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interfaces \u0027IntSupplier\u0027, \u0027DoubleConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 16,
+                  "endLine": 233,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 39,
+                  "endLine": 233,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 58,
+                  "endLine": 233,
+                  "endColumn": 74
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4276",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to use the more specialised Functional Interfaces \u0027IntSupplier\u0027, \u0027DoubleConsumer\u0027"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 16,
+                  "endLine": 249,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 39,
+                  "endLine": 249,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpecializedFunctionalInterfacesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 68,
+                  "endLine": 249,
+                  "endColumn": 84
+                }
+              },
+              "message": {
+                "text": "Replace this interface."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,14 +14,14 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
   void newThread() throws IOException {
 
     new Thread(() -> {
-//      ^^^^^^>
+
       try {
-        con.getResponseMessage(); // Noncompliant {{Use virtual threads for heavy blocking operations.}}
-//          ^^^^^^^^^^^^^^^^^^
-        con.getResponseCode(); // Noncompliant
-        con.disconnect(); // Compliant
-        con.getInputStream(); // Compliant
-        con.getRequestMethod(); // Compliant
+        con.getResponseMessage();
+
+        con.getResponseCode();
+        con.disconnect();
+        con.getInputStream();
+        con.getRequestMethod();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -29,7 +29,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
 
     Thread.ofPlatform().start(() -> {
       try {
-        con.getResponseMessage(); // Noncompliant
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -37,14 +37,14 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
 
     Thread.ofPlatform().unstarted(() -> {
       try {
-        con.getResponseMessage(); // Noncompliant
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
     });
 
     try {
-      con.getResponseMessage(); // Compliant - not in a thread
+      con.getResponseMessage();
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
@@ -53,7 +53,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
       @Override
       public void run() {
         try {
-          con.getResponseMessage(); // Noncompliant
+          con.getResponseMessage();
         } catch (IOException e) {
           throw new RuntimeException(e);
         }
@@ -64,7 +64,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
       @Override
       public void run() {
         try {
-          con.getResponseMessage(); // Noncompliant
+          con.getResponseMessage();
         } catch (IOException e) {
           throw new RuntimeException(e);
         }
@@ -76,7 +76,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
     ExecutorService executor = Executors.newFixedThreadPool(100);
     executor.execute(() -> {
       try {
-        con.getResponseMessage(); // Compliant FN - we don't support ExecutorService, as it is hard to determine if it uses virtual threads without data flow analysis
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -87,7 +87,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
     @Override
     public void run() {
       try {
-        con.getResponseMessage(); // Noncompliant
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -98,7 +98,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
     @Override
     public void run() {
       try {
-        con.getResponseMessage(); // Compliant - not a thread
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -108,7 +108,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
   void otherBlockingOperations() {
     new Thread(() -> {
       try {
-        Thread.sleep(1000); // Noncompliant
+        Thread.sleep(1000);
       } catch (InterruptedException e) {
         throw new RuntimeException(e);
       }
@@ -119,7 +119,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
 
     Thread.ofVirtual().start(() -> {
       try {
-        con.getResponseMessage(); // Compliant
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -127,7 +127,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
 
     Thread.startVirtualThread(() -> {
       try {
-        con.getResponseMessage(); // Compliant
+        con.getResponseMessage();
       } catch (IOException e) {
         throw new RuntimeException(e);
       }
@@ -136,7 +136,7 @@ public class BlockingOperationsInVirtualThreadsCheckSample {
     try (ExecutorService myExecutor = Executors.newVirtualThreadPerTaskExecutor()) {
       myExecutor.execute(() -> {
         try {
-          con.getResponseMessage(); // Compliant
+          con.getResponseMessage();
         } catch (IOException e) {
           throw new RuntimeException(e);
         }

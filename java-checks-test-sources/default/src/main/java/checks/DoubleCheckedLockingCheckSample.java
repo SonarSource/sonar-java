@@ -4,11 +4,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper classicCase() {
     if (helper == null)
-//      ^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (helper == null)
-//          ^^^^^^^^^^^^^^<
+
           helper = new Helper();
       }
     return helper;
@@ -16,11 +16,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper classicCaseNegated() {
     if (!(helper != null))
-//      ^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (helper == null)
-//          ^^^^^^^^^^^^^^<
+
           helper = new Helper();
       }
     return helper;
@@ -28,11 +28,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper classicCaseInnerNegated() {
     if (helper == null)
-//      ^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (!(helper != null))
-//          ^^^^^^^^^^^^^^^^^<
+
           helper = new Helper();
       }
     return helper;
@@ -40,11 +40,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper classicCaseRepeatedNegations() {
     if (((!!(helper == null))))
-//      ^^^^^^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (!(!(!(helper != null))))
-//          ^^^^^^^^^^^^^^^^^^^^^^^<
+
           helper = new Helper();
       }
     return helper;
@@ -52,7 +52,7 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper fieldIsNotActuallyInitializedHere() {
     if (helper == null)
-      synchronized (this) { // Compliant - field is not initialized in this method actually
+      synchronized (this) {
         if (helper == null) {
           System.out.println("haha!"); // Nelson
         }
@@ -62,11 +62,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper memberSelectCondition() {
     if (this.helper == null)
-//      ^^^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (helper == null)
-//          ^^^^^^^^^^^^^^<
+
           this.helper = new Helper();
       }
     return helper;
@@ -74,11 +74,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper memberSelectCondition2() {
     if (helper == null)
-//      ^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (this.helper == null)
-//          ^^^^^^^^^^^^^^^^^^^<
+
           this.helper = new Helper();
       }
     return helper;
@@ -86,11 +86,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper memberSelectCondition3() {
     if (this.helper == null)
-//      ^^^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (this.helper == null)
-//          ^^^^^^^^^^^^^^^^^^^<
+
           this.helper = new Helper();
       }
     return helper;
@@ -98,11 +98,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper invertedConditions() {
     if (null == this.helper)
-//      ^^^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (null == helper)
-//          ^^^^^^^^^^^^^^<
+
           this.helper = new Helper();
       }
     return helper;
@@ -110,11 +110,11 @@ class DoubleCheckedLockingCheckSample {
 
   public Helper intializationViaMemberSelect2() {
     if (helper == null)
-//      ^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (helper == null)
-//          ^^^^^^^^^^^^^^<
+
           this.helper = new Helper();
       }
     return helper;
@@ -125,11 +125,11 @@ class DoubleCheckedLockingCheckSample {
 
   public HelperInterface interfaceHelper() {
     if (helperInterface == null)
-//      ^^^^^^^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (helperInterface == null)
-//          ^^^^^^^^^^^^^^^^^^^^^^^<
+
           this.helperInterface = new Helper();
       }
     return helperInterface;
@@ -137,11 +137,11 @@ class DoubleCheckedLockingCheckSample {
 
   public AbstractHelper abstractHelper() {
     if (abstractHelper == null)
-//      ^^^^^^^^^^^^^^^^^^^^^^>
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+
+      synchronized (this) {
+
         if (abstractHelper == null)
-//          ^^^^^^^^^^^^^^^^^^^^^^<
+
           this.abstractHelper = new Helper();
       }
     return abstractHelper;
@@ -158,7 +158,7 @@ class DoubleCheckedLockingCheckSampleVolatile {
 
   public Helper classicCase() {
     if (helper == null)
-      synchronized (this) { // Compliant because field is volatile
+      synchronized (this) {
         if (helper == null)
           helper = new Helper();
       }
@@ -174,16 +174,16 @@ class DoubleCheckedLockingCheckSampleNestedIfs {
 
   public Helper unrelatedNestedIfs() {
     if (null == helper) {
-//      ^^^^^^^^^^^^^^>
+
       if (sunIsUp) {
         doSomething();
       }
-      synchronized (this) { // Noncompliant {{Remove this dangerous instance of double-checked locking.}}
-//    ^^^^^^^^^^^^
+      synchronized (this) {
+
         if (sunIsDown) {
           doSomethingElse();
           if (null == helper)
-//            ^^^^^^^^^^^^^^<
+
             helper = new Helper();
         }
       }
@@ -208,7 +208,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
 
   public void notTheSameTest() {
     if (sunIsUp) {
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (helper == null)
           helper = new Helper();
       }
@@ -218,7 +218,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
   public void notTheField() {
     Helper helper = null;
     if (helper == null) {
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (helper == null) {
           helper = new Helper();
         }
@@ -229,7 +229,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
   public void notTheField2() {
     Helper helper = null;
     if (null == null) {
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (helper == helper) {
           helper = new Helper();
         }
@@ -240,7 +240,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
 
   public void otherField() {
     if (helper == null) {
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (field == null) {
           field = 42;
         }
@@ -252,14 +252,14 @@ class DoubleCheckedLockingCheckSampleCompliant {
     if (helper == null) {
       synchronized (this) {
         if (helper == null) {
-          primitiveField = 42; // Compliant
+          primitiveField = 42;
         }
       }
     }
   }
 
   public Helper synchronizedWithTwoIfs() {
-    synchronized (this) { // Compliant
+    synchronized (this) {
       if (helper == null)
         if (helper == null)
           helper = new Helper();
@@ -269,7 +269,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
 
   public void notAVariable() {
     if (MyClass.class == null) {
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (MyClass.class == null) {
 
         }
@@ -279,7 +279,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
 
   public synchronized Helper synchronizedClassicCase() {
     if (helper == null)
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (helper == null)
           helper = new Helper();
       }
@@ -288,7 +288,7 @@ class DoubleCheckedLockingCheckSampleCompliant {
 
   public Helper negatedNullEqualityOuter() {
     if (!(helper == null))
-      synchronized (this) { // Compliant
+      synchronized (this) {
         if (helper == null)
           helper = new Helper();
       }

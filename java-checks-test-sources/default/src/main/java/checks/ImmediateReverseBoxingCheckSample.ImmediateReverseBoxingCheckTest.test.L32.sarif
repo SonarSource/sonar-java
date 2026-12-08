@@ -1,0 +1,2414 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 5,
+                  "endLine": 53,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 5,
+                        "endLine": 53,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 15,
+                        "endLine": 53,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 5,
+                  "endLine": 54,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 5,
+                        "endLine": 54,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 19,
+                        "endLine": 54,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"c\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 5,
+                  "endLine": 65,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 5,
+                        "endLine": 65,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 24,
+                        "endLine": 65,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"c\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 5,
+                  "endLine": 66,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 5,
+                        "endLine": 66,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 20,
+                        "endLine": 66,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"d\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 14,
+                  "endLine": 64,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 14,
+                        "endLine": 64,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 26,
+                        "endLine": 64,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"doublePrimitive\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 17,
+                  "endLine": 108,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 17,
+                        "endLine": 108,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 47,
+                        "endLine": 108,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"doublePrimitive\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 10,
+                  "endLine": 119,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 119,
+                        "startColumn": 10,
+                        "endLine": 119,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 119,
+                        "startColumn": 40,
+                        "endLine": 119,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"f\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 5,
+                  "endLine": 58,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 5,
+                        "endLine": 58,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 20,
+                        "endLine": 58,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"int1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5,
+                  "endLine": 13,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 5,
+                        "endLine": 13,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 25,
+                        "endLine": 13,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"int1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 24,
+                  "endLine": 15,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 24,
+                        "endLine": 15,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 40,
+                        "endLine": 15,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"int1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 5,
+                  "endLine": 85,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 5,
+                        "endLine": 85,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 21,
+                        "endLine": 85,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"int1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 5,
+                  "endLine": 9,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 5,
+                        "endLine": 9,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 21,
+                        "endLine": 9,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"int1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 5,
+                  "endLine": 90,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 5,
+                        "endLine": 90,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 25,
+                        "endLine": 90,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"int1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 16,
+                  "endLine": 97,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 97,
+                        "startColumn": 16,
+                        "endLine": 97,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 97,
+                        "startColumn": 36,
+                        "endLine": 97,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"l\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 5,
+                  "endLine": 59,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 5,
+                        "endLine": 59,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 15,
+                        "endLine": 59,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"l\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 5,
+                  "endLine": 60,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 60,
+                        "startColumn": 5,
+                        "endLine": 60,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 60,
+                        "startColumn": 19,
+                        "endLine": 60,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"s\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 5,
+                  "endLine": 61,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 5,
+                        "endLine": 61,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 16,
+                        "endLine": 61,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing of \"s\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 5,
+                  "endLine": 62,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 5,
+                        "endLine": 62,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 20,
+                        "endLine": 62,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Boolean\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 5,
+                  "endLine": 63,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 5,
+                        "endLine": 63,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 21,
+                        "endLine": 63,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 5,
+                  "endLine": 55,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 5,
+                        "endLine": 55,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 18,
+                        "endLine": 55,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Double\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 5,
+                        "endLine": 56,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 56,
+                        "startColumn": 22,
+                        "endLine": 56,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Double\"; The argument is already of the same type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 5,
+                  "endLine": 20,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 5,
+                        "endLine": 20,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 27,
+                        "endLine": 20,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Double\"; The argument is already of the same type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 5,
+                  "endLine": 78,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 78,
+                        "startColumn": 5,
+                        "endLine": 78,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 78,
+                        "startColumn": 27,
+                        "endLine": 78,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Float\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5,
+                  "endLine": 57,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 5,
+                        "endLine": 57,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 17,
+                        "endLine": 57,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 5,
+                  "endLine": 11,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 5,
+                        "endLine": 11,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 22,
+                        "endLine": 11,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 5,
+                        "endLine": 14,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 26,
+                        "endLine": 14,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 16,
+                  "endLine": 22,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 16,
+                        "endLine": 22,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 29,
+                        "endLine": 22,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 12,
+                  "endLine": 23,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 12,
+                        "endLine": 23,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 25,
+                        "endLine": 23,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"; The argument is already of the same type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 9,
+                  "endLine": 134,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 134,
+                        "startColumn": 5,
+                        "endLine": 134,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 134,
+                        "startColumn": 25,
+                        "endLine": 134,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"; The argument is already of the same type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 5,
+                  "endLine": 18,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 5,
+                        "endLine": 18,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 29,
+                        "endLine": 18,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"; The argument is already of the same type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 9,
+                  "endLine": 31,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 5,
+                        "endLine": 31,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 25,
+                        "endLine": 31,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing from \"Integer\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 17,
+                  "endLine": 36,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 36,
+                        "startColumn": 32,
+                        "endLine": 36,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"double1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 17,
+                  "endLine": 113,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 24,
+                        "endLine": 113,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"double1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 10,
+                  "endLine": 124,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 124,
+                        "startColumn": 17,
+                        "endLine": 124,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"double1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 20,
+                  "endLine": 72,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 72,
+                        "startColumn": 27,
+                        "endLine": 72,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 20,
+                  "endLine": 102,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 102,
+                        "startColumn": 28,
+                        "endLine": 102,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 17,
+                  "endLine": 130,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 130,
+                        "startColumn": 25,
+                        "endLine": 130,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 17,
+                  "endLine": 30,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 25,
+                        "endLine": 30,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 21,
+                  "endLine": 37,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 37,
+                        "startColumn": 29,
+                        "endLine": 37,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 28,
+                  "endLine": 40,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 36,
+                        "endLine": 40,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 24,
+                  "endLine": 43,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 43,
+                        "startColumn": 32,
+                        "endLine": 43,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the unboxing of \"integer1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 16,
+                  "endLine": 45,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the unboxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 45,
+                        "startColumn": 24,
+                        "endLine": 45,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

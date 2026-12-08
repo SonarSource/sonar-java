@@ -11,46 +11,46 @@ import org.springframework.beans.factory.annotation.Value;
 @NullMarked
 class RedundantNullabilityAnnotationsCheckSampleB {
 
-  @org.jspecify.annotations.NonNull // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
+  @org.jspecify.annotations.NonNull
   @Value("${my.property_jspecify}")
   private String myProperty_jspecify;
 
-  public void methodNonNullParam(@javax.annotation.Nonnull(when= When.ALWAYS) Object o) { // Noncompliant {{Remove redundant annotation @Nonnull(when=ALWAYS) as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParam(@javax.annotation.Nonnull(when= When.ALWAYS) Object o) {
     // ...
   }
 
-  @javax.annotation.Nonnull(when= When.ALWAYS) // Noncompliant {{Remove redundant annotation @Nonnull(when=ALWAYS) as inside scope annotation @NullMarked at class level.}}
+  @javax.annotation.Nonnull(when= When.ALWAYS)
   public Integer methodNonNullReturn(Object o) {
     return 0;
   }
 
-  public void methodOkay(Object o) { // Compliant
+  public void methodOkay(Object o) {
     // ...
   }
 
-  @Nullable // Compliant
-  public Boolean methodBooleanNullable(@Nullable Object o) { // Compliant
+  @Nullable
+  public Boolean methodBooleanNullable(@Nullable Object o) {
     return false;
   }
 
-  @org.jspecify.annotations.Nullable // Compliant
-  public Boolean methodBooleanJNullable(@org.jspecify.annotations.Nullable Object o) { // Compliant
+  @org.jspecify.annotations.Nullable
+  public Boolean methodBooleanJNullable(@org.jspecify.annotations.Nullable Object o) {
     return false;
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   static class InnerClass {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
   }
 
-  @NullUnmarked // Compliant
+  @NullUnmarked
   static class InnerClassUnmarked {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
@@ -61,23 +61,23 @@ class RedundantNullabilityAnnotationsCheckSampleB {
 @NullMarked
 class RedundantNullabilityAnnotationsCheckSampleC {
 
-  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o) { // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o) {
     // ...
   }
 
-  @javax.annotation.Nonnull // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  @javax.annotation.Nonnull
   public Integer methodNonNullReturn(Object o) {
     return 0;
   }
 
-  public void methodOkay(Object o) { // Compliant
+  public void methodOkay(Object o) {
     // ...
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   static class InnerClass {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
@@ -87,27 +87,27 @@ class RedundantNullabilityAnnotationsCheckSampleC {
 
 class RedundantNullabilityAnnotationsCheckSampleNoAnnotation {
 
-  public void methodNonNullParam(@NonNull Object o) { // Compliant
+  public void methodNonNullParam(@NonNull Object o) {
     // ...
   }
 
-  public void methodNonNullParamTyped(List<@NonNull Object> o) { // Compliant
+  public void methodNonNullParamTyped(List<@NonNull Object> o) {
     // ..
   }
 
-  @NonNull // Compliant
+  @NonNull
   public Integer methodNonNullReturn(Object o) {
     return 0;
   }
 
-  public void methodOkay(Object o) { // Compliant
+  public void methodOkay(Object o) {
     // ...
   }
 
-  @NullMarked // Compliant
+  @NullMarked
   static class InnerClass {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
@@ -121,36 +121,36 @@ class RedundantNullabilityAnnotationsCheckSample {
   @Nullable
   private String myProperty_jspecify_okay;
 
-  public void methodNonNullParamNullable(@Nullable Object o) { // Compliant
+  public void methodNonNullParamNullable(@Nullable Object o) {
     // ...
   }
 
-  public void methodNonNullParam(@NonNull Object o) { // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParam(@NonNull Object o) {
     // ...
   }
 
-  public void methodNonNullParamTyped(List<@NonNull Object> o) { // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParamTyped(List<@NonNull Object> o) {
     // ..
   }
 
-  @Nullable // Compliant
+  @Nullable
   public Integer methodNullableReturn(Object o) {
     return 0;
   }
 
-  @NonNull // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
+  @NonNull
   public Integer methodNonNullReturn(Object o) {
     return 0;
   }
 
-  public void methodOkay(Object o) { // Compliant
+  public void methodOkay(Object o) {
     // ...
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   static class InnerClass {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
@@ -161,23 +161,23 @@ class RedundantNullabilityAnnotationsCheckSample {
 @NullMarked
 class RedundantNullabilityAnnotationsCheckSampleMix {
 
-  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o) { // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o) {
     // ...
   }
 
-  @javax.annotation.Nonnull // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  @javax.annotation.Nonnull
   public Integer methodNonNullReturn(Object o) {
     return 0;
   }
 
-  public void methodOkay(Object o) { // Compliant
+  public void methodOkay(Object o) {
     // ...
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   static class InnerClass {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
@@ -188,27 +188,27 @@ class RedundantNullabilityAnnotationsCheckSampleMix {
 @NullMarked
 record RedundantNullabilityAnnotationsCheckSampleRecord(Integer id) {
 
-  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o) { // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o) {
     // ...
   }
 
-  public void methodNonNullParamTyped(List<@NonNull Object> o) { // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParamTyped(List<@NonNull Object> o) {
     // ..
   }
 
-  @javax.annotation.Nonnull // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  @javax.annotation.Nonnull
   public Integer methodNonNullReturn(Object o) {
     return 0;
   }
 
-  public void methodOkay(Object o) { // Compliant
+  public void methodOkay(Object o) {
     // ...
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   static class InnerClass {
 
-    public void methodOkay(Object o) { // Compliant
+    public void methodOkay(Object o) {
       // ...
     }
 
@@ -219,23 +219,23 @@ record RedundantNullabilityAnnotationsCheckSampleRecord(Integer id) {
 @NullMarked
 interface RedundantNullabilityAnnotationsCheckSampleInterface {
 
-  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o); // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParam(@jakarta.annotation.Nonnull Object o);
 
-  public void methodNonNullParamTyped(List<@NonNull Object> o); // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
+  public void methodNonNullParamTyped(List<@NonNull Object> o);
 
-  @javax.annotation.Nonnull // Noncompliant {{Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level.}}
+  @javax.annotation.Nonnull
   public Integer methodNonNullReturn(Object o);
 
   public void methodOkay(Object o);
 
-  @org.jspecify.annotations.NonNull // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @org.jspecify.annotations.NonNull
   static interface InnerClass {
 
     public void methodOkay(Object o);
 
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   static interface InnerRecord {
 
     public void methodOkay(Object o);
@@ -254,19 +254,19 @@ enum TEST_COVERAGE {
 class InnerClassTests {
   @NullUnmarked
   class InnerNullmarked {
-    @NullMarked // Compliant
+    @NullMarked
     class Inner {
-      @NonNull Object o; // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
-      @Nullable Object o2; // Compliant
+      @NonNull Object o;
+      @Nullable Object o2;
     }
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   class InnerNullUnmarked {
     @NullUnmarked
     class Inner {
-      @NonNull Object o; // Compliant
-      public void methodNonNullParamTyped(List<@Nullable Object> o) { // Compliant
+      @NonNull Object o;
+      public void methodNonNullParamTyped(List<@Nullable Object> o) {
         // ..
       }
     }
@@ -274,16 +274,16 @@ class InnerClassTests {
 
   @NullUnmarked
   class InnerRedundantNullMarked {
-    @NullMarked // Compliant
+    @NullMarked
     class Inner {
-      @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+      @NullMarked
       class InnerInner {}
     }
   }
 
-  @NullMarked // Noncompliant {{Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level.}}
+  @NullMarked
   class InnerRedundantNullUnmarked {
-    @NullUnmarked // Compliant
+    @NullUnmarked
     class Inner {
       @NullUnmarked // FN
       class InnerInner {}
@@ -295,10 +295,10 @@ class InnerClassTests {
 class InnerClassTestsTwo {
   @NullUnmarked // FN
   class InnerNullmarked {
-    @NullMarked // Compliant
+    @NullMarked
     class Inner {
-      @NonNull Object o; // Noncompliant {{Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level.}}
-      @Nullable Object o2; // Compliant
+      @NonNull Object o;
+      @Nullable Object o2;
     }
   }
 }

@@ -9,27 +9,27 @@ import B;
 import java.util.List1;
 ;
 class A {
-  foo.bar.A field; // Noncompliant
+  foo.bar.A field;
   ;
   void notWildcardImport() {
-    var r = new java.util.ArrayList<String>(); // Noncompliant
-    com.google.common.collect.ImmutableList list; // Noncompliant
-    com.google.common.collect.ImmutableList.Builder<Object> builder = // Noncompliant
-      com.google.common.collect.ImmutableList.builder(); // Noncompliant {{Replace this fully qualified name with "ImmutableList"}}
-    System.out.println(com.google.common.collect.ImmutableList.class); // Noncompliant
+    var r = new java.util.ArrayList<String>();
+    com.google.common.collect.ImmutableList list;
+    com.google.common.collect.ImmutableList.Builder<Object> builder =
+      com.google.common.collect.ImmutableList.builder();
+    System.out.println(com.google.common.collect.ImmutableList.class);
 
     ImmutableList.builder();
     ImmutableList anotherList;
   }
 
   void wildcardImport() {
-    java.util.List<String> myList = // Noncompliant {{Replace this fully qualified name with "List"}}
-      new java.util.ArrayList<String>(); // Noncompliant
+    java.util.List<String> myList =
+      new java.util.ArrayList<String>();
 
-    com.google.common.collect.ImmutableMap map; // Noncompliant
+    com.google.common.collect.ImmutableMap map;
 
     java.awt.image.ImageProducer x; // OK
-    java.nio.charset.Charset.defaultCharset().name(); // Noncompliant
+    java.nio.charset.Charset.defaultCharset().name();
   }
 }
 ;

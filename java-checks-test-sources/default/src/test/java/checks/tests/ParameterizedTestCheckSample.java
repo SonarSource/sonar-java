@@ -14,18 +14,18 @@ import static org.junit.Assert.assertNotNull;
 public class ParameterizedTestCheckSample {
   String setup = "a";
   @Test
-  void testSum11() { // Noncompliant {{Replace these 3 tests with a single Parameterized one.}}
-//     ^^^^^^^^^
+  void testSum11() {
+
     setup(setup);
     setup(setup);
     setup(setup);
     assertEquals(Integer.sum(1, 1), 2);
-//                           ^< ^<  ^<
+
   }
 
   @Test
   void testSum12() {  // Similar test
-//     ^^^^^^^^^<
+
     setup(setup);
     setup(setup);
     setup(setup);
@@ -34,7 +34,7 @@ public class ParameterizedTestCheckSample {
 
   @Test
   void testSum22() {  // Similar test
-//     ^^^^^^^^^<
+
     setup(setup);
     setup(setup);
     setup(setup);
@@ -61,46 +61,46 @@ public class ParameterizedTestCheckSample {
   // Only consider ints,shorts,bytes,longs,floats,doubles,chars,strings,boolean. Types does not need to be the same
   // ints
   @Test
-  void testInt1() { // Noncompliant {{Replace these 3 tests with a single Parameterized one.}}
-//     ^^^^^^^^
+  void testInt1() {
+
     setup();
     setup();
     assertEquals(getObject(1), 1);
-//                         ^<  ^<
+
   }
   @Test
   void testInt2() {
-//     ^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject(2), 2);
   }
   @Test
   void testInt3() {
-//     ^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject(3), 3);
   }
   // shorts
   @Test
-  void testShort1() { // Noncompliant
-//     ^^^^^^^^^^
+  void testShort1() {
+
     setup();
     setup();
     assertEquals(getObject((short) 1), 1);
-//                                 ^<  ^<
+
   }
   @Test
   void testShort2() {
-//     ^^^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject((short) 2), 2);
   }
   @Test
   void testShort3() {
-//     ^^^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject((short) 3), 3);
@@ -135,23 +135,23 @@ public class ParameterizedTestCheckSample {
   }
   // strings
   @Test
-  void testString1() { // Noncompliant
-//     ^^^^^^^^^^^
+  void testString1() {
+
     setup();
     setup();
     assertEquals(getObject("1"), "1");
-//                         ^^^<  ^^^<
+
   }
   @Test
   void testString2() {
-//     ^^^^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject("2"), "2");
   }
   @Test
   void testString3() {
-//     ^^^^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject("3"), "3");
@@ -166,30 +166,30 @@ public class ParameterizedTestCheckSample {
   // null
   @Test
   void testNull() { // null and string are compatible, the method can be parameterized together with testString1
-//     ^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject(null), null);
   }
   // booleans
   @Test
-  void testBoolean1() { // Noncompliant
-//     ^^^^^^^^^^^^
+  void testBoolean1() {
+
     setup();
     setup();
     assertEquals(getObject(true), true);
-//                         ^^^^<  ^^^^<
+
   }
   @Test
   void testBoolean2() {
-//     ^^^^^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject(true), false);
   }
   @Test
   void testBoolean3() {
-//     ^^^^^^^^^^^^<
+
     setup();
     setup();
     assertEquals(getObject(false), false);
@@ -202,7 +202,7 @@ public class ParameterizedTestCheckSample {
   }
 
   @Test
-  void testComplex1() { // Noncompliant
+  void testComplex1() {
     setup("Always the same, no need to parameterize");
     Object o = getObject(1);
     assertNotNull(o);
@@ -266,7 +266,7 @@ public class ParameterizedTestCheckSample {
   }
 
   @Test
-  void testMax1() {  // Compliant, 2 similar methods are not reported.
+  void testMax1() {
     assertEquals(Integer.max(1, 2), 2);
   }
 
@@ -277,7 +277,7 @@ public class ParameterizedTestCheckSample {
 
   // Creating a parameterized test for following method will results in too many parameters, not increasing the clarity of the test
   @Test
-  void testTooManyParam1() {  // Compliant
+  void testTooManyParam1() {
     String o = getObject(1).toString();
     assertEquals(o, "1");
     assertNotEquals(o, "b");
@@ -292,7 +292,7 @@ public class ParameterizedTestCheckSample {
     assertNotEquals(o, "cc");
   }
 
-  // Compliant, testTooManyParam 3,4 and 5 could be candidate for a parametrized tests, but it does not make much sense to
+
   // refactor only a subset of similar methods (1,2,3,4,5), so we don't report an issue.
   @Test
   void testTooManyParam3() {
@@ -319,7 +319,7 @@ public class ParameterizedTestCheckSample {
   }
 
   @Test
-  void noStatementDuplicated3Param3Statement1() { // Compliant, more parameters than statements
+  void noStatementDuplicated3Param3Statement1() {
     setup(setup.toString());
     setup(setup.toString());
     assertEquals(Integer.sum(1, 1), 2);
@@ -340,7 +340,7 @@ public class ParameterizedTestCheckSample {
   }
 
   @Test
-  void noStatementDuplicated3Param2Statement1() { // Compliant, more parameters than statements
+  void noStatementDuplicated3Param2Statement1() {
     setup(setup.toString());
     assertEquals(Integer.sum(1, 1), 2);
   }
@@ -373,7 +373,7 @@ public class ParameterizedTestCheckSample {
 
 abstract class ParameterizedTestCheckSampleOneCandidate {
   @Test
-  void testSum11() {  // Compliant, only two methods are candidates, others are not.
+  void testSum11() {
     assertEquals(Integer.sum(1, 1), 2);
   }
 
@@ -408,7 +408,7 @@ abstract class ParameterizedTestCheckSampleOneCandidate {
 
 class ParameterizedTestCheckSampleNotSameLiteralTypes {
   @Test
-  void test1() { // Compliant "compute(1)" and "compute(2.0f)" is not related to the same method
+  void test1() {
     setup();
     int a = compute(1);
     assertEquals(a, 0);

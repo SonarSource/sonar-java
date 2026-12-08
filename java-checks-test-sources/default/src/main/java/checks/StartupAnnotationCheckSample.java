@@ -9,52 +9,52 @@ import jakarta.inject.Inject;
 public class StartupAnnotationCheckSample {
 
   @Startup
-// ^^^^^^^ >
-  static void staticMethod() { // Noncompliant {{"@Startup" annotation should not be applied to static methods}}
-//            ^^^^^^^^^^^^
+
+  static void staticMethod() {
+
   }
 
   @Startup
-// ^^^^^^^ >
-  void withParameters(String config) { // Noncompliant {{"@Startup" annotation should only be applied to no-arg methods}}
-//     ^^^^^^^^^^^^^^
+
+  void withParameters(String config) {
+
   }
 
   @Startup
-// ^^^^^^^ >
+
   @Produces
-  String producer() { // Noncompliant {{"@Startup" annotation should not be applied to producer methods}}
-//       ^^^^^^^^
+  String producer() {
+
     return "config";
   }
 
   @Startup
-// ^^^^^^^ >
-  static void staticWithParams(String arg) { // Noncompliant {{"@Startup" annotation should not be applied to static methods}}
-//            ^^^^^^^^^^^^^^^^
+
+  static void staticWithParams(String arg) {
+
   }
 
   @Startup
-// ^^^^^^^ >
+
   @Produces
-  static String staticProducer() { // Noncompliant {{"@Startup" annotation should not be applied to static methods}}
-//              ^^^^^^^^^^^^^^
+  static String staticProducer() {
+
     return "value";
   }
 
   @Startup
-// ^^^^^^^ >
+
   @Produces
-  Integer producerWithParams(String input) { // Noncompliant {{"@Startup" annotation should not be applied to producer methods}}
-//        ^^^^^^^^^^^^^^^^^^
+  Integer producerWithParams(String input) {
+
     return 42;
   }
 
   @Startup
-// ^^^^^^^ >
+
   @Produces
-  static Double allViolations(String arg1, int arg2) { // Noncompliant {{"@Startup" annotation should not be applied to static methods}}
-//              ^^^^^^^^^^^^^
+  static Double allViolations(String arg1, int arg2) {
+
     return 3.14;
   }
 

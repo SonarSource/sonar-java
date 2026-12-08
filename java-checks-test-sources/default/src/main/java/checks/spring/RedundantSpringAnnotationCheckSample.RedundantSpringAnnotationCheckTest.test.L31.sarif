@@ -1,0 +1,975 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ComponentScan\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 1,
+                  "endLine": 72,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 1,
+                  "endLine": 73,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ComponentScan\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 1,
+                  "endLine": 86,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 1,
+                  "endLine": 87,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Component\" annotation, already implied by \"@Configuration\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 1,
+                  "endLine": 43,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 1,
+                  "endLine": 44,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Component\" annotation, already implied by \"@Controller\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 1,
+                  "endLine": 38,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 39,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Component\" annotation, already implied by \"@Repository\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 1,
+                  "endLine": 33,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 1,
+                  "endLine": 34,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Component\" annotation, already implied by \"@Service\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 1,
+                  "endLine": 28,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 1,
+                  "endLine": 29,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Component\" annotation, already implied by \"@Service\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 289,
+                  "startColumn": 1,
+                  "endLine": 289,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 290,
+                  "startColumn": 1,
+                  "endLine": 290,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Configuration\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 1,
+                  "endLine": 62,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 1,
+                  "endLine": 63,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Configuration\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 1,
+                  "endLine": 84,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 1,
+                  "endLine": 87,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Controller\" annotation, already implied by \"@RestController\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 1,
+                  "endLine": 50,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 1,
+                  "endLine": 51,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@EnableAutoConfiguration\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 1,
+                  "endLine": 67,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 1,
+                  "endLine": 68,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@EnableAutoConfiguration\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 1,
+                  "endLine": 85,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 1,
+                  "endLine": 87,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@DataJpaTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 1,
+                  "endLine": 106,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 1,
+                  "endLine": 107,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@DataJpaTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 1,
+                  "endLine": 121,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 1,
+                  "endLine": 123,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@SpringBootTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 247,
+                  "startColumn": 1,
+                  "endLine": 247,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 1,
+                  "endLine": 249,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@SpringBootTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 1,
+                  "endLine": 263,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 264,
+                  "startColumn": 1,
+                  "endLine": 264,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@SpringBootTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 1,
+                  "endLine": 93,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 1,
+                  "endLine": 94,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@WebFluxTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 1,
+                  "endLine": 111,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 1,
+                  "endLine": 112,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@WebMvcTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 1,
+                  "endLine": 101,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 1,
+                  "endLine": 102,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ExtendWith\" annotation, already implied by \"@WebMvcTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 268,
+                  "startColumn": 1,
+                  "endLine": 268,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 269,
+                  "startColumn": 1,
+                  "endLine": 269,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@ResponseBody\" annotation, already implied by \"@RestController\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 1,
+                  "endLine": 55,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 1,
+                  "endLine": 56,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@SpringBootConfiguration\" annotation, already implied by \"@SpringBootApplication\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 1,
+                  "endLine": 77,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 1,
+                  "endLine": 78,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Transactional\" annotation, already implied by \"@DataJpaTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 1,
+                  "endLine": 116,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 117,
+                  "startColumn": 1,
+                  "endLine": 117,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9341",
+          "level": "warning",
+          "message": {
+            "text": "Remove this \"@Transactional\" annotation, already implied by \"@DataJpaTest\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 122,
+                  "startColumn": 1,
+                  "endLine": 122,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantSpringAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 1,
+                  "endLine": 123,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Already implied by this annotation."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

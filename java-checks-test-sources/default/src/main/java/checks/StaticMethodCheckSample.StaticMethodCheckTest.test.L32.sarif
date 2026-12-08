@@ -1,0 +1,1436 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"attributeOnArgument\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 18,
+                  "endLine": 98,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 11,
+                        "endLine": 98,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"callMethodOfStaticClass\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 16,
+                  "endLine": 153,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 153,
+                        "startColumn": 11,
+                        "endLine": 153,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"createNested\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 28,
+                  "endLine": 132,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 132,
+                        "startColumn": 11,
+                        "endLine": 132,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"doesNotRequireTypeVar\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 384,
+                  "startColumn": 26,
+                  "endLine": 384,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 384,
+                        "startColumn": 13,
+                        "endLine": 384,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getAWord\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 20,
+                  "endLine": 116,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 13,
+                        "endLine": 116,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getMagicNumber2\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 301,
+                  "startColumn": 7,
+                  "endLine": 301,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 301,
+                        "startColumn": 3,
+                        "endLine": 301,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getMagicNumber3\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 308,
+                  "startColumn": 20,
+                  "endLine": 308,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 308,
+                        "startColumn": 3,
+                        "endLine": 308,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getMagicNumber\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 294,
+                  "startColumn": 14,
+                  "endLine": 294,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 294,
+                        "startColumn": 10,
+                        "endLine": 294,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getMagicWord2\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 341,
+                  "startColumn": 18,
+                  "endLine": 341,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 341,
+                        "startColumn": 11,
+                        "endLine": 341,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getMagicWord\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 18,
+                  "endLine": 33,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 11,
+                        "endLine": 33,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"getMagicWord\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 333,
+                  "startColumn": 18,
+                  "endLine": 333,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 333,
+                        "startColumn": 11,
+                        "endLine": 333,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"magicWordSynchronized2\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 363,
+                  "startColumn": 31,
+                  "endLine": 363,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 363,
+                        "startColumn": 3,
+                        "endLine": 363,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"magicWordSynchronized3\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 370,
+                  "startColumn": 41,
+                  "endLine": 370,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 370,
+                        "startColumn": 21,
+                        "endLine": 370,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"magicWordSynchronized\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 355,
+                  "startColumn": 31,
+                  "endLine": 355,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 355,
+                        "startColumn": 11,
+                        "endLine": 355,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"magicWord\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 348,
+                  "startColumn": 23,
+                  "endLine": 348,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 348,
+                        "startColumn": 10,
+                        "endLine": 348,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"magicWord\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 23,
+                  "endLine": 41,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 41,
+                        "startColumn": 10,
+                        "endLine": 41,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"main\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 441,
+                  "startColumn": 8,
+                  "endLine": 441,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 441,
+                        "startColumn": 3,
+                        "endLine": 441,
+                        "endColumn": 3
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"methodOnlyOnArgument\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 18,
+                  "endLine": 94,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 94,
+                        "startColumn": 11,
+                        "endLine": 94,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"newMap\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 15,
+                  "endLine": 136,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 136,
+                        "startColumn": 11,
+                        "endLine": 136,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"noneUsed\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 414,
+                  "startColumn": 26,
+                  "endLine": 414,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 414,
+                        "startColumn": 13,
+                        "endLine": 414,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"plop\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 18,
+                  "endLine": 193,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 193,
+                        "startColumn": 13,
+                        "endLine": 193,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"recursiveMethod\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 21,
+                  "endLine": 12,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 11,
+                        "endLine": 12,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"recursive\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 175,
+                  "startColumn": 16,
+                  "endLine": 175,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 175,
+                        "startColumn": 11,
+                        "endLine": 175,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"requiresAnotherTypeVarShadowed\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 396,
+                  "startColumn": 25,
+                  "endLine": 396,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 396,
+                        "startColumn": 13,
+                        "endLine": 396,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"requiresAnotherTypeVar\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 392,
+                  "startColumn": 25,
+                  "endLine": 392,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 392,
+                        "startColumn": 13,
+                        "endLine": 392,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"setMagicWord\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 16,
+                  "endLine": 53,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 11,
+                        "endLine": 53,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"sizeOfMap\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 19,
+                  "endLine": 149,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 149,
+                        "startColumn": 11,
+                        "endLine": 149,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"useOnlyArguments\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 15,
+                  "endLine": 90,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 11,
+                        "endLine": 90,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2325",
+          "level": "warning",
+          "message": {
+            "text": "Make \"writeAnyClass\" a \"static\" method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMethodCheckSample.java"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 16,
+                  "endLine": 142,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Make static"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMethodCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 142,
+                        "startColumn": 11,
+                        "endLine": 142,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "static "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

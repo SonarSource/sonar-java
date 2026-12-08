@@ -9,7 +9,7 @@ import java.util.HashMap;
 import javax.annotation.Nullable;
 
 class GenericClass1<R extends Record> {
-  private final int recursiveMethod(int x) { // Noncompliant {{Make "recursiveMethod" a "static" method.}}
+  private final int recursiveMethod(int x) {
     if (x <= 0) {
       return 0;
     } else {
@@ -30,16 +30,16 @@ class Utilities {
     otherWord = "";
   }
 
-  private String getMagicWord() { // Noncompliant {{Make "getMagicWord" a "static" method.}}
-//               ^^^^^^^^^^^^
+  private String getMagicWord() {
+
     return magicWord;
   }
   private static String getMagicWordOK() {
     return magicWord;
   }
 
-  public final String magicWord() { // Noncompliant {{Make "magicWord" a "static" method.}}
-//                    ^^^^^^^^^
+  public final String magicWord() {
+
     return magicWord;
   }
 
@@ -50,7 +50,7 @@ class Utilities {
   public final String getOtherWordFinal() {
     return this.otherWord;
   }
-  private void setMagicWord(String value) { // Noncompliant {{Make "setMagicWord" a "static" method.}}
+  private void setMagicWord(String value) {
     magicWord = value;
   }
   private static void setMagicWordOK(String value) {
@@ -87,15 +87,15 @@ class Utilities {
     otherWord = value;
   }
 
-  private int useOnlyArguments(int a, int b) { // Noncompliant
+  private int useOnlyArguments(int a, int b) {
     return a + b;
   }
 
-  private String methodOnlyOnArgument(Object obj) { // Noncompliant
+  private String methodOnlyOnArgument(Object obj) {
     return (obj == null ? null : obj.toString());
   }
 
-  private String attributeOnArgument(Utilities obj) { // Noncompliant
+  private String attributeOnArgument(Utilities obj) {
     return obj.otherWord;
   }
 
@@ -113,7 +113,7 @@ class Utilities {
   }
 
   static class Nested {
-    private String getAWord() { // Noncompliant {{Make "getAWord" a "static" method.}}
+    private String getAWord() {
       return "a";
     }
   }
@@ -121,36 +121,36 @@ class Utilities {
   public void publicMethod() {
   }
 
-  public int localAccessViasClass() {  // Compliant
+  public int localAccessViasClass() {
     return Integer.valueOf(otherWord);
   }
 
-  private Utilities.Inner createInner() { // Compliant because there is a reference to an inner, non-static class
+  private Utilities.Inner createInner() {
     return new Utilities.Inner("", "");
   }
 
-  private Utilities.Nested createNested() { // Noncompliant
+  private Utilities.Nested createNested() {
     return new Utilities.Nested();
   }
 
-  private Map newMap() { // Noncompliant
+  private Map newMap() {
     return new HashMap();
   }
 
   private static final int BOOLEAN_TYPE = 1;
 
-  private void writeAnyClass(final Class<?> clazz) { // Noncompliant
+  private void writeAnyClass(final Class<?> clazz) {
     int primitiveType = 0;
     if (Boolean.TYPE.equals(clazz)) {
       primitiveType = BOOLEAN_TYPE;
     }
   }
 
-  private <T> int sizeOfMap(Map<T, ?> map) { // Noncompliant
+  private <T> int sizeOfMap(Map<T, ?> map) {
     return map.size();
   }
 
-  private void callMethodOfStaticClass() { // Noncompliant
+  private void callMethodOfStaticClass() {
     new checks.Inner.FooBar().myHash();
   }
 }
@@ -158,7 +158,7 @@ class Utilities {
 class UtilitiesExtension extends Utilities {
   public UtilitiesExtension() {
   }
-  private void method() { // Compliant
+  private void method() {
     publicMethod();
   }
 }
@@ -170,13 +170,13 @@ class SerializableExclusions implements Serializable {
 
   private void readObjectNoData() throws ObjectStreamException {}
 
-  private void other() {} // Compliant, empty method
+  private void other() {}
 
-  private void recursive() { // Noncompliant
+  private void recursive() {
     recursive();
   }
 
-  private void delegateOther() {  // Compliant since other() is not static (although it should...)
+  private void delegateOther() {
     other();
   }
 
@@ -190,7 +190,7 @@ class Inner {
     enum MyEnum{
       FOO;
     }
-    private void plop() { // Noncompliant
+    private void plop() {
       Object o = MyEnum.FOO;
     }
     int myHash() {
@@ -203,7 +203,7 @@ class Inner {
 
     public void instanceMethod() {}
 
-    private void foo() { // Compliant: foo cannot be static because it references a non-static method
+    private void foo() {
       new Plopp(){
         void plop1(){
           instanceMethod();
@@ -211,7 +211,7 @@ class Inner {
       };
     }
 
-    private void init() { // Compliant: foo cannot be static because it references a non-static field
+    private void init() {
       new Plopp(){
         void plop1(){
           instanceVariable = 0;
@@ -236,7 +236,7 @@ class EnclosingInstance extends SuperClass {
 
   private int foo;
 
-  private void foo1() { // Compliant: use of 'EnclosingInstance.this'
+  private void foo1() {
     new I() {
       @Override
       public boolean gul() {
@@ -245,7 +245,7 @@ class EnclosingInstance extends SuperClass {
     };
   }
 
-  private void foo2() { // Compliant: use of 'EnclosingInstance.super'
+  private void foo2() {
     new I() {
       @Override
       public boolean gul() {
@@ -254,7 +254,7 @@ class EnclosingInstance extends SuperClass {
     };
   }
 
-  private void foo3() { // Compliant: use of 'EnclosingInstance.this' with fully qualified name
+  private void foo3() {
     new I() {
       @Override
       public boolean gul() {
@@ -263,7 +263,7 @@ class EnclosingInstance extends SuperClass {
     };
   }
 
-  private void foo4() { // Compliant: use of 'EnclosingInstance.super' with fully qualified name
+  private void foo4() {
     new I() {
       @Override
       public boolean gul() {
@@ -291,24 +291,24 @@ final class ChildClass extends ParentClass {
 final class FinalClass {
   static int magicNumber = 42;
 
-  public int getMagicNumber() { // Noncompliant {{Make "getMagicNumber" a "static" method.}} [[quickfixes=qf_public_in_final]]
-//           ^^^^^^^^^^^^^^
+  public int getMagicNumber() {
+
     // fix@qf_public_in_final {{Make static}}
-    // edit@qf_public_in_final [[sc=10;ec=10]]{{static }}
+
     return magicNumber;
   }
 
-  int getMagicNumber2() { // Noncompliant [[quickfixes=qf_public_in_final2]]
-//    ^^^^^^^^^^^^^^^
+  int getMagicNumber2() {
+
     // fix@qf_public_in_final2 {{Make static}}
-    // edit@qf_public_in_final2 [[sc=3;ec=3]]{{static }}
+
     return magicNumber;
   }
 
-  synchronized int getMagicNumber3() { // Noncompliant [[quickfixes=qf_public_in_final3]]
-//                 ^^^^^^^^^^^^^^^
+  synchronized int getMagicNumber3() {
+
     // fix@qf_public_in_final3 {{Make static}}
-    // edit@qf_public_in_final3 [[sc=3;ec=3]]{{static }}
+
     return magicNumber;
   }
 
@@ -330,98 +330,98 @@ enum SomeEnum {
 class StaticMethodCheckSampleQuickFix {
   private static String magicWord = "magic";
 
-  private String getMagicWord() { // Noncompliant [[quickfixes=qf_private]]
-//               ^^^^^^^^^^^^
+  private String getMagicWord() {
+
     // fix@qf_private {{Make static}}
-    // edit@qf_private [[sc=11;ec=11]]{{static }}
+
     return magicWord;
   }
 
   @Nullable
-  private String getMagicWord2() { // Noncompliant [[quickfixes=qf_private2]]
-//               ^^^^^^^^^^^^^
+  private String getMagicWord2() {
+
     // fix@qf_private2 {{Make static}}
-    // edit@qf_private2 [[sc=11;ec=11]]{{static }}
+
     return magicWord;
   }
 
-  public final String magicWord() { // Noncompliant [[quickfixes=qf_public_final]]
-//                    ^^^^^^^^^
+  public final String magicWord() {
+
     // fix@qf_public_final {{Make static}}
-    // edit@qf_public_final [[sc=10;ec=10]]{{static }}
+
     return magicWord;
   }
 
-  private synchronized String magicWordSynchronized() { // Noncompliant [[quickfixes=qf_private_synchronized]]
-//                            ^^^^^^^^^^^^^^^^^^^^^
+  private synchronized String magicWordSynchronized() {
+
     // fix@qf_private_synchronized {{Make static}}
-    // edit@qf_private_synchronized [[sc=11;ec=11]]{{static }}
+
     return magicWord;
   }
 
   // Order is not following the convention: add it before the first modifier that should come after static
-  synchronized private String magicWordSynchronized2() { // Noncompliant [[quickfixes=qf_private_synchronized2]]
-//                            ^^^^^^^^^^^^^^^^^^^^^^
+  synchronized private String magicWordSynchronized2() {
+
     // fix@qf_private_synchronized2 {{Make static}}
-    // edit@qf_private_synchronized2 [[sc=3;ec=3]]{{static }}
+
     return magicWord;
   }
 
-  private @Nullable synchronized String magicWordSynchronized3() { // Noncompliant [[quickfixes=qf_private_synchronized3]]
-//                                      ^^^^^^^^^^^^^^^^^^^^^^
+  private @Nullable synchronized String magicWordSynchronized3() {
+
     // fix@qf_private_synchronized3 {{Make static}}
-    // edit@qf_private_synchronized3 [[sc=21;ec=21]]{{static }}
+
     return magicWord;
   }
 }
 
 class ReturnTypeCheck {
   static class SingleTypeVar<T> {
-    private List<T> requiresTypeVar() { // Compliant
+    private List<T> requiresTypeVar() {
       return List.of();
     }
 
-    private List<String> doesNotRequireTypeVar() { // Noncompliant
+    private List<String> doesNotRequireTypeVar() {
       return List.of();
     }
 
-    private static List<String> staticDoesNotRequireTypeVar() { // Compliant
+    private static List<String> staticDoesNotRequireTypeVar() {
       return List.of();
     }
 
-    private <U> List<U> requiresAnotherTypeVar() { // Noncompliant
+    private <U> List<U> requiresAnotherTypeVar() {
       return List.of();
     }
 
-    private <T> List<T> requiresAnotherTypeVarShadowed() { // Noncompliant
+    private <T> List<T> requiresAnotherTypeVarShadowed() {
       return List.of();
     }
   }
 
   static class TwoTypeVar<T1, T2> {
-    private List<T1> oneUsed1() { // Compliant
+    private List<T1> oneUsed1() {
       return List.of();
     }
 
-    private <U> Map<T1, U> oneUsed2() { // Compliant
+    private <U> Map<T1, U> oneUsed2() {
       return Map.of();
     }
 
-    private static <T1, U> Map<T1, U> bothShadowed() { // Compliant
+    private static <T1, U> Map<T1, U> bothShadowed() {
       return Map.of();
     }
 
-    private List<String> noneUsed() {  // Noncompliant
+    private List<String> noneUsed() {
       return List.of();
     }
 
-    private static List<String> staticNoneUsed() {  // Compliant
+    private static List<String> staticNoneUsed() {
       return List.of();
     }
   }
 
   static class Nested<T> {
-    private List<List<T>> requiresNestedTypeVar() { // Compliant
+    private List<List<T>> requiresNestedTypeVar() {
       return List.of();
     }
   }
@@ -430,15 +430,15 @@ class ReturnTypeCheck {
 // Note `final` on the class indicating that main methods will not be overridden.
 // Without it, the check would apply only to private methods.
 final public class StaticMethodCheckSample {
-  void main() { // Compliant
+  void main() {
     System.out.println("StaticMethodCheckSample no arg main");
   }
 
-  void main(String[] args) { // Compliant
+  void main(String[] args) {
     System.out.println("StaticMethodCheckSample main with args");
   }
 
-  void main(int i) { // Noncompliant
+  void main(int i) {
     System.out.println("i = " + i);
   }
 }

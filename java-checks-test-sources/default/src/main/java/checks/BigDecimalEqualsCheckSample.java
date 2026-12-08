@@ -10,23 +10,23 @@ class BigDecimalEqualsCheckSample {
   void method(BigDecimal a, BigDecimal b, Object o, String s, int runtimeScaleA, int runtimeScaleB) {
     boolean res;
 
-    res = a.equals(b); // Noncompliant [["BigDecimal.equals()" compares scale as well as value; use "compareTo() == 0" for numerical comparison.]]
-//          ^^^^^^
-    res = !a.equals(b); // Noncompliant
-//           ^^^^^^
-    res = a.equals(o); // Noncompliant
+    res = a.equals(b);
 
-    res = Objects.equals(a, b); // Noncompliant
-//                ^^^^^^
-    res = Objects.equals(a, o); // Noncompliant
-    res = Objects.equals(o, a); // Noncompliant
-    res = a.setScale(2).equals(b); // Noncompliant
-    res = a.equals(b.setScale(2)); // Noncompliant
-    res = a.setScale(2).equals(b.setScale(3)); // Noncompliant
-    res = a.setScale(runtimeScaleA).equals(b.setScale(runtimeScaleB)); // Noncompliant
-    res = Objects.equals(a.setScale(2), b); // Noncompliant
+    res = !a.equals(b);
 
-    // Compliant
+    res = a.equals(o);
+
+    res = Objects.equals(a, b);
+
+    res = Objects.equals(a, o);
+    res = Objects.equals(o, a);
+    res = a.setScale(2).equals(b);
+    res = a.equals(b.setScale(2));
+    res = a.setScale(2).equals(b.setScale(3));
+    res = a.setScale(runtimeScaleA).equals(b.setScale(runtimeScaleB));
+    res = Objects.equals(a.setScale(2), b);
+
+
     res = a.compareTo(b) == 0;
     res = a.compareTo(b) != 0;
     res = o.equals(a);
@@ -52,7 +52,7 @@ class BigDecimalEqualsCheckSample {
     public boolean equals(Object obj) {
       if (this == obj) return true;
       if (!(obj instanceof Account other)) return false;
-      return balance != null && balance.equals(other.balance); // Compliant: inside equals method override
+      return balance != null && balance.equals(other.balance);
     }
 
     @Override
@@ -68,7 +68,7 @@ class BigDecimalEqualsCheckSample {
     public boolean equals(Object obj) {
       if (this == obj) return true;
       if (!(obj instanceof AccountWithStaticEquals other)) return false;
-      return Objects.equals(balance, other.balance); // Compliant: inside equals method override
+      return Objects.equals(balance, other.balance);
     }
 
     @Override
@@ -83,7 +83,7 @@ class BigDecimalEqualsCheckSample {
     }
 
     void testCustom(MyBigDecimal other) {
-      boolean r = this.equals(other); // Noncompliant
+      boolean r = this.equals(other);
       r = this.setScale(2).equals(other.setScale(2));
     }
   }

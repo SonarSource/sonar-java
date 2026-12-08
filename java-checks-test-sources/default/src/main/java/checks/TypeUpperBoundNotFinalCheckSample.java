@@ -9,72 +9,72 @@ import java.util.Set;
 import javax.annotation.Nullable;
 
 public class TypeUpperBoundNotFinalCheckSample {
-  public static class NonExtendableTypeParam<T extends FinalClass> { } // Noncompliant {{Replace this type parametrization by the 'final' type `FinalClass`.}}
+  public static class NonExtendableTypeParam<T extends FinalClass> { }
 
-  public static <T extends FinalClass> void methodTypeParameter() { } // Noncompliant
+  public static <T extends FinalClass> void methodTypeParameter() { }
 
-  public static void nonExtendableWildcard(Collection<? extends FinalClass> c){ } // Noncompliant
+  public static void nonExtendableWildcard(Collection<? extends FinalClass> c){ }
 
-  public static <T extends NonFinalClass<? extends FinalClass>> void complexTypeParameter() { } // Noncompliant
+  public static <T extends NonFinalClass<? extends FinalClass>> void complexTypeParameter() { }
 
   public static class Variables {
-    private TwoParams<? extends FinalClass, String> complexVarParams = null; // Noncompliant
-    private FinalClass<? extends NonFinalClass> finalVar = null; // Compliant
+    private TwoParams<? extends FinalClass, String> complexVarParams = null;
+    private FinalClass<? extends NonFinalClass> finalVar = null;
 
     public static void methodTypeParameter() {
-      Collection<? extends FinalClass> variableDeclInMethod = null; // Noncompliant
-      TwoParams<String, ? extends FinalClass> complexVarParams = null; // Noncompliant
+      Collection<? extends FinalClass> variableDeclInMethod = null;
+      TwoParams<String, ? extends FinalClass> complexVarParams = null;
     }
   }
 
   static abstract class AbstractClass {
-    public abstract <T extends FinalClass> Set<T> overriddenWithTypeParam(); // Noncompliant
-    public abstract Set<String> overriddenWithArgument(Collection<? extends FinalClass> v); // Noncompliant
+    public abstract <T extends FinalClass> Set<T> overriddenWithTypeParam();
+    public abstract Set<String> overriddenWithArgument(Collection<? extends FinalClass> v);
   }
 
-  public static void boundedWildcard(Collection<? extends FinalClass> c) { } // Noncompliant
+  public static void boundedWildcard(Collection<? extends FinalClass> c) { }
 
-  public static class FinalAndNonFinalBounds<T extends FinalClass & Comparable> { } // Noncompliant
-//                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  public static class FinalAndNonFinalBounds<T extends FinalClass & Comparable> { }
+
 
   @Nullable
-  public static <T extends FinalClass & Comparable & Serializable> T multipleBounds() { // Noncompliant
+  public static <T extends FinalClass & Comparable & Serializable> T multipleBounds() {
     return null;
   }
 
-  public static <T extends FinalClass<T>> void finalParameterizedBound() { } // Noncompliant
-//               ^^^^^^^^^^^^^^^^^^^^^^^
+  public static <T extends FinalClass<T>> void finalParameterizedBound() { }
 
-  public static <T extends NonFinalClass<? extends FinalClass>> void finalInnerBound() { } // Noncompliant
-//                                       ^^^^^^^^^^^^^^^^^^^^
 
-  public static <T extends TwoParams<? extends NonFinalClass, ? extends FinalClass>> void complexFinalInnerBound() { } // Noncompliant
-//                                                            ^^^^^^^^^^^^^^^^^^^^
+  public static <T extends NonFinalClass<? extends FinalClass>> void finalInnerBound() { }
 
-  public static <T extends NonFinalClass, B extends FinalClass> void multipleTypeParams() { } // Noncompliant
-//                                        ^^^^^^^^^^^^^^^^^^^^
 
-  public static NonFinalClass<? extends FinalClass<T>> methodReturn() { return null; } // Noncompliant
-//                            ^^^^^^^^^^^^^^^^^^^^^^^
+  public static <T extends TwoParams<? extends NonFinalClass, ? extends FinalClass>> void complexFinalInnerBound() { }
+
+
+  public static <T extends NonFinalClass, B extends FinalClass> void multipleTypeParams() { }
+
+
+  public static NonFinalClass<? extends FinalClass<T>> methodReturn() { return null; }
+
 
   public static final class ImmutableClass<B> {
-    public <T extends B> NonFinalClass<B> extendsClass(Map<? extends Class<? extends T>, ? extends T> map) { return null; } // Noncompliant
-//                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    public <T extends B> NonFinalClass<B> extendsClass(Map<? extends Class<? extends T>, ? extends T> map) { return null; }
+
   }
 
 
 
-  public static class Extendable<T extends Object> { // Compliant
+  public static class Extendable<T extends Object> {
     private FinalClass fc = null;
     private Extendable() { fc = new FinalClass(); }
   }
 
   public static class OverridingClass extends AbstractClass {
     @Override
-    public <T extends FinalClass> Set<T> overriddenWithTypeParam() {return new HashSet<>();} // Compliant because overridden methods signature might not be modifiable by user
+    public <T extends FinalClass> Set<T> overriddenWithTypeParam() {return new HashSet<>();}
     @Override
-    public Set<String> overriddenWithArgument(Collection<? extends FinalClass> v) { // Compliant
-      TwoParams<? extends FinalClass, String> complexVarParams = null; // Noncompliant
+    public Set<String> overriddenWithArgument(Collection<? extends FinalClass> v) {
+      TwoParams<? extends FinalClass, String> complexVarParams = null;
       return new HashSet<>();
     };
   }

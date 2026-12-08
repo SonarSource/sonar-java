@@ -12,7 +12,7 @@ class EqualsMismatchedMembersCheckSample {
     public boolean equals(Object obj) {
       if (obj instanceof User other) {
         return java.util.Objects.equals(this.firstName, other.firstName)
-          && java.util.Objects.equals(this.lastName, other.firstName); // Noncompliant {{This equals() implementation compares mismatched members; pairing "lastName" with "firstName" breaks the equality contract.}}
+          && java.util.Objects.equals(this.lastName, other.firstName);
       }
       return false;
     }
@@ -41,7 +41,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof Point that)) {
         return false;
       }
-      return x == that.x && y == that.x; // Noncompliant {{This equals() implementation compares mismatched members; pairing "y" with "x" breaks the equality contract.}}
+      return x == that.x && y == that.x;
     }
   }
 
@@ -67,7 +67,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof NotEqual that)) {
         return false;
       }
-      return x != that.y; // Noncompliant {{This equals() implementation compares mismatched members; pairing "x" with "y" breaks the equality contract.}}
+      return x != that.y;
     }
   }
 
@@ -80,7 +80,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof Box that)) {
         return false;
       }
-      return key.equals(that.key) && value.equals(that.key); // Noncompliant {{This equals() implementation compares mismatched members; pairing "value" with "key" breaks the equality contract.}}
+      return key.equals(that.key) && value.equals(that.key);
     }
   }
 
@@ -115,7 +115,7 @@ class EqualsMismatchedMembersCheckSample {
         return false;
       }
       return getFirstName().equals(that.getFirstName())
-        && getLastName().equals(that.getFirstName()); // Noncompliant {{This equals() implementation compares mismatched members; pairing "getLastName()" with "getFirstName()" breaks the equality contract.}}
+        && getLastName().equals(that.getFirstName());
     }
   }
 
@@ -158,7 +158,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof PrimitiveGetters that)) {
         return false;
       }
-      return getA() == that.getB() && getB() == that.getB(); // Noncompliant {{This equals() implementation compares mismatched members; pairing "getA()" with "getB()" breaks the equality contract.}}
+      return getA() == that.getB() && getB() == that.getB();
     }
   }
 
@@ -168,7 +168,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof NamedPoint that)) {
         return false;
       }
-      return this.x() == that.y(); // Noncompliant {{This equals() implementation compares mismatched members; pairing "x()" with "y()" breaks the equality contract.}}
+      return this.x() == that.y();
     }
   }
 
@@ -181,7 +181,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof ArraysHolder that)) {
         return false;
       }
-      return Arrays.equals(this.left, that.right); // Noncompliant {{This equals() implementation compares mismatched members; pairing "left" with "right" breaks the equality contract.}}
+      return Arrays.equals(this.left, that.right);
     }
   }
 
@@ -194,7 +194,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof ArraysRangeHolder that)) {
         return false;
       }
-      return Arrays.equals(this.left, 0, 1, that.right, 0, 1); // Noncompliant {{This equals() implementation compares mismatched members; pairing "left" with "right" breaks the equality contract.}}
+      return Arrays.equals(this.left, 0, 1, that.right, 0, 1);
     }
   }
 
@@ -207,7 +207,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof GuavaHolder that)) {
         return false;
       }
-      return com.google.common.base.Objects.equal(a, that.b) && com.google.common.base.Objects.equal(b, that.b); // Noncompliant {{This equals() implementation compares mismatched members; pairing "a" with "b" breaks the equality contract.}}
+      return com.google.common.base.Objects.equal(a, that.b) && com.google.common.base.Objects.equal(b, that.b);
     }
   }
 
@@ -221,8 +221,8 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof MultipleMismatches that)) {
         return false;
       }
-      return a == that.b // Noncompliant {{This equals() implementation compares mismatched members; pairing "a" with "b" breaks the equality contract.}}
-        && b == that.c; // Noncompliant {{This equals() implementation compares mismatched members; pairing "b" with "c" breaks the equality contract.}}
+      return a == that.b
+        && b == that.c;
     }
   }
 
@@ -330,7 +330,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof Parentheses that)) {
         return false;
       }
-      return (a) == (that.b); // Noncompliant {{This equals() implementation compares mismatched members; pairing "a" with "b" breaks the equality contract.}}
+      return (a) == (that.b);
     }
   }
 
@@ -359,7 +359,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof OtherFirst that)) {
         return false;
       }
-      return that.a == this.b; // Noncompliant {{This equals() implementation compares mismatched members; pairing "b" with "a" breaks the equality contract.}}
+      return that.a == this.b;
     }
   }
 
@@ -372,7 +372,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof Holder<?> that)) {
         return false;
       }
-      return java.util.Objects.equals(this.left, that.right); // Noncompliant {{This equals() implementation compares mismatched members; pairing "left" with "right" breaks the equality contract.}}
+      return java.util.Objects.equals(this.left, that.right);
     }
   }
 
@@ -427,10 +427,10 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof DistinctStatements that)) {
         return false;
       }
-      if (a == that.b) { // Noncompliant {{This equals() implementation compares mismatched members; pairing "a" with "b" breaks the equality contract.}}
+      if (a == that.b) {
         return true;
       }
-      return b == that.a; // Noncompliant {{This equals() implementation compares mismatched members; pairing "b" with "a" breaks the equality contract.}}
+      return b == that.a;
     }
   }
 
@@ -505,7 +505,7 @@ class EqualsMismatchedMembersCheckSample {
       if (!(obj instanceof CustomEqualHelper that)) {
         return false;
       }
-      return equal(a, that.b); // Noncompliant {{This equals() implementation compares mismatched members; pairing "a" with "b" breaks the equality contract.}}
+      return equal(a, that.b);
     }
   }
 

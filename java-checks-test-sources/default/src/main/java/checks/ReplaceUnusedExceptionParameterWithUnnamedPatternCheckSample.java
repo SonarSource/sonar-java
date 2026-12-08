@@ -14,15 +14,15 @@ public class ReplaceUnusedExceptionParameterWithUnnamedPatternCheckSample {
     try {
       var elem = elements.get(10);
       value = Integer.parseInt(elem);
-    } catch (NumberFormatException nfe) { // Noncompliant {{Replace "nfe" with an unnamed pattern.}}
-      //                           ^^^
+    } catch (NumberFormatException nfe) {
+
       //                           fix@qf1 {{Replace "nfe" with "_"}}
-      //                           edit@qf1 [[sc=36;ec=39]] {{_}}
+
       System.err.println("Wrong number format");
-    } catch (IndexOutOfBoundsException ioob) { // Noncompliant {{Replace "ioob" with an unnamed pattern.}}
-      //                               ^^^^
+    } catch (IndexOutOfBoundsException ioob) {
+
       //                               fix@qf2 {{Replace "ioob" with "_"}}
-      //                               edit@qf2 [[sc=40;ec=44]] {{_}}
+
       System.err.println("No such element");
     }
   }
@@ -33,9 +33,9 @@ public class ReplaceUnusedExceptionParameterWithUnnamedPatternCheckSample {
     try {
       var elem = elements.get(10);
       value = Integer.parseInt(elem);
-    } catch (NumberFormatException _) { // compliant
+    } catch (NumberFormatException _) {
       System.err.println("Wrong number format");
-    } catch (IndexOutOfBoundsException _) { // compliant
+    } catch (IndexOutOfBoundsException _) {
       System.err.println("No such element");
     }
   }
@@ -43,9 +43,9 @@ public class ReplaceUnusedExceptionParameterWithUnnamedPatternCheckSample {
   public void severalExceptionNonCompliant() {
     try {
 
-    } catch (NumberFormatException | IndexOutOfBoundsException e) { // Noncompliant
+    } catch (NumberFormatException | IndexOutOfBoundsException e) {
 
-    } catch (PathException | ClassCastException e) { // Noncompliant
+    } catch (PathException | ClassCastException e) {
 
     }
   }
@@ -53,19 +53,19 @@ public class ReplaceUnusedExceptionParameterWithUnnamedPatternCheckSample {
   public void severalExceptionCompliant() {
     try {
 
-    } catch (NumberFormatException | IndexOutOfBoundsException _) { // compliant
+    } catch (NumberFormatException | IndexOutOfBoundsException _) {
 
-    } catch ( PathException | ClassCastException _) { // compliant
+    } catch ( PathException | ClassCastException _) {
 
     }
   }
 
   public void nestedExceptionNonCompliant() {
     try {
-    } catch (IndexOutOfBoundsException e) { // Noncompliant
+    } catch (IndexOutOfBoundsException e) {
       try {
 
-      } catch (NumberFormatException k) { // Noncompliant
+      } catch (NumberFormatException k) {
         try {
 
         } catch (PathException _) {
@@ -77,7 +77,7 @@ public class ReplaceUnusedExceptionParameterWithUnnamedPatternCheckSample {
 
   public void codeInsideCatchBlockNonCompliant() {
     try {
-    } catch (Exception e) { // Noncompliant
+    } catch (Exception e) {
       int x = 0;
       foo(new RuntimeException());
       e();

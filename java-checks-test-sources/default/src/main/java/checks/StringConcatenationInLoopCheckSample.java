@@ -13,38 +13,38 @@ class StringConcatenationInLoopCheckSample {
     Inner inner = new Inner();
     int i = 0;
     for (; i < 10; i++) {
-      s = i + " : " + s; // Noncompliant {{Use a StringBuilder instead.}}
-      s += i; // Noncompliant {{Use a StringBuilder instead.}}
-      inner.s1 = i + " : " + inner.s1; // Noncompliant {{Use a StringBuilder instead.}}
+      s = i + " : " + s;
+      s += i;
+      inner.s1 = i + " : " + inner.s1;
     }
     for (Object j : list) {
-      s = j + " : " + s; // Noncompliant {{Use a StringBuilder instead.}}
+      s = j + " : " + s;
     }
     do {
-      s = i + " : " + s; // Noncompliant {{Use a StringBuilder instead.}}
+      s = i + " : " + s;
     } while (i < 20);
     while (i < 20) {
-      s = i + " : " + s; // Noncompliant {{Use a StringBuilder instead.}}
-      inner.s1 = i + inner.s1 + " : "; // Noncompliant {{Use a StringBuilder instead.}}
-      s = ((s + " : ")); // Noncompliant {{Use a StringBuilder instead.}}
+      s = i + " : " + s;
+      inner.s1 = i + inner.s1 + " : ";
+      s = ((s + " : "));
       inner = new Inner();
       i = i + 1;
-      s = i + ":"; //Compliant
+      s = i + ":";
       inner.s1 = i + ":";
     }
     s += "a" + "b";
     s = s + "a" + "b";
     for (int j = 0; j < 10; j++) {
       MyObject myObject = new MyObject();
-      myObject.stringProperty = "a" + "b";  //Compliant, var is local in the loop
-      myObject.stringProperty += "a";//Compliant, var is local in the loop
-      MyObject.newInstance().stringProperty = "a" + "b"; //Compliant
-      MyObject.newInstance().stringProperty += "b"; // Noncompliant {{Use a StringBuilder instead.}}
-      MyObject.newInstance().stringProperty = "b" + MyObject.newInstance().stringProperty; // Noncompliant {{Use a StringBuilder instead.}}
+      myObject.stringProperty = "a" + "b";
+      myObject.stringProperty += "a";
+      MyObject.newInstance().stringProperty = "a" + "b";
+      MyObject.newInstance().stringProperty += "b";
+      MyObject.newInstance().stringProperty = "b" + MyObject.newInstance().stringProperty;
     }
     for (int j=0; j < array.length; j++) {
-      array[i] = "a" + array[i]; // Compliant, it is an array access
-      foo()[i].field = "a" + array[j];// Compliant
+      array[i] = "a" + array[i];
+      foo()[i].field = "a" + array[j];
     }
   }
 
@@ -62,7 +62,7 @@ class StringConcatenationInLoopCheckSample {
 
   void foo(StringConcatenationInLoopCheckSample p, Object o) {
     while (true) {
-      (this).field += "abc"; // Noncompliant
+      (this).field += "abc";
 
       (p = this).field += "abc"; // not supported... unclear how to handle it
       ((StringConcatenationInLoopCheckSample) o).field += "abc"; // not supported... unclear how to handle it

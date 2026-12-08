@@ -3,11 +3,11 @@ package checks;
 import java.util.Arrays;
 
 public class MissingOverridesInRecordWithArrayComponentCheckSample {
-  record IrrelevantRecord(int value) { // Compliant
+  record IrrelevantRecord(int value) {
 
   }
 
-  record Compliant(Object[] objects) { // Compliant
+  record Compliant(Object[] objects) {
     @Override
     public boolean equals(Object o) {
       return false;
@@ -24,51 +24,39 @@ public class MissingOverridesInRecordWithArrayComponentCheckSample {
     }
   }
 
-  record MissingEverything( // Noncompliant {{Override equals, hashCode and toString to consider array's content in the method}}
-//       ^^^^^^^^^^^^^^^^^
+  record MissingEverything(
+
     Object[] objects) {
-//  ^^^^^^^^^^^^^^^^<
+
     static Object defaultValue = null;
     void doNothing(){}
   }
 
-  record MissingHashCodeAndToString(Object[] objects) { // Noncompliant {{Override hashCode and toString to consider array's content in the method}}
+  record MissingHashCodeAndToString(Object[] objects) {
     @Override
     public boolean equals(Object o) {
       return false;
     }
   }
 
-  record MissingEqualsAndToString(Object[] objects) { // Noncompliant {{Override equals and toString to consider array's content in the method}}
+  record MissingEqualsAndToString(Object[] objects) {
     @Override
     public int hashCode() {
       return 42;
     }
   }
 
-  record MissingEqualsAndHashCode(Object[] objects) { // Noncompliant {{Override equals and hashCode to consider array's content in the method}}
+  record MissingEqualsAndHashCode(Object[] objects) {
     @Override
     public String toString() {
       return "Nothing to see here";
     }
   }
 
-  record MissingEquals(Object[] objects) { // Noncompliant {{Override equals to consider array's content in the method}}
+  record MissingEquals(Object[] objects) {
     @Override
     public int hashCode() {
       return 42;
-    }
-
-    @Override
-    public String toString() {
-      return "Nothing to see here";
-    }
-  }
-
-  record MissingHashCode(Object[] objects) { // Noncompliant {{Override hashCode to consider array's content in the method}}
-    @Override
-    public boolean equals(Object o) {
-      return false;
     }
 
     @Override
@@ -77,7 +65,19 @@ public class MissingOverridesInRecordWithArrayComponentCheckSample {
     }
   }
 
-  record MissingToString(Object[] objects) { // Noncompliant {{Override toString to consider array's content in the method}}
+  record MissingHashCode(Object[] objects) {
+    @Override
+    public boolean equals(Object o) {
+      return false;
+    }
+
+    @Override
+    public String toString() {
+      return "Nothing to see here";
+    }
+  }
+
+  record MissingToString(Object[] objects) {
     @Override
     public boolean equals(Object o) {
       return false;
@@ -89,13 +89,13 @@ public class MissingOverridesInRecordWithArrayComponentCheckSample {
     }
   }
 
-  record multipleArrays( // Noncompliant
-//       ^^^^^^^^^^^^^^
+  record multipleArrays(
+
     Object a,
     int[] b,
-//  ^^^^^^^^<
+
     Object c,
     java.util.Collection<Object[]> d, // not an array
     int... e) {}
-//  ^^^^^^^^<
+
 }

@@ -9,7 +9,7 @@ class NonSerializableWithoutAccessibleNoArgConstructor {
   private NonSerializableWithoutAccessibleNoArgConstructor() {}
 }
 
-class S2055_C1 extends NonSerializableWithoutAccessibleNoArgConstructor implements Serializable { // Noncompliant
+class S2055_C1 extends NonSerializableWithoutAccessibleNoArgConstructor implements Serializable {
   S2055_C1(String arg1) { super(arg1); }
 }
 

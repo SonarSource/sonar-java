@@ -5,207 +5,207 @@ class UselessMathematicalComparisonCheckSample {
   static final int CONSTANT_200 = 200;
 
   void byteComparisons(byte b) {
-    if (b > 200) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-//      ^^^^^^^
-    if (b > 127) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b >= 128) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b < -200) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b < -128) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b <= -129) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b == 200) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b == -200) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (b > 200) {}
 
-    if (b < 200) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (b <= 127) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (b >= -128) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (b >= -200) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (b > -129) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (b != 200) {} // Noncompliant {{Remove this comparison; it will always return true.}}
+    if (b > 127) {}
+    if (b >= 128) {}
+    if (b < -200) {}
+    if (b < -128) {}
+    if (b <= -129) {}
+    if (b == 200) {}
+    if (b == -200) {}
 
-    if (b > 100) {} // Compliant - 100 within byte range
-    if (b < -100) {} // Compliant
-    if (b == 0) {} // Compliant
-    if (b <= 126) {} // Compliant - 126 < max, not always true
+    if (b < 200) {}
+    if (b <= 127) {}
+    if (b >= -128) {}
+    if (b >= -200) {}
+    if (b > -129) {}
+    if (b != 200) {}
+
+    if (b > 100) {}
+    if (b < -100) {}
+    if (b == 0) {}
+    if (b <= 126) {}
   }
 
   void shortComparisons(short s) {
-    if (s > 40000) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (s >= 32768) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (s < -32769) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (s <= -32769) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (s == 40000) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (s > 40000) {}
+    if (s >= 32768) {}
+    if (s < -32769) {}
+    if (s <= -32769) {}
+    if (s == 40000) {}
 
-    if (s < 32768) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (s <= 32767) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (s >= -32768) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (s != 40000) {} // Noncompliant {{Remove this comparison; it will always return true.}}
+    if (s < 32768) {}
+    if (s <= 32767) {}
+    if (s >= -32768) {}
+    if (s != 40000) {}
 
-    if (s > 30000) {} // Compliant - within range
-    if (s < -30000) {} // Compliant
+    if (s > 30000) {}
+    if (s < -30000) {}
   }
 
   void charComparisons(char c) {
-    if (c < 0) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (c > 65535) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (c >= 65536) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (c < -1) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (c == -1) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (c == 65536) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (c < 0) {}
+    if (c > 65535) {}
+    if (c >= 65536) {}
+    if (c < -1) {}
+    if (c == -1) {}
+    if (c == 65536) {}
 
-    if (c >= 0) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (c <= 65535) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (c != -1) {} // Noncompliant {{Remove this comparison; it will always return true.}}
+    if (c >= 0) {}
+    if (c <= 65535) {}
+    if (c != -1) {}
 
-    if (c > 1000) {} // Compliant - within range
-    if (c < 60000) {} // Compliant
+    if (c > 1000) {}
+    if (c < 60000) {}
   }
 
   void intComparisons(int i) {
-    if (i > 2147483648L) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (i >= 2147483648L) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (i < -2147483649L) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (i == 2147483648L) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (i > 2147483648L) {}
+    if (i >= 2147483648L) {}
+    if (i < -2147483649L) {}
+    if (i == 2147483648L) {}
 
-    if (i < 2147483648L) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (i <= 2147483647L) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (i >= -2147483648L) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (i != 2147483648L) {} // Noncompliant {{Remove this comparison; it will always return true.}}
+    if (i < 2147483648L) {}
+    if (i <= 2147483647L) {}
+    if (i >= -2147483648L) {}
+    if (i != 2147483648L) {}
 
-    if (i > 1000000) {} // Compliant
-    if (i < -1000000) {} // Compliant
+    if (i > 1000000) {}
+    if (i < -1000000) {}
   }
 
   void reversedOperands(byte b) {
-    if (200 < b) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (200 <= b) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (-200 > b) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (200 > b) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (200 >= b) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (200 == b) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (200 != b) {} // Noncompliant {{Remove this comparison; it will always return true.}}
+    if (200 < b) {}
+    if (200 <= b) {}
+    if (-200 > b) {}
+    if (200 > b) {}
+    if (200 >= b) {}
+    if (200 == b) {}
+    if (200 != b) {}
 
-    if (100 == b) {} // Compliant - 100 within byte range
-    if (100 != b) {} // Compliant
-    if (100 < b) {} // Compliant
-    if (-100 > b) {} // Compliant
+    if (100 == b) {}
+    if (100 != b) {}
+    if (100 < b) {}
+    if (-100 > b) {}
   }
 
   void longVariable(long l) {
-    if (l > 9223372036854775807L) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (l >= Long.MIN_VALUE) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (l < Long.MIN_VALUE) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (l > 9223372036854775807L) {}
+    if (l >= Long.MIN_VALUE) {}
+    if (l < Long.MIN_VALUE) {}
 
-    if (l > 2147483648L) {} // Compliant - long can hold this value
-    if (l < -2147483649L) {} // Compliant
-    if (l != 9223372036854775807L) {} // Compliant - Long.MAX_VALUE is reachable
+    if (l > 2147483648L) {}
+    if (l < -2147483649L) {}
+    if (l != 9223372036854775807L) {}
   }
 
   void integralVariableAgainstFloatingConstant(byte b, int i, long l) {
-    if (b > 200.5) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b <= -128.5) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b < 127.5) {} // Noncompliant {{Remove this comparison; it will always return true.}}
-    if (i > 1e10) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (l > 1e30) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (l < 1e30) {} // Noncompliant {{Remove this comparison; it will always return true.}}
+    if (b > 200.5) {}
+    if (b <= -128.5) {}
+    if (b < 127.5) {}
+    if (i > 1e10) {}
+    if (l > 1e30) {}
+    if (l < 1e30) {}
 
-    if (b > Float.MAX_VALUE) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (b > Float.MAX_VALUE) {}
 
-    if (b > 126.5) {} // Compliant - b can be 127
-    if (b == 100.0) {} // Compliant
-    if (i > 1e5) {} // Compliant
-    if (l > 1e18) {} // Compliant - long can hold this value
-    if (b > Double.NaN) {} // Compliant - not modelled, although every comparison with NaN is false
+    if (b > 126.5) {}
+    if (b == 100.0) {}
+    if (i > 1e5) {}
+    if (l > 1e18) {}
+    if (b > Double.NaN) {}
   }
 
   void boxedVariable(Integer boxed, Byte boxedByte) {
-    if (boxed == 5) {} // Compliant - not a primitive type
-    if (boxedByte > 200) {} // Compliant - not a primitive type
+    if (boxed == 5) {}
+    if (boxedByte > 200) {}
   }
 
   // A float or double variable can hold +/-Infinity, so nothing can be concluded from the finite range of the
   // type: "f > 1e40" is true when f is +Infinity. Equality would be decidable, but every equality test on a
   // float or double is already reported by S1244, so floating-point variables are out of scope entirely.
   void floatVariable(float f) {
-    if (f > 1e40) {} // Compliant - true when f is +Infinity
-    if (f < 1e40) {} // Compliant - false when f is +Infinity
-    if (f > Float.MAX_VALUE) {} // Compliant - a legitimate way to test for +Infinity
-    if (f == 1e40) {} // Compliant - covered by S1244
-    if (f != 1e40) {} // Compliant - covered by S1244
-    if (f == Double.MAX_VALUE) {} // Compliant - covered by S1244
-    if (f > 1000000) {} // Compliant - within range
+    if (f > 1e40) {}
+    if (f < 1e40) {}
+    if (f > Float.MAX_VALUE) {}
+    if (f == 1e40) {}
+    if (f != 1e40) {}
+    if (f == Double.MAX_VALUE) {}
+    if (f > 1000000) {}
   }
 
   void doubleVariable(double d) {
-    if (d > 1000000) {} // Compliant
-    if (d > Double.MAX_VALUE) {} // Compliant - a legitimate way to test for +Infinity
-    if (d == Double.POSITIVE_INFINITY) {} // Compliant - covered by S1244
+    if (d > 1000000) {}
+    if (d > Double.MAX_VALUE) {}
+    if (d == Double.POSITIVE_INFINITY) {}
   }
 
   void reversedFloatingOperands(byte b, float f) {
-    if (200.5 < b) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (1e40 > f) {} // Compliant - false when f is +Infinity
-    if (1e40 == f) {} // Compliant - covered by S1244
+    if (200.5 < b) {}
+    if (1e40 > f) {}
+    if (1e40 == f) {}
   }
 
   void charAgainstNegativeZero(char c) {
-    if (c < -0.0) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (c == -0.0) {} // Compliant - c can be 0, and 0.0 == -0.0
+    if (c < -0.0) {}
+    if (c == -0.0) {}
   }
 
   void intVariableWithinRange(int b) {
-    if (b > 200) {} // Compliant - int can hold 200
+    if (b > 200) {}
   }
 
   void parenthesizedExpressions(byte b) {
-    if ((b) > 200) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b > (200)) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if ((b) > 200) {}
+    if (b > (200)) {}
   }
 
   void constantExpressions(byte b) {
-    if (b > CONSTANT_200) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b > 127 + 1) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b > 100 * 3) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (b < -100 - 100) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (CONSTANT_200 - 100 > b) {} // Compliant - 100 within byte range
-    if (b > 100 + 1) {} // Compliant - 101 within byte range
+    if (b > CONSTANT_200) {}
+    if (b > 127 + 1) {}
+    if (b > 100 * 3) {}
+    if (b < -100 - 100) {}
+    if (CONSTANT_200 - 100 > b) {}
+    if (b > 100 + 1) {}
   }
 
   void hexConstantsWithSignBit(int i, long l) {
     // Hex int literals with the sign bit set represent valid negative int values.
     // 0xCAFEBABE = -889275714, 0xffffffff = -1, 0x80000000 = Integer.MIN_VALUE
-    if (i == 0xCAFEBABE) {} // Compliant - 0xCAFEBABE is -889275714, within int range
-    if (i == 0xffffffff) {} // Compliant - 0xffffffff is -1, within int range
-    if (i > 0x80000000) {} // Compliant - 0x80000000 is Integer.MIN_VALUE, within int range
-    if (i != 0xDEADBEEF) {} // Compliant - 0xDEADBEEF is -559038737, within int range
-    if (i < 0xFF000000) {} // Compliant - 0xFF000000 is -16777216, within int range
-    if (i >= 0xFFFFFFFF) {} // Compliant - 0xFFFFFFFF is -1, within int range
-    if (0xCAFEBABE > i) {} // Compliant - reversed operands
+    if (i == 0xCAFEBABE) {}
+    if (i == 0xffffffff) {}
+    if (i > 0x80000000) {}
+    if (i != 0xDEADBEEF) {}
+    if (i < 0xFF000000) {}
+    if (i >= 0xFFFFFFFF) {}
+    if (0xCAFEBABE > i) {}
 
     // Hex long literals compared to int - truly out of range (0xCAFEBABEL = 3405691582, 0xFFFFFFFFL = 4294967295)
-    if (i > 0xCAFEBABEL) {} // Noncompliant {{Remove this comparison; it will always return false.}}
-    if (i == 0xFFFFFFFFL) {} // Noncompliant {{Remove this comparison; it will always return false.}}
+    if (i > 0xCAFEBABEL) {}
+    if (i == 0xFFFFFFFFL) {}
 
     // Hex int literals without sign bit - regular compliant cases
-    if (i == 0x7FFFFFFF) {} // Compliant - 0x7FFFFFFF is Integer.MAX_VALUE
-    if (i > 0x0CAFEBAB) {} // Compliant - within int range
+    if (i == 0x7FFFFFFF) {}
+    if (i > 0x0CAFEBAB) {}
 
     // Hex long literals compared to long variable
-    if (l == 0xCAFEBABEL) {} // Compliant - long can hold 3405691582
-    if (l > 0x7FFFFFFFL) {} // Compliant - long can hold values larger than Integer.MAX_VALUE
+    if (l == 0xCAFEBABEL) {}
+    if (l > 0x7FFFFFFFL) {}
   }
 
   void octalAndBinaryConstantsWithSignBit(int i) {
     // Binary int literals with sign bit set
-    if (i == 0b10000000_00000000_00000000_00000000) {} // Compliant - Integer.MIN_VALUE
+    if (i == 0b10000000_00000000_00000000_00000000) {}
     // Octal int literals with sign bit set
-    if (i == 037777777777) {} // Compliant - 0xFFFFFFFF = -1
+    if (i == 037777777777) {}
   }
 
   void twoVariables(byte a, byte b) {
-    if (a > b) {} // Compliant - comparing two variables
+    if (a > b) {}
   }
 
   void nonConstantExpression(byte b, int i) {
-    if (b > i + 1) {} // Compliant - right operand is not a compile-time constant
+    if (b > i + 1) {}
   }
 }

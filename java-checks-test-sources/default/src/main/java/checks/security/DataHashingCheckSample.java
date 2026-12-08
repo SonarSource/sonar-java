@@ -26,61 +26,61 @@ class HashMethodsCheck {
 
   void myMethod(String algorithm, Provider provider, Properties props) throws NoSuchAlgorithmException, NoSuchProviderException {
     MessageDigest md = null;
-    md = MessageDigest.getInstance("MD2"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-//                     ^^^^^^^^^^^
-    md = MessageDigest.getInstance("MD4"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("MD6"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("MD5"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-//                     ^^^^^^^^^^^
-    md = MessageDigest.getInstance("HAVAL-128"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("HMAC-MD5"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("RIPEMD"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("RIPEMD-128"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("RIPEMD160"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("HMACRIPEMD160"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("SHA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("SHA-0"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("SHA-1"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("SHA-224"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    md = MessageDigest.getInstance("SHA-256"); // Compliant
-    md = MessageDigest.getInstance("SHA-384"); // Compliant
-    md = MessageDigest.getInstance("SHA-512"); // Compliant
-    md = DigestUtils.getDigest("MD2"); // Noncompliant
-    md = DigestUtils.getDigest("MD5"); // Noncompliant
-    md = DigestUtils.getDigest("SHA-1"); // Noncompliant
+    md = MessageDigest.getInstance("MD2");
+
+    md = MessageDigest.getInstance("MD4");
+    md = MessageDigest.getInstance("MD6");
+    md = MessageDigest.getInstance("MD5");
+
+    md = MessageDigest.getInstance("HAVAL-128");
+    md = MessageDigest.getInstance("HMAC-MD5");
+    md = MessageDigest.getInstance("RIPEMD");
+    md = MessageDigest.getInstance("RIPEMD-128");
+    md = MessageDigest.getInstance("RIPEMD160");
+    md = MessageDigest.getInstance("HMACRIPEMD160");
+    md = MessageDigest.getInstance("SHA");
+    md = MessageDigest.getInstance("SHA-0");
+    md = MessageDigest.getInstance("SHA-1");
+    md = MessageDigest.getInstance("SHA-224");
+    md = MessageDigest.getInstance("SHA-256");
+    md = MessageDigest.getInstance("SHA-384");
+    md = MessageDigest.getInstance("SHA-512");
+    md = DigestUtils.getDigest("MD2");
+    md = DigestUtils.getDigest("MD5");
+    md = DigestUtils.getDigest("SHA-1");
     md = DigestUtils.getDigest("SHA-256");
-    md = DigestUtils.getMd5Digest(); // Noncompliant
-    md = DigestUtils.getShaDigest(); // Noncompliant
-    md = DigestUtils.getSha1Digest(); // Noncompliant
+    md = DigestUtils.getMd5Digest();
+    md = DigestUtils.getShaDigest();
+    md = DigestUtils.getSha1Digest();
     md = DigestUtils.getSha256Digest();
-    DigestUtils.md2(""); // Noncompliant
-    DigestUtils.md2Hex(""); // Noncompliant
-    DigestUtils.md5(""); // Noncompliant
-    DigestUtils.md5Hex(""); // Noncompliant
-    DigestUtils.sha1(""); // Noncompliant
-    DigestUtils.sha1Hex(""); // Noncompliant
-    DigestUtils.sha(""); // Noncompliant
-    DigestUtils.shaHex(""); // Noncompliant
+    DigestUtils.md2("");
+    DigestUtils.md2Hex("");
+    DigestUtils.md5("");
+    DigestUtils.md5Hex("");
+    DigestUtils.sha1("");
+    DigestUtils.sha1Hex("");
+    DigestUtils.sha("");
+    DigestUtils.shaHex("");
     DigestUtils.sha256("");
     DigestUtils.sha256Hex("");
     md = MessageDigest.getInstance(algorithm);
     md = DigestUtils.getDigest(algorithm);
-    md5Hex(""); // Noncompliant
-    com.google.common.hash.Hashing.md5(); // Noncompliant
-    com.google.common.hash.Hashing.sha1(); // Noncompliant
+    md5Hex("");
+    com.google.common.hash.Hashing.md5();
+    com.google.common.hash.Hashing.sha1();
     com.google.common.hash.Hashing.sha256();
-    md = MessageDigest.getInstance("MD5", provider); // Noncompliant
-    md = MessageDigest.getInstance("SHA1", "provider"); // Noncompliant
-    md = MessageDigest.getInstance("sha-1", "provider"); // Noncompliant
+    md = MessageDigest.getInstance("MD5", provider);
+    md = MessageDigest.getInstance("SHA1", "provider");
+    md = MessageDigest.getInstance("sha-1", "provider");
 
     String myAlgo = props.getProperty("myCoolAlgo", "SHA1");
 
-    md = MessageDigest.getInstance(myAlgo, provider); // Noncompliant
+    md = MessageDigest.getInstance(myAlgo, provider);
     md = MessageDigest.getInstance(getAlgo(), provider);
-    md = DigestUtils.getDigest(props.getProperty("mySuperOtherAlgo", "SHA-1")); // Noncompliant
+    md = DigestUtils.getDigest(props.getProperty("mySuperOtherAlgo", "SHA-1"));
     md = DigestUtils.getDigest(props.getProperty("mySuperOtherAlgo"));
 
-    md = MessageDigest.getInstance(ALGORITHM); // Noncompliant
+    md = MessageDigest.getInstance(ALGORITHM);
   }
 
   private String getAlgo() {
@@ -103,51 +103,51 @@ class ExtendedFile extends java.io.File {
 class CryptoAPIs {
 
   void mac() throws NoSuchAlgorithmException {
-    javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacMD5"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    mac = javax.crypto.Mac.getInstance("HmacSHA1"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacMD5");
+    mac = javax.crypto.Mac.getInstance("HmacSHA1");
     mac = javax.crypto.Mac.getInstance("HmacSHA256");
   }
 
   void signature() throws NoSuchAlgorithmException {
-    java.security.Signature signature = java.security.Signature.getInstance("SHA1withDSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    signature = java.security.Signature.getInstance("SHA1withRSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    signature = java.security.Signature.getInstance("MD2withRSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    signature = java.security.Signature.getInstance("MD5withRSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    signature = java.security.Signature.getInstance("SHA256withRSA"); // Compliant
+    java.security.Signature signature = java.security.Signature.getInstance("SHA1withDSA");
+    signature = java.security.Signature.getInstance("SHA1withRSA");
+    signature = java.security.Signature.getInstance("MD2withRSA");
+    signature = java.security.Signature.getInstance("MD5withRSA");
+    signature = java.security.Signature.getInstance("SHA256withRSA");
   }
 
   void keys() throws NoSuchAlgorithmException {
-    javax.crypto.KeyGenerator keyGenerator = javax.crypto.KeyGenerator.getInstance("HmacSHA1"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    javax.crypto.KeyGenerator keyGenerator = javax.crypto.KeyGenerator.getInstance("HmacSHA1");
     keyGenerator = javax.crypto.KeyGenerator.getInstance("HmacSHA256");
     keyGenerator = javax.crypto.KeyGenerator.getInstance("AES");
 
-    java.security.KeyPairGenerator keyPair = java.security.KeyPairGenerator.getInstance("HmacSHA1"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    java.security.KeyPairGenerator keyPair = java.security.KeyPairGenerator.getInstance("HmacSHA1");
   }
 
   void dsa() throws NoSuchAlgorithmException {
-    java.security.AlgorithmParameters.getInstance("DSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    java.security.AlgorithmParameters.getInstance("DSA");
     java.security.AlgorithmParameters.getInstance("DiffieHellman");
-    java.security.AlgorithmParameterGenerator.getInstance("DSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    java.security.AlgorithmParameterGenerator.getInstance("DSA");
     java.security.AlgorithmParameterGenerator.getInstance("DiffieHellman");
-    java.security.KeyPairGenerator.getInstance("DSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    java.security.KeyPairGenerator.getInstance("DSA");
     java.security.KeyPairGenerator.getInstance("DiffieHellman");
-    java.security.KeyFactory.getInstance("DSA"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    java.security.KeyFactory.getInstance("DSA");
     java.security.KeyFactory.getInstance("DiffieHellman");
   }
 }
 
 class DeprecatedSpring {
   void foo() {
-    new ShaPasswordEncoder(); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new ShaPasswordEncoder(512); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new Md5PasswordEncoder(); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new LdapShaPasswordEncoder(); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new LdapShaPasswordEncoder(org.springframework.security.crypto.keygen.KeyGenerators.secureRandom()); // Noncompliant
-    new Md4PasswordEncoder(); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new MessageDigestPasswordEncoder("algo"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    NoOpPasswordEncoder.getInstance(); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new StandardPasswordEncoder(); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    new StandardPasswordEncoder("foo"); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
+    new ShaPasswordEncoder();
+    new ShaPasswordEncoder(512);
+    new Md5PasswordEncoder();
+    new LdapShaPasswordEncoder();
+    new LdapShaPasswordEncoder(org.springframework.security.crypto.keygen.KeyGenerators.secureRandom());
+    new Md4PasswordEncoder();
+    new MessageDigestPasswordEncoder("algo");
+    NoOpPasswordEncoder.getInstance();
+    new StandardPasswordEncoder();
+    new StandardPasswordEncoder("foo");
     new BCryptPasswordEncoder();
   }
 }
@@ -155,12 +155,12 @@ class DeprecatedSpring {
 class SpringDigestUtils {
 
   void digestUtils() throws IOException {
-    org.springframework.util.DigestUtils.appendMd5DigestAsHex(new byte[10], new StringBuilder()); // Noncompliant {{Make sure this weak hash algorithm is not used in a sensitive context here.}}
-    org.springframework.util.DigestUtils.appendMd5DigestAsHex(new FileInputStream(""), new StringBuilder()); // Compliant, file content
-    org.springframework.util.DigestUtils.md5Digest(new byte[10]); // Noncompliant
-    org.springframework.util.DigestUtils.md5Digest(new FileInputStream("")); // Compliant, file content
-    org.springframework.util.DigestUtils.md5DigestAsHex(new byte[10]); // Noncompliant
-    org.springframework.util.DigestUtils.md5DigestAsHex(new FileInputStream("")); // Compliant, file content
+    org.springframework.util.DigestUtils.appendMd5DigestAsHex(new byte[10], new StringBuilder());
+    org.springframework.util.DigestUtils.appendMd5DigestAsHex(new FileInputStream(""), new StringBuilder());
+    org.springframework.util.DigestUtils.md5Digest(new byte[10]);
+    org.springframework.util.DigestUtils.md5Digest(new FileInputStream(""));
+    org.springframework.util.DigestUtils.md5DigestAsHex(new byte[10]);
+    org.springframework.util.DigestUtils.md5DigestAsHex(new FileInputStream(""));
   }
 
 }
@@ -181,10 +181,10 @@ class FileSourcedData {
   }
 
   void uploads(org.springframework.web.multipart.MultipartFile multipartFile, javax.servlet.http.Part javaxPart, jakarta.servlet.http.Part jakartaPart) throws IOException {
-    DigestUtils.md5Hex(multipartFile.getBytes()); // Noncompliant
-    DigestUtils.md5Hex(multipartFile.getInputStream()); // Noncompliant
-    DigestUtils.sha1Hex(javaxPart.getInputStream()); // Noncompliant
-    DigestUtils.sha1Hex(jakartaPart.getInputStream()); // Noncompliant
+    DigestUtils.md5Hex(multipartFile.getBytes());
+    DigestUtils.md5Hex(multipartFile.getInputStream());
+    DigestUtils.sha1Hex(javaxPart.getInputStream());
+    DigestUtils.sha1Hex(jakartaPart.getInputStream());
   }
 
   void variables(java.nio.file.Path path) throws IOException {
@@ -230,7 +230,7 @@ class FileSourcedData {
 
 class NotProvenToBeFileData {
 
-  private final MessageDigest fieldDigest = DigestUtils.getMd5Digest(); // Noncompliant
+  private final MessageDigest fieldDigest = DigestUtils.getMd5Digest();
 
   static byte[] concat(byte[] first, byte[] second) {
     return first;
@@ -240,61 +240,61 @@ class NotProvenToBeFileData {
   }
 
   void mixedData(java.nio.file.Path path, String password) throws IOException, NoSuchAlgorithmException {
-    DigestUtils.md5Hex(concat(java.nio.file.Files.readAllBytes(path), password.getBytes())); // Noncompliant
-    MessageDigest md = MessageDigest.getInstance("MD5"); // Noncompliant
+    DigestUtils.md5Hex(concat(java.nio.file.Files.readAllBytes(path), password.getBytes()));
+    MessageDigest md = MessageDigest.getInstance("MD5");
     md.update(java.nio.file.Files.readAllBytes(path));
     md.update(password.getBytes());
     md.digest();
   }
 
   void escapingDigest(java.nio.file.Path path) throws IOException, NoSuchAlgorithmException {
-    MessageDigest md = MessageDigest.getInstance("MD5"); // Noncompliant
+    MessageDigest md = MessageDigest.getInstance("MD5");
     md.update(java.nio.file.Files.readAllBytes(path));
     consume(md);
   }
 
   void neverFed() throws NoSuchAlgorithmException {
-    MessageDigest md = MessageDigest.getInstance("MD5"); // Noncompliant
+    MessageDigest md = MessageDigest.getInstance("MD5");
     md.digest();
   }
 
   void notFileData(byte[] bytes, java.io.InputStream stream, java.net.Socket socket) throws IOException {
-    DigestUtils.md5Hex(bytes); // Noncompliant
-    DigestUtils.md5Hex(new java.io.ByteArrayInputStream(bytes)); // Noncompliant
-    DigestUtils.md5Hex(new java.io.BufferedInputStream(stream)); // Noncompliant
-    DigestUtils.md5Hex(org.apache.commons.io.IOUtils.toByteArray(socket.getInputStream())); // Noncompliant
-    DigestUtils.md5Hex(java.nio.channels.Channels.newInputStream(java.nio.channels.Channels.newChannel(stream))); // Noncompliant
-    com.google.common.hash.Hashing.md5().hashBytes(bytes); // Noncompliant
-    com.google.common.io.ByteSource.wrap(bytes).hash(com.google.common.hash.Hashing.md5()); // Noncompliant
+    DigestUtils.md5Hex(bytes);
+    DigestUtils.md5Hex(new java.io.ByteArrayInputStream(bytes));
+    DigestUtils.md5Hex(new java.io.BufferedInputStream(stream));
+    DigestUtils.md5Hex(org.apache.commons.io.IOUtils.toByteArray(socket.getInputStream()));
+    DigestUtils.md5Hex(java.nio.channels.Channels.newInputStream(java.nio.channels.Channels.newChannel(stream)));
+    com.google.common.hash.Hashing.md5().hashBytes(bytes);
+    com.google.common.io.ByteSource.wrap(bytes).hash(com.google.common.hash.Hashing.md5());
   }
 
   void arrayOverwritten(java.nio.file.Path path, byte[] secret) throws IOException {
     byte[] data = java.nio.file.Files.readAllBytes(path);
     System.arraycopy(secret, 0, data, 0, secret.length);
-    DigestUtils.md5Hex(data); // Noncompliant
+    DigestUtils.md5Hex(data);
   }
 
   void arrayXored(java.nio.file.Path path, byte[] key) throws IOException {
     byte[] data = java.nio.file.Files.readAllBytes(path);
     data[0] ^= key[0];
-    DigestUtils.md5Hex(data); // Noncompliant
+    DigestUtils.md5Hex(data);
   }
 
   void arrayMixed(java.nio.file.Path path, byte[] secret) throws IOException {
     byte[] data = java.nio.file.Files.readAllBytes(path);
     concat(data, secret);
-    DigestUtils.md5Hex(data); // Noncompliant
+    DigestUtils.md5Hex(data);
   }
 
   void reassigned(java.nio.file.Path path, byte[] bytes) throws IOException {
     java.io.InputStream stream = java.nio.file.Files.newInputStream(path);
     stream = new java.io.ByteArrayInputStream(bytes);
-    DigestUtils.md5Hex(stream); // Noncompliant
+    DigestUtils.md5Hex(stream);
   }
 
   void otherAlgorithms(java.nio.file.Path path) throws IOException, NoSuchAlgorithmException {
-    DigestUtils.md2Hex(java.nio.file.Files.readAllBytes(path)); // Noncompliant
-    MessageDigest.getInstance("MD2").digest(java.nio.file.Files.readAllBytes(path)); // Noncompliant
+    DigestUtils.md2Hex(java.nio.file.Files.readAllBytes(path));
+    MessageDigest.getInstance("MD2").digest(java.nio.file.Files.readAllBytes(path));
   }
 
   java.util.UUID uuidV5(byte[] namespaceBytes, String name) throws NoSuchAlgorithmException {
@@ -332,12 +332,12 @@ class NotProvenToBeFileData {
   }
 
   byte[] sha1ChainedWithoutVersionBits(byte[] data) throws NoSuchAlgorithmException {
-    byte[] hash = MessageDigest.getInstance("SHA-1").digest(data); // Noncompliant
+    byte[] hash = MessageDigest.getInstance("SHA-1").digest(data);
     return hash;
   }
 
   byte[] uuidV5ThenPasswordHash(byte[] namespaceBytes, byte[] password) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(namespaceBytes);
     hash[6] = (byte) ((hash[6] & 0x0f) | 0x50);
     hash[8] = (byte) ((hash[8] & 0x3f) | 0x80);
@@ -345,7 +345,7 @@ class NotProvenToBeFileData {
   }
 
   static class FieldDigest {
-    private final MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    private final MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
 
     FieldDigest() throws NoSuchAlgorithmException {
     }
@@ -371,35 +371,35 @@ class NotProvenToBeFileData {
   }
 
   void uuidV5NonConstantIndex(byte[] data, int i) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[i] = (byte) ((hash[i] & 0x0f) | 0x50);
     hash[8] = (byte) ((hash[8] & 0x3f) | 0x80);
   }
 
   void uuidV5WrongBitValue(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[6] |= 0x10;
     hash[8] |= 0x80;
   }
 
   void uuidV5OrWithOtherConstant(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[6] = (byte) ((hash[6] & 0x0f) | 0x10);
     hash[8] = (byte) ((hash[8] & 0x3f) | 0x80);
   }
 
   void uuidV5NotAnOrExpression(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[6] = 0x50;
     hash[8] = (byte) (hash[8] & 0x80);
   }
 
   void uuidV5BitsOnlyRead(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     byte version;
     byte variant;
@@ -417,7 +417,7 @@ class NotProvenToBeFileData {
   }
 
   void uuidV5DigestEscapes(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[6] |= 0x50;
     hash[8] |= 0x80;
@@ -425,7 +425,7 @@ class NotProvenToBeFileData {
   }
 
   void uuidV5HashReassigned(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     java.util.Arrays.hashCode(hash);
     hash = new byte[16];
@@ -434,26 +434,26 @@ class NotProvenToBeFileData {
   }
 
   void uuidV5OnlyVersionBits(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[6] = (byte) ((hash[6] & 0x0f) | 0x50);
   }
 
   void uuidV5OnlyVariantBits(byte[] data) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     hash[8] = (byte) ((hash[8] & 0x3f) | 0x80);
   }
 
   void uuidV5BitsOnUnrelatedArray(byte[] data, byte[] other) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     byte[] hash = sha1.digest(data);
     other[6] = (byte) ((other[6] & 0x0f) | 0x50);
     other[8] = (byte) ((other[8] & 0x3f) | 0x80);
   }
 
   byte[] sha1WithoutVersionBits(byte[] password) throws NoSuchAlgorithmException {
-    MessageDigest sha1 = MessageDigest.getInstance("SHA-1"); // Noncompliant
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
     return sha1.digest(password);
   }
 }

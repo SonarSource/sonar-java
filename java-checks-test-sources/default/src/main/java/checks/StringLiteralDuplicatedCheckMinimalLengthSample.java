@@ -6,13 +6,13 @@ package checks;
  */
 class StringLiteralDuplicatedCheckMinimalLengthSample {
   void test() {
-    System.out.println("abc"); // Noncompliant {{Define a constant instead of duplicating this literal "abc" 3 times.}}
-//                     ^^^^^
     System.out.println("abc");
-//                     ^^^^^<
+
     System.out.println("abc");
-//                     ^^^^^<
-    System.out.println("xy"); // Compliant — 2 chars, below minimalLength of 3
+
+    System.out.println("abc");
+
+    System.out.println("xy");
     System.out.println("xy");
     System.out.println("xy");
   }

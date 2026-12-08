@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2153",
+          "level": "warning",
+          "message": {
+            "text": "Remove the boxing to \"Integer\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImmediateReverseBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 16,
+                  "endLine": 5,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the boxing"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImmediateReverseBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 5,
+                        "startColumn": 16,
+                        "endLine": 5,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 5,
+                        "startColumn": 29,
+                        "endLine": 5,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

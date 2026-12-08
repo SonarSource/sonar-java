@@ -8,21 +8,21 @@ import org.junit.jupiter.params.provider.MethodSource;
 public class JUnitCompatibleAnnotationsCheckSample {
 
   @Test
-//^^^^^>
+
   @RepeatedTest(2)
-//^^^^^^^^^^^^^^^^>
-  void test() { // Noncompliant {{Remove one of these conflicting annotations.}}
-//     ^^^^
+
+  void test() {
+
   }
 
   @RepeatedTest(4)
-  void test2() { // Compliant
+  void test2() {
   }
 
   @ParameterizedTest
   @Test
   @MethodSource("methodSource")
-  void test3(int argument) { // Noncompliant
+  void test3(int argument) {
   }
 
 }

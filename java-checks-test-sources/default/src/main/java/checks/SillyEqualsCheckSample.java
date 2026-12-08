@@ -33,55 +33,55 @@ public class SillyEqualsCheckSample {
 
   public void method() {
     // class vs array
-    object.equals(arrayOfObjects); // Compliant
-    arrayOfObjects.equals(object); // Compliant
-    integer.equals(arrayOfObjects); // Noncompliant {{Remove this call to "equals"; comparisons between a type and an array always return false.}}
-//          ^^^^^^
-    arrayOfObjects.equals(integer); // Noncompliant {{Remove this call to "equals"; comparisons between an array and a type always return false.}}
-    arrayOfIntegers.equals(arrayOfStrings); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated arrays always return false.}}
-    object.equals(1); // Compliant
-    integer.equals(1); // Compliant
-    string.equals(1); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
-    string.equals(stringBuilder); // Compliant, reported by S9394 instead
-    arrayOfObjects.equals(1); // Noncompliant {{Remove this call to "equals"; comparisons between an array and a type always return false.}}
+    object.equals(arrayOfObjects);
+    arrayOfObjects.equals(object);
+    integer.equals(arrayOfObjects);
+
+    arrayOfObjects.equals(integer);
+    arrayOfIntegers.equals(arrayOfStrings);
+    object.equals(1);
+    integer.equals(1);
+    string.equals(1);
+    string.equals(stringBuilder);
+    arrayOfObjects.equals(1);
 
     // arrays vs arrays
     arrayOfObjects = arrayOfIntegers;
-    arrayOfObjects.equals(arrayOfIntegers); // Noncompliant {{Use "Arrays.equals(array1, array2)" or the "==" operator instead of using the "Object.equals(Object obj)" method.}}
-    arrayOfIntegers.equals(arrayOfObjects); // Noncompliant {{Use "Arrays.equals(array1, array2)" or the "==" operator instead of using the "Object.equals(Object obj)" method.}}
-    arrayOfIntegers.equals(arrayOfStrings); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated arrays always return false.}}
+    arrayOfObjects.equals(arrayOfIntegers);
+    arrayOfIntegers.equals(arrayOfObjects);
+    arrayOfIntegers.equals(arrayOfStrings);
 
     // class vs class
-    object.equals(my); // Compliant, related
-    my.equals(object); // Compliant, related
-    my.equals(string); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
-    string.equals(my); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
-    my.equals(file); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
-    file.equals(my); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
-    myEnum1.equals(myEnum2); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
+    object.equals(my);
+    my.equals(object);
+    my.equals(string);
+    string.equals(my);
+    my.equals(file);
+    file.equals(my);
+    myEnum1.equals(myEnum2);
 
     // class vs interface
-    my.equals(serializable); // Compliant, "MyClass" is not final
-    integer.equals(serializable); // Compliant, integer is final and implements serializable
-    string.equals(intf); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
+    my.equals(serializable);
+    integer.equals(serializable);
+    string.equals(intf);
 
     // interface vs class
-    serializable.equals(my); // Compliant, "MyClass" is not final
-    serializable.equals(integer); // Compliant, integer is final and implements serializable
-    intf.equals(string); // Noncompliant {{Remove this call to "equals"; comparisons between unrelated types always return false.}}
+    serializable.equals(my);
+    serializable.equals(integer);
+    intf.equals(string);
 
     // interface vs interface
-    comparable.equals(serializable); // Compliant, nothing can be said between two interfaces
-    serializable.equals(comparable); // Compliant, nothing can be said between two interfaces
+    comparable.equals(serializable);
+    serializable.equals(comparable);
 
-    equals(this); // Compliant
-    equals(object); // Compliant
+    equals(this);
+    equals(object);
     equals(arrayOfObjects); // False negative, method equals is not overridden
 
-    object.equals(null); // Noncompliant {{Remove this call to "equals"; comparisons against null always return false; consider using '== null' to check for nullity.}}
+    object.equals(null);
 
     Class<?> that = Object.class;
-    ((Class<?>) getClass()).equals(that); // Compliant
+    ((Class<?>) getClass()).equals(that);
 
     Class<Object> that2 = Object.class;
     getClass().equals(that2); // False negative, if it is a Class<Object> then it cannot be a Class<MyClass>
@@ -95,23 +95,23 @@ public class SillyEqualsCheckSample {
     listOfStrings.equals(listOfObjects); // False negative, compliant if listOfObjects only contains strings, but it is not type-safe
 
     List<?> listOfObjectsExtended = listOfStrings;
-    listOfObjectsExtended.equals(listOfStrings); // Compliant
+    listOfObjectsExtended.equals(listOfStrings);
 
-    // Compliant
+
     object.hashCode();
   }
 
   public <T> void parameterizedMethod1(T o) {
-    equals(o); // Compliant
+    equals(o);
   }
 
   public <T extends String> void parameterizedMethod2(T o) {
     equals(o); // False negative, String and MyClass are unrelated
-    o.equals(stringBuilder); // Compliant, reported by S9394 instead
+    o.equals(stringBuilder);
   }
 
   public <T> List<T> getList() {
-    return new ArrayList<>(); // Compliant
+    return new ArrayList<>();
   }
 
 }

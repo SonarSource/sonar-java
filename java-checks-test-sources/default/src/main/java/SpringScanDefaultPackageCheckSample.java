@@ -6,60 +6,60 @@ import org.springframework.context.annotation.Configuration;
 
 class SpringScanDefaultPackageCheckSample {
   @Configuration
-  @ComponentScan // Noncompliant {{Remove the annotation "@ComponentScan" or move the annotated class out of the default package.}}
-// ^^^^^^^^^^^^^
-  @SpringBootApplication // Noncompliant {{Remove the annotation "@SpringBootApplication" or move the annotated class out of the default package.}}
-// ^^^^^^^^^^^^^^^^^^^^^
-  @ServletComponentScan // Noncompliant {{Remove the annotation "@ServletComponentScan" or move the annotated class out of the default package.}}
-// ^^^^^^^^^^^^^^^^^^^^
+  @ComponentScan
+
+  @SpringBootApplication
+
+  @ServletComponentScan
+
   class SomeApp {}
 
-  @ComponentScan("") // Noncompliant {{Define packages to scan. Don't rely on the default package.}}
-//               ^^
+  @ComponentScan("")
+
   @ComponentScan("org.company")
   @ComponentScan({
-    "", // Noncompliant {{Define packages to scan. Don't rely on the default package.}}
-//  ^^
+    "",
+
     "org.company",
-    "" // Noncompliant
+    ""
   })
-  @ComponentScan(value = "") // Noncompliant {{Define packages to scan. Don't rely on the default package.}}
-//                       ^^
-  @ComponentScan(value = {""}) // Noncompliant {{Define packages to scan. Don't rely on the default package.}}
-//                        ^^
-  @ComponentScan(lazyInit = true, basePackages = "") // Noncompliant
-//                                               ^^
-  @ComponentScan(basePackages = {""}) // Noncompliant
+  @ComponentScan(value = "")
+
+  @ComponentScan(value = {""})
+
+  @ComponentScan(lazyInit = true, basePackages = "")
+
+  @ComponentScan(basePackages = {""})
   @ComponentScan(basePackageClasses = {Map.class, java.util.Map.class})
-  @ComponentScan(basePackageClasses = App.class) // Noncompliant {{Remove the annotation "@ComponentScan" or move the "App" class out of the default package.}}
-//                                    ^^^
+  @ComponentScan(basePackageClasses = App.class)
+
   @ComponentScan(basePackageClasses = {
-    App.class, // Noncompliant {{Remove the annotation "@ComponentScan" or move the "App" class out of the default package.}}
-//  ^^^
+    App.class,
+
     Map.class,
-    Controller.class, // Noncompliant
+    Controller.class,
   })
 
-  @SpringBootApplication(scanBasePackages = "") // Noncompliant
+  @SpringBootApplication(scanBasePackages = "")
   class SomeApp2 {}
-  @SpringBootApplication(scanBasePackageClasses = App.class) // Noncompliant
+  @SpringBootApplication(scanBasePackageClasses = App.class)
   class SomeApp3 {}
 
-  @ServletComponentScan("") // Noncompliant
+  @ServletComponentScan("")
   class SomeApp4 {}
-  @ServletComponentScan(value = "") // Noncompliant
+  @ServletComponentScan(value = "")
   class SomeApp5 {}
-  @ServletComponentScan(basePackages = {""}) // Noncompliant
+  @ServletComponentScan(basePackages = {""})
   class SomeApp6 {}
-  @ServletComponentScan(basePackageClasses = App.class) // Noncompliant
+  @ServletComponentScan(basePackageClasses = App.class)
   class SomeApp7 {}
 
   public class App {
 
     public static final Class CLS = App.class;
 
-    @ComponentScan() // Noncompliant
-    @ComponentScan(basePackageClasses = ChildClass.class) // Noncompliant
+    @ComponentScan()
+    @ComponentScan(basePackageClasses = ChildClass.class)
     public static class ChildClass {
     }
 

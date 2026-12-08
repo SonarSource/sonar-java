@@ -2,7 +2,7 @@ package checks;
 
 class S1114_Case_1 extends S1114_Class3 {
   @Override
-  protected void finalize() throws Throwable {  // Compliant
+  protected void finalize() throws Throwable {
     System.out.println("foo");
     super.finalize();
   }
@@ -11,16 +11,16 @@ class S1114_Case_1 extends S1114_Class3 {
 class S1114_Case_2 extends S1114_Class3 {
   @Override
   protected void finalize() throws Throwable {
-    super.finalize(); // Noncompliant {{Move this super.finalize() call to the end of this Object.finalize() implementation.}}
-//  ^^^^^^^^^^^^^^^^
+    super.finalize();
+
     System.out.println("foo");
   }
 }
 
 class S1114_Case_3 extends S1114_Class3 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant {{Add a call to super.finalize() at the end of this Object.finalize() implementation.}}
-//               ^^^^^^^^
+  protected void finalize() throws Throwable {
+
     new S1114_MyObject().finalize();
     System.out.println("foo");
   }
@@ -28,7 +28,7 @@ class S1114_Case_3 extends S1114_Class3 {
 
 class S1114_Case_4 extends S1114_Class3 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant {{Add a call to super.finalize() at the end of this Object.finalize() implementation.}}
+  protected void finalize() throws Throwable {
     S1114_MyObject object = new S1114_MyObject();
     object.finalize();
     System.out.println("foo");
@@ -37,7 +37,7 @@ class S1114_Case_4 extends S1114_Class3 {
 
 class S1114_Case_5 extends S1114_Class3 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant {{Add a call to super.finalize() at the end of this Object.finalize() implementation.}}
+  protected void finalize() throws Throwable {
     finalize();
     System.out.println("foo");
   }
@@ -45,19 +45,19 @@ class S1114_Case_5 extends S1114_Class3 {
 
 class S1114_Case_6 extends S1114_Class3 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant {{Add a call to super.finalize() at the end of this Object.finalize() implementation.}}
+  protected void finalize() throws Throwable {
   }
 }
 
 class S1114_Case_7 extends S1114_Class3 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant
+  protected void finalize() throws Throwable {
     System.out.println("foo");
     super.foo();
   }
 
   @Override
-  protected void foo() throws Throwable {       // Compliant
+  protected void foo() throws Throwable {
   }
 }
 
@@ -68,7 +68,7 @@ class S1114_Case_8 extends S1114_Class3 {
     if (test) {
       super.finalize();
     } else {
-      super.finalize(); // Noncompliant
+      super.finalize();
     }
   }
 }
@@ -78,7 +78,7 @@ class S1114_Case_9 extends S1114_Class3 {
     try {
       // ...
     } finally {
-      super.finalize();                         // Compliant
+      super.finalize();
     }
 
     int a;
@@ -90,7 +90,7 @@ class S1114_Case_10 extends S1114_Class3 {
     try {
       // ...
     } finally {
-      super.finalize(); // Noncompliant
+      super.finalize();
       System.out.println();
     }
   }
@@ -101,7 +101,7 @@ class S1114_Case_11 extends S1114_Class3 {
     try {
       // ...
     } catch (Exception e) {
-      super.finalize(); // Noncompliant
+      super.finalize();
     }
   }
 
@@ -116,7 +116,7 @@ class S1114_Class3 extends S1114_Class1 {
 
 class S1114_Class2 extends S1114_Class1 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant {{Add a call to super.finalize() at the end of this Object.finalize() implementation.}}
+  protected void finalize() throws Throwable {
   }
 }
 
@@ -127,7 +127,7 @@ abstract class S1114_Class4 extends S1114_Class1 {
 
 class S1114_Class1 {
   @Override
-  protected void finalize() throws Throwable {  // Compliant, superclass is java.lang.Object
+  protected void finalize() throws Throwable {
   }
 
   protected void foo() throws Throwable {
@@ -144,7 +144,7 @@ class S1114_MyObject {
 
 class CutControlFlowInnerClass extends S1114_Class1 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant
+  protected void finalize() throws Throwable {
     class InnerClass {
       void foo() throws Throwable {
         super.finalize();
@@ -155,7 +155,7 @@ class CutControlFlowInnerClass extends S1114_Class1 {
 
 class CutControlFlowLambda extends S1114_Class1 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant
+  protected void finalize() throws Throwable {
 
     ThrowingRunnable r = () -> super.finalize();
     foo();
@@ -169,33 +169,33 @@ class CutControlFlowLambda extends S1114_Class1 {
 
 class ScanAlsoInnerClasses extends S1114_Class1 {
   @Override
-  protected void finalize() throws Throwable { // Noncompliant
+  protected void finalize() throws Throwable {
     class InnerClassCompliant extends S1114_Class1 {
       @Override
-      public void finalize() throws Throwable { // Compliant, this call is not inside the control flow of a finalize method
+      public void finalize() throws Throwable {
         super.finalize();
       }
     }
 
     class InnerClassNonCompliant extends S1114_Class1 {
       @Override
-      public void finalize() throws Throwable { // Noncompliant
+      public void finalize() throws Throwable {
         foo();
       }
     }
   }
 
-  protected void bar() throws Throwable {  // Compliant, this is not a finalize method.
+  protected void bar() throws Throwable {
     class InnerClassCompliant extends S1114_Class1 {
       @Override
-      public void finalize() throws Throwable { // Compliant, this call is not inside the control flow of a finalize method
+      public void finalize() throws Throwable {
         super.finalize();
       }
     }
 
     class InnerClassNonCompliant extends S1114_Class1  {
       @Override
-      public void finalize() throws Throwable { // Noncompliant
+      public void finalize() throws Throwable {
         foo();
       }
     }
@@ -203,14 +203,14 @@ class ScanAlsoInnerClasses extends S1114_Class1 {
   
   class InnerClassCompliant extends S1114_Class1 {
     @Override
-    public void finalize() throws Throwable { // Compliant, this call is not inside the control flow of a finalize method
+    public void finalize() throws Throwable {
       super.finalize();
     }
   }
 
   class InnerClassNonCompliant extends S1114_Class1 {
     @Override
-    public void finalize() throws Throwable { // Noncompliant
+    public void finalize() throws Throwable {
       foo();
     }
   }

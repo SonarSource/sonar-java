@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3242",
+          "level": "warning",
+          "message": {
+            "text": "Use \u0027checks.LeastSpecificTypeCheckGenericsSample.Parent\u0027 here; it is a more general type than \u0027Child\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "LeastSpecificTypeCheckGenericsSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 26,
+                  "endLine": 149,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3242",
+          "level": "warning",
+          "message": {
+            "text": "Use \u0027checks.LeastSpecificTypeCheckGenericsSample.Parent\u0027 here; it is a more general type than \u0027Child\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "LeastSpecificTypeCheckGenericsSample.java"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 35,
+                  "endLine": 153,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3242",
+          "level": "warning",
+          "message": {
+            "text": "Use \u0027checks.LeastSpecificTypeCheckGenericsSample.Parent\u0027 here; it is a more general type than \u0027Child\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "LeastSpecificTypeCheckGenericsSample.java"
+                },
+                "region": {
+                  "startLine": 157,
+                  "startColumn": 42,
+                  "endLine": 157,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3242",
+          "level": "warning",
+          "message": {
+            "text": "Use \u0027checks.LeastSpecificTypeCheckGenericsSample.Parent\u0027 here; it is a more general type than \u0027Child\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "LeastSpecificTypeCheckGenericsSample.java"
+                },
+                "region": {
+                  "startLine": 181,
+                  "startColumn": 51,
+                  "endLine": 181,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3242",
+          "level": "warning",
+          "message": {
+            "text": "Use \u0027checks.LeastSpecificTypeCheckGenericsSample.Parent\u0027 here; it is a more general type than \u0027Child\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "LeastSpecificTypeCheckGenericsSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 55,
+                  "endLine": 189,
+                  "endColumn": 66
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3242",
+          "level": "warning",
+          "message": {
+            "text": "Use \u0027java.lang.reflect.AnnotatedElement\u0027 here; it is a more general type than \u0027Class\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "LeastSpecificTypeCheckGenericsSample.java"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 34,
+                  "endLine": 193,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

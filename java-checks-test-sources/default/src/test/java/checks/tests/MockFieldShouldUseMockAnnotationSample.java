@@ -29,36 +29,36 @@ public class MockFieldShouldUseMockAnnotationSample {
 
   @ExtendWith(MockitoExtension.class)
   class JUnit5WithExtendWith {
-    private final PaymentService paymentService = mock(PaymentService.class); // Noncompliant {{Use "@Mock" annotation instead of "mock()" for field declaration.}}
-    //                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    private final NotificationService notificationService = mock(NotificationService.class); // Noncompliant {{Use "@Mock" annotation instead of "mock()" for field declaration.}}
-    //                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    private final PaymentService paymentService = mock(PaymentService.class);
+
+    private final NotificationService notificationService = mock(NotificationService.class);
+
 
     @Mock
-    private DataSource dataSource; // Compliant - already uses @Mock
+    private DataSource dataSource;
 
     @Test
     void testProcessOrder() {
-      DataSource adHocMock = mock(DataSource.class); // Compliant - local variable, not a field
+      DataSource adHocMock = mock(DataSource.class);
     }
   }
 
   @ExtendWith(MockitoExtension.class)
   class JUnit5WithStaticImport {
-    private PaymentService service = mock(PaymentService.class); // Noncompliant
+    private PaymentService service = mock(PaymentService.class);
   }
 
   @ExtendWith(MockitoExtension.class)
   class JUnit5WithQualifiedCall {
-    private PaymentService service = Mockito.mock(PaymentService.class); // Noncompliant
+    private PaymentService service = Mockito.mock(PaymentService.class);
   }
 
   @ExtendWith(MockitoExtension.class)
   class JUnit5Compliant {
     @Mock
-    private PaymentService service; // Compliant
+    private PaymentService service;
 
-    private PaymentService nonMock = new PaymentService() { // Compliant - not a mock
+    private PaymentService nonMock = new PaymentService() {
       public void process() {}
     };
   }
@@ -67,61 +67,61 @@ public class MockFieldShouldUseMockAnnotationSample {
 
   @RunWith(MockitoJUnitRunner.class)
   public class JUnit4WithMockitoRunner {
-    private final PaymentService paymentService = mock(PaymentService.class); // Noncompliant
-    private final NotificationService notificationService = mock(NotificationService.class); // Noncompliant
+    private final PaymentService paymentService = mock(PaymentService.class);
+    private final NotificationService notificationService = mock(NotificationService.class);
 
     @Mock
-    private DataSource dataSource; // Compliant
+    private DataSource dataSource;
 
     @org.junit.Test
     public void testProcessOrder() {
-      DataSource adHocMock = mock(DataSource.class); // Compliant - local variable
+      DataSource adHocMock = mock(DataSource.class);
     }
   }
 
   @RunWith(MockitoJUnitRunner.StrictStubs.class)
   public class JUnit4WithStrictStubsRunner {
-    private PaymentService service = mock(PaymentService.class); // Noncompliant
+    private PaymentService service = mock(PaymentService.class);
   }
 
   @RunWith(MockitoJUnitRunner.Silent.class)
   public class JUnit4WithSilentRunner {
-    private PaymentService service = mock(PaymentService.class); // Noncompliant
+    private PaymentService service = mock(PaymentService.class);
   }
 
   // ===== Meta-annotations =====
 
   @MockitoSettings
   class WithMockitoSettings {
-    private PaymentService service = mock(PaymentService.class); // Noncompliant
+    private PaymentService service = mock(PaymentService.class);
   }
 
   // ===== Compliant - no Mockito runner/extension =====
 
   class NoAnnotation {
-    private PaymentService service = mock(PaymentService.class); // Compliant - no Mockito runner
+    private PaymentService service = mock(PaymentService.class);
   }
 
   @RunWith(MockitoJUnitRunner.class)
   public class AnnotatedButNoMockInit {
     @Mock
-    private PaymentService service; // Compliant
+    private PaymentService service;
 
     @org.junit.Test
     public void test() {
-      PaymentService adHoc = mock(PaymentService.class); // Compliant - inside method body
+      PaymentService adHoc = mock(PaymentService.class);
     }
   }
 
   @ExtendWith(org.junit.jupiter.api.extension.Extension.class)
   class NonMockitoExtension {
-    private PaymentService service = mock(PaymentService.class); // Compliant - not a Mockito extension
+    private PaymentService service = mock(PaymentService.class);
   }
 
   // ===== Multiple extensions =====
 
   @ExtendWith({MockitoExtension.class, org.junit.jupiter.api.extension.Extension.class})
   class WithMultipleExtensions {
-    private PaymentService service = mock(PaymentService.class); // Noncompliant
+    private PaymentService service = mock(PaymentService.class);
   }
 }

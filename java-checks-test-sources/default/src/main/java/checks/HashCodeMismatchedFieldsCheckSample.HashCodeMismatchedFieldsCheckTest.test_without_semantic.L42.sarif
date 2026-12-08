@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9362",
+          "level": "warning",
+          "message": {
+            "text": "This hashCode() implementation is inconsistent with equals(): it reads \"contentHash\", which equals() never reads, so equal objects may hash differently."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 197,
+                  "startColumn": 16,
+                  "endLine": 197,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 199,
+                  "startColumn": 31,
+                  "endLine": 199,
+                  "endColumn": 42
+                }
+              },
+              "message": {
+                "text": "Not compared in equals()"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9362",
+          "level": "warning",
+          "message": {
+            "text": "This hashCode() implementation is inconsistent with equals(): it reads \"lastName\", which equals() never reads, so equal objects may hash differently."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 16,
+                  "endLine": 73,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 43,
+                  "endLine": 75,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "Not compared in equals()"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9362",
+          "level": "warning",
+          "message": {
+            "text": "This hashCode() implementation is inconsistent with equals(): it reads \"tag\", \"version\", which equals() never reads, so equal objects may hash differently."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 16,
+                  "endLine": 127,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 47,
+                  "endLine": 130,
+                  "endColumn": 54
+                }
+              },
+              "message": {
+                "text": "Not compared in equals()"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 47,
+                  "endLine": 132,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Not compared in equals()"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9362",
+          "level": "warning",
+          "message": {
+            "text": "This hashCode() implementation is inconsistent with equals(): it reads \"version\", which equals() never reads, so equal objects may hash differently."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 16,
+                  "endLine": 23,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 31,
+                  "endLine": 25,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Not compared in equals()"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9362",
+          "level": "warning",
+          "message": {
+            "text": "This hashCode() implementation is inconsistent with equals(): it reads \"z\", which equals() never reads, so equal objects may hash differently."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 460,
+                  "startColumn": 16,
+                  "endLine": 460,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HashCodeMismatchedFieldsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 462,
+                  "startColumn": 33,
+                  "endLine": 462,
+                  "endColumn": 34
+                }
+              },
+              "message": {
+                "text": "Not compared in equals()"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

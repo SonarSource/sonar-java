@@ -9,8 +9,8 @@ abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleA {
 
   abstract void method();
 }
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleB { // Noncompliant {{Convert the abstract class "AbstractClassNoFieldShouldBeInterfaceCheckSampleB" into an interface.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleB {
+
   int method(){
     return 1;
   }
@@ -48,7 +48,7 @@ abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleG {
   }
 }
 
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleCar { // Compliant - has private methods
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleCar {
   public void start() {
       turnOnLights();
       startEngine();
@@ -62,13 +62,13 @@ abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleCar { // Complian
 
 // Issue will be filtered by GoogleAutoFilter
 @AutoValue
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleFoo { // Noncompliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleFoo {
   static AbstractClassNoFieldShouldBeInterfaceCheckSampleFoo create(String name) {
     return new AbstractClassNoFieldShouldBeInterfaceCheckSampleFooImplem();
   }
   abstract String name();
   @AutoValue.Builder
-  abstract static class Builder { // Noncompliant
+  abstract static class Builder {
     abstract Builder namer(String name);
   }
 }
@@ -82,18 +82,18 @@ class AbstractClassNoFieldShouldBeInterfaceCheckSampleFooImplem extends Abstract
 
 // Issue will be filtered by GoogleAutoFilter
 @AutoOneOf(AbstractClassNoFieldShouldBeInterfaceCheckSampleStringOrInteger.Kind.class)
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleStringOrInteger { // Noncompliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleStringOrInteger {
   public enum Kind {
     STRING, INTEGER
   }
 }
 
 @Value.Immutable
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleBar { // Compliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleBar {
   abstract String name();
 }
 
 @org.immutables.value.Value.Immutable
-abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleWithFullAnnotation { // Compliant
+abstract class AbstractClassNoFieldShouldBeInterfaceCheckSampleWithFullAnnotation {
   abstract String name();
 }

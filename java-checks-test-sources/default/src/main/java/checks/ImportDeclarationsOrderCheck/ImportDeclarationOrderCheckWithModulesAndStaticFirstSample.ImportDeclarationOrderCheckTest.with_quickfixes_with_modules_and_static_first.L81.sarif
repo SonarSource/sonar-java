@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8445",
+          "level": "warning",
+          "message": {
+            "text": "Import declarations should be organized with module imports first, followed by grouped regular imports and grouped static imports."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ImportDeclarationOrderCheckWithModulesAndStaticFirstSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Reorganize imports"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ImportDeclarationOrderCheckWithModulesAndStaticFirstSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 6,
+                        "startColumn": 1,
+                        "endLine": 10,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "import module java.base;\n\nimport static java.util.Collections.*;\nimport static java.lang.System.out;\n\nimport java.sql.Date;\nimport java.util.List;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

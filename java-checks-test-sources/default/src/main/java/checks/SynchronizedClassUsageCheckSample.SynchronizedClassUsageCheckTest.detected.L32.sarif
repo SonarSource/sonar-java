@@ -1,0 +1,763 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 20,
+                  "endLine": 32,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 5,
+                  "endLine": 32,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 14,
+                  "endLine": 34,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 5,
+                  "endLine": 35,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 20,
+                  "endLine": 54,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 7,
+                  "endLine": 83,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Hashtable\" by an unsynchronized one such as \"HashMap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 11,
+                  "endLine": 89,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Stack\" by an unsynchronized one such as \"Deque\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 26,
+                  "endLine": 44,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Stack\" by an unsynchronized one such as \"Deque\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 5,
+                  "endLine": 44,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Stack\" by an unsynchronized one such as \"Deque\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 12,
+                  "endLine": 72,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"StringBuffer\" by an unsynchronized one such as \"StringBuilder\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 26,
+                  "endLine": 149,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"StringBuffer\" by an unsynchronized one such as \"StringBuilder\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 7,
+                  "endLine": 149,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"StringBuffer\" by an unsynchronized one such as \"StringBuilder\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 23,
+                  "endLine": 41,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"StringBuffer\" by an unsynchronized one such as \"StringBuilder\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 5,
+                  "endLine": 41,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 14,
+                  "endLine": 103,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 5,
+                  "endLine": 103,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 5,
+                  "endLine": 109,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 5,
+                  "endLine": 111,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 128,
+                  "startColumn": 9,
+                  "endLine": 128,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 14,
+                  "endLine": 132,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 28,
+                  "endLine": 138,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 9,
+                  "endLine": 138,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 15,
+                  "endLine": 19,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 5,
+                  "endLine": 19,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 14,
+                  "endLine": 23,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 17,
+                  "endLine": 27,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 5,
+                  "endLine": 27,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 5,
+                  "endLine": 38,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 7,
+                  "endLine": 49,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 7,
+                  "endLine": 61,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 22,
+                  "endLine": 62,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 13,
+                  "endLine": 65,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 12,
+                  "endLine": 70,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1149",
+          "level": "warning",
+          "message": {
+            "text": "Replace the synchronized class \"Vector\" by an unsynchronized one such as \"ArrayList\" or \"LinkedList\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SynchronizedClassUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 19,
+                  "endLine": 76,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

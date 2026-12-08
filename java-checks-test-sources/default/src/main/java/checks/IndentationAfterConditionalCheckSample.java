@@ -7,129 +7,129 @@ import java.util.List;
 class IndentationAfterConditionalCheckSample {
   public int foo() throws IOException {
     int i = 0;
-    if (i <= 1) // Noncompliant {{Use indentation to denote the code conditionally executed by this "if".}}
-//  ^^^^^^^^^^^
+    if (i <= 1)
+
     i = 1;
-//  ^^^^^^<
+
     i++;
 
-    if(i > 0) // Noncompliant
-//  ^^^^^^^^^
+    if(i > 0)
+
     // ......
     doTheOtherThing();
-//  ^^^^^^^^^^^^^^^^^^<
+
     //.....
     doTheThing();
 
-    if (i <= 1) {  // Compliant
+    if (i <= 1) {
       i = 1;
       i = 2;
       i++;
     }
 
-    if (i <= 1)   // Compliant
+    if (i <= 1)
       i = 1;
 
     if (i == 0)
           return 1;
 
-    if(i <= 11) // Noncompliant
-//  ^^^^^^^^^^^
+    if(i <= 11)
+
     doTheThing();
-//  ^^^^^^^^^^^^^<
+
     doTheOtherThing();
     somethingElseEntirely();
 
     if (i != 0)
         i++;
 
-    if(i <= 1) // Noncompliant
+    if(i <= 1)
 
     i=1;
     i++;
 
-    if(i==10) // Noncompliant
+    if(i==10)
 
 
     i=10;
 
-    if (i == 5) // Noncompliant
+    if (i == 5)
     doTheThing();
-    else if(i == 6) // Noncompliant
+    else if(i == 6)
     somethingElseEntirely();
-    else // Noncompliant
+    else
     doTheThing();
     doTheOtherThing();
 
-      if(i == 0) // Noncompliant
+      if(i == 0)
     doTheThing();
-      else // Noncompliant {{Use indentation to denote the code conditionally executed by this "else".}}
+      else
     doTheOtherThing();
 
     if(i > 10)
       i =100;
     i++;
 
-    for (; i <= 1;) // Noncompliant {{Use indentation to denote the code conditionally executed by this "for".}}
-//  ^^^^^^^^^^^^^^^
+    for (; i <= 1;)
+
     i = 1;
-//  ^^^^^^<
+
     i++;
 
-    for (; i <= 1;) { // Compliant
+    for (; i <= 1;) {
      i = 1;
      i++;
     }
 
-    for (; i <= 1;) // Compliant
+    for (; i <= 1;)
       i = 1;
 
-    while (i <= 10)  // Compliant
+    while (i <= 10)
       i++;
 
-    while (i <= 10) {  // Compliant
+    while (i <= 10) {
       i++;
       i += 10;
     }
 
-    while(i<=11) // Noncompliant {{Use indentation to denote the code conditionally executed by this "while".}}
-//  ^^^^^^^^^^^^
+    while(i<=11)
+
     i++;
-//  ^^^^<
+
     i+=10;
 
     List<Integer> l=null;
-    for(Integer ii : l) // Compliant
+    for(Integer ii : l)
       return i;
 
-    for(Integer ii : l) // Noncompliant {{Use indentation to denote the code conditionally executed by this "for".}}
-//  ^^^^^^^^^^^^^^^^^^^
+    for(Integer ii : l)
+
     i=1;
-//  ^^^^<
+
     i=2;
 
-    for(Integer ii : l) // Noncompliant {{Use indentation to denote the code conditionally executed by this "for".}}
-//  ^^^^^^^^^^^^^^^^^^^
-   if(ii == 1) // Noncompliant {{Use indentation to denote the code conditionally executed by this "if".}}
+    for(Integer ii : l)
+
+   if(ii == 1)
 // [^[el=+2;ec=7]<
    i++;
    i=2;
 
-    if(i ==1) // Noncompliant
+    if(i ==1)
   i++;
     else
       i++;
 
-    for(i =0;i<10;i++) // Noncompliant {{Use indentation to denote the code conditionally executed by this "for".}}
-//  ^^^^^^^^^^^^^^^^^^
+    for(i =0;i<10;i++)
+
   if(i==1)
-//^[el=+2;ec=8]<
+
     i++;
-    if(i == 1)   // Compliant
-      if(i == 2) // Noncompliant {{Use indentation to denote the code conditionally executed by this "if".}}
-//    ^^^^^^^^^^
+    if(i == 1)
+      if(i == 2)
+
       i++;
-//    ^^^^<
+
       i+=2;
       
     if(i == 0)
@@ -138,18 +138,18 @@ class IndentationAfterConditionalCheckSample {
       i = 1;
     else    if(i ==3)
       return i;
-    else // Noncompliant {{Use indentation to denote the code conditionally executed by this "else".}}
-//  ^^^^
+    else
+
     i=1;
-//  ^^^^<
+
     
     while(i<=0)
-      for(;i<10;) // Noncompliant {{Use indentation to denote the code conditionally executed by this "for".}}
-//    ^^^^^^^^^^^
-     if(i<1) // Noncompliant {{Use indentation to denote the code conditionally executed by this "if".}}
-//   ^^^^^^^
+      for(;i<10;)
+
+     if(i<1)
+
     return 2;   
-//  ^^^^^^^^^<
+
     
     if(i == 1)
       return i;
@@ -159,14 +159,14 @@ class IndentationAfterConditionalCheckSample {
     }
     
     while(i>1)
-      if(i==1) // Noncompliant
+      if(i==1)
     return i;
    
     if (i < 2) {
-      if ((i > 0) && (i > 3)) // Noncompliant {{Use indentation to denote the code conditionally executed by this "if".}}
-//    ^^^^^^^^^^^^^^^^^^^^^^^
+      if ((i > 0) && (i > 3))
+
     return i;
-//  ^^^^^^^^^<
+
       return 1;
     }
 
@@ -177,13 +177,13 @@ class IndentationAfterConditionalCheckSample {
     
     while (n < len) {
       int count = System.in.read(b, off + n, len - n);
-      if (count < 0) // Noncompliant
+      if (count < 0)
     throw new EOFException();
       n += count;
   }
     
     if(true) {
-      if(i ==1) // Noncompliant
+      if(i ==1)
   return 1;
     }
     if(i==0)
@@ -193,15 +193,15 @@ class IndentationAfterConditionalCheckSample {
         i++;
       else 
         i++;
-    else if(i ==2) // Noncompliant {{Use indentation to denote the code conditionally executed by this "if".}}
-//  ^^^^^^^^^^^^^^
+    else if(i ==2)
+
     i+=2;  
-//  ^^^^^<
+
     else 
       if(i==1)
         return 1;
     if (i > 0)
-      if (i >1) // Noncompliant
+      if (i >1)
       doTheThing();
       else
         doTheOtherThing();
@@ -215,7 +215,7 @@ class IndentationAfterConditionalCheckSample {
 
     if (i > 0) {
       doTheOtherThing();
-    } else // Noncompliant
+    } else
     return i;
 
     if (i > 0) {
@@ -225,13 +225,13 @@ class IndentationAfterConditionalCheckSample {
 
     if (i > 0) {
       doTheOtherThing();
-    } else if (i < 0) // Noncompliant
+    } else if (i < 0)
     return i;
 
     if (i > 0) {
       doTheOtherThing();
     }
-      else if (i < 0) // Noncompliant
+      else if (i < 0)
       return i;
 
     return i;

@@ -7,7 +7,7 @@ class ModifiersOrderCheckSample {
   public static void main(String[] args) {
   }
 
-  static public void otherMain(String[] args) { // Noncompliant
+  static public void otherMain(String[] args) {
   }
 
   public int a;
@@ -15,8 +15,8 @@ class ModifiersOrderCheckSample {
 
   @RequestMapping(value = "/restComTool", method = RequestMethod.GET)
   public
-   @Annotation1 // Noncompliant {{Reorder the modifiers to comply with the Java Language Specification.}}
-// ^^^^^^^^^^^^
+   @Annotation1
+
   static
   Map<String, List<Object>> queries(@RequestParam(value = "id", required = true, defaultValue = "-1") final Long id,
 
@@ -25,12 +25,12 @@ class ModifiersOrderCheckSample {
     return null;
   }
 
- // Noncompliant@+2
+
   abstract
   public class A{}
 
-  private final static int CREATE = 0, FIND = 1, NEW = 2, RELEASE = 3, N_NAMES = 4; // Noncompliant
-//              ^^^^^^
+  private final static int CREATE = 0, FIND = 1, NEW = 2, RELEASE = 3, N_NAMES = 4;
+
 
   interface Bar{
     default void fun(){}
@@ -39,10 +39,10 @@ class ModifiersOrderCheckSample {
   class B {
     @Annotation1
     private
-    @Annotation2  // Compliant - annotation on type from java 8
+    @Annotation2
       String foo;
-    @Annotation1 @Annotation2 private String bar; // Compliant
-    private @Annotation1 @Annotation2 String qix; // Compliant
+    @Annotation1 @Annotation2 private String bar;
+    private @Annotation1 @Annotation2 String qix;
   }
 
   @interface Annotation1 {}

@@ -6,30 +6,30 @@ import java.util.List;
 class StringEqualsCharSequenceCheckSample {
 
   boolean test(String str, StringBuilder sb, StringBuffer sbuf, CharSequence cs, CharBuffer cb, String otherStr, Object obj) {
-    boolean b1 = str.equals(sb); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qf1]]
-//                   ^^^^^^
+    boolean b1 = str.equals(sb);
+
     // fix@qf1 {{Replace with "contentEquals()"}}
-    // edit@qf1 [[sc=22;ec=28]] {{contentEquals}}
 
-    boolean b2 = str.equals(sbuf); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qf2]]
-//                   ^^^^^^
+
+    boolean b2 = str.equals(sbuf);
+
     // fix@qf2 {{Replace with "contentEquals()"}}
-    // edit@qf2 [[sc=22;ec=28]] {{contentEquals}}
 
-    boolean b3 = str.equals(cs); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qf3]]
-//                   ^^^^^^
+
+    boolean b3 = str.equals(cs);
+
     // fix@qf3 {{Replace with "contentEquals()"}}
-    // edit@qf3 [[sc=22;ec=28]] {{contentEquals}}
 
-    boolean b4 = str.equals(cb); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qf4]]
-//                   ^^^^^^
+
+    boolean b4 = str.equals(cb);
+
     // fix@qf4 {{Replace with "contentEquals()"}}
-    // edit@qf4 [[sc=22;ec=28]] {{contentEquals}}
 
-    boolean b5 = "literal".equals(sb); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qf5]]
-//                         ^^^^^^
+
+    boolean b5 = "literal".equals(sb);
+
     // fix@qf5 {{Replace with "contentEquals()"}}
-    // edit@qf5 [[sc=28;ec=34]] {{contentEquals}}
+
 
     boolean c1 = str.equals(otherStr);
     boolean c2 = str.contentEquals(sb);
@@ -46,44 +46,44 @@ class StringEqualsCharSequenceCheckSample {
   }
 
   <T extends String> boolean testGenericString(String str, T genericStr) {
-    return str.equals(genericStr); // Compliant
+    return str.equals(genericStr);
   }
 
   <T extends CharSequence> boolean testGenericCharSequence(String str, T genericCs) {
-    return str.equals(genericCs); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qfGeneric]]
-//             ^^^^^^
+    return str.equals(genericCs);
+
     // fix@qfGeneric {{Replace with "contentEquals()"}}
-    // edit@qfGeneric [[sc=16;ec=22]] {{contentEquals}}
+
   }
 
   boolean testWildcard(String str, List<? extends String> stringList, List<? extends CharSequence> csList) {
-    boolean w1 = str.equals(stringList.get(0)); // Compliant
-    boolean w2 = str.equals(csList.get(0)); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qfWildcard]]
-//                   ^^^^^^
+    boolean w1 = str.equals(stringList.get(0));
+    boolean w2 = str.equals(csList.get(0));
+
     // fix@qfWildcard {{Replace with "contentEquals()"}}
-    // edit@qfWildcard [[sc=22;ec=28]] {{contentEquals}}
+
     return w1 && w2;
   }
 
   <T extends String> boolean testReceiverGenericString(T genericStr, StringBuilder sb, CharSequence cs) {
-    boolean r1 = genericStr.equals(sb); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qfRecGen1]]
-//                          ^^^^^^
-    // fix@qfRecGen1 {{Replace with "contentEquals()"}}
-    // edit@qfRecGen1 [[sc=29;ec=35]] {{contentEquals}}
+    boolean r1 = genericStr.equals(sb);
 
-    boolean r2 = genericStr.equals(cs); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qfRecGen2]]
-//                          ^^^^^^
+    // fix@qfRecGen1 {{Replace with "contentEquals()"}}
+
+
+    boolean r2 = genericStr.equals(cs);
+
     // fix@qfRecGen2 {{Replace with "contentEquals()"}}
-    // edit@qfRecGen2 [[sc=29;ec=35]] {{contentEquals}}
+
 
     return r1 && r2;
   }
 
   boolean testReceiverWildcard(List<? extends String> stringList, StringBuilder sb) {
-    return stringList.get(0).equals(sb); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qfRecWildcard]]
-//                           ^^^^^^
+    return stringList.get(0).equals(sb);
+
     // fix@qfRecWildcard {{Replace with "contentEquals()"}}
-    // edit@qfRecWildcard [[sc=30;ec=36]] {{contentEquals}}
+
   }
 
   static class CustomCharSequence implements CharSequence {
@@ -93,9 +93,9 @@ class StringEqualsCharSequenceCheckSample {
   }
 
   boolean testCustom(String str, CustomCharSequence custom) {
-    return str.equals(custom); // Noncompliant {{Use "contentEquals()" instead of "equals()" to compare a "String" with a "CharSequence".}} [[quickfixes=qfCustom]]
-//             ^^^^^^
+    return str.equals(custom);
+
     // fix@qfCustom {{Replace with "contentEquals()"}}
-    // edit@qfCustom [[sc=16;ec=22]] {{contentEquals}}
+
   }
 }

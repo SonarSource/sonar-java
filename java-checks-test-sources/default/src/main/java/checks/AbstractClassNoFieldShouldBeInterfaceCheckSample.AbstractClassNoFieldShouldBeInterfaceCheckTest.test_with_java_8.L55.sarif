@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1610",
+          "level": "warning",
+          "message": {
+            "text": "Convert the abstract class \"AbstractClassNoFieldShouldBeInterfaceCheckSampleB\" into an interface."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AbstractClassNoFieldShouldBeInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 16,
+                  "endLine": 12,
+                  "endColumn": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1610",
+          "level": "warning",
+          "message": {
+            "text": "Convert the abstract class \"AbstractClassNoFieldShouldBeInterfaceCheckSampleFoo\" into an interface."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AbstractClassNoFieldShouldBeInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 16,
+                  "endLine": 65,
+                  "endColumn": 67
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1610",
+          "level": "warning",
+          "message": {
+            "text": "Convert the abstract class \"AbstractClassNoFieldShouldBeInterfaceCheckSampleStringOrInteger\" into an interface."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AbstractClassNoFieldShouldBeInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 16,
+                  "endLine": 85,
+                  "endColumn": 79
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1610",
+          "level": "warning",
+          "message": {
+            "text": "Convert the abstract class \"Builder\" into an interface."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AbstractClassNoFieldShouldBeInterfaceCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 25,
+                  "endLine": 71,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

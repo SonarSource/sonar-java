@@ -2,7 +2,7 @@ package checks;
 
 class StringLiteralInsideEqualsCheckSample {
   void foo() {
-    unknown.equals("qux"); // Noncompliant
+    unknown.equals("qux");
     "foo".equals(unknown);
     "foo".foo("bar");
     "foo".equals();
@@ -12,6 +12,6 @@ class StringLiteralInsideEqualsCheckSample {
 
     foo()
       .bar()
-      .equals(""); // Noncompliant
+      .equals("");
   }
 }

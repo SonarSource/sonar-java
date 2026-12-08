@@ -13,12 +13,12 @@ public class ReceivingIntentsCheckSample {
                        String broadcastPermission,
                        Handler scheduler,
                        int flags) {
-    context.registerReceiver(receiver, filter); // Noncompliant {{Make sure that intents are received safely here.}}
-    context.registerReceiver(receiver, filter, flags); // Noncompliant
+    context.registerReceiver(receiver, filter);
+    context.registerReceiver(receiver, filter, flags);
 
     // Broadcasting intent with "null" for broadcastPermission
-    context.registerReceiver(receiver, filter, null, scheduler); // Noncompliant
-    context.registerReceiver(receiver, filter, null, scheduler, flags); // Noncompliant
+    context.registerReceiver(receiver, filter, null, scheduler);
+    context.registerReceiver(receiver, filter, null, scheduler, flags);
 
 
     context.registerReceiver(receiver, filter, broadcastPermission, scheduler); // OK
@@ -26,8 +26,8 @@ public class ReceivingIntentsCheckSample {
   }
 
   void callThroughActivity(MyActivity myActivity,BroadcastReceiver receiver, IntentFilter filter) {
-    myActivity.registerReceiver(receiver, filter); // Noncompliant
-    getActivity().registerReceiver(receiver, filter); // Noncompliant
+    myActivity.registerReceiver(receiver, filter);
+    getActivity().registerReceiver(receiver, filter);
   }
 
   public Activity getActivity() {
@@ -36,7 +36,7 @@ public class ReceivingIntentsCheckSample {
 
   class MyActivity extends Activity {
     public void bad(BroadcastReceiver br, IntentFilter filter) {
-      getActivity().registerReceiver(br, filter); // Noncompliant
+      getActivity().registerReceiver(br, filter);
     }
     public Activity getActivity() {
       return this;

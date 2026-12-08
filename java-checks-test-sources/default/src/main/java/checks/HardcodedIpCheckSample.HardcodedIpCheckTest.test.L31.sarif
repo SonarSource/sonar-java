@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 31,
+                  "endLine": 19,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 31,
+                  "endLine": 20,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 37,
+                  "endLine": 34,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 15,
+                  "endLine": 4,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 19,
+                  "endLine": 40,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 19,
+                  "endLine": 42,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 19,
+                  "endLine": 43,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 19,
+                  "endLine": 46,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 19,
+                  "endLine": 48,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 19,
+                  "endLine": 50,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 19,
+                  "endLine": 52,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 19,
+                  "endLine": 53,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 19,
+                  "endLine": 54,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 19,
+                  "endLine": 55,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 19,
+                  "endLine": 58,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 19,
+                  "endLine": 59,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 22,
+                  "endLine": 6,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 19,
+                  "endLine": 60,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 19,
+                  "endLine": 62,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 19,
+                  "endLine": 67,
+                  "endColumn": 83
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 19,
+                  "endLine": 68,
+                  "endColumn": 69
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 19,
+                  "endLine": 69,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 19,
+                  "endLine": 70,
+                  "endColumn": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 16,
+                  "endLine": 8,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1313",
+          "level": "warning",
+          "message": {
+            "text": "Make sure using this hardcoded IP address is safe here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedIpCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 24,
+                  "endLine": 9,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,46 +14,46 @@ import jakarta.xml.ws.WebServiceRef;
 
 @Stateless
 class StatelessWithMutableFieldsJakarta {
-  private int requestCount;           // Noncompliant {{Remove this mutable instance field or replace it with a local variable, a "static final" constant, or an injected resource.}}
-  //          ^^^^^^^^^^^^
-  private String lastClientId;        // Noncompliant
-  private Object cachedResult = null; // Noncompliant
-  public int publicField;             // Noncompliant
-  protected int protectedField;       // Noncompliant
+  private int requestCount;
+
+  private String lastClientId;
+  private Object cachedResult = null;
+  public int publicField;
+  protected int protectedField;
 }
 
 @Stateless
 class StatelessWithSafeFieldsJakarta {
-  private static final int MAX_RETRIES = 3; // Compliant - static final constant
-  private static int sharedCounter;          // Compliant - static field
-  private final String name = "service";     // Compliant - final field
+  private static final int MAX_RETRIES = 3;
+  private static int sharedCounter;
+  private final String name = "service";
 
   @EJB
-  private StatelessWithSafeFieldsJakarta ejbRef; // Compliant - injected EJB
+  private StatelessWithSafeFieldsJakarta ejbRef;
 
   @Inject
-  private Object cdiBean;                    // Compliant - CDI injection
+  private Object cdiBean;
 
   @PersistenceContext
-  private EntityManager em;                  // Compliant - injected persistence context
+  private EntityManager em;
 
   @PersistenceUnit
-  private EntityManagerFactory emf;          // Compliant - injected persistence unit
+  private EntityManagerFactory emf;
 
   @Resource
-  private javax.sql.DataSource dataSource;   // Compliant - injected resource
+  private javax.sql.DataSource dataSource;
 
   @WebServiceRef
-  private Object wsRef;                      // Compliant - injected web service reference
+  private Object wsRef;
 }
 
 @Stateful
 class StatefulWithMutableFieldsJakarta {
-  private int requestCount; // Compliant - @Stateful beans are designed to hold state
+  private int requestCount;
   private String lastClientId;
 }
 
 @Singleton
 class SingletonWithMutableFieldsJakarta {
-  private int requestCount; // Compliant - not a @Stateless bean
+  private int requestCount;
 }

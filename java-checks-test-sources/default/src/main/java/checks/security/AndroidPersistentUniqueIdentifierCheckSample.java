@@ -25,37 +25,37 @@ public class AndroidPersistentUniqueIdentifierCheckSample {
     public final BluetoothAdapter finalFieldBluetoothAdapter = new BluetoothAdapter();
 
     public void nonCompliantScenarios(BluetoothAdapter bluetoothAdapterParam) {
-      bluetoothAdapterParam.getAddress(); // Noncompliant {{Using a hardware identifier puts user privacy at risk. Make sure it is safe here.}}
-      //                    ^^^^^^^^^^
+      bluetoothAdapterParam.getAddress();
 
-      // Noncompliant@+2
-      // Noncompliant@+1
+
+
+
       String multiple = bluetoothAdapterParam.getAddress() + (bluetoothAdapterParam.getAddress().toLowerCase());
 
-      String withParentheses = ((bluetoothAdapterParam).getAddress()); // Noncompliant
-      //                                                ^^^^^^^^^^
+      String withParentheses = ((bluetoothAdapterParam).getAddress());
+
 
       BluetoothAdapter localBluetoothAdapter = bluetoothAdapterParam;
-      localBluetoothAdapter.getAddress(); // Noncompliant
+      localBluetoothAdapter.getAddress();
       final BluetoothAdapter localFinalBluetoothAdapter = bluetoothAdapterParam;
-      localFinalBluetoothAdapter.getAddress(); // Noncompliant
-      String inlineBluetoothAdapter = new BluetoothAdapter().getAddress(); // Noncompliant
-      fieldBluetoothAdapter.getAddress(); // Noncompliant
-      finalFieldBluetoothAdapter.getAddress(); // Noncompliant
+      localFinalBluetoothAdapter.getAddress();
+      String inlineBluetoothAdapter = new BluetoothAdapter().getAddress();
+      fieldBluetoothAdapter.getAddress();
+      finalFieldBluetoothAdapter.getAddress();
 
-      bluetoothAdapterParam.getAddress(); // Noncompliant
+      bluetoothAdapterParam.getAddress();
       if (bluetoothAdapterParam != null) {
-        bluetoothAdapterParam.getAddress(); // Noncompliant
+        bluetoothAdapterParam.getAddress();
       }
-      Function<BluetoothAdapter, String> inLambda = (BluetoothAdapter ba) -> ba.getAddress(); // Noncompliant
-      bluetoothAdapterParam.getAddress(); // Noncompliant
+      Function<BluetoothAdapter, String> inLambda = (BluetoothAdapter ba) -> ba.getAddress();
+      bluetoothAdapterParam.getAddress();
 
       // Method references
-      Supplier<String> localGetAddressMethodRef = bluetoothAdapterParam::getAddress; // Noncompliant
-      //                                                                 ^^^^^^^^^^
+      Supplier<String> localGetAddressMethodRef = bluetoothAdapterParam::getAddress;
+
       localGetAddressMethodRef.get();
-      var addressOrNull = Optional.ofNullable(bluetoothAdapterParam).map(BluetoothAdapter::getAddress); // Noncompliant
-      //                                                                                   ^^^^^^^^^^
+      var addressOrNull = Optional.ofNullable(bluetoothAdapterParam).map(BluetoothAdapter::getAddress);
+
     }
 
     public void compliantScenarios(
@@ -74,8 +74,8 @@ public class AndroidPersistentUniqueIdentifierCheckSample {
   class WifiInfoTest {
 
     public void nonCompliantScenarios(WifiInfo wifiInfo) {
-      wifiInfo.getMacAddress(); // Noncompliant {{Using a hardware identifier puts user privacy at risk. Make sure it is safe here.}}
-      //       ^^^^^^^^^^^^^
+      wifiInfo.getMacAddress();
+
     }
 
     public void compliantScenarios(WifiInfo wifiInfo) {
@@ -88,16 +88,16 @@ public class AndroidPersistentUniqueIdentifierCheckSample {
 
     public void nonCompliantScenarios(TelephonyManager telephonyManager) {
       int slotIndex = 42;
-      telephonyManager.getSimSerialNumber(); // Noncompliant {{Using a hardware identifier puts user privacy at risk. Make sure it is safe here.}}
-      //               ^^^^^^^^^^^^^^^^^^
-      telephonyManager.getDeviceId(); // Noncompliant {{Using a hardware identifier puts user privacy at risk. Make sure it is safe here.}}
-      telephonyManager.getDeviceId(slotIndex); // Noncompliant
-      telephonyManager.getImei(); // Noncompliant {{Using a hardware identifier puts user privacy at risk. Make sure it is safe here.}}
-      telephonyManager.getImei(slotIndex); // Noncompliant
-      telephonyManager.getMeid(); // Noncompliant {{Using a hardware identifier puts user privacy at risk. Make sure it is safe here.}}
-      telephonyManager.getMeid(slotIndex); // Noncompliant
-      telephonyManager.getLine1Number(); // Noncompliant {{Using a phone number puts user privacy at risk. Make sure it is safe here.}}
-      telephonyManager.getLine1Number(slotIndex); // Noncompliant
+      telephonyManager.getSimSerialNumber();
+
+      telephonyManager.getDeviceId();
+      telephonyManager.getDeviceId(slotIndex);
+      telephonyManager.getImei();
+      telephonyManager.getImei(slotIndex);
+      telephonyManager.getMeid();
+      telephonyManager.getMeid(slotIndex);
+      telephonyManager.getLine1Number();
+      telephonyManager.getLine1Number(slotIndex);
     }
 
     public void compliantScenarios(TelephonyManager telephonyManager) {
@@ -109,9 +109,9 @@ public class AndroidPersistentUniqueIdentifierCheckSample {
   class SubscriptionManagerTest {
 
     public void nonCompliantScenarios(SubscriptionManager subscriptionManager, int source) {
-      subscriptionManager.getPhoneNumber(1); // Noncompliant {{Using a phone number puts user privacy at risk. Make sure it is safe here.}}
-      //                  ^^^^^^^^^^^^^^
-      subscriptionManager.getPhoneNumber(1, source); // Noncompliant
+      subscriptionManager.getPhoneNumber(1);
+
+      subscriptionManager.getPhoneNumber(1, source);
     }
 
     public void compliantScenarios(SubscriptionManager subscriptionManager) {
@@ -128,16 +128,16 @@ public class AndroidPersistentUniqueIdentifierCheckSample {
       HoldingConnectionClient holdingConnectionClient,
       com.huawei.hms.ads.identifier.AdvertisingIdClient.Info comHuaweiAdvertisingIdClientInfo
     ) {
-      comGoogleAdvertisingIdClientInfo.getId(); // Noncompliant {{Using Advertising ID puts user privacy at risk. Make sure it is safe here.}}
-      //                               ^^^^^
-      com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo(context).getId(); // Noncompliant
+      comGoogleAdvertisingIdClientInfo.getId();
 
-      androidxAdsAdvertisingIdInfo.getId(); // Noncompliant {{Using Advertising ID puts user privacy at risk. Make sure it is safe here.}}
+      com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo(context).getId();
+
+      androidxAdsAdvertisingIdInfo.getId();
       var advertisingIdInfo = androidx.ads.identifier.AdvertisingIdClient.getIdInfo(holdingConnectionClient);
-      var androidxAdsAdvertisingId = advertisingIdInfo.getId(); // Noncompliant
+      var androidxAdsAdvertisingId = advertisingIdInfo.getId();
 
-      comHuaweiAdvertisingIdClientInfo.getId(); // Noncompliant {{Using Advertising ID puts user privacy at risk. Make sure it is safe here.}}
-      com.huawei.hms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo(context).getId(); // Noncompliant
+      comHuaweiAdvertisingIdClientInfo.getId();
+      com.huawei.hms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo(context).getId();
     }
 
     public void compliantScenarios(
@@ -162,12 +162,12 @@ public class AndroidPersistentUniqueIdentifierCheckSample {
     }
 
     public void nonCompliantScenarios(ContentResolver contentResolver) {
-      Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID); // Noncompliant {{Using a non-resettable persistent identifier puts user privacy at risk. Make sure it is safe here.}}
-      //              ^^^^^^^^^
-      Settings.Secure.getString(contentResolver, (Settings.Secure.ANDROID_ID)); // Noncompliant
-      Settings.Secure.getString(contentResolver, "android_id"); // Noncompliant
-      Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID); // Noncompliant
-      Settings.Secure.getString(contentResolver, Settings.ANDROID_ID); // Noncompliant
+      Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID);
+
+      Settings.Secure.getString(contentResolver, (Settings.Secure.ANDROID_ID));
+      Settings.Secure.getString(contentResolver, "android_id");
+      Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID);
+      Settings.Secure.getString(contentResolver, Settings.ANDROID_ID);
 
       String localSettingName = Settings.Secure.ANDROID_ID;
       Settings.Secure.getString(contentResolver, localSettingName); // FN

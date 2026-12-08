@@ -17,8 +17,8 @@ class FlexibleConstructorBodyValidationCheckSample {
       super(water, milk);
       int maxCupCoffee = 90;
       int totalVolume = water + milk;
-      if (totalVolume > maxCupCoffee) { // Noncompliant {{Move this validation logic before the super() or this() call.}}
-    //^[el=+3;ec=7]
+      if (totalVolume > maxCupCoffee) {
+
         throw new IllegalArgumentException();
       }
       this.topping = topping;
@@ -27,7 +27,7 @@ class FlexibleConstructorBodyValidationCheckSample {
     public SmallCoffee(int water, int milk) {
       int totalVolume = water + milk;
       int maxCupCoffee = 90;
-      if (totalVolume > maxCupCoffee) { // Compliant: validation before super()
+      if (totalVolume > maxCupCoffee) {
         throw new IllegalArgumentException();
       }
       maxCupCoffee++;
@@ -36,13 +36,13 @@ class FlexibleConstructorBodyValidationCheckSample {
 
     public SmallCoffee(int water) {
       super(water, 0);
-      if (water > maxVolume) { // Compliant: Uses instance field
+      if (water > maxVolume) {
         throw new IllegalArgumentException();
       }
     }
 
     public SmallCoffee() {
-      super(0, 0); // Compliant: no validation
+      super(0, 0);
     }
   }
 
@@ -52,7 +52,7 @@ class FlexibleConstructorBodyValidationCheckSample {
     public MediumCoffee(int water, int milk) {
       this.isValidFlavor("");
       super(water, milk);
-      if (water + milk > MAX_SIZE) { // Noncompliant
+      if (water + milk > MAX_SIZE) {
         throw new IllegalArgumentException();
       }
       this.isValidFlavor("");
@@ -60,7 +60,7 @@ class FlexibleConstructorBodyValidationCheckSample {
     }
 
     public MediumCoffee(int water) {
-      if (water < 0) { // Compliant: throw before this()
+      if (water < 0) {
         throw new IllegalArgumentException("Water cannot be negative");
       }
       this(water, 0);
@@ -68,7 +68,7 @@ class FlexibleConstructorBodyValidationCheckSample {
 
     public MediumCoffee(String flavor) {
       this(100, 50);
-      if (!isValidFlavor(flavor)) { // Compliant: validation uses instance method, cannot be moved
+      if (!isValidFlavor(flavor)) {
         throw new IllegalArgumentException();
       }
       this.flavor = flavor;
@@ -86,7 +86,7 @@ class FlexibleConstructorBodyValidationCheckSample {
 
     public LargeCoffee(int water, int milk) {
       super(water, milk);
-      if (water + milk > MAX_SIZE) { // Noncompliant
+      if (water + milk > MAX_SIZE) {
         throw new IllegalArgumentException();
       }
     }
@@ -94,7 +94,7 @@ class FlexibleConstructorBodyValidationCheckSample {
     public LargeCoffee(String name) {
       super(100, 100);
       this.name = name;
-      if (!isValidName(name)) { // Noncompliant
+      if (!isValidName(name)) {
         throw new IllegalArgumentException();
       }
     }
@@ -108,11 +108,11 @@ class FlexibleConstructorBodyValidationCheckSample {
   static class GuavaCoffee extends Coffee {
     public GuavaCoffee(String name) {
       super(100, 50);
-      com.google.common.base.Preconditions.checkNotNull(name); // Noncompliant {{Move this validation logic before the super() or this() call.}}
+      com.google.common.base.Preconditions.checkNotNull(name);
     }
 
     public GuavaCoffee(String name) {
-      com.google.common.base.Preconditions.checkNotNull(name); // Compliant
+      com.google.common.base.Preconditions.checkNotNull(name);
       super(100, 50);
     }
   }
@@ -120,11 +120,11 @@ class FlexibleConstructorBodyValidationCheckSample {
   static class SpringCoffee extends Coffee {
     public SpringCoffee(String name) {
       super(100, 50);
-      org.springframework.util.Assert.notNull(name, "Name must not be null"); // Noncompliant {{Move this validation logic before the super() or this() call.}}
+      org.springframework.util.Assert.notNull(name, "Name must not be null");
     }
 
     public SpringCoffee(String name) {
-      org.springframework.util.Assert.notNull(name, "Name must not be null"); // Compliant
+      org.springframework.util.Assert.notNull(name, "Name must not be null");
       super(100, 50);
     }
   }
@@ -143,13 +143,13 @@ class FlexibleConstructorBodyValidationCheckSample {
   static class MultiValidationCoffee extends Coffee {
     public MultiValidationCoffee(int water, int milk, String name) {
       super(water, milk);
-      if (water < 0) { // Noncompliant
+      if (water < 0) {
         throw new IllegalArgumentException("Invalid water");
       }
-      if (milk < 0) { // Noncompliant
+      if (milk < 0) {
         throw new IllegalArgumentException("Invalid milk");
       }
-      Objects.requireNonNull(name); // Noncompliant
+      Objects.requireNonNull(name);
     }
   }
 
@@ -157,7 +157,7 @@ class FlexibleConstructorBodyValidationCheckSample {
   static class NestedIfCoffee extends Coffee {
     public NestedIfCoffee(int water, int milk) {
       super(water, milk);
-      if (water > 0) { // Noncompliant
+      if (water > 0) {
         if (milk > 0) {
           if (water + milk > 200) {
             throw new IllegalArgumentException();

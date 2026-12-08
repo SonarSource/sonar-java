@@ -10,24 +10,24 @@ class AccessibilityChangeCheckSample {
     Person person = new Person("A", 26);
 
     Field uninitializedField;
-    uninitializedField.setAccessible(true); // Noncompliant
-    uninitializedField.set(person, "B"); // Noncompliant
+    uninitializedField.setAccessible(true);
+    uninitializedField.set(person, "B");
 
     Field fieldOfUnknownOrigin = unknown();
-    fieldOfUnknownOrigin.setAccessible(true); // Noncompliant
-    fieldOfUnknownOrigin.set(person, "B"); // Noncompliant
+    fieldOfUnknownOrigin.setAccessible(true);
+    fieldOfUnknownOrigin.set(person, "B");
 
     Field fieldFromConstructor = new Field(){};
-    fieldFromConstructor.setAccessible(true); // Noncompliant
-    fieldFromConstructor.set(person, "B"); // Noncompliant
+    fieldFromConstructor.setAccessible(true);
+    fieldFromConstructor.set(person, "B");
 
     Field fieldFromUnkwownClass = Unknown.class.getField("myField");
-    fieldFromUnkwownClass.setAccessible(true); // Noncompliant
-    fieldFromUnkwownClass.set(person, "B"); // Noncompliant
+    fieldFromUnkwownClass.setAccessible(true);
+    fieldFromUnkwownClass.set(person, "B");
 
     Field fieldFromUnkwownClass = getUnknownClass().getField("myField");
-    fieldFromUnkwownClass.setAccessible(true); // Noncompliant
-    fieldFromUnkwownClass.set(person, "B"); // Noncompliant
+    fieldFromUnkwownClass.setAccessible(true);
+    fieldFromUnkwownClass.set(person, "B");
   }
 
   Field getAField() {

@@ -13,14 +13,14 @@ class ValidatedBean {
 
 class CrossPackageController implements CrossPackageApi {
   @Override
-  public void create(CrossPackageRequest body) { // Compliant, @Valid is inherited from an interface resolved from bytecode
+  public void create(CrossPackageRequest body) {
     System.out.println(body.definition());
   }
 }
 
 class CrossPackageConverter {
-  public String convert(CrossPackageDefinition definition) { // Noncompliant {{Add missing "@Valid" on "definition" to validate it with "Bean Validation".}}
-//                      ^^^^^^^^^^^^^^^^^^^^^^
+  public String convert(CrossPackageDefinition definition) {
+
     return definition.title();
   }
 }
@@ -31,7 +31,7 @@ interface LocalApi {
 
 class LocalApiImpl implements LocalApi {
   @Override
-  public void create(ValidatedBean body) { // Compliant, @Valid is inherited from the interface
+  public void create(ValidatedBean body) {
   }
 }
 
@@ -41,7 +41,7 @@ abstract class AbstractHandler {
 
 class ConcreteHandler extends AbstractHandler {
   @Override
-  public void handle(ValidatedBean bean) { // Compliant, @Valid is inherited from the abstract class
+  public void handle(ValidatedBean bean) {
   }
 }
 
@@ -54,7 +54,7 @@ abstract class MidProcessor implements BaseProcessApi {
 
 class LeafProcessor extends MidProcessor {
   @Override
-  public void process(ValidatedBean bean) { // Compliant, @Valid is inherited transitively
+  public void process(ValidatedBean bean) {
   }
 }
 
@@ -64,7 +64,7 @@ interface GenericApi<T> {
 
 class GenericApiImpl implements GenericApi<ValidatedBean> {
   @Override
-  public void handle(ValidatedBean payload) { // Compliant, @Valid is inherited from the generic interface
+  public void handle(ValidatedBean payload) {
   }
 }
 
@@ -74,8 +74,8 @@ interface PartiallyValidatedApi {
 
 class PartiallyValidatedImpl implements PartiallyValidatedApi {
   @Override
-  public void handle(ValidatedBean unvalidated, ValidatedBean validated) { // Noncompliant {{Add missing "@Valid" on "unvalidated" to validate it with "Bean Validation".}}
-//                   ^^^^^^^^^^^^^
+  public void handle(ValidatedBean unvalidated, ValidatedBean validated) {
+
   }
 }
 
@@ -85,7 +85,7 @@ interface PlainApi {
 
 class PlainApiImpl implements PlainApi {
   @Override
-  public void store(ValidatedBean bean) { // Noncompliant {{Add missing "@Valid" on "bean" to validate it with "Bean Validation".}}
-//                  ^^^^^^^^^^^^^
+  public void store(ValidatedBean bean) {
+
   }
 }

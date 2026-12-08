@@ -9,95 +9,95 @@ class TimeZoneIdCheckSample {
   private static final String SPACED_CONST = "America/Los Angeles";
 
   void namedIds() {
-    TimeZone.getTimeZone("America/Los_Angele"); // Noncompliant {{Change this invalid time zone ID; an unrecognized identifier makes TimeZone.getTimeZone(String) return GMT with no error.}} [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^^^^^^
-    TimeZone.getTimeZone("America/New_Yorkk"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^^^^^
-    TimeZone.getTimeZone("Europe/Pariss"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^
-    TimeZone.getTimeZone("Unknown/Invalid_Zone"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^^^^^^^^
+    TimeZone.getTimeZone("America/Los_Angele");
+
+    TimeZone.getTimeZone("America/New_Yorkk");
+
+    TimeZone.getTimeZone("Europe/Pariss");
+
+    TimeZone.getTimeZone("Unknown/Invalid_Zone");
+
   }
 
   void quickFixes() {
-    TimeZone.getTimeZone("America/Los Angeles"); // Noncompliant [[quickfixes=qf1]]
-//                       ^^^^^^^^^^^^^^^^^^^^^
+    TimeZone.getTimeZone("America/Los Angeles");
+
     // fix@qf1 {{Replace spaces with underscores}}
-    // edit@qf1 [[sc=26;ec=47]] {{"America/Los_Angeles"}}
 
-    TimeZone.getTimeZone("America/New York"); // Noncompliant [[quickfixes=qf2]]
-//                       ^^^^^^^^^^^^^^^^^^
+
+    TimeZone.getTimeZone("America/New York");
+
     // fix@qf2 {{Replace spaces with underscores}}
-    // edit@qf2 [[sc=26;ec=44]] {{"America/New_York"}}
 
-    TimeZone.getTimeZone("America/Port of Spain"); // Noncompliant [[quickfixes=qf3]]
-//                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+    TimeZone.getTimeZone("America/Port of Spain");
+
     // fix@qf3 {{Replace spaces with underscores}}
-    // edit@qf3 [[sc=26;ec=49]] {{"America/Port_of_Spain"}}
 
-    TimeZone.getTimeZone("Some Unknown City"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^^^^^
+
+    TimeZone.getTimeZone("Some Unknown City");
+
   }
 
   void customOffsets() {
-    TimeZone.getTimeZone("GMT+24"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^
-    TimeZone.getTimeZone("GMT-25"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^
-    TimeZone.getTimeZone("GMT+01:60"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^
-    TimeZone.getTimeZone("GMT-8:99"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^
-    TimeZone.getTimeZone("GMT+1260"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^
-    TimeZone.getTimeZone("GMT+01:00:60"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^
-    TimeZone.getTimeZone("GMT+010030"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^
-    TimeZone.getTimeZone("GMT-080030"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^
-    TimeZone.getTimeZone("GMT+0100:30"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^
-    TimeZone.getTimeZone("GMT+01:0030"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^
-    TimeZone.getTimeZone("GMT1"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^
-    TimeZone.getTimeZone("GMT12"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^
-    TimeZone.getTimeZone("GMT+"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^
-    TimeZone.getTimeZone("GMT+ "); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^
-    TimeZone.getTimeZone("GMT- "); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^
-    TimeZone.getTimeZone("UTC+0"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^
-    TimeZone.getTimeZone("UTC+1"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^
-    TimeZone.getTimeZone("UT+1"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^
+    TimeZone.getTimeZone("GMT+24");
+
+    TimeZone.getTimeZone("GMT-25");
+
+    TimeZone.getTimeZone("GMT+01:60");
+
+    TimeZone.getTimeZone("GMT-8:99");
+
+    TimeZone.getTimeZone("GMT+1260");
+
+    TimeZone.getTimeZone("GMT+01:00:60");
+
+    TimeZone.getTimeZone("GMT+010030");
+
+    TimeZone.getTimeZone("GMT-080030");
+
+    TimeZone.getTimeZone("GMT+0100:30");
+
+    TimeZone.getTimeZone("GMT+01:0030");
+
+    TimeZone.getTimeZone("GMT1");
+
+    TimeZone.getTimeZone("GMT12");
+
+    TimeZone.getTimeZone("GMT+");
+
+    TimeZone.getTimeZone("GMT+ ");
+
+    TimeZone.getTimeZone("GMT- ");
+
+    TimeZone.getTimeZone("UTC+0");
+
+    TimeZone.getTimeZone("UTC+1");
+
+    TimeZone.getTimeZone("UT+1");
+
   }
 
   void constantsAndConcatenation() {
-    TimeZone.getTimeZone(VALID_CONST); // Compliant
-    TimeZone.getTimeZone(INVALID_CONST); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^
-    TimeZone.getTimeZone(SPACED_CONST); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^
-    TimeZone.getTimeZone("America/" + "Los_Angeles"); // Compliant
-    TimeZone.getTimeZone("America/" + "Los_Angele"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^^^^^^^^^^^
-    TimeZone.getTimeZone("America/" + "Los Angeles"); // Noncompliant [[quickfixes=!]]
-//                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    TimeZone.getTimeZone(VALID_CONST);
+    TimeZone.getTimeZone(INVALID_CONST);
+
+    TimeZone.getTimeZone(SPACED_CONST);
+
+    TimeZone.getTimeZone("America/" + "Los_Angeles");
+    TimeZone.getTimeZone("America/" + "Los_Angele");
+
+    TimeZone.getTimeZone("America/" + "Los Angeles");
+
   }
 
   void dynamicAndEdgeCases(String dynamicZone) {
-    TimeZone.getTimeZone(dynamicZone); // Compliant
-    TimeZone.getTimeZone(getDynamicZone()); // Compliant
-    TimeZone.getTimeZone((String) null); // Compliant
-    TimeZone.getTimeZone(java.time.ZoneId.of("UTC")); // Compliant
-    java.time.ZoneId.of("America/Los_Angeles"); // Compliant
-    new OtherClass().getTimeZone("America/Los_Angele"); // Compliant
+    TimeZone.getTimeZone(dynamicZone);
+    TimeZone.getTimeZone(getDynamicZone());
+    TimeZone.getTimeZone((String) null);
+    TimeZone.getTimeZone(java.time.ZoneId.of("UTC"));
+    java.time.ZoneId.of("America/Los_Angeles");
+    new OtherClass().getTimeZone("America/Los_Angele");
   }
 
   void compliantCases() {

@@ -1,0 +1,652 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 12,
+                  "endLine": 11,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 12,
+                        "endLine": 11,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 16,
+                  "endLine": 127,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 127,
+                        "startColumn": 16,
+                        "endLine": 127,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 14,
+                  "endLine": 140,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 140,
+                        "startColumn": 14,
+                        "endLine": 140,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 20,
+                  "endLine": 147,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 147,
+                        "startColumn": 20,
+                        "endLine": 147,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 14,
+                  "endLine": 158,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 158,
+                        "startColumn": 14,
+                        "endLine": 158,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 167,
+                  "startColumn": 14,
+                  "endLine": 167,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 167,
+                        "startColumn": 14,
+                        "endLine": 167,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 5,
+                  "endLine": 18,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 5,
+                        "endLine": 18,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 12,
+                  "endLine": 25,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 25,
+                        "startColumn": 12,
+                        "endLine": 25,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 18,
+                  "endLine": 32,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 32,
+                        "startColumn": 18,
+                        "endLine": 32,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 24,
+                  "endLine": 39,
+                  "endColumn": 62
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 24,
+                        "endLine": 39,
+                        "endColumn": 58
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 14,
+                  "endLine": 65,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 14,
+                        "endLine": 65,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 20,
+                  "endLine": 76,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 76,
+                        "startColumn": 20,
+                        "endLine": 76,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9434",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant qualifier."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantQualifiedThisCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 16,
+                  "endLine": 88,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove the redundant qualifier"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RedundantQualifiedThisCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 88,
+                        "startColumn": 16,
+                        "endLine": 88,
+                        "endColumn": 26
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

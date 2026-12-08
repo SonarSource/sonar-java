@@ -21,18 +21,18 @@ class BoxedBooleanExpressionsCheckSample {
   public void ifPresentOrElseOptionalBoolean() {
     optionalBoolean()
       .ifPresentOrElse(b -> {
-        if (b) { // Compliant, b can not be null in the context of ifPresentOrElse
+        if (b) {
         }
       }, () -> {
       });
     // coverage
     List<Runnable> zeroArg = List.of(() -> {}, () -> {});
     List<Consumer<String>> oneArg = List.of(x -> {}, x -> {});
-    List<BiFunction<Boolean, Boolean, Boolean>> twoArg = List.of((a, b) -> a ? b : false); // Noncompliant
+    List<BiFunction<Boolean, Boolean, Boolean>> twoArg = List.of((a, b) -> a ? b : false);
   }
 
   public String lambdaWithBooleanParameter() {
-    Function<Boolean, String> function = b -> b ? "truthy" : "falsey"; // Noncompliant
+    Function<Boolean, String> function = b -> b ? "truthy" : "falsey";
     return  "foo";
   }
 
@@ -50,27 +50,27 @@ class BoxedBooleanExpressionsCheckSample {
   public String mapOptionalBoolean2() {
     Boolean b1 = getSurprizeBoxedBoolean();
     return optionalBoolean()
-      .map(b -> b1 ? "truthy" : "falsey") // Noncompliant
+      .map(b -> b1 ? "truthy" : "falsey")
       .orElse("mystery");
   }
   public String lambdaUsedInMapLater() {
     // FP because the lambda is only called in places where the argument cannot be null
-    Function<Boolean, String> function = b -> b ? "truthy" : "falsey"; // Noncompliant
+    Function<Boolean, String> function = b -> b ? "truthy" : "falsey";
     return optionalBoolean().map(function).orElse("empty");
   }
 
   String foo(Object value) {
     if (value == null) return "";
-    return (Boolean) value ? "1" : "0"; // Compliant
+    return (Boolean) value ? "1" : "0";
   }
 
   String foo(String value) {
     if (value == null) return "";
-    return Boolean.parseBoolean(value) ? "1" : "0"; // Compliant
+    return Boolean.parseBoolean(value) ? "1" : "0";
   }
 
   String foo2(Object value) {
-    return (Boolean) value ? "1" : "0"; // Noncompliant
+    return (Boolean) value ? "1" : "0";
   }
 
   void emptyFor(Boolean B) {
@@ -80,13 +80,13 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedFor1(Boolean B) {
-    for (;B;) { // Noncompliant {{Use a primitive boolean expression here.}}
+    for (;B;) {
       foo();
     }
   }
 
   void boxedFor2(Boolean B) {
-    for (;Boolean.TRUE.equals(B);) { // Compliant
+    for (;Boolean.TRUE.equals(B);) {
       foo();
     }
   }
@@ -104,13 +104,13 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedWhile1(Boolean B) {
-    while (B) { // Noncompliant
+    while (B) {
       foo();
     }
   }
 
   void boxedWhil2(Boolean B) {
-    while (Boolean.TRUE.equals(B)) { // Compliant
+    while (Boolean.TRUE.equals(B)) {
       foo();
     }
   }
@@ -130,13 +130,13 @@ class BoxedBooleanExpressionsCheckSample {
   void boxedDoWhile1(Boolean B) {
     do {
       foo();
-    } while (B); // Noncompliant
+    } while (B);
   }
 
   void boxedDoWhile2(Boolean B) {
     do {
       foo();
-    } while (Boolean.TRUE.equals(B)); // Compliant
+    } while (Boolean.TRUE.equals(B));
   }
 
   void primitiveDoWhile(boolean b) {
@@ -152,7 +152,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedIf1(Boolean B) {
-    if (B) { // Noncompliant
+    if (B) {
       foo();
     } else {
       bar();
@@ -160,7 +160,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedIf2(Boolean B) {
-    if (Boolean.TRUE.equals(B)) { // Compliant
+    if (Boolean.TRUE.equals(B)) {
       foo();
     } else {
       bar();
@@ -184,7 +184,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedNotEqual1(Boolean B, boolean b) {
-    if (B != b) { // Noncompliant
+    if (B != b) {
       foo();
     } else {
       bar();
@@ -192,7 +192,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedNotEqual2(Boolean B, boolean b) {
-    if (b != B) { // Noncompliant
+    if (b != B) {
       foo();
     } else {
       bar();
@@ -216,7 +216,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedEqual1(Boolean B, boolean b) {
-    if (B == b) { // Noncompliant
+    if (B == b) {
       foo();
     } else {
       bar();
@@ -224,7 +224,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedEqual2(Boolean B, boolean b) {
-    if (b == B) { // Noncompliant
+    if (b == B) {
       foo();
     } else {
       bar();
@@ -272,7 +272,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void compoundCheck(Boolean B, boolean b, boolean v) {
-    if (b != v && B) { // Noncompliant
+    if (b != v && B) {
       foo();
     } else {
       bar();
@@ -288,7 +288,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedComplement(Boolean B) {
-    if (!B) { // Noncompliant
+    if (!B) {
       foo();
     } else {
       bar();
@@ -304,7 +304,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedFunction1() {
-    if (True()) { // Noncompliant
+    if (True()) {
       foo();
     } else {
       bar();
@@ -320,7 +320,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedFunction3(boolean b) {
-    if (True() || b) { // Noncompliant
+    if (True() || b) {
       foo();
     } else {
       bar();
@@ -344,7 +344,7 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void boxedOptional2() {
-    if (Optional.of(True()).orElse(null)) { // Noncompliant
+    if (Optional.of(True()).orElse(null)) {
       foo();
     } else {
       bar();
@@ -352,33 +352,33 @@ class BoxedBooleanExpressionsCheckSample {
   }
 
   void nonNullStuff() {
-    if (getNotNull()) { // Compliant
+    if (getNotNull()) {
       foo();
     }
 
-    if (getNonnull()) { // Compliant
+    if (getNonnull()) {
       foo();
     }
 
-    if (getCustomNonNull()) { // Compliant
+    if (getCustomNonNull()) {
       foo();
     }
 
-    if (getNullable()) { // Noncompliant
+    if (getNullable()) {
       foo();
     }
   }
 
   Object boxedConditional1(Boolean B) {
-    return B ? foo() : bar(); // Noncompliant
+    return B ? foo() : bar();
   }
 
   Object boxedConditional2(Boolean B) {
-    return Boolean.TRUE.equals(B) ? foo() : bar(); // Compliant
+    return Boolean.TRUE.equals(B) ? foo() : bar();
   }
 
   Object boxedConditional3(Boolean B, boolean b) {
-    return B != b ? foo() : bar(); // Noncompliant
+    return B != b ? foo() : bar();
   }
 
   Object nullCheckConditional(Boolean B) {
@@ -423,32 +423,32 @@ class BoxedBooleanExpressionsCheckSample {
     final Boolean alwaysTrue = Boolean.TRUE;
     Boolean checkedBeforeUse = getSurprizeBoxedBoolean();
     if (checkedBeforeUse != null) {
-      for (; checkedBeforeUse; )  {} // Compliant because the variable is checked before use
+      for (; checkedBeforeUse; )  {}
     }
     Boolean checkedBeforeUse2 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse2 == null) {
       return;
     }
-    for (; checkedBeforeUse2; ) {} // Compliant because the variable is checked before use
+    for (; checkedBeforeUse2; ) {}
     Boolean checkedBeforeUse3 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse3 == null) {
-      for (; checkedBeforeUse3; ) {} // Compliant FN because the value is checked but still used
+      for (; checkedBeforeUse3; ) {}
     }
     Boolean checkedBeforeUse4 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse4 == alwaysTrue) {
-      for (; checkedBeforeUse4; ) {} // Noncompliant
+      for (; checkedBeforeUse4; ) {}
     }
     Boolean checkedBeforeUse5 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse5 == Boolean.TRUE) {
-      for (; checkedBeforeUse5; ) {} // Noncompliant
+      for (; checkedBeforeUse5; ) {}
     }
     Boolean checkedBeforeUse6 = getSurprizeBoxedBoolean();
     if (alwaysTrue.equals(checkedBeforeUse6)) {
-      for (; checkedBeforeUse6; ) {} // Noncompliant
+      for (; checkedBeforeUse6; ) {}
     }
     Boolean checkedBeforeUse7 = getSurprizeBoxedBoolean();
     if (Boolean.FALSE.equals(checkedBeforeUse7)) {
-      for (; checkedBeforeUse7; ) {} // Noncompliant
+      for (; checkedBeforeUse7; ) {}
     }
 
     Boolean checkedBeforeUse8 = getSurprizeBoxedBoolean();
@@ -459,17 +459,17 @@ class BoxedBooleanExpressionsCheckSample {
     Boolean checkedBeforeUse13 = getSurprizeBoxedBoolean();
     if (1 == 2) {
     } else if (checkedBeforeUse8 != null) {
-      for (; checkedBeforeUse8; ) {} // Compliant because the variable is checked before use
+      for (; checkedBeforeUse8; ) {}
     } else if (checkedBeforeUse9 == null) {
-      for (; checkedBeforeUse9; ) {} // Compliant FN because the value is checked but sill used
+      for (; checkedBeforeUse9; ) {}
     } else if (checkedBeforeUse10 == alwaysTrue) {
-      for (; checkedBeforeUse10; ) {} // Noncompliant
+      for (; checkedBeforeUse10; ) {}
     } else if (checkedBeforeUse11 == Boolean.FALSE) {
-      for (; checkedBeforeUse11; ) {} // Noncompliant
+      for (; checkedBeforeUse11; ) {}
     } else if (alwaysTrue.equals(checkedBeforeUse12)) {
-      for (; checkedBeforeUse12; ) {} // Noncompliant
+      for (; checkedBeforeUse12; ) {}
     } else if (Boolean.FALSE.equals(checkedBeforeUse13)) {
-      for (; checkedBeforeUse13; ) {} // Noncompliant
+      for (; checkedBeforeUse13; ) {}
     }
 }
 
@@ -477,32 +477,32 @@ class BoxedBooleanExpressionsCheckSample {
     final Boolean alwaysTrue = Boolean.TRUE;
     Boolean checkedBeforeUse = getSurprizeBoxedBoolean();
     if (checkedBeforeUse != null) {
-      while (checkedBeforeUse)  {} // Compliant because the variable is checked before use
+      while (checkedBeforeUse)  {}
     }
     Boolean checkedBeforeUse2 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse2 == null) {
       return;
     }
-    while (checkedBeforeUse2)  {} // Compliant because the variable is checked before use
+    while (checkedBeforeUse2)  {}
     Boolean checkedBeforeUse3 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse3 == null) {
-      while (checkedBeforeUse3) {} // Compliant FN because the value is checked but still used
+      while (checkedBeforeUse3) {}
     }
     Boolean checkedBeforeUse4 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse4 == alwaysTrue) {
-      while (checkedBeforeUse4)  {} // Noncompliant
+      while (checkedBeforeUse4)  {}
     }
     Boolean checkedBeforeUse5 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse5 == Boolean.TRUE) {
-      while (checkedBeforeUse5) {} // Noncompliant
+      while (checkedBeforeUse5) {}
     }
     Boolean checkedBeforeUse6 = getSurprizeBoxedBoolean();
     if (alwaysTrue.equals(checkedBeforeUse6)) {
-      while (checkedBeforeUse6) {} // Noncompliant
+      while (checkedBeforeUse6) {}
     }
     Boolean checkedBeforeUse7 = getSurprizeBoxedBoolean();
     if (Boolean.FALSE.equals(checkedBeforeUse7)) {
-      while (checkedBeforeUse7) {} // Noncompliant
+      while (checkedBeforeUse7) {}
     }
 
     Boolean checkedBeforeUse8 = getSurprizeBoxedBoolean();
@@ -513,17 +513,17 @@ class BoxedBooleanExpressionsCheckSample {
     Boolean checkedBeforeUse13 = getSurprizeBoxedBoolean();
     if (1 == 2) {
     } else if (checkedBeforeUse8 != null) {
-      while (checkedBeforeUse8) {} // Compliant because the variable is checked before use
+      while (checkedBeforeUse8) {}
     } else if (checkedBeforeUse9 == null) {
-      while (checkedBeforeUse9) {} // Compliant FN because the value is checked but sill used
+      while (checkedBeforeUse9) {}
     } else if (checkedBeforeUse10 == alwaysTrue) {
-      while (checkedBeforeUse10) {} // Noncompliant
+      while (checkedBeforeUse10) {}
     } else if (checkedBeforeUse11 == Boolean.FALSE) {
-      while (checkedBeforeUse11) {} // Noncompliant
+      while (checkedBeforeUse11) {}
     } else if (alwaysTrue.equals(checkedBeforeUse12)) {
-      while (checkedBeforeUse12) {} // Noncompliant
+      while (checkedBeforeUse12) {}
     } else if (Boolean.FALSE.equals(checkedBeforeUse13)) {
-      while (checkedBeforeUse13) {} // Noncompliant
+      while (checkedBeforeUse13) {}
     }
   }
 
@@ -532,32 +532,32 @@ class BoxedBooleanExpressionsCheckSample {
     Boolean checkedBeforeUse = getSurprizeBoxedBoolean();
     if (checkedBeforeUse != null) {
       do {}
-      while (checkedBeforeUse); // Compliant because the variable is checked before use
+      while (checkedBeforeUse);
     }
     Boolean checkedBeforeUse2 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse2 == null) {
       return;
     }
-    do {} while (checkedBeforeUse2); // Compliant because the variable is checked before use
+    do {} while (checkedBeforeUse2);
     Boolean checkedBeforeUse3 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse3 == null) {
-      do {} while (checkedBeforeUse3); // Compliant FN because the value is checked but still used
+      do {} while (checkedBeforeUse3);
     }
     Boolean checkedBeforeUse4 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse4 == alwaysTrue) {
-      do {} while (checkedBeforeUse4); // Noncompliant
+      do {} while (checkedBeforeUse4);
     }
     Boolean checkedBeforeUse5 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse5 == Boolean.TRUE) {
-      do {} while (checkedBeforeUse5); // Noncompliant
+      do {} while (checkedBeforeUse5);
     }
     Boolean checkedBeforeUse6 = getSurprizeBoxedBoolean();
     if (alwaysTrue.equals(checkedBeforeUse6)) {
-      do {} while (checkedBeforeUse6); // Noncompliant
+      do {} while (checkedBeforeUse6);
     }
     Boolean checkedBeforeUse7 = getSurprizeBoxedBoolean();
     if (Boolean.FALSE.equals(checkedBeforeUse7)) {
-      do {} while (checkedBeforeUse7); // Noncompliant
+      do {} while (checkedBeforeUse7);
     }
 
     Boolean checkedBeforeUse8 = getSurprizeBoxedBoolean();
@@ -568,17 +568,17 @@ class BoxedBooleanExpressionsCheckSample {
     Boolean checkedBeforeUse13 = getSurprizeBoxedBoolean();
     if (1 == 2) {
     } else if (checkedBeforeUse8 != null) {
-      do {} while (checkedBeforeUse8); // Compliant because the variable is checked before use
+      do {} while (checkedBeforeUse8);
     } else if (checkedBeforeUse9 == null) {
-      do {} while (checkedBeforeUse9); // Compliant FN because the value is checked but sill used
+      do {} while (checkedBeforeUse9);
     } else if (checkedBeforeUse10 == alwaysTrue) {
-      do {} while (checkedBeforeUse10); // Noncompliant
+      do {} while (checkedBeforeUse10);
     } else if (checkedBeforeUse11 == Boolean.FALSE) {
-      do {} while (checkedBeforeUse11); // Noncompliant
+      do {} while (checkedBeforeUse11);
     } else if (alwaysTrue.equals(checkedBeforeUse12)) {
-      do {} while (checkedBeforeUse12); // Noncompliant
+      do {} while (checkedBeforeUse12);
     } else if (Boolean.FALSE.equals(checkedBeforeUse13)) {
-      do {} while (checkedBeforeUse13); // Noncompliant
+      do {} while (checkedBeforeUse13);
     }
   }
 
@@ -586,34 +586,34 @@ class BoxedBooleanExpressionsCheckSample {
     final Boolean alwaysTrue = Boolean.TRUE;
     Boolean checkedBeforeUse = getSurprizeBoxedBoolean();
     if (checkedBeforeUse != null) {
-      if (checkedBeforeUse) { // Compliant because the variable is checked before use
+      if (checkedBeforeUse) {
       } else {}
     }
     Boolean checkedBeforeUse2 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse2 == null) {
       return;
     }
-    if (checkedBeforeUse2) { // Compliant because the variable is checked before use
+    if (checkedBeforeUse2) {
     } else {}
     Boolean checkedBeforeUse3 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse3 == null) {
-      if (checkedBeforeUse3) {} // Compliant FN because the value is checked but still used
+      if (checkedBeforeUse3) {}
     }
     Boolean checkedBeforeUse4 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse4 == alwaysTrue) {
-      if (checkedBeforeUse4) {} // Noncompliant
+      if (checkedBeforeUse4) {}
     }
     Boolean checkedBeforeUse5 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse5 == Boolean.TRUE) {
-      if (checkedBeforeUse5) {} // Noncompliant
+      if (checkedBeforeUse5) {}
     }
     Boolean checkedBeforeUse6 = getSurprizeBoxedBoolean();
     if (alwaysTrue.equals(checkedBeforeUse6)) {
-      if (checkedBeforeUse6) {} // Noncompliant
+      if (checkedBeforeUse6) {}
     }
     Boolean checkedBeforeUse7 = getSurprizeBoxedBoolean();
     if (Boolean.FALSE.equals(checkedBeforeUse7)) {
-      if (checkedBeforeUse7) {} // Noncompliant
+      if (checkedBeforeUse7) {}
     }
 
     Boolean checkedBeforeUse8 = getSurprizeBoxedBoolean();
@@ -624,17 +624,17 @@ class BoxedBooleanExpressionsCheckSample {
     Boolean checkedBeforeUse13 = getSurprizeBoxedBoolean();
     if (1 == 2) {
     } else if (checkedBeforeUse8 != null) {
-      if (checkedBeforeUse8) {} // Compliant because the variable is checked before use
+      if (checkedBeforeUse8) {}
     } else if (checkedBeforeUse9 == null) {
-      if (checkedBeforeUse9) {} // Compliant FN because the value is checked but sill used
+      if (checkedBeforeUse9) {}
     } else if (checkedBeforeUse10 == alwaysTrue) {
-      if (checkedBeforeUse10) {} // Noncompliant
+      if (checkedBeforeUse10) {}
     } else if (checkedBeforeUse11 == Boolean.FALSE) {
-      if (checkedBeforeUse11) {} // Noncompliant
+      if (checkedBeforeUse11) {}
     } else if (alwaysTrue.equals(checkedBeforeUse12)) {
-      if (checkedBeforeUse12) {} // Noncompliant
+      if (checkedBeforeUse12) {}
     } else if (Boolean.FALSE.equals(checkedBeforeUse13)) {
-      if (checkedBeforeUse13) {} // Noncompliant
+      if (checkedBeforeUse13) {}
     }
   }
 
@@ -643,32 +643,32 @@ class BoxedBooleanExpressionsCheckSample {
     final Boolean alwaysTrue = Boolean.TRUE;
     Boolean checkedBeforeUse = getSurprizeBoxedBoolean();
     if (checkedBeforeUse != null) {
-      ignored = (checkedBeforeUse ? "a" : "b"); // Compliant because the variable is checked before use
+      ignored = (checkedBeforeUse ? "a" : "b");
     }
     Boolean checkedBeforeUse2 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse2 == null) {
       return;
     }
-    ignored = (checkedBeforeUse2 ? "a" : "b"); // Compliant because the variable is checked before use
+    ignored = (checkedBeforeUse2 ? "a" : "b");
     Boolean checkedBeforeUse3 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse3 == null) {
-      ignored = (checkedBeforeUse3 ? "a" : "b"); // Compliant FN because the value is checked but still used
+      ignored = (checkedBeforeUse3 ? "a" : "b");
     }
     Boolean checkedBeforeUse4 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse4 == alwaysTrue) {
-      ignored = (checkedBeforeUse4 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse4 ? "a" : "b");
     }
     Boolean checkedBeforeUse5 = getSurprizeBoxedBoolean();
     if (checkedBeforeUse5 == Boolean.TRUE) {
-      ignored = (checkedBeforeUse5 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse5 ? "a" : "b");
     }
     Boolean checkedBeforeUse6 = getSurprizeBoxedBoolean();
     if (alwaysTrue.equals(checkedBeforeUse6)) {
-      ignored = (checkedBeforeUse6 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse6 ? "a" : "b");
     }
     Boolean checkedBeforeUse7 = getSurprizeBoxedBoolean();
     if (Boolean.FALSE.equals(checkedBeforeUse7)) {
-      ignored = (checkedBeforeUse7 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse7 ? "a" : "b");
     }
 
     Boolean checkedBeforeUse8 = getSurprizeBoxedBoolean();
@@ -679,17 +679,17 @@ class BoxedBooleanExpressionsCheckSample {
     Boolean checkedBeforeUse13 = getSurprizeBoxedBoolean();
     if (1 == 2) {
     } else if (checkedBeforeUse8 != null) {
-      ignored = (checkedBeforeUse8 ? "a" : "b"); // Compliant because the variable is checked before use
+      ignored = (checkedBeforeUse8 ? "a" : "b");
     } else if (checkedBeforeUse9 == null) {
-      ignored = (checkedBeforeUse9 ? "a" : "b"); // Compliant FN because the value is checked but sill used
+      ignored = (checkedBeforeUse9 ? "a" : "b");
     } else if (checkedBeforeUse10 == alwaysTrue) {
-      ignored = (checkedBeforeUse10 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse10 ? "a" : "b");
     } else if (checkedBeforeUse11 == Boolean.FALSE) {
-      ignored = (checkedBeforeUse11 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse11 ? "a" : "b");
     } else if (alwaysTrue.equals(checkedBeforeUse12)) {
-      ignored = (checkedBeforeUse12 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse12 ? "a" : "b");
     } else if (Boolean.FALSE.equals(checkedBeforeUse13)) {
-      ignored = (checkedBeforeUse13 ? "a" : "b"); // Noncompliant
+      ignored = (checkedBeforeUse13 ? "a" : "b");
     }
   }
 
@@ -753,7 +753,7 @@ class BoxedBooleanExpressionsCheckSample {
       ignored = (forDoesNotCoverUse ? "a" : "b"); // false-negative, first usage is a null check
     }
     Boolean conditonalUsedBeforeCheck = getSurprizeBoxedBoolean();
-    ignored = conditonalUsedBeforeCheck ? "a" : " b"; // Noncompliant
+    ignored = conditonalUsedBeforeCheck ? "a" : " b";
     if (conditonalUsedBeforeCheck == null) {
       // ... Do something
     }
@@ -762,9 +762,9 @@ class BoxedBooleanExpressionsCheckSample {
   void multipleUsageButNoCheck() {
     Boolean flag = getSurprizeBoxedBoolean();
     String ignored = null;
-    if (flag) { // Noncompliant
+    if (flag) {
       ignored = "a";
-    } else if (flag) { // Noncompliant
+    } else if (flag) {
       ignored = "b";
     }
   }
@@ -784,7 +784,7 @@ class BoxedBooleanExpressionsCheckSample {
     xs.add(true);
 
     xs.forEach(b -> {
-      if (b) { // Noncompliant
+      if (b) {
         foo();
       } else {
         bar();
@@ -792,7 +792,7 @@ class BoxedBooleanExpressionsCheckSample {
     });
 
     xs.forEach((Boolean b) -> {
-      if (b) { // Noncompliant
+      if (b) {
         foo();
       } else {
         bar();
@@ -811,7 +811,7 @@ class BoxedBooleanExpressionsCheckSample {
 
     Boolean badBoolean = getSurprizeBoxedBoolean();
 
-    if(badBoolean) { // Noncompliant
+    if(badBoolean) {
       foo();
     } else {
       bar();

@@ -5,78 +5,78 @@ import java.util.regex.Pattern;
 
 public class ImpossibleBoundariesCheckSample {
 
-  @Email(regexp = "$USER") // Noncompliant {{Remove or replace this boundary that will never match because it appears before mandatory input.}}
-//                 ^
+  @Email(regexp = "$USER")
+
   String email;
 
   void noncompliant(String str) {
 
-    str.matches("$[a-z]^"); // Noncompliant {{Remove or replace this boundary that will never match because it appears before mandatory input.}} {{Remove or replace this boundary that will never match because it appears after mandatory input.}}
-    str.matches("$[a-z]"); // Noncompliant {{Remove or replace this boundary that will never match because it appears before mandatory input.}}
-//               ^
-    str.matches("$(abc)"); // Noncompliant
-//               ^
-    str.matches("[a-z]^"); // Noncompliant
-//                    ^
-    str.matches("\\Z[a-z]"); // Noncompliant
-//               ^^^
-    str.matches("\\z[a-z]"); // Noncompliant
-//               ^^^
-    str.matches("[a-z]\\A"); // Noncompliant
-//                    ^^^
-    str.matches("($)a"); // Noncompliant
-//                ^
-    str.matches("a$|$a"); // Noncompliant
-//                  ^
-    str.matches("^a|a^"); // Noncompliant
-//                   ^
-    str.matches("a(b|^)"); // Noncompliant
-//                   ^
-    str.matches("(?=abc^)"); // Noncompliant
-//                     ^
-    str.matches("(?!abc^)"); // Noncompliant
-//                     ^
-    str.matches("abc(?=^abc)"); // Noncompliant
-//                     ^
-    str.matches("abc(?<=$abc)"); // Noncompliant
-//                      ^
-    str.matches("abc(?<=abc$)def"); // Noncompliant
-//                         ^
-    str.matches("abc(?<!abc$)def"); // Noncompliant
-//                         ^
-    str.matches("(?:abc(X|^))*Y?"); // Noncompliant
-//                        ^
+    str.matches("$[a-z]^");
+    str.matches("$[a-z]");
+
+    str.matches("$(abc)");
+
+    str.matches("[a-z]^");
+
+    str.matches("\\Z[a-z]");
+
+    str.matches("\\z[a-z]");
+
+    str.matches("[a-z]\\A");
+
+    str.matches("($)a");
+
+    str.matches("a$|$a");
+
+    str.matches("^a|a^");
+
+    str.matches("a(b|^)");
+
+    str.matches("(?=abc^)");
+
+    str.matches("(?!abc^)");
+
+    str.matches("abc(?=^abc)");
+
+    str.matches("abc(?<=$abc)");
+
+    str.matches("abc(?<=abc$)def");
+
+    str.matches("abc(?<!abc$)def");
+
+    str.matches("(?:abc(X|^))*Y?");
+
   }
 
   void probablyNonCompliant(String str) {
-    str.matches("$.*"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears before mandatory input.}}
-    str.matches("$.?"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears before mandatory input.}}
+    str.matches("$.*");
+    str.matches("$.?");
 
-    str.matches("$a*"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears before mandatory input.}}
-    str.matches("$a?"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears before mandatory input.}}
-    str.matches("$[abc]*"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears before mandatory input.}}
-    str.matches("$[abc]?"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears before mandatory input.}}
+    str.matches("$a*");
+    str.matches("$a?");
+    str.matches("$[abc]*");
+    str.matches("$[abc]?");
 
-    str.matches(".*^"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears after mandatory input.}}
-    str.matches(".?^"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears after mandatory input.}}
+    str.matches(".*^");
+    str.matches(".?^");
 
-    str.matches("a*^"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears after mandatory input.}}
-    str.matches("a?^"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears after mandatory input.}}
-    str.matches("[abc]*^"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears after mandatory input.}}
-    str.matches("[abc]?^"); // Noncompliant {{Remove or replace this boundary that can only match if the previous part matched the empty string because it appears after mandatory input.}}
+    str.matches("a*^");
+    str.matches("a?^");
+    str.matches("[abc]*^");
+    str.matches("[abc]?^");
 
- // Noncompliant@+1
-    str.matches("$.*^"); // Noncompliant
- // Noncompliant@+1
-    str.matches("$.?^"); // Noncompliant
- // Noncompliant@+1
-    str.matches("$a*^"); // Noncompliant
- // Noncompliant@+1
-    str.matches("$a?^"); // Noncompliant
- // Noncompliant@+1
-    str.matches("$[abc]*^"); // Noncompliant
- // Noncompliant@+1
-    str.matches("$[abc]?^"); // Noncompliant
+
+    str.matches("$.*^");
+
+    str.matches("$.?^");
+
+    str.matches("$a*^");
+
+    str.matches("$a?^");
+
+    str.matches("$[abc]*^");
+
+    str.matches("$[abc]?^");
   }
 
   void compliant(String str) {
@@ -104,20 +104,20 @@ public class ImpossibleBoundariesCheckSample {
   }
 
   void consideringNewLines() {
-    Pattern.compile("a\\n^b$", Pattern.MULTILINE); // Compliant, matches "a\nb"
-    Pattern.compile("(?m)a\\n^b$"); // Compliant
-    Pattern.compile("a\\n^b$"); // Noncompliant
+    Pattern.compile("a\\n^b$", Pattern.MULTILINE);
+    Pattern.compile("(?m)a\\n^b$");
+    Pattern.compile("a\\n^b$");
 
     // Even if the usage of "$" is suspicious and redundant, we do not raise an issue
-    Pattern.compile("a$\nb", Pattern.MULTILINE); // Compliant, matches "a\nb"
-    Pattern.compile("(?m)a$\nb"); // Compliant
-    Pattern.compile("(?m)^1$\n2"); // Compliant
-    Pattern.compile("a$\nb"); // Noncompliant
+    Pattern.compile("a$\nb", Pattern.MULTILINE);
+    Pattern.compile("(?m)a$\nb");
+    Pattern.compile("(?m)^1$\n2");
+    Pattern.compile("a$\nb");
 
     Pattern.compile("^a$\r?\n?");
-    Pattern.compile("^a$\r?\n?b"); // Noncompliant
+    Pattern.compile("^a$\r?\n?b");
     Pattern.compile("^a$.*", Pattern.DOTALL);
-    Pattern.compile("^a$.*"); // Noncompliant
+    Pattern.compile("^a$.*");
   }
 
 }

@@ -6,23 +6,23 @@ class DanglingElseStatementsCheckSample {
     int d = 0, e = 0;
 
     if (a)
-      d++;        // Compliant, missing else clause
+      d++;
 
     if (a)
       d++;
-    else          // Compliant, not nested
+    else
       e++;
 
     if (a)
       d++;
-    else if (b)   // Compliant, else if construct
+    else if (b)
       e++;
     else
       d = e;
 
     if (a)
       d++;
-    else if (b)   // Compliant, else if constructs
+    else if (b)
       e++;
     else if (d > e)
       e = d;
@@ -32,14 +32,14 @@ class DanglingElseStatementsCheckSample {
     if (a) {
       if (b)
         d++;
-      else        // Compliant, expected fix
+      else
         e++;
     }
 
     if (a) {
       if (b) {
         d++;
-      } else {    // Compliant, perfect style
+      } else {
         e++;
       }
     }
@@ -47,13 +47,13 @@ class DanglingElseStatementsCheckSample {
     if (a)
       if (b)
         d++;
-    else // Noncompliant {{Add explicit curly braces to avoid dangling else.}}
+    else
       e++;
 
     if (a || b)
       if (a)
         d++;
-      else if (b) // Noncompliant
+      else if (b)
         e++;
       else if (d > e)
         e = d;
@@ -63,7 +63,7 @@ class DanglingElseStatementsCheckSample {
     if (a || b) {
       if (a)
         d++;
-      else if (b) // Compliant
+      else if (b)
         e++;
       else if (d > e)
         e = d;

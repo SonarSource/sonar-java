@@ -31,12 +31,12 @@ class MethodOnlyCallsSuperCheckSample{
       return 0;
     }
 
-    public void f3() { // Noncompliant {{Remove this method to simply inherit it.}}
-//              ^^
+    public void f3() {
+
       super.f3();
     }
 
-    public int f4() { // Noncompliant
+    public int f4() {
       return super.f4();
     }
 
@@ -44,15 +44,15 @@ class MethodOnlyCallsSuperCheckSample{
       super.f5(0);
     }
 
-    public void f6(int a) { // Compliant, not the same method
+    public void f6(int a) {
       super.f7(a);
     }
 
-    public void f7(int a) { // Noncompliant
+    public void f7(int a) {
       super.f7(a);
     }
 
-    public int f8(int a) { // Noncompliant
+    public int f8(int a) {
       return super.f8(a);
     }
 
@@ -65,7 +65,7 @@ class MethodOnlyCallsSuperCheckSample{
       super.f10(b, a);
     }
 
-    public void f11(int... a) { // Noncompliant
+    public void f11(int... a) {
       super.f11(a);
     }
 
@@ -77,7 +77,7 @@ class MethodOnlyCallsSuperCheckSample{
       return;
     }
 
-    public <T> void f14() { // Noncompliant
+    public <T> void f14() {
       super.f14();
     }
 
@@ -91,7 +91,7 @@ class MethodOnlyCallsSuperCheckSample{
     }
 
     @Override
-    public void f16() { // Noncompliant
+    public void f16() {
       super.f16();
     }
 
@@ -104,17 +104,17 @@ class MethodOnlyCallsSuperCheckSample{
     }
 
     @Override
-    public boolean equals(Object obj) { // Compliant
+    public boolean equals(Object obj) {
       return super.equals(obj);
     }
 
     @Override
-    public int hashCode() { // Compliant
+    public int hashCode() {
       return super.hashCode();
     }
 
     @Override
-    public String toString() { // Compliant
+    public String toString() {
       return super.toString();
     }
 
@@ -132,7 +132,7 @@ class MethodOnlyCallsSuperCheckSample{
 
   class A2 extends Parent {
     @Override
-    public final boolean equals(Object obj) { //Compliant, equals is final
+    public final boolean equals(Object obj) {
       return super.equals(obj);
     }
 
@@ -149,22 +149,22 @@ class MethodOnlyCallsSuperCheckSample{
 
   class B extends A {
     @Override
-    public void bar1() { // Compliant
+    public void bar1() {
       super.bar1();
     }
 
     @Override
-    protected void bar2() { // Noncompliant
+    protected void bar2() {
       super.bar2();
     }
 
     @Override
-    public void bar3() { // Compliant
+    public void bar3() {
       super.bar3();
     }
 
     @Override
-    void bar4() { // Noncompliant
+    void bar4() {
       super.bar4();
     }
 
@@ -175,7 +175,7 @@ class MethodOnlyCallsSuperCheckSample{
 
   class C extends A {
     @Override
-    public void bar5() { // Noncompliant
+    public void bar5() {
       super.bar5();
     }
 
@@ -200,7 +200,7 @@ class MethodOnlyCallsSuperCheckSample{
   @AnotherAnnotation
   abstract class H extends A {
     @Override
-    protected void bar2() { // Noncompliant
+    protected void bar2() {
       super.bar2();
     }
   }
@@ -223,27 +223,27 @@ class MethodOnlyCallsSuperCheckSampleE extends MethodOnlyCallsSuperCheckSampleD 
   }
 
   @Override
-  int foo1() { // Compliant - throws an exception
+  int foo1() {
     throw new UnsupportedOperationException();
   }
 
   @Override
-  int foo2() { // Compliant - do not call same method
+  int foo2() {
     return super.foo1();
   }
 
   @Override
-  int foo3() { // Compliant
+  int foo3() {
     return new MethodOnlyCallsSuperCheckSampleE(new Object()).foo3();
   }
 
   @Override
-  int foo4() { // Compliant
+  int foo4() {
     return MethodOnlyCallsSuperCheckSampleD.staticMethod();
   }
 
   @Override
-  int foo5(Object o) { // Compliant
+  int foo5(Object o) {
     return super.foo5(new Object());
   }
 }
@@ -254,34 +254,34 @@ class MethodOnlyCallsSuperWithDifferentModifiers {
   }
   static class StandardNoncompliantCase extends BaseClass {
     @Override
-    protected void method() { // Noncompliant
+    protected void method() {
       super.method();
     }
   }
   static class OverrideMethodWithFinal extends BaseClass {
     @Override
-    protected final void method() { // Compliant, override to make the method final.
+    protected final void method() {
       super.method();
     }
   }
 
   static class OverrideMethodWithPublic extends BaseClass {
     @Override
-    public void method() { // Compliant, override to make the method public.
+    public void method() {
       super.method();
     }
   }
 
   static class OverrideMethodWitSynchronized extends BaseClass {
     @Override
-    protected synchronized void method() { // Compliant, override to make the method synchronized.
+    protected synchronized void method() {
       super.method();
     }
   }
 
   static class OverrideMethodWithStrictfp extends BaseClass {
     @Override
-    protected strictfp void method() { // Compliant, override to make the method strictfp.
+    protected strictfp void method() {
       super.method();
     }
   }

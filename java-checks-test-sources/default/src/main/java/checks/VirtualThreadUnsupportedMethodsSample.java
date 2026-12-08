@@ -20,43 +20,43 @@ public class VirtualThreadUnsupportedMethodsSample extends VirtualThreadUnsuppor
 
   void noncompliant(Thread.Builder.OfVirtual builder) {
     var vt = builder.unstarted(() -> {
-//                   ^^^^^^^^^>
+
     });
-    vt.setDaemon(true); // Noncompliant
-//     ^^^^^^^^^
-    vt.setPriority(1); // Noncompliant
-//     ^^^^^^^^^^^
-    vt.getThreadGroup(); // Noncompliant
-//     ^^^^^^^^^^^^^^
+    vt.setDaemon(true);
+
+    vt.setPriority(1);
+
+    vt.getThreadGroup();
+
     Thread.startVirtualThread(() -> {
-//         ^^^^^^^^^^^^^^^^^^>
-    }).setDaemon(true); // Noncompliant
-//     ^^^^^^^^^
+
+    }).setDaemon(true);
+
 
     var newBuilder = Thread.ofVirtual();
     var vt1 = newBuilder.unstarted(() -> {
     });
-    vt1.setDaemon(true); // Noncompliant {{Method 'setDaemon' is not supported on virtual threads.}}
-    vt1.setPriority(1); // Noncompliant {{Method 'setPriority' is not supported on virtual threads.}}
-    vt1.getThreadGroup(); // Noncompliant {{Method 'getThreadGroup' is not supported on virtual threads.}}
+    vt1.setDaemon(true);
+    vt1.setPriority(1);
+    vt1.getThreadGroup();
 
     var vt2 = Thread.ofVirtual().unstarted(() -> {
     });
-    vt2.setDaemon(true); // Noncompliant
-    vt2.setPriority(1); // Noncompliant
-    vt2.getThreadGroup(); // Noncompliant
+    vt2.setDaemon(true);
+    vt2.setPriority(1);
+    vt2.getThreadGroup();
 
     var vt3 = Thread.ofVirtual().start(() -> {
     });
-    vt3.setDaemon(true); // Noncompliant
-    vt3.setPriority(1); // Noncompliant
-    vt3.getThreadGroup(); // Noncompliant
+    vt3.setDaemon(true);
+    vt3.setPriority(1);
+    vt3.getThreadGroup();
 
     var vt4 = Thread.startVirtualThread(() -> {
     });
-    vt4.setDaemon(true); // Noncompliant
-    vt4.setPriority(1); // Noncompliant
-    vt4.getThreadGroup(); // Noncompliant
+    vt4.setDaemon(true);
+    vt4.setPriority(1);
+    vt4.getThreadGroup();
   }
 
   void compliant(){

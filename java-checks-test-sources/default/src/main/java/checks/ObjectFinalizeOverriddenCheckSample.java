@@ -21,27 +21,27 @@ class ObjectFinalizeOverriddenCheckSample {
   class Foo {
 
     @Override
-    protected void finalize() throws Throwable { // Noncompliant {{Do not override the Object.finalize() method.}}
-//                 ^^^^^^^^
+    protected void finalize() throws Throwable {
+
     }
 
-    public void foo() { // Compliant
+    public void foo() {
     }
   }
 
   class CompliantFoo {
 
     @Override
-    protected final void finalize() throws Throwable { // Compliant
+    protected final void finalize() throws Throwable {
     }
 
-    public void bar() { // Compliant
+    public void bar() {
     }
   }
 
   class NoncompliantFoo2 {
     @Override
-    protected final void finalize() throws Throwable { // Noncompliant
+    protected final void finalize() throws Throwable {
       doSomething();
     }
 
@@ -49,7 +49,7 @@ class ObjectFinalizeOverriddenCheckSample {
 
   class NoncompliantFoo3 {
     @Override
-    protected void finalize() { // Noncompliant
+    protected void finalize() {
       doSomething();
     }
   }

@@ -17,10 +17,10 @@ class IterableIteratorCheckSample implements Iterator<S4348_Foo>, Iterable<S4348
         return seq[idx++];
     }
     public Iterator<S4348_Foo> iterator() {
-        return this; // Noncompliant {{Refactor this code so that the Iterator supports multiple traversal}}
+        return this;
     }
     public Iterator<S4348_Foo> someMethod() {
-        return this; // compliant
+        return this;
     }
 }
 class ValidFooIterator implements Iterator<S4348_Foo>, Iterable<S4348_Foo> {

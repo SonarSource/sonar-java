@@ -14,12 +14,12 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(PositionBySubtraction other) {
-      int latComparison = (int) (this.latitude - other.latitude); // Noncompliant {{Use "Double.compare" or "Float.compare" to compare floating-point values.}}
-//                                             ^
+      int latComparison = (int) (this.latitude - other.latitude);
+
       if (latComparison != 0) {
         return latComparison;
       }
-      return (int) (this.longitude - other.longitude); // Noncompliant
+      return (int) (this.longitude - other.longitude);
     }
   }
 
@@ -30,7 +30,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(FloatHolder other) {
-      return (int) (this.value - other.value); // Noncompliant
+      return (int) (this.value - other.value);
     }
   }
 
@@ -39,7 +39,7 @@ class FloatingPointComparisonCheckSample {
   static class DoubleComparator implements Comparator<double[]> {
     @Override
     public int compare(double[] a, double[] b) {
-      return (int) (a[0] - b[0]); // Noncompliant
+      return (int) (a[0] - b[0]);
     }
   }
 
@@ -47,7 +47,7 @@ class FloatingPointComparisonCheckSample {
 
   void lambdaSubtraction() {
     List<double[]> list = null;
-    list.sort((a, b) -> (int) (a[0] - b[0])); // Noncompliant
+    list.sort((a, b) -> (int) (a[0] - b[0]));
   }
 
   // === Noncompliant: relational operators in compareTo ===
@@ -57,10 +57,10 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(RelationalCompareTo other) {
-      if (this.value < other.value) { // Noncompliant
+      if (this.value < other.value) {
         return -1;
       }
-      if (this.value > other.value) { // Noncompliant
+      if (this.value > other.value) {
         return 1;
       }
       return 0;
@@ -74,8 +74,8 @@ class FloatingPointComparisonCheckSample {
     public int compare(Float a, Float b) {
       float x = a;
       float y = b;
-      if (x <= y) { // Noncompliant
-        return x >= y ? 0 : -1; // Noncompliant
+      if (x <= y) {
+        return x >= y ? 0 : -1;
       }
       return 1;
     }
@@ -88,8 +88,8 @@ class FloatingPointComparisonCheckSample {
     list.sort((a, b) -> {
       double x = a;
       double y = b;
-      if (x > y) return 1; // Noncompliant
-      if (x < y) return -1; // Noncompliant
+      if (x > y) return 1;
+      if (x < y) return -1;
       return 0;
     });
   }
@@ -101,7 +101,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(CorrectCompareTo other) {
-      return Double.compare(this.value, other.value); // Compliant
+      return Double.compare(this.value, other.value);
     }
   }
 
@@ -112,7 +112,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(CorrectFloatCompareTo other) {
-      return Float.compare(this.value, other.value); // Compliant
+      return Float.compare(this.value, other.value);
     }
   }
 
@@ -121,7 +121,7 @@ class FloatingPointComparisonCheckSample {
   static class CorrectComparator implements Comparator<double[]> {
     @Override
     public int compare(double[] a, double[] b) {
-      return Double.compare(a[0], b[0]); // Compliant
+      return Double.compare(a[0], b[0]);
     }
   }
 
@@ -129,7 +129,7 @@ class FloatingPointComparisonCheckSample {
 
   void lambdaCorrect() {
     List<double[]> list = null;
-    list.sort((a, b) -> Double.compare(a[0], b[0])); // Compliant
+    list.sort((a, b) -> Double.compare(a[0], b[0]));
   }
 
   // === Compliant: integer subtraction in compareTo ===
@@ -139,7 +139,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(IntegerCompareTo other) {
-      return this.value - other.value; // Compliant - not floating-point
+      return this.value - other.value;
     }
   }
 
@@ -150,21 +150,21 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(IntegerRelational other) {
-      if (this.value < other.value) { // Compliant - not floating-point
+      if (this.value < other.value) {
         return -1;
       }
-      return this.value > other.value ? 1 : 0; // Compliant
+      return this.value > other.value ? 1 : 0;
     }
   }
 
   // === Compliant: floating-point subtraction outside compareTo/compare ===
 
   double subtract(double a, double b) {
-    return a - b; // Compliant - not in a comparison method
+    return a - b;
   }
 
   boolean isGreater(double a, double b) {
-    return a > b; // Compliant - not in a comparison method
+    return a > b;
   }
 
   // === Compliant: inner class has its own compareTo ===
@@ -174,14 +174,14 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(OuterWithInner other) {
-      return Double.compare(this.value, other.value); // Compliant
+      return Double.compare(this.value, other.value);
 
       // Inner class should be checked independently
     }
 
     static class InnerNotComparable {
       double compute(double a, double b) {
-        return a - b; // Compliant - not in a comparison method
+        return a - b;
       }
     }
   }
@@ -191,28 +191,28 @@ class FloatingPointComparisonCheckSample {
   static class LongComparator implements Comparator<long[]> {
     @Override
     public int compare(long[] a, long[] b) {
-      return (int) (a[0] - b[0]); // Compliant - not floating-point
+      return (int) (a[0] - b[0]);
     }
   }
 
   // === Compliant: abstract compareTo method (no body) ===
 
   interface CustomComparable<T> {
-    int compareTo(T other); // Compliant - abstract method, no body
+    int compareTo(T other);
   }
 
   // === Compliant: abstract compare method in Comparator (no body) ===
 
   abstract static class AbstractDoubleComparator implements Comparator<Double> {
     @Override
-    public abstract int compare(Double a, Double b); // Compliant - abstract method, no body
+    public abstract int compare(Double a, Double b);
   }
 
   // === Compliant: compare method not in a Comparator ===
 
   static class DoubleUtils {
     int compare(double a, double b) {
-      return (int) (a - b); // Compliant - not in a Comparator
+      return (int) (a - b);
     }
   }
 
@@ -223,10 +223,10 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(MixedOperands other) {
-      if (0 < other.value) { // Noncompliant
+      if (0 < other.value) {
         return -1;
       }
-      return Double.compare(this.value, other.value); // Compliant
+      return Double.compare(this.value, other.value);
     }
   }
 
@@ -237,8 +237,8 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(NonComparatorLambda other) {
-      DoubleSupplier difference = () -> this.value - other.value; // Compliant - not a Comparator
-      return Double.compare(difference.getAsDouble(), 0.0); // Compliant
+      DoubleSupplier difference = () -> this.value - other.value;
+      return Double.compare(difference.getAsDouble(), 0.0);
     }
   }
 
@@ -251,10 +251,10 @@ class FloatingPointComparisonCheckSample {
     public int compareTo(LocalClassInCompareTo other) {
       class Difference {
         double between(double a, double b) {
-          return a - b; // Compliant - not in a comparison method
+          return a - b;
         }
       }
-      return Double.compare(new Difference().between(this.value, other.value), 0.0); // Compliant
+      return Double.compare(new Difference().between(this.value, other.value), 0.0);
     }
   }
 
@@ -266,7 +266,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(DifferenceWithFloatCompare other) {
-      float d1 = this.a - this.b; // Compliant - result flows into Float.compare
+      float d1 = this.a - this.b;
       float d2 = other.a - other.b;
       return Float.compare(d1, d2);
     }
@@ -278,7 +278,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(DifferenceWithDoubleCompare other) {
-      double d1 = this.x - this.y; // Compliant - result flows into Double.compare
+      double d1 = this.x - this.y;
       double d2 = other.x - other.y;
       return Double.compare(d1, d2);
     }
@@ -292,12 +292,12 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(MixedSubtractionAndRelational other) {
-      float d1 = this.a - this.b; // Noncompliant
-//                      ^
-      float d2 = other.a - other.b; // Noncompliant
-//                       ^
-      if (d1 > d2) { // Noncompliant
-//           ^
+      float d1 = this.a - this.b;
+
+      float d2 = other.a - other.b;
+
+      if (d1 > d2) {
+
         return 1;
       }
       return Float.compare(d1, d2);
@@ -309,7 +309,7 @@ class FloatingPointComparisonCheckSample {
   void lambdaSubtractionWithCompare() {
     List<double[]> list = null;
     list.sort((a, b) -> {
-      double diff1 = a[0] - a[1]; // Compliant - result flows into Double.compare
+      double diff1 = a[0] - a[1];
       double diff2 = b[0] - b[1];
       return Double.compare(diff1, diff2);
     });
@@ -325,7 +325,7 @@ class FloatingPointComparisonCheckSample {
     public int compareTo(PartialCompare other) {
       int c = Float.compare(this.a, other.a);
       if (c != 0) return c;
-      return (int) (this.x - other.x); // Noncompliant
+      return (int) (this.x - other.x);
     }
   }
 
@@ -340,7 +340,7 @@ class FloatingPointComparisonCheckSample {
       if (this.a != other.a) {
         return Double.compare(this.a, other.a);
       }
-      return (int) (this.b - other.b); // Noncompliant
+      return (int) (this.b - other.b);
     }
   }
 
@@ -352,8 +352,8 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(TernaryWithCompare other) {
-      double diff = this.x - other.x; // Noncompliant
-//                         ^
+      double diff = this.x - other.x;
+
       return diff != 0 ? (int) diff : Double.compare(this.y, other.y);
     }
   }
@@ -366,7 +366,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(DirectSubtractionArgument other) {
-      return Float.compare(this.a - this.b, other.a - other.b); // Compliant
+      return Float.compare(this.a - this.b, other.a - other.b);
     }
   }
 
@@ -374,23 +374,23 @@ class FloatingPointComparisonCheckSample {
 
   static class LookAlikeMethods {
     double compareTo(Object other) {
-      return other.hashCode() - 1.0; // Compliant - does not return an int
+      return other.hashCode() - 1.0;
     }
 
     int compareTo(Object a, Object b) {
-      return (int) (a.hashCode() - b.hashCode() - 0.5); // Compliant - compareTo takes exactly one parameter
+      return (int) (a.hashCode() - b.hashCode() - 0.5);
     }
 
     int compareTo(double a) {
-      return (int) (a - 1.0); // Compliant - the parameter is primitive
+      return (int) (a - 1.0);
     }
 
     int compare(Double a) {
-      return (int) (a - 1.0); // Compliant - compare takes exactly two parameters
+      return (int) (a - 1.0);
     }
 
     double compare(Double a, Double b) {
-      return a - b; // Compliant - does not return an int
+      return a - b;
     }
   }
 
@@ -402,7 +402,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(ParenthesizedSubtractionInCompare other) {
-      return Float.compare((this.a - this.b), (other.a - other.b)); // Compliant
+      return Float.compare((this.a - this.b), (other.a - other.b));
     }
   }
 
@@ -414,7 +414,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(CastSubtractionInCompare other) {
-      return Double.compare((double) (this.x - this.y), (double) (other.x - other.y)); // Compliant
+      return Double.compare((double) (this.x - this.y), (double) (other.x - other.y));
     }
   }
 
@@ -427,7 +427,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(ChainedSubtractionInCompare other) {
-      return Double.compare(this.a - this.b - this.c, other.a - other.b - other.c); // Compliant
+      return Double.compare(this.a - this.b - this.c, other.a - other.b - other.c);
     }
   }
 
@@ -439,7 +439,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(ParenthesizedInitializerInCompare other) {
-      float d1 = (this.a - this.b); // Compliant - result flows into Float.compare
+      float d1 = (this.a - this.b);
       float d2 = (other.a - other.b);
       return Float.compare(d1, d2);
     }
@@ -452,8 +452,8 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(VariableUsedOutsideCompare other) {
-      double d = this.x - other.x; // Noncompliant
-//                      ^
+      double d = this.x - other.x;
+
       if (Double.compare(d, 0) == 0) return 0;
       return (int) d;
     }
@@ -466,8 +466,8 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(SubtractionAgainstConstant other) {
-      return Double.compare(this.x - other.x, 0); // Noncompliant
-//                                 ^
+      return Double.compare(this.x - other.x, 0);
+
     }
   }
 
@@ -476,8 +476,8 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(SubtractionAgainstZeroFloat other) {
-      return Float.compare(this.a - other.a, 0f); // Noncompliant
-//                                ^
+      return Float.compare(this.a - other.a, 0f);
+
     }
   }
 
@@ -489,7 +489,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(ParenthesizedVariableUsage other) {
-      double a = this.x - this.y; // Compliant - flows into Double.compare
+      double a = this.x - this.y;
       double b = other.x - other.y;
       return Double.compare((a), (b));
     }
@@ -503,7 +503,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(CastVariableUsage other) {
-      float a = this.x - this.y; // Compliant - flows into Double.compare via cast
+      float a = this.x - this.y;
       float b = other.x - other.y;
       return Double.compare((double) a, (double) b);
     }
@@ -517,7 +517,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(MathHypotInCompare other) {
-      return Double.compare(Math.hypot(this.x - 1, this.y - 1), Math.hypot(other.x - 1, other.y - 1)); // Compliant
+      return Double.compare(Math.hypot(this.x - 1, this.y - 1), Math.hypot(other.x - 1, other.y - 1));
     }
   }
 
@@ -529,7 +529,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(AbsSubtractionInCompare other) {
-      double d1 = Math.abs(this.x - this.y); // Compliant - flows into Double.compare
+      double d1 = Math.abs(this.x - this.y);
       double d2 = Math.abs(other.x - other.y);
       return Double.compare(d1, d2);
     }
@@ -544,7 +544,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(AdditionWithSubtractionInCompare other) {
-      return Float.compare(this.a - this.b + this.c, other.a - other.b + other.c); // Compliant
+      return Float.compare(this.a - this.b + this.c, other.a - other.b + other.c);
     }
   }
 
@@ -556,7 +556,7 @@ class FloatingPointComparisonCheckSample {
 
     @Override
     public int compareTo(SquaredDeltaInCompare other) {
-      double d1 = (this.a - this.b) * (this.a - this.b); // Compliant - flows into Double.compare
+      double d1 = (this.a - this.b) * (this.a - this.b);
       double d2 = (other.a - other.b) * (other.a - other.b);
       return Double.compare(d1, d2);
     }

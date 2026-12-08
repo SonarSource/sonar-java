@@ -7,11 +7,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 class SpringBootSanityTest {
 
   @Test
-  void contextLoads() { // Compliant, no assertions needed for this spring sanity test
+  void contextLoads() {
   }
 
   @Test
-  void anotherTest(){ // Noncompliant
+  void anotherTest(){
 
   }
 
@@ -20,7 +20,7 @@ class SpringBootSanityTest {
 class NotASpringBootSanityTest {
 
   @Test
-  void contextLoads() { // Noncompliant
+  void contextLoads() {
   }
 
 }

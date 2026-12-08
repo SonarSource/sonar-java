@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2206",
+          "level": "warning",
+          "message": {
+            "text": "Annotate either fields or getters for persistence, but not both."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 7,
+                  "endLine": 12,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 16,
+                  "endLine": 15,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Annotated field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 17,
+                  "endLine": 24,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Annotated getter"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2206",
+          "level": "warning",
+          "message": {
+            "text": "Annotate either fields or getters for persistence, but not both."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 7,
+                  "endLine": 131,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 16,
+                  "endLine": 133,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Annotated field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 17,
+                  "endLine": 136,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Annotated getter"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2206",
+          "level": "warning",
+          "message": {
+            "text": "Annotate either fields or getters for persistence, but not both."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 184,
+                  "startColumn": 7,
+                  "endLine": 184,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 186,
+                  "startColumn": 16,
+                  "endLine": 186,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Annotated field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 195,
+                  "startColumn": 17,
+                  "endLine": 195,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Annotated getter"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2206",
+          "level": "warning",
+          "message": {
+            "text": "Annotate either fields or getters for persistence, but not both."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 7,
+                  "endLine": 63,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 18,
+                  "endLine": 65,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Annotated field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 17,
+                  "endLine": 68,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Annotated getter"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2206",
+          "level": "warning",
+          "message": {
+            "text": "Annotate either fields or getters for persistence, but not both."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 7,
+                  "endLine": 74,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 16,
+                  "endLine": 76,
+                  "endColumn": 18
+                }
+              },
+              "message": {
+                "text": "Annotated field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "PersistenceAnnotationsMixedCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 17,
+                  "endLine": 79,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Annotated getter"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

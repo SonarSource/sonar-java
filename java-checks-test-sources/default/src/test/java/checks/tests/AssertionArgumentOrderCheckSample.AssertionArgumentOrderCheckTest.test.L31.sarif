@@ -1,0 +1,2033 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Change this assertion to not compare two literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 21,
+                  "endLine": 43,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 18,
+                  "endLine": 43,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Change this assertion to not compare two literals."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 16,
+                  "endLine": 58,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 31,
+                  "endLine": 58,
+                  "endColumn": 34
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Replace this literal with the actual expression you want to assert."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 16,
+                  "endLine": 70,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Replace this literal with the actual expression you want to assert."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 16,
+                  "endLine": 71,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Replace this literal with the actual expression you want to assert."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 16,
+                  "endLine": 75,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 16,
+                  "endLine": 55,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 29,
+                  "endLine": 55,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 29,
+                        "endLine": 55,
+                        "endColumn": 77
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 16,
+                        "endLine": 55,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "new AssertionArgumentOrderCheckSample().actual()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 16,
+                  "endLine": 60,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 44,
+                  "endLine": 60,
+                  "endColumn": 58
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 60,
+                        "startColumn": 44,
+                        "endLine": 60,
+                        "endColumn": 58
+                      },
+                      "insertedContent": {
+                        "text": "\"constantString\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 60,
+                        "startColumn": 16,
+                        "endLine": 60,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 16,
+                  "endLine": 61,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 39,
+                  "endLine": 61,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 39,
+                        "endLine": 61,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 16,
+                        "endLine": 61,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 16,
+                  "endLine": 62,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 36,
+                  "endLine": 62,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 36,
+                        "endLine": 62,
+                        "endColumn": 50
+                      },
+                      "insertedContent": {
+                        "text": "CONSTANT"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 16,
+                        "endLine": 62,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 16,
+                  "endLine": 64,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 41,
+                  "endLine": 64,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 41,
+                        "endLine": 64,
+                        "endColumn": 55
+                      },
+                      "insertedContent": {
+                        "text": "MyBean.MY_CST"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 16,
+                        "endLine": 64,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 16,
+                  "endLine": 67,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 31,
+                  "endLine": 67,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 31,
+                        "endLine": 67,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "123"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 16,
+                        "endLine": 67,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "ConstantUtils.MY_CONSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: actual value, expected value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 22,
+                  "endLine": 77,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 35,
+                  "endLine": 77,
+                  "endColumn": 49
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 77,
+                        "startColumn": 35,
+                        "endLine": 77,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": "2"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 77,
+                        "startColumn": 22,
+                        "endLine": 77,
+                        "endColumn": 23
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 68,
+                  "endLine": 14,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 18,
+                  "endLine": 14,
+                  "endColumn": 66
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 18,
+                        "endLine": 14,
+                        "endColumn": 66
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 68,
+                        "endLine": 14,
+                        "endColumn": 69
+                      },
+                      "insertedContent": {
+                        "text": "new AssertionArgumentOrderCheckSample().actual()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 79,
+                  "endLine": 16,
+                  "endColumn": 80
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 29,
+                  "endLine": 16,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 29,
+                        "endLine": 16,
+                        "endColumn": 77
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 79,
+                        "endLine": 16,
+                        "endColumn": 80
+                      },
+                      "insertedContent": {
+                        "text": "new AssertionArgumentOrderCheckSample().actual()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 45,
+                  "endLine": 19,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 29,
+                  "endLine": 19,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 19,
+                        "startColumn": 29,
+                        "endLine": 19,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "\"constantString\""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 19,
+                        "startColumn": 45,
+                        "endLine": 19,
+                        "endColumn": 61
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 66,
+                  "endLine": 21,
+                  "endColumn": 67
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 16,
+                  "endLine": 21,
+                  "endColumn": 64
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 16,
+                        "endLine": 21,
+                        "endColumn": 64
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 66,
+                        "endLine": 21,
+                        "endColumn": 67
+                      },
+                      "insertedContent": {
+                        "text": "new AssertionArgumentOrderCheckSample().actual()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 69,
+                  "endLine": 22,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 19,
+                  "endLine": 22,
+                  "endColumn": 67
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 19,
+                        "endLine": 22,
+                        "endColumn": 67
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 69,
+                        "endLine": 22,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "new AssertionArgumentOrderCheckSample().actual()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 80,
+                  "endLine": 23,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 30,
+                  "endLine": 23,
+                  "endColumn": 78
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 30,
+                        "endLine": 23,
+                        "endColumn": 78
+                      },
+                      "insertedContent": {
+                        "text": "0"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 80,
+                        "endLine": 23,
+                        "endColumn": 81
+                      },
+                      "insertedContent": {
+                        "text": "new AssertionArgumentOrderCheckSample().actual()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 34,
+                  "endLine": 28,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 18,
+                  "endLine": 28,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 18,
+                        "endLine": 28,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "0.0d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 34,
+                        "endLine": 28,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "actualDouble()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 45,
+                  "endLine": 29,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 29,
+                  "endLine": 29,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 29,
+                        "endLine": 29,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "0.0d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 45,
+                        "endLine": 29,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": "actualDouble()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 34,
+                  "endLine": 30,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 18,
+                  "endLine": 30,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 18,
+                        "endLine": 30,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "0.0d"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 34,
+                        "endLine": 30,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": "actualDouble()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 33,
+                  "endLine": 34,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 18,
+                  "endLine": 34,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 34,
+                        "startColumn": 18,
+                        "endLine": 34,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "0.0f"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 34,
+                        "startColumn": 33,
+                        "endLine": 34,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "actualFloat()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 44,
+                  "endLine": 35,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 29,
+                  "endLine": 35,
+                  "endColumn": 42
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 35,
+                        "startColumn": 29,
+                        "endLine": 35,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "0.0f"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 35,
+                        "startColumn": 44,
+                        "endLine": 35,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "actualFloat()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 33,
+                  "endLine": 36,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 18,
+                  "endLine": 36,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 36,
+                        "startColumn": 18,
+                        "endLine": 36,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "0.0f"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 36,
+                        "startColumn": 33,
+                        "endLine": 36,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": "actualFloat()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 45,
+                  "endLine": 39,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 29,
+                  "endLine": 39,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 29,
+                        "endLine": 39,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "CONSTANT"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 45,
+                        "endLine": 39,
+                        "endColumn": 53
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 45,
+                  "endLine": 40,
+                  "endColumn": 87
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 29,
+                  "endLine": 40,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 29,
+                        "endLine": 40,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "AssertionArgumentOrderCheckSample.CONSTANT"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 45,
+                        "endLine": 40,
+                        "endColumn": 87
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 34,
+                  "endLine": 44,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 18,
+                  "endLine": 44,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 18,
+                        "endLine": 44,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.FALSE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 34,
+                        "endLine": 44,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 33,
+                  "endLine": 47,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 18,
+                  "endLine": 47,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 18,
+                        "endLine": 47,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": "123"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 33,
+                        "endLine": 47,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": "MyBean.MY_CST"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3415",
+          "level": "warning",
+          "message": {
+            "text": "Swap these 2 arguments so they are in the correct order: expected value, actual value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 34,
+                  "endLine": 49,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AssertionArgumentOrderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 18,
+                  "endLine": 49,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Other argument to swap."
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Swap arguments"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "AssertionArgumentOrderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 18,
+                        "endLine": 49,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "ConstantUtils.MY_CONSTANT"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 34,
+                        "endLine": 49,
+                        "endColumn": 59
+                      },
+                      "insertedContent": {
+                        "text": "actualObject()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

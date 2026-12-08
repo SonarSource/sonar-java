@@ -3,41 +3,41 @@ package checks;
 class StaticFieldUpdateInConstructorCheckSample {
   String field;
   static String staticField;
-//^^^^^^^^^^^^^^^^^^^^^^^^^^>
+
   static String[] words = {"yolo", "fun"};
   static int value = 14;
 
   StaticFieldUpdateInConstructorCheckSample() {
-    field = "world"; // Compliant
-    staticField = "hello"; // Noncompliant {{Remove this assignment of "staticField".}}
-//  ^^^^^^^^^^^
-    StaticFieldUpdateInConstructorCheckSample.staticField = "again"; // Noncompliant {{Remove this assignment of "staticField".}}
-//                                            ^^^^^^^^^^^
-    words[0] = "noFun"; // Noncompliant {{Remove this assignment of "words".}}
-//  ^^^^^
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@-10<
-    value = 42; // Noncompliant {{Remove this assignment of "value".}}
-//  ^^^^^
-//^^^^^^^^^^^^^^^^^^^^^^@-12<
-    value += 1; // Noncompliant {{Remove this assignment of "value".}}
-//  ^^^^^
+    field = "world";
+    staticField = "hello";
+
+    StaticFieldUpdateInConstructorCheckSample.staticField = "again";
+
+    words[0] = "noFun";
+
+
+    value = 42;
+
+
+    value += 1;
+
 
     String var = "boom";
-    field = staticField = var = "why so mean, java"; // Noncompliant {{Remove this assignment of "staticField".}}
-//          ^^^^^^^^^^^
+    field = staticField = var = "why so mean, java";
 
-    value++; // Compliant - postfix/prefix increment/decrement not taken into account
 
-    getA().field = "beer"; // Compliant
-    getA().staticField = "garden"; // Noncompliant
+    value++;
 
-    (StaticFieldUpdateInConstructorCheckSample.staticField) = "hello"; // Noncompliant
-    (words)[1] = "polo"; // Noncompliant
+    getA().field = "beer";
+    getA().staticField = "garden";
 
-    StaticFieldUpdateInConstructorCheckSample.values()[1] = 14; // Compliant
+    (StaticFieldUpdateInConstructorCheckSample.staticField) = "hello";
+    (words)[1] = "polo";
+
+    StaticFieldUpdateInConstructorCheckSample.values()[1] = 14;
 
     synchronized (new Object()) {
-      field = "reworld"; // Compliant - synchronized block
+      field = "reworld";
     }
   }
 

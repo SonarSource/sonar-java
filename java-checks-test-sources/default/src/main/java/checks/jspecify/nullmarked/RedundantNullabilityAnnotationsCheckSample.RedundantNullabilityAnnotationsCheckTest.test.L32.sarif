@@ -1,0 +1,609 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 34,
+                  "endLine": 12,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 217,
+                  "startColumn": 19,
+                  "endLine": 217,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 39,
+                  "endLine": 158,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 187,
+                  "startColumn": 39,
+                  "endLine": 187,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 3,
+                  "endLine": 23,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 34,
+                  "endLine": 27,
+                  "endColumn": 51
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 39,
+                  "endLine": 31,
+                  "endColumn": 62
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NonNull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 3,
+                  "endLine": 38,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 3,
+                  "endLine": 106,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 34,
+                  "endLine": 99,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 34,
+                  "endLine": 127,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 3,
+                  "endLine": 134,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 154,
+                  "startColumn": 34,
+                  "endLine": 154,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 162,
+                  "startColumn": 3,
+                  "endLine": 165,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 34,
+                  "endLine": 185,
+                  "endColumn": 70
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 3,
+                  "endLine": 190,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull(when\u003dALWAYS) as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 34,
+                  "endLine": 72,
+                  "endColumn": 87
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @Nonnull(when\u003dALWAYS) as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 3,
+                  "endLine": 79,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 3,
+                  "endLine": 119,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at class level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 3,
+                  "endLine": 92,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 140,
+                  "startColumn": 3,
+                  "endLine": 147,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 3,
+                  "endLine": 178,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 194,
+                  "startColumn": 3,
+                  "endLine": 199,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 201,
+                  "startColumn": 3,
+                  "endLine": 206,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 208,
+                  "startColumn": 3,
+                  "endLine": 210,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 212,
+                  "startColumn": 3,
+                  "endLine": 220,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6665",
+          "level": "warning",
+          "message": {
+            "text": "Remove redundant annotation @NullMarked at class level as inside scope annotation @NullMarked at package level."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantNullabilityAnnotationsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 3,
+                  "endLine": 51,
+                  "endColumn": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

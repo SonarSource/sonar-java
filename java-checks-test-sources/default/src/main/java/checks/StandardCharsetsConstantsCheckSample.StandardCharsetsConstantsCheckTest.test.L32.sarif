@@ -1,0 +1,4777 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.ISO_8859_1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 185,
+                  "startColumn": 5,
+                  "endLine": 185,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 185,
+                        "startColumn": 5,
+                        "endLine": 185,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.ISO_8859_1"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.ISO_8859_1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 190,
+                  "startColumn": 5,
+                  "endLine": 190,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 190,
+                        "startColumn": 5,
+                        "endLine": 190,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.ISO_8859_1"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.ISO_8859_1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 5,
+                  "endLine": 55,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 55,
+                        "startColumn": 5,
+                        "endLine": 55,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.ISO_8859_1"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.ISO_8859_1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 5,
+                  "endLine": 57,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 5,
+                        "endLine": 57,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.ISO_8859_1"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.US_ASCII"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 5,
+                  "endLine": 58,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.US_ASCII\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 5,
+                        "endLine": 58,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.US_ASCII"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.US_ASCII"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 5,
+                  "endLine": 59,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.US_ASCII\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 5,
+                        "endLine": 59,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.US_ASCII"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 5,
+                  "endLine": 60,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 60,
+                        "startColumn": 5,
+                        "endLine": 60,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16BE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 5,
+                  "endLine": 61,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16BE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 5,
+                        "endLine": 61,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16BE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16BE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 5,
+                  "endLine": 62,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16BE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 5,
+                        "endLine": 62,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16BE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16LE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 205,
+                  "startColumn": 5,
+                  "endLine": 205,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16LE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 205,
+                        "startColumn": 5,
+                        "endLine": 205,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16LE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16LE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 5,
+                  "endLine": 210,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16LE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 210,
+                        "startColumn": 5,
+                        "endLine": 210,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16LE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16LE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 5,
+                  "endLine": 63,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16LE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 5,
+                        "endLine": 63,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16LE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_16LE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 5,
+                  "endLine": 64,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16LE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 64,
+                        "startColumn": 5,
+                        "endLine": 64,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_16LE"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 195,
+                  "startColumn": 5,
+                  "endLine": 195,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 195,
+                        "startColumn": 5,
+                        "endLine": 195,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 200,
+                  "startColumn": 5,
+                  "endLine": 200,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 200,
+                        "startColumn": 5,
+                        "endLine": 200,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 5,
+                  "endLine": 65,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 5,
+                        "endLine": 65,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 5,
+                  "endLine": 66,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 5,
+                        "endLine": 66,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 5,
+                  "endLine": 67,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 5,
+                        "endLine": 67,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charset.forName() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 5,
+                  "endLine": 68,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 5,
+                        "endLine": 68,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charsets.toCharset() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 215,
+                  "startColumn": 5,
+                  "endLine": 215,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 215,
+                        "startColumn": 5,
+                        "endLine": 215,
+                        "endColumn": 57
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charsets.toCharset() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 5,
+                  "endLine": 70,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 70,
+                        "startColumn": 5,
+                        "endLine": 70,
+                        "endColumn": 57
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace Charsets.toCharset() call with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 5,
+                  "endLine": 73,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 5,
+                        "endLine": 73,
+                        "endColumn": 54
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace IOUtils.toString() call with new String(..., StandardCharsets.UTF_8);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 5,
+                  "endLine": 76,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.ISO_8859_1\" with \"StandardCharsets.ISO_8859_1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 154,
+                  "startColumn": 47,
+                  "endLine": 154,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 154,
+                        "startColumn": 15,
+                        "endLine": 154,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.ISO_8859_1\" with \"StandardCharsets.ISO_8859_1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 47,
+                  "endLine": 46,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 46,
+                        "startColumn": 15,
+                        "endLine": 46,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.US_ASCII\" with \"StandardCharsets.US_ASCII\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 47,
+                  "endLine": 159,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.US_ASCII\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 159,
+                        "startColumn": 15,
+                        "endLine": 159,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.US_ASCII\" with \"StandardCharsets.US_ASCII\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 47,
+                  "endLine": 48,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.US_ASCII\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 48,
+                        "startColumn": 15,
+                        "endLine": 48,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_16BE\" with \"StandardCharsets.UTF_16BE\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 169,
+                  "startColumn": 47,
+                  "endLine": 169,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16BE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 169,
+                        "startColumn": 15,
+                        "endLine": 169,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_16BE\" with \"StandardCharsets.UTF_16BE\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 47,
+                  "endLine": 50,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16BE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 15,
+                        "endLine": 50,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_16LE\" with \"StandardCharsets.UTF_16LE\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 174,
+                  "startColumn": 47,
+                  "endLine": 174,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16LE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 174,
+                        "startColumn": 15,
+                        "endLine": 174,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_16LE\" with \"StandardCharsets.UTF_16LE\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 47,
+                  "endLine": 51,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16LE\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 51,
+                        "startColumn": 15,
+                        "endLine": 51,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_16\" with \"StandardCharsets.UTF_16\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 164,
+                  "startColumn": 47,
+                  "endLine": 164,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 164,
+                        "startColumn": 15,
+                        "endLine": 164,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_16\" with \"StandardCharsets.UTF_16\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 47,
+                  "endLine": 49,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_16\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 15,
+                        "endLine": 49,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_8\" with \"StandardCharsets.UTF_8\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 179,
+                  "startColumn": 47,
+                  "endLine": 179,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 179,
+                        "startColumn": 15,
+                        "endLine": 179,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"com.google.common.base.Charsets.UTF_8\" with \"StandardCharsets.UTF_8\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 47,
+                  "endLine": 52,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 52,
+                        "startColumn": 15,
+                        "endLine": 52,
+                        "endColumn": 46
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.ISO_8859_1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 246,
+                  "startColumn": 63,
+                  "endLine": 246,
+                  "endColumn": 75
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.ISO_8859_1\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 246,
+                        "startColumn": 63,
+                        "endLine": 246,
+                        "endColumn": 75
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.ISO_8859_1"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 73,
+                  "endLine": 100,
+                  "endColumn": 80
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 100,
+                        "startColumn": 73,
+                        "endLine": 100,
+                        "endColumn": 80
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 73,
+                  "endLine": 102,
+                  "endColumn": 80
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 102,
+                        "startColumn": 73,
+                        "endLine": 102,
+                        "endColumn": 80
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 61,
+                  "endLine": 104,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 104,
+                        "startColumn": 61,
+                        "endLine": 104,
+                        "endColumn": 68
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 62,
+                  "endLine": 105,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 105,
+                        "startColumn": 62,
+                        "endLine": 105,
+                        "endColumn": 69
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 61,
+                  "endLine": 106,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 106,
+                        "startColumn": 61,
+                        "endLine": 106,
+                        "endColumn": 68
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 58,
+                  "endLine": 107,
+                  "endColumn": 65
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 58,
+                        "endLine": 107,
+                        "endColumn": 65
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 55,
+                  "endLine": 108,
+                  "endColumn": 62
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 108,
+                        "startColumn": 55,
+                        "endLine": 108,
+                        "endColumn": 62
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 60,
+                  "endLine": 109,
+                  "endColumn": 67
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 109,
+                        "startColumn": 60,
+                        "endLine": 109,
+                        "endColumn": 67
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 63,
+                  "endLine": 110,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 110,
+                        "startColumn": 63,
+                        "endLine": 110,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 62,
+                  "endLine": 111,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 111,
+                        "startColumn": 62,
+                        "endLine": 111,
+                        "endColumn": 69
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 56,
+                  "endLine": 113,
+                  "endColumn": 63
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 56,
+                        "endLine": 113,
+                        "endColumn": 63
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 62,
+                  "endLine": 114,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 114,
+                        "startColumn": 62,
+                        "endLine": 114,
+                        "endColumn": 69
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 69,
+                  "endLine": 115,
+                  "endColumn": 76
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 115,
+                        "startColumn": 69,
+                        "endLine": 115,
+                        "endColumn": 76
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 67,
+                  "endLine": 116,
+                  "endColumn": 74
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 67,
+                        "endLine": 116,
+                        "endColumn": 74
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 69,
+                  "endLine": 118,
+                  "endColumn": 76
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 118,
+                        "startColumn": 69,
+                        "endLine": 118,
+                        "endColumn": 76
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 90,
+                  "endLine": 119,
+                  "endColumn": 97
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 119,
+                        "startColumn": 90,
+                        "endLine": 119,
+                        "endColumn": 97
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 75,
+                  "endLine": 121,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 121,
+                        "startColumn": 75,
+                        "endLine": 121,
+                        "endColumn": 82
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 122,
+                  "startColumn": 75,
+                  "endLine": 122,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 122,
+                        "startColumn": 75,
+                        "endLine": 122,
+                        "endColumn": 82
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 63,
+                  "endLine": 123,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 123,
+                        "startColumn": 63,
+                        "endLine": 123,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 124,
+                  "startColumn": 63,
+                  "endLine": 124,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 124,
+                        "startColumn": 63,
+                        "endLine": 124,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 78,
+                  "endLine": 125,
+                  "endColumn": 85
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 125,
+                        "startColumn": 78,
+                        "endLine": 125,
+                        "endColumn": 85
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 63,
+                  "endLine": 126,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 126,
+                        "startColumn": 63,
+                        "endLine": 126,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 63,
+                  "endLine": 127,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 127,
+                        "startColumn": 63,
+                        "endLine": 127,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 65,
+                  "endLine": 129,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 129,
+                        "startColumn": 65,
+                        "endLine": 129,
+                        "endColumn": 72
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 65,
+                  "endLine": 130,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 130,
+                        "startColumn": 65,
+                        "endLine": 130,
+                        "endColumn": 72
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 221,
+                  "startColumn": 57,
+                  "endLine": 221,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 221,
+                        "startColumn": 57,
+                        "endLine": 221,
+                        "endColumn": 64
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 226,
+                  "startColumn": 17,
+                  "endLine": 226,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 226,
+                        "startColumn": 17,
+                        "endLine": 226,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 231,
+                  "startColumn": 39,
+                  "endLine": 231,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 231,
+                        "startColumn": 39,
+                        "endLine": 231,
+                        "endColumn": 81
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 236,
+                  "startColumn": 63,
+                  "endLine": 236,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 236,
+                        "startColumn": 63,
+                        "endLine": 236,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 241,
+                  "startColumn": 61,
+                  "endLine": 241,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 241,
+                        "startColumn": 61,
+                        "endLine": 241,
+                        "endColumn": 68
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 57,
+                  "endLine": 78,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 78,
+                        "startColumn": 57,
+                        "endLine": 78,
+                        "endColumn": 64
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 49,
+                  "endLine": 80,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 80,
+                        "startColumn": 49,
+                        "endLine": 80,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 49,
+                  "endLine": 82,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 82,
+                        "startColumn": 49,
+                        "endLine": 82,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 17,
+                  "endLine": 85,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 17,
+                        "endLine": 85,
+                        "endColumn": 24
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 23,
+                  "endLine": 87,
+                  "endColumn": 65
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 87,
+                        "startColumn": 23,
+                        "endLine": 87,
+                        "endColumn": 65
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 39,
+                  "endLine": 88,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 88,
+                        "startColumn": 39,
+                        "endLine": 88,
+                        "endColumn": 81
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 40,
+                  "endLine": 90,
+                  "endColumn": 82
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 40,
+                        "endLine": 90,
+                        "endColumn": 82
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 42,
+                  "endLine": 91,
+                  "endColumn": 84
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 91,
+                        "startColumn": 42,
+                        "endLine": 91,
+                        "endColumn": 84
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 45,
+                  "endLine": 93,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 93,
+                        "startColumn": 45,
+                        "endLine": 93,
+                        "endColumn": 52
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 59,
+                  "endLine": 94,
+                  "endColumn": 66
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 94,
+                        "startColumn": 59,
+                        "endLine": 94,
+                        "endColumn": 66
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 60,
+                  "endLine": 96,
+                  "endColumn": 67
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 96,
+                        "startColumn": 60,
+                        "endLine": 96,
+                        "endColumn": 67
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 53,
+                  "endLine": 97,
+                  "endColumn": 60
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 97,
+                        "startColumn": 53,
+                        "endLine": 97,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 63,
+                  "endLine": 98,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 98,
+                        "startColumn": 63,
+                        "endLine": 98,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S4719",
+          "level": "warning",
+          "message": {
+            "text": "Replace charset name argument with StandardCharsets.UTF_8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StandardCharsetsConstantsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 63,
+                  "endLine": 99,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"StandardCharsets.UTF_8\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StandardCharsetsConstantsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 99,
+                        "startColumn": 63,
+                        "endLine": 99,
+                        "endColumn": 70
+                      },
+                      "insertedContent": {
+                        "text": "StandardCharsets.UTF_8"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 33,
+                        "endLine": 13,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "\nimport java.nio.charset.StandardCharsets;"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

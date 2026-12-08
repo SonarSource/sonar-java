@@ -15,19 +15,19 @@ import lombok.Builder;
 import org.springframework.beans.factory.annotation.Autowired;
 
 public class TooManyParametersCheckSample {
-  TooManyParametersCheckSample(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) { // Noncompliant {{Constructor has 8 parameters, which is greater than 7 authorized.}}
+  TooManyParametersCheckSample(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {
   }
 
-  void method(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) { // Noncompliant {{Method has 8 parameters, which is greater than 7 authorized.}}
-//     ^^^^^^
+  void method(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {
+
   }
 
   void otherMethod(int p1) {}
 
-  static void staticMethod(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {} // Noncompliant
+  static void staticMethod(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {}
 
   @CustomAnnotation
-  void customAnnotatedMethod(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {} // Noncompliant
+  void customAnnotatedMethod(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {}
 }
 
 class TooManyParametersExtended extends TooManyParametersCheckSample {
@@ -38,82 +38,82 @@ class TooManyParametersExtended extends TooManyParametersCheckSample {
   @Override
   void method(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {}
 
-  static void staticMethod(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {} // Noncompliant
+  static void staticMethod(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8) {}
 }
 
 class MethodsUsingJsonCreator {
   @JsonCreator
-  void foo(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  void foo(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 }
 
 class MethodsUsingAnnotations {
   @javax.ws.rs.GET
-  public void foo(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @javax.ws.rs.POST
-  public void foo1(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo1(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @javax.ws.rs.PUT
-  public void foo2(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo2(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @javax.ws.rs.PATCH
-  public void foo3(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo3(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @javax.inject.Inject
-  public void foo5(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo5(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 }
 
 class MicronautHttpAnnotations{
   
   @Get
-  public void get(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void get(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Post
-  public void post(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void post(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Put
-  public void put(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void put(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Delete
-  public void delete(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void delete(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Options
-  public void options(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void options(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Patch
-  public void patch(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void patch(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Head
-  public void head(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void head(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   @Trace
-  public void trace(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void trace(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
   
 }
 
 /* 
  * Exceptions to the rule : RECORD, ANNOTATION_TYPE (annotations cannot have method params nor constructors)
  */
-record Record1(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant 
+record Record1(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
 class JakartaMethodsUsingAnnotations {
   @jakarta.ws.rs.GET
-  public void foo(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @jakarta.ws.rs.POST
-  public void foo1(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo1(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @jakarta.ws.rs.PUT
-  public void foo2(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo2(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @jakarta.ws.rs.PATCH
-  public void foo3(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo3(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 
   @jakarta.inject.Inject
-  public void foo5(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {} // Compliant
+  public void foo5(String p1, String p2, String p3, String p4, String p5, String p6, String p7, String p8) {}
 }
 
 class AllowLombokBuilder {
   @Builder
-  AllowLombokBuilder(String s1, String s2, String s3, String s4, String s5, String s6, String s7, String s8) {} // Compliant
+  AllowLombokBuilder(String s1, String s2, String s3, String s4, String s5, String s6, String s7, String s8) {}
 }
 
 class AllowSpringAutowired {
   @Autowired
-  AllowSpringAutowired(String s1, String s2, String s3, String s4, String s5, String s6, String s7, String s8) {} // Compliant
+  AllowSpringAutowired(String s1, String s2, String s3, String s4, String s5, String s6, String s7, String s8) {}
 }
 
 @Target(ElementType.METHOD)

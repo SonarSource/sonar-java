@@ -1,11 +1,11 @@
 package checks;
 
 class RawExceptionCheckSample {
-  void foo() throws Exception { // Noncompliant
+  void foo() throws Exception {
     doSomething();
   }
 
-  void bar() throws Exception { // Compliant
+  void bar() throws Exception {
     doSomethingElse();
   }
 
@@ -14,5 +14,5 @@ class RawExceptionCheckSample {
   }
 
   void doSomething() { return null; }
-  void doSomethingElse() throws Exception { return null; } // Noncompliant
+  void doSomethingElse() throws Exception { return null; }
 }

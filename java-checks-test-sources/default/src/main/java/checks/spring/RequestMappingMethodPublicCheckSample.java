@@ -16,22 +16,22 @@ import static org.springframework.web.bind.annotation.RequestMethod.GET;
 class S3751_HelloWorld {
 
   @RequestMapping(value = "/hello", method = RequestMethod.GET)
-  public String hello(String greetee) { return ""; } // Compliant
+  public String hello(String greetee) { return ""; }
 
   @RequestMapping(value = "/greet", method = GET)
-  private String greet(String greetee) { return ""; } // Noncompliant {{Make this method non "private".}}
-//               ^^^^^
+  private String greet(String greetee) { return ""; }
+
 
   @GetMapping public String a() { return ""; }
-  @GetMapping private String a1() { return ""; } // Noncompliant
+  @GetMapping private String a1() { return ""; }
   @PostMapping public String b() { return ""; }
-  @PostMapping private String b1() { return ""; } // Noncompliant
+  @PostMapping private String b1() { return ""; }
   @PutMapping public String c() { return ""; }
-  @PutMapping private String c1() { return ""; } // Noncompliant
+  @PutMapping private String c1() { return ""; }
   @DeleteMapping public String d() { return ""; }
-  @DeleteMapping private String d1() { return ""; } // Noncompliant
+  @DeleteMapping private String d1() { return ""; }
   @PatchMapping public String e() { return ""; }
-  @PatchMapping private String e1() { return ""; } // Noncompliant
+  @PatchMapping private String e1() { return ""; }
 
   public String publicMethodNoAnnotation() { return ""; }
   private String privateMethodNoAnnotation() { return ""; }
@@ -41,22 +41,22 @@ class S3751_HelloWorld {
 @RestController
 class S3751_Foo {
   @RequestMapping(value = "/hello", method = RequestMethod.GET)
-  public String hello(String greetee) { return ""; }// Compliant
+  public String hello(String greetee) { return ""; }
 
   @RequestMapping(value = "/greet", method = GET)
-  private String greet(String greetee) { return ""; } // Noncompliant {{Make this method non "private".}}
-//               ^^^^^
+  private String greet(String greetee) { return ""; }
+
 
   @GetMapping public String a() { return ""; }
-  @GetMapping private String a1() { return ""; } // Noncompliant
+  @GetMapping private String a1() { return ""; }
   @PostMapping public String b() { return ""; }
-  @PostMapping private String b1() { return ""; } // Noncompliant
+  @PostMapping private String b1() { return ""; }
   @PutMapping public String c() { return ""; }
-  @PutMapping private String c1() { return ""; } // Noncompliant
+  @PutMapping private String c1() { return ""; }
   @DeleteMapping public String d() { return ""; }
-  @DeleteMapping private String d1() { return ""; } // Noncompliant
+  @DeleteMapping private String d1() { return ""; }
   @PatchMapping public String e() { return ""; }
-  @PatchMapping private String e1() { return ""; } // Noncompliant
+  @PatchMapping private String e1() { return ""; }
 
   public String publicMethodNoAnnotation() { return ""; }
   private String privateMethodNoAnnotation() { return ""; }
@@ -65,8 +65,8 @@ class S3751_Foo {
 
 class S3751_NonSpringComponentClazz {
   @RequestMapping(value = "/greet", method = GET)
-  private String greet(String greetee) { return ""; } // Compliant
+  private String greet(String greetee) { return ""; }
 
   @RequestMapping(value = "/hello", method = RequestMethod.GET)
-  public String hello(String greetee) { return ""; } // Compliant
+  public String hello(String greetee) { return ""; }
 }

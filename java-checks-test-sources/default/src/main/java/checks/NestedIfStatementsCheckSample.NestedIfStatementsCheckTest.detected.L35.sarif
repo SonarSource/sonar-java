@@ -1,0 +1,735 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 11,
+                  "endLine": 21,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 9,
+                  "endLine": 20,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 7,
+                  "endLine": 18,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 5,
+                  "endLine": 17,
+                  "endColumn": 7
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 11,
+                  "endLine": 44,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 9,
+                  "endLine": 43,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 7,
+                  "endLine": 42,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 5,
+                  "endLine": 41,
+                  "endColumn": 7
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 11,
+                  "endLine": 50,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 9,
+                  "endLine": 49,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 7,
+                  "endLine": 48,
+                  "endColumn": 9
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 5,
+                  "endLine": 47,
+                  "endColumn": 7
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 11,
+                  "endLine": 60,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 11,
+                  "endLine": 63,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 11,
+                  "endLine": 66,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 11,
+                  "endLine": 69,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 11,
+                  "endLine": 72,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 11,
+                  "endLine": 75,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S134",
+          "level": "warning",
+          "message": {
+            "text": "Refactor this code to not nest more than 3 if/for/while/switch/try statements."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 11,
+                  "endLine": 78,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 9,
+                  "endLine": 58,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 7,
+                  "endLine": 57,
+                  "endColumn": 10
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NestedIfStatementsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 5,
+                  "endLine": 56,
+                  "endColumn": 8
+                }
+              },
+              "message": {
+                "text": "Nesting + 1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

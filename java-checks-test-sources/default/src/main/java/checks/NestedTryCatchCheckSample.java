@@ -10,7 +10,7 @@ class NestedTryCatchCheckSample {
     }
 
     try {
-      try {             // Compliant
+      try {
       } finally {
       }
     } catch (Exception e) {
@@ -18,39 +18,39 @@ class NestedTryCatchCheckSample {
 
     try {
     } catch (Exception e) {
-      try {             // Compliant
+      try {
       } catch (Exception e1) {
       }
     }
 
     try {
     } catch (Exception e) {
-      try {             // Compliant
+      try {
       } finally {
       }
     }
 
     try {
     } catch (Exception e) {
-      try {             // Compliant
+      try {
       } catch (Exception e1) {
       }
     } finally {
-      try {             // Compliant
+      try {
       } catch (Exception e) {
       }
     }
 
     try {
-//  ^^^>
-      try { // Noncompliant {{Extract this nested try block into a separate method.}}
+
+      try {
       } catch (Exception e) {
       }
 
-      try { // Noncompliant
+      try {
       } catch (Exception e) {
-        try { // Noncompliant
-//      ^^^
+        try {
+
 
         } catch (Exception e1) {
         }
@@ -58,23 +58,23 @@ class NestedTryCatchCheckSample {
     } catch (Exception e) {
     }
 
-    try (Resource r = new Resource()) {    // Compliant
-      try (Resource r2 = new Resource()) { // Compliant
-        try {                              // Compliant
+    try (Resource r = new Resource()) {
+      try (Resource r2 = new Resource()) {
+        try {
         } finally {
         }
       }
     }
 
     try {
-      try {                                // Compliant
+      try {
       } catch (Exception e) {
       }
     } finally {
     }
 
     try {
-      try{ // Noncompliant
+      try{
         try (Resource r = new Resource()){
         }
       }catch (Exception e){}
@@ -90,7 +90,7 @@ class AnonymousClass {
 
   static {
     try {
-      try { // Noncompliant {{Extract this nested try block into a separate method.}}
+      try {
       } catch (Exception e) {
       }
     } catch (Exception e) {
@@ -103,7 +103,7 @@ class AnonymousClass {
 
         {
           try {
-            try { // Noncompliant {{Extract this nested try block into a separate method.}}
+            try {
             } catch (Exception e) {
             }
           } catch (Exception e) {
@@ -111,14 +111,14 @@ class AnonymousClass {
         }
 
         {
-          try { // compliant - not included in count of parent method
+          try {
           } catch (Exception e) {
           }
         }
 
         @Override
         void foo() {
-          try { // Compliant - not included in count of parent method
+          try {
           } catch (Exception e) {
           }
         }
@@ -126,7 +126,7 @@ class AnonymousClass {
         @Override
         void bar() {
           try {
-            try { // Noncompliant {{Extract this nested try block into a separate method.}}
+            try {
             } catch (Exception e) {
             }
           } catch (Exception e) {
@@ -145,7 +145,7 @@ abstract class Lambda {
   String foo(java.util.Map<String, String> myMap, String key) throws MyException {
     try {
       return myMap.computeIfAbsent(key, k -> {
-        try { // Compliant - within body of lambda
+        try {
           return getValue(key);
         } catch (Exception e) {
           throw new MyRuntimeException();
@@ -159,7 +159,7 @@ abstract class Lambda {
   String bar(java.util.Map<String, String> myMap, String key) {
     return myMap.computeIfAbsent(key, k -> {
       try {
-        try { // Noncompliant {{Extract this nested try block into a separate method.}}
+        try {
         } catch (Exception e) {
         }
       } catch (Exception e) {

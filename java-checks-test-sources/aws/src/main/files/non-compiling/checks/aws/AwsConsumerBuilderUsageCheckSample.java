@@ -7,30 +7,30 @@ public class AwsConsumerBuilderUsageCheckSample {
 
   public void test() {
     AwsConsumerBuilderUsageCheckSample.builder()
-      .validDestination(Destination.builder() // Noncompliant {{Consider using the Consumer Builder method instead of creating this nested builder.}}
-//     ^^^^^^^^^^^^^^^^
+      .validDestination(Destination.builder()
+
         .toAddresses("to-email@domain.com")
         .bccAddresses("bcc-email@domain.com")
         .build())
       .build();
 
     AwsConsumerBuilderUsageCheckSample.builder()
-      .validDestination("Not a Destination object") // Compliant, wrong argument type
+      .validDestination("Not a Destination object")
       .build();
 
     AwsConsumerBuilderUsageCheckSample.builder()
-      .validDestination(new UnknownType()) // Compliant, unknown argument type
+      .validDestination(new UnknownType())
       .build();
 
     AwsConsumerBuilderUsageCheckSample.builder()
-      .testUnknownReturnType(Destination.builder() // Compliant, unknown return type
+      .testUnknownReturnType(Destination.builder()
         .toAddresses("to-email@domain.com")
         .bccAddresses("bcc-email@domain.com")
         .build())
       .build();
 
     AwsConsumerBuilderUsageCheckSample.builder()
-      .testInvalidConsumerType(Destination.builder() // Compliant, unknown return type
+      .testInvalidConsumerType(Destination.builder()
         .toAddresses("to-email@domain.com")
         .bccAddresses("bcc-email@domain.com")
         .build())

@@ -23,53 +23,53 @@ abstract class PreparedStatementAndResultSetCheckSample {
   void foo(Connection connection) throws SQLException {
     PreparedStatement ps = connection.prepareStatement("SELECT fname, lname FROM employees where hireDate > ? and salary < ?");
 
-    ps.setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-//             ^
-    ps.setDouble(3, 0.0); // Noncompliant {{This "PreparedStatement" only has 2 parameters.}}
-//               ^
-    ps.setString(getIntValue(), ""); // Compliant - first argument can not be evaluated
-    ps.setInt(1, 0); // Compliant
+    ps.setDate(0, new Date(0));
+
+    ps.setDouble(3, 0.0);
+
+    ps.setString(getIntValue(), "");
+    ps.setInt(1, 0);
 
     ResultSet rs = ps.executeQuery();
-    rs.getString(0); // Noncompliant {{ResultSet indices start at 1.}}
-    rs.getDate(0, new GregorianCalendar()); // Noncompliant {{ResultSet indices start at 1.}}
-    rs.getString(1); // Compliant
+    rs.getString(0);
+    rs.getDate(0, new GregorianCalendar());
+    rs.getString(1);
   }
 
   void bar(Connection connection) throws SQLException {
     PreparedStatement ps = connection.prepareStatement("SELECT fname, lname FROM employees where hireDate > 1986");
 
-    ps.setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-    ps.setDouble(3, 0.0); // Noncompliant {{This "PreparedStatement" has no parameters.}}
-//               ^
+    ps.setDate(0, new Date(0));
+    ps.setDouble(3, 0.0);
+
   }
 
   void dam(Connection connection, String query) throws SQLException {
     PreparedStatement ps = connection.prepareStatement(query);
 
-    ps.setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-    ps.setDouble(3, 0.0); // Compliant - Query of the preparedStatement is unknown
+    ps.setDate(0, new Date(0));
+    ps.setDouble(3, 0.0);
   }
 
   void cro(PreparedStatement ps) throws SQLException {
-    ps.setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-    ps.setDouble(3, 0.0); // Compliant - Query of the preparedStatement is unknown
+    ps.setDate(0, new Date(0));
+    ps.setDouble(3, 0.0);
   }
 
   void elk() throws SQLException {
-    getPreparedStatement().setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-    getPreparedStatement().setDouble(3, 0.0); // Compliant - Query of the preparedStatement is unknown
+    getPreparedStatement().setDate(0, new Date(0));
+    getPreparedStatement().setDouble(3, 0.0);
   }
 
   void gra() throws SQLException {
     PreparedStatement ps = getPreparedStatement();
 
-    ps.setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-    ps.setDouble(3, 0.0); // Compliant - Query of the preparedStatement is unknown
+    ps.setDate(0, new Date(0));
+    ps.setDouble(3, 0.0);
 
     PreparedStatement ps2 = ps;
-    ps2.setDate(0, new Date(0)); // Noncompliant {{PreparedStatement indices start at 1.}}
-    ps2.setDouble(3, 0.0); // Compliant - Query of the preparedStatement is unknown
+    ps2.setDate(0, new Date(0));
+    ps2.setDouble(3, 0.0);
   }
 
   void hio(boolean test) throws SQLException {
@@ -77,14 +77,14 @@ abstract class PreparedStatementAndResultSetCheckSample {
 
     if (test) {
       ps = getPreparedStatement("SELECT fname, lname FROM employees where hireDate > ? and salary < ?");
-      ps.setDouble(1, 0.0); // Compliant - last assignment is used
-      ps.setDouble(2, 0.0); // Compliant
+      ps.setDouble(1, 0.0);
+      ps.setDouble(2, 0.0);
     }
 
     ps = getPreparedStatement("SELECT fname, lname FROM employees where hireDate > 1986");
 
     PreparedStatement ps2 = getPreparedStatement("SELECT fname, lname FROM employees where hireDate > ? and salary < ?");
-    ps2.setDouble(1, 0.0); // Compliant
+    ps2.setDouble(1, 0.0);
 
     int a;
     a = 2;
@@ -102,8 +102,8 @@ abstract class PreparedStatementAndResultSetCheckSample {
       ps = getPreparedStatement("SELECT fname, lname FROM employees where hireDate > ? and salary < ?");
     }
 
-    ps.setDouble(1, 0.0); // Compliant - last assignment is used
-    ps.setDouble(2, 0.0); // Compliant FALSE NEGATIVE - in then would have been applied, there would be no 2nd parameter (CFG?)
+    ps.setDouble(1, 0.0);
+    ps.setDouble(2, 0.0);
   }
 
   public void reproducer(Connection connection) throws SQLException {
@@ -112,7 +112,7 @@ abstract class PreparedStatementAndResultSetCheckSample {
       + selectClause;
 
     PreparedStatement statement = connection.prepareStatement(selectClause);
-    statement.setString(1, "anything"); // Noncompliant {{This "PreparedStatement" has no parameters.}}
+    statement.setString(1, "anything");
   }
 
   public void updateCoffeeSales(HashMap<String, Integer> salesForWeek, Connection con, String param) throws SQLException {
@@ -132,40 +132,40 @@ abstract class PreparedStatementAndResultSetCheckSample {
 
     try {
       PreparedStatement ps = con.prepareStatement(updateStatement);
-      ps.setInt(1, 1); // Compliant
-      ps.setString(3, "three"); // Noncompliant
-      ps.setString(72, "boom"); // Noncompliant
+      ps.setInt(1, 1);
+      ps.setString(3, "three");
+      ps.setString(72, "boom");
 
       ps = con.prepareStatement(updateStatement);
-      ps.setInt(1, 2); // Compliant
-      ps.setString(2, "three"); // Compliant
+      ps.setInt(1, 2);
+      ps.setString(2, "three");
 
       updateSales = con.prepareStatement(updateString);
       updateTotal = con.prepareStatement(updateStatement);
       other = con.prepareStatement("update " + dbName + ".COFFEES set SALES = ?");
 
       for (Map.Entry<String, Integer> e : salesForWeek.entrySet()) {
-        updateSales.setInt(1, e.getValue().intValue()); // Compliant
-        updateSales.setString(2, e.getKey()); // Noncompliant
-        updateTotal.setInt(1, e.getValue().intValue()); // Compliant
-        updateTotal.setString(2, e.getKey()); // Compliant
-        other.setInt(2, getIntValue()); // Noncompliant
+        updateSales.setInt(1, e.getValue().intValue());
+        updateSales.setString(2, e.getKey());
+        updateTotal.setInt(1, e.getValue().intValue());
+        updateTotal.setString(2, e.getKey());
+        other.setInt(2, getIntValue());
       }
 
       updateString = "update " + param + ".COFFEES set SALES = ?";
 
       PreparedStatement testParam = con.prepareStatement(updateString);
-      testParam.setInt(3, 0); // Compliant - "param" is unknown and may itself contain placeholders
+      testParam.setInt(3, 0);
 
       testParam = con.prepareStatement(param + " update");
-      testParam.setInt(3, 0); // Compliant - "param" is unknown and may itself contain placeholders
+      testParam.setInt(3, 0);
 
       testParam = con.prepareStatement(param + param);
-      testParam.setInt(3, 0); // Compliant
+      testParam.setInt(3, 0);
 
       String[] array = new String[]{""};
       PreparedStatement qix = con.prepareStatement(array[0]);
-      qix.setString(3, ""); // Compliant
+      qix.setString(3, "");
     } catch(SQLException e) {
     }
   }
@@ -173,8 +173,8 @@ abstract class PreparedStatementAndResultSetCheckSample {
   void fromConstant(Connection con) throws SQLException {
     String sql = "select ... from ... where job_id = ?";
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setInt(INDEX_42, 1); // Noncompliant
-    ps.setInt(INDEX_1, 1); // Compliant
+    ps.setInt(INDEX_42, 1);
+    ps.setInt(INDEX_1, 1);
   }
 
   private class IndirectInititalization {
@@ -199,7 +199,7 @@ abstract class PreparedStatementAndResultSetCheckSample {
     String q = "SELECT * FROM table WHERE name=?";
     q += " AND c IS NOT NULL";
     PreparedStatement ps = conn.prepareStatement(q);
-    ps.setString(1, "someValue"); // compliant, += with constant.
+    ps.setString(1, "someValue");
   }
 
   void plusEqualWithConstant2(Connection conn) throws SQLException {
@@ -207,17 +207,17 @@ abstract class PreparedStatementAndResultSetCheckSample {
     sql += " user_password=?,";
     sql += " user_name=?,";
     PreparedStatement ps = conn.prepareStatement(sql);
-    ps.setString(1, "someValue"); // compliant, += with constant.
-    ps.setString(2, "someValue"); // compliant, += with constant.
-    ps.setString(3, "someValue"); // Noncompliant
+    ps.setString(1, "someValue");
+    ps.setString(2, "someValue");
+    ps.setString(3, "someValue");
   }
 
   void plusEqualWithConstant3(Connection conn) throws SQLException {
     String q = "SELECT * FROM table WHERE name=?";
     q += q;
     PreparedStatement ps = conn.prepareStatement(q);
-    ps.setString(2, "someValue"); // compliant, += with constant.
-    ps.setString(3, "someValue"); // Noncompliant
+    ps.setString(2, "someValue");
+    ps.setString(3, "someValue");
   }
 
   void concatenation(Connection conn) throws SQLException {
@@ -226,9 +226,9 @@ abstract class PreparedStatementAndResultSetCheckSample {
     String sql3 = " user_name=?,";
 
     PreparedStatement ps = conn.prepareStatement(sql + sql2 + sql3);
-    ps.setString(1, "someValue"); // compliant, += with constant.
-    ps.setString(2, "someValue"); // compliant
-    ps.setString(3, "someValue"); // Noncompliant
+    ps.setString(1, "someValue");
+    ps.setString(2, "someValue");
+    ps.setString(3, "someValue");
   }
 
   void concatenation2(Connection con, String password, String name, int position) throws Exception {
@@ -240,10 +240,10 @@ abstract class PreparedStatementAndResultSetCheckSample {
 
     PreparedStatement statement = con.prepareStatement(sql);
     statement.setString(1, password);
-    statement.setString(2, name); // compliant
-    statement.setInt(3, position); // compliant
-    statement.setInt(4, position); // compliant
-    statement.setInt(5, position); // Noncompliant
+    statement.setString(2, name);
+    statement.setInt(3, position);
+    statement.setInt(4, position);
+    statement.setInt(5, position);
     // ...
   }
 
@@ -254,8 +254,8 @@ abstract class PreparedStatementAndResultSetCheckSample {
 
     String bothParts = firstPart + secondPart;
     PreparedStatement statement = con.prepareStatement(bothParts);
-    statement.setString(3, password); // compliant
-    statement.setString(4, password); // Noncompliant
+    statement.setString(3, password);
+    statement.setString(4, password);
   }
 
   static class SqlConstants {
@@ -271,7 +271,7 @@ abstract class PreparedStatementAndResultSetCheckSample {
     sql = COUNT_WRAPPER_BEGIN + sql + COUNT_WRAPPER_END;
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setInt(1, 1); // Compliant - part of the query is unknown
+    ps.setInt(1, 1);
   }
 
   void unknownMethodCallInPlusAssignment(Connection con) throws SQLException {
@@ -279,7 +279,7 @@ abstract class PreparedStatementAndResultSetCheckSample {
     sql += getQuery();
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setInt(1, 1); // Compliant - part of the query is unknown
+    ps.setInt(1, 1);
   }
 
   void ternaryInPlusAssignment(Connection con, boolean isRecall) throws SQLException {
@@ -287,19 +287,19 @@ abstract class PreparedStatementAndResultSetCheckSample {
     sql += isRecall ? "LENDER_REF_ID = ? AND SENDER_ID = ?" : "BORROWER_REF_ID = ? AND RECIPIENT_ID = ?";
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setString(1, "a"); // Compliant
-    ps.setLong(2, 1L); // Compliant
-    ps.setLong(3, 1L); // Noncompliant
+    ps.setString(1, "a");
+    ps.setLong(2, 1L);
+    ps.setLong(3, 1L);
   }
 
   void ternaryWithDifferentBranches(Connection con, boolean withImage) throws SQLException {
     String sql = "INSERT INTO Product (a, b" + (withImage ? ", c" : "") + ") VALUES (?, ?" + (withImage ? ", ?" : "") + ")";
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setString(1, "a"); // Compliant
-    ps.setString(2, "b"); // Compliant
-    ps.setString(3, "c"); // Compliant - the third parameter exists when the condition holds
-    ps.setString(4, "d"); // Noncompliant
+    ps.setString(1, "a");
+    ps.setString(2, "b");
+    ps.setString(3, "c");
+    ps.setString(4, "d");
   }
 
   void ternaryWithNonConstantFragment(Connection con, String tenant, int maxTurns) throws SQLException {
@@ -308,18 +308,18 @@ abstract class PreparedStatementAndResultSetCheckSample {
       + "ORDER BY m.seq";
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setString(1, tenant); // Compliant
+    ps.setString(1, tenant);
     if (maxTurns > 0) {
-      ps.setString(3, tenant); // Compliant
-      ps.setString(4, tenant); // Compliant
+      ps.setString(3, tenant);
+      ps.setString(4, tenant);
     }
     // The whole query resolves: the int fragment contributes no placeholder and the branch taken contributes two.
-    ps.setString(5, tenant); // Noncompliant {{This "PreparedStatement" only has 4 parameters.}}
+    ps.setString(5, tenant);
   }
 
   void ternaryWithUnresolvableBranch(Connection con, boolean cond) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE a = ? " + (cond ? getQuery() : ""));
-    ps.setString(5, "x"); // Compliant - one branch of the conditional is unknown, so the count is too
+    ps.setString(5, "x");
   }
 
   void assignedInBothBranches(Connection con, boolean hasPassword) throws SQLException {
@@ -331,11 +331,11 @@ abstract class PreparedStatementAndResultSetCheckSample {
     }
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setString(1, "a"); // Compliant
+    ps.setString(1, "a");
     if (hasPassword) {
       // FALSE POSITIVE: only the closest assignment is resolved, while the branch taken here has 4 parameters.
       // Can't be fixed without dataflow analysis.
-      ps.setString(4, "b"); // Noncompliant
+      ps.setString(4, "b");
     }
   }
 
@@ -343,54 +343,54 @@ abstract class PreparedStatementAndResultSetCheckSample {
     String sql = "SELECT * FROM t WHERE id = ? LIMIT " + limit + " OFFSET " + offset;
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setInt(1, 1); // Compliant
+    ps.setInt(1, 1);
     // A number concatenated into the query can not add a placeholder, so the count stays exact.
-    ps.setInt(2, 2); // Noncompliant
+    ps.setInt(2, 2);
   }
 
   void nonConstantNumericFragmentFromMethod(Connection con) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = ? LIMIT " + getIntValue());
-    ps.setInt(2, 2); // Noncompliant
+    ps.setInt(2, 2);
   }
 
   void boxedCharFragment(Connection con, Character separator) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = ? AND flag = " + separator);
-    ps.setInt(2, 2); // Compliant - the character may be '?'
-    ps.setInt(3, 2); // Noncompliant {{This "PreparedStatement" only has 2 parameters.}}
+    ps.setInt(2, 2);
+    ps.setInt(3, 2);
   }
 
   void nonConstantCharFragment(Connection con, char separator) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = ? AND flag = " + separator);
-    ps.setInt(2, 2); // Compliant - the character may be '?'
+    ps.setInt(2, 2);
     // A character adds at most one placeholder, so anything past that is still reportable.
-    ps.setInt(3, 2); // Noncompliant {{This "PreparedStatement" only has 2 parameters.}}
+    ps.setInt(3, 2);
   }
 
   private static final char QUESTION_MARK = '?';
 
   void charConstantFragment(Connection con) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = " + QUESTION_MARK);
-    ps.setInt(1, 1); // Compliant
+    ps.setInt(1, 1);
   }
 
   void charLiteralIsThePlaceholder(Connection con) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = " + '?');
-    ps.setInt(1, 1); // Compliant
-    ps.setInt(2, 2); // Noncompliant {{This "PreparedStatement" only has 1 parameters.}}
+    ps.setInt(1, 1);
+    ps.setInt(2, 2);
   }
 
   void charLiteralIsNotAPlaceholder(Connection con) throws SQLException {
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = ? AND flag = " + 'y');
-    ps.setInt(1, 1); // Compliant
-    ps.setInt(2, 2); // Noncompliant {{This "PreparedStatement" only has 1 parameters.}}
+    ps.setInt(1, 1);
+    ps.setInt(2, 2);
   }
 
   void charLocalVariableFragment(Connection con) throws SQLException {
     // the char-typed fragment is bounded at one placeholder
     final char questionMark = '?';
     PreparedStatement ps = con.prepareStatement("SELECT * FROM t WHERE id = " + questionMark);
-    ps.setInt(1, 1); // Compliant
-    ps.setInt(2, 2); // Noncompliant {{This "PreparedStatement" only has 1 parameters.}}
+    ps.setInt(1, 1);
+    ps.setInt(2, 2);
   }
 
   void constantsFromAnotherClass(Connection con) throws SQLException {
@@ -398,8 +398,8 @@ abstract class PreparedStatementAndResultSetCheckSample {
     sql += SqlConstants.AND_CLAUSE;
 
     PreparedStatement ps = con.prepareStatement(sql);
-    ps.setString(1, "a"); // Compliant
-    ps.setString(2, "b"); // Compliant
-    ps.setString(3, "c"); // Noncompliant
+    ps.setString(1, "a");
+    ps.setString(2, "b");
+    ps.setString(3, "c");
   }
 }

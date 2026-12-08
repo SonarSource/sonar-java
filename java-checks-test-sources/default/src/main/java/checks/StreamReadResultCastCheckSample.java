@@ -11,18 +11,18 @@ class StreamReadResultCastCheckSample {
 
   void byteCastInWhileLoop(FileInputStream fis) throws IOException {
     byte b;
-    while ((b = (byte) fis.read()) != -1) { // Noncompliant {{Store the return value of "read()" in an "int" variable and check for -1 before casting.}}
+    while ((b = (byte) fis.read()) != -1) {
       process(b);
     }
   }
 
   void byteCastAssignment(InputStream is) throws IOException {
-    byte value = (byte) is.read(); // Noncompliant
+    byte value = (byte) is.read();
   }
 
   void charCastFromInputStream(InputStream is) throws IOException {
     char c;
-    while ((c = (char) is.read()) != -1) { // Noncompliant
+    while ((c = (char) is.read()) != -1) {
       process(c);
     }
   }
@@ -30,30 +30,30 @@ class StreamReadResultCastCheckSample {
   void byteCastInDoWhile(FileInputStream fis) throws IOException {
     byte b;
     do {
-      b = (byte) fis.read(); // Noncompliant
+      b = (byte) fis.read();
     } while (b != -1);
   }
 
   void charCastFromReader(FileReader reader) throws IOException {
     char c;
-    while ((c = (char) reader.read()) != -1) { // Noncompliant
+    while ((c = (char) reader.read()) != -1) {
       process(c);
     }
   }
 
   void charCastAssignmentFromReader(Reader reader) throws IOException {
-    char c = (char) reader.read(); // Noncompliant
+    char c = (char) reader.read();
   }
 
   void byteCastWithParentheses(InputStream is) throws IOException {
-    byte b = (byte) (is.read()); // Noncompliant
+    byte b = (byte) (is.read());
   }
 
   void byteCastFromSubtype(BufferedInputStream bis) throws IOException {
-    byte b = (byte) bis.read(); // Noncompliant
+    byte b = (byte) bis.read();
   }
 
-  // Compliant cases
+
 
   void correctPatternWithIntVariable(FileInputStream fis) throws IOException {
     int data;

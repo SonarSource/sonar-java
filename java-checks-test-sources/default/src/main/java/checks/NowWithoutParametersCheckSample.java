@@ -19,26 +19,26 @@ import static java.time.ZonedDateTime.now;
 public class NowWithoutParametersCheckSample {
 
   void nowWithoutParameters() {
-    LocalDateTime dateTime = LocalDateTime.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                                     ^^^^^
-    LocalDate date = LocalDate.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                         ^^^^^
-    LocalTime time = LocalTime.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                         ^^^^^
-    MonthDay monthDay = MonthDay.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                           ^^^^^
-    OffsetDateTime offsetDateTime = OffsetDateTime.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                                             ^^^^^
-    OffsetTime offsetTime = OffsetTime.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                                 ^^^^^
-    Year year = Year.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //               ^^^^^
-    YearMonth yearMonth = YearMonth.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                              ^^^^^
-    ZonedDateTime zonedDateTime = ZonedDateTime.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                                          ^^^^^
-    ZonedDateTime zonedDateTime1 = now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                             ^^^^^
+    LocalDateTime dateTime = LocalDateTime.now();
+
+    LocalDate date = LocalDate.now();
+
+    LocalTime time = LocalTime.now();
+
+    MonthDay monthDay = MonthDay.now();
+
+    OffsetDateTime offsetDateTime = OffsetDateTime.now();
+
+    OffsetTime offsetTime = OffsetTime.now();
+
+    Year year = Year.now();
+
+    YearMonth yearMonth = YearMonth.now();
+
+    ZonedDateTime zonedDateTime = ZonedDateTime.now();
+
+    ZonedDateTime zonedDateTime1 = now();
+
   }
 
   void nowWithParameters(Clock clock, ZoneId zoneId) {
@@ -50,16 +50,16 @@ public class NowWithoutParametersCheckSample {
   }
 
   void nowOnInstant() {
-    Instant instant = Instant.now(); // Compliant, instant doesn't need a timezone
+    Instant instant = Instant.now();
   }
 
   Year nowOnOtherPatterns() {
-    System.out.println(OffsetTime.now()); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                            ^^^^^
-    String formatted = ZonedDateTime.now().format(DateTimeFormatter.ISO_DATE); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //                               ^^^^^
-    return Year.now(); // Noncompliant {{Explicitly specify the time zone by passing a ZoneId or a Clock to the .now() method.}}
-    //          ^^^^^
+    System.out.println(OffsetTime.now());
+
+    String formatted = ZonedDateTime.now().format(DateTimeFormatter.ISO_DATE);
+
+    return Year.now();
+
   }
 
 }

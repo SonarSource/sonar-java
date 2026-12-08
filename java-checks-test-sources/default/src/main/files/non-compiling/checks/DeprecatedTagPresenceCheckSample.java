@@ -1,26 +1,26 @@
 class Foo {
 
   @Deprecated(forRemoval = true)
-  public String getName; // Noncompliant
+  public String getName;
 
   @Deprecated(forRemoval = false)
-  public String getName; // Compliant
+  public String getName;
 
   @Deprecated
-  public int foo; // Noncompliant {{Do not forget to remove this deprecated code someday.}}
-//           ^^^
+  public int foo;
 
-  public void foo1() { // Compliant
+
+  public void foo1() {
   }
 
   @Deprecated
-  public void foo2() { // Noncompliant
+  public void foo2() {
   }
 
   /**
    * @deprecated
    */
-  public void foo3() { // Noncompliant
+  public void foo3() {
 
   }
 
@@ -29,36 +29,36 @@ class Foo {
    */
   @Ignore
   @Deprecated
-  public void foo4() { // Noncompliant
-//            ^^^^
+  public void foo4() {
+
   }
 
   @Deprecated
   /**
    * @deprecated
    */
-  public void foo5() { // Noncompliant
+  public void foo5() {
   }
 
   /*
    * @deprecated
    */
   @Deprecated
-  public int foo7() { // Noncompliant
+  public int foo7() {
   }
 
   /**
    *
    */
   @Deprecated
-  public void foo8() { // Noncompliant
+  public void foo8() {
   }
 
-  @java.lang.Deprecated // Compliant - no one does this
+  @java.lang.Deprecated
   public void foo9() {
 
     @Deprecated
-    int local1 = 0; // Noncompliant
+    int local1 = 0;
 
   }
 
@@ -67,7 +67,7 @@ class Foo {
 interface Bar {
 
   @Deprecated
-  int foo(); // Noncompliant
+  int foo();
 
 }
 
@@ -78,94 +78,94 @@ class LegitimateDeprecation {
   /**
    * @deprecated Use the new DynEnum instead
    */
-  public void oldMethod1() { // Compliant
+  public void oldMethod1() {
   }
 
   /**
    * @deprecated Will be removed in Tomcat 10.
    */
-  public int getPollerThreadCount() { // Compliant
+  public int getPollerThreadCount() {
     return 1;
   }
 
   /**
    * @deprecated Please use {@link NewClass} instead
    */
-  public void oldMethod2() { // Compliant
+  public void oldMethod2() {
   }
 
   /**
    * @deprecated Scheduled for removal in version 2.0
    */
-  public void oldMethod3() { // Compliant
+  public void oldMethod3() {
   }
 
   /**
    * @deprecated Use newApi() instead.
    */
-  public void oldMethod4() { // Compliant
+  public void oldMethod4() {
   }
 
   /**
    * @deprecated See {@link NewApi#betterMethod}
    */
-  public void oldMethod5() { // Noncompliant
+  public void oldMethod5() {
   }
 
   /**
    * @deprecated Prefer using modernMethod()
    */
-  public void oldMethod6() { // Noncompliant
+  public void oldMethod6() {
   }
 
   /**
    * @deprecated Migrate to the new API
    */
-  public void oldMethod7() { // Noncompliant
+  public void oldMethod7() {
   }
 
   /**
    * @deprecated Removed in version 3.0
    */
-  public void oldMethod8() { // Compliant
+  public void oldMethod8() {
   }
 
   /**
    * @deprecated To be removed in future releases
    */
-  public void oldMethod9() { // Compliant
+  public void oldMethod9() {
   }
 
   /**
    * @deprecated To be removed in future releases
    */
   @Deprecated
-  public void methodWithDeprecatedAnnotationAndTag() { // Compliant
+  public void methodWithDeprecatedAnnotationAndTag() {
   }
 
   /**
    * @deprecated deprecated since version 1.5, use newMethod() instead
    */
-  public void oldMethod10() { // Compliant
+  public void oldMethod10() {
   }
 
   /**
    * @deprecated This is old and not useful
    */
-  public void oldMethod11() { // Noncompliant
+  public void oldMethod11() {
   }
 
   /**
    * @deprecated
    */
-  public void oldMethod12() { // Noncompliant
+  public void oldMethod12() {
   }
 
   /**
    * Some javadoc
    * @deprecated This method is outdated
    */
-  public void oldMethod13() { // Noncompliant
+  public void oldMethod13() {
   }
 
   /**
@@ -173,7 +173,7 @@ class LegitimateDeprecation {
    * @deprecated This method is outdated
    */
   @Deprecated
-  public void oldMethod14() { // Noncompliant
+  public void oldMethod14() {
   }
 
   // Use multiline comments
@@ -185,7 +185,7 @@ class LegitimateDeprecation {
    *     newApi() instead.
    * @since 1.0
    */
-  public static void oldMethod15() { // Compliant when having new tag after comment
+  public static void oldMethod15() {
   }
 
   /**
@@ -194,6 +194,6 @@ class LegitimateDeprecation {
    * @deprecated Use
    *     newApi() instead.
    */
-  public static void oldMethod16() { // Compliant when having endline after comment
+  public static void oldMethod16() {
   }
 }

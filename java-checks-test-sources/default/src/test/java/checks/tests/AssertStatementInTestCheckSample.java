@@ -6,38 +6,38 @@ public class AssertStatementInTestCheckSample {
 
   @org.junit.Test
   public void verifiesWithJUnit4() {
-    assert Account.activeCount() == 1; // Noncompliant {{Replace this "assert" statement with an assertion from the testing framework.}}
-//  ^^^^^^
+    assert Account.activeCount() == 1;
+
     org.junit.Assert.assertEquals(1, Account.activeCount());
   }
 
   @org.junit.jupiter.api.Test
   void verifiesWithJupiter() {
-    assert Account.activeCount() == 1 : "an account should be active"; // Noncompliant
-//  ^^^^^^
+    assert Account.activeCount() == 1 : "an account should be active";
+
     org.junit.jupiter.api.Assertions.assertEquals(1, Account.activeCount(), "an account should be active");
   }
 
   @org.testng.annotations.Test
   public void verifiesWithTestNg() {
-    assert Account.activeCount() == 1; // Noncompliant
-//  ^^^^^^
+    assert Account.activeCount() == 1;
+
     org.testng.Assert.assertEquals(Account.activeCount(), 1);
   }
 
   @org.junit.jupiter.api.Test
   void verifiesInControlFlow() {
     if (Account.activeCount() > 0) {
-      assert Account.activeCount() == 1; // Noncompliant
-//    ^^^^^^
+      assert Account.activeCount() == 1;
+
     }
   }
 
   @org.junit.jupiter.api.TestTemplate
   void verifiesInLambda() {
     Runnable verification = () -> {
-      assert Account.activeCount() == 1; // Noncompliant
-//    ^^^^^^
+      assert Account.activeCount() == 1;
+
     };
     verification.run();
   }

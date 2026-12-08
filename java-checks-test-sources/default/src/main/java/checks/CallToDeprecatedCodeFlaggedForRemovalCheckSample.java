@@ -18,15 +18,15 @@ class CallToDeprecatedCodeFlaggedForRemovalCheckSample {
   void qix() {}
 
   void test() {
-    foo(); // Noncompliant {{Remove this call to a deprecated method, it has been marked for removal.}}
+    foo();
     bar();
     qix();
 
-    new DeprecatedForRemoval(); // Noncompliant
+    new DeprecatedForRemoval();
     new DeprecatedDefault();
 
     String s =  a
-      + b; // Noncompliant
+      + b;
   }
 
   @Deprecated(forRemoval = true)
@@ -37,7 +37,7 @@ class CallToDeprecatedCodeFlaggedForRemovalCheckSample {
 
   static class Extending extends CallToDeprecatedCodeFlaggedForRemovalCheckSample {
     @Override
-    void foo() {} // Noncompliant {{Don't override this deprecated method, it has been marked for removal.}}
+    void foo() {}
 
     @Override
     void bar() {}
@@ -64,17 +64,17 @@ class CallToDeprecatedCodeFlaggedForRemovalCheckSample {
   class Implementing extends WithAbstractMethod implements WithDeprecatedMethod {
     // Abstract, so overriding is unavoidable.
     @Override
-    public void interfaceMethod() {} // Compliant
+    public void interfaceMethod() {}
 
     @Override
-    public void interfaceDefault() {} // Noncompliant
+    public void interfaceDefault() {}
 
     // Abstract, so overriding is unavoidable.
     @Override
-    public void forOverriding() {} // Compliant
+    public void forOverriding() {}
 
     @Override
-    public void bad() {} // Noncompliant
+    public void bad() {}
 
     @Override
     public void good() {}

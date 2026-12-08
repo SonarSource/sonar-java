@@ -23,7 +23,7 @@ public class AssertionsCompletenessCheckSample {
   void assertj_java6_abstract_standard_soft_assertions() {
     // Java6AbstractStandardSoftAssertions was missing abstract keyword in version < 3.15, it was possible to instanciate it,
     // but it should not be treated as the others.
-    org.assertj.core.api.Java6AbstractStandardSoftAssertions softly = new org.assertj.core.api.Java6AbstractStandardSoftAssertions(); // Noncompliant {{Use 'Java6SoftAssertions' instead of 'Java6AbstractStandardSoftAssertions'.}}
+    org.assertj.core.api.Java6AbstractStandardSoftAssertions softly = new org.assertj.core.api.Java6AbstractStandardSoftAssertions();
     softly.assertThat(5).isLessThan(3);
     softly.assertThat(5);
   }

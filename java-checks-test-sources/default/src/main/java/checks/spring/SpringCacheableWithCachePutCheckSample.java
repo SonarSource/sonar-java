@@ -11,11 +11,11 @@ public class SpringCacheableWithCachePutCheckSample {
 
   @Transactional
   @Cacheable
-//^^^^^^^^^^> {{Cacheable}}
+
   @CachePut
-//^^^^^^^^^> {{CachePut}}
-  public void foo() { // Noncompliant {{Remove the "@CachePut" annotation or the "@Cacheable" annotation located on the same method.}}
-//            ^^^
+
+  public void foo() {
+
   }
 
   @Cacheable
@@ -27,22 +27,22 @@ public class SpringCacheableWithCachePutCheckSample {
   }
 
   @Cacheable
-//^^^^^^^^^^> {{Cacheable}}
+
   @CachePut
-//^^^^^^^^^> {{CachePut}}
-  class CacheableAndCachePutClass { // Noncompliant {{Remove the "@CachePut" annotation or the "@Cacheable" annotation located on the same class.}}
-//      ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  class CacheableAndCachePutClass {
+
   }
 
   @Cacheable
-//^^^^^^^^^^>
+
   @Component
   class CacheableClass {
 
     @CachePut
-  //^^^^^^^^^>
-    public void foo() { // Noncompliant {{Methods of a @Cacheable class should not be annotated with "@CachePut".}}
-  //            ^^^
+
+    public void foo() {
+
     }
 
   }
@@ -50,7 +50,7 @@ public class SpringCacheableWithCachePutCheckSample {
   @CachePut
   record Record(String name) {
     @Cacheable
-    public String prettyName() { // Noncompliant {{Methods of a @CachePut class should not be annotated with "@Cacheable".}}
+    public String prettyName() {
       return "~" + name + "~";
     }
   }
@@ -60,7 +60,7 @@ public class SpringCacheableWithCachePutCheckSample {
 
     @Cacheable
     @Nullable
-    public String foo() { // Noncompliant {{Methods of a @CachePut class should not be annotated with "@Cacheable".}}
+    public String foo() {
       return null;
     }
 
@@ -71,7 +71,7 @@ public class SpringCacheableWithCachePutCheckSample {
     FOO;
 
     @CachePut
-    public CacheableEnum foo() { // Noncompliant {{Methods of a @Cacheable class should not be annotated with "@CachePut".}}
+    public CacheableEnum foo() {
       return FOO;
     }
 

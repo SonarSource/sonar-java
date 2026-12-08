@@ -1,0 +1,1511 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"a\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 175,
+                  "startColumn": 7,
+                  "endLine": 175,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"a\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 450,
+                  "startColumn": 7,
+                  "endLine": 450,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"a\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 663,
+                  "startColumn": 11,
+                  "endLine": 663,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 622,
+                  "startColumn": 8,
+                  "endLine": 622,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b2\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 626,
+                  "startColumn": 8,
+                  "endLine": 626,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b3\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 629,
+                  "startColumn": 16,
+                  "endLine": 629,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 496,
+                  "startColumn": 5,
+                  "endLine": 496,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 521,
+                  "startColumn": 12,
+                  "endLine": 521,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 666,
+                  "startColumn": 7,
+                  "endLine": 666,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 667,
+                  "startColumn": 7,
+                  "endLine": 667,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"b\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 668,
+                  "startColumn": 7,
+                  "endLine": 668,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"c\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 499,
+                  "startColumn": 9,
+                  "endLine": 499,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"i\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 505,
+                  "startColumn": 14,
+                  "endLine": 505,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"i\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 507,
+                  "startColumn": 14,
+                  "endLine": 507,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"i\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 514,
+                  "startColumn": 9,
+                  "endLine": 514,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"i\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 526,
+                  "startColumn": 5,
+                  "endLine": 526,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"i\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 579,
+                  "startColumn": 9,
+                  "endLine": 579,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"ignored\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 15,
+                  "endLine": 26,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"issues\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 14,
+                  "endLine": 24,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"issues\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 14,
+                  "endLine": 31,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"issues\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 14,
+                  "endLine": 38,
+                  "endColumn": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"j\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 501,
+                  "startColumn": 21,
+                  "endLine": 501,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"j\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 580,
+                  "startColumn": 9,
+                  "endLine": 580,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"line\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 182,
+                  "startColumn": 15,
+                  "endLine": 182,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"local\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 17,
+                  "endLine": 47,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"myDouble\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 675,
+                  "startColumn": 21,
+                  "endLine": 675,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"myFloat\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 676,
+                  "startColumn": 19,
+                  "endLine": 676,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"myLong\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 674,
+                  "startColumn": 17,
+                  "endLine": 674,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"n\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 586,
+                  "startColumn": 9,
+                  "endLine": 586,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"o1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 638,
+                  "startColumn": 8,
+                  "endLine": 638,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"o1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 639,
+                  "startColumn": 8,
+                  "endLine": 639,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"o2\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 642,
+                  "startColumn": 15,
+                  "endLine": 642,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"order\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 588,
+                  "startColumn": 29,
+                  "endLine": 588,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"s1\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 651,
+                  "startColumn": 8,
+                  "endLine": 651,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"s2\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 654,
+                  "startColumn": 15,
+                  "endLine": 654,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"unusedInLambda\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 395,
+                  "startColumn": 26,
+                  "endLine": 395,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"unused\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 20,
+                  "endLine": 149,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"unused\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 391,
+                  "startColumn": 16,
+                  "endLine": 391,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 17,
+                  "endLine": 105,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 13,
+                  "endLine": 114,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 13,
+                  "endLine": 123,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 13,
+                  "endLine": 135,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 13,
+                  "endLine": 64,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"value\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 13,
+                  "endLine": 93,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 132,
+                  "startColumn": 13,
+                  "endLine": 132,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 7,
+                  "endLine": 163,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 167,
+                  "startColumn": 7,
+                  "endLine": 167,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 210,
+                  "startColumn": 13,
+                  "endLine": 210,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 220,
+                  "startColumn": 9,
+                  "endLine": 220,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 229,
+                  "startColumn": 17,
+                  "endLine": 229,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 236,
+                  "startColumn": 17,
+                  "endLine": 236,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 240,
+                  "startColumn": 46,
+                  "endLine": 240,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 243,
+                  "startColumn": 51,
+                  "endLine": 243,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 246,
+                  "startColumn": 42,
+                  "endLine": 246,
+                  "endColumn": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 251,
+                  "startColumn": 5,
+                  "endLine": 251,
+                  "endColumn": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 7,
+                  "endLine": 257,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 261,
+                  "startColumn": 58,
+                  "endLine": 261,
+                  "endColumn": 61
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 262,
+                  "startColumn": 63,
+                  "endLine": 262,
+                  "endColumn": 67
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 263,
+                  "startColumn": 54,
+                  "endLine": 263,
+                  "endColumn": 61
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 266,
+                  "startColumn": 14,
+                  "endLine": 266,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 281,
+                  "startColumn": 15,
+                  "endLine": 281,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 292,
+                  "startColumn": 13,
+                  "endLine": 292,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 336,
+                  "startColumn": 11,
+                  "endLine": 336,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 606,
+                  "startColumn": 7,
+                  "endLine": 606,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"x\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 607,
+                  "startColumn": 11,
+                  "endLine": 607,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"y\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 165,
+                  "startColumn": 11,
+                  "endLine": 165,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"y\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 380,
+                  "startColumn": 15,
+                  "endLine": 380,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1854",
+          "level": "warning",
+          "message": {
+            "text": "Remove this useless assignment to local variable \"z\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "DeadStoreCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 11,
+                  "endLine": 158,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

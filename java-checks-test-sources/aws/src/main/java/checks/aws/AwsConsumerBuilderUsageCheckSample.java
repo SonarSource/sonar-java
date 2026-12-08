@@ -18,8 +18,8 @@ public class AwsConsumerBuilderUsageCheckSample {
   void test_destination(Destination destination1) {
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(Destination.builder() // Noncompliant {{Consider using the Consumer Builder method instead of creating this nested builder.}}
-//     ^^^^^^^^^^^
+      .destination(Destination.builder()
+
         .toAddresses("to-email@domain.com")
         .bccAddresses("bcc-email@domain.com")
         .build())
@@ -27,15 +27,15 @@ public class AwsConsumerBuilderUsageCheckSample {
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
       .destination(d -> d.toAddresses("to-email@domain.com").bccAddresses("bcc-email@domain.com"))
-      .build(); // Compliant
+      .build();
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(destination1) // Compliant
+      .destination(destination1)
       .build();
 
     Optional<Destination> optionalDestination = Optional.of(destination1);
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(optionalDestination.get()) // Compliant
+      .destination(optionalDestination.get())
       .build();
 
     Destination destination2 = Destination.builder()
@@ -44,20 +44,20 @@ public class AwsConsumerBuilderUsageCheckSample {
       .build();
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(destination2) // Noncompliant
+      .destination(destination2)
       .build();
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(destinationField) // Compliant
+      .destination(destinationField)
       .build();
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination((Destination) null) // Compliant
+      .destination((Destination) null)
       .build();
 
     Destination destination3 = null;
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(destination3) // Compliant
+      .destination(destination3)
       .build();
 
     Destination destination4 = null;
@@ -70,11 +70,11 @@ public class AwsConsumerBuilderUsageCheckSample {
     }
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .destination(destination4) // Noncompliant
+      .destination(destination4)
       .build();
 
     software.amazon.awssdk.services.ses.model.SendEmailRequest.builder()
-      .destination(software.amazon.awssdk.services.ses.model.Destination.builder() // Noncompliant
+      .destination(software.amazon.awssdk.services.ses.model.Destination.builder()
         .toAddresses("to-email@domain.com")
         .bccAddresses("bcc-email@domain.com")
         .build())
@@ -82,10 +82,10 @@ public class AwsConsumerBuilderUsageCheckSample {
 
     software.amazon.awssdk.services.ses.model.SendEmailRequest.builder()
       .destination(d -> d.toAddresses("to-email@domain.com").bccAddresses("bcc-email@domain.com"))
-      .build(); // Compliant
+      .build();
 
     software.amazon.awssdk.services.pinpointemail.model.SendEmailRequest.builder()
-      .destination(software.amazon.awssdk.services.pinpointemail.model.Destination.builder() // Noncompliant
+      .destination(software.amazon.awssdk.services.pinpointemail.model.Destination.builder()
         .toAddresses("to-email@domain.com")
         .bccAddresses("bcc-email@domain.com")
         .build())
@@ -93,21 +93,21 @@ public class AwsConsumerBuilderUsageCheckSample {
 
     software.amazon.awssdk.services.pinpointemail.model.SendEmailRequest.builder()
       .destination(d -> d.toAddresses("to-email@domain.com").bccAddresses("bcc-email@domain.com"))
-      .build(); // Compliant
+      .build();
 
   }
 
   void test_content(EmailContent content) {
 
     software.amazon.awssdk.services.sesv2.model.SendEmailRequest.builder()
-      .content(content) // Compliant
+      .content(content)
       .build();
 
     SendEmailRequest sendEmailRequest = SendEmailRequest.builder()
-      .content(EmailContent.builder() // Noncompliant
-        .simple(Message.builder() // Noncompliant
-          .body(Body.builder() // Noncompliant
-            .html(Content.builder() // Noncompliant
+      .content(EmailContent.builder()
+        .simple(Message.builder()
+          .body(Body.builder()
+            .html(Content.builder()
               .data("<html />")
               .build())
             .build())

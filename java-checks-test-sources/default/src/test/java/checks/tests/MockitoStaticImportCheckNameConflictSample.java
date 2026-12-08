@@ -22,7 +22,7 @@ class MockitoStaticImportCheckNameConflictSample {
   void compliant_static_import_conflict() {
     MyService service = mock(MyService.class);
     service.getValue();
-    Mockito.verify(service).getValue(); // Compliant
+    Mockito.verify(service).getValue();
   }
 
 }

@@ -2,35 +2,35 @@ package checks;
 
 import org.sonar.api.Properties;
 
-class LeftCurlyBraceStartLineCheckSample { // Noncompliant {{Move this left curly brace to the beginning of next line of code.}}
-//                                       ^
+class LeftCurlyBraceStartLineCheckSample {
+
 
   class Gul
-  {              // Compliant
+  {
   }
 
   class
-  Doo { // Noncompliant {{Move this left curly brace to the beginning of next line of code.}}
+  Doo {
   }
 
   class Koo
-  {              // Compliant
-    void koo() { // Noncompliant {{Move this left curly brace to the beginning of next line of code.}}
+  {
+    void koo() {
     }
   }
 
   class Bar
-  {              // Compliant
+  {
     void bar()
-    {            // Compliant
+    {
     }
   }
 
-  @Properties({ // Compliant
+  @Properties({
   })
   class Exceptions
   {
-    int[] numbers = new int[] { 0, 1 }; // Compliant
+    int[] numbers = new int[] { 0, 1 };
   }
   public @interface Resolver
   {

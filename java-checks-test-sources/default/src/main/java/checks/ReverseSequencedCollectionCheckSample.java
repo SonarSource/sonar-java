@@ -12,7 +12,7 @@ class ReverseSequencedCollectionCheckSample {
 
   List<String> test_read_only_usage_as_argument(List<String> source) {
     var list = new ArrayList<>(source);
-    Collections.reverse(list); // Noncompliant
+    Collections.reverse(list);
     var list2 = new ArrayList<>(list);
     list2.addAll(list);
     return List.copyOf(list);
@@ -21,7 +21,7 @@ class ReverseSequencedCollectionCheckSample {
   void test_noncompliant_for(List<String> source) {
     var list = new ArrayList<>(source);
     list.add("a");
-    Collections.reverse(list); // Noncompliant {{Remove this "reverse" statement and replace "list" with "list.reversed()" after.}}
+    Collections.reverse(list);
     for (var e : list) {
       System.out.println(e);
     }
@@ -29,49 +29,49 @@ class ReverseSequencedCollectionCheckSample {
 
   void test_external_list() {
     var list = externalList();
-    Collections.reverse(list); // Compliant, side effect on externalList()
+    Collections.reverse(list);
     list.forEach(System.out::println);
   }
 
   void test_unknown_usage_before(List<String> source) {
     var list = new ArrayList<>(source);
     unknownUsage(list);
-    Collections.reverse(list); // Compliant, unknown usage before
+    Collections.reverse(list);
     list.forEach(System.out::println);
   }
 
   void test_unknown_usage_after(List<String> source) {
     var list = new ArrayList<>(source);
-    Collections.reverse(list); // Compliant, unknown usage after
+    Collections.reverse(list);
     unknownUsage(list);
     list.forEach(System.out::println);
   }
 
   void test_non_supported_constructor(List<String> source) {
     var list = new MyList(source);
-    Collections.reverse(list); // Compliant, not supported constructor MyList
+    Collections.reverse(list);
     list.forEach(System.out::println);
   }
 
   void test_write_after(List<String> source) {
     var list = new ArrayList<>(source);
-    Collections.reverse(list); // Compliant, write after
+    Collections.reverse(list);
     list.add("a");
     list.forEach(System.out::println);
   }
 
   void test_compliant_field(List<String> source) {
     field = new ArrayList<>(source);
-    Collections.reverse(field); // Compliant, field could be used outside of this method
+    Collections.reverse(field);
     field.forEach(System.out::println);
   }
 
   void test_argument_and_reverse(List<String> list) {
-    Collections.reverse(list); // Compliant, the caller needs the "list" argument to be reversed
+    Collections.reverse(list);
   }
 
   void test_argument_and_for(List<String> list) {
-    Collections.reverse(list); // Compliant, we don't know if the caller needs the "list" argument to be reversed
+    Collections.reverse(list);
     for (var e : list) {
       System.out.println(e);
     }
@@ -80,14 +80,14 @@ class ReverseSequencedCollectionCheckSample {
 
   List<String> test_return_list(List<String> source) {
     var list = new ArrayList<>(source);
-    Collections.reverse(list); // Compliant, we don't know if the caller can work with the "reversed()" view of the list
+    Collections.reverse(list);
     return list;
   }
 
   List<String> test_non_supported_initializer(List<String> source) {
     var list = new ArrayList<>(source);
     var spy = list;
-    Collections.reverse(list); // Compliant, list is assigned to another variable
+    Collections.reverse(list);
     return spy;
   }
 
@@ -95,7 +95,7 @@ class ReverseSequencedCollectionCheckSample {
     var list = new ArrayList<>(source);
     List<String> spy;
     spy = list;
-    Collections.reverse(list); // Compliant, list is assigned to another variable
+    Collections.reverse(list);
     return spy;
   }
 
@@ -103,7 +103,7 @@ class ReverseSequencedCollectionCheckSample {
     var list = new ArrayList<>(source);
     list.add("A");
     if (!list.isEmpty()) { // not a loop
-      Collections.reverse(list); // Noncompliant
+      Collections.reverse(list);
     }
     return list.toArray(String[]::new);
   }
@@ -112,7 +112,7 @@ class ReverseSequencedCollectionCheckSample {
     var list = new ArrayList<>(source);
     list.add("A");
     for (int i = 0; i < count; i++) {
-      Collections.reverse(list); // Compliant, reverse is in a loop
+      Collections.reverse(list);
     }
     list.forEach(System.out::println);
   }
@@ -121,7 +121,7 @@ class ReverseSequencedCollectionCheckSample {
     List<String> list;
     list = new ArrayList<>(source);
     while(--count >= 0) {
-      Collections.reverse(list); // Compliant, reverse is in a loop
+      Collections.reverse(list);
     }
     list.forEach(System.out::println);
   }
@@ -135,7 +135,7 @@ class ReverseSequencedCollectionCheckSample {
   void test_noncompliant_stream(List<String> source) {
     var copy = new ArrayList<>(source);
     copy.add("a");
-    Collections.reverse(copy); // Noncompliant {{Remove this "reverse" statement and replace "copy" with "copy.reversed()" after.}}
+    Collections.reverse(copy);
     copy.forEach(System.out::println);
     copy.stream().forEach(System.out::println);
   }
@@ -149,7 +149,7 @@ class ReverseSequencedCollectionCheckSample {
     }
     list.add("A");
     if (!list.isEmpty()) {
-      Collections.reverse(list); // Noncompliant
+      Collections.reverse(list);
     }
     return list.toArray();
   }
@@ -163,20 +163,20 @@ class ReverseSequencedCollectionCheckSample {
     }
     list.add("A");
     if (!source.isEmpty()) {
-      Collections.reverse(list); // Noncompliant
+      Collections.reverse(list);
       list.forEach(System.out::println);
     }
   }
 
   void test_reverse_non_identifier(List<String> source) {
     List<String> list = new ArrayList<>(source);
-    Collections.reverse(list.subList(0,3)); // Compliant, partial reverse
+    Collections.reverse(list.subList(0,3));
     list.forEach(System.out::println);
   }
 
   void test_reverse_foreach_initialization(List<List<String>> sources) {
     for (List<String> list : sources) {
-      Collections.reverse(list);// Compliant, foreach initialization is not supported
+      Collections.reverse(list);
       list.forEach(System.out::println);
     }
   }

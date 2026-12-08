@@ -8,8 +8,8 @@ public class SwitchInsteadOfIfSequenceCheckSample {
     return "";
   }
   void foo() {
-    if ("red".equals(choice)) { // Noncompliant {{Convert this "if/else if" structure into a "switch". (sonar.java.source not set. Assuming 7 or greater.)}}
-//      ^^^^^^^^^^^^^^^^^^^^
+    if ("red".equals(choice)) {
+
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -33,8 +33,8 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void foobis() {
-    if ("red" == choice) { // Noncompliant {{Convert this "if/else if" structure into a "switch". (sonar.java.source not set. Assuming 7 or greater.)}}
-//      ^^^^^^^^^^^^^^^
+    if ("red" == choice) {
+
       dispenseRed();
     } else if ("blue" == choice) {
       dispenseBlue();
@@ -47,7 +47,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
 
 
   void foo2() {
-    if ("red".equals(choice)) {  // compliant, not enough choices
+    if ("red".equals(choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -57,7 +57,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void foo3() {
-    if ("red".equals(choice)) { // Noncompliant {{Convert this "if/else if" structure into a "switch". (sonar.java.source not set. Assuming 7 or greater.)}}
+    if ("red".equals(choice)) {
       dispenseRed();
     } else if (choice.equals("blue")) {
       dispenseBlue();
@@ -74,7 +74,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void foo4() {
-    if ("red".equals(this.choice)) {  // compliant : operand is not and identifier
+    if ("red".equals(this.choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -86,7 +86,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void foo55() {
-    if ("red".equals(choice)) {  // compliant, last case is not changeable to switch
+    if ("red".equals(choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -100,7 +100,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void foo5() {
-    if ("red".equals(choice)) {  // compliant, last case is not comparing same symbol
+    if ("red".equals(choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -112,7 +112,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void foo6() {
-    if (true) {  // compliant, not using equals.
+    if (true) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -124,7 +124,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void no_else_statement() {
-    if ("red".equals(choice)) { // Noncompliant
+    if ("red".equals(choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -134,7 +134,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void not_member_select_equals() {
-    if (equals(choice)) {  // compliant, not a member select
+    if (equals(choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -144,7 +144,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   boolean two_param_method(String a, String b) {
-    if (this.two_param_method(choice, choice2)) {  // compliant, not equal method
+    if (this.two_param_method(choice, choice2)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -155,7 +155,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   boolean not_equal_method(String b) {
-    if (this.not_equal_method(choice)) {  // compliant, not equal method
+    if (this.not_equal_method(choice)) {
       dispenseRed();
     } else if ("blue".equals(choice)) {
       dispenseBlue();
@@ -166,7 +166,7 @@ public class SwitchInsteadOfIfSequenceCheckSample {
   }
 
   void not_string_arg() {
-    if ("red".startsWith(choice3.toString())) {  // compliant, not comparing string
+    if ("red".startsWith(choice3.toString())) {
       dispenseRed();
     } else if ("blue".equals(choice3)) {
       dispenseBlue();
@@ -175,8 +175,8 @@ public class SwitchInsteadOfIfSequenceCheckSample {
     }
   }
   void nestedIFs() {
-    if (choice.equals(choice))   // compliant, don't count nesting
-      if ("blue".equals(choice)) { // Noncompliant
+    if (choice.equals(choice))
+      if ("blue".equals(choice)) {
         dispenseBlue();
       } else if ("yellow".equals(choice)) {
         dispenseYellow();

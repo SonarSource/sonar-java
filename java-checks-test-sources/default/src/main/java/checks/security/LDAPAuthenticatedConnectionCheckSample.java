@@ -10,24 +10,24 @@ class S4433 {
 
   void method1() {
     Hashtable<String, String> env = new Hashtable<>();
-    env.put(javax.naming.Context.SECURITY_AUTHENTICATION, "none"); // Noncompliant {{Change authentication to "simple" or stronger.}}
+    env.put(javax.naming.Context.SECURITY_AUTHENTICATION, "none");
   }
 
   void method2() {
     Hashtable<String, String> env = new Hashtable<>();
-    env.put(Context.SECURITY_AUTHENTICATION, "none"); // Noncompliant
+    env.put(Context.SECURITY_AUTHENTICATION, "none");
     env.put(XMLConstants.FEATURE_SECURE_PROCESSING, "none");
   }
 
   void method3(java.util.Properties props) {
     String authMechanism = props.getProperty("AUTH_MECH", "none");
     Map<String, String> env = new Hashtable<>();
-    env.put(Context.SECURITY_AUTHENTICATION, authMechanism); // Noncompliant
+    env.put(Context.SECURITY_AUTHENTICATION, authMechanism);
   }
 
   void method4() {
     Map<String, String> env = new ConcurrentHashMap<>();
-    env.put("java.naming.security.authentication", "none"); // Noncompliant
+    env.put("java.naming.security.authentication", "none");
   }
 
   void method5() {

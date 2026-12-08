@@ -7,14 +7,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 class LeastSpecificTypeCheckSample {
   @SomethingUnknown
-  public void resourceAnnotatedMethod1(List<Object> list) { // Compliant - Unknown annotation, could be Spring, we do not report anything
+  public void resourceAnnotatedMethod1(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @SomethingUnknown
-  public void resourceAnnotatedMethod2(Collection<Object> list) { // Compliant - Unknown annotation, could be Spring, we do not report anything
+  public void resourceAnnotatedMethod2(Collection<Object> list) {
     for (Object o : list) {
       o.toString();
     }
@@ -57,26 +57,26 @@ class LeastSpecificTypeCheckSample {
 
   static class T extends T2 implements IMB, IMA {}
 
-  public static void bla(T t) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.I1' here; it is a more general type than 'T'.}}
+  public static void bla(T t) {
     t.m();
   }
 
-  public static void foo(T t) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.T1' here; it is a more general type than 'T'.}}
+  public static void foo(T t) {
     t.m();
     t.mt1();
   }
 
-  public static void ma(T t) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.IMA' here; it is a more general type than 'T'.}}
+  public static void ma(T t) {
     // defined in both T2 and IMA, interface is preferred
     t.ma();
   }
 
-  public static void ma_1(T t) { // Compliant - ambiguous as Unknown type is unknown
+  public static void ma_1(T t) {
     // defined in both T2 and IMA, unknow makes it indecidable
     t.ma_1(null);
   }
 
-  public static void ma_2(T t) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.IMB' here; it is a more general type than 'T'.}}
+  public static void ma_2(T t) {
     // defined in both T2 and IMA, but call is ambiguous
     t.ma_2(null);
   }
@@ -93,7 +93,7 @@ class LeastSpecificTypeCheckSample {
 
   }
 
-  public static void generics(GImplSub s) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.GImpl' here; it is a more general type than 'GImplSub'.}}
+  public static void generics(GImplSub s) {
     s.get();
   }
 
@@ -101,7 +101,7 @@ class LeastSpecificTypeCheckSample {
 
   }
 
-  public static void generics2(Generic<Object> g) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.IG' here; it is a more general type than 'Generic'.}}
+  public static void generics2(Generic<Object> g) {
     g.get();
   }
 

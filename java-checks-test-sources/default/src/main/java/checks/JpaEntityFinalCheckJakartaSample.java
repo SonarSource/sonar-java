@@ -5,8 +5,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 
 @Entity
-final class JpaEntityFinalCheckJakartaFinalEntity { // Noncompliant {{Remove this "final" modifier from this JPA entity class.}}
-//^[sc=1;ec=5]
+final class JpaEntityFinalCheckJakartaFinalEntity {
+
   @Id
   private Long id;
 
@@ -16,42 +16,42 @@ final class JpaEntityFinalCheckJakartaFinalEntity { // Noncompliant {{Remove thi
 }
 
 @MappedSuperclass
-final class JpaEntityFinalCheckJakartaFinalMappedSuperclass { // Noncompliant {{Remove this "final" modifier from this JPA entity class.}}
-//^[sc=1;ec=5]
+final class JpaEntityFinalCheckJakartaFinalMappedSuperclass {
+
   @Id
   private Long id;
 }
 
 @Entity
-class JpaEntityFinalCheckJakartaEntityWithFinalMethod { // Compliant - class itself is not final
+class JpaEntityFinalCheckJakartaEntityWithFinalMethod {
   @Id
   private Long id;
 
-  public final Long getId() { // Noncompliant {{Remove this "final" modifier from this JPA entity method.}}
-  //     ^^^^^
+  public final Long getId() {
+
     return id;
   }
 
-  public Long getIdCompliant() { // Compliant
+  public Long getIdCompliant() {
     return id;
   }
 
-  private final Long getIdPrivate() { // Compliant - private methods cannot be overridden by proxies
+  private final Long getIdPrivate() {
     return id;
   }
 
-  public static final Long getIdStatic() { // Compliant - static methods cannot be overridden by proxies
+  public static final Long getIdStatic() {
     return 0L;
   }
 }
 
 @MappedSuperclass
-class JpaEntityFinalCheckJakartaMappedSuperclassWithFinalMethod { // Compliant - class itself is not final
+class JpaEntityFinalCheckJakartaMappedSuperclassWithFinalMethod {
   @Id
   private Long id;
 
-  public final Long getId() { // Noncompliant {{Remove this "final" modifier from this JPA entity method.}}
-  //     ^^^^^
+  public final Long getId() {
+
     return id;
   }
 }
@@ -61,7 +61,7 @@ interface JpaEntityFinalCheckJakartaEntityInterface {
 }
 
 @Entity
-final class JpaEntityFinalCheckJakartaFinalEntityWithInterface implements JpaEntityFinalCheckJakartaEntityInterface { // Compliant - implements interface, proxy can be interface-based
+final class JpaEntityFinalCheckJakartaFinalEntityWithInterface implements JpaEntityFinalCheckJakartaEntityInterface {
   @Id
   private Long id;
 
@@ -72,7 +72,7 @@ final class JpaEntityFinalCheckJakartaFinalEntityWithInterface implements JpaEnt
 }
 
 @Entity
-class JpaEntityFinalCheckJakartaCompliantEntity { // Compliant
+class JpaEntityFinalCheckJakartaCompliantEntity {
   @Id
   private Long id;
 
@@ -82,18 +82,18 @@ class JpaEntityFinalCheckJakartaCompliantEntity { // Compliant
 }
 
 @MappedSuperclass
-class JpaEntityFinalCheckJakartaCompliantMappedSuperclass { // Compliant
+class JpaEntityFinalCheckJakartaCompliantMappedSuperclass {
   @Id
   private Long id;
 }
 
-class JpaEntityFinalCheckJakartaNotAnEntity { // Compliant - not a JPA entity
+class JpaEntityFinalCheckJakartaNotAnEntity {
 }
 
-final class JpaEntityFinalCheckJakartaFinalNotAnEntity { // Compliant - not a JPA entity
+final class JpaEntityFinalCheckJakartaFinalNotAnEntity {
 }
 
-class JpaEntityFinalCheckJakartaNotAnEntityWithFinalMethod { // Compliant - not a JPA entity
-  public final void doSomething() { // Compliant - not a JPA entity
+class JpaEntityFinalCheckJakartaNotAnEntityWithFinalMethod {
+  public final void doSomething() {
   }
 }

@@ -13,8 +13,8 @@ class AnnotationDefaultArgumentCheckSample {
 
   }
 
-  @MyAnnotationDefaultCheck(myName="myName", myInteger=2) // Noncompliant {{Remove this default value assigned to parameter "myName".}}
-//                          ^^^^^^^^^^^^^^^
+  @MyAnnotationDefaultCheck(myName="myName", myInteger=2)
+
   void m1() { }
 
 }

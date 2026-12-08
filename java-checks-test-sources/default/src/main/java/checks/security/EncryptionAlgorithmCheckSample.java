@@ -9,7 +9,7 @@ abstract class EncryptionAlgorithmCheckSample {
   static final String RSA = "RSA";
   static final String NO_PADDING = "/NONE/NoPadding";
   static final String RSA_NO_PADDING = RSA + NO_PADDING;
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
+
   static final String AES_WRAP = "AESWrap";
 
   public void foo(java.util.Properties props) {
@@ -23,96 +23,96 @@ abstract class EncryptionAlgorithmCheckSample {
 
     try {
 
-      Cipher.getInstance(RSA_NO_PADDING); // Noncompliant
-//                       ^^^^^^^^^^^^^^
+      Cipher.getInstance(RSA_NO_PADDING);
+
 
       // First case
-      Cipher.getInstance("AES"); // Noncompliant {{Use a secure padding scheme.}}
-//                       ^^^^^
+      Cipher.getInstance("AES");
 
-      Cipher.getInstance("AES/ECB/NoPadding"); // Noncompliant {{Use a secure cipher mode.}}
-      Cipher.getInstance("AES" + "/ECB/NoPadding"); // Noncompliant
-      Cipher.getInstance("AES/ECB/NoPadding", getProvider()); // Noncompliant
-      Cipher.getInstance("AES/ECB/NoPadding", "someProvider"); // Noncompliant
 
-      Cipher.getInstance("Blowfish/ECB/PKCS5Padding"); // Noncompliant {{Use a secure cipher mode.}}
-      Cipher.getInstance("DES/ECB/PKCS5Padding"); // Noncompliant
+      Cipher.getInstance("AES/ECB/NoPadding");
+      Cipher.getInstance("AES" + "/ECB/NoPadding");
+      Cipher.getInstance("AES/ECB/NoPadding", getProvider());
+      Cipher.getInstance("AES/ECB/NoPadding", "someProvider");
 
-      Cipher.getInstance("AES/GCM/NoPadding"); // Compliant
+      Cipher.getInstance("Blowfish/ECB/PKCS5Padding");
+      Cipher.getInstance("DES/ECB/PKCS5Padding");
+
+      Cipher.getInstance("AES/GCM/NoPadding");
 
       // Second case
-      Cipher.getInstance("AES/CBC/PKCS5Padding"); // Noncompliant {{Use another cipher mode or disable padding.}}
-      Cipher.getInstance("Blowfish/CBC/PKCS5Padding"); // Noncompliant
-      Cipher.getInstance("DES/CBC/PKCS5Padding"); // Noncompliant
-      Cipher.getInstance("AES/CBC/PKCS7Padding"); // Noncompliant
-      Cipher.getInstance("Blowfish/CBC/PKCS7Padding"); // Noncompliant
-      Cipher.getInstance("DES/CBC/PKCS7Padding"); // Noncompliant
-      Cipher.getInstance("DES/CBC/NoPadding"); // Compliant
-      Cipher.getInstance("AES/GCM/NoPadding"); // Compliant
-      Cipher.getInstance("Blowfish/GCM/NoPadding"); // Compliant
+      Cipher.getInstance("AES/CBC/PKCS5Padding");
+      Cipher.getInstance("Blowfish/CBC/PKCS5Padding");
+      Cipher.getInstance("DES/CBC/PKCS5Padding");
+      Cipher.getInstance("AES/CBC/PKCS7Padding");
+      Cipher.getInstance("Blowfish/CBC/PKCS7Padding");
+      Cipher.getInstance("DES/CBC/PKCS7Padding");
+      Cipher.getInstance("DES/CBC/NoPadding");
+      Cipher.getInstance("AES/GCM/NoPadding");
+      Cipher.getInstance("Blowfish/GCM/NoPadding");
 
       // Third case
-      Cipher.getInstance("RSA/NONE/NoPadding"); // Noncompliant {{Use a secure padding scheme.}}
-      Cipher.getInstance("RSA/GCM/NoPadding"); // Noncompliant
-      Cipher.getInstance("RSA/ECB/NoPadding"); // Noncompliant
+      Cipher.getInstance("RSA/NONE/NoPadding");
+      Cipher.getInstance("RSA/GCM/NoPadding");
+      Cipher.getInstance("RSA/ECB/NoPadding");
 
       // SUN Security Provider (default for openjdk 11 for example) treats ECB as None
-      Cipher.getInstance("RSA/ECB/OAEPWithSHA-1AndMGF1Padding"); // Compliant
-      Cipher.getInstance("RSA/NONE/OAEPWithSHA-1AndMGF1Padding"); // Compliant
-      Cipher.getInstance("RSA/NONE/OAEPWITHSHA-256ANDMGF1PADDING"); // Compliant
-      Cipher.getInstance("RSA/None/OAEPWITHSHA-384ANDMGF1PADDING"); // Compliant
-      Cipher.getInstance("RSA/None/OAEPWITHSHA-512ANDMGF1PADDING"); // Compliant
+      Cipher.getInstance("RSA/ECB/OAEPWithSHA-1AndMGF1Padding");
+      Cipher.getInstance("RSA/NONE/OAEPWithSHA-1AndMGF1Padding");
+      Cipher.getInstance("RSA/NONE/OAEPWITHSHA-256ANDMGF1PADDING");
+      Cipher.getInstance("RSA/None/OAEPWITHSHA-384ANDMGF1PADDING");
+      Cipher.getInstance("RSA/None/OAEPWITHSHA-512ANDMGF1PADDING");
 
       // Other
-      Cipher.getInstance(null); // Compliant
-      Cipher.getInstance(""); // Noncompliant
+      Cipher.getInstance(null);
+      Cipher.getInstance("");
       String algo = props.getProperty("myAlgo", "AES/ECB/PKCS5Padding");
-//                                              ^^^^^^^^^^^^^^^^^^^^^^>
-      Cipher.getInstance(algo); // Noncompliant
-//                       ^^^^
-      String s = "RSA/NONE/NoPadding"; // Compliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
-      Cipher.getInstance(s); // Noncompliant
-//                       ^
 
-      String sPlus = "RSA" + "/NONE/NoPadding"; // Compliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
-      Cipher.getInstance(sPlus); // Noncompliant
-//                       ^^^^^
+      Cipher.getInstance(algo);
+
+      String s = "RSA/NONE/NoPadding";
+
+      Cipher.getInstance(s);
 
 
-      Cipher.getInstance(separator); // Compliant, can not resolve the declaration, for coverage
+      String sPlus = "RSA" + "/NONE/NoPadding";
+
+      Cipher.getInstance(sPlus);
+
+
+
+      Cipher.getInstance(separator);
 
       // Case is ignored
-      Cipher.getInstance("rsa/None/NoPadding"); // Noncompliant
-      Cipher.getInstance("AES/ecb/NoPadding"); // Noncompliant
-      Cipher.getInstance("aes/GCM/NoPadding"); // Compliant
-      Cipher.getInstance("DES/CBC/NOPADDING"); // Compliant
-      Cipher.getInstance("RSA/NONE/OAEPWITHSHA-1AndMGF1Padding"); // Compliant
+      Cipher.getInstance("rsa/None/NoPadding");
+      Cipher.getInstance("AES/ecb/NoPadding");
+      Cipher.getInstance("aes/GCM/NoPadding");
+      Cipher.getInstance("DES/CBC/NOPADDING");
+      Cipher.getInstance("RSA/NONE/OAEPWITHSHA-1AndMGF1Padding");
       String algoUpperCase = props.getProperty("myAlgo", "AES/ECB/PKCS5PADDING");
-//                                                       ^^^^^^^^^^^^^^^^^^^^^^>
-      Cipher.getInstance(algoUpperCase); // Noncompliant
-//                       ^^^^^^^^^^^^^
 
-      Cipher.getInstance("AESWrap"); // Compliant
-      Cipher.getInstance(AES_WRAP); // Compliant
-      Cipher.getInstance("AESWrap_128"); // Compliant
-      Cipher.getInstance("AESWrap_192"); // Compliant
-      Cipher.getInstance("AESWrap_256"); // Compliant
-      Cipher.getInstance("AESWrapPad"); // Compliant
-      Cipher.getInstance("AESWrapPad_128"); // Compliant
-      Cipher.getInstance("AESWrapPad_192"); // Compliant
-      Cipher.getInstance("AESWrapPad_256"); // Compliant
-      Cipher.getInstance("AES/KW/NoPadding"); // Compliant
-      Cipher.getInstance("AES/KWP/NoPadding"); // Compliant
-      Cipher.getInstance("aeswrap"); // Compliant
-      Cipher.getInstance("AESWRAP_128"); // Compliant
-      Cipher.getInstance("aesWrapPad_256"); // Compliant
-      Cipher.getInstance("AESWrap/ECB/NoPadding"); // Compliant
-      Cipher.getInstance("aeswrap/ecb/nopadding"); // Compliant
-      Cipher.getInstance("AESWrapPad/KWP/NoPadding"); // Compliant
-      Cipher.getInstance("AESWrap_64"); // Noncompliant
-      Cipher.getInstance("AESWrap_64/ECB/NoPadding"); // Noncompliant
+      Cipher.getInstance(algoUpperCase);
+
+
+      Cipher.getInstance("AESWrap");
+      Cipher.getInstance(AES_WRAP);
+      Cipher.getInstance("AESWrap_128");
+      Cipher.getInstance("AESWrap_192");
+      Cipher.getInstance("AESWrap_256");
+      Cipher.getInstance("AESWrapPad");
+      Cipher.getInstance("AESWrapPad_128");
+      Cipher.getInstance("AESWrapPad_192");
+      Cipher.getInstance("AESWrapPad_256");
+      Cipher.getInstance("AES/KW/NoPadding");
+      Cipher.getInstance("AES/KWP/NoPadding");
+      Cipher.getInstance("aeswrap");
+      Cipher.getInstance("AESWRAP_128");
+      Cipher.getInstance("aesWrapPad_256");
+      Cipher.getInstance("AESWrap/ECB/NoPadding");
+      Cipher.getInstance("aeswrap/ecb/nopadding");
+      Cipher.getInstance("AESWrapPad/KWP/NoPadding");
+      Cipher.getInstance("AESWrap_64");
+      Cipher.getInstance("AESWrap_64/ECB/NoPadding");
 
     } catch (Exception  e) {
     }

@@ -11,34 +11,34 @@ class IgnoredStreamReturnValueCheckSample {
       byte[] buffer = new byte[1000];
       long skipValue = 12L;
 
-      is.read(buffer); // Noncompliant {{Check the return value of the "read" call to see how many bytes were read.}}
-//       ^^^^
-      is.skip(skipValue); // Noncompliant
-      getInputStream().read(buffer); // Noncompliant
-      getInputStream().skip(skipValue); // Noncompliant
+      is.read(buffer);
+
+      is.skip(skipValue);
+      getInputStream().read(buffer);
+      getInputStream().skip(skipValue);
 
       // return values are used
       int i;
       long l;
-      i = is.read(buffer); // Compliant
-      l = is.skip(skipValue); // Compliant
+      i = is.read(buffer);
+      l = is.skip(skipValue);
 
       // methods not overriding the skip/read from InputStream
       MyInputStream mis = new MyInputStream();
-      mis.skip(); // compliant
-      mis.skip(true); // compliant
-      mis.skip('c'); // compliant
-      mis.skip(0L, 0L); // Compliant
-      mis.read(0L); // Compliant
-      mis.read(buffer, null); // Compliant
-      mis.read(buffer, 0, 0); // Compliant
+      mis.skip();
+      mis.skip(true);
+      mis.skip('c');
+      mis.skip(0L, 0L);
+      mis.read(0L);
+      mis.read(buffer, null);
+      mis.read(buffer, 0, 0);
 
       // same signature but no subtype of InputStream
       MyClass mc = new MyClass();
-      mc.read(buffer); // Compliant
-      mc.skip(skipValue); // Compliant
-      read(buffer); // compliant
-      skip(skipValue); // compliant
+      mc.read(buffer);
+      mc.skip(skipValue);
+      read(buffer);
+      skip(skipValue);
     }
 
     private InputStream getInputStream() throws Exception {

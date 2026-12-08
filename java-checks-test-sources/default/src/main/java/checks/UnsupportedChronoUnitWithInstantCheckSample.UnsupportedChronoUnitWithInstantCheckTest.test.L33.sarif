@@ -1,0 +1,543 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"CENTURIES\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 21,
+                  "endLine": 25,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"CENTURIES\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 22,
+                  "endLine": 34,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"CENTURIES\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 24,
+                  "endLine": 44,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"DECADES\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 21,
+                  "endLine": 24,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"DECADES\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 22,
+                  "endLine": 33,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"DECADES\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 24,
+                  "endLine": 43,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"ERAS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 21,
+                  "endLine": 27,
+                  "endColumn": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"ERAS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 22,
+                  "endLine": 36,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"ERAS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 24,
+                  "endLine": 46,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"FOREVER\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 21,
+                  "endLine": 28,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"FOREVER\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 22,
+                  "endLine": 37,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"FOREVER\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 24,
+                  "endLine": 47,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"MILLENNIA\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 21,
+                  "endLine": 26,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"MILLENNIA\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 22,
+                  "endLine": 35,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"MILLENNIA\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 24,
+                  "endLine": 45,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"MONTHS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 21,
+                  "endLine": 20,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"MONTHS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 22,
+                  "endLine": 31,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"MONTHS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 24,
+                  "endLine": 40,
+                  "endColumn": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"WEEKS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 21,
+                  "endLine": 18,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"WEEKS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 22,
+                  "endLine": 30,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"WEEKS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 24,
+                  "endLine": 39,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"YEARS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 21,
+                  "endLine": 22,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"YEARS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 22,
+                  "endLine": 32,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S8218",
+          "level": "warning",
+          "message": {
+            "text": "\"YEARS\" is unsupported by Instant and causes an UnsupportedTemporalTypeException."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UnsupportedChronoUnitWithInstantCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 24,
+                  "endLine": 42,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

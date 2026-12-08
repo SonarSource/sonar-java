@@ -9,26 +9,26 @@ import org.springframework.test.context.transaction.BeforeTransaction;
 public class BeforeAndAfterTransactionContractCheckSample {
 
   @BeforeTransaction
-//^^^^^^^^^^^^^^^^^^> {{Annotation}}
-  private String beforeTransaction() { // Noncompliant {{@BeforeTransaction method should return void.}}
-//        ^^^^^^
+
+  private String beforeTransaction() {
+
     return "before";
   }
 
   @AfterTransaction
-  private String afterTransaction() { // Noncompliant {{@AfterTransaction method should return void.}}
-//        ^^^^^^
+  private String afterTransaction() {
+
     return "after";
   }
 
   @BeforeTransaction
-  public void beforeTransaction2(String name) { // Noncompliant {{@BeforeTransaction method should not have parameters.}}
+  public void beforeTransaction2(String name) {
     assert name != null;
   }
 
   @AfterTransaction
-  public void afterTransaction2(String name, String surname) { // Noncompliant {{@AfterTransaction method should not have parameters.}}
-    //                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  public void afterTransaction2(String name, String surname) {
+
     assert name != null;
     assert surname != null;
   }
@@ -39,12 +39,12 @@ public class BeforeAndAfterTransactionContractCheckSample {
   }
 
   @BeforeTransaction
-  public void beforeTransaction3(TestInfo info) { // Compliant, jupiter TestInfo is allowed
+  public void beforeTransaction3(TestInfo info) {
     // ...
   }
 
   @BeforeTransaction
-  public void beforeTransaction4(@Autowired MyService myService) { // Compliant, autowired components are allowed
+  public void beforeTransaction4(@Autowired MyService myService) {
     // ...
   }
 

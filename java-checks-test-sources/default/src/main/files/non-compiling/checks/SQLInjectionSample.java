@@ -11,7 +11,7 @@ class SQLInjectionSample {
   }
 
   public void formatInline(String input) throws SQLException {
-    this.stmt.execute(String.format("SELECT %s", input)); // Noncompliant
+    this.stmt.execute(String.format("SELECT %s", input));
   }
 
   public void formatLocale(Locale locale, int input, Unknown unknown) throws SQLException {

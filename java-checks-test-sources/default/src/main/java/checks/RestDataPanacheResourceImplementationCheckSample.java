@@ -34,31 +34,31 @@ class MongoPersonRepository implements PanacheMongoRepositoryBase<MongoPerson, L
 interface PeopleResource extends PanacheEntityResource<Person, Long> {
 }
 
-class PeopleResourceImpl implements PeopleResource { // Noncompliant {{Remove this implementation class; Quarkus generates the resource implementation automatically and will ignore this one.}} [[sc=7;ec=25]]
+class PeopleResourceImpl implements PeopleResource {
 }
 
 interface PersonRepositoryResource extends PanacheRepositoryResource<PersonRepository, Person, Long> {
 }
 
-class PersonRepositoryResourceImpl implements PersonRepositoryResource { // Noncompliant [[sc=7;ec=35]]
+class PersonRepositoryResourceImpl implements PersonRepositoryResource {
 }
 
 interface MongoPersonResource extends PanacheMongoEntityResource<MongoPerson, Long> {
 }
 
-class MongoPersonResourceImpl implements MongoPersonResource { // Noncompliant [[sc=7;ec=30]]
+class MongoPersonResourceImpl implements MongoPersonResource {
 }
 
 interface MongoPersonRepositoryResource extends PanacheMongoRepositoryResource<MongoPersonRepository, MongoPerson, Long> {
 }
 
-class MongoPersonRepositoryResourceImpl implements MongoPersonRepositoryResource { // Noncompliant [[sc=7;ec=40]]
+class MongoPersonRepositoryResourceImpl implements MongoPersonRepositoryResource {
 }
 
-abstract class AbstractPersonResource implements PeopleResource { // Noncompliant [[sc=16;ec=38]]
+abstract class AbstractPersonResource implements PeopleResource {
 }
 
-class ConcretePersonResource extends AbstractPersonResource { // Noncompliant [[sc=7;ec=29]]
+class ConcretePersonResource extends AbstractPersonResource {
 }
 
 interface CompliantResource extends PanacheEntityResource<Person, Long> {

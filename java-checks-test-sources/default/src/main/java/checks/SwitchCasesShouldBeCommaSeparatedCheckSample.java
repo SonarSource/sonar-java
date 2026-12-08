@@ -9,9 +9,9 @@ public class SwitchCasesShouldBeCommaSeparatedCheckSample {
         doSomething();
         break;
       case "b":
-//    ^^^^^^^^^>
-      case "c": // Noncompliant {{Merge the previous cases into this one using comma-separated label.}}
-//    ^^^^^^^^^
+
+      case "c":
+
         doSomething();
         doSomethingElse();
         break;
@@ -22,17 +22,17 @@ public class SwitchCasesShouldBeCommaSeparatedCheckSample {
     // Switch Statement with multiple issues
     switch (mode) {
       case "a":
-//    ^^^^^^^^^>
+
       case "b":
-//    ^^^^^^^^^>
-      case "c": // Noncompliant {{Merge the previous cases into this one using comma-separated label.}}
-//    ^^^^^^^^^
+
+      case "c":
+
         doSomething();
         break;
       case "d":
-//    ^^^^^^^^^>
-      case "e": // Noncompliant {{Merge the previous cases into this one using comma-separated label.}}
-//    ^^^^^^^^^
+
+      case "e":
+
       default:
         doSomethingElse();
     }

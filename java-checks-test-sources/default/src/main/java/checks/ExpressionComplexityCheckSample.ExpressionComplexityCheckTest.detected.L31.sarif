@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 15,
+                  "endLine": 10,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 12,
+                  "endLine": 110,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 22,
+                  "endLine": 115,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 19,
+                  "endLine": 37,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 21,
+                  "endLine": 34,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 5,
+                  "endLine": 46,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 12,
+                  "endLine": 60,
+                  "endColumn": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 28,
+                  "endLine": 66,
+                  "endColumn": 85
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 11,
+                  "endLine": 7,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 19,
+                  "endLine": 70,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 21,
+                  "endLine": 72,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 25,
+                  "endLine": 90,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (4) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 29,
+                  "endLine": 97,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 1.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (5) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 15,
+                  "endLine": 11,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 2.0
+          }
+        },
+        {
+          "ruleId": "java:S1067",
+          "level": "warning",
+          "message": {
+            "text": "Reduce the number of conditional operators (6) used in the expression (maximum allowed 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ExpressionComplexityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 9,
+                  "endLine": 16,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "properties": {
+            "effortToFix": 3.0
+          }
+        }
+      ]
+    }
+  ]
+}

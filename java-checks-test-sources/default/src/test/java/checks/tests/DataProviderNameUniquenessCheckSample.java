@@ -10,14 +10,14 @@ public class DataProviderNameUniquenessCheckSample {
   }
 
   @DataProvider(name = "testData")
-  public Object[][] provideData2() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                  ^^^^^^^^^^^^
+  public Object[][] provideData2() {
+
     return new Object[][]{{3, 4}};
   }
 
   @DataProvider(name = "testData")
-  public Object[][] provideData3() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                  ^^^^^^^^^^^^
+  public Object[][] provideData3() {
+
     return new Object[][]{{5, 6}};
   }
 
@@ -42,8 +42,8 @@ public class DataProviderNameUniquenessCheckSample {
   }
 
   @DataProvider(name = "provideDefaultName")
-  public Object[][] implicitExplicitCollision() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  public Object[][] implicitExplicitCollision() {
+
     return new Object[][]{{15, 16}};
   }
 }
@@ -68,8 +68,8 @@ class OuterClass {
     }
 
     @DataProvider(name = "outerData")
-    public Object[][] provideAnother() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                    ^^^^^^^^^^^^^^
+    public Object[][] provideAnother() {
+
       return new Object[][]{{21, 22}};
     }
   }
@@ -85,8 +85,8 @@ class ConstantNameClass {
   }
 
   @DataProvider(name = DUPLICATE_CONSTANT)
-  public Object[][] provideWithConstant2() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                  ^^^^^^^^^^^^^^^^^^^^
+  public Object[][] provideWithConstant2() {
+
     return new Object[][]{{3, 4}};
   }
 
@@ -121,8 +121,8 @@ class EmptyNameClass {
   }
 
   @DataProvider(name = "")
-  public Object[][] emptyNameCollision() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                  ^^^^^^^^^^^^^^^^^^
+  public Object[][] emptyNameCollision() {
+
     return new Object[][]{{7, 8}};
   }
 }
@@ -134,8 +134,8 @@ record DataProviderRecord(int value) {
   }
 
   @DataProvider(name = "recordData")
-  public Object[][] provideRecordData2() { // Noncompliant {{Rename this data provider to make it unique within this class.}}
-//                  ^^^^^^^^^^^^^^^^^^
+  public Object[][] provideRecordData2() {
+
     return new Object[][]{{3, 4}};
   }
 }

@@ -8,39 +8,39 @@ public class RecordPatternInsteadOfFieldAccessCheckSample {
 
   static void switchOnSealedClass(Object shape) {
     switch (shape) {
-      case Box unused -> { } // Compliant, record has no components
+      case Box unused -> { }
       default -> {}
     }
   }
 
   int sameComponentAccessTwice(Object obj){
-    if (obj instanceof Point p) { // Compliant; not all record components are used
+    if (obj instanceof Point p) {
       return p.x() + p.x();
     }
     return 0;
   }
 
   int notAComponentAccessTwice(Object obj){
-    if (obj instanceof Point p) { // Compliant; not all record components are used
+    if (obj instanceof Point p) {
       return p.x() + p.notAComponent();
     }
     return 0;
   }
 
   int allComponentsPlusAMethod(Object obj){
-    if (obj instanceof Point p) { // Compliant, using record pattern would not allow access to p.notAComponent
+    if (obj instanceof Point p) {
       return p.x() + p.y() + p.notAComponent();
     }
     return 0;
   }
 
   int nonCompliant(Object obj) {
-    if (obj instanceof Point p) { // Noncompliant {{Use the record pattern instead of this pattern match variable.}}
-//                     ^^^^^^^
+    if (obj instanceof Point p) {
+
       int x = p.x();
-//            ^^^<
+
       int y = p.y();
-//            ^^^<
+
       return x + y;
     } else if (obj instanceof String s) {
       return s.length();
@@ -59,18 +59,18 @@ public class RecordPatternInsteadOfFieldAccessCheckSample {
 
   int nonCompliantSwitch(Object o) {
     return switch (o) {
-      case Point p -> p.x() + p.y(); // Noncompliant
+      case Point p -> p.x() + p.y();
       default -> 0;
     };
   }
 
   int nonCompliantSwitchOnLine(Object obj) {
-    if (obj instanceof Line line) { // Noncompliant
-      //               ^^^^^^^^^
+    if (obj instanceof Line line) {
+
       int x = line.start().x();
-//            ^^^^^^^^^^<
+
       int y = line.end().y();
-//            ^^^^^^^^<
+
       return x + y;
     }
     return 0;
@@ -109,8 +109,8 @@ public class RecordPatternInsteadOfFieldAccessCheckSample {
       if (p == a) {
         return -1;
       }
-      int x = p.x(); // Compliant
-      int y = p.y(); // Compliant
+      int x = p.x();
+      int y = p.y();
       return x + y;
     }
     return 0;

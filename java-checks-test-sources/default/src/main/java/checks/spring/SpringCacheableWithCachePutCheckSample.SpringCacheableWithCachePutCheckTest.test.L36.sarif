@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7179",
+          "level": "warning",
+          "message": {
+            "text": "Methods of a @CachePut class should not be annotated with \"@Cacheable\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 19,
+                  "endLine": 53,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 5,
+                  "endLine": 52,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Cacheable"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 3,
+                  "endLine": 50,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "CachePut"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7179",
+          "level": "warning",
+          "message": {
+            "text": "Methods of a @CachePut class should not be annotated with \"@Cacheable\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 19,
+                  "endLine": 63,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 5,
+                  "endLine": 61,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Cacheable"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 3,
+                  "endLine": 58,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "CachePut"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7179",
+          "level": "warning",
+          "message": {
+            "text": "Methods of a @Cacheable class should not be annotated with \"@CachePut\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 17,
+                  "endLine": 44,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 5,
+                  "endLine": 42,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "CachePut"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 3,
+                  "endLine": 37,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Cacheable"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7179",
+          "level": "warning",
+          "message": {
+            "text": "Methods of a @Cacheable class should not be annotated with \"@CachePut\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 26,
+                  "endLine": 74,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 5,
+                  "endLine": 73,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "CachePut"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 3,
+                  "endLine": 69,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Cacheable"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7179",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"@CachePut\" annotation or the \"@Cacheable\" annotation located on the same class."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 9,
+                  "endLine": 33,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 3,
+                  "endLine": 29,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Cacheable"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 3,
+                  "endLine": 31,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "CachePut"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7179",
+          "level": "warning",
+          "message": {
+            "text": "Remove the \"@CachePut\" annotation or the \"@Cacheable\" annotation located on the same method."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 15,
+                  "endLine": 17,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 3,
+                  "endLine": 13,
+                  "endColumn": 13
+                }
+              },
+              "message": {
+                "text": "Cacheable"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SpringCacheableWithCachePutCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 3,
+                  "endLine": 15,
+                  "endColumn": 12
+                }
+              },
+              "message": {
+                "text": "CachePut"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

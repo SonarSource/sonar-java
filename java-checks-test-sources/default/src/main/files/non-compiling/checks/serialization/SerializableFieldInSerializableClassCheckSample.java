@@ -6,22 +6,22 @@ import java.util.Map;
 class Address {
 }
 class Person implements Serializable {
-  Address address; // Noncompliant {{Make non-static "address" transient or serializable.}}
-//        ^^^^^^^
-  UnknownField unknownField; // Compliant
+  Address address;
+
+  UnknownField unknownField;
 }
 
 class Person7 implements Serializable {
-  private Map<String, String> ok; // Compliant
+  private Map<String, String> ok;
 
   void foo() {
-    ok = unknown(); // Compliant
+    ok = unknown();
   }
 }
 
 class Person777 implements Serializable {
-  Address address; // Compliant
-  Address address1; // Compliant
+  Address address;
+  Address address1;
 
   @Inject
   public Person777(Address _address, Address _address1) {
@@ -40,8 +40,8 @@ class Person777 implements Serializable {
 }
 
 class JakartaPerson777 implements Serializable {
-  Address address; // Compliant
-  Address address1; // Compliant
+  Address address;
+  Address address1;
 
   @jakarta.inject.Inject
   public JakartaPerson777(Address _address, Address _address1) {

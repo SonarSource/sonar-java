@@ -16,7 +16,7 @@ class CatchUsesExceptionWithContextCheckLombokSample {
   public void decoy() {
     // Verify that we find a problem when it is there.
     try {
-    } catch (Exception ex) { // Noncompliant
+    } catch (Exception ex) {
       throw new RuntimeException("message");
     }
   }

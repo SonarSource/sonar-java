@@ -13,11 +13,11 @@ enum PrintfMisuseCheckEnumsSample {
 
   public static PrintfMisuseCheckEnumsSample of(String name) {
     if (name.equals(B.name())) {
-      LOG.error("Connector type name {}"); // Noncompliant
+      LOG.error("Connector type name {}");
       return B;
     }
     if (name.equals(A.name())) {
-      LOG.error("No action needed, just FYI: connector type name {}, or {}", A); // Noncompliant
+      LOG.error("No action needed, just FYI: connector type name {}, or {}", A);
       return A;
     }
     return valueOf(name);

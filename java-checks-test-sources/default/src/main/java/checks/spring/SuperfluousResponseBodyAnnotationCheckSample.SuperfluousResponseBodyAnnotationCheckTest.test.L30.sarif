@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6837",
+          "level": "warning",
+          "message": {
+            "text": "Remove this superfluous \"@ResponseBody\" annotation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SuperfluousResponseBodyAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 3,
+                  "endLine": 10,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6837",
+          "level": "warning",
+          "message": {
+            "text": "Remove this superfluous \"@ResponseBody\" annotation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SuperfluousResponseBodyAnnotationCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 3,
+                  "endLine": 17,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

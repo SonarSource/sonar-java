@@ -1,0 +1,763 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 17,
+                  "endLine": 100,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 20,
+                  "endLine": 11,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 19,
+                  "endLine": 131,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 17,
+                  "endLine": 14,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 21,
+                  "endLine": 152,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 155,
+                  "startColumn": 21,
+                  "endLine": 155,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 166,
+                  "startColumn": 21,
+                  "endLine": 166,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 186,
+                  "startColumn": 17,
+                  "endLine": 186,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 194,
+                  "startColumn": 16,
+                  "endLine": 194,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 26,
+                  "endLine": 20,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 213,
+                  "startColumn": 24,
+                  "endLine": 213,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 21,
+                  "endLine": 219,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 222,
+                  "startColumn": 21,
+                  "endLine": 222,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 227,
+                  "startColumn": 19,
+                  "endLine": 227,
+                  "endColumn": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 230,
+                  "startColumn": 17,
+                  "endLine": 230,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 22,
+                  "endLine": 233,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 242,
+                  "startColumn": 31,
+                  "endLine": 242,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 17,
+                  "endLine": 25,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 251,
+                  "startColumn": 42,
+                  "endLine": 251,
+                  "endColumn": 44
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 17,
+                  "endLine": 28,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 24,
+                  "endLine": 34,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 17,
+                  "endLine": 7,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 17,
+                  "endLine": 76,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 11,
+                  "endLine": 83,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 20,
+                  "endLine": 90,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 22,
+                  "endLine": 93,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 138,
+                  "startColumn": 17,
+                  "endLine": 138,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 24,
+                  "endLine": 141,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 11,
+                  "endLine": 144,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 158,
+                  "startColumn": 21,
+                  "endLine": 158,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 17,
+                  "endLine": 17,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 189,
+                  "startColumn": 17,
+                  "endLine": 189,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 245,
+                  "startColumn": 31,
+                  "endLine": 245,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7438",
+          "level": "warning",
+          "message": {
+            "text": "This comparison is always true."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IncompatibleBitMaskCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 17,
+                  "endLine": 31,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

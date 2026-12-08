@@ -11,7 +11,7 @@ class SpringIncompatibleTransactionalCheckSampleAbstractClass {
 
   @Transactional(propagation = Propagation.REQUIRED)
   public void methodB() {
-    methodA(); // Noncompliant
+    methodA();
   }
 
 }
@@ -25,12 +25,12 @@ class SpringIncompatibleTransactionalCheckSampleUnknownTypes {
 
   @Transactional(propagation = Propagation.NEVER)
   public void methodA() {
-    methodB(); // Compliant, methodB is not REQUIRED
-    methodC(); // Compliant, not REQUIRED
-    methodD(); // Compliant, annotated with something unknown
-    unknownMethod(); // Compliant
+    methodB();
+    methodC();
+    methodD();
+    unknownMethod();
 
-    methodE(); // Noncompliant
+    methodE();
   }
 
   @Transactional(propagation = Propagation.UNKNOWN)
@@ -64,7 +64,7 @@ class SpringIncompatibleTransactionalCheckSampleClassAnnotatedUnknown {
 
   @Transactional(propagation = Propagation.REQUIRED)
   public void methodB() {
-    methodA(); // Compliant, class annotation is unknown
+    methodA();
   }
 
 }
@@ -72,8 +72,8 @@ class SpringIncompatibleTransactionalCheckSampleClassAnnotatedUnknown {
 class SpringIncompatibleTransactionalCheckSampleSupportJavaxTransactional {
 
   public void nonTransactional() {
-    javaxTransactionalDefault(); // Noncompliant
-    javaxTransactionalRequired();     // Compliant, REQUIRED has unknown type
+    javaxTransactionalDefault();
+    javaxTransactionalRequired();
     javaxTransactionalNotSupported();
     javaxTransactionalNever();
   }

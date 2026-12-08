@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 5,
+                  "endLine": 39,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace \"first\" by \"StaticMembersAccessCheckSampleA\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 39,
+                        "startColumn": 5,
+                        "endLine": 39,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleA"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 5,
+                  "endLine": 43,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace \"second\" by \"StaticMembersAccessCheckSampleA\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 43,
+                        "startColumn": 5,
+                        "endLine": 43,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleA"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 5,
+                  "endLine": 44,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace \"second\" by \"StaticMembersAccessCheckSampleA\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 44,
+                        "startColumn": 5,
+                        "endLine": 44,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleA"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 5,
+                  "endLine": 48,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace \"third\" by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 48,
+                        "startColumn": 5,
+                        "endLine": 48,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 5,
+                  "endLine": 49,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 49,
+                        "startColumn": 5,
+                        "endLine": 49,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 5,
+                  "endLine": 50,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 5,
+                        "endLine": 50,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 5,
+                  "endLine": 54,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 54,
+                        "startColumn": 5,
+                        "endLine": 54,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 5,
+                  "endLine": 58,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 5,
+                        "endLine": 58,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 5,
+                  "endLine": 63,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 5,
+                        "endLine": 63,
+                        "endColumn": 6
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 5,
+                  "endLine": 66,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 5,
+                        "endLine": 66,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 5,
+                  "endLine": 68,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"StaticMembersAccessCheckSampleD\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 5,
+                        "endLine": 68,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "StaticMembersAccessCheckSampleD"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2209",
+          "level": "warning",
+          "message": {
+            "text": "Change this instance-reference to a static reference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "StaticMembersAccessCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 22,
+                  "endLine": 73,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace the expression by \"File\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "StaticMembersAccessCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 22,
+                        "endLine": 73,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": "File"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 3,
+                        "startColumn": 1,
+                        "endLine": 3,
+                        "endColumn": 1
+                      },
+                      "insertedContent": {
+                        "text": "import java.io.File;\n"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

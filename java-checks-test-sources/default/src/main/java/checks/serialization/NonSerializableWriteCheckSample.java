@@ -34,14 +34,14 @@ class NonSerializableWriteCheckSample {
     MyNonSerializable myNonSerializable1 = new MyNonSerializable();
     MyNonSerializable myNonSerializable2 = new MyNonSerializable();
     if (myNonSerializable2 instanceof Runnable) {
-      out.writeObject(myNonSerializable1); // Noncompliant {{Make the "checks.serialization.MyNonSerializable" class "Serializable" or don't write it.}}
+      out.writeObject(myNonSerializable1);
     }
     if (myNonSerializable2 instanceof Serializable) {
       out.writeObject(myNonSerializable2);
     }
     if (x.toString() instanceof Serializable) {
-      out.writeObject(new MyNonSerializable()); // Noncompliant {{Make the "checks.serialization.MyNonSerializable" class "Serializable" or don't write it.}}
-//                    ^^^^^^^^^^^^^^^^^^^^^^^
+      out.writeObject(new MyNonSerializable());
+
     }
     out.writeObject(array);
 
@@ -121,7 +121,7 @@ class ParameterizedMyNonSerializable<T extends MyNonSerializable> implements Ser
   T t;
 
   private void writeObject(ObjectOutputStream s) throws java.io.IOException {
-    s.writeObject(t); // Noncompliant {{Make the "T" class "Serializable" or don't write it.}}
+    s.writeObject(t);
   }
 
 }
@@ -146,9 +146,9 @@ class TypeOfAssignedExpressions {
 
   void foo() {
     try (FileOutputStream fos = new FileOutputStream(""); ObjectOutputStream oos = new ObjectOutputStream(fos)) {
-      oos.writeObject(cacheProp); // Compliant, real type is HashMap
-      oos.writeObject(cacheVar); // Compliant, real type is null
-      oos.writeObject(cacheVar2); // Compliant, real type is HashMap
+      oos.writeObject(cacheProp);
+      oos.writeObject(cacheVar);
+      oos.writeObject(cacheVar2);
     } catch (final Exception e) {
       e.printStackTrace();
     }

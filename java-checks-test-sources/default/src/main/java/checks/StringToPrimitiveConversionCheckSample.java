@@ -4,14 +4,14 @@ import static java.lang.Integer.MAX_VALUE;
 
 class StringToPrimitiveConversionCheckSample {
   void ints(Integer integerParam) {
-    int i1 = new Integer("42").intValue(); // Noncompliant {{Use "Integer.parseInt" for this string-to-int conversion.}}
-//           ^^^^^^^^^^^^^^^^^
-    new Integer("42").intValue(); // Noncompliant
-    int i2 = new Integer("42"); // Noncompliant
-    int i3 = Integer.valueOf("42").intValue(); // Noncompliant
-    int i4 = Integer.valueOf("42"); // Noncompliant
+    int i1 = new Integer("42").intValue();
+
+    new Integer("42").intValue();
+    int i2 = new Integer("42");
+    int i3 = Integer.valueOf("42").intValue();
+    int i4 = Integer.valueOf("42");
     Integer boxedInt = new Integer("42");
-    int i5 = boxedInt.intValue(); // Noncompliant
+    int i5 = boxedInt.intValue();
     Integer reusedBoxedInt = new Integer("42");
     int i6 = reusedBoxedInt.intValue();
     reusedBoxedInt.hashCode();
@@ -29,12 +29,12 @@ class StringToPrimitiveConversionCheckSample {
   }
 
   void others() {
-    boolean bool1 = new Boolean("true").booleanValue(); // Noncompliant
-    byte byte1 = new Byte("0").byteValue(); // Noncompliant
-    double d1 = new Double("42.0").doubleValue(); // Noncompliant
-    float f1 = new Float("42.0").floatValue(); // Noncompliant
-    long l1 = new Long("42").longValue(); // Noncompliant
-    short s1 = new Short("42").shortValue(); // Noncompliant
+    boolean bool1 = new Boolean("true").booleanValue();
+    byte byte1 = new Byte("0").byteValue();
+    double d1 = new Double("42.0").doubleValue();
+    float f1 = new Float("42.0").floatValue();
+    long l1 = new Long("42").longValue();
+    short s1 = new Short("42").shortValue();
     char c1 = new Character('c').charValue();
   }
 

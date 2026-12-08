@@ -30,47 +30,47 @@ class SerializableObjectInSessionCheckSample {
 
   void foo(HttpServletRequest request) {
     HttpSession session = request.getSession();
-    session.setAttribute("address", new Address()); // Noncompliant {{Make "Address" serializable or don't store it in the session.}}
-//                                  ^^^^^^^^^^^^^
-    session.setAttribute("person", new Person()); // Noncompliant {{Make "Person" serializable or don't store it in the session.}}
+    session.setAttribute("address", new Address());
+
+    session.setAttribute("person", new Person());
     session.setAttribute("person", 1);
     session.setAttribute("person", new Integer(1));
     session.setAttribute("addressString", "address");
 
     session.setAttribute("intArray", new int[] { 1, 2 });
     session.setAttribute("stringArray", new String[] { "one", "two" });
-    session.setAttribute("personArray", new Person[] { new Person() }); // Noncompliant {{Make "Person[]" serializable or don't store it in the session.}}
+    session.setAttribute("personArray", new Person[] { new Person() });
 
     session.setAttribute("stringArrayList", new java.util.ArrayList<>(java.util.Arrays.asList("one", "two")));
-    session.setAttribute("personArrayList", new java.util.ArrayList<>(java.util.Arrays.asList(new Person(), new Person()))); // Noncompliant {{Make "ArrayList" and its parameters serializable or don't store it in the session.}}
+    session.setAttribute("personArrayList", new java.util.ArrayList<>(java.util.Arrays.asList(new Person(), new Person())));
 
     session.setAttribute("stringList", java.util.Arrays.asList("one", "two"));
 
-    session.setAttribute("nonSerializableParameterized", new CustomStack<String>()); // Noncompliant {{Make "CustomStack" and its parameters serializable or don't store it in the session.}}
+    session.setAttribute("nonSerializableParameterized", new CustomStack<String>());
 
     Iterable<String> iterable = new ArrayList<>();
     session.setAttribute("name", iterable);
 
     Collection<String> collection = new ArrayList<>();
-    session.setAttribute("name", collection); // Compliant
+    session.setAttribute("name", collection);
 
     List<String> list = new ArrayList<>();
-    session.setAttribute("name", list); // Compliant
+    session.setAttribute("name", list);
 
     Set<String> set = new HashSet<>();
-    session.setAttribute("name", set); // Compliant
+    session.setAttribute("name", set);
 
     SortedSet<String> sortedSet = new TreeSet<>();
-    session.setAttribute("name", sortedSet); // Compliant
+    session.setAttribute("name", sortedSet);
 
     NavigableSet<String> navigableSet = new TreeSet<>();
-    session.setAttribute("name", navigableSet); // Compliant
+    session.setAttribute("name", navigableSet);
 
     Queue<String> queue = new LinkedList<>();
-    session.setAttribute("name", queue); // Compliant
+    session.setAttribute("name", queue);
 
     Deque<String> deque = new ArrayDeque<>();
-    session.setAttribute("name", deque); // Compliant
+    session.setAttribute("name", deque);
 
     Map<String, String> map = new HashMap<>();
     session.setAttribute("name", map);
@@ -96,13 +96,13 @@ class SerializableObjectInSessionCheckSample {
 
     Class<?> notSerializableClass;
     notSerializableClass = Void.class;
-    session.setAttribute("name",  notSerializableClass); // Noncompliant {{Make "Class" and its parameters serializable or don't store it in the session.}}
+    session.setAttribute("name",  notSerializableClass);
   }
 
   // Make sure we also cover Jakarta based on one example
   void jakarta(jakarta.servlet.http.HttpServletRequest request) {
     var session = request.getSession();
-    session.setAttribute("address", new Address()); // Noncompliant
+    session.setAttribute("address", new Address());
   }
 
   public class Address {

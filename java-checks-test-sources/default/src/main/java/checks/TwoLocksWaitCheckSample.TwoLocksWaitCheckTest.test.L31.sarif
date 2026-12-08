@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3046",
+          "level": "warning",
+          "message": {
+            "text": "Don\u0027t use \"wait()\" here; multiple locks are held."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TwoLocksWaitCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TwoLocksWaitCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 5,
+                  "endLine": 8,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "locking"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TwoLocksWaitCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 7,
+                  "endLine": 11,
+                  "endColumn": 19
+                }
+              },
+              "message": {
+                "text": "locking"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3046",
+          "level": "warning",
+          "message": {
+            "text": "Don\u0027t use \"wait()\" here; multiple locks are held."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TwoLocksWaitCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 7,
+                  "endLine": 23,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TwoLocksWaitCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 10,
+                  "endLine": 19,
+                  "endColumn": 22
+                }
+              },
+              "message": {
+                "text": "locking"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "TwoLocksWaitCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 5,
+                  "endLine": 21,
+                  "endColumn": 17
+                }
+              },
+              "message": {
+                "text": "locking"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

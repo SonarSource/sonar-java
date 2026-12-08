@@ -6,12 +6,12 @@ interface InnerClassInInterfaceCheckSample {
 
   Unknown.Result unknownQualified();
 
-  class Result extends UnknownParent {} // Compliant - return type of an interface method
+  class Result extends UnknownParent {}
 
-  class UnknownSuperclass extends UnknownParent implements InnerClassInInterfaceCheckSample { // Noncompliant
-//      ^^^^^^^^^^^^^^^^^
+  class UnknownSuperclass extends UnknownParent implements InnerClassInInterfaceCheckSample {
+
   }
 
-  class UnknownSuperinterface implements UnknownInterface {} // Noncompliant
-//      ^^^^^^^^^^^^^^^^^^^^^
+  class UnknownSuperinterface implements UnknownInterface {}
+
 }

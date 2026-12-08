@@ -5,8 +5,8 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-class S4349 extends OutputStream { // Noncompliant {{Provide an override of "write(byte[],int,int)" for this class.}}
-//    ^^^^^
+class S4349 extends OutputStream {
+
   private FileOutputStream fout;
 
   public S4349(File file) throws IOException {
@@ -51,7 +51,7 @@ class S4349_2 extends OutputStream {
   }
 }
 
-class S4349_3 extends FilterOutputStream { // Noncompliant
+class S4349_3 extends FilterOutputStream {
   private FileOutputStream fout;
 
   public S4349_3(File file) throws IOException {
@@ -78,7 +78,7 @@ class S4349_4 {
   };
 }
 
-abstract class S4349_5 extends OutputStream { // compliant : abstract class.
+abstract class S4349_5 extends OutputStream {
   private FileOutputStream fout;
 
   public S4349_5(File file) throws IOException {
@@ -98,7 +98,7 @@ abstract class S4349_5 extends OutputStream { // compliant : abstract class.
   }
 }
 
-class S4349_6 extends OutputStream { // Noncompliant {{Provide an empty override of "write(byte[],int,int)" for this class as well.}}
+class S4349_6 extends OutputStream {
   @Override
   public void write(int b) throws IOException {
   }

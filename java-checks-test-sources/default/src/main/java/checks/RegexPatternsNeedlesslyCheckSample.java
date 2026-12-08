@@ -9,80 +9,80 @@ class RegexPatternsNeedlesslyCheckSample {
   private final String finalField = "";
   private static String staticNotFinal = "";
 
-  private static final Pattern myRegex = Pattern.compile("myRegex"); // Compliant
-  private static final Pattern myRegex1 = ((Pattern.compile("myRegex"))); // Compliant
+  private static final Pattern myRegex = Pattern.compile("myRegex");
+  private static final Pattern myRegex1 = ((Pattern.compile("myRegex")));
   private static final Pattern myRegex2;
-  private final Pattern myRegex3 = Pattern.compile("myRegex"); // Noncompliant
-  private static Pattern myRegex4 = Pattern.compile("myRegex"); // Noncompliant
-  private static final boolean bool1 = "".matches("myRegex2"); // Compliant
-  private static final String str1 = "".replaceFirst("a", "b"); // Compliant
-  private static final String str2 = "".replaceAll("a", "b"); // Compliant
+  private final Pattern myRegex3 = Pattern.compile("myRegex");
+  private static Pattern myRegex4 = Pattern.compile("myRegex");
+  private static final boolean bool1 = "".matches("myRegex2");
+  private static final String str1 = "".replaceFirst("a", "b");
+  private static final String str2 = "".replaceAll("a", "b");
 
   static {
-    myRegex2 = ((Pattern.compile("myRegex"))); // Compliant
-    Pattern localPattern = Pattern.compile(".*"); // Noncompliant
+    myRegex2 = ((Pattern.compile("myRegex")));
+    Pattern localPattern = Pattern.compile(".*");
   }
 
   void foo(String param) {
-    Pattern regex = Pattern.compile("regex1"); // Noncompliant {{Refactor this code to use a "static final" Pattern.}}
-    Pattern.compile(STRCONST); // Noncompliant
+    Pattern regex = Pattern.compile("regex1");
+    Pattern.compile(STRCONST);
     Pattern.compile(param);
-    Pattern.compile(finalField); // Compliant
-    Pattern.compile(staticNotFinal); // Compliant
-    Pattern.compile(RegexPatternsNeedlesslyCheckSample.STRCONST); // Noncompliant
-    Pattern.compile(this.finalField); // Compliant
-    Pattern.compile(RegexPatternsNeedlesslyCheckSample.staticNotFinal); // Compliant
-    Pattern regex3 = Pattern.compile(param); // Compliant
-    Pattern regex4 = Pattern.compile(param.toString()); // Compliant
+    Pattern.compile(finalField);
+    Pattern.compile(staticNotFinal);
+    Pattern.compile(RegexPatternsNeedlesslyCheckSample.STRCONST);
+    Pattern.compile(this.finalField);
+    Pattern.compile(RegexPatternsNeedlesslyCheckSample.staticNotFinal);
+    Pattern regex3 = Pattern.compile(param);
+    Pattern regex4 = Pattern.compile(param.toString());
 
-    param.matches(param); // Compliant
-    param.matches("myRegex2"); // Noncompliant
-    param.matches(STRCONST); // Noncompliant
-    param.matches(RegexPatternsNeedlesslyCheckSample.STRCONST); // Noncompliant
-    param.matches(finalField); // Compliant
-    param.matches(staticNotFinal); // Compliant
+    param.matches(param);
+    param.matches("myRegex2");
+    param.matches(STRCONST);
+    param.matches(RegexPatternsNeedlesslyCheckSample.STRCONST);
+    param.matches(finalField);
+    param.matches(staticNotFinal);
 
-    param.replaceFirst("a", "b"); // Noncompliant
-    param.replaceFirst(STRCONST, "b"); // Noncompliant
-    param.replaceFirst(finalField, " "); // Compliant
-    param.replaceFirst(staticNotFinal, " "); // Compliant
+    param.replaceFirst("a", "b");
+    param.replaceFirst(STRCONST, "b");
+    param.replaceFirst(finalField, " ");
+    param.replaceFirst(staticNotFinal, " ");
 
-    param.replaceAll("a", " "); // Noncompliant
-    param.replaceAll(STRCONST, "b"); // Noncompliant
-    param.replaceAll(finalField, " "); // Compliant
-    param.replaceAll(staticNotFinal, " "); // Compliant
+    param.replaceAll("a", " ");
+    param.replaceAll(STRCONST, "b");
+    param.replaceAll(finalField, " ");
+    param.replaceAll(staticNotFinal, " ");
 
-    param.split("aa"); // Noncompliant
-    param.split(STRCONST); // Noncompliant
-    param.split(finalField); // Compliant
-    param.split(staticNotFinal); // Compliant
+    param.split("aa");
+    param.split(STRCONST);
+    param.split(finalField);
+    param.split(staticNotFinal);
 
     // RegEx metacharacters
-    param.split("$"); // Noncompliant
-    param.split("*"); // Noncompliant
-    param.split("."); // Noncompliant
-    param.split("a"); // Compliant not included in meta characters
-    param.split(ONE_CHAR_STRCONST); // Compliant not included in meta characters
+    param.split("$");
+    param.split("*");
+    param.split(".");
+    param.split("a");
+    param.split(ONE_CHAR_STRCONST);
 
-    param.split("\2"); // Compliant  -- this is 1 char string
-    param.split("\\"); // Noncompliant
-    param.split("/a"); // Noncompliant
-    param.split("\\a"); // Noncompliant
+    param.split("\2");
+    param.split("\\");
+    param.split("/a");
+    param.split("\\a");
 
-    param.split("\\a"); // Noncompliant
-    param.split("\\2"); // Noncompliant
-    param.split("\\-"); // Compliant  -- second character is not a letter or digit
-    param.split("\\*"); // Compliant    * is a metacharacter
-    param.split("\\."); // Compliant
-    param.split("\\="); // Compliant
-    param.split("\\_"); // Compliant
-    param.split("\\{"); // Compliant
-    param.split("\\" + '\uD801'); // Compliant
-    param.split("\\" + '\uDFFE'); // Compliant
-    param.split("\\|"); // Compliant
-    param.split("\\\\"); // Compliant
-    param.split("//++"); // Noncompliant
-    param.split("\\?q"); // Noncompliant
+    param.split("\\a");
+    param.split("\\2");
+    param.split("\\-");
+    param.split("\\*");
+    param.split("\\.");
+    param.split("\\=");
+    param.split("\\_");
+    param.split("\\{");
+    param.split("\\" + '\uD801');
+    param.split("\\" + '\uDFFE');
+    param.split("\\|");
+    param.split("\\\\");
+    param.split("//++");
+    param.split("\\?q");
     param.split("\t");
     param.split("\n");
   }
@@ -90,7 +90,7 @@ class RegexPatternsNeedlesslyCheckSample {
   private static final Pattern COMPILED = Pattern.compile(".*");
   enum E {
 
-    INSTANCE1(Pattern.compile(".*")), // Noncompliant {{Refactor this code to use a "static final" Pattern.}}
+    INSTANCE1(Pattern.compile(".*")),
     INSTANCE2(COMPILED);
 
     private final Pattern pattern;

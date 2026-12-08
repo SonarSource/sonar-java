@@ -23,11 +23,11 @@ public class EventListenerMethodOneArgCheckSample {
   }
 
   @EventListener
-  void twoArgs(CustomEvent customEvent, String anotherParameter) { // Noncompliant
+  void twoArgs(CustomEvent customEvent, String anotherParameter) {
   }
 
   @EventListener
-  void twoArgsStatic(CustomEvent customEvent, String anotherParameter) { // Noncompliant
+  void twoArgsStatic(CustomEvent customEvent, String anotherParameter) {
   }
 
   @Deprecated

@@ -27,11 +27,11 @@ public class StringBufferAndBuilderConcatenationCheckSample {
 
     sbInside1.append("text1" + "text2");
     for (int i = 0; i < 5; i++) {
-      sbInside1.append("i = " + i); // Noncompliant
+      sbInside1.append("i = " + i);
       for (int j = 0; j < 5; j++) {
-        sbInside2.append("j = " + j); // Noncompliant
+        sbInside2.append("j = " + j);
         if (i == j) {
-          sbInside21.append("i eq j = " + i); // Noncompliant
+          sbInside21.append("i eq j = " + i);
         }
       }
     }
@@ -48,10 +48,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
     StringBuffer sb = new StringBuffer();
     int i = 0;
     while (i < 10) {
-      sb.append("text1" + "text2"); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfWhile]]
-//              ^^^^^^^^^^^^^^^^^
+      sb.append("text1" + "text2");
+
 //              fix@qfWhile {{Call "append" multiple times.}}
-//              edit@qfWhile [[sc=16;ec=35]] {{("text1").append("text2")}}
+
       i++;
     }
     return sb.toString();
@@ -61,10 +61,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
     StringBuffer sb = new StringBuffer();
     int i = 0;
     do {
-      sb.append("text1" + "text2"); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfDoWhile]]
-//              ^^^^^^^^^^^^^^^^^
+      sb.append("text1" + "text2");
+
 //              fix@qfDoWhile {{Call "append" multiple times.}}
-//              edit@qfDoWhile [[sc=16;ec=35]] {{("text1").append("text2")}}
+
       i++;
     } while (i < 10);
     return sb.toString();
@@ -73,10 +73,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
   public String loopForeach(List<String> items) {
     StringBuffer sb = new StringBuffer();
     for (String item : items) {
-      sb.append("<" + item + ">\n"); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfForeach]]
-//              ^^^^^^^^^^^^^^^^^^
+      sb.append("<" + item + ">\n");
+
 //              fix@qfForeach {{Call "append" multiple times.}}
-//              edit@qfForeach [[sc=16;ec=36]] {{("<").append(item).append(">\n")}}
+
     }
     return sb.toString();
   }
@@ -101,10 +101,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
     StringBuffer sb = new StringBuffer();
     for (int i = 0; i < 10; i++) {
       if (i % 2 == 0) {
-        sb.append("number: " + i); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfForIf]]
-//                ^^^^^^^^^^^^^^
+        sb.append("number: " + i);
+
 //              fix@qfForIf {{Call "append" multiple times.}}
-//              edit@qfForIf [[sc=18;ec=34]] {{("number: ").append(i)}}
+
       }
     }
     return sb.toString();
@@ -113,10 +113,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
   public String concatThree() {
     StringBuffer sb = new StringBuffer();
     for (int i = 0; i < 10; i++) {
-      sb.append("text1" + "text2" + "text3"); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfThree]]
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      sb.append("text1" + "text2" + "text3");
+
 //              fix@qfThree {{Call "append" multiple times.}}
-//              edit@qfThree [[sc=16;ec=45]] {{("text1").append("text2").append("text3")}}
+
     }
     return sb.toString();
   }
@@ -124,10 +124,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
   public String concatIntNoncompliant() {
     StringBuffer sb = new StringBuffer();
     for (int i = 0; i < 10; i++) {
-      sb.append("text" + 1); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfInt]]
-//              ^^^^^^^^^^
+      sb.append("text" + 1);
+
 //              fix@qfInt {{Call "append" multiple times.}}
-//              edit@qfInt [[sc=16;ec=28]] {{("text").append(1)}}
+
     }
     return sb.toString();
   }
@@ -143,10 +143,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
   public String complexArgumentList() {
     StringBuffer sb = new StringBuffer();
     for (int i = 0; i < 10; i++) {
-      sb.append("two " + (1 + 1)); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfComplex]]
-//              ^^^^^^^^^^^^^^^^
+      sb.append("two " + (1 + 1));
+
 //              fix@qfComplex {{Call "append" multiple times.}}
-//              edit@qfComplex [[sc=16;ec=34]] {{("two ").append(1 + 1)}}
+
     }
     return sb.toString();
   }
@@ -154,10 +154,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
   public void chained() {
     for (int i = 0; i < 10; i++) {
       String s = new StringBuilder()
-        .append("text1" + "text2") // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfChained]]
-//              ^^^^^^^^^^^^^^^^^
+        .append("text1" + "text2")
+
 //              fix@qfChained {{Call "append" multiple times.}}
-//              edit@qfChained [[sc=16;ec=35]] {{("text1").append("text2")}}
+
         .toString();
       System.out.println(s);
     }
@@ -165,20 +165,20 @@ public class StringBufferAndBuilderConcatenationCheckSample {
 
   public void parameter(StringBuilder passed) {
     for (int i = 0; i < 10; i++) {
-      passed.append("hello " + "hello");  // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfPassed]]
-//                  ^^^^^^^^^^^^^^^^^^
+      passed.append("hello " + "hello");
+
 //                  fix@qfPassed {{Call "append" multiple times.}}
-//                  edit@qfPassed [[sc=20;ec=40]] {{("hello ").append("hello")}}
+
     }
   }
 
   public String call(Iterator<String> iter) {
     StringBuffer sb = new StringBuffer();
     for (int i = 0; i < 10; i++) {
-      sb.append("<" + iter.next() + "/>"); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfCall]]
-//              ^^^^^^^^^^^^^^^^^^^^^^^^
+      sb.append("<" + iter.next() + "/>");
+
 //              fix@qfCall {{Call "append" multiple times.}}
-//              edit@qfCall [[sc=16;ec=42]] {{("<").append(iter.next()).append("/>")}}
+
     }
     return sb.toString();
   }
@@ -203,10 +203,10 @@ public class StringBufferAndBuilderConcatenationCheckSample {
   public String stringBufferConcatSimple() {
     StringBuffer stringBuffer = new StringBuffer();
     for (int i = 0; i < 10; i++) {
-      stringBuffer.append("text1" + "text2"); // Noncompliant {{Use multiple calls to "append" instead of string concatenation.}} [[quickfixes=qfBuffer]]
-//                        ^^^^^^^^^^^^^^^^^
+      stringBuffer.append("text1" + "text2");
+
 //                        fix@qfBuffer {{Call "append" multiple times.}}
-//                        edit@qfBuffer [[sc=26;ec=45]] {{("text1").append("text2")}}
+
     }
     return stringBuffer.toString();
   }

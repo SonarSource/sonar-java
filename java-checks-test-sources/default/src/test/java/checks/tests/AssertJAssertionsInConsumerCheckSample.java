@@ -17,15 +17,15 @@ public abstract class AssertJAssertionsInConsumerCheckSample {
   public void testIsInstanceOfSatisfying(Consumer<String> unknownRequirements) {
     Object myObj = getSomeObject();
     Consumer<String> myPredicateAsConsumer = s -> s.equals("b");
-    assertThat(myObj).isInstanceOfSatisfying(String.class, "b"::equals); // Noncompliant {{Rework this assertion to assert something inside the Consumer argument.}}
-//                    ^^^^^^^^^^^^^^^^^^^^^^
-//                                                         ^^^^^^^^^^^@-1<
-    assertThat(myObj).isInstanceOfSatisfying(String.class, s -> s.equals("b")); // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^^^^
-//                                                         ^^^^^^^^^^^^^^^^^^@-1<
-    assertThat(myObj).isInstanceOfSatisfying(String.class, myPredicateAsConsumer); // Noncompliant
-//                    ^^^^^^^^^^^^^^^^^^^^^^
-//                                                         ^^^^^^^^^^^^^^^^^^^^^@-1<
+    assertThat(myObj).isInstanceOfSatisfying(String.class, "b"::equals);
+
+
+    assertThat(myObj).isInstanceOfSatisfying(String.class, s -> s.equals("b"));
+
+
+    assertThat(myObj).isInstanceOfSatisfying(String.class, myPredicateAsConsumer);
+
+
 
     Consumer<String> myRequirements = s -> assertThat(s).isEqualTo("b");
     assertThat(myObj).isInstanceOfSatisfying(String.class, s -> assertThat(s).isEqualTo("b"));
@@ -37,10 +37,10 @@ public abstract class AssertJAssertionsInConsumerCheckSample {
 
   @Test
   public void testSatisfies(Consumer<String> unknownRequirements) {
-    assertThat(getSomeObject()).satisfies("b"::equals); // Noncompliant
-    assertThat("a").satisfies(s -> s.equals("b")); // Noncompliant
+    assertThat(getSomeObject()).satisfies("b"::equals);
+    assertThat("a").satisfies(s -> s.equals("b"));
     ThrowingConsumer<String> myPredicateAsConsumer = s -> s.equals("b");
-    assertThat("a").satisfies(myPredicateAsConsumer); // Noncompliant
+    assertThat("a").satisfies(myPredicateAsConsumer);
 
     Consumer<String> myRequirements = s -> assertThat(s).isEqualTo("b");
     assertThat("a").satisfies(s -> assertThat(s).isEqualTo("b"));
@@ -57,16 +57,16 @@ public abstract class AssertJAssertionsInConsumerCheckSample {
     Consumer<String> myPredicateAsConsumer = s -> s.equals("b");
     Consumer<String> myRequirements = s -> assertThat(s).isEqualTo("b");
 
-    assertThat("a").satisfiesAnyOf("b"::equals, "c"::equals); // Noncompliant
-//                  ^^^^^^^^^^^^^^              ^^^^^^^^^^^<
-//                                 ^^^^^^^^^^^@-1<
-    assertThat("a").satisfiesAnyOf("b"::equals, "c"::equals, "d"::equals); // Noncompliant
-//                  ^^^^^^^^^^^^^^ ^^^^^^^^^^^< ^^^^^^^^^^^< ^^^^^^^^^^^<
+    assertThat("a").satisfiesAnyOf("b"::equals, "c"::equals);
 
-    assertThat("a").satisfiesAnyOf("b"::equals, "c"::equals, "d"::equals, "e"::equals); // Noncompliant
-    assertThat("a").satisfiesAnyOf("b"::equals, s -> s.equals("b"), myPredicateAsConsumer); // Noncompliant
-    assertThat("a").satisfiesAnyOf(myRequirements, myRequirements, myRequirements, "c"::equals); // Noncompliant
-//                  ^^^^^^^^^^^^^^                                                 ^^^^^^^^^^^<
+
+    assertThat("a").satisfiesAnyOf("b"::equals, "c"::equals, "d"::equals);
+
+
+    assertThat("a").satisfiesAnyOf("b"::equals, "c"::equals, "d"::equals, "e"::equals);
+    assertThat("a").satisfiesAnyOf("b"::equals, s -> s.equals("b"), myPredicateAsConsumer);
+    assertThat("a").satisfiesAnyOf(myRequirements, myRequirements, myRequirements, "c"::equals);
+
 
     assertThat("a").satisfiesAnyOf(myRequirements, myRequirements);
     assertThat("a").satisfiesAnyOf(myRequirements, myRequirements, myRequirements);
@@ -77,13 +77,13 @@ public abstract class AssertJAssertionsInConsumerCheckSample {
   @Test
   public void testIterableSatisfyMethods(Consumer<Object> unknownRequirements) {
     List<Object> myList = getSomeList();
-    assertThat(myList).allSatisfy("b"::equals); // Noncompliant
-    assertThat(myList).anySatisfy("b"::equals); // Noncompliant
-    assertThat(myList).hasOnlyOneElementSatisfying("b"::equals); // Noncompliant
-    assertThat(myList).noneSatisfy("b"::equals); // Noncompliant
-    assertThat(myList).satisfies("b"::equals); // Noncompliant
-    assertThat(myList).satisfies("b"::equals, atIndex(2)); // Noncompliant
-    assertThat(myList).zipSatisfy(myList, (a, b) -> a.equals(b)); // Noncompliant
+    assertThat(myList).allSatisfy("b"::equals);
+    assertThat(myList).anySatisfy("b"::equals);
+    assertThat(myList).hasOnlyOneElementSatisfying("b"::equals);
+    assertThat(myList).noneSatisfy("b"::equals);
+    assertThat(myList).satisfies("b"::equals);
+    assertThat(myList).satisfies("b"::equals, atIndex(2));
+    assertThat(myList).zipSatisfy(myList, (a, b) -> a.equals(b));
 
     Consumer<Object> myRequirements = s -> assertThat(s).isEqualTo("b");
     assertThat(myList).allSatisfy(s -> assertThat(s).isEqualTo("b"));

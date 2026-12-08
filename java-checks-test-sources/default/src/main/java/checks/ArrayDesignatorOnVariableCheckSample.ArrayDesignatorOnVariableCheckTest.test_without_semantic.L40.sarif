@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 9,
+                  "endLine": 16,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 10,
+                        "endLine": 16,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 8,
+                        "endLine": 16,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "[]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 11,
+                  "endLine": 27,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 12,
+                        "endLine": 27,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 10,
+                        "endLine": 27,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "[]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 19,
+                  "endLine": 33,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 20,
+                        "endLine": 33,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 18,
+                        "endLine": 33,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "[]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 19,
+                  "endLine": 40,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 20,
+                        "endLine": 40,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 18,
+                        "endLine": 40,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "[]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 13,
+                  "endLine": 53,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 14,
+                        "endLine": 53,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 12,
+                        "endLine": 53,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "[]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 13,
+                  "endLine": 60,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 9,
+                  "endLine": 8,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [][] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 15,
+                  "endLine": 62,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [][] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 16,
+                        "endLine": 62,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 62,
+                        "startColumn": 14,
+                        "endLine": 62,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "[][]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [][][] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 15,
+                  "endLine": 67,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Move [][][] to the variable type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 16,
+                        "endLine": 67,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 14,
+                        "endLine": 67,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "[][][]"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1197",
+          "level": "warning",
+          "message": {
+            "text": "Move the array designators [][][][][] to the type."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ArrayDesignatorOnVariableCheckSample.java"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 9,
+                  "endLine": 6,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

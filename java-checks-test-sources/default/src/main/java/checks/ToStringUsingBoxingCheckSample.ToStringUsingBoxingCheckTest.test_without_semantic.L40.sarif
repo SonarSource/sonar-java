@@ -1,0 +1,1951 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Boolean.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 5,
+                  "endLine": 18,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Boolean.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 5,
+                        "endLine": 18,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 22,
+                        "endLine": 18,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Boolean.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 5,
+                  "endLine": 31,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Boolean.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 5,
+                        "endLine": 31,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 30,
+                        "endLine": 31,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Boolean.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 5,
+                  "endLine": 96,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Boolean.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 96,
+                        "startColumn": 5,
+                        "endLine": 96,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 96,
+                        "startColumn": 30,
+                        "endLine": 96,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Boolean.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Boolean.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 5,
+                        "endLine": 14,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 22,
+                        "endLine": 14,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Boolean.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 5,
+                  "endLine": 29,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Boolean.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 5,
+                        "endLine": 29,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 26,
+                        "endLine": 29,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Boolean.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 5,
+                  "endLine": 30,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Boolean.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 5,
+                        "endLine": 30,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 30,
+                        "endLine": 30,
+                        "endColumn": 42
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Byte.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 5,
+                  "endLine": 5,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Byte.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 5,
+                        "startColumn": 5,
+                        "endLine": 5,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Byte.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 5,
+                        "startColumn": 23,
+                        "endLine": 5,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Byte.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 5,
+                  "endLine": 75,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Byte.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 75,
+                        "startColumn": 5,
+                        "endLine": 75,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Byte.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 75,
+                        "startColumn": 22,
+                        "endLine": 75,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Character.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5,
+                  "endLine": 13,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Character.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 5,
+                        "endLine": 13,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Character.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 22,
+                        "endLine": 13,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Double.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 5,
+                  "endLine": 12,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Double.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 5,
+                        "endLine": 12,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "Double.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 18,
+                        "endLine": 12,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Double.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 5,
+                  "endLine": 68,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Double.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 5,
+                        "endLine": 68,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "Double.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 68,
+                        "startColumn": 17,
+                        "endLine": 68,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Double.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 5,
+                  "endLine": 69,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Double.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 69,
+                        "startColumn": 5,
+                        "endLine": 69,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "Double.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 69,
+                        "startColumn": 20,
+                        "endLine": 69,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Float.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 5,
+                  "endLine": 11,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Float.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 5,
+                        "endLine": 11,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Float.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 11,
+                        "startColumn": 17,
+                        "endLine": 11,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Float.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 5,
+                  "endLine": 59,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Float.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 5,
+                        "endLine": 59,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Float.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 18,
+                        "endLine": 59,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Float.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 5,
+                  "endLine": 63,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Float.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 5,
+                        "endLine": 63,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Float.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 23,
+                        "endLine": 63,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Float.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 5,
+                  "endLine": 67,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Float.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 5,
+                        "endLine": 67,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Float.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 16,
+                        "endLine": 67,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 5,
+                  "endLine": 17,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 17,
+                        "startColumn": 5,
+                        "endLine": 17,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Integer.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 17,
+                        "startColumn": 18,
+                        "endLine": 17,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 5,
+                  "endLine": 22,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 5,
+                        "endLine": 22,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Integer.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 22,
+                        "endLine": 22,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 5,
+                  "endLine": 23,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 5,
+                        "endLine": 23,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": "Integer.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 26,
+                        "endLine": 23,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.compare(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 5,
+                  "endLine": 90,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.compare(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 5,
+                        "endLine": 90,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Integer.compare("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 90,
+                        "startColumn": 18,
+                        "endLine": 90,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ", "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 5,
+                  "endLine": 103,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 103,
+                        "startColumn": 5,
+                        "endLine": 103,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Integer"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 5,
+                  "endLine": 107,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 5,
+                        "endLine": 107,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Integer"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 5,
+                  "endLine": 15,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 5,
+                        "endLine": 15,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Integer"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 5,
+                  "endLine": 16,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 5,
+                        "endLine": 16,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Integer"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 5,
+                  "endLine": 21,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 5,
+                        "endLine": 21,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Integer.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 22,
+                        "endLine": 21,
+                        "endColumn": 34
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 5,
+                  "endLine": 8,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 5,
+                        "endLine": 8,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Integer.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 18,
+                        "endLine": 8,
+                        "endColumn": 30
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 5,
+                  "endLine": 85,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 5,
+                        "endLine": 85,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": "Integer.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 85,
+                        "startColumn": 28,
+                        "endLine": 85,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Integer.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 5,
+                  "endLine": 9,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Integer.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 5,
+                        "endLine": 9,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": "Integer.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 9,
+                        "startColumn": 28,
+                        "endLine": 9,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Long.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 5,
+                  "endLine": 10,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Long.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 5,
+                        "endLine": 10,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Long.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 16,
+                        "endLine": 10,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Long.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 5,
+                  "endLine": 66,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Long.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 5,
+                        "endLine": 66,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Long.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 15,
+                        "endLine": 66,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Short.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 5,
+                  "endLine": 7,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Short.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 7,
+                        "startColumn": 5,
+                        "endLine": 7,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Short.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 7,
+                        "startColumn": 24,
+                        "endLine": 7,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Short.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 5,
+                  "endLine": 71,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Short.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 71,
+                        "startColumn": 5,
+                        "endLine": 71,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Short.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 71,
+                        "startColumn": 21,
+                        "endLine": 71,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1158",
+          "level": "warning",
+          "message": {
+            "text": "Call the static method Short.toString(...) instead of instantiating a temporary object."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ToStringUsingBoxingCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 5,
+                  "endLine": 80,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use Short.toString(...) instead"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "ToStringUsingBoxingCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 80,
+                        "startColumn": 5,
+                        "endLine": 80,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Short.toString("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 80,
+                        "startColumn": 24,
+                        "endLine": 80,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

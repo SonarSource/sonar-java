@@ -5,29 +5,29 @@ class SwitchDefaultLastCaseCheckSample {
   void foo(WeekendDay weekendDay) {
     int i = switch (0) {
       case 0:
-      default: // Noncompliant {{Move this default to the end of the switch.}}
-//    ^^^^^^^^
+      default:
+
         yield 1;
       case 1:
         yield 2;
     };
 
     int j = switch (weekendDay) {
-      case SATURDAY: // Compliant
+      case SATURDAY:
         yield 1;
-      case SUNDAY: // Compliant
+      case SUNDAY:
         yield 1;
     };
 
     int k = switch (0) {
-      default: // Compliant
+      default:
         yield 1;
     };
 
     int l = switch (0) {
       case 0:
         yield 1;
-      default: // Noncompliant
+      default:
         yield 3;
       case 1:
         yield 2;
@@ -35,12 +35,12 @@ class SwitchDefaultLastCaseCheckSample {
 
     int l2 = switch (0) {
       case 0 -> 1;
-      default -> 3; // Noncompliant
+      default -> 3;
       case 1 -> 2;
     };
 
     int m = switch (0) {
-      default: // Compliant
+      default:
       case 0:
         yield 1;
       case 1:
@@ -48,7 +48,7 @@ class SwitchDefaultLastCaseCheckSample {
     };
 
     int n = switch (0) {
-      default: // Noncompliant
+      default:
         yield 1;
       case 0:
         yield 2;

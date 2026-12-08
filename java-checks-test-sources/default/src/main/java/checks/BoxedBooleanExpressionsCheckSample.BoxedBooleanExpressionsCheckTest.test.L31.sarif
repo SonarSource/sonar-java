@@ -1,0 +1,3997 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 12,
+                  "endLine": 107,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 12,
+                        "endLine": 107,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 107,
+                        "startColumn": 13,
+                        "endLine": 107,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 133,
+                  "startColumn": 14,
+                  "endLine": 133,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 133,
+                        "startColumn": 14,
+                        "endLine": 133,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 133,
+                        "startColumn": 15,
+                        "endLine": 133,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 155,
+                  "startColumn": 9,
+                  "endLine": 155,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 155,
+                        "startColumn": 9,
+                        "endLine": 155,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 155,
+                        "startColumn": 10,
+                        "endLine": 155,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 187,
+                  "startColumn": 9,
+                  "endLine": 187,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 187,
+                        "startColumn": 9,
+                        "endLine": 187,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 187,
+                        "startColumn": 10,
+                        "endLine": 187,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 195,
+                  "startColumn": 14,
+                  "endLine": 195,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 195,
+                        "startColumn": 14,
+                        "endLine": 195,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 195,
+                        "startColumn": 15,
+                        "endLine": 195,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 9,
+                  "endLine": 219,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 219,
+                        "startColumn": 9,
+                        "endLine": 219,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 219,
+                        "startColumn": 10,
+                        "endLine": 219,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 227,
+                  "startColumn": 14,
+                  "endLine": 227,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 227,
+                        "startColumn": 14,
+                        "endLine": 227,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 227,
+                        "startColumn": 15,
+                        "endLine": 227,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 275,
+                  "startColumn": 19,
+                  "endLine": 275,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 275,
+                        "startColumn": 19,
+                        "endLine": 275,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 275,
+                        "startColumn": 20,
+                        "endLine": 275,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 291,
+                  "startColumn": 10,
+                  "endLine": 291,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 291,
+                        "startColumn": 9,
+                        "endLine": 291,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.FALSE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 291,
+                        "startColumn": 11,
+                        "endLine": 291,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 307,
+                  "startColumn": 9,
+                  "endLine": 307,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 307,
+                        "startColumn": 9,
+                        "endLine": 307,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 307,
+                        "startColumn": 15,
+                        "endLine": 307,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 76,
+                  "endLine": 31,
+                  "endColumn": 77
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 76,
+                        "endLine": 31,
+                        "endColumn": 76
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 77,
+                        "endLine": 31,
+                        "endColumn": 77
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 323,
+                  "startColumn": 9,
+                  "endLine": 323,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 323,
+                        "startColumn": 9,
+                        "endLine": 323,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 323,
+                        "startColumn": 15,
+                        "endLine": 323,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 347,
+                  "startColumn": 9,
+                  "endLine": 347,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 47,
+                  "endLine": 35,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 35,
+                        "startColumn": 47,
+                        "endLine": 35,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 35,
+                        "startColumn": 48,
+                        "endLine": 35,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 367,
+                  "startColumn": 9,
+                  "endLine": 367,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 367,
+                        "startColumn": 9,
+                        "endLine": 367,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 367,
+                        "startColumn": 22,
+                        "endLine": 367,
+                        "endColumn": 22
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 373,
+                  "startColumn": 12,
+                  "endLine": 373,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 373,
+                        "startColumn": 12,
+                        "endLine": 373,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 373,
+                        "startColumn": 13,
+                        "endLine": 373,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 381,
+                  "startColumn": 12,
+                  "endLine": 381,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 381,
+                        "startColumn": 12,
+                        "endLine": 381,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 381,
+                        "startColumn": 13,
+                        "endLine": 381,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 439,
+                  "startColumn": 14,
+                  "endLine": 439,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 439,
+                        "startColumn": 14,
+                        "endLine": 439,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 439,
+                        "startColumn": 31,
+                        "endLine": 439,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 443,
+                  "startColumn": 14,
+                  "endLine": 443,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 443,
+                        "startColumn": 14,
+                        "endLine": 443,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 443,
+                        "startColumn": 31,
+                        "endLine": 443,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 447,
+                  "startColumn": 14,
+                  "endLine": 447,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 447,
+                        "startColumn": 14,
+                        "endLine": 447,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 447,
+                        "startColumn": 31,
+                        "endLine": 447,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 451,
+                  "startColumn": 14,
+                  "endLine": 451,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 451,
+                        "startColumn": 14,
+                        "endLine": 451,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 451,
+                        "startColumn": 31,
+                        "endLine": 451,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 466,
+                  "startColumn": 14,
+                  "endLine": 466,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 466,
+                        "startColumn": 14,
+                        "endLine": 466,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 466,
+                        "startColumn": 32,
+                        "endLine": 466,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 468,
+                  "startColumn": 14,
+                  "endLine": 468,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 468,
+                        "startColumn": 14,
+                        "endLine": 468,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 468,
+                        "startColumn": 32,
+                        "endLine": 468,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 470,
+                  "startColumn": 14,
+                  "endLine": 470,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 470,
+                        "startColumn": 14,
+                        "endLine": 470,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 470,
+                        "startColumn": 32,
+                        "endLine": 470,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 472,
+                  "startColumn": 14,
+                  "endLine": 472,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 472,
+                        "startColumn": 14,
+                        "endLine": 472,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 472,
+                        "startColumn": 32,
+                        "endLine": 472,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 493,
+                  "startColumn": 14,
+                  "endLine": 493,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 493,
+                        "startColumn": 14,
+                        "endLine": 493,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 493,
+                        "startColumn": 31,
+                        "endLine": 493,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 497,
+                  "startColumn": 14,
+                  "endLine": 497,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 497,
+                        "startColumn": 14,
+                        "endLine": 497,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 497,
+                        "startColumn": 31,
+                        "endLine": 497,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 501,
+                  "startColumn": 14,
+                  "endLine": 501,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 501,
+                        "startColumn": 14,
+                        "endLine": 501,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 501,
+                        "startColumn": 31,
+                        "endLine": 501,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 505,
+                  "startColumn": 14,
+                  "endLine": 505,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 505,
+                        "startColumn": 14,
+                        "endLine": 505,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 505,
+                        "startColumn": 31,
+                        "endLine": 505,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 520,
+                  "startColumn": 14,
+                  "endLine": 520,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 520,
+                        "startColumn": 14,
+                        "endLine": 520,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 520,
+                        "startColumn": 32,
+                        "endLine": 520,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 522,
+                  "startColumn": 14,
+                  "endLine": 522,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 522,
+                        "startColumn": 14,
+                        "endLine": 522,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 522,
+                        "startColumn": 32,
+                        "endLine": 522,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 524,
+                  "startColumn": 14,
+                  "endLine": 524,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 524,
+                        "startColumn": 14,
+                        "endLine": 524,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 524,
+                        "startColumn": 32,
+                        "endLine": 524,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 526,
+                  "startColumn": 14,
+                  "endLine": 526,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 526,
+                        "startColumn": 14,
+                        "endLine": 526,
+                        "endColumn": 14
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 526,
+                        "startColumn": 32,
+                        "endLine": 526,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 17,
+                  "endLine": 53,
+                  "endColumn": 19
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 17,
+                        "endLine": 53,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 53,
+                        "startColumn": 19,
+                        "endLine": 53,
+                        "endColumn": 19
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 548,
+                  "startColumn": 20,
+                  "endLine": 548,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 548,
+                        "startColumn": 20,
+                        "endLine": 548,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 548,
+                        "startColumn": 37,
+                        "endLine": 548,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 552,
+                  "startColumn": 20,
+                  "endLine": 552,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 552,
+                        "startColumn": 20,
+                        "endLine": 552,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 552,
+                        "startColumn": 37,
+                        "endLine": 552,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 556,
+                  "startColumn": 20,
+                  "endLine": 556,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 556,
+                        "startColumn": 20,
+                        "endLine": 556,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 556,
+                        "startColumn": 37,
+                        "endLine": 556,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 560,
+                  "startColumn": 20,
+                  "endLine": 560,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 560,
+                        "startColumn": 20,
+                        "endLine": 560,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 560,
+                        "startColumn": 37,
+                        "endLine": 560,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 575,
+                  "startColumn": 20,
+                  "endLine": 575,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 575,
+                        "startColumn": 20,
+                        "endLine": 575,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 575,
+                        "startColumn": 38,
+                        "endLine": 575,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 577,
+                  "startColumn": 20,
+                  "endLine": 577,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 577,
+                        "startColumn": 20,
+                        "endLine": 577,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 577,
+                        "startColumn": 38,
+                        "endLine": 577,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 579,
+                  "startColumn": 20,
+                  "endLine": 579,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 579,
+                        "startColumn": 20,
+                        "endLine": 579,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 579,
+                        "startColumn": 38,
+                        "endLine": 579,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 47,
+                  "endLine": 58,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 47,
+                        "endLine": 58,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 58,
+                        "startColumn": 48,
+                        "endLine": 58,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 581,
+                  "startColumn": 20,
+                  "endLine": 581,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 581,
+                        "startColumn": 20,
+                        "endLine": 581,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 581,
+                        "startColumn": 38,
+                        "endLine": 581,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 604,
+                  "startColumn": 11,
+                  "endLine": 604,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 604,
+                        "startColumn": 11,
+                        "endLine": 604,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 604,
+                        "startColumn": 28,
+                        "endLine": 604,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 608,
+                  "startColumn": 11,
+                  "endLine": 608,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 608,
+                        "startColumn": 11,
+                        "endLine": 608,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 608,
+                        "startColumn": 28,
+                        "endLine": 608,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 612,
+                  "startColumn": 11,
+                  "endLine": 612,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 612,
+                        "startColumn": 11,
+                        "endLine": 612,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 612,
+                        "startColumn": 28,
+                        "endLine": 612,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 616,
+                  "startColumn": 11,
+                  "endLine": 616,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 616,
+                        "startColumn": 11,
+                        "endLine": 616,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 616,
+                        "startColumn": 28,
+                        "endLine": 616,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 631,
+                  "startColumn": 11,
+                  "endLine": 631,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 631,
+                        "startColumn": 11,
+                        "endLine": 631,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 631,
+                        "startColumn": 29,
+                        "endLine": 631,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 633,
+                  "startColumn": 11,
+                  "endLine": 633,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 633,
+                        "startColumn": 11,
+                        "endLine": 633,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 633,
+                        "startColumn": 29,
+                        "endLine": 633,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 635,
+                  "startColumn": 11,
+                  "endLine": 635,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 635,
+                        "startColumn": 11,
+                        "endLine": 635,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 635,
+                        "startColumn": 29,
+                        "endLine": 635,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 637,
+                  "startColumn": 11,
+                  "endLine": 637,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 637,
+                        "startColumn": 11,
+                        "endLine": 637,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 637,
+                        "startColumn": 29,
+                        "endLine": 637,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 659,
+                  "startColumn": 18,
+                  "endLine": 659,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 659,
+                        "startColumn": 18,
+                        "endLine": 659,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 659,
+                        "startColumn": 35,
+                        "endLine": 659,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 663,
+                  "startColumn": 18,
+                  "endLine": 663,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 663,
+                        "startColumn": 18,
+                        "endLine": 663,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 663,
+                        "startColumn": 35,
+                        "endLine": 663,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 667,
+                  "startColumn": 18,
+                  "endLine": 667,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 667,
+                        "startColumn": 18,
+                        "endLine": 667,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 667,
+                        "startColumn": 35,
+                        "endLine": 667,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 671,
+                  "startColumn": 18,
+                  "endLine": 671,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 671,
+                        "startColumn": 18,
+                        "endLine": 671,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 671,
+                        "startColumn": 35,
+                        "endLine": 671,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 686,
+                  "startColumn": 18,
+                  "endLine": 686,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 686,
+                        "startColumn": 18,
+                        "endLine": 686,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 686,
+                        "startColumn": 36,
+                        "endLine": 686,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 688,
+                  "startColumn": 18,
+                  "endLine": 688,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 688,
+                        "startColumn": 18,
+                        "endLine": 688,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 688,
+                        "startColumn": 36,
+                        "endLine": 688,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 690,
+                  "startColumn": 18,
+                  "endLine": 690,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 690,
+                        "startColumn": 18,
+                        "endLine": 690,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 690,
+                        "startColumn": 36,
+                        "endLine": 690,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 692,
+                  "startColumn": 18,
+                  "endLine": 692,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 692,
+                        "startColumn": 18,
+                        "endLine": 692,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 692,
+                        "startColumn": 36,
+                        "endLine": 692,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 12,
+                  "endLine": 73,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 12,
+                        "endLine": 73,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 27,
+                        "endLine": 73,
+                        "endColumn": 27
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 756,
+                  "startColumn": 15,
+                  "endLine": 756,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 756,
+                        "startColumn": 15,
+                        "endLine": 756,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 756,
+                        "startColumn": 40,
+                        "endLine": 756,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 765,
+                  "startColumn": 9,
+                  "endLine": 765,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 765,
+                        "startColumn": 9,
+                        "endLine": 765,
+                        "endColumn": 9
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 765,
+                        "startColumn": 13,
+                        "endLine": 765,
+                        "endColumn": 13
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 767,
+                  "startColumn": 16,
+                  "endLine": 767,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 767,
+                        "startColumn": 16,
+                        "endLine": 767,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 767,
+                        "startColumn": 20,
+                        "endLine": 767,
+                        "endColumn": 20
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 787,
+                  "startColumn": 11,
+                  "endLine": 787,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 787,
+                        "startColumn": 11,
+                        "endLine": 787,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 787,
+                        "startColumn": 12,
+                        "endLine": 787,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 795,
+                  "startColumn": 11,
+                  "endLine": 795,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 795,
+                        "startColumn": 11,
+                        "endLine": 795,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 795,
+                        "startColumn": 12,
+                        "endLine": 795,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 814,
+                  "startColumn": 8,
+                  "endLine": 814,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 814,
+                        "startColumn": 8,
+                        "endLine": 814,
+                        "endColumn": 8
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 814,
+                        "startColumn": 18,
+                        "endLine": 814,
+                        "endColumn": 18
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S5411",
+          "level": "warning",
+          "message": {
+            "text": "Use a primitive boolean expression here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BoxedBooleanExpressionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 11,
+                  "endLine": 83,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use a primitive boolean expression"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "BoxedBooleanExpressionsCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 83,
+                        "startColumn": 11,
+                        "endLine": 83,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": "Boolean.TRUE.equals("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 83,
+                        "startColumn": 12,
+                        "endLine": 83,
+                        "endColumn": 12
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

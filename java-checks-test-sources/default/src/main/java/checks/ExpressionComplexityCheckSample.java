@@ -4,16 +4,16 @@ import java.util.function.Supplier;
 
 class ExpressionComplexityCheckSample {
   int a = false ? (true ? (false ? 1 : 0) : 0) : 1;
-  int b = false ? (true ? (false ? (true ? 1 : 0) : 0) : 0) : 1; // Noncompliant {{Reduce the number of conditional operators (4) used in the expression (maximum allowed 3).}}
-//        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  int b = false ? (true ? (false ? (true ? 1 : 0) : 0) : 0) : 1;
 
-  boolean c = true || false || true || false || false; // Noncompliant
-  boolean d = true && false && true && false && true && true; // Noncompliant {{Reduce the number of conditional operators (5) used in the expression (maximum allowed 3).}}
+
+  boolean c = true || false || true || false || false;
+  boolean d = true && false && true && false && true && true;
 
   boolean e = true | false | true | false;
 
   void f() {
-    if ((true ? 0 : 1) == 0 || false || true && false && true || false) { // Noncompliant {{Reduce the number of conditional operators (6) used in the expression (maximum allowed 3).}}
+    if ((true ? 0 : 1) == 0 || false || true && false && true || false) {
     }
   }
 
@@ -28,10 +28,10 @@ class ExpressionComplexityCheckSample {
   }
 
   void h() {
-    boolean foo = true && true && true && // Noncompliant
+    boolean foo = true && true && true &&
 //                
       new ExpressionComplexityCheckSample() {
-        boolean a = true && true && true && false && false; // Noncompliant
+        boolean a = true && true && true && false && false;
         boolean a2 = true && true && true;
       }.someThing() &&
       true;
@@ -43,7 +43,7 @@ class ExpressionComplexityCheckSample {
 
   boolean[] foo = new boolean[] {
     true && true && true && true,
-    true && true && true && true && true // Noncompliant
+    true && true && true && true && true
   };
 
   record SD(String applicationName, String serverName, String serverClassPath, String serverArgs, String serverVmArgs) { }
@@ -57,19 +57,19 @@ class ExpressionComplexityCheckSample {
 
   record Stuff(boolean b, String ... s) {}
   Stuff meth(){
-    return new Stuff(true && false, true ? "":"plop", true ? "":"plop", true ? "":"plop"); // Noncompliant
+    return new Stuff(true && false, true ? "":"plop", true ? "":"plop", true ? "":"plop");
   }
 
 
   Runnable lambda() {
     Supplier<Boolean> b1 = false ? () -> true && true : () -> true || false;
-    Supplier<Boolean> b2 = false ? () -> true && true && false : () -> true || false; // Noncompliant
+    Supplier<Boolean> b2 = false ? () -> true && true && false : () -> true || false;
     return () -> {
       boolean c = true || false || true;
       c = true || false || true;
-      boolean a = true && true && true && false && false; // Noncompliant
+      boolean a = true && true && true && false && false;
       new ExpressionComplexityCheckSample() {
-        boolean a = true && true && true && false && false; // Noncompliant
+        boolean a = true && true && true && false && false;
         boolean a2 = true && true && true;
       }.someThing();
     };
@@ -80,37 +80,37 @@ class ExpressionComplexityCheckSample {
     if (this == o) {
       return true;
     }
-    if (o == null || getClass() != o.getClass() || true || false || false) { // Compliant, the expression is inside equals
+    if (o == null || getClass() != o.getClass() || true || false || false) {
       return false;
     }
 
-    return true && true && true && false && false; // Compliant, the expression is inside equals method
+    return true && true && true && false && false;
   }
 
-  boolean afterEquals = true || false || true || false || false; // Noncompliant
+  boolean afterEquals = true || false || true || false || false;
 }
 
 class ExpressionComplexity2 {
   @Override
   public boolean equals(Object o) {
     class Local {
-      boolean insideLocal = true || false || true || false || false; // Noncompliant
+      boolean insideLocal = true || false || true || false || false;
       @Override
       public boolean equals(Object o) {
-        return true && true && true && false && false; // Compliant, the expression is inside equals method
+        return true && true && true && false && false;
       }
     }
-    return true && true && true && false && false; // Compliant, the expression is inside equals method
+    return true && true && true && false && false;
   }
 }
 
 enum AbbreviationOfDays{
   VALUE;
   public boolean foo()  {
-    return true || false || true || false || false; // Noncompliant
+    return true || false || true || false || false;
   }
 }
 
 record ExpressionComplexityRecord() {
-  static boolean b = true || false || true || false || false; // Noncompliant {{Reduce the number of conditional operators (4) used in the expression (maximum allowed 3).}}
+  static boolean b = true || false || true || false || false;
 }

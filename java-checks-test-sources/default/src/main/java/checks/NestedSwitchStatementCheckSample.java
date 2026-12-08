@@ -5,14 +5,14 @@ import java.util.List;
 class NestedSwitchStatementCheckSample {
   void foo() {
     int myVar = 0;
-    switch (myVar) {  // Compliant
+    switch (myVar) {
       case 0:
-        switch (0) { // Noncompliant
+        switch (0) {
           case 0:
           case 1:
             System.out.println();
-            switch (1){ // Noncompliant {{Refactor the code to eliminate this nested "switch".}}
-//          ^^^^^^
+            switch (1){
+
               case 0:
               case 1:
                 break;
@@ -21,10 +21,10 @@ class NestedSwitchStatementCheckSample {
             break;
         }
       case 1:
-        switch (2) { // Noncompliant
+        switch (2) {
           case 0:
           case 1: 
-            switch (3) { // Noncompliant {{Refactor the code to eliminate this nested "switch".}}
+            switch (3) {
               case 0: 
                 System.out.println();
               case 1:
@@ -38,15 +38,15 @@ class NestedSwitchStatementCheckSample {
       case 2: 
         break;
       default:{
-        switch(4) { // Noncompliant
+        switch(4) {
           case 0:
-            switch(5) { // Noncompliant
+            switch(5) {
               default:
                 break;
             } 
             break;
           case 1: {
-            switch (6) { // Noncompliant
+            switch (6) {
               case 0:
                 break;
             }
@@ -61,12 +61,12 @@ class NestedSwitchStatementCheckSampleB {
   List<Integer> list;
   void foo2() {
     int i = 0;
-    switch(i) {  // Compliant
+    switch(i) {
       case 1:
         break;
       case 2: {
         for(;i<3;i++) {
-          switch(i) { // Noncompliant
+          switch(i) {
             case 0:
               break;
             case 2:{
@@ -74,7 +74,7 @@ class NestedSwitchStatementCheckSampleB {
                 public void run() {
                   System.out.println();
                   int i = 0;
-                  switch(i) {  // Compliant
+                  switch(i) {
                     case 0: 
                       break;
                     case 1:
@@ -86,7 +86,7 @@ class NestedSwitchStatementCheckSampleB {
             }
             case 3:
               list.stream().filter(x -> {
-                switch(x) {  // Compliant 
+                switch(x) {
                   case 0:
                     return true;
                   case 1:
@@ -108,7 +108,7 @@ class NestedSwitchStatementCheckSampleB {
       case 42:
         class NestedSwitchStatementCheckSampleC { // nested class
           void bar(int j) {
-            switch (j) { // Compliant
+            switch (j) {
               case 42:
                 System.out.println("");
                 break;

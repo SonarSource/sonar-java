@@ -22,42 +22,42 @@ class CustomCheckedException extends Exception {}
 public class TransactionalMethodCheckedExceptionCheckSample {
 
   @Transactional
-  public void processOrder(Order order) throws IOException, SQLException { // Noncompliant [[secondary=24;quickfixes=qf1,qf2]]
-//            ^^^^^^^^^^^^
+  public void processOrder(Order order) throws IOException, SQLException {
+
   // fix@qf1 {{Add rollbackFor attribute}}
-  // edit@qf1 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = {java.io.IOException.class, java.sql.SQLException.class})}}
+
   // fix@qf2 {{Add rollbackFor = Exception.class}}
-  // edit@qf2 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = java.lang.Exception.class)}}
+
   }
 
   @Transactional
-  public void importData() throws Exception { // Noncompliant [[secondary=33;quickfixes=qf3]]
-//            ^^^^^^^^^^
+  public void importData() throws Exception {
+
   // fix@qf3 {{Add rollbackFor = Exception.class}}
-  // edit@qf3 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = java.lang.Exception.class)}}
+
   }
 
   @Transactional(timeout = 30)
-  public void withOtherAttributes() throws SQLException { // Noncompliant [[secondary=40]]
-//            ^^^^^^^^^^^^^^^^^^^
+  public void withOtherAttributes() throws SQLException {
+
   }
 
   @Transactional
-  public void customException() throws CustomCheckedException { // Noncompliant [[secondary=45;quickfixes=qf7,qf8]]
-//            ^^^^^^^^^^^^^^^
+  public void customException() throws CustomCheckedException {
+
   // fix@qf7 {{Add rollbackFor attribute}}
-  // edit@qf7 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = checks.spring.CustomCheckedException.class)}}
+
   // fix@qf8 {{Add rollbackFor = Exception.class}}
-  // edit@qf8 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = java.lang.Exception.class)}}
+
   }
 
   @Transactional
-  public void mixedExceptions() throws IOException, RuntimeException { // Noncompliant [[secondary=54;quickfixes=qf9,qf10]]
-//            ^^^^^^^^^^^^^^^
+  public void mixedExceptions() throws IOException, RuntimeException {
+
   // fix@qf9 {{Add rollbackFor attribute}}
-  // edit@qf9 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = java.io.IOException.class)}}
+
   // fix@qf10 {{Add rollbackFor = Exception.class}}
-  // edit@qf10 [[sl=-1;sc=3;el=-1;ec=17]] {{@Transactional(rollbackFor = java.lang.Exception.class)}}
+
   }
 
   @Transactional(rollbackFor = IOException.class)
@@ -107,63 +107,63 @@ public class TransactionalMethodCheckedExceptionCheckSample {
 
   @Transactional
   static class ClassLevelNoConfig {
-    public void noConfig() throws IOException { // Compliant - method name does not suggest a transactional operation
+    public void noConfig() throws IOException {
     }
 
-    public void saveOrder() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^
+    public void saveOrder() throws IOException {
+
     }
 
-    public void deleteRecord() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^^^^
+    public void deleteRecord() throws IOException {
+
     }
 
-    public void updateStatus() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^^^^
+    public void updateStatus() throws IOException {
+
     }
 
-    public void persistEntity() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^^^^^
+    public void persistEntity() throws IOException {
+
     }
 
-    public void mergeData() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^
+    public void mergeData() throws IOException {
+
     }
 
-    public void flushChanges() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^^^^
+    public void flushChanges() throws IOException {
+
     }
 
-    public void insertRecord() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^^^^^^^^^
+    public void insertRecord() throws IOException {
+
     }
 
-    public void createEntity() throws IOException { // Compliant - "create" is not a transactional prefix
+    public void createEntity() throws IOException {
     }
 
-    public void removeItem() throws IOException { // Compliant - "remove" is not a transactional prefix
+    public void removeItem() throws IOException {
     }
 
-    public void storeData() throws IOException { // Compliant - "store" is not a transactional prefix
+    public void storeData() throws IOException {
     }
 
-    public void executeUpdate() throws IOException { // Compliant - "execute" is not a transactional prefix
+    public void executeUpdate() throws IOException {
     }
 
-    public void save() throws IOException { // Noncompliant [[secondary=108]]
-//              ^^^^
+    public void save() throws IOException {
+
     }
 
-    public void readData() throws IOException { // Compliant - no transactional prefix
+    public void readData() throws IOException {
     }
 
-    public void savedSearch() throws IOException { // Compliant - "saved" has no word boundary after "save"
+    public void savedSearch() throws IOException {
     }
 
-    public void persisted() throws IOException { // Compliant - "persisted" has no word boundary after "persist"
+    public void persisted() throws IOException {
     }
 
-    public void deletes() throws IOException { // Compliant - "deletes" has no word boundary after "delete"
+    public void deletes() throws IOException {
     }
 
     @Transactional(rollbackFor = IOException.class)
@@ -176,12 +176,12 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   }
 
   @org.springframework.transaction.annotation.Transactional
-  public void fullyQualified() throws IOException { // Noncompliant [[secondary=178;quickfixes=qf13,qf14]]
-//            ^^^^^^^^^^^^^^
+  public void fullyQualified() throws IOException {
+
   // fix@qf13 {{Add rollbackFor attribute}}
-  // edit@qf13 [[sl=-1;sc=3;el=-1;ec=60]] {{@org.springframework.transaction.annotation.Transactional(rollbackFor = java.io.IOException.class)}}
+
   // fix@qf14 {{Add rollbackFor = Exception.class}}
-  // edit@qf14 [[sl=-1;sc=3;el=-1;ec=60]] {{@org.springframework.transaction.annotation.Transactional(rollbackFor = java.lang.Exception.class)}}
+
   }
 
   @Transactional(rollbackFor = IOException.class)
@@ -189,19 +189,19 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   }
 
   @Transactional(value = "txManager")
-  public void withValueAttribute() throws IOException { // Noncompliant [[secondary=191]]
-//            ^^^^^^^^^^^^^^^^^^
+  public void withValueAttribute() throws IOException {
+
   }
 
   // Test nested structure to ensure parent traversal works
   static class OuterClass {
     @Transactional
     static class InnerClassWithAnnotation {
-      public void nestedMethod() throws IOException { // Compliant - no transactional prefix
+      public void nestedMethod() throws IOException {
       }
 
-      public void saveNestedEntity() throws IOException { // Noncompliant [[secondary=198]]
-//                ^^^^^^^^^^^^^^^^
+      public void saveNestedEntity() throws IOException {
+
       }
     }
 
@@ -214,117 +214,117 @@ public class TransactionalMethodCheckedExceptionCheckSample {
 
   @Transactional
   interface TransactionalInterface {
-    void interfaceMethod() throws IOException; // Compliant - no transactional prefix
+    void interfaceMethod() throws IOException;
 
-    void saveEntity() throws IOException; // Noncompliant [[secondary=215]]
-//       ^^^^^^^^^^ {{Specify rollback behavior for checked exceptions using "rollbackFor" or "noRollbackFor" attributes on the class-level @Transactional.}}
+    void saveEntity() throws IOException;
+
   }
 
   // Test meta-annotated (composed) annotation
   @MyTransactional
-  public void metaAnnotated() throws IOException { // Noncompliant [[secondary=224]]
-//            ^^^^^^^^^^^^^
+  public void metaAnnotated() throws IOException {
+
   }
 
   // Test annotation with value attribute (transaction manager name)
   @Transactional("txManager")
-  public void valueShorthand() throws IOException { // Noncompliant [[secondary=230]]
-//            ^^^^^^^^^^^^^^
+  public void valueShorthand() throws IOException {
+
     // Has value attribute but no rollback configuration
   }
 
   // @Transactional has no effect on non-public methods (Spring proxy-based AOP only intercepts public methods)
   @Transactional
-  private void privateMethod() throws IOException { // Compliant - private methods are not proxied by Spring
+  private void privateMethod() throws IOException {
   }
 
   @Transactional
-  private void privateMethodMultipleExceptions() throws IOException, SQLException { // Compliant
+  private void privateMethodMultipleExceptions() throws IOException, SQLException {
   }
 
   @Transactional
-  protected void protectedMethod() throws IOException { // Compliant - protected methods are not proxied by Spring
+  protected void protectedMethod() throws IOException {
   }
 
   @Transactional
-  void packagePrivateMethod() throws IOException { // Compliant - package-private methods are not proxied by Spring
+  void packagePrivateMethod() throws IOException {
   }
 
   @Transactional
   static class ClassLevelWithNonPublicMethods {
-    private void privateInClassLevel() throws IOException { // Compliant - private methods are not proxied
+    private void privateInClassLevel() throws IOException {
     }
 
-    protected void protectedInClassLevel() throws IOException { // Compliant - protected methods are not proxied
+    protected void protectedInClassLevel() throws IOException {
     }
 
-    void packagePrivateInClassLevel() throws IOException { // Compliant - package-private methods are not proxied
+    void packagePrivateInClassLevel() throws IOException {
     }
 
-    public void publicInClassLevel() throws IOException { // Compliant - no transactional prefix
+    public void publicInClassLevel() throws IOException {
     }
 
-    public void savePublicInClassLevel() throws IOException { // Noncompliant [[secondary=253]]
-//              ^^^^^^^^^^^^^^^^^^^^^^
+    public void savePublicInClassLevel() throws IOException {
+
     }
   }
 
-  // Compliant: propagation = NOT_SUPPORTED means no transaction is created
+
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
-  public void notSupported() throws IOException { // Compliant
+  public void notSupported() throws IOException {
   }
 
-  // Compliant: propagation = NEVER means no transaction is created
+
   @Transactional(propagation = Propagation.NEVER)
-  public void neverPropagation() throws IOException { // Compliant
+  public void neverPropagation() throws IOException {
   }
 
-  // Compliant: readOnly = true means no writes can occur
+
   @Transactional(readOnly = true)
-  public void readOnlyTransaction() throws IOException { // Compliant
+  public void readOnlyTransaction() throws IOException {
   }
 
-  // Compliant: combination of readOnly and NOT_SUPPORTED
+
   @Transactional(readOnly = true, propagation = Propagation.NOT_SUPPORTED)
-  public void readOnlyAndNotSupported() throws IOException { // Compliant
+  public void readOnlyAndNotSupported() throws IOException {
   }
 
   // readOnly = false with default propagation is still noncompliant
   @Transactional(readOnly = false)
-  public void readOnlyFalse() throws IOException { // Noncompliant [[secondary=293]]
-//            ^^^^^^^^^^^^^
+  public void readOnlyFalse() throws IOException {
+
   }
 
   // Explicit REQUIRED propagation still needs rollback config
   @Transactional(propagation = Propagation.REQUIRED)
-  public void requiredPropagation() throws IOException { // Noncompliant [[secondary=299]]
-//            ^^^^^^^^^^^^^^^^^^^
+  public void requiredPropagation() throws IOException {
+
   }
 
-  // Compliant: NOT_SUPPORTED with other attributes
+
   @Transactional(propagation = Propagation.NOT_SUPPORTED, timeout = 30)
-  public void notSupportedWithTimeout() throws IOException { // Compliant
+  public void notSupportedWithTimeout() throws IOException {
   }
 
-  // Compliant: readOnly with other attributes
+
   @Transactional(readOnly = true, timeout = 30)
-  public void readOnlyWithTimeout() throws IOException { // Compliant
+  public void readOnlyWithTimeout() throws IOException {
   }
 
-  // Compliant: static-imported NOT_SUPPORTED propagation (identifier without member select)
+
   @Transactional(propagation = NOT_SUPPORTED)
-  public void notSupportedStaticImport() throws IOException { // Compliant
+  public void notSupportedStaticImport() throws IOException {
   }
 
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
   static class ClassLevelNotSupported {
-    public void methodInNotSupportedClass() throws IOException { // Compliant
+    public void methodInNotSupportedClass() throws IOException {
     }
   }
 
   @Transactional(readOnly = true)
   static class ClassLevelReadOnly {
-    public void methodInReadOnlyClass() throws IOException { // Compliant
+    public void methodInReadOnlyClass() throws IOException {
     }
   }
 
@@ -334,47 +334,47 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   static class ClassWithMultipleAnnotations {
     @Deprecated
     @SuppressWarnings("unused")
-    public void methodWithOtherAnnotations() throws IOException { // Compliant - no transactional prefix
+    public void methodWithOtherAnnotations() throws IOException {
     }
 
     @Deprecated
-    public void deleteWithAnnotations() throws IOException { // Noncompliant [[secondary=333]]
-//              ^^^^^^^^^^^^^^^^^^^^^
+    public void deleteWithAnnotations() throws IOException {
+
     }
   }
 
   @Transactional
   static class ClassLevelWithMethodCalls {
-    public void processOrder(Object repository) throws IOException { // Noncompliant [[secondary=346]]
-//              ^^^^^^^^^^^^
+    public void processOrder(Object repository) throws IOException {
+
       repository.toString();
       saveOrder();
     }
 
-    public void doWork() throws IOException { // Compliant - no transactional prefix and no transactional calls
+    public void doWork() throws IOException {
       System.out.println("work");
     }
 
     private void saveOrder() {
     }
 
-    public void delegateToFlush() throws IOException { // Noncompliant [[secondary=346]]
-//              ^^^^^^^^^^^^^^^
+    public void delegateToFlush() throws IOException {
+
       flushAll();
     }
 
     private void flushAll() {
     }
 
-    public void delegateToDelete(Object entity) throws IOException { // Noncompliant [[secondary=346]]
-//              ^^^^^^^^^^^^^^^^
+    public void delegateToDelete(Object entity) throws IOException {
+
       deleteEntity(entity);
     }
 
     private void deleteEntity(Object entity) {
     }
 
-    public void noTransactionalCalls() throws IOException { // Compliant - no transactional method calls
+    public void noTransactionalCalls() throws IOException {
       System.out.println("no transaction");
       computeResult();
     }
@@ -382,16 +382,16 @@ public class TransactionalMethodCheckedExceptionCheckSample {
     private void computeResult() {
     }
 
-    public void onlySavesInsideLambda() throws IOException { // Compliant - save() is in a lambda assigned to a variable, not directly executed
+    public void onlySavesInsideLambda() throws IOException {
       Runnable r = () -> saveOrder();
     }
 
-    public void savesInsideLambdaArgument() throws IOException { // Noncompliant [[secondary=346]]
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void savesInsideLambdaArgument() throws IOException {
+
       java.util.List.of().forEach(o -> saveOrder());
     }
 
-    public void onlySavesInsideAnonymousClass() throws IOException { // Compliant - save() is in an anonymous class method
+    public void onlySavesInsideAnonymousClass() throws IOException {
       Runnable r = new Runnable() {
         @Override
         public void run() {
@@ -400,7 +400,7 @@ public class TransactionalMethodCheckedExceptionCheckSample {
       };
     }
 
-    public void onlySavesInsideLocalClass() throws IOException { // Compliant - save() is in a local class method
+    public void onlySavesInsideLocalClass() throws IOException {
       class Local {
         void doSave() {
           saveOrder();
@@ -408,8 +408,8 @@ public class TransactionalMethodCheckedExceptionCheckSample {
       }
     }
 
-    public void directSaveAndLambda() throws IOException { // Noncompliant [[secondary=346]]
-//              ^^^^^^^^^^^^^^^^^^^
+    public void directSaveAndLambda() throws IOException {
+
       saveOrder();
       Runnable r = () -> deleteEntity(null);
     }
@@ -435,24 +435,24 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   static class ThrowsBeforeWrites {
     private final Repository repository = new Repository();
 
-    public void saveAfterThrow(Object o) throws IOException { // Compliant - all checked exceptions are thrown before any write
+    public void saveAfterThrow(Object o) throws IOException {
       if (o == null) {
         throw new IOException("null");
       }
       repository.save(o);
     }
 
-    public void saveAfterValidation(Object o) throws IOException { // Compliant - validation throwing checked exception happens before any write
+    public void saveAfterValidation(Object o) throws IOException {
       Validator.validate(o);
       repository.save(o);
     }
 
-    public void saveAfterConstructor(Object o) throws SQLException { // Compliant - constructor throwing checked exception happens before any write
+    public void saveAfterConstructor(Object o) throws SQLException {
       new Validator();
       repository.save(o);
     }
 
-    public void saveAfterThrowInLoop(java.util.List<Object> list) throws IOException { // Compliant
+    public void saveAfterThrowInLoop(java.util.List<Object> list) throws IOException {
       for (Object o : list) {
         if (o == null) {
           throw new IOException("null");
@@ -462,33 +462,33 @@ public class TransactionalMethodCheckedExceptionCheckSample {
       list.forEach(o -> repository.save(o));
     }
 
-    public void saveBeforeThrow(Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^
+    public void saveBeforeThrow(Object o) throws IOException {
+
       repository.save(o);
       if (o == null) {
         throw new IOException("null");
       }
     }
 
-    public void saveBeforeValidation(Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^
+    public void saveBeforeValidation(Object o) throws IOException {
+
       repository.save(o);
       Validator.validate(o);
     }
 
-    public void saveBeforeConstructor(Object o) throws SQLException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^
+    public void saveBeforeConstructor(Object o) throws SQLException {
+
       repository.save(o);
       new Validator();
     }
 
-    public void saveThrowingChecked(Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^
+    public void saveThrowingChecked(Object o) throws IOException {
+
       repository.saveChecked(o);
     }
 
-    public void saveInLoopWithThrow(java.util.List<Object> list) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^
+    public void saveInLoopWithThrow(java.util.List<Object> list) throws IOException {
+
       for (Object o : list) {
         if (o == null) {
           throw new IOException("null");
@@ -497,21 +497,21 @@ public class TransactionalMethodCheckedExceptionCheckSample {
       }
     }
 
-    public void saveInLambdaBeforeThrow(java.util.List<Object> list) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^
+    public void saveInLambdaBeforeThrow(java.util.List<Object> list) throws IOException {
+
       list.forEach(o -> repository.save(o));
       Validator.validate(list);
     }
 
-    public void saveInMethodReferenceBeforeThrow(java.util.List<Object> list) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void saveInMethodReferenceBeforeThrow(java.util.List<Object> list) throws IOException {
+
       list.forEach(repository::save);
       Validator.validate(list);
       repository.save(list);
     }
 
-    public void saveInTryThenThrowInCatch(Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void saveInTryThenThrowInCatch(Object o) throws IOException {
+
       try {
         repository.save(o);
       } catch (RuntimeException e) {
@@ -519,27 +519,27 @@ public class TransactionalMethodCheckedExceptionCheckSample {
       }
     }
 
-    public void saveThenRethrowUnknownType(Object o, Exception e) throws Exception { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void saveThenRethrowUnknownType(Object o, Exception e) throws Exception {
+
       repository.save(o);
       throw e;
     }
 
-    public void saveInTryWithResources(java.nio.file.Path path, Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^
+    public void saveInTryWithResources(java.nio.file.Path path, Object o) throws IOException {
+
       try (java.io.BufferedReader reader = java.nio.file.Files.newBufferedReader(path)) {
         repository.save(o);
       }
     }
 
-    public void saveInTryWithResourcesNotThrowingOnClose(java.nio.file.Path path, java.util.List<Object> list) throws IOException { // Compliant - close() of Stream does not throw checked exceptions
+    public void saveInTryWithResourcesNotThrowingOnClose(java.nio.file.Path path, java.util.List<Object> list) throws IOException {
       try (java.util.stream.Stream<String> lines = java.nio.file.Files.lines(path)) {
         repository.save(lines);
       }
     }
 
-    public void saveBeforeTryWithResources(Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void saveBeforeTryWithResources(Object o) throws IOException {
+
       if (o == null) {
         throw new IOException();
       }
@@ -549,35 +549,35 @@ public class TransactionalMethodCheckedExceptionCheckSample {
       }
     }
 
-    public void saveAfterTryWithResources(Object o) throws IOException { // Compliant - the resource is closed before the write
+    public void saveAfterTryWithResources(Object o) throws IOException {
       try (java.io.ByteArrayInputStream in = new java.io.ByteArrayInputStream(new byte[0])) {
         in.available();
       }
       repository.save(o);
     }
 
-    public void executeUpdateBeforeValidation(jakarta.persistence.EntityManager em, Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void executeUpdateBeforeValidation(jakarta.persistence.EntityManager em, Object o) throws IOException {
+
       em.createQuery("UPDATE Order o SET o.status = 'DONE'").executeUpdate();
       Validator.validate(o);
       repository.save(o);
     }
 
-    public void batchUpdateBeforeValidation(org.springframework.jdbc.core.JdbcTemplate jdbcTemplate, Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    public void batchUpdateBeforeValidation(org.springframework.jdbc.core.JdbcTemplate jdbcTemplate, Object o) throws IOException {
+
       jdbcTemplate.batchUpdate("UPDATE orders SET status = 'DONE'");
       Validator.validate(o);
       repository.save(o);
     }
 
-    public void readBeforeValidation(org.springframework.jdbc.core.JdbcTemplate jdbcTemplate, Object o) throws IOException { // Compliant - only reads before the checked exception
+    public void readBeforeValidation(org.springframework.jdbc.core.JdbcTemplate jdbcTemplate, Object o) throws IOException {
       jdbcTemplate.queryForList("SELECT * FROM orders");
       Validator.validate(o);
       jdbcTemplate.execute("UPDATE orders SET status = 'DONE'");
     }
 
-    public void saveAfterUncheckedThrow(Object o) throws IOException { // Noncompliant
-//              ^^^^^^^^^^^^^^^^^^^^^^^
+    public void saveAfterUncheckedThrow(Object o) throws IOException {
+
       if (o == null) {
         throw new IllegalArgumentException();
       }
@@ -589,7 +589,7 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   private final Repository repository = new Repository();
 
   @Transactional
-  public void methodLevelThrowBeforeWrite(Object o) throws IOException { // Compliant - all checked exceptions are thrown before any write
+  public void methodLevelThrowBeforeWrite(Object o) throws IOException {
     if (o == null) {
       throw new IOException("null");
     }
@@ -597,8 +597,8 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   }
 
   @Transactional
-  public void methodLevelThrowWithoutWrite(Object o) throws IOException { // Noncompliant
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  public void methodLevelThrowWithoutWrite(Object o) throws IOException {
+
     if (o == null) {
       throw new IOException("null");
     }
@@ -606,8 +606,8 @@ public class TransactionalMethodCheckedExceptionCheckSample {
   }
 
   @Transactional
-  public void methodLevelWriteBeforeThrow(Object o) throws IOException { // Noncompliant
-//            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  public void methodLevelWriteBeforeThrow(Object o) throws IOException {
+
     repository.save(o);
     if (o == null) {
       throw new IOException("null");

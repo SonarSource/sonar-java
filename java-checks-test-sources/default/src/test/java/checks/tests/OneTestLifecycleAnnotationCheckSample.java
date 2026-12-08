@@ -10,20 +10,20 @@ import static org.junit.jupiter.api.Assertions.fail;
 class OneTestLifecycleAnnotationCheckSample {
 
   @BeforeEach
-  void setUp1() { // Noncompliant {{Only one method in a class should be annotated @BeforeEach.}}
-//     ^^^^^^
+  void setUp1() {
+
     // pass
   }
 
   @BeforeEach
   void setUp2() {
-//     ^^^^^^ <
+
     // pass
   }
 
   @AfterAll
-  static void classTearDown1() { // Noncompliant {{Only one method in a class should be annotated @AfterAll.}}
-//            ^^^^^^^^^^^^^^
+  static void classTearDown1() {
+
     // pass
   }
 
@@ -35,7 +35,7 @@ class OneTestLifecycleAnnotationCheckSample {
   @Deprecated
   @AfterAll
   static void classTearDown2() {
-//            ^^^^^^^^^^^^^^ <
+
     // pass
   }
 

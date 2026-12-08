@@ -9,11 +9,11 @@ import java.util.stream.IntStream;
 
 class A {
   void fun() {
-    Function<String, String> method = x -> unknown(x);  // Compliant, do not propose to replace with "!unknown!::!unknownMethod!"
-    Supplier<Unknown> constructor1 = () -> new Unknown(); // Noncompliant {{Replace this lambda with method reference 'Unknown::new'.}}
-    Supplier<Unknown> constructor2 = () -> new AnyClass.Unknown(); // Noncompliant {{Replace this lambda with method reference 'AnyClass.Unknown::new'.}}
+    Function<String, String> method = x -> unknown(x);
+    Supplier<Unknown> constructor1 = () -> new Unknown();
+    Supplier<Unknown> constructor2 = () -> new AnyClass.Unknown();
 
-    Arrays.asList(new A()).stream().filter(a -> a.coolerThan(0, a)); // Compliant
+    Arrays.asList(new A()).stream().filter(a -> a.coolerThan(0, a));
 
   }
 
@@ -34,31 +34,31 @@ class A {
     }
 
     default Map<String, String> keyValues() {
-      return keys().stream().collect(Collectors.toMap(key -> key, key -> get(key))); // Noncompliant
+      return keys().stream().collect(Collectors.toMap(key -> key, key -> get(key)));
     }
 
     default void process(String s1, String s2, int i){}
     default void fun2(){
       IntStream.range(1, 5).forEach(i -> { process("foo", "bar", i); });
-      biConsumer((xParam, y) -> unknown(xParam , y)); // Compliant, do not propose to replace with "!unknown!::!unknownMethod!"
+      biConsumer((xParam, y) -> unknown(xParam , y));
       biConsumer((x, y) -> unknown(y , x));
       biConsumer((x, y) -> unknown(y));
-      biConsumer((x,y) -> new ClassTree(x, y)); // Noncompliant {{Replace this lambda with method reference 'ClassTree::new'.}}
+      biConsumer((x,y) -> new ClassTree(x, y));
       biConsumer((x,y) -> new ClassTree(y, x));
       biConsumer((x,y) -> new ClassTree(x, y) {
         //can get some capture
       });
-      runnable(() -> unknown()); // Compliant, shorter
+      runnable(() -> unknown());
     }
   }
 
   void nullChecks(List<String> strings, String s2) {
-    strings.stream().filter(s -> (s) == null); // Noncompliant {{Replace this lambda with method reference 'Objects::isNull'.}}
+    strings.stream().filter(s -> (s) == null);
   }
 
   void append(StringBuilder sb, List<Object> list) {
     list.forEach(item -> sb.append("\n").foo.append(item));
-    list.forEach(item -> this.append(item)); // Compliant, do not propose to replace with "!unknown!::!unknownMethod!"
+    list.forEach(item -> this.append(item));
   }
 }
 
@@ -73,18 +73,18 @@ class C extends B {
   final B b3 = new B();
 
   public void foo() {
-    java.util.function.Supplier<String> s0 = () -> b1.toUpperCase(); // Compliant
-    java.util.function.Supplier<String> s1 = () -> b2.toUpperCase(); // Compliant
-    java.util.function.Supplier<String> s2 = () -> b3.toUpperCase(); // Noncompliant
-    java.util.function.Supplier<String> s3 = () -> this.toUpperCase(); // Noncompliant
-    java.util.function.Supplier<String> s4 = () -> super.toUpperCase(); // Noncompliant
+    java.util.function.Supplier<String> s0 = () -> b1.toUpperCase();
+    java.util.function.Supplier<String> s1 = () -> b2.toUpperCase();
+    java.util.function.Supplier<String> s2 = () -> b3.toUpperCase();
+    java.util.function.Supplier<String> s3 = () -> this.toUpperCase();
+    java.util.function.Supplier<String> s4 = () -> super.toUpperCase();
   }
 
   void bar() {
     b1 = new C();
     b1.str = "hello";
 
-    java.util.function.Supplier<String> s = () -> (this.b1).toUpperCase(); // Compliant
+    java.util.function.Supplier<String> s = () -> (this.b1).toUpperCase();
 
     System.out.println(s.get()); // HELLO
     b1 = new C();
@@ -96,17 +96,17 @@ class C extends B {
 class AmbiguousMethods {
 
   public static void main(String[] args) {
-    Function<Ambiguous, String> f = a -> a.f();  // Compliant, A::f is ambiguous
+    Function<Ambiguous, String> f = a -> a.f();
 
-    Function<NotAmbiguous1, String> f2 = ambig -> ambig.f(); // Noncompliant
+    Function<NotAmbiguous1, String> f2 = ambig -> ambig.f();
     Function<NotAmbiguous2, String> f3 = a -> a.f(a);  // FN, could be replaced by NotAmbiguous2::f
 
-    Function<Ambiguous, String> f4 = a -> a.unknown();  // Compliant, A::f is ambiguous
-    Function<Unknown, String> f4 = a -> a.unknown();  // Compliant, A::f is ambiguous
-    Function<AmbiguousChild, String> f5 = a -> a.f();  // Compliant, A::f is ambiguous
+    Function<Ambiguous, String> f4 = a -> a.unknown();
+    Function<Unknown, String> f4 = a -> a.unknown();
+    Function<AmbiguousChild, String> f5 = a -> a.f();
 
-    Function<String, String> f6 = x -> unknown(x);  // Compliant, do not propose to replace with "!unknown!::!unknownMethod!"
-    Function<String, String> f6 = x -> unknown1.unknown2(x);  // Compliant
+    Function<String, String> f6 = x -> unknown(x);
+    Function<String, String> f6 = x -> unknown1.unknown2(x);
   }
 }
 
@@ -141,12 +141,12 @@ class CastCheck {
 
   void test(Object param) {
 
-    bar4((object) -> (TestXXXXXX) object); // Noncompliant {{Replace this lambda with method reference 'TestXXXXXX.class::cast'.}}
-    bar4(TestXXXXXX.class::cast); //Compliant
+    bar4((object) -> (TestXXXXXX) object);
+    bar4(TestXXXXXX.class::cast);
 
-    bar4((o) -> (TestXXXXXX<ABC>) o); // Compliant, there is no 'TestXXXXXX<ABC>.class::cast'
+    bar4((o) -> (TestXXXXXX<ABC>) o);
 
-    bar5((object) -> (TestA[]) object); // Noncompliant {{Replace this lambda with method reference 'TestA[].class::cast'.}}
+    bar5((object) -> (TestA[]) object);
   }
 
 }

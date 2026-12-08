@@ -19,28 +19,28 @@ public class StatusCodesOnResponseCheckSample {
     ResponseEntity<Object> responseEntity = ResponseEntity.ok().build();
 
     public ResponseEntity<User> getOkUser() {
-      return ResponseEntity.ok(new User()); // Compliant
+      return ResponseEntity.ok(new User());
     }
 
     public ResponseEntity<User> getBadReqUser() {
-      return ResponseEntity.badRequest().build(); // Compliant
+      return ResponseEntity.badRequest().build();
     }
 
     public ResponseEntity<User> foo() {
       User user = getUserObject();
       if (user == null) {
-        return ResponseEntity.notFound().build(); // Compliant - if there is no try/catch block, we can't determine precisely if it is compliant or not
+        return ResponseEntity.notFound().build();
       } else {
-        return ResponseEntity.ok(user); // Compliant
+        return ResponseEntity.ok(user);
       }
     }
 
     public ResponseEntity<User> bar(boolean b) {
       if (b) {
         try {
-          return ResponseEntity.notFound().build(); // Noncompliant
+          return ResponseEntity.notFound().build();
         } catch (Exception e) {
-          return ResponseEntity.status(INTERNAL_SERVER_ERROR).build(); // Compliant
+          return ResponseEntity.status(INTERNAL_SERVER_ERROR).build();
         }
       }
       return ResponseEntity.ok(new User());
@@ -49,9 +49,9 @@ public class StatusCodesOnResponseCheckSample {
     public ResponseEntity<User> bar2(boolean b) {
       if (b) {
         try {
-          return ResponseEntity.ok().build(); // Compliant
+          return ResponseEntity.ok().build();
         } catch (Exception e) {
-          return ResponseEntity.status(INTERNAL_SERVER_ERROR).build(); // Compliant
+          return ResponseEntity.status(INTERNAL_SERVER_ERROR).build();
         }
       }
       return ResponseEntity.ok(new User());
@@ -61,74 +61,74 @@ public class StatusCodesOnResponseCheckSample {
       try {
         User user = getUserObject();
         if (user == null) {
-          return ResponseEntity.notFound().build(); // Compliant
+          return ResponseEntity.notFound().build();
         } else {
-          return ResponseEntity.ok(user); // Compliant
+          return ResponseEntity.ok(user);
         }
       } catch (NotFoundException e) {
-        return ResponseEntity.status(HttpStatus.OK).build(); // Noncompliant
+        return ResponseEntity.status(HttpStatus.OK).build();
       } catch (Exception e) {
-        return ResponseEntity.status(INTERNAL_SERVER_ERROR).build(); // Compliant
+        return ResponseEntity.status(INTERNAL_SERVER_ERROR).build();
       }
     }
 
     public ResponseEntity<User> getUserNoncompliant() {
 
       try {
-        return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new User()); // Noncompliant {{Set a HttpStatus code reflective of the operation.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new User());
+
       } catch (NotFoundException e) {
-        return ResponseEntity.status(OK).build(); // Noncompliant {{Set a HttpStatus code reflective of the operation.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^
+        return ResponseEntity.status(OK).build();
+
       } catch (Exception e) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); // Compliant
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
       }
     }
 
     public ResponseEntity<User> getUserNoncompliant2() {
       try {
-        return ResponseEntity.badRequest().build(); // Noncompliant {{Set a HttpStatus code reflective of the operation.}}
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        return ResponseEntity.badRequest().build();
+
       } catch (NotFoundException e) {
-        return ResponseEntity.ok().build(); // Noncompliant
+        return ResponseEntity.ok().build();
       } catch (Exception e) {
-        return ResponseEntity.status(getHttpStatus()).build(); // Compliant
+        return ResponseEntity.status(getHttpStatus()).build();
       }
     }
 
     public ResponseEntity<User> getUserNoncompliant3() {
       try {
-        return ResponseEntity.notFound().build(); // Noncompliant
+        return ResponseEntity.notFound().build();
       } catch (NotFoundException e) {
-        return ResponseEntity.ok().build(); // Noncompliant
+        return ResponseEntity.ok().build();
       } catch (Exception e) {
-        return ResponseEntity.notFound().build(); // Compliant
+        return ResponseEntity.notFound().build();
       }
     }
 
     public ResponseEntity<User> getUser() {
-      return ResponseEntity.status(OK).build(); // Compliant
+      return ResponseEntity.status(OK).build();
     }
 
     public ResponseEntity<User> getUser2() {
-      return ResponseEntity.status(INTERNAL_SERVER_ERROR).build(); // Compliant
+      return ResponseEntity.status(INTERNAL_SERVER_ERROR).build();
     }
 
     public ResponseEntity<User> getUserCompliant() {
       try {
-        return ResponseEntity.ok(new User()); // Compliant
+        return ResponseEntity.ok(new User());
       } catch (NotFoundException e) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); // Compliant
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
       } catch (Exception e) {
-        return ResponseEntity.status(INTERNAL_SERVER_ERROR).build(); // Compliant
+        return ResponseEntity.status(INTERNAL_SERVER_ERROR).build();
       }
     }
 
     public ResponseEntity<User> getUserCompliant2() {
       try {
-        return ResponseEntity.status(OK).build(); // Compliant
+        return ResponseEntity.status(OK).build();
       } catch (NotFoundException e) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); // Compliant
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
       }
     }
   }

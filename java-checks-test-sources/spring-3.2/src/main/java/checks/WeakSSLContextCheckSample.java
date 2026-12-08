@@ -15,22 +15,22 @@ public class WeakSSLContextCheckSample {
 
   @Autowired
   public WeakSSLContextCheckSample(SslProperties props, DefaultSslBundleRegistry registry, Set<String> propsSet) {
-    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of("TLSv1.1", // Noncompliant {{Change this code to use a stronger protocol.}}
-//                                                  ^^^^^^^^^^^^^^^^^^^
-//                                                                             ^^^^^^^^^@-1<
+    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of("TLSv1.1",
+
+
       "test",
       "TLSv1.0"));
-//    ^^^^^^^^^<
-    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of("TLSv1.0")); // Noncompliant
 
-    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of(TLSV_1_0)); // Noncompliant {{Change this code to use a stronger protocol.}}
-//                                                  ^^^^^^^^^^^^^^^^^^^
-//                                                                             ^^^^^^^^@-1<
+    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of("TLSv1.0"));
+
+    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of(TLSV_1_0));
+
+
     props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of(null)); // coverage
 
-    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of("TLSv1")); // Compliant
-    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(getSet()); // Compliant - FN
-    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(propsSet); // Compliant
+    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(Set.of("TLSv1"));
+    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(getSet());
+    props.getBundle().getJks().get("").getOptions().setEnabledProtocols(propsSet);
     props.getBundle().getJks().get("").getOptions().getCiphers(); // coverage
 
     registry.updateBundle("", PropertiesSslBundle.get(props.getBundle().getJks().get("")));

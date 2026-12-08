@@ -23,25 +23,25 @@ class InputStreamReadCheckSample extends InputStream {
       return -1;
     }
     if (buffer.isEmpty()) {
-      return currentByte; // Noncompliant {{Convert this signed byte into an unsigned byte.}}
+      return currentByte;
     }
-    return buffer.getBytes()[pos++]; // Noncompliant {{Convert this signed byte into an unsigned byte.}}
+    return buffer.getBytes()[pos++];
   }
 
   public int read(boolean b) throws IOException {
-    return currentByte; // Compliant - not the read() method
+    return currentByte;
   }
 }
 
 class InputStreamReadCheckSampleB extends InputStreamReadCheckSample {
   @Override
   public int read() throws IOException {
-    return currentByte & 0xFF; // Compliant - return an int
+    return currentByte & 0xFF;
   }
 
   @Override
   public int read(boolean b) throws IOException {
-    return currentByte; // Compliant - not the read() method
+    return currentByte;
   }
 }
 

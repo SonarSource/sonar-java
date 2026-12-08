@@ -5,26 +5,26 @@ public class SwitchRedundantKeywordCheckSample {
   int switchExpression(String mode) {
     int nonCompliant = switch (mode) {
       case "a" -> {
-//                ^>
-        yield 1; // Noncompliant {{Remove this redundant block and "yield".}}
-//      ^^^^^
+
+        yield 1;
+
       }
-//    ^<
+
       default -> {
-        yield 2; // Noncompliant {{Remove this redundant block and "yield".}}
+        yield 2;
       }
     };
 
     int compliant1 = switch (mode) {
-      case "a" -> 1; // Compliant
+      case "a" -> 1;
       case "b" -> {
         doSomethingElse();
-        yield 1; // Compliant
+        yield 1;
       }
-      default -> 2;  // Compliant
+      default -> 2;
     };
 
-    // Compliant examples, this rule does not target "colon label"
+
     int compliant2 = switch (mode) {
       case "a": { yield 1; }
       default: {
@@ -47,17 +47,17 @@ public class SwitchRedundantKeywordCheckSample {
     int result = 0;
 
     switch (mode) {
-      case "a" -> { // Noncompliant
+      case "a" -> {
         result = 1;
       }
-      case "d" -> { // Noncompliant
+      case "d" -> {
         throw new IllegalArgumentException();
       }
-      case "a1" -> { // compliant, two statements in block
+      case "a1" -> {
         mode = "";
         result = 1;
       }
-      case "b" -> { // compliant
+      case "b" -> {
         if (mode.equals("b")) {
           doSomethingElse();
         }
@@ -70,21 +70,21 @@ public class SwitchRedundantKeywordCheckSample {
 
     switch (mode) {
       case "a" -> {
-//                ^>
+
         result = 1;
-        break; // Noncompliant {{Remove this redundant block and "break".}}
-//      ^^^^^^
+        break;
+
       }
-//    ^<
+
       case "b" -> {
         result = 2;
-        break; // Noncompliant {{Remove this redundant block and "break".}}
+        break;
       }
       default -> {
         doSomethingElse();
         result = 3;
-        break; // Noncompliant {{Remove this redundant "break".}}
-//      ^^^^^^
+        break;
+
       }
     }
 
@@ -93,28 +93,28 @@ public class SwitchRedundantKeywordCheckSample {
       switch (i) {
         case 9 -> {
           System.out.println("Hello");
-          break my_for; // Compliant when break with label
+          break my_for;
         }
         default -> System.out.println("Splash!");
       }
     }
 
     switch (mode) {
-      case "a" -> result = 1; // Compliant
-      case "b" -> { // Noncompliant {{Remove this redundant block.}}
-//                ^
+      case "a" -> result = 1;
+      case "b" -> {
+
         result = 2;
       }
-//    ^<
-      case "c" -> { // Compliant, probably not the best code, but no choice to add an empty block if you want a case that does nothing.
+
+      case "c" -> {
       }
-      default -> { // Compliant
+      default -> {
         doSomethingElse();
         result = 2;
       }
     }
 
-    // Compliant examples, this rule does not target "colon label"
+
     switch (mode) {
       case "a": { result = 1; break; }
       case "b": {
@@ -129,7 +129,7 @@ public class SwitchRedundantKeywordCheckSample {
     }
 
     switch (mode) {
-      case "a": result = 1; break; // Compliant
+      case "a": result = 1; break;
       case "b":
         result = 2;
         break;

@@ -31,51 +31,51 @@ public class JUnit3Test extends junit.framework.TestCase {
     assertTrue(true);
   }
 }
-class B extends junit.framework.TestCase { // Noncompliant {{Add some tests to this class.}}
-//    ^
+class B extends junit.framework.TestCase {
+
   void foo() {
   }
 }
 
 @RunWith(JUnit4.class)
-public class TestJUnit3With5 extends junit.framework.TestCase { // Compliant
+public class TestJUnit3With5 extends junit.framework.TestCase {
   @org.junit.Test
   public void notJUnit3() { }
 }
 
 @RunWith(JUnit4.class)
-public class TestJUnit3With4_JUnit3_Style extends junit.framework.TestCase { // Compliant
+public class TestJUnit3With4_JUnit3_Style extends junit.framework.TestCase {
   public void testNothing() {
     assertTrue(true);
   }
 }
 
-class TestJUnit4WithJUnit3 { // Compliant, even if surefire-plugin includes this class as a test, it's too noisy
+class TestJUnit4WithJUnit3 {
                              // if this rule do the same.
   public void test() {
   }
 }
 
-class JUnit4WithJUnit3Test { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^
+class JUnit4WithJUnit3Test {
+
   public void test() { // Simply naming test is not enough for JUnit 4
   }
 }
 
-class JUnit4WithJUnit3Tests { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^
+class JUnit4WithJUnit3Tests {
+
   public void test() {
   }
 }
 
-class JUnit4WithJUnit3TestCase { // Noncompliant
-//    ^^^^^^^^^^^^^^^^^^^^^^^^
+class JUnit4WithJUnit3TestCase {
+
   public void test() {
   }
 }
 
-class ATest { // Noncompliant {{Add some tests to this class.}}
-//    ^^^^^
+class ATest {
+
   @Deprecated
   void foo() {
     new AnonymousClass() {
@@ -115,15 +115,15 @@ public class FooTest {
 }
 
 @org.testng.annotations.Test
-public class TestNGClassTest { // Noncompliant
-//           ^^^^^^^^^^^^^^^
+public class TestNGClassTest {
+
   public int field;
   private void test1() { }
   public static void foo() {}
 }
 
 @org.testng.annotations.Test
-class TestNGClassTestWithMethodAnnotated { // compliant, with testng when the class is annotated with @Test all public methods are considered as tests
+class TestNGClassTestWithMethodAnnotated {
                                           // non public methods can also be added to tests with the @Test annotation
   @org.testng.annotations.Test
   void myMethod(){
@@ -140,7 +140,7 @@ class TestNGClassWithUnkownAnnotation {
 }
 
 @org.testng.annotations.Test
-class TestNGClassWithWrongAnnotation { // Noncompliant
+class TestNGClassWithWrongAnnotation {
   @Override
   void myMethod(){
 
@@ -178,19 +178,19 @@ public class MyCucumber2Test { // no issue
 }
 
 @RunWith(MyRunner.class)
-public class MyCucumber3Test { // Noncompliant
-//           ^^^^^^^^^^^^^^^
+public class MyCucumber3Test {
+
 }
 @RunWith(getRunner())
-public class MyCucumber4Test { // Noncompliant
-//           ^^^^^^^^^^^^^^^
+public class MyCucumber4Test {
+
   public Class<? extends Runner> getRunner() {
     return null;
   }
 }
 @RunWith(value1= MyRunner.class, value2= YourRunner.class)
-public class MyCucumber5Test { // Noncompliant
-//           ^^^^^^^^^^^^^^^
+public class MyCucumber5Test {
+
 }
 
 public class CTest {
@@ -199,8 +199,8 @@ public class CTest {
     assertThat(new A().foo(null)).isEqualTo(0);
   }
 }
-public class DTest { // Noncompliant {{Add some tests to this class.}}
-//           ^^^^^
+public class DTest {
+
   public void testFoo() {
     assertThat(new A().foo(null)).isEqualTo(0);
   }
@@ -252,7 +252,7 @@ public class Junit5MetaAnnotationTest {
 
 }
 
-public class JUnit5InheritedDefaultMethodsTest implements TestA { // Compliant
+public class JUnit5InheritedDefaultMethodsTest implements TestA {
 
 }
 
@@ -262,13 +262,13 @@ interface TestA {
   default void method1() {}
 }
 
-public class CrazyHierarchyTest extends AbstractCrazyHierarchyTest { } // Compliant, contains test from TestA interface
+public class CrazyHierarchyTest extends AbstractCrazyHierarchyTest { }
 
 abstract class AbstractCrazyHierarchyTest implements TestB { }
 
 interface TestB extends TestA { }
 
-class MyUnitTest { // Compliant
+class MyUnitTest {
   @ParameterizedTest
   void foo() {
     assertThat(plop);
@@ -283,7 +283,7 @@ class CustomAnnotationTest {
 @org.junit.platform.commons.annotation.Testable
 @interface CustomAnnotation {}
 
-class NestedTest { // Compliant
+class NestedTest {
   @Nested
   class NestedClass {
     @Test
@@ -293,8 +293,8 @@ class NestedTest { // Compliant
   }
 }
 
-class NoTestsInNestedTest { // Noncompliant {{Add some tests to this class.}}
-//    ^^^^^^^^^^^^^^^^^^^
+class NoTestsInNestedTest {
+
   @Nested
   class NestedClass {
     public void foo() {
@@ -303,8 +303,8 @@ class NoTestsInNestedTest { // Noncompliant {{Add some tests to this class.}}
   }
 }
 
-class SomeTest implements SomeInterface { } // Noncompliant {{Add some tests to this class.}}
-//    ^^^^^^^^
+class SomeTest implements SomeInterface { }
+
 
 interface SomeInterface {
   class Foo implements SomeInterface { }
@@ -312,12 +312,12 @@ interface SomeInterface {
 
 
 @RunWith(ZohhakRunner.class)
-public class MyZohhakTest { // Noncompliant
-//           ^^^^^^^^^^^^
+public class MyZohhakTest {
+
 }
 
 @RunWith(ZohhakRunner.class)
-public class MyZohhak2Test { // Compliant, Zohhak uses @TestWith
+public class MyZohhak2Test {
   @TestWith({
     "1, 2",
     "3, 4"
@@ -327,20 +327,20 @@ public class MyZohhak2Test { // Compliant, Zohhak uses @TestWith
 }
 
 @RunWith(ZohhakRunner.class)
-public class MyZohhak3Test { // Compliant, Zohhak uses @TestWith
+public class MyZohhak3Test {
   @TestWith(value=" 7 = 7 > 5 => true", separator="=>")
   public void testFoo3(String string, boolean bool) {
   }
 }
 
 @RunWith(ZohhakRunner.class)
-public class MyZohhak4Test { // Compliant
+public class MyZohhak4Test {
   @Test
   public void testFoo4() {
   }
 }
 
-class SubclassTest extends UndefinedParent { // Compliant, we cannot know what is in ParentTestClass so we don't raise issues
+class SubclassTest extends UndefinedParent {
 }
 
 class Subclass2Test extends myPackage.UndefinedParent {
@@ -351,4 +351,4 @@ class Subclass3Test implements UndefinedInterface {
 }
 
 abstract class ResolvedParent {}
-class Subclass4Test extends ResolvedParent {} // Noncompliant
+class Subclass4Test extends ResolvedParent {}

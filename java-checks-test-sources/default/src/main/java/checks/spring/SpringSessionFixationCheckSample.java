@@ -16,24 +16,24 @@ public class SpringSessionFixationCheckSample {
 
       http.sessionManagement()
         .sessionFixation()
-          .none(); // Noncompliant {{Create a new session during user authentication to prevent session fixation attacks.}}
-//         ^^^^
+          .none();
+
 
       http.sessionManagement()
         .sessionFixation()
-          .newSession(); // Compliant
+          .newSession();
 
     }
 
     public SecurityFilterChain filterChainSessionFixation(HttpSecurity http) throws Exception {
 
-      // Noncompliant@+1 {{Create a new session during user authentication to prevent session fixation attacks.}}
-      http.sessionManagement(sessionConfigurer -> sessionConfigurer.sessionFixation(fixationConfigurer -> fixationConfigurer.none()));
-//                                                                                                                           ^^^^
 
-      // Noncompliant@+1 {{Create a new session during user authentication to prevent session fixation attacks.}}
+      http.sessionManagement(sessionConfigurer -> sessionConfigurer.sessionFixation(fixationConfigurer -> fixationConfigurer.none()));
+
+
+
       http.sessionManagement(sessionConfigurer -> sessionConfigurer.sessionFixation(SessionManagementConfigurer.SessionFixationConfigurer::none));
-//                                                                                                                                         ^^^^
+
       return http.build();
     }
 

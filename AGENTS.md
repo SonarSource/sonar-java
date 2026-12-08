@@ -273,21 +273,25 @@ class AbsOnNegativeCheckTest {
 ```
 
 ## Test samples
-Test resource files use inline comment markers to declare expected issues:
+Migrated `Sample.java` files have adjacent SARIF expectation files. `CheckVerifier.verifyIssues()` compares the analyzer results with the expectation for the calling test. The SARIF snapshot records issue messages, locations, flows, and quick fixes. Keep the sample free of issue annotation comments.
 
-```java
-int x = foo(); // Noncompliant
-int y = bar(); // Noncompliant {{Expected message text}}
-int z = baz(); // compliant
+Generate or refresh the snapshots by running the tests with:
+
+```shell
+mvn -pl java-checks -am test -Dsonar.java.checks.generateSarif=true
 ```
 
-- `// Noncompliant` — The analyzer must report an issue on this line
-- `// Noncompliant {{message}}` — Issue must have this exact message
-- `// compliant` — Optional annotation for clarity; no issue expected
+Review a sample and its adjacent SARIF expectations with:
 
-Secondary locations use `[[...]]` inline markers when needed.
+```shell
+python3 scripts/preview_sample.py path/to/RuleCheckSample.java
+```
 
-The precise locations of the issues are underlined using `^` characters. To produce that underline use a script like:
+The default output is an interactive HTML preview under `target/sample-previews/`. Pass `--markdown` for a GitHub comment preview.
+
+Samples without a SARIF expectation still use the legacy inline verifier and markers such as `// Noncompliant` and `[[...]]`.
+
+The precise locations in Markdown previews are underlined using `^` characters. To produce that underline use a script like:
 ```shell
 str="<line including <substring>>"; sub="<substring>"; pre="${str%%"$sub"*}" suf="${str#*"$sub"}"; echo "${pre//?/ }${sub//?/^}"
 ```

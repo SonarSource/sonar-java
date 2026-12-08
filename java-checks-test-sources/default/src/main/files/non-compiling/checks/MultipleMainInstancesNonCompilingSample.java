@@ -1,13 +1,13 @@
 class MultipleMainInstancesSample {
   public class UnknownSuper extends UndefinedParent {
-    void main() { // Compliant - cannot verify if UndefinedParent has a main method
+    void main() {
     }
   }
 
   // Decoy non-compliant example in the non-compiling test, so we can verifyIssues
   public static class NonCompliant {
-    public static void main(String[] args) { // Noncompliant {{At most one main method should be defined in a class.}}
-//                     ^^^^
+    public static void main(String[] args) {
+
       System.out.println("Static main detected; shadowing instance main.");
     }
 

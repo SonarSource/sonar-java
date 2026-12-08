@@ -23,19 +23,19 @@ class PersistentEntityUsedAsRequestParameterCheckExcludedSample {
   @Controller
   class SomeController {
     @GetMapping("/a")
-    public void annotated(@PartnerCampaign Campaign campaign) { // Compliant, annotation declared
+    public void annotated(@PartnerCampaign Campaign campaign) {
     }
 
     @GetMapping("/b")
-    public void excludedType(UserDetail userDetail) { // Compliant, type declared
+    public void excludedType(UserDetail userDetail) {
     }
 
     @GetMapping("/d")
-    public void notExcludedType(Other other) { // Noncompliant
+    public void notExcludedType(Other other) {
     }
 
     @GetMapping("/c")
-    public void notDeclared(Campaign campaign) { // Noncompliant
+    public void notDeclared(Campaign campaign) {
     }
   }
 }

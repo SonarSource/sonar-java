@@ -6,42 +6,42 @@ import java.util.List;
 
 public class ShortArrayInitializerCheckSample {
 
-  private static final String[] SAFE_METHODS = new String[] {"GET", "HEAD", "OPTIONS"}; // Noncompliant {{Remove the "new String[]" prefix; the declaration already specifies the array type.}} [[quickfixes=qf1]]
-  //                                           ^^^^^^^^^^^^
+  private static final String[] SAFE_METHODS = new String[] {"GET", "HEAD", "OPTIONS"};
+
   // fix@qf1 {{Remove the redundant array creation}}
-  // edit@qf1 [[sc=48;ec=61]] {{}}
 
-  private static final int[] EMPTY = new int[] {}; // Noncompliant
-  //                                 ^^^^^^^^^
 
-  private final char[] separators = new char[] {',', ';'}; // Noncompliant
-  //                                ^^^^^^^^^^
+  private static final int[] EMPTY = new int[] {};
 
-  private static final int[][] GRID = new int[][] {{1, 2}, {3, 4}}; // Noncompliant {{Remove the "new int[][]" prefix; the declaration already specifies the array type.}} [[quickfixes=qf2]]
-  //                                  ^^^^^^^^^^^
+
+  private final char[] separators = new char[] {',', ';'};
+
+
+  private static final int[][] GRID = new int[][] {{1, 2}, {3, 4}};
+
   // fix@qf2 {{Remove the redundant array creation}}
-  // edit@qf2 [[sc=39;ec=51]] {{}}
 
-  private static final List[] RAW_LISTS = new List[] {}; // Noncompliant
-  //                                      ^^^^^^^^^^
+
+  private static final List[] RAW_LISTS = new List[] {};
+
 
   private static final String[] NO_INITIALIZER = new String[3];
 
   private static final String[] SHORTHAND = {"GET", "HEAD"};
 
   int[] retryDelaysMillis() {
-    int[] delays = new int[] {100, 500, 2_000}; // Noncompliant [[quickfixes=qf3]]
-    //             ^^^^^^^^^
+    int[] delays = new int[] {100, 500, 2_000};
+
     // fix@qf3 {{Remove the redundant array creation}}
-    // edit@qf3 [[sc=20;ec=30]] {{}}
+
     return delays;
   }
 
   void multipleDeclarators() {
-    int[] first = new int[] {1}, // Noncompliant
-    //            ^^^^^^^^^
-      second = new int[] {2}; // Noncompliant
-      //       ^^^^^^^^^
+    int[] first = new int[] {1},
+
+      second = new int[] {2};
+
   }
 
   void alreadyShorthand() {

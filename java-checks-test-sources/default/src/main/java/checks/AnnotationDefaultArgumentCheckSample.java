@@ -16,28 +16,28 @@ class AnnotationDefaultArgumentCheckSample {
   private static final String FIELD_VALUE = "field1Default";
   private static final int FIELD_VALUE_INT = 0;
 
-  @CustomAnnotation(field1="field1Default", field2="", field3="") // Noncompliant
-  @MyAnnotationDefaultCheck(myName="myName", myInteger=2) // Noncompliant {{Remove this default value assigned to parameter "myName".}}
-//                          ^^^^^^^^^^^^^^^
-  @MyAnnotationDefaultCheck2("defaultValue") // Noncompliant
-  @MyAnnotationDefaultCheck3(myHexaInteger = 0x000) // Noncompliant {{Remove this default value assigned to parameter "myHexaInteger".}}
+  @CustomAnnotation(field1="field1Default", field2="", field3="")
+  @MyAnnotationDefaultCheck(myName="myName", myInteger=2)
+
+  @MyAnnotationDefaultCheck2("defaultValue")
+  @MyAnnotationDefaultCheck3(myHexaInteger = 0x000)
   void m1() { }
 
-  @MyAnnotationDefaultCheck(myName="foo", myInteger=0) // Noncompliant {{Remove this default value assigned to parameter "myInteger".}}
-//                                        ^^^^^^^^^^^
+  @MyAnnotationDefaultCheck(myName="foo", myInteger=0)
+
   @MyAnnotationDefaultCheck2("someValue")
-  @CustomAnnotation(field1="", field2="field2Default", field3="") // Noncompliant
+  @CustomAnnotation(field1="", field2="field2Default", field3="")
   void m2() { }
 
   @MyAnnotationDefaultCheck(myName="foo", myInteger=2)
-  @CustomAnnotation(field1="", field2="field2"+"Default", field3="") // Noncompliant
+  @CustomAnnotation(field1="", field2="field2"+"Default", field3="")
   void m3() { }
 
-  @CustomAnnotation(field1=FIELD_VALUE, field2="", field3="") // Noncompliant
-  @MyAnnotationDefaultCheck(myName="foo", myInteger=FIELD_VALUE_INT) // Noncompliant {{Remove this default value assigned to parameter "myInteger".}}
+  @CustomAnnotation(field1=FIELD_VALUE, field2="", field3="")
+  @MyAnnotationDefaultCheck(myName="foo", myInteger=FIELD_VALUE_INT)
   void m4() { }
 
-  @CustomAnnotation(field1="", field2="field2", field3="") // compliant
+  @CustomAnnotation(field1="", field2="field2", field3="")
   void m5() { }
 
 }

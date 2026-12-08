@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 9,
+                  "endLine": 11,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 9,
+                  "endLine": 19,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 9,
+                  "endLine": 21,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 9,
+                  "endLine": 24,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9,
+                  "endLine": 29,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 9,
+                  "endLine": 31,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 11,
+                  "endLine": 35,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 20,
+                  "endLine": 41,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 26,
+                  "endLine": 42,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 24,
+                  "endLine": 44,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 11,
+                  "endLine": 50,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 9,
+                  "endLine": 55,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 11,
+                  "endLine": 60,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S117",
+          "level": "warning",
+          "message": {
+            "text": "Rename this local variable to match the regular expression \u0027^[a-z][a-zA-Z0-9]*$\u0027."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BadLocalVariableNameCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 27,
+                  "endLine": 69,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

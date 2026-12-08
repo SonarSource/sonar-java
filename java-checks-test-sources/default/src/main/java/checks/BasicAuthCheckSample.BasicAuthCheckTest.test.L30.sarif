@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2647",
+          "level": "warning",
+          "message": {
+            "text": "Use a more secure method than basic authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BasicAuthCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 41,
+                  "endLine": 13,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2647",
+          "level": "warning",
+          "message": {
+            "text": "Use a more secure method than basic authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BasicAuthCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 41,
+                  "endLine": 15,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2647",
+          "level": "warning",
+          "message": {
+            "text": "Use a more secure method than basic authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BasicAuthCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 81,
+                  "endLine": 19,
+                  "endColumn": 89
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2647",
+          "level": "warning",
+          "message": {
+            "text": "Use a more secure method than basic authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BasicAuthCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 46,
+                  "endLine": 24,
+                  "endColumn": 54
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2647",
+          "level": "warning",
+          "message": {
+            "text": "Use a more secure method than basic authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BasicAuthCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 47,
+                  "endLine": 25,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2647",
+          "level": "warning",
+          "message": {
+            "text": "Use a more secure method than basic authentication."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BasicAuthCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 47,
+                  "endLine": 26,
+                  "endColumn": 55
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

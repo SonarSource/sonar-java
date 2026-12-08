@@ -18,8 +18,8 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class B extends A { // Noncompliant {{Override the "equals" method in this class.}}
-//      ^
+  class B extends A {
+
     String s2;
   }
 
@@ -29,7 +29,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     public abstract boolean equals(Object obj);
   }
 
-  class D extends C { // Compliant
+  class D extends C {
     int i;
 
     @Override
@@ -44,7 +44,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class F extends E { // Compliant
+  class F extends E {
     String s;
 
     public boolean equals(int i) {
@@ -58,7 +58,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class H extends G { // Compliant
+  class H extends G {
     String s;
 
     @Override
@@ -78,7 +78,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class N extends M { // Compliant - M.equals() is final
+  class N extends M {
     int i;
   }
 
@@ -89,7 +89,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class P extends O { // Compliant - O.equals() is final
+  class P extends O {
     String s;
   }
 
@@ -104,11 +104,11 @@ class EqualsNotOverriddenInSubclassCheckSample {
     abstract public boolean equals(Object obj);
   }
 
-  abstract class BAbstractEquals extends AbstractEquals { // Compliant, parent is not overriding the content of equals.
+  abstract class BAbstractEquals extends AbstractEquals {
     String field = "";
   }
 
-  class CAbstractEquals extends BAbstractEquals { // Compliant, you have to override equals anyway
+  class CAbstractEquals extends BAbstractEquals {
     private String field = "";
 
     @Override
@@ -124,11 +124,11 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  abstract class BAbstractClass extends AbstractClass { // Noncompliant
+  abstract class BAbstractClass extends AbstractClass {
     private String field = "";
   }
 
-  class CAbstractClass extends BAbstractClass { // Noncompliant
+  class CAbstractClass extends BAbstractClass {
     private String field2 = "";
   }
 
@@ -139,7 +139,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  abstract class CAbstractClass2 extends BAbstractClass2 { // Noncompliant
+  abstract class CAbstractClass2 extends BAbstractClass2 {
     private String field2 = "";
   }
 
@@ -157,11 +157,11 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class ReflectionEqualsChildLang3 extends ReflectionEqualsParentLang3 { // Compliant - parent uses reflectionEquals
+  class ReflectionEqualsChildLang3 extends ReflectionEqualsParentLang3 {
     String name2;
   }
 
-  class ChildOfExternalParent extends EqualsNotOverriddenExternalParent { // Noncompliant
+  class ChildOfExternalParent extends EqualsNotOverriddenExternalParent {
     String name2;
   }
 
@@ -177,7 +177,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class ReflectionEqualsChildLang extends ReflectionEqualsParentLang { // Compliant - parent uses reflectionEquals
+  class ReflectionEqualsChildLang extends ReflectionEqualsParentLang {
     String name2;
   }
 
@@ -195,7 +195,7 @@ class EqualsNotOverriddenInSubclassCheckSample {
     }
   }
 
-  class AppendEqualsChild extends AppendEqualsParent { // Noncompliant
+  class AppendEqualsChild extends AppendEqualsParent {
     String name2;
   }
 

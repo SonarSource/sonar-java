@@ -24,7 +24,7 @@ class PrivateFieldShouldBeFinalCheckSample {
 
   static class DelegatingPrologueWithoutWrite {
 
-    private String assignedOnlyInTarget; // Noncompliant
+    private String assignedOnlyInTarget;
 
     DelegatingPrologueWithoutWrite(String value) {
       this.assignedOnlyInTarget = value;

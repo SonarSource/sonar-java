@@ -36,9 +36,9 @@ class AnonymousClassShouldBeLambdaCheckSample {
   }
 
   void toto() {
-    new MyInterface() {}; // Compliant
+    new MyInterface() {};
 
-    new Handler(){ // Noncompliant {{Make this anonymous inner class a lambda}}
+    new Handler(){
       @Override
       public String handle() {
         return "handled";
@@ -64,7 +64,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
       }
     }.handle();
 
-    new Handler(){ // Noncompliant {{Make this anonymous inner class a lambda}}
+    new Handler(){
       @Override
       public String handle() {
         class C{
@@ -79,7 +79,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
       }
     };
 
-    new Handler(){ // Compliant
+    new Handler(){
       int myVar;
 
       @Override
@@ -88,7 +88,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
       }
     };
 
-    new Handler(){ // Noncompliant {{Make this anonymous inner class a lambda}}
+    new Handler(){
       @Override
       public String handle() {
         return "";
@@ -96,7 +96,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
     };
 
     new
-    Handler // Noncompliant {{Make this anonymous inner class a lambda}}
+    Handler
     (){
       @Override
       public String handle() {
@@ -104,7 +104,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
       }
     };
 
-    new Handler(){ // Compliant, annotation prevent to transform to a lambda
+    new Handler(){
       @Override
       @SuppressWarnings("something")
       public String handle() {
@@ -112,7 +112,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
       }
     }.handle();
 
-    new Handler(){ // Compliant, annotation prevent to transform to a lambda
+    new Handler(){
       @SuppressWarnings("something")
       @Override
       public String handle() {
@@ -129,7 +129,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
     public abstract void foo();
 
     static void bar() {
-      AbstractClass ac1 = new AbstractClass() { // Compliant: not a SAM
+      AbstractClass ac1 = new AbstractClass() {
         @Override
         public void foo() {
         }
@@ -157,7 +157,7 @@ class AnonymousClassShouldBeLambdaCheckSample {
           return null;
         }
       };
-      Object o12 = new MyHandler() { // Noncompliant
+      Object o12 = new MyHandler() {
         @Override
         public String handle() {
           return null;
@@ -174,7 +174,7 @@ class SamWithException {
     void apply(String s) throws MyCheckedException;
   }
   void foo(I i) {
-    foo(new I() { // Compliant : Cannot be nicely refactored as lamdba because of the checked exception
+    foo(new I() {
       @Override
       public void apply(String s) throws MyCheckedException {
         // doSomething
@@ -196,7 +196,7 @@ abstract class WithinLambda {
     a.doSomething(
       (Action<Void>) () -> {
         new Thread(
-          new Runnable() { // Noncompliant
+          new Runnable() {
             @Override
             public void run() {
               // do somehting
@@ -215,7 +215,7 @@ interface AB {
   }
 
   static void main() {
-    AB a = new AB() { // Compliant
+    AB a = new AB() {
       @Override
       public void foo() {
       }
@@ -230,7 +230,7 @@ interface BA {
   void bar();
 
   static void main() {
-    BA a = new BA() { // Noncompliant
+    BA a = new BA() {
       @Override
       public void bar() {
       }
@@ -249,14 +249,14 @@ class Alpha {
     void foo();
   }
 
-  Lvl2 level = new Lvl2() { // Noncompliant
+  Lvl2 level = new Lvl2() {
     @Override
     public void foo() {
     }
   };
   Lvl2 level2 = () -> {};
 
-  Function<Object, Date> a = new Function<Object, Date>() { // Noncompliant
+  Function<Object, Date> a = new Function<Object, Date>() {
     @Override
     public Date apply(Object o) {
       return new Date();
@@ -273,7 +273,7 @@ class ThisInstanceTest {
     String funcMethod();
   }
   void testDefault() {
-    WithDefault f = new WithDefault() {  // Compliant, invoke a default method
+    WithDefault f = new WithDefault() {
       @Override
       public String funcMethod() {
         return defaultMethod();
@@ -286,7 +286,7 @@ class ThisInstanceTest {
   }
 
   void testRecursion() {
-    Math f = new Math() {  // Compliant, recursion
+    Math f = new Math() {
       @Override
       public int powerOfTwo(int n) {
         return n == 0 ? 1 : 2 * powerOfTwo(n -1);
@@ -299,7 +299,7 @@ class ThisInstanceTest {
   }
 
   void testNotThisInstanceMethod() {
-    Math f = new Math() { // Noncompliant
+    Math f = new Math() {
       @Override
       public int powerOfTwo(int n) {
         return globalPowerOfTwo(n);
@@ -311,7 +311,7 @@ class ThisInstanceTest {
 abstract class GenericType<X> {
 
   void foo(GenericType<String> something) {
-    bar(something, new MyComparable() { // Compliant - compare is a generic method
+    bar(something, new MyComparable() {
       @Override
       public <T extends Comparable<T>> int compare(T obj1, T obj2) {
         return 0;

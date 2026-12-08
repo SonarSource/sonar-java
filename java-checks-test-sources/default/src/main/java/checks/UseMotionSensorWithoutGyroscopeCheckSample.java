@@ -6,12 +6,12 @@ import android.hardware.SensorManager;
 public class UseMotionSensorWithoutGyroscopeCheckSample {
 
   void nonCompliant(SensorManager sensorManager) {
-    sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR); // Noncompliant {{Replace `TYPE_ROTATION_VECTOR` (11) with `TYPE_GEOMAGNETIC_ROTATION_VECTOR` (20) to optimize battery life.}}
-    sensorManager.getDefaultSensor(11); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR, true); // Noncompliant
-    sensorManager.getDefaultSensor(11, false); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+    sensorManager.getDefaultSensor(11);
+
+    sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR, true);
+    sensorManager.getDefaultSensor(11, false);
+
   }
 
   void compliant(SensorManager sensorManager, int type) {

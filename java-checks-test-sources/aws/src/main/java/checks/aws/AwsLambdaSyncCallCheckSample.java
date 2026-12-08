@@ -31,7 +31,7 @@ public class AwsLambdaSyncCallCheckSample {
         .withCredentials(new ProfileCredentialsProvider())
         .withRegion(Regions.US_WEST_2).build();
 
-      // Compliant because not in code reachable from handleRequest
+
       awsLambda.invoke(invokeRequest);
     }
 
@@ -44,8 +44,8 @@ public class AwsLambdaSyncCallCheckSample {
         .withCredentials(new ProfileCredentialsProvider())
         .withRegion(Regions.US_WEST_2).build();
 
-      awsLambda.invoke(invokeRequest); // Noncompliant {{Avoid synchronous calls to other lambdas.}}
-//              ^^^^^^
+      awsLambda.invoke(invokeRequest);
+
 
       invokeSync();
       invokeAsync();
@@ -61,7 +61,7 @@ public class AwsLambdaSyncCallCheckSample {
     void fromField() {
       invokeRequest = new InvokeRequest();
       invokeRequest.setInvocationType("RequestResponse");
-      // Compliant as invokeRequest is not a local variable
+
       awsLambda.invoke(invokeRequest);
     }
 
@@ -75,14 +75,14 @@ public class AwsLambdaSyncCallCheckSample {
 
       InvokeRequest invokeRequest2 = new InvokeRequest().withInvocationType("Event");
 
-      awsLambda.invoke(invokeRequest); // Noncompliant
+      awsLambda.invoke(invokeRequest);
     }
 
     void invokeSync2() {
       var invokeRequest = new InvokeRequest();
       // Makes call sync
       invokeRequest.setInvocationType("RequestResponse");
-      awsLambda.invoke(invokeRequest); // Noncompliant
+      awsLambda.invoke(invokeRequest);
 
     }
 
@@ -98,7 +98,7 @@ public class AwsLambdaSyncCallCheckSample {
       var invokeRequest = new InvokeRequest();
       invokeRequest.setInvocationType("RequestResponse");
       foo(invokeRequest);
-      // Compliant as we don't know what the call to foo did to invokeRequest
+
       awsLambda.invoke(invokeRequest);
     }
 
@@ -121,13 +121,13 @@ public class AwsLambdaSyncCallCheckSample {
 
     void invokeUnknown4() {
       var invokeRequest4 = new InvokeRequest();
-      // Compliant because we don't know what getString could return
+
       invokeRequest4.setInvocationType(getString());
       awsLambda.invoke(invokeRequest4);
     }
 
     void invokeUnknown5() {
-      // Compliant because request comes from another file
+
       awsLambda.invoke(REQUEST_IN_DIFFERENT_FILE);
     }
 
@@ -150,7 +150,7 @@ public class AwsLambdaSyncCallCheckSample {
       invokeRequest.setInvocationType("Event");
       invokeRequest.withFunctionName(MY_FUNCTION);
 
-      // Compliant as call is async
+
       awsLambda.invoke(invokeRequest);
     }
 
@@ -171,12 +171,12 @@ public class AwsLambdaSyncCallCheckSample {
     }
 
     void invokeAsync4(InvokeRequest invokeRequest) {
-      // Compliant as we don't know what invokeRequest contains
+
       awsLambda.invoke(invokeRequest);
     }
 
     void invokeAsync5() {
-      // Compliant as we don't know what invokeRequest contains
+
       awsLambda.invoke(invokeRequest);
     }
 
@@ -190,13 +190,13 @@ public class AwsLambdaSyncCallCheckSample {
       InvokeRequest invokeRequest = new InvokeRequest();
       invokeRequest.withInvocationType("DryRun").withFunctionName(MY_FUNCTION);
 
-      // Compliant as call is DryRun
+
       awsLambda.invoke(invokeRequest);
     }
 
     // Not the correct 'handleRequest' signature
     public Void handleRequest(String o, Context context) {
-      awsLambda.invoke(invokeRequest); // compliant
+      awsLambda.invoke(invokeRequest);
       return null;
     }
 
@@ -212,7 +212,7 @@ public class AwsLambdaSyncCallCheckSample {
       InvokeRequest invokeRequest = new InvokeRequest()
         .withFunctionName(MY_FUNCTION)
         .withInvocationType("RequestResponse");
-      awsLambda.invoke(invokeRequest); // Noncompliant
+      awsLambda.invoke(invokeRequest);
     }
   }
 
@@ -230,7 +230,7 @@ public class AwsLambdaSyncCallCheckSample {
       InvokeRequest invokeRequest = new InvokeRequest()
         .withFunctionName(MY_FUNCTION);
 
-      awsLambda.invoke(invokeRequest); // Noncompliant
+      awsLambda.invoke(invokeRequest);
     }
   }
 }

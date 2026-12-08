@@ -12,11 +12,11 @@ public class SecureCookieCheckSample {
   @GetMapping(value = "/cookie")
   public String cookie() {
     Cookie cookie = new Cookie();
-    cookie.setSecure(false); // Noncompliant
+    cookie.setSecure(false);
     cookie.setName("X-Test-Cookie");
 
     ResponseCookieBuilder builder = ResponseCookie.from("test");
-    builder.secure(false); // Noncompliant
+    builder.secure(false);
     ResponseCookie responseCookie = builder.build();
 
     return "Enjoy your Cookie!";
@@ -27,11 +27,11 @@ public class SecureCookieCheckSample {
   }
 
   public void deleteCookieMissingMaxAge() {
-    ResponseCookie.from("token", "").secure(false).httpOnly(true).path("/").build(); // Noncompliant
+    ResponseCookie.from("token", "").secure(false).httpOnly(true).path("/").build();
   }
 
   public void deleteCookieWithRealValue(String token) {
-    ResponseCookie.from("token", token).maxAge(0).secure(false).httpOnly(true).path("/").build(); // Noncompliant
+    ResponseCookie.from("token", token).maxAge(0).secure(false).httpOnly(true).path("/").build();
   }
 
   public void deleteCookieMaxAgeAfterSecure() {
@@ -39,7 +39,7 @@ public class SecureCookieCheckSample {
   }
 
   public void deleteCookieWithNonLiteralMaxAge(long maxAge) {
-    ResponseCookie.from("token", "").maxAge(maxAge).secure(false).httpOnly(true).path("/").build(); // Noncompliant
+    ResponseCookie.from("token", "").maxAge(maxAge).secure(false).httpOnly(true).path("/").build();
   }
 
 }

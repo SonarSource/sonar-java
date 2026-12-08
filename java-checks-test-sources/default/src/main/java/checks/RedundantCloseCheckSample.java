@@ -12,13 +12,13 @@ abstract class RedundantCloseCheckSample {
       // java 9
       mc2; this.mc3) {
 
-      mc1.close(); // Noncompliant {{Remove this "close" call; closing the resource is handled automatically by the try-with-resources.}}
-//        ^^^^^^^
-      mc2.close(); // Noncompliant
-      mc3.close(); // Noncompliant
+      mc1.close();
 
-      mc4.close(); // Compliant - not part of auto-closed resources
-      getCloseable().close(); // Compliant
+      mc2.close();
+      mc3.close();
+
+      mc4.close();
+      getCloseable().close();
 
       getCloseable();
     }
@@ -36,7 +36,7 @@ abstract class RedundantCloseCheckSample {
       String contents = file.getName();
       writer.write(contents);
       writer.flush();
-      writer.close(); // Noncompliant
+      writer.close();
     }
   }
 
@@ -50,7 +50,7 @@ abstract class RedundantCloseCheckSample {
 
     void foo() {
       try(MyCloseable mc = new MyCloseable()) {
-        close(); // Compliant
+        close();
       } catch (Exception e) {
         // do something
       }

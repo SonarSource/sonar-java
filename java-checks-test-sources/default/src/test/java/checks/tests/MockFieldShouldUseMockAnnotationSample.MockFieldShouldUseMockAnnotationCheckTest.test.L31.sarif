@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 125,
+                  "startColumn": 38,
+                  "endLine": 125,
+                  "endColumn": 64
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 51,
+                  "endLine": 32,
+                  "endColumn": 77
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 61,
+                  "endLine": 34,
+                  "endColumn": 92
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 38,
+                  "endLine": 48,
+                  "endColumn": 64
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 38,
+                  "endLine": 53,
+                  "endColumn": 72
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 51,
+                  "endLine": 70,
+                  "endColumn": 77
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 61,
+                  "endLine": 71,
+                  "endColumn": 92
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 38,
+                  "endLine": 84,
+                  "endColumn": 64
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 38,
+                  "endLine": 89,
+                  "endColumn": 64
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9015",
+          "level": "warning",
+          "message": {
+            "text": "Use \"@Mock\" annotation instead of \"mock()\" for field declaration."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MockFieldShouldUseMockAnnotationSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 38,
+                  "endLine": 96,
+                  "endColumn": 64
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,80 +2,80 @@ package checks;
 
 class NestedIfStatementsCheckSample {
   private void f(int foo, boolean cond) {
-    if (false) { // Compliant - 1
+    if (false) {
     }
 
-    if (false) { // Compliant - 1
+    if (false) {
     }
 
-    if (false) { // Compliant - 1
+    if (false) {
     }
 
-    if (false) { // Compliant - 1
+    if (false) {
     }
 
-    if (false) { // Compliant - 1
-      if (true) { // Compliant - 2
+    if (false) {
+      if (true) {
       } else {
-        if (false) { // Compliant - 3
-          if (true) { // Noncompliant {{Refactor this code to not nest more than 3 if/for/while/switch/try statements.}}
-//        ^^
-            if (false) { // Compliant - 5
+        if (false) {
+          if (true) {
+
+            if (false) {
             }
-          } else if (true) { // Compliant - 4
+          } else if (true) {
           } else {
-            if (false) { // Compliant - 5
+            if (false) {
             }
           }
         }
       }
     }
 
-    if (false) { // Compliant - 1
-    } else if (false) { // Compliant - 1
-    } else if (false) { // Compliant - 1
-    } else if (false) { // Compliant - 1
-    } else if (false) { // Compliant - 1
+    if (false) {
+    } else if (false) {
+    } else if (false) {
+    } else if (false) {
+    } else if (false) {
     }
 
-    if (false) // Compliant - 1
-      if (false) // Compliant - 2
-        if (false) // Compliant - 3
-          if (true) // Noncompliant
+    if (false)
+      if (false)
+        if (false)
+          if (true)
             System.out.println();
 
-    if (false) // Compliant - 1
-      if (false) // Compliant - 2
-        if (false) // Compliant - 3
-          if (false) System.out.println(); // Noncompliant
+    if (false)
+      if (false)
+        if (false)
+          if (false) System.out.println();
           else System.out.println();
         else System.out.println();
       else System.out.println();
     else System.out.println();
 
-    for (int i = 0; i < 0; i++) { // Compliant - 1
-      for (Object o: getObjects()) { // Compliant - 2
-        while (cond) { // Compliant - 3
+    for (int i = 0; i < 0; i++) {
+      for (Object o: getObjects()) {
+        while (cond) {
 
-          for (int j = 0; i < 0; i++) { // Noncompliant
+          for (int j = 0; i < 0; i++) {
           }
 
-          for (Object p: getObjects()) { // Noncompliant
+          for (Object p: getObjects()) {
           }
 
-          while (cond) { // Noncompliant
+          while (cond) {
           }
 
-          do { // Noncompliant
+          do {
           } while (false);
 
-          if (false) { // Noncompliant
+          if (false) {
           }
 
-          switch (foo) { // Noncompliant
+          switch (foo) {
           }
 
-          try { // Noncompliant
+          try {
           } catch (Exception e) {
           }
         }

@@ -12,55 +12,55 @@ import static lombok.AccessLevel.PRIVATE;
 class UtilityClassWithPublicConstructorCheckSample {
 
   @CheckForNull
-  class Coverage { // Noncompliant
+  class Coverage {
     public static void foo() {
     }
   }
 
   @NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
-  class LombokClassNoArgsPrivate { // Compliant, a private constructor will be generated
+  class LombokClassNoArgsPrivate {
     public static void foo() {
     }
   }
 
   @NoArgsConstructor(access = AccessLevel.PUBLIC)
-  class LombokClassNoArgsPublic { // Noncompliant
+  class LombokClassNoArgsPublic {
     public static void foo() {
     }
   }
 
   @NoArgsConstructor(access = AccessLevel.NONE)
-  class LombokClassNoArgsNone { // Compliant
+  class LombokClassNoArgsNone {
     public static void foo() {
     }
   }
 
   @lombok.NoArgsConstructor(access = AccessLevel.PUBLIC)
-  class LombokClassFullyQualifiedNoArgsPublic { // Noncompliant
+  class LombokClassFullyQualifiedNoArgsPublic {
     public static void foo() {
     }
   }
 
   @NoArgsConstructor(force = true)
-  class LombokClassNoArgs { // Noncompliant
+  class LombokClassNoArgs {
     public static void foo() {
     }
   }
 
   @AllArgsConstructor(access = PRIVATE)
-  class LombokClassAllArgsPrivate { // Compliant, a private constructor will be generated
+  class LombokClassAllArgsPrivate {
     public static void foo() {
     }
   }
 
   @lombok.AllArgsConstructor(access = PRIVATE)
-  class LombokClassFullyQualifiedAllArgsPrivate { // Compliant, a private constructor will be generated
+  class LombokClassFullyQualifiedAllArgsPrivate {
     public static void foo() {
     }
   }
 
   @RequiredArgsConstructor(access = PRIVATE)
-  class LombokClassRequiresPrivate { // Compliant, a private constructor will be generated
+  class LombokClassRequiresPrivate {
     public static void foo() {
     }
   }
@@ -73,8 +73,8 @@ class UtilityClassWithPublicConstructorCheckSample {
     }
   }
 
-  class Foo3 { // Noncompliant {{Add a private constructor to hide the implicit public one.}}
-//      ^^^^
+  class Foo3 {
+
     public static void foo() {
     }
   }
@@ -88,7 +88,7 @@ class UtilityClassWithPublicConstructorCheckSample {
   }
 
   class Foo5 {
-    public Foo5() { // Noncompliant {{Hide this public constructor.}}
+    public Foo5() {
     }
 
     public static void foo() {
@@ -109,7 +109,7 @@ class UtilityClassWithPublicConstructorCheckSample {
 
   class Foo7 {
 
-    public <T> Foo7(T foo) { // Noncompliant
+    public <T> Foo7(T foo) {
     }
 
     public static <T> void foo(T foo) {
@@ -133,7 +133,7 @@ class UtilityClassWithPublicConstructorCheckSample {
 
   }
 
-  class Foo10 { // Noncompliant
+  class Foo10 {
 
     public static int foo;
 
@@ -150,7 +150,7 @@ class UtilityClassWithPublicConstructorCheckSample {
 
   }
 
-  class Foo12 { // Noncompliant
+  class Foo12 {
     static class plop {
       int a;
     }
@@ -164,8 +164,8 @@ class UtilityClassWithPublicConstructorCheckSample {
     ;
   }
 
-  class Foo14 { // Noncompliant {{Add a private constructor to hide the implicit public one.}}
-//      ^^^^^
+  class Foo14 {
+
     static {
     }
   }
@@ -177,7 +177,7 @@ class UtilityClassWithPublicConstructorCheckSample {
     };
   }
 
-  class Foo16 implements Serializable { // Compliant
+  class Foo16 implements Serializable {
     private static final long serialVersionUID = 1L;
   }
 
@@ -187,13 +187,13 @@ class UtilityClassWithPublicConstructorCheckSample {
     }
   }
 
-  class Main { // Compliant - contains main method
+  class Main {
     public static void main(String[] args) throws Exception {
       System.out.println("Hello world!");
     }
   }
 
-  class NotMain { // Noncompliant
+  class NotMain {
     static void main(String[] args) throws Exception {
       System.out.println("Hello world!");
     }
@@ -208,10 +208,10 @@ class UtilityClassWithPublicConstructorCheckSample {
       // use getInstance()
     }
 
-    private static class InitializationOnDemandHolderMySingleton { // compliant inner class is private, adding a private constructor won't change anything
+    private static class InitializationOnDemandHolderMySingleton {
       static final checks.MySingleton INSTANCE = new checks.MySingleton();
     }
-    static class InitializationOnDemandHolderMySingleton2 { // Noncompliant
+    static class InitializationOnDemandHolderMySingleton2 {
       static final checks.MySingleton INSTANCE = new checks.MySingleton();
     }
     private class InitializationOnDemandHolderMySingleton3 {
@@ -231,25 +231,25 @@ class UtilityClassWithPublicConstructorCheckSample {
 
     // This one is tricky - the annotation is not the real one, so it is noncompliant.
     @NoArgsConstructor(access = AccessLevel.PRIVATE)
-    class CustomPrivate { // Noncompliant
+    class CustomPrivate {
       public static void foo() {
       }
     }
 
     @NoArgsConstructor(access = AccessLevel.PUBLIC)
-    class CustomPublic { // Noncompliant
+    class CustomPublic {
       public static void foo() {
       }
     }
   }
 
   // fix@qf1 {{Add an empty private constructor as the first member of the class.}}
-  // edit@qf1 [[sl=+0;el=+0;sc=29;ec=29]] {{\n    private StringUtils() {\n      /* This utility class should not be instantiated */\n    }\n}}
+
   // fix@qf2 {{Add an empty private constructor as the last member of the class.}}
-  // edit@qf2 [[sl=+5;el=+5;sc=6;ec=6]] {{\n\n    private StringUtils() {\n      /* This utility class should not be instantiated */\n    }}}
+
   // fix@qf3 {{Add an empty private constructor before the first method in the class.}}
-  // edit@qf3 [[sl=+1;el=+1;sc=49;ec=49]] {{\n\n    private StringUtils() {\n      /* This utility class should not be instantiated */\n    }}}
-  public class StringUtils { // Noncompliant [[sc=16;ec=27;quickfixes=qf1,qf2,qf3]]
+
+  public class StringUtils {
     public static String HELLO = "Hello world!";
 
     public static String concatenate(String s1, String s2) {
@@ -258,12 +258,12 @@ class UtilityClassWithPublicConstructorCheckSample {
   }
 
   // fix@qf4 {{Add an empty private constructor as the first member of the class.}}
-  // edit@qf4 [[sl=+0;el=+0;sc=43;ec=43]] {{\n    private StringUtilsWithBadOffsets() {\n      /* This utility class should not be instantiated */\n    }\n}}
+
   // fix@qf5 {{Add an empty private constructor as the last member of the class.}}
-  // edit@qf5 [[sl=+5;el=+5;sc=6;ec=6]] {{\n\n    private StringUtilsWithBadOffsets() {\n      /* This utility class should not be instantiated */\n    }}}
+
   // fix@qf6 {{Add an empty private constructor before the first method in the class.}}
-  // edit@qf6 [[sl=+1;el=+1;sc=45;ec=45]] {{\n\n    private StringUtilsWithBadOffsets() {\n      /* This utility class should not be instantiated */\n    }}}
-  public class StringUtilsWithBadOffsets { // Noncompliant [[sc=16;ec=41;quickfixes=qf4,qf5,qf6]]
+
+  public class StringUtilsWithBadOffsets {
 public static String HELLO = "Hello world!";
 
  public static String concatenate(String s1, String s2) {

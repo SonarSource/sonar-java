@@ -37,56 +37,56 @@ class SynchronizedOnConcurrentObjectCheckSample {
   private Future<?> future;
 
   void noncompliant() {
-    synchronized (reentrantLock) { // Noncompliant {{Use the "ReentrantLock" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^
+    synchronized (reentrantLock) {
+
     }
 
-    synchronized (lock) { // Noncompliant {{Use the "Lock" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^
+    synchronized (lock) {
+
     }
 
-    synchronized (rwLock) { // Noncompliant {{Use the "ReentrantReadWriteLock" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^
+    synchronized (rwLock) {
+
     }
 
-    synchronized (semaphore) { // Noncompliant {{Use the "Semaphore" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^
+    synchronized (semaphore) {
+
     }
 
-    synchronized (latch) { // Noncompliant {{Use the "CountDownLatch" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^
+    synchronized (latch) {
+
     }
 
-    synchronized (barrier) { // Noncompliant {{Use the "CyclicBarrier" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^
+    synchronized (barrier) {
+
     }
 
-    synchronized (blockingQueue) { // Noncompliant {{Use the "BlockingQueue" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^
+    synchronized (blockingQueue) {
+
     }
 
-    synchronized (arrayBlockingQueue) { // Noncompliant {{Use the "ArrayBlockingQueue" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^^^^^^
+    synchronized (arrayBlockingQueue) {
+
     }
 
-    synchronized (linkedBlockingQueue) { // Noncompliant {{Use the "LinkedBlockingQueue" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^^^^^^^
+    synchronized (linkedBlockingQueue) {
+
     }
 
-    synchronized (atomicBoolean) { // Noncompliant {{Use the "AtomicBoolean" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^
+    synchronized (atomicBoolean) {
+
     }
 
-    synchronized (atomicInteger) { // Noncompliant {{Use the "AtomicInteger" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^
+    synchronized (atomicInteger) {
+
     }
 
-    synchronized (customLock) { // Noncompliant {{Use the "CustomLock" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^
+    synchronized (customLock) {
+
     }
 
-    synchronized (customLockImpl) { // Noncompliant {{Use the "CustomLockImpl" API for synchronization instead of a "synchronized" block.}}
-    //            ^^^^^^^^^^^^^^
+    synchronized (customLockImpl) {
+
     }
   }
 
@@ -115,7 +115,7 @@ class SynchronizedOnConcurrentObjectCheckSample {
 
   void example() {
     var lock2 = new ReentrantLock();
-    synchronized (lock2) { // Noncompliant
+    synchronized (lock2) {
     }
   }
 

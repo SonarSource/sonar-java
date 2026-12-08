@@ -22,49 +22,49 @@ public class JpaEagerFetchTypeCheckSample {
     FetchType foo() default FetchType.LAZY;
   }
 
-  @Basic(fetch = FetchType.EAGER) // Noncompliant {{Use lazy fetching instead.}}
-//                         ^^^^^
+  @Basic(fetch = FetchType.EAGER)
+
   private String foo;
 
-  @javax.persistence.Basic(fetch = javax.persistence.FetchType.EAGER) // Noncompliant
+  @javax.persistence.Basic(fetch = javax.persistence.FetchType.EAGER)
   private String foo2;
 
-  @Basic(optional = true, fetch = FetchType.EAGER) // Noncompliant
+  @Basic(optional = true, fetch = FetchType.EAGER)
   private String baz;
 
-  @Basic(fetch = EAGER) // Noncompliant
+  @Basic(fetch = EAGER)
   private String baz4;
 
-  @OneToMany(fetch = FetchType.EAGER) // Noncompliant
+  @OneToMany(fetch = FetchType.EAGER)
   private List<String> foos;
 
-  @javax.persistence.OneToMany(fetch = javax.persistence.FetchType.EAGER) // Noncompliant
+  @javax.persistence.OneToMany(fetch = javax.persistence.FetchType.EAGER)
   private List<String> foos2;
 
-  @Basic(fetch = FetchType.LAZY) // Compliant
+  @Basic(fetch = FetchType.LAZY)
   private String bar;
 
-  @javax.persistence.Basic(fetch = javax.persistence.FetchType.LAZY) // Compliant
+  @javax.persistence.Basic(fetch = javax.persistence.FetchType.LAZY)
   private String bar2;
 
-  @OneToMany(fetch = FetchType.LAZY) // Compliant
+  @OneToMany(fetch = FetchType.LAZY)
   private List<String> bars;
 
-  @javax.persistence.OneToMany(fetch = javax.persistence.FetchType.LAZY) // Compliant
+  @javax.persistence.OneToMany(fetch = javax.persistence.FetchType.LAZY)
   private List<String> bars2;
 
-  @Basic // Compliant
+  @Basic
   private String baz2;
 
-  @OneToOne // Compliant
+  @OneToOne
   private String baz3;
 
-  @CustomAnnotation(fetch = CustomFetchType.EAGER) // Compliant
+  @CustomAnnotation(fetch = CustomFetchType.EAGER)
   private String custom;
 
-  @CustomAnnotation(EAGER) // Compliant
+  @CustomAnnotation(EAGER)
   private String customNoAssignment;
 
-  @CustomAnnotation(foo = FetchType.EAGER) // Compliant
+  @CustomAnnotation(foo = FetchType.EAGER)
   private String customNoAssignment2;
 }

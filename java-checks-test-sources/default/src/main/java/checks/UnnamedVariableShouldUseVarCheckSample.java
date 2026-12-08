@@ -8,10 +8,10 @@ public class UnnamedVariableShouldUseVarCheckSample {
   }
 
   void enhancedForLoopBad(Iterable<String> ss) {
-    for (String _ : ss) { // Noncompliant {{Use `var` instead of a type with unnamed variable _}} [[quickfixes=qf1]]
-//       ^^^^^^
+    for (String _ : ss) {
+
 //       fix@qf1 {{Replace the type with "var"}}
-//       edit@qf1 [[sc=10;ec=16]] {{var}}
+
       action("pass");
     }
   }
@@ -41,23 +41,23 @@ public class UnnamedVariableShouldUseVarCheckSample {
   }
 
   void tryWithResourcesBad() {
-    try(MyResource _ = new MyResource("one")) { // Noncompliant {{Use `var` instead of a type with unnamed variable _}} [[quickfixes=qf2]]
-//      ^^^^^^^^^^
+    try(MyResource _ = new MyResource("one")) {
+
 //      fix@qf2 {{Replace the type with "var"}}
-//      edit@qf2 [[sc=9;ec=19]] {{var}}
+
       action("pass");
     } catch (Exception e) {}
   }
 
   void tryWithResourcesMultipleBad() {
-    try(MyResource _ = new MyResource("one"); // Noncompliant {{Use `var` instead of a type with unnamed variable _}} [[quickfixes=qf3]]
-//      ^^^^^^^^^^
+    try(MyResource _ = new MyResource("one");
+
 //      fix@qf3 {{Replace the type with "var"}}
-//      edit@qf3 [[sc=9;ec=19]] {{var}}
-        MyResource _ = new MyResource("two")) { // Noncompliant {{Use `var` instead of a type with unnamed variable _}} [[quickfixes=qf4]]
-//      ^^^^^^^^^^
+
+        MyResource _ = new MyResource("two")) {
+
 //      fix@qf4 {{Replace the type with "var"}}
-//      edit@qf4 [[sc=9;ec=19]] {{var}}
+
       action("pass");
     } catch (Exception e) {}
   }

@@ -5,13 +5,13 @@ import lombok.val;
 public class SillyEqualsCheckSample {
 
   public void method(Object object) {
-    // Compliant
+
     object.equals();
   }
 
   boolean foo(String x) {
     lombok.val y = "Hello World";
-    return x.equals(y); // Noncompliant
+    return x.equals(y);
   }
 
 }
@@ -19,20 +19,20 @@ public class SillyEqualsCheckSample {
 class ExtendsUnknown extends Unknown {
   @Override
   public boolean equals(Object o) {
-    if (super.equals(o)) { // Compliant, super is unknown
+    if (super.equals(o)) {
       return false;
     }
     return o.toString().equals("abc");
   }
 
   public void unknownArg(Unknown unknown, Object object, Unknown[] unknownArray) {
-    object.equals(unknown); // Compliant
-    unknown.equals(object); // Compliant
+    object.equals(unknown);
+    unknown.equals(object);
 
-    object.equals(unknownArray); // Compliant
-    unknownArray.equals(object); // Compliant
+    object.equals(unknownArray);
+    unknownArray.equals(object);
 
-    unknownArray.equals(unknown); // Compliant
-    unknown.equals(unknownArray); // Compliant
+    unknownArray.equals(unknown);
+    unknown.equals(unknownArray);
   }
 }

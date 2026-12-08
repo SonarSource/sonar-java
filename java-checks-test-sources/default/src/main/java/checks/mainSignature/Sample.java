@@ -2,19 +2,19 @@ package checks.mainSignature;
 
 public class Sample {
   public static class Traditional {
-    public static void main(String[] args) { // Compliant
+    public static void main(String[] args) {
       System.out.println("traditional");
     }
   }
 
   public static class NoArg {
-    public static void main() { // Compliant
+    public static void main() {
       System.out.println("no arg");
     }
   }
 
   public static class Instance {
-    void main(String[] args) { // Compliant
+    void main(String[] args) {
       System.out.println("instance");
     }
   }
@@ -24,40 +24,40 @@ public class Sample {
       System.out.println(new Wrong().main(42));
     }
 
-    int main(int x) { // Noncompliant
-//      ^^^^
+    int main(int x) {
+
       return x * x;
     }
 
-    String main(String x, String y) { // Noncompliant
-//         ^^^^
+    String main(String x, String y) {
+
       return "";
     }
   }
 
   public static class WrongReturn {
-    public static int main(String[] args) { // Noncompliant
-//                    ^^^^
+    public static int main(String[] args) {
+
       return 1;
     }
   }
 
   @interface MyAnnotation {
-    String main() default ""; // Noncompliant
-//         ^^^^
+    String main() default "";
+
   }
 
   enum MyEnum {
     A, B;
 
-    void main(int x) { // Noncompliant
-//       ^^^^
+    void main(int x) {
+
     }
   }
 
   record MyRecord(int value) {
-    void main(int x) { // Noncompliant
-//       ^^^^
+    void main(int x) {
+
     }
 
     static void main(String[] args) {

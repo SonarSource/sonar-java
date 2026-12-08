@@ -7,11 +7,11 @@ class FinalizeFieldsSetCheckSample {
 
     class MyInnerClass {
       public void finalize() {
-        myInteger = null; // Noncompliant
-        new D().myInteger = null; // Compliant
+        myInteger = null;
+        new D().myInteger = null;
         D d = new D();
-        d.myInteger = null; // Compliant
-        unknownVariable = null; // Compliant
+        d.myInteger = null;
+        unknownVariable = null;
       }
     }
 

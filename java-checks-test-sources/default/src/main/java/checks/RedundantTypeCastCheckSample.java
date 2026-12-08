@@ -17,31 +17,31 @@ class Outer {
   List list;
   List<String> foo() {
     Object obj = null;
-    Object o1 = (List<String>) foo(); // Noncompliant {{Remove this unnecessary cast to "List".}} [[quickfixes=qf1]]
-//              ^^^^^^^^^^^^^^
+    Object o1 = (List<String>) foo();
+
                                       // fix@qf1 {{Remove the cast to "List"}}
-                                      // edit@qf1 [[sc=17;ec=32]] {{}}
-    Object o2 = (List<? extends String>) foo(); // Noncompliant {{Remove this unnecessary cast to "List".}}
-    Object o3 = (List<? super String>) foo(); // Noncompliant {{Remove this unnecessary cast to "List".}}
-    String s1 = (String) obj; // Compliant
-    String s2 = (String) s1; // Noncompliant {{Remove this unnecessary cast to "String".}}
-    Nested a = (Nested) new ExtendedNested(); // Noncompliant {{Remove this unnecessary cast to "Nested".}}
-    Nested[][] as = (Nested[][]) new ExtendedNested[1][1]; // Noncompliant {{Remove this unnecessary cast to "Nested[][]".}}
+
+    Object o2 = (List<? extends String>) foo();
+    Object o3 = (List<? super String>) foo();
+    String s1 = (String) obj;
+    String s2 = (String) s1;
+    Nested a = (Nested) new ExtendedNested();
+    Nested[][] as = (Nested[][]) new ExtendedNested[1][1];
     ExtendedNested b = null;
     fun(b);
 
-    fun((ExtendedNested) b); // Noncompliant
-    fun(((ExtendedNested) b)); // Noncompliant
-    fun((((ExtendedNested) b))); // Noncompliant
-    fun((Nested) a, (ExtendedNested) a); // Noncompliant
-//      ^^^^^^^^
-    fun((Nested) b); // Compliant - exception to distinguish the method to call
+    fun((ExtendedNested) b);
+    fun(((ExtendedNested) b));
+    fun((((ExtendedNested) b)));
+    fun((Nested) a, (ExtendedNested) a);
+
+    fun((Nested) b);
     List<ExtendedNested> bees = new java.util.ArrayList<ExtendedNested>();
     List<Nested> aaas = (List) bees;
-    C c = new C((Nested) null); // Compliant - exception to distinguish the constructor to call
-    foo((List<List<Nested>>) (List<?>) foo2()); // compliant
+    C c = new C((Nested) null);
+    foo((List<List<Nested>>) (List<?>) foo2());
 
-    String[] stringList = (String[]) list.toArray(new String[0]); // Compliant
+    String[] stringList = (String[]) list.toArray(new String[0]);
     return null;
   }
 
@@ -50,27 +50,27 @@ class Outer {
     int a = 1;
     int b = 2;
     double d = (double) a / (double) b;
-    int c = (int)a; // Noncompliant {{Remove this unnecessary cast to "int".}}
+    int c = (int)a;
     int e = (int) d;
     return null;
   }
 
   void lossyWideningCasts(int intVar, long longVar) {
-    float f1 = (float) intVar; // Compliant: documents potential precision loss, required by S9395
-    float f2 = (float) longVar; // Compliant
-    double d1 = (double) longVar; // Compliant
-    float f3 = (float) (intVar); // Compliant
-    double d2 = (double) intVar; // Noncompliant {{Remove this unnecessary cast to "double".}}
-    float f4 = (float) 42; // Noncompliant {{Remove this unnecessary cast to "float".}}
-    double d3 = (double) 42L; // Noncompliant {{Remove this unnecessary cast to "double".}}
-    float f5 = (float) (intVar * intVar); // Noncompliant {{Remove this unnecessary cast to "float".}}
-    float f6 = (float) (intVar + intVar); // Noncompliant
-    double d4 = (double) (longVar / longVar); // Noncompliant
-    float f7 = (float) intVar * intVar; // Compliant
+    float f1 = (float) intVar;
+    float f2 = (float) longVar;
+    double d1 = (double) longVar;
+    float f3 = (float) (intVar);
+    double d2 = (double) intVar;
+    float f4 = (float) 42;
+    double d3 = (double) 42L;
+    float f5 = (float) (intVar * intVar);
+    float f6 = (float) (intVar + intVar);
+    double d4 = (double) (longVar / longVar);
+    float f7 = (float) intVar * intVar;
   }
 
   private static int charConversion(char c) {
-    return (char) ((c | 0x20) - 'a'); // Compliant
+    return (char) ((c | 0x20) - 'a');
   }
 
   void foo(List<List<Nested>> a) {}
@@ -78,8 +78,8 @@ class Outer {
   void castInArguments(List<String> p) {
     Collection<String> v1 = Collections.emptyList();
     List<String> v2 = Collections.emptyList();
-    castInArguments((List<String>) v1); // Compliant - cast needed
-    castInArguments((List<String>) v2); // Noncompliant
+    castInArguments((List<String>) v1);
+    castInArguments((List<String>) v2);
   }
 
   List<List<ExtendedNested>> foo3() {
@@ -100,16 +100,16 @@ class Outer {
   class C {
     C(Nested a) {}
     C(ExtendedNested a) throws Exception {
-      Object o = (Object) fun().newInstance(); // Noncompliant {{Remove this unnecessary cast to "Object".}}
+      Object o = (Object) fun().newInstance();
     }
     Class fun() { return null;}
     public <T> T[] toArray(T[] a) {
       Object[] elementData = new Object[0];
       // Make a new array of a's runtime type, but my contents:
-      return (T[]) Arrays.copyOf(elementData, 12, a.getClass()); // Compliant - The cast is mandatory!
+      return (T[]) Arrays.copyOf(elementData, 12, a.getClass());
     }
     String[] fun2(){
-      return (String[]) null; // Noncompliant {{Remove this unnecessary cast to "String[]".}}
+      return (String[]) null;
     }
   }
 }
@@ -123,18 +123,18 @@ class RedundantTypeCastCheckSample_D {
 
 class RedundantTypeCastCheckSample_E<T> {
   <K, V> Map<K, Set<V>> secondTypeChangeCast(Map<K, V> multimap) {
-    return (Map<K, Set<V>>) (Map<K, ?>) multimap; // Compliant
+    return (Map<K, Set<V>>) (Map<K, ?>) multimap;
   }
   RedundantTypeCastCheckSample_E<List<Object>> typeChangeCast(RedundantTypeCastCheckSample_E<List<String>> list) {
-    return (RedundantTypeCastCheckSample_E<List<Object>>) (RedundantTypeCastCheckSample_E<?>) list; // Compliant
+    return (RedundantTypeCastCheckSample_E<List<Object>>) (RedundantTypeCastCheckSample_E<?>) list;
   }
 }
 interface Dto<T> {}
 interface Index<DOMAIN, DTO extends Dto<KEY>, KEY extends java.io.Serializable> {}
 class CastToRawType {
   void fun() {
-    Object o1  = (Object) Object[].class; // Noncompliant
-    Class o2  = (Class) Object[].class; // Noncompliant
+    Object o1  = (Object) Object[].class;
+    Class o2  = (Class) Object[].class;
   }
   private final Map<Class<?>, Index<?,?,?>> indexComponents = null;
   public <K extends Index> K get(Class<K> clazz){
@@ -188,7 +188,7 @@ class RedundantTypeCastCheckSample_G<T> {
   }
 
   String foo(Object a) {
-    return a == null ? (String) null : a.toString(); // Noncompliant
+    return a == null ? (String) null : a.toString();
   }
 
   static class H {
@@ -208,7 +208,7 @@ class RedundantTypeCastCheckSample_G<T> {
 
     public String supportSpecificTypeReturnedByGetClass(Object obj) {
       // "getClass()" does not respect its method signature, instead of returning "Class<?>", it returns "Class<? extends String>"
-      Class<? extends String> cls1 = ((String) obj).getClass(); // Compliant, without the "(String)" cast, the code does not compile
+      Class<? extends String> cls1 = ((String) obj).getClass();
       Class<? extends Object> cls3 = ((Object) obj).getClass(); // false-negative, limitation of the rule which is more permissive there is a ".getClass()" method invocation
 
       // coverage
@@ -243,7 +243,7 @@ class RedundantTypeCastCheckSample_G<T> {
     }
     String foo() {
       // FN introduced due to ECJ 3.44
-      return (String) getValue(""); // Compliant
+      return (String) getValue("");
     }
   }
 
@@ -251,9 +251,9 @@ class RedundantTypeCastCheckSample_G<T> {
     Object test = new Object[]{"1"};
     String[] test2 = new String[]{"1"};
     Object[] test3 = new String[]{"1"};
-    System.out.println(((Object[])test)[0]); // compliant : target type is array access
-    System.out.println(((Object[])test2)[0]); // Noncompliant
-    System.out.println(((String[])test3)[0]); // compliant
+    System.out.println(((Object[])test)[0]);
+    System.out.println(((Object[])test2)[0]);
+    System.out.println(((String[])test3)[0]);
   }
 }
 
@@ -270,8 +270,8 @@ interface RedundantTypeCastCheckSample_J {
   }
 
   static void test() {
-    RedundantTypeCastCheckSample_J j1 = (K) () -> { }; // compliant : cast is needed for it to be used as a lambda expression
-    RedundantTypeCastCheckSample_J j2 = (L) () -> { }; // compliant : cast is needed for it to be used as a lambda expression
+    RedundantTypeCastCheckSample_J j1 = (K) () -> { };
+    RedundantTypeCastCheckSample_J j2 = (L) () -> { };
   }
 }
 
@@ -298,18 +298,18 @@ interface RedundantTypeCastCheckSample_M {
   static void test() {
     RedundantTypeCastCheckSample_M m1 = () -> { };
     RedundantTypeCastCheckSample_M m2 = (RedundantTypeCastCheckSample_M) () -> { }; // FN because we now allow all casts on lambdas to avoid FPs
-    RedundantTypeCastCheckSample_M m3 = (N) () -> { }; // compliant : cast changes method associated to lambda expression
-    RedundantTypeCastCheckSample_M m6 = (Q) () -> { }; // compliant : cast changes default definition of method foo
+    RedundantTypeCastCheckSample_M m3 = (N) () -> { };
+    RedundantTypeCastCheckSample_M m6 = (Q) () -> { };
   }
 }
 
 class RedundantTypeCastCheckSample_T {
   Predicate<Object> methodReferenceCastNeeded() {
-    return ((Predicate<Object>) Objects::nonNull).negate(); // Compliant : cannot call Predicate#negate() without casting it first
+    return ((Predicate<Object>) Objects::nonNull).negate();
   }
 
   Comparator<Integer> methodReferenceCastNeeded2() {
-    return (((Comparator<Integer>) Integer::compare)).reversed();   // Compliant : cannot call Comparator#reversed() without casting it first
+    return (((Comparator<Integer>) Integer::compare)).reversed();
   }
 
   Predicate<Object> methodReferenceCastNotNeeded() {
@@ -326,19 +326,19 @@ abstract class MyClass {
   abstract <U extends MyClass> U foo();
 
   String qix() {
-    return ((MyOtherClass) foo()).field; // Compliant - FN
+    return ((MyOtherClass) foo()).field;
   }
 
   String qix0() {
-    return ((MyOtherClass) foo()).otherField; // Compliant
+    return ((MyOtherClass) foo()).otherField;
   }
 
   String qix1() {
-    return ((MyOtherClass) foo()).bar(); // Compliant
+    return ((MyOtherClass) foo()).bar();
   }
 
   MyClass qix3() {
-    return ((MyOtherClass) foo()); // Noncompliant
+    return ((MyOtherClass) foo());
   }
 }
 abstract class MyOtherClass extends MyClass {
@@ -354,15 +354,15 @@ class AWT {
       return null;
     }
     if (l instanceof java.awt.event.AWTEventListenerProxy) {
-      localL = (java.awt.event.AWTEventListener) // Noncompliant
-        ((java.awt.event.AWTEventListenerProxy) l).getListener(); // Compliant
+      localL = (java.awt.event.AWTEventListener)
+        ((java.awt.event.AWTEventListenerProxy) l).getListener();
     }
     return localL;
   }
 
   void foo() {
     byte a = 42;
-    a = (byte) -a; // Compliant - cast is required
+    a = (byte) -a;
   }
 }
 
@@ -375,7 +375,7 @@ abstract class Discuss {
   abstract <M> M getMeta();
 
   void foo() {
-    int  i = ((String) getMeta()).length(); // Compliant - generic method correctly handled
+    int  i = ((String) getMeta()).length();
   }
 }
 
@@ -397,9 +397,9 @@ class ClassWithVariadicFunction {
   void fun() {
     variadicFunction(1, 2, (int) 3.4);
     variadicFunction(1, 2, ((int) 3.4));
-    variadicFunction((int) 1, 2, 3); // Noncompliant
-    variadicFunction(((int) 1), 2, 3); // Noncompliant
-    variadicFunction(1, 2, 3, (int) 4); // Noncompliant
+    variadicFunction((int) 1, 2, 3);
+    variadicFunction(((int) 1), 2, 3);
+    variadicFunction(1, 2, 3, (int) 4);
 
     ClassWithVariadicFunction c = new ClassWithVariadicFunction((int) 3.4); // recovered constructor
   }
@@ -463,27 +463,27 @@ class PrecisionLossCasts {
   }
 
   void safeConstants() {
-    float zero = (float) 0; // Noncompliant
-    float fromInt = (float) 1; // Noncompliant
-    float fromLong = (float) 1L; // Noncompliant
-    double doubleFromLong = (double) 1L; // Noncompliant
+    float zero = (float) 0;
+    float fromInt = (float) 1;
+    float fromLong = (float) 1L;
+    double doubleFromLong = (double) 1L;
 
-    float namedInt = (float) SMALL_INT; // Noncompliant
-    float namedLong = (float) SMALL_LONG; // Noncompliant
-    double namedDouble = (double) SMALL_LONG; // Noncompliant
-    float folded = (float) (20 + 22); // Noncompliant
+    float namedInt = (float) SMALL_INT;
+    float namedLong = (float) SMALL_LONG;
+    double namedDouble = (double) SMALL_LONG;
+    float folded = (float) (20 + 22);
 
-    float intUpperBound = (float) 16_777_216; // Noncompliant
-    float intLowerBound = (float) -16_777_216; // Noncompliant
-    float longUpperBound = (float) 16_777_216L; // Noncompliant
-    float longLowerBound = (float) -16_777_216L; // Noncompliant
-    double doubleUpperBound = (double) 9_007_199_254_740_992L; // Noncompliant
-    double doubleLowerBound = (double) -9_007_199_254_740_992L; // Noncompliant
+    float intUpperBound = (float) 16_777_216;
+    float intLowerBound = (float) -16_777_216;
+    float longUpperBound = (float) 16_777_216L;
+    float longLowerBound = (float) -16_777_216L;
+    double doubleUpperBound = (double) 9_007_199_254_740_992L;
+    double doubleLowerBound = (double) -9_007_199_254_740_992L;
 
-    takeFloat(((float) (1))); // Noncompliant
-    takeFloat((float) 1L); // Noncompliant
-    takeDouble((double) 1L); // Noncompliant
-    new PrecisionLossCasts((float) 1, (float) 1L, (double) 1L); // Noncompliant 3
+    takeFloat(((float) (1)));
+    takeFloat((float) 1L);
+    takeDouble((double) 1L);
+    new PrecisionLossCasts((float) 1, (float) 1L, (double) 1L);
   }
 
   void lossyConstants() {
@@ -496,15 +496,15 @@ class PrecisionLossCasts {
   }
 
   void redundantCasts(int intValue, long longValue, float floatValue, byte byteValue, short shortValue, char charValue) {
-    int sameInt = (int) intValue; // Noncompliant
-    long sameLong = (long) longValue; // Noncompliant
-    float sameFloat = (float) floatValue; // Noncompliant
-    long widerInteger = (long) intValue; // Noncompliant
-    double fromInt = (double) intValue; // Noncompliant
-    double fromFloat = (double) floatValue; // Noncompliant
-    float fromByte = (float) byteValue; // Noncompliant
-    float fromShort = (float) shortValue; // Noncompliant
-    float fromChar = (float) charValue; // Noncompliant
+    int sameInt = (int) intValue;
+    long sameLong = (long) longValue;
+    float sameFloat = (float) floatValue;
+    long widerInteger = (long) intValue;
+    double fromInt = (double) intValue;
+    double fromFloat = (double) floatValue;
+    float fromByte = (float) byteValue;
+    float fromShort = (float) shortValue;
+    float fromChar = (float) charValue;
   }
 
   void takeFloat(float value) {}

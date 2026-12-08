@@ -1,0 +1,995 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 41,
+                  "endLine": 13,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 41,
+                        "endLine": 13,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 25,
+                  "endLine": 16,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 16,
+                        "startColumn": 25,
+                        "endLine": 16,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 37,
+                  "endLine": 20,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 20,
+                        "startColumn": 37,
+                        "endLine": 20,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 39,
+                  "endLine": 23,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 23,
+                        "startColumn": 39,
+                        "endLine": 23,
+                        "endColumn": 45
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 31,
+                  "endLine": 27,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 27,
+                        "startColumn": 31,
+                        "endLine": 27,
+                        "endColumn": 37
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 26,
+                  "endLine": 32,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 32,
+                        "startColumn": 26,
+                        "endLine": 32,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 65,
+                  "endLine": 40,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 40,
+                        "startColumn": 65,
+                        "endLine": 40,
+                        "endColumn": 68
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 30,
+                  "endLine": 47,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 47,
+                        "startColumn": 30,
+                        "endLine": 47,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 32,
+                  "endLine": 57,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 57,
+                        "startColumn": 32,
+                        "endLine": 57,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 42,
+                  "endLine": 59,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 59,
+                        "startColumn": 42,
+                        "endLine": 59,
+                        "endColumn": 47
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 51,
+                  "endLine": 61,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 61,
+                        "startColumn": 51,
+                        "endLine": 61,
+                        "endColumn": 54
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 58,
+                  "endLine": 63,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 63,
+                        "startColumn": 58,
+                        "endLine": 63,
+                        "endColumn": 62
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 66,
+                  "endLine": 65,
+                  "endColumn": 73
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 66,
+                        "endLine": 65,
+                        "endColumn": 71
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 75,
+                  "endLine": 67,
+                  "endColumn": 84
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 75,
+                        "endLine": 67,
+                        "endColumn": 82
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 32,
+                  "endLine": 69,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 69,
+                        "startColumn": 32,
+                        "endLine": 69,
+                        "endColumn": 38
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 47,
+                  "endLine": 71,
+                  "endColumn": 62
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 71,
+                        "startColumn": 47,
+                        "endLine": 71,
+                        "endColumn": 60
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 74,
+                  "endLine": 73,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 73,
+                        "startColumn": 74,
+                        "endLine": 73,
+                        "endColumn": 79
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 87,
+                  "endLine": 75,
+                  "endColumn": 108
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 75,
+                        "startColumn": 87,
+                        "endLine": 75,
+                        "endColumn": 106
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 115,
+                  "endLine": 77,
+                  "endColumn": 124
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 77,
+                        "startColumn": 115,
+                        "endLine": 77,
+                        "endColumn": 122
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7475",
+          "level": "warning",
+          "message": {
+            "text": "Remove unused type from unnamed pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 38,
+                  "endLine": 79,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove unused type"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "RemoveTypeFromUnusedPatternCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 79,
+                        "startColumn": 38,
+                        "endLine": 79,
+                        "endColumn": 41
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

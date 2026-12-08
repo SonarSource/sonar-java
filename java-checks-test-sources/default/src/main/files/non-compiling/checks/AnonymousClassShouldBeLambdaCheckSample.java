@@ -6,13 +6,13 @@ abstract class AbstractClass {
   public abstract void foo();
 
   static void bar() {
-    AbstractClass ac1 = new AbstractClass() { // Compliant: not a SAM
+    AbstractClass ac1 = new AbstractClass() {
       @Override
       public void foo() {
       }
     };
 
-    Unknown u = new Unknown() { // Compliant: can not resolve parent
+    Unknown u = new Unknown() {
       @Override
       void foo() {
       }
@@ -24,7 +24,7 @@ abstract class AbstractClass {
     int func();
 
     static int staticFunc() {
-      InvokeStatic f = new InvokeStatic() { // Noncompliant
+      InvokeStatic f = new InvokeStatic() {
         @Override
         public int func() {
           unknown();

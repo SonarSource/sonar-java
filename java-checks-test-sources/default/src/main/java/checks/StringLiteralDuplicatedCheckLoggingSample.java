@@ -15,7 +15,7 @@ class SuppressedBySlf4j {
   private static final org.slf4j.Logger LOG = LoggerFactory.getLogger(SuppressedBySlf4j.class);
 
   void doStuff() {
-    LOG.info("operation failed");  // Compliant — repeated log messages are excluded
+    LOG.info("operation failed");
     LOG.warn("operation failed");
     LOG.error("operation failed");
   }
@@ -26,7 +26,7 @@ class SuppressedByJul {
   private static final Logger LOG = Logger.getLogger(SuppressedByJul.class.getName());
 
   void doStuff() {
-    LOG.warning("operation failed");  // Compliant — repeated JUL messages are excluded
+    LOG.warning("operation failed");
     LOG.log(Level.WARNING, "operation failed");
     LOG.severe("operation failed");
   }
@@ -37,7 +37,7 @@ class SuppressedByLog4j {
   private static final org.apache.logging.log4j.Logger LOG = LogManager.getLogger(SuppressedByLog4j.class);
 
   void doStuff() {
-    LOG.info("operation failed");  // Compliant — repeated Log4j messages are excluded
+    LOG.info("operation failed");
     LOG.warn("operation failed");
     LOG.error("operation failed");
   }
@@ -48,14 +48,14 @@ class MixedLoggingAndNonLogging {
   private static final org.slf4j.Logger LOG = LoggerFactory.getLogger(MixedLoggingAndNonLogging.class);
 
   void doStuff(String v1, String v2, String v3) {
-    LOG.error("validation error"); // Noncompliant {{Define a constant instead of duplicating this literal "validation error" 4 times.}}
-//            ^^^^^^^^^^^^^^^^^^
+    LOG.error("validation error");
+
     doValidate("validation error", v1);
-//             ^^^^^^^^^^^^^^^^^^<
+
     doValidate("validation error", v2);
-//             ^^^^^^^^^^^^^^^^^^<
+
     doValidate("validation error", v3);
-//             ^^^^^^^^^^^^^^^^^^<
+
   }
 
   private void doValidate(String msg, String value) {}
@@ -68,7 +68,7 @@ class ReportedWhenConstantExists {
   private static final String CONSTANT = "constant message";
 
   void doStuff() {
-    LOG.error("constant message"); // Noncompliant {{Use already-defined constant 'CONSTANT' instead of duplicating its value here.}}
-//            ^^^^^^^^^^^^^^^^^^
+    LOG.error("constant message");
+
   }
 }

@@ -5,7 +5,7 @@ import java.util.Map;
 import org.jetbrains.annotations.NotNull;
 
 public class RecordInsteadOfClassCheckSample {
-  public final class NotCompiling extends Unknown { // Compliant because it inherits
+  public final class NotCompiling extends Unknown {
     private final int i;
 
     public NotCompiling(final int i) {
@@ -17,7 +17,7 @@ public class RecordInsteadOfClassCheckSample {
     }
   }
 
-  public final class DefinitelyFinal { // Noncompliant
+  public final class DefinitelyFinal {
     private final int i;
 
     public DefinitelyFinal(final int i) {
@@ -30,7 +30,7 @@ public class RecordInsteadOfClassCheckSample {
   }
 
   @UnknownFrameworkAnnotation
-  public final class UnknownAnnotatedClass { // Compliant, unknown annotations may represent framework contracts
+  public final class UnknownAnnotatedClass {
     private final int i;
 
     public UnknownAnnotatedClass(final int i) {

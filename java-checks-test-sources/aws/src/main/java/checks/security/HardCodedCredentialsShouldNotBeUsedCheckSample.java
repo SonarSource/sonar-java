@@ -32,11 +32,11 @@ import software.amazon.awssdk.services.secretsmanager.model.GetSecretValueRespon
 import static java.lang.System.getProperty;
 
 public class HardCodedCredentialsShouldNotBeUsedCheckSample {
-  static final String FINAL_SECRET_STRING = "hunter2"; // Compliant, fake value filter
+  static final String FINAL_SECRET_STRING = "hunter2";
   static final String FINAL_SECRET_STRING_2 = "xvxf6_gaa";
-//                                            ^^^^^^^^^^^>
+
   static final byte[] FINAL_SECRET_BYTE_ARRAY = FINAL_SECRET_STRING_2.getBytes(StandardCharsets.UTF_8);
-//                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
+
   private static String secretStringField = "hunter2";
   private static byte[] secretByteArrayField = new byte[]{0xC, 0xA, 0xF, 0xE};
   private static char[] secretCharArrayField = new char[]{0xC, 0xA, 0xF, 0xE};
@@ -44,165 +44,165 @@ public class HardCodedCredentialsShouldNotBeUsedCheckSample {
 
   public static void nonCompliant(byte[] message, boolean condition, Charset encoding, SignatureAlgorithm paremSignatureAlgorithm) throws ServletException, KeyStoreException, UnrecoverableKeyException, NoSuchAlgorithmException, UnsupportedEncodingException, jakarta.servlet.ServletException {
     // byte array based
-    SHA256.getHMAC(FINAL_SECRET_BYTE_ARRAY, message); // Noncompliant {{Revoke and change this password, as it is compromised.}}
-//                 ^^^^^^^^^^^^^^^^^^^^^^^
+    SHA256.getHMAC(FINAL_SECRET_BYTE_ARRAY, message);
+
 
     String effectivelyConstantString = "s3cr37";
-//                                     ^^^^^^^^>
+
     byte[] key = effectivelyConstantString.getBytes();
-//               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
-    SHA256.getHMAC(key, message); // Noncompliant
-//                 ^^^
-    SHA256.getHMAC(effectivelyConstantString.getBytes(), message); // Noncompliant
-    SHA256.getHMAC("anotherS3cr37".getBytes(), message); // Noncompliant
+
+    SHA256.getHMAC(key, message);
+
+    SHA256.getHMAC(effectivelyConstantString.getBytes(), message);
+    SHA256.getHMAC("anotherS3cr37".getBytes(), message);
     // FINAL_SECRET_STRING.getBytes() cannot be resolved to the value "hunter2" that should be filtered -> FPs
-    SHA256.getHMAC(FINAL_SECRET_STRING.getBytes(), message); // Noncompliant
-    SHA256.getHMAC(FINAL_SECRET_STRING.getBytes(StandardCharsets.UTF_8), message); // Noncompliant
-    SHA256.getHMAC(FINAL_SECRET_STRING.getBytes("UTF-8"), message); // Noncompliant
-    SHA256.getHMAC((FINAL_SECRET_STRING).getBytes("UTF-8"), message); // Noncompliant
+    SHA256.getHMAC(FINAL_SECRET_STRING.getBytes(), message);
+    SHA256.getHMAC(FINAL_SECRET_STRING.getBytes(StandardCharsets.UTF_8), message);
+    SHA256.getHMAC(FINAL_SECRET_STRING.getBytes("UTF-8"), message);
+    SHA256.getHMAC((FINAL_SECRET_STRING).getBytes("UTF-8"), message);
     // FP should be filtered as short string value
-    SHA256.getHMAC(new byte[]{(byte) 0xC, (byte) 0xA, (byte) 0xF, (byte) 0xE}, message); // Noncompliant 
+    SHA256.getHMAC(new byte[]{(byte) 0xC, (byte) 0xA, (byte) 0xF, (byte) 0xE}, message);
 
     // String based
     HttpServletRequest request = new HttpServletRequestWrapper(null);
-    request.login("user", "password"); // Compliant, fake value filter
-    request.login("user", "xvxf6_gaa"); // Noncompliant
-    request.login("user", effectivelyConstantString); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-    request.login("user", FINAL_SECRET_STRING); // Compliant, fake values filter
-    request.login("user", FINAL_SECRET_STRING_2); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^
-    String plainTextSecret = new String("BOOM"); // Compliant, short values filter
+    request.login("user", "password");
+    request.login("user", "xvxf6_gaa");
+    request.login("user", effectivelyConstantString);
+
+    request.login("user", FINAL_SECRET_STRING);
+    request.login("user", FINAL_SECRET_STRING_2);
+
+    String plainTextSecret = new String("BOOM");
     String plainTextSecret2 = new String("BOOMBOOM");
-//                            ^^^^^^^^^^^^^^^^^^^^^^>
-    request.login("user", plainTextSecret2); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^
-    request.login("user", new String("secret")); // Noncompliant
-    request.login("user", new String(FINAL_SECRET_BYTE_ARRAY, 0, 7)); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-//                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@38<
-//                                            ^^^^^^^^^^^@36<
-    request.login("user", new String(FINAL_SECRET_BYTE_ARRAY, encoding)); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-//                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^@38<
-//                                            ^^^^^^^^^^^@36<
+
+    request.login("user", plainTextSecret2);
+
+    request.login("user", new String("secret"));
+    request.login("user", new String(FINAL_SECRET_BYTE_ARRAY, 0, 7));
+
+
+
+    request.login("user", new String(FINAL_SECRET_BYTE_ARRAY, encoding));
+
+
+
 
     String conditionalButPredictable = condition ? FINAL_SECRET_STRING_2 : plainTextSecret2;
-//                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
-    request.login("user", conditionalButPredictable); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-//                                            ^^^^^^^^^^^@36<
-//                            ^^^^^^^^^^^^^^^^^^^^^^@76<
-    request.login("user", Json.MEDIA_TYPE); // Noncompliant
-//                        ^^^^^^^^^^^^^^^
+
+    request.login("user", conditionalButPredictable);
+
+
+
+    request.login("user", Json.MEDIA_TYPE);
+
     String concatenatedPassword = "abc" + true + ":" + 12 + ":" + 43L + ":" + 'a' + ":" + 0.2f + ":" + 0.2d;
-//                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
-    request.login("user", concatenatedPassword); // Noncompliant
-//                        ^^^^^^^^^^^^^^^^^^^^
+
+    request.login("user", concatenatedPassword);
+
 
     jakarta.servlet.http.HttpServletRequest requestJakarta = new jakarta.servlet.http.HttpServletRequestWrapper(null);
-    requestJakarta.login("user", "password"); // Compliant
-    requestJakarta.login("user", "xvxf6_gaa"); // Noncompliant
+    requestJakarta.login("user", "password");
+    requestJakarta.login("user", "xvxf6_gaa");
     KeyStore store = KeyStore.getInstance(null);
 
-    store.getKey("", new char[]{0xC, 0xA, 0xF, 0xE}); // Noncompliant
+    store.getKey("", new char[]{0xC, 0xA, 0xF, 0xE});
 
     char[] password = new char[]{0xC, 0xA, 0xF, 0xE};
-//                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^>
-    store.getKey("", password); // Noncompliant
-//                   ^^^^^^^^
+
+    store.getKey("", password);
+
 
     String passwordAsString = "hunter2";
-    store.getKey("", passwordAsString.toCharArray()); // Noncompliant
-//                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    store.getKey("", passwordAsString.toCharArray());
+
 
     char[] reassignedArray;
-//  ^^^^^^^^^^^^^^^^^^^^^^^>
-    reassignedArray = new char[]{'a', 'b', 'c', 'd', 'e', 'f'};
-    reassignedArray = new char[]{'a', 'b', 'c', 'd', 'e', 'f'};
-    store.getKey("", reassignedArray); // Noncompliant
-//                   ^^^^^^^^^^^^^^^
 
-    Encryptors.delux(effectivelyConstantString.subSequence(0, effectivelyConstantString.length()), effectivelyConstantString); // Noncompliant
-//                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    reassignedArray = new char[]{'a', 'b', 'c', 'd', 'e', 'f'};
+    reassignedArray = new char[]{'a', 'b', 'c', 'd', 'e', 'f'};
+    store.getKey("", reassignedArray);
+
+
+    Encryptors.delux(effectivelyConstantString.subSequence(0, effectivelyConstantString.length()), effectivelyConstantString);
+
     // "password".subSequence(0, 0) cannot be resolved to the value "password" that should be filtered -> FPs
-    Encryptors.delux("password".subSequence(0, 0), "salt"); // Noncompliant
+    Encryptors.delux("password".subSequence(0, 0), "salt");
     // TP
-    Encryptors.delux("xvxf6_gaa".subSequence(0, 0), "salt"); // Noncompliant
+    Encryptors.delux("xvxf6_gaa".subSequence(0, 0), "salt");
 
-    new Pbkdf2PasswordEncoder("secret"); // Compliant, fake value filter
-    new Pbkdf2PasswordEncoder("xvxf6_gaa"); // Noncompliant
-    new Pbkdf2PasswordEncoder(("xvxf6_gaa")); // Noncompliant
+    new Pbkdf2PasswordEncoder("secret");
+    new Pbkdf2PasswordEncoder("xvxf6_gaa");
+    new Pbkdf2PasswordEncoder(("xvxf6_gaa"));
     
 
     String notInitialized;
     notInitialized = "abc";
-    new Pbkdf2PasswordEncoder(notInitialized); // Compliant, short value filter
+    new Pbkdf2PasswordEncoder(notInitialized);
 
     String notInitialized2;
     notInitialized2 = "xvxf6_gaa";
-    new Pbkdf2PasswordEncoder(notInitialized2); // Noncompliant
+    new Pbkdf2PasswordEncoder(notInitialized2);
 
-    String longString = "abcdefghiklmnop"; // Compliant fake value contains 'abcd'
+    String longString = "abcdefghiklmnop";
     // longString.substring(2) cannot be resolved to the value "abcdefghiklmnop" that should be filtered -> FPs
-    new Pbkdf2PasswordEncoder(longString.substring(2)); // Noncompliant
+    new Pbkdf2PasswordEncoder(longString.substring(2));
     String longString2 = "67uLmZeieGxDtp!cUm324D*7vji294";
-    new Pbkdf2PasswordEncoder(longString2.substring(2)); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.substring(0, 2)); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.trim()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.strip()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.stripIndent()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.stripLeading()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.stripTrailing()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.translateEscapes()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.intern()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.toLowerCase()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.toLowerCase(Locale.ROOT)); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.toUpperCase()); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.toUpperCase(Locale.ROOT)); // Noncompliant
-    new Pbkdf2PasswordEncoder(longString2.toString()); // Noncompliant
+    new Pbkdf2PasswordEncoder(longString2.substring(2));
+    new Pbkdf2PasswordEncoder(longString2.substring(0, 2));
+    new Pbkdf2PasswordEncoder(longString2.trim());
+    new Pbkdf2PasswordEncoder(longString2.strip());
+    new Pbkdf2PasswordEncoder(longString2.stripIndent());
+    new Pbkdf2PasswordEncoder(longString2.stripLeading());
+    new Pbkdf2PasswordEncoder(longString2.stripTrailing());
+    new Pbkdf2PasswordEncoder(longString2.translateEscapes());
+    new Pbkdf2PasswordEncoder(longString2.intern());
+    new Pbkdf2PasswordEncoder(longString2.toLowerCase());
+    new Pbkdf2PasswordEncoder(longString2.toLowerCase(Locale.ROOT));
+    new Pbkdf2PasswordEncoder(longString2.toUpperCase());
+    new Pbkdf2PasswordEncoder(longString2.toUpperCase(Locale.ROOT));
+    new Pbkdf2PasswordEncoder(longString2.toString());
 
     Object stringAsObject = "abc";
-    new Pbkdf2PasswordEncoder(stringAsObject.toString()); // Noncompliant
+    new Pbkdf2PasswordEncoder(stringAsObject.toString());
 
     java.util.function.Consumer<String> lambda = (arg) -> {
       new Pbkdf2PasswordEncoder(arg);
       String variableWithNullOwner = "abc";
-      new Pbkdf2PasswordEncoder(variableWithNullOwner); // Compliant, short value filter    
+      new Pbkdf2PasswordEncoder(variableWithNullOwner);
       String variableWithNullOwner2 = "xvxf6_gaa";
-      new Pbkdf2PasswordEncoder(variableWithNullOwner2); // Noncompliant
+      new Pbkdf2PasswordEncoder(variableWithNullOwner2);
     };
 
     byte[] secretBytes = FINAL_SECRET_STRING.getBytes("UTF-8");
 
-    Keys.hmacShaKeyFor(secretBytes); // Noncompliant
+    Keys.hmacShaKeyFor(secretBytes);
 
     Jwts.builder()
-      .signWith(SignatureAlgorithm.HS256, secretBytes); // Noncompliant
+      .signWith(SignatureAlgorithm.HS256, secretBytes);
 
     Jwts.builder()
-      .signWith(paremSignatureAlgorithm, secretBytes); // Noncompliant
+      .signWith(paremSignatureAlgorithm, secretBytes);
 
     Jwts.builder()
-      .signWith(SignatureAlgorithm.HS256, FINAL_SECRET_STRING); // Compliant, "hunter2" rejected by the fake value filter
+      .signWith(SignatureAlgorithm.HS256, FINAL_SECRET_STRING);
 
     Jwts.builder()
-      .signWith(SignatureAlgorithm.HS256, TextCodec.BASE64.encode(FINAL_SECRET_STRING)); // Noncompliant
+      .signWith(SignatureAlgorithm.HS256, TextCodec.BASE64.encode(FINAL_SECRET_STRING));
 
     Jwts.builder()
-      .signWith(SignatureAlgorithm.HS256,TextCodec.BASE64.encode(secretBytes)); // Noncompliant
+      .signWith(SignatureAlgorithm.HS256,TextCodec.BASE64.encode(secretBytes));
 
     String jwtsKey = Base64.getEncoder().encodeToString(secretBytes);
     Jwts.parser()
-      .setSigningKey(jwtsKey) // Noncompliant
+      .setSigningKey(jwtsKey)
       .parseClaimsJws("01234567890123456789");
 
     Jwts.parser()
-      .setSigningKey(FINAL_SECRET_STRING.getBytes(Charset.defaultCharset())) // Noncompliant
+      .setSigningKey(FINAL_SECRET_STRING.getBytes(Charset.defaultCharset()))
       .parseClaimsJws("01234567890123456789");
 
     Jwts.parser()
-      .setSigningKey(Base64.getEncoder().encode(secretBytes)) // Noncompliant
+      .setSigningKey(Base64.getEncoder().encode(secretBytes))
       .parseClaimsJws("01234567890123456789");
 
   }
@@ -215,58 +215,58 @@ public class HardCodedCredentialsShouldNotBeUsedCheckSample {
     byte[] secretReassignedAsBytesVariable = secretReassginedVariable.getBytes(StandardCharsets.UTF_8);
     secretReassignedAsBytesVariable = message.getBytes(StandardCharsets.UTF_8);
 
-    SHA256.getHMAC(secretByteArrayParameter, messageAsBytes); // compliant because we do not check parameters
-    SHA256.getHMAC(secretReassignedAsBytesVariable, messageAsBytes); // compliant because we do not check reassigned variables
-    SHA256.getHMAC(secretByteArrayField, messageAsBytes); // compliant because we do not check non-final fields
-    SHA256.getHMAC(convertToByteArray(secretParameter), messageAsBytes); // compliant because we do not check calls to methods defined out of String
-    SHA256.getHMAC(new byte[1], messageAsBytes); // compliant FN
-    SHA256.getHMAC(new byte[]{(byte) 0xC, (byte) 0xA, (byte) 0xF, (byte) character}, messageAsBytes); // Compliant
-    SHA256.getHMAC(Thread.currentThread().getName().getBytes(), messageAsBytes); // compliant
+    SHA256.getHMAC(secretByteArrayParameter, messageAsBytes);
+    SHA256.getHMAC(secretReassignedAsBytesVariable, messageAsBytes);
+    SHA256.getHMAC(secretByteArrayField, messageAsBytes);
+    SHA256.getHMAC(convertToByteArray(secretParameter), messageAsBytes);
+    SHA256.getHMAC(new byte[1], messageAsBytes);
+    SHA256.getHMAC(new byte[]{(byte) 0xC, (byte) 0xA, (byte) 0xF, (byte) character}, messageAsBytes);
+    SHA256.getHMAC(Thread.currentThread().getName().getBytes(), messageAsBytes);
 
     HttpServletRequest request = new HttpServletRequestWrapper(null);
-    request.login("user", secretParameter); // compliant because we do not check parameters
-    request.login("user", secretStringField); // compliant because we do not check non-final fields
-    request.login("user", getAString()); // compliant
-    request.login("user", new String()); // compliant
-    request.login("user", getProperty("hope")); // compliant
-    request.login("user", ""); // compliant
+    request.login("user", secretParameter);
+    request.login("user", secretStringField);
+    request.login("user", getAString());
+    request.login("user", new String());
+    request.login("user", getProperty("hope"));
+    request.login("user", "");
     String concatenatedPassword = "abc" + secretParameter;
-    request.login("user", concatenatedPassword); // compliant
-    request.login("user", concatenatedPassword + "abc"); // compliant
-    request.login("user", "abc" + concatenatedPassword); // compliant
+    request.login("user", concatenatedPassword);
+    request.login("user", concatenatedPassword + "abc");
+    request.login("user", "abc" + concatenatedPassword);
     final String emptyString = "";
-    request.login("user", emptyString); // compliant
+    request.login("user", emptyString);
     String[] allPasswords = { "abc" };
     request.login("user", allPasswords[0]); // false-negative, limitation, we don't follow values at each index of the array
-    request.login("user", new Object().toString()); // compliant
+    request.login("user", new Object().toString());
 
     KeyStore store = KeyStore.getInstance(null);
-    store.getKey("", secretCharArrayParameter); // compliant because we do not check parameters
-    store.getKey("", secretCharArrayField); // compliant because we do not check non-final fields
-    store.getKey("", convertToCharArray(secretParameter)); // compliant because we do not check calls to methods defined out of String
-    store.getKey("", new char[0]); // compliant because we don't consider empty arrays
+    store.getKey("", secretCharArrayParameter);
+    store.getKey("", secretCharArrayField);
+    store.getKey("", convertToCharArray(secretParameter));
+    store.getKey("", new char[0]);
 
-    Encryptors.delux(charSequenceParameter, "salt");  // compliant because we do not check parameters
-    Encryptors.delux(secretCharSequenceField, "salt"); // compliant because we do not check non-final fields
-    Encryptors.delux(convertToCharSequence("password"), "salt"); // compliant because we do not check calls to methods defined out of String
+    Encryptors.delux(charSequenceParameter, "salt");
+    Encryptors.delux(secretCharSequenceField, "salt");
+    Encryptors.delux(convertToCharSequence("password"), "salt");
 
     CharSequence stringHiddenInACharSequence = "abc";
     // method matcher doesn't resolve the "String" runtime type but only the CharSequence type
-    Encryptors.delux(stringHiddenInACharSequence.subSequence(0, 3), "salt"); // compliant, false-negative, CharSequence could be mutable like a StringBuilder
+    Encryptors.delux(stringHiddenInACharSequence.subSequence(0, 3), "salt");
 
     StringBuilder constantStringBuilder = new StringBuilder(3);
     constantStringBuilder.append("abc"); // limitation, we don't analyze all "append(...)" of mutable object
-    Encryptors.delux(constantStringBuilder, "salt"); // compliant, false-negative, mutable object are not supported
+    Encryptors.delux(constantStringBuilder, "salt");
 
     StringBuilder nonConstantStringBuilder = new StringBuilder(3);
     nonConstantStringBuilder.append(secretParameter);
-    Encryptors.delux(nonConstantStringBuilder, "salt"); // compliant
+    Encryptors.delux(nonConstantStringBuilder, "salt");
 
     Jwts.builder()
-      .signWith(SignatureAlgorithm.HS256, secretParameter); // Compliant
+      .signWith(SignatureAlgorithm.HS256, secretParameter);
 
     Jwts.parser()
-      .setSigningKey(secretParameter) // Compliant
+      .setSigningKey(secretParameter)
       .parseClaimsJws("01234567890123456789");
   }
 
@@ -294,21 +294,21 @@ public class HardCodedCredentialsShouldNotBeUsedCheckSample {
     String defaultKeyStorePassword = getProperty("MY_SECRET");
 
     char[] passwd = defaultKeyStorePassword.toCharArray();
-    keyStore.load(in, passwd);  // Compliant, we should not raise when the password is recovered from an external source
+    keyStore.load(in, passwd);
 
     String withDefault = getProperty("MY_SECRET", "DEFAULT");
     char[] passwdWithDefaultFallback = withDefault.toCharArray();
-    keyStore.load(in, passwdWithDefaultFallback); // Compliant, we should not raise when the password is recovered from an external source
+    keyStore.load(in, passwdWithDefaultFallback);
 
     char[] conditionalPasswd = parameter == null ? defaultKeyStorePassword.toCharArray() : parameter.toCharArray();
-    keyStore.load(in, conditionalPasswd); // Compliant, we should not raise when the password is recovered from a conditional
+    keyStore.load(in, conditionalPasswd);
   }
 
   public static void nonCompliantFromNewObject(String parameterSecret) throws ServletException {
     // String based
     HttpServletRequest request = new HttpServletRequestWrapper(null);
     String secret = new String(parameterSecret);
-    request.login("user", secret); // Compliant
+    request.login("user", secret);
   }
 
   private static byte[] convertToByteArray(final String string) {
@@ -330,6 +330,6 @@ public class HardCodedCredentialsShouldNotBeUsedCheckSample {
   void fun() {
     char[] chars = "testme".toCharArray();
     byte[] bytes = String.valueOf(chars).getBytes(StandardCharsets.UTF_8);
-    SHA256.getHMAC(bytes, bytes); // Noncompliant
+    SHA256.getHMAC(bytes, bytes);
   }
 }

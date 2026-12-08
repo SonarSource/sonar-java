@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6209",
+          "level": "warning",
+          "message": {
+            "text": "Remove this field that will be ignored during record serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RecordSerializationIgnoredMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 46,
+                  "endLine": 16,
+                  "endColumn": 68
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6209",
+          "level": "warning",
+          "message": {
+            "text": "Remove this method that will be ignored during record serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RecordSerializationIgnoredMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 18,
+                  "endLine": 19,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6209",
+          "level": "warning",
+          "message": {
+            "text": "Remove this method that will be ignored during record serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RecordSerializationIgnoredMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 18,
+                  "endLine": 21,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6209",
+          "level": "warning",
+          "message": {
+            "text": "Remove this method that will be ignored during record serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RecordSerializationIgnoredMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 18,
+                  "endLine": 22,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6209",
+          "level": "warning",
+          "message": {
+            "text": "Remove this method that will be ignored during record serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RecordSerializationIgnoredMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 27,
+                  "endLine": 23,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6209",
+          "level": "warning",
+          "message": {
+            "text": "Remove this method that will be ignored during record serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RecordSerializationIgnoredMembersCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 27,
+                  "endLine": 24,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

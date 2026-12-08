@@ -11,17 +11,17 @@ import org.apache.commons.lang.RandomStringUtils;
 class PseudoRandomCheckNoContextSample {
 
   void neutralMethod() {
-    Random r = new Random(); // Compliant
+    Random r = new Random();
     int v = r.nextInt();
 
-    JVMRandom j = new JVMRandom(); // Compliant
+    JVMRandom j = new JVMRandom();
     double d1 = j.nextDouble();
 
-    double d2 = Math.random(); // Compliant
-    int v2 = ThreadLocalRandom.current().nextInt(); // Compliant
+    double d2 = Math.random();
+    int v2 = ThreadLocalRandom.current().nextInt();
 
-    float f1 = RandomUtils.nextFloat(); // Compliant
-    String s1 = RandomStringUtils.random(1); // Compliant
+    float f1 = RandomUtils.nextFloat();
+    String s1 = RandomStringUtils.random(1);
   }
 
   int doWork(int input) {

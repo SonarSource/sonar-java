@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 9,
+                  "endLine": 120,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 10,
+                  "endLine": 31,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 28,
+                  "endLine": 35,
+                  "endColumn": 52
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 9,
+                  "endLine": 37,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 10,
+                  "endLine": 42,
+                  "endColumn": 34
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 9,
+                  "endLine": 62,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"equals()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 9,
+                  "endLine": 8,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().isEmpty()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 9,
+                  "endLine": 116,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 116,
+                        "startColumn": 27,
+                        "endLine": 116,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": ".isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().isEmpty()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 9,
+                  "endLine": 126,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 126,
+                        "startColumn": 27,
+                        "endLine": 126,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": ".isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().isEmpty()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 11,
+                        "endLine": 13,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ".isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().isEmpty()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 9,
+                  "endLine": 130,
+                  "endColumn": 65
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 130,
+                        "startColumn": 44,
+                        "endLine": 130,
+                        "endColumn": 65
+                      },
+                      "insertedContent": {
+                        "text": ".isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().isEmpty()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 13,
+                  "endLine": 50,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 15,
+                        "endLine": 50,
+                        "endColumn": 36
+                      },
+                      "insertedContent": {
+                        "text": ".isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().isEmpty()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 9,
+                  "endLine": 66,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"isEmpty()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 66,
+                        "startColumn": 11,
+                        "endLine": 66,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": ".isEmpty()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S3033",
+          "level": "warning",
+          "message": {
+            "text": "Replace \"toString().length()\" with \"isEmpty()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "UseIsEmptyToTestEmptinessOfStringBuilderCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 9,
+                  "endLine": 19,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

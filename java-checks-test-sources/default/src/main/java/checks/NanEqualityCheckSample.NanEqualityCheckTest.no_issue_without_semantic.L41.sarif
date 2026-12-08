@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 16,
+                  "endLine": 11,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 20,
+                  "endLine": 25,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 20,
+                  "endLine": 27,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 20,
+                  "endLine": 32,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 23,
+                  "endLine": 38,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 24,
+                  "endLine": 40,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 18,
+                  "endLine": 42,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 14,
+                  "endLine": 47,
+                  "endColumn": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 11,
+                  "endLine": 52,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 13,
+                  "endLine": 54,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 85,
+                  "startColumn": 11,
+                  "endLine": 85,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 13,
+                  "endLine": 87,
+                  "endColumn": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 11,
+                  "endLine": 89,
+                  "endColumn": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Double.isNaN()\" instead of comparison with \"Double.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 16,
+                  "endLine": 9,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Float.isNaN()\" instead of comparison with \"Float.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 15,
+                  "endLine": 17,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9147",
+          "level": "warning",
+          "message": {
+            "text": "Use \"Float.isNaN()\" instead of comparison with \"Float.NaN\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "NanEqualityCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 15,
+                  "endLine": 19,
+                  "endColumn": 17
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

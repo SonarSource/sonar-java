@@ -1,0 +1,1095 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 9,
+                  "endLine": 102,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 20,
+                  "endLine": 102,
+                  "endColumn": 27
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 9,
+                  "endLine": 108,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 21,
+                  "endLine": 108,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 20,
+                  "endLine": 112,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 9,
+                  "endLine": 112,
+                  "endColumn": 16
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 9,
+                  "endLine": 116,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 21,
+                  "endLine": 116,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 9,
+                  "endLine": 120,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 21,
+                  "endLine": 120,
+                  "endColumn": 27
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 9,
+                  "endLine": 131,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 29,
+                  "endLine": 131,
+                  "endColumn": 35
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 18,
+                  "endLine": 136,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 9,
+                  "endLine": 136,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 19,
+                  "endLine": 139,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 9,
+                  "endLine": 139,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 18,
+                  "endLine": 142,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 9,
+                  "endLine": 142,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 19,
+                  "endLine": 145,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 9,
+                  "endLine": 145,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 157,
+                  "startColumn": 9,
+                  "endLine": 157,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 157,
+                  "startColumn": 22,
+                  "endLine": 157,
+                  "endColumn": 31
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 9,
+                  "endLine": 163,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 19,
+                  "endLine": 163,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9,
+                  "endLine": 29,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 19,
+                  "endLine": 29,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 19,
+                  "endLine": 34,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 9,
+                  "endLine": 34,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 18,
+                  "endLine": 39,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 9,
+                  "endLine": 39,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 9,
+                  "endLine": 44,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 19,
+                  "endLine": 44,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 9,
+                  "endLine": 49,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 20,
+                  "endLine": 49,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 19,
+                  "endLine": 54,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 9,
+                  "endLine": 54,
+                  "endColumn": 15
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 9,
+                  "endLine": 59,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 19,
+                  "endLine": 59,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 18,
+                  "endLine": 64,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 9,
+                  "endLine": 64,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 19,
+                  "endLine": 69,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 29,
+                  "endLine": 69,
+                  "endColumn": 36
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 9,
+                  "endLine": 69,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 19,
+                  "endLine": 69,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 10,
+                  "endLine": 73,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 20,
+                  "endLine": 73,
+                  "endColumn": 26
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 20,
+                  "endLine": 73,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 31,
+                  "endLine": 73,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 10,
+                  "endLine": 77,
+                  "endColumn": 16
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 22,
+                  "endLine": 77,
+                  "endColumn": 28
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 9,
+                  "endLine": 83,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 18,
+                  "endLine": 83,
+                  "endColumn": 24
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9392",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant range check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 9,
+                  "endLine": 87,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "RedundantRangeCheckCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 19,
+                  "endLine": 87,
+                  "endColumn": 25
+                }
+              },
+              "message": {
+                "text": "Implying check"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

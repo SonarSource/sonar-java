@@ -8,51 +8,51 @@ interface InnerClassInInterfaceCheckSample {
 
   void doSomething();
 
-  class DefaultImpl implements InnerClassInInterfaceCheckSample { // Noncompliant {{Move this class out of this interface.}}
-//      ^^^^^^^^^^^
+  class DefaultImpl implements InnerClassInInterfaceCheckSample {
+
     @Override
     public void doSomething() {
     }
   }
 
-  class Empty {} // Noncompliant
-//      ^^^^^
+  class Empty {}
 
-  static class ExplicitlyStatic {} // Noncompliant
-//             ^^^^^^^^^^^^^^^^
 
-  abstract class AbstractHelper {} // Compliant - abstract classes are contract-like
+  static class ExplicitlyStatic {}
 
-  interface NestedContract { // Compliant - nested interface
+
+  abstract class AbstractHelper {}
+
+  interface NestedContract {
     void process();
   }
 
-  enum Status { // Compliant - enums for contract constants
+  enum Status {
     ACTIVE, INACTIVE
   }
 
-  record Payload(String data, int size) {} // Compliant - record as data carrier
+  record Payload(String data, int size) {}
 
-  @interface Marker {} // Compliant - annotation type
+  @interface Marker {}
 
   interface InnerInterface {
-    class InnerInNested {} // Noncompliant
-//        ^^^^^^^^^^^^^
+    class InnerInNested {}
+
   }
 }
 
 interface ExtendedInterface extends Comparable<ExtendedInterface> {
-  class Helper { // Noncompliant
-//      ^^^^^^
+  class Helper {
+
     public int compare(ExtendedInterface a, ExtendedInterface b) {
       return 0;
     }
   }
 
-  class First {} // Noncompliant
-//      ^^^^^
-  class Second {} // Noncompliant
-//      ^^^^^^
+  class First {}
+
+  class Second {}
+
 }
 
 interface WithHelperTypes {
@@ -73,33 +73,33 @@ interface WithHelperTypes {
     return new Created();
   }
 
-  class Result {} // Compliant - return type of an interface method
+  class Result {}
 
-  class Request {} // Compliant - parameter type of an interface method
+  class Request {}
 
-  class ComputationException extends Exception {} // Compliant - exception thrown by an interface method
+  class ComputationException extends Exception {}
 
-  class Wrapped {} // Compliant - type argument of a return type
+  class Wrapped {}
 
-  class Element {} // Compliant - nested type argument of a parameter type
+  class Element {}
 
-  class Qualified {} // Compliant - qualified parameter type
+  class Qualified {}
 
-  class Defaulted {} // Compliant - return type of a default method
+  class Defaulted {}
 
-  class Created {} // Compliant - return type of a static method
+  class Created {}
 
-  class Unused {} // Noncompliant
-//      ^^^^^^
+  class Unused {}
 
-  class UsedInBodyOnly {} // Noncompliant
-//      ^^^^^^^^^^^^^^
+
+  class UsedInBodyOnly {}
+
   default void useInBody() {
     UsedInBodyOnly local = new UsedInBodyOnly();
   }
 
-  class ParameterName {} // Noncompliant
-//      ^^^^^^^^^^^^^
+  class ParameterName {}
+
   void named(String ParameterName);
 }
 
@@ -109,11 +109,11 @@ interface WithNameCollisionsInSignatures {
 
   <Element> Element typeParameter();
 
-  class Optional {} // Noncompliant
-//      ^^^^^^^^
+  class Optional {}
 
-  class Element {} // Noncompliant
-//      ^^^^^^^
+
+  class Element {}
+
 }
 
 interface WithImplementationsUsedInSignatures {
@@ -124,8 +124,8 @@ interface WithImplementationsUsedInSignatures {
 
   Qualified qualified();
 
-  class Nested implements WithImplementationsUsedInSignatures { // Noncompliant
-//      ^^^^^^
+  class Nested implements WithImplementationsUsedInSignatures {
+
     @Override
     public WithImplementationsUsedInSignatures copy(Nested other) {
       return this;
@@ -140,8 +140,8 @@ interface WithImplementationsUsedInSignatures {
     }
   }
 
-  class Generic<T> implements WithImplementationsUsedInSignatures, Comparable<Generic<T>> { // Noncompliant
-//      ^^^^^^^
+  class Generic<T> implements WithImplementationsUsedInSignatures, Comparable<Generic<T>> {
+
     @Override
     public WithImplementationsUsedInSignatures copy(Nested other) {
       return this;
@@ -160,8 +160,8 @@ interface WithImplementationsUsedInSignatures {
     }
   }
 
-  class Qualified implements checks.WithImplementationsUsedInSignatures { // Noncompliant
-//      ^^^^^^^^^
+  class Qualified implements checks.WithImplementationsUsedInSignatures {
+
     @Override
     public WithImplementationsUsedInSignatures copy(Nested other) {
       return this;
@@ -181,7 +181,7 @@ interface ComparableUser {
 
   Helper helper();
 
-  class Helper implements Comparable<ComparableUser> { // Compliant - helper type, does not implement the enclosing interface
+  class Helper implements Comparable<ComparableUser> {
     @Override
     public int compareTo(ComparableUser o) {
       return 0;
@@ -193,7 +193,7 @@ interface WithBuilder {
 
   String name();
 
-  class Builder { // Compliant - builder pattern
+  class Builder {
     private String name;
 
     public Builder name(String name) {
@@ -202,23 +202,23 @@ interface WithBuilder {
     }
   }
 
-  class WithBuilderBuilder {} // Compliant - builder pattern
+  class WithBuilderBuilder {}
 }
 
-class TopLevelClass { // Compliant - not inside an interface
-  class InnerClass {} // Compliant - class inside class
+class TopLevelClass {
+  class InnerClass {}
 
-  interface InnerInterface {} // Compliant - interface inside class
+  interface InnerInterface {}
 }
 
 enum TopLevelEnum {
   VALUE;
-  class Helper {} // Compliant - class inside enum
+  class Helper {}
 }
 
 interface WithDefaultMethod {
   default Runnable createAction() {
-    return new Runnable() { // Compliant - anonymous class
+    return new Runnable() {
       @Override
       public void run() {
       }
@@ -227,13 +227,13 @@ interface WithDefaultMethod {
 }
 
 @interface AnnotationWithClass {
-  class Helper {} // Compliant - annotation types are not interfaces
+  class Helper {}
 }
 
 interface WithNestedClassHierarchy {
-  class Outer { // Noncompliant
-//      ^^^^^
-    class Inner {} // Compliant - parent is a class, not an interface
+  class Outer {
+
+    class Inner {}
   }
 }
 
@@ -243,12 +243,12 @@ interface WithGenericHelperTypes {
 
   void consume(List<GenericElement<String>> elements);
 
-  class GenericResult<T> {} // Compliant - generic return type of an interface method
+  class GenericResult<T> {}
 
-  class GenericRequest<T> {} // Compliant - generic parameter type of an interface method
+  class GenericRequest<T> {}
 
-  class GenericElement<T> {} // Compliant - generic type argument of a parameter type
+  class GenericElement<T> {}
 
-  class GenericUnused<T> {} // Noncompliant
-//      ^^^^^^^^^^^^^
+  class GenericUnused<T> {}
+
 }

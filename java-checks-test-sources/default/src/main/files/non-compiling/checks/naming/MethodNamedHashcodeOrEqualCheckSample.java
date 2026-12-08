@@ -1,5 +1,5 @@
 class A extends Unkwown {
-    int hashcode() { // Compliant as it might override from Unkwown
+    int hashcode() {
         return 0;
     }
 }

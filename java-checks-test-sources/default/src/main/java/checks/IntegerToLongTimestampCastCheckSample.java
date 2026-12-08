@@ -12,69 +12,69 @@ class IntegerToLongTimestampCastCheckSample {
 
   void noncompliantImplicitWidening() {
     int intVar = 1000;
-    new Date(intVar); // Noncompliant {{Use a "long" value to represent this timestamp.}}
-//           ^^^^^^
-    Instant.ofEpochSecond(intVar); // Noncompliant
-    Instant.ofEpochMilli(intVar); // Noncompliant
-    new Timestamp(intVar); // Noncompliant
+    new Date(intVar);
+
+    Instant.ofEpochSecond(intVar);
+    Instant.ofEpochMilli(intVar);
+    new Timestamp(intVar);
   }
 
   void noncompliantExplicitCast() {
     int intVar = 1000;
-    new Date((long) intVar); // Noncompliant
-    Instant.ofEpochSecond((long) intVar); // Noncompliant
-    Instant.ofEpochMilli((long) intVar); // Noncompliant
-    new Timestamp((long) intVar); // Noncompliant
+    new Date((long) intVar);
+    Instant.ofEpochSecond((long) intVar);
+    Instant.ofEpochMilli((long) intVar);
+    new Timestamp((long) intVar);
   }
 
   void noncompliantArithmeticOverflow() {
     int days = 365;
-    new Date((long) (days * 24 * 60 * 60 * 1000)); // Noncompliant
+    new Date((long) (days * 24 * 60 * 60 * 1000));
   }
 
   void noncompliantCalendar() {
     int intVar = 1000;
     Calendar cal = Calendar.getInstance();
-    cal.setTimeInMillis(intVar); // Noncompliant
-    cal.setTimeInMillis((long) intVar); // Noncompliant
+    cal.setTimeInMillis(intVar);
+    cal.setTimeInMillis((long) intVar);
   }
 
   void noncompliantGregorianCalendar() {
     int intVar = 1000;
     GregorianCalendar cal = new GregorianCalendar();
-    cal.setTimeInMillis(intVar); // Noncompliant
+    cal.setTimeInMillis(intVar);
   }
 
   void noncompliantNarrowingCast() {
     long longVar = 1234567890L;
-    new Date((int) longVar); // Noncompliant
+    new Date((int) longVar);
   }
 
   void noncompliantOtherNarrowTypes() {
     short shortVar = 100;
     byte byteVar = 10;
     char charVar = 'A';
-    new Date((long) shortVar); // Noncompliant
-    new Date((long) byteVar); // Noncompliant
-    new Date((long) charVar); // Noncompliant
+    new Date((long) shortVar);
+    new Date((long) byteVar);
+    new Date((long) charVar);
   }
 
   void noncompliantMethodReturn() {
-    new Date(getSeconds()); // Noncompliant
+    new Date(getSeconds());
   }
 
   void noncompliantIntConstant() {
-    Instant.ofEpochSecond(INT_CONSTANT); // Noncompliant
+    Instant.ofEpochSecond(INT_CONSTANT);
   }
 
   void noncompliantOfEpochSecondTwoArgs() {
     int intVar = 1000;
-    Instant.ofEpochSecond(intVar, 0L); // Noncompliant
+    Instant.ofEpochSecond(intVar, 0L);
   }
 
   void noncompliantParenthesized() {
     int intVar = 1000;
-    new Date((intVar)); // Noncompliant
+    new Date((intVar));
   }
 
   void compliantIntLiteral() {

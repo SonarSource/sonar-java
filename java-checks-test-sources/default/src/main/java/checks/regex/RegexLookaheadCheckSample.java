@@ -9,22 +9,22 @@ public class RegexLookaheadCheckSample {
 
   public void test(String str) {
     // Positive lookahead
-    compile("(?=a)b"); // Noncompliant {{Remove or fix this lookahead assertion that can never be true.}}
-//           ^^^^^
-    compile("(?=ac)ab"); // Noncompliant
-    compile("(?=a)bc"); // Noncompliant
+    compile("(?=a)b");
+
+    compile("(?=ac)ab");
+    compile("(?=a)bc");
     compile("(?=a)a");
     compile("(?=a)..");
-    compile("(?=a)ab"); // Compliant: "a" is a prefix of "ab" and will match "ab"
+    compile("(?=a)ab");
     compile("a(?=b)");
     compile("(?=abc)ab");
     compile("(?=abc)abcd");
 
     // Negative Lookahead
-    compile("(?!a)a"); // Noncompliant
-    compile("(?!ab)ab"); // Noncompliant
-    compile("(?!a)ab").matcher(str).find(); // Noncompliant
-    compile("(?!abc)abcd"); // Noncompliant
+    compile("(?!a)a");
+    compile("(?!ab)ab");
+    compile("(?!a)ab").matcher(str).find();
+    compile("(?!abc)abcd");
     compile("(?!ab)..");
 
     // Lookbehind are not considered
@@ -33,37 +33,37 @@ public class RegexLookaheadCheckSample {
 
     // Match type can influence the result:
     // With "partial" match, "both" or "unknown", what comes after can be a prefix:
-    compile("(?=abc)ab").matcher(str).find(); // Compliant: "ab" can be a prefix of "abc" and will match "abc"
-    Matcher bothMatcher = compile("(?=abc)ab").matcher(str); // Compliant: "ab" can be a prefix of "abc" and will match "abc"
-    bothMatcher.find(); // Compliant
+    compile("(?=abc)ab").matcher(str).find();
+    Matcher bothMatcher = compile("(?=abc)ab").matcher(str);
+    bothMatcher.find();
     bothMatcher.matches(); // Will never match, but no issue reported on the regex
-    compile("(?=abc)ab"); // Compliant, match is unknown
+    compile("(?=abc)ab");
     // Same for negative lookahead:
-    compile("(?!abc)ab").matcher(str).find(); // Compliant
-    Matcher bothMatcherNegative = compile("(?!abc)ab").matcher(str); // Compliant: "ab" can be a prefix of "abc" and will match "abc"
-    bothMatcherNegative.find(); // Compliant
+    compile("(?!abc)ab").matcher(str).find();
+    Matcher bothMatcherNegative = compile("(?!abc)ab").matcher(str);
+    bothMatcherNegative.find();
     bothMatcherNegative.matches(); // Will never match, but no issue reported on the regex
-    compile("(?!abc)ab"); // Compliant, match is unknown
+    compile("(?!abc)ab");
 
     // For full match, what comes after can not be a prefix of the lookahead, we report additional issues:
-    compile("(?=abc)ab").matcher(str).matches(); // Noncompliant
+    compile("(?=abc)ab").matcher(str).matches();
     // For negative lookahead, the continuation can still be a prefix
-    compile("(?!abc)ab").matcher(str).matches(); // Compliant: will match "ab"
+    compile("(?!abc)ab").matcher(str).matches();
 
-    compile("a(?!:abc):ab").matcher(str).matches(); // Compliant, match "a:ab"
+    compile("a(?!:abc):ab").matcher(str).matches();
     compile("a(?!:..c):ab").matcher(str).matches();
     compile("a(?!:abc):ab").matcher(str).find();
 
     // Other examples
-    str.matches("(?=.*foo-bar)\\w*"); // Noncompliant
+    str.matches("(?=.*foo-bar)\\w*");
     compile("(?=.*foo-bar)\\w*$"); // False negative because boundaries aren't yet supported by intersects
-    compile("(?=.*foo-bar)\\w*"); // Compliant because foo-bar can match after the \\w* finishes matching
+    compile("(?=.*foo-bar)\\w*");
 
-    compile("(?=.*foo)(?=.*bar)(?=.*baz)rest-of-pattern-baz").matcher(str).find(); // Compliant, foo and bar may appear after the (partial) match
+    compile("(?=.*foo)(?=.*bar)(?=.*baz)rest-of-pattern-baz").matcher(str).find();
     compile("(?=.*foo)(?=.*bar)(?=.*baz)rest-of-pattern-baz").matcher(str).matches(); // FN because there are consecutive lookaheads and intersects can't handle lookaheads
 
     // string regex and pattern regex share the same string literal
-    String pattern_str = "(?=a)b"; // Noncompliant
+    String pattern_str = "(?=a)b";
     Pattern pattern = compile(pattern_str);
     "".matches(pattern_str);
     pattern.matcher("").matches();

@@ -2,72 +2,72 @@ package checks;
 
 interface RedundantModifierInterface {
   void method1();
-  public void method2(); // Noncompliant {{"public" is redundant in this context.}}
-//^^^^^^
-  abstract void method3(); // Noncompliant {{"abstract" is redundant in this context.}}
+  public void method2();
+
+  abstract void method3();
   int field1 = 1;
-  public int field2 = 1; // Noncompliant
-  static int field3 = 1; // Noncompliant
-  final int field4 = 1; // Noncompliant {{"final" is redundant in this context.}}
+  public int field2 = 1;
+  static int field3 = 1;
+  final int field4 = 1;
 
 
-  static interface InnerInterface {} // Noncompliant {{"static" is redundant in this context.}}
-//^^^^^^
-  public interface InnerInterface2 {} // Noncompliant {{"public" is redundant in this context.}}
-//^^^^^^
-  static final class InnerClass {} // Noncompliant {{"static" is redundant in this context.}}
-  public final class InnerClass2 {} // Noncompliant {{"public" is redundant in this context.}}
+  static interface InnerInterface {}
+
+  public interface InnerInterface2 {}
+
+  static final class InnerClass {}
+  public final class InnerClass2 {}
 }
 
 public @interface RedundantModifierCheckSample {
   String method1();
-  public String method2(); // Noncompliant
- // Noncompliant@+1
-  public static class InnerClass {} // Noncompliant
+  public String method2();
+
+  public static class InnerClass {}
 }
 
 @interface RedundantModifierAnnotation {
   String method1();
-  public String method2(); // Noncompliant
- // Noncompliant@+1
-  public static interface InnerInterface {} // Noncompliant
+  public String method2();
+
+  public static interface InnerInterface {}
 }
 
 final class RedundantModifierClassFinal {
   static {
 
   }
-  private RedundantModifierClassFinal() { // Compliant
+  private RedundantModifierClassFinal() {
 
   }
   void method1() {}
-  final void method2() {} // Noncompliant
+  final void method2() {}
   final int field = 1;
   final class InnerClass {}
 }
 
 class RedundantModifierNonFinalClass {
   final void method2() {}
-  public static interface InnerInterface {} // Noncompliant {{"static" is redundant in this context.}}
+  public static interface InnerInterface {}
   public static final class NestedClass {}
 }
 enum RedundantModifierFoo {
   RedundantModifierFoo("");
 
-  private RedundantModifierFoo(String s) {} // Noncompliant {{"private" is redundant in this context.}}
+  private RedundantModifierFoo(String s) {}
 }
 enum RedundantModifierFoo2 {
   RedundantModifierFoo2("");
 
   RedundantModifierFoo2(String s) {}
-  public static interface InnerInterface {} // Noncompliant {{"static" is redundant in this context.}}
+  public static interface InnerInterface {}
   public static final class NestedClass {}
 }
 
-final record RedundantModifierRecord() { // Noncompliant {{"final" is redundant in this context.}}
+final record RedundantModifierRecord() {
   void foo() { }
 }
 
 record RedundantModifierRecord2() {
-  final void foo() { } // Noncompliant {{"final" is redundant in this context.}}
+  final void foo() { }
 }

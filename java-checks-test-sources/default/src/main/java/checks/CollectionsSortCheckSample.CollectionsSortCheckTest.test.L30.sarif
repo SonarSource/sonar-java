@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 17,
+                  "endLine": 13,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 5,
+                        "endLine": 13,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "myList.sort(null)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 17,
+                  "endLine": 17,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 17,
+                        "startColumn": 5,
+                        "endLine": 17,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "myList.sort(Comparator.naturalOrder())"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 17,
+                  "endLine": 21,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 21,
+                        "startColumn": 5,
+                        "endLine": 21,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": "myList.sort(myComparator)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 17,
+                  "endLine": 29,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 5,
+                        "endLine": 29,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "arrayList.sort(null)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 17,
+                  "endLine": 33,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 5,
+                        "endLine": 33,
+                        "endColumn": 33
+                      },
+                      "insertedContent": {
+                        "text": "linkedList.sort(null)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 17,
+                  "endLine": 38,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 38,
+                        "startColumn": 5,
+                        "endLine": 38,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "getList().sort(null)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 17,
+                  "endLine": 43,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 43,
+                        "startColumn": 5,
+                        "endLine": 43,
+                        "endColumn": 35
+                      },
+                      "insertedContent": {
+                        "text": "(flag ? a : b).sort(null)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9412",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"Collections.sort()\" with \"List.sort()\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CollectionsSortCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 27,
+                  "endLine": 50,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace with \"List.sort()\""
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "CollectionsSortCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 5,
+                        "endLine": 50,
+                        "endColumn": 39
+                      },
+                      "insertedContent": {
+                        "text": "myList.sort(null)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

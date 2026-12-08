@@ -5,43 +5,43 @@ import java.util.Optional;
 public class RawTypeCheckSample {
 
   void foo() {
-    GenericClass v; // Noncompliant {{Provide the parametrized type for this generic.}}
-//  ^^^^^^^^^^^^
-    v = new GenericClass(); // Noncompliant {{Provide the parametrized type for this generic.}}
-//          ^^^^^^^^^^^^
-    v = new RawTypeCheckSample.GenericClass(); // Noncompliant
-//                             ^^^^^^^^^^^^
+    GenericClass v;
 
-    v = new GenericClass<>(); // Compliant
-    v = new GenericClass<String>(); // Compliant
+    v = new GenericClass();
+
+    v = new RawTypeCheckSample.GenericClass();
+
+
+    v = new GenericClass<>();
+    v = new GenericClass<String>();
 
     RawTypeCheckSample t;
 
     @SuppressWarnings("rawtypes")
-    Optional o2; // Noncompliant
-    Optional<String> o1 = Optional.empty(); // Compliant
+    Optional o2;
+    Optional<String> o1 = Optional.empty();
   }
 
-  GenericClass bar() { return null; } // Noncompliant
+  GenericClass bar() { return null; }
 
   static class GenericClass<T> { }
   interface GenericInterface<T> { }
 
-  abstract static class InnerClass1 extends GenericClass { // Noncompliant {{Provide the parametrized type for this generic.}}
-//                                          ^^^^^^^^^^^^
-    abstract GenericClass bar(); // Noncompliant
-    abstract void qix(GenericClass gc); // Noncompliant
+  abstract static class InnerClass1 extends GenericClass {
+
+    abstract GenericClass bar();
+    abstract void qix(GenericClass gc);
   }
 
   static class InnerClass2 extends InnerClass1 {
-    @Override GenericClass bar() { return null; } // Compliant - override
-    @Override void qix(GenericClass gc) { } // Compliant - override
+    @Override GenericClass bar() { return null; }
+    @Override void qix(GenericClass gc) { }
   }
 
-  static class InnerClass3 implements GenericInterface { } // Noncompliant {{Provide the parametrized type for this generic.}}
-//                                    ^^^^^^^^^^^^^^^^
-  static class InnerClass4 implements GenericInterface<GenericClass> {} // Noncompliant
-//                                                     ^^^^^^^^^^^^
-  enum InnerEnum implements GenericInterface { } // Noncompliant
-//                          ^^^^^^^^^^^^^^^^
+  static class InnerClass3 implements GenericInterface { }
+
+  static class InnerClass4 implements GenericInterface<GenericClass> {}
+
+  enum InnerEnum implements GenericInterface { }
+
 }

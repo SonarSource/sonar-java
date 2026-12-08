@@ -77,16 +77,16 @@ public class UnusedStringBuilderCheckSample {
   }
 
   public void unused() {
-    StringBuilder sb = new StringBuilder(); // Noncompliant {{Consume or remove this unused StringBuilder}}
-//                ^^
+    StringBuilder sb = new StringBuilder();
+
     sb.append("Hello");
     sb.append("!");
     System.out.println("Hello!");
   }
 
   public void unusedNoOperationsAtAll() {
-    StringBuilder sb = new StringBuilder(); // Noncompliant {{Consume or remove this unused StringBuilder}}
-//                ^^
+    StringBuilder sb = new StringBuilder();
+
   }
 
   public String usedTerminalSubstring() {
@@ -136,16 +136,16 @@ public class UnusedStringBuilderCheckSample {
 
   private void assignedRhs(Supplier<StringBuilder> supplier) {
     // FP, because sb escapes analysis, but we do not handle it.
-    StringBuilder sb = new StringBuilder(); // Noncompliant {{Consume or remove this unused StringBuilder}}
-//                ^^
+    StringBuilder sb = new StringBuilder();
+
     sb.append("assignment");
     StringBuilder sb2 = sb;
     System.out.println(sb2);
   }
 
   private String unusedConstructorWithArgument() {
-    StringBuilder sb = new StringBuilder("Hello"); // Noncompliant {{Consume or remove this unused StringBuilder}}
-//                ^^
+    StringBuilder sb = new StringBuilder("Hello");
+
     sb.append("!");
     return "Hello!";
   }
@@ -165,8 +165,8 @@ public class UnusedStringBuilderCheckSample {
   }
 
   public void unusedStringBuffer() {
-    StringBuffer stringBuffer = new StringBuffer(); // Noncompliant {{Consume or remove this unused StringBuffer}}
-//               ^^^^^^^^^^^^
+    StringBuffer stringBuffer = new StringBuffer();
+
     stringBuffer.append("Hello");
     stringBuffer.append("!");
     System.out.println("Hello!");
@@ -184,15 +184,15 @@ public class UnusedStringBuilderCheckSample {
   }
 
   String unusedManyChainedCalls() {
-    StringBuilder sb = new StringBuilder(); // Noncompliant {{Consume or remove this unused StringBuilder}}
-//                ^^
+    StringBuilder sb = new StringBuilder();
+
     sb.append("a").append("b");
     return "ab";
   }
 
  String unusedManyChainedCallsAssign() {
-    StringBuilder sb = new StringBuilder(); // Noncompliant {{Consume or remove this unused StringBuilder}}
-//                ^^
+    StringBuilder sb = new StringBuilder();
+
     StringBuilder sb2 = sb.append("a").append("b");
     return "ab";
   }

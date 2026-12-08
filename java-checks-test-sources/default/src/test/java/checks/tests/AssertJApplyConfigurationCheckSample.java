@@ -4,37 +4,37 @@ import org.assertj.core.configuration.Configuration;
 
 public class AssertJApplyConfigurationCheckSample {
   void notApplied() {
-    Configuration configuration = new Configuration(); // Noncompliant {{Apply this configuration with apply() or applyAndDisplay().}}
-//                ^^^^^^^^^^^^^
+    Configuration configuration = new Configuration();
+
     configuration.setComparingPrivateFields(true);
     configuration.setMaxElementsForPrinting(1001);
   }
 
   void apply() {
-    Configuration configuration = new Configuration(); // Compliant
+    Configuration configuration = new Configuration();
     configuration.setComparingPrivateFields(true);
     configuration.apply();
   }
 
   void applyAndDisplay() {
-    Configuration configuration = new Configuration(); // Compliant
+    Configuration configuration = new Configuration();
     configuration.setComparingPrivateFields(true);
     configuration.applyAndDisplay();
   }
 
   void notAppliedFN() {
-    Configuration configuration = getConfiguration(); // Compliant, FN
+    Configuration configuration = getConfiguration();
     configuration.setComparingPrivateFields(true);
   }
 
   void appliedInOtherMethod() {
-    Configuration configuration = new Configuration(); // Compliant
+    Configuration configuration = new Configuration();
     configuration.setComparingPrivateFields(true);
     applyConfiguration(configuration);
   }
 
   void appliedChangedInOtherMethod() {
-    Configuration configuration = new Configuration(); // Compliant, FN, we can not know if the configuration will be applied in the method call.
+    Configuration configuration = new Configuration();
     setComparingConfiguration(configuration);
   }
 

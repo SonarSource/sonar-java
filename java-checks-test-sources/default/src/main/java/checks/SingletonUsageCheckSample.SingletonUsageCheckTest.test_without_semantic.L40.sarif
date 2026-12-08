@@ -1,0 +1,527 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 23,
+                  "endLine": 123,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 48,
+                  "endLine": 130,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 26,
+                  "endLine": 129,
+                  "endColumn": 41
+                }
+              },
+              "message": {
+                "text": "Singleton helper"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 13,
+                  "endLine": 127,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 23,
+                  "endLine": 144,
+                  "endColumn": 80
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 83,
+                  "endLine": 145,
+                  "endColumn": 86
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 149,
+                  "startColumn": 13,
+                  "endLine": 149,
+                  "endColumn": 70
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 23,
+                  "endLine": 27,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 41,
+                  "endLine": 30,
+                  "endColumn": 49
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 13,
+                  "endLine": 33,
+                  "endColumn": 33
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 9,
+                  "endLine": 39,
+                  "endColumn": 46
+                }
+              },
+              "message": {
+                "text": "Value assignment"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 23,
+                  "endLine": 55,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 45,
+                  "endLine": 57,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 13,
+                  "endLine": 59,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 9,
+                  "endLine": 63,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "Value assignment"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 23,
+                  "endLine": 74,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 40,
+                  "endLine": 76,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 13,
+                  "endLine": 78,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 9,
+                  "endLine": 82,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "Value assignment"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 23,
+                  "endLine": 8,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 52,
+                  "endLine": 11,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 13,
+                  "endLine": 15,
+                  "endColumn": 38
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "A Singleton implementation was detected. Make sure the use of the Singleton pattern is required and the implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 23,
+                  "endLine": 92,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 46,
+                  "endLine": 97,
+                  "endColumn": 54
+                }
+              },
+              "message": {
+                "text": "Singleton field"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 26,
+                  "endLine": 96,
+                  "endColumn": 41
+                }
+              },
+              "message": {
+                "text": "Singleton helper"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 13,
+                  "endLine": 94,
+                  "endColumn": 30
+                }
+              },
+              "message": {
+                "text": "Private constructor"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6548",
+          "level": "warning",
+          "message": {
+            "text": "An Enum-based Singleton implementation was detected. Make sure the use of the Singleton pattern is required and an Enum-based implementation is the right one for the context."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 15,
+                  "endLine": 109,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingletonUsageCheckSample.java"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 5,
+                  "endLine": 112,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Single enum"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,115 +14,115 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 class LeastSpecificTypeCheckSample {
 
-  public void test1(ArrayList<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'ArrayList'.}}
+  public void test1(ArrayList<Object> list) {
     System.out.println(list.size());
   }
 
-  void testNotPublic(ArrayList<Object> list) { // Compliant - not public
+  void testNotPublic(ArrayList<Object> list) {
     System.out.println(list.size());
   }
 
-  public void test2(ArrayList<Object> list) { // Noncompliant {{Use 'java.util.List' here; it is a more general type than 'ArrayList'.}}
+  public void test2(ArrayList<Object> list) {
     list.sort(Comparator.comparingInt(Object::hashCode));
   }
 
-  public void test3(ArrayList<Object> list) { // Compliant
+  public void test3(ArrayList<Object> list) {
     list.trimToSize();
   }
 
-  public void dontSuggestObject(List list) { // Compliant
+  public void dontSuggestObject(List list) {
     list.equals("Test");
   }
 
-  public void ignoreStringParams(String s) { // Compliant
+  public void ignoreStringParams(String s) {
     s.charAt(0);
   }
 
   @Resource
-  public void resourceAnnotatedMethod3(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public void resourceAnnotatedMethod3(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @Inject
-  public void injectAnnotatedMethod1(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public void injectAnnotatedMethod1(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @Autowired
-  public void autowiredMethod1(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public void autowiredMethod1(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @Resource
-  public void resourceAnnotatedMethod4(Collection<Object> list) { // Compliant - since Spring annotated methods cannot take 'Iterable' as argument
+  public void resourceAnnotatedMethod4(Collection<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @Inject
-  public void injectAnnotatedMethod2(Collection<Object> list) { // Compliant - since Spring annotated methods cannot take 'Iterable' as argument
+  public void injectAnnotatedMethod2(Collection<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @Autowired
-  public void autowiredMethod2(Collection<Object> list) { // Compliant - since Spring annotated methods cannot take 'Iterable' as argument
+  public void autowiredMethod2(Collection<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @Autowired
-  public void autowiredMethod3(List<Object> list) { // Compliant - List interface is used in method body
+  public void autowiredMethod3(List<Object> list) {
     list.sort(Comparator.comparingInt(Object::hashCode));
   }
 
   @Autowired
-  public void autowiredMethod4(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public void autowiredMethod4(List<Object> list) {
     list.size();
   }
 
   @jakarta.annotation.Resource
-  public void jakartaResourceAnnotatedMethod3(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public void jakartaResourceAnnotatedMethod3(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @jakarta.inject.Inject
-  public void jakartaInjectAnnotatedMethod1(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public void jakartaInjectAnnotatedMethod1(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @jakarta.annotation.Resource
-  public void jakartaRAnnotatedMethod4(Collection<Object> list) { // Compliant - since Spring annotated methods cannot take 'Iterable' as argument
+  public void jakartaRAnnotatedMethod4(Collection<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
   @jakarta.inject.Inject
-  public void jakartaInjectAnnotatedMethod2(Collection<Object> list) { // Compliant - since Spring annotated methods cannot take 'Iterable' as argument
+  public void jakartaInjectAnnotatedMethod2(Collection<Object> list) {
     for (Object o : list) {
       o.toString();
     }
   }
 
-  public static void staticMethod(List<Object> list) { // Noncompliant {{Use 'java.util.Collection' here; it is a more general type than 'List'.}}
+  public static void staticMethod(List<Object> list) {
     list.size();
   }
 
-  public static List returnArg(List list) { // Compliant
+  public static List returnArg(List list) {
     if (list.size() > 0) {
       return list;
     }
@@ -146,7 +146,7 @@ class LeastSpecificTypeCheckSample {
   public class C extends S {
   }
 
-  public void test4(C arg) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.S' here; it is a more general type than 'C'.}}
+  public void test4(C arg) {
     arg.a();
     arg.b();
   }
@@ -158,12 +158,12 @@ class LeastSpecificTypeCheckSample {
   class Test implements ITest {
 
     @Override
-    public int doIt(List<Object> list) { // Compliant - overrides are ignored
+    public int doIt(List<Object> list) {
       return list.size();
     }
   }
 
-  public static void passedAsArgument(List<Integer> list) { // Compliant
+  public static void passedAsArgument(List<Integer> list) {
     Integer min = Collections.min(list);
   }
 
@@ -189,7 +189,7 @@ class LeastSpecificTypeCheckSample {
 
   }
 
-  public static void visibility(Visibility vis) { // Compliant - Base has package visibility
+  public static void visibility(Visibility vis) {
     vis.b2();
     vis.b();
   }
@@ -209,7 +209,7 @@ class LeastSpecificTypeCheckSample {
     myEnum.name();
   }
 
-  public static void enhancedForLoop(List<Object> list) { // Noncompliant {{Use 'java.lang.Iterable' here; it is a more general type than 'List'.}}
+  public static void enhancedForLoop(List<Object> list) {
     for (Object o : list) {
       o.toString();
     }
@@ -223,7 +223,7 @@ class LeastSpecificTypeCheckSample {
 
   }
 
-  public static void fieldsAreIgnored(E e) { // Compliant
+  public static void fieldsAreIgnored(E e) {
     e.field.toString();
   }
 
@@ -244,7 +244,7 @@ class LeastSpecificTypeCheckSample {
 
   }
 
-  public static void coverage(PrivateClass c) { // Noncompliant {{Use 'checks.LeastSpecificTypeCheckSample.IBase' here; it is a more general type than 'PrivateClass'.}}
+  public static void coverage(PrivateClass c) {
     c.b2();
   }
 
@@ -255,7 +255,7 @@ class LeastSpecificTypeCheckSample {
   public static void primitiveTypesAreIgnored(int i, long l, double d, float f, byte b, short s, char c, boolean boo) {
   }
 
-  public BigDecimal getUnaryOperator(UnaryOperator<BigDecimal> func) { // Compliant
+  public BigDecimal getUnaryOperator(UnaryOperator<BigDecimal> func) {
     // issue exception because UnaryOperator<BigDecimal> is a better functional interface usage than Function<BigDecimal, BigDecimal>
     return func.apply(BigDecimal.ONE);
   }

@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class PublicStaticMutableMembersCheckSample {
-  public static final List UNKNOWN_LIST = unknownMethod("a"); // Compliant
+  public static final List UNKNOWN_LIST = unknownMethod("a");
   public static final List noInitializer;
   // we don't know the type of foo
   public static final List unknown = foo();
@@ -18,7 +18,7 @@ public class PublicStaticMutableMembersCheckSample {
 }
 
 interface I {
-  public static MyImmutableCollection<String> immutableList2; //Compliant : immutable collection
+  public static MyImmutableCollection<String> immutableList2;
 }
 
 class MyImmutableCollection<E> extends ImmutableCollection<E> { }

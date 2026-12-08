@@ -19,18 +19,18 @@ class SpringBootAppContextRunnerSampleTest {
   }
 
   @Test
-  void test_with_assertable_app_context() { // Compliant, contextConsumer has param type AssertableApplicationContext
+  void test_with_assertable_app_context() {
     contextRunner.run(getAssertingContextConsumer());
   }
 
   @Test
-  void test_with_assertable_app_context2() { // Compliant, contextConsumer has param type AssertableApplicationContext
+  void test_with_assertable_app_context2() {
     var contextConsumer = new LocalAssertingContextConsumer();
     contextRunner.run(contextConsumer);
   }
 
   @Test
-  void test_without_assertable_app_context() { // Noncompliant
+  void test_without_assertable_app_context() {
     var nonAssertingContextConsumer = new NonAssertingContextConsumer();
     contextRunner.run(nonAssertingContextConsumer);
   }
@@ -43,7 +43,7 @@ class SpringBootAppContextRunnerSampleTest {
   }
 
   @Test
-  void test_without_assertable_app_ctx() { // Noncompliant
+  void test_without_assertable_app_ctx() {
     contextRunner.run((ContextConsumer<ApplicationContextAssertProvider>) _ -> {
       // do some unrelated stuff ...
     });

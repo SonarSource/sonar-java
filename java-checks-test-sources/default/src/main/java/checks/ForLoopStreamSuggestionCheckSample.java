@@ -16,16 +16,16 @@ class ForLoopStreamSuggestionCheckSample {
 
   void simpleCollect() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // Noncompliant {{Use a stream instead of this loop.}}
-//  ^^^
+    for (String item : items) {
+
       result.add(item);
     }
   }
 
   void filterCollect() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       if (item != null) {
         result.add(item);
       }
@@ -34,8 +34,8 @@ class ForLoopStreamSuggestionCheckSample {
 
   void filterCollectUnbraced() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       if (item.length() > 3)
         result.add(item);
     }
@@ -43,47 +43,47 @@ class ForLoopStreamSuggestionCheckSample {
 
   void simpleCollectUnbraced() {
     List<String> result = new ArrayList<>();
-    for (String item : items) // Noncompliant
-//  ^^^
+    for (String item : items)
+
       result.add(item);
   }
 
   void collectToSet() {
     Set<String> result = new HashSet<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.add(item);
     }
   }
 
   void collectToLinkedList() {
     LinkedList<String> result = new LinkedList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.add(item);
     }
   }
 
   void addLastMethod() {
     LinkedList<String> result = new LinkedList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.addLast(item);
     }
   }
 
   void offerLastMethod() {
     LinkedList<String> result = new LinkedList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.offerLast(item);
     }
   }
 
   void offerSingleArg() {
     LinkedList<String> result = new LinkedList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.offer(item);
     }
   }
@@ -92,14 +92,14 @@ class ForLoopStreamSuggestionCheckSample {
 
   void addFirstMethod() {
     LinkedList<String> result = new LinkedList<>();
-    for (String item : items) { // compliant - addFirst reverses order, not equivalent to stream
+    for (String item : items) {
       result.addFirst(item);
     }
   }
 
   void offerFirstMethod() {
     LinkedList<String> result = new LinkedList<>();
-    for (String item : items) { // compliant - offerFirst reverses order, not equivalent to stream
+    for (String item : items) {
       result.offerFirst(item);
     }
   }
@@ -107,14 +107,14 @@ class ForLoopStreamSuggestionCheckSample {
   void variableWithoutInitializer() {
     List<String> result;
     result = new ArrayList<>();
-    for (String item : items) { // compliant - variable has no initializer at declaration
+    for (String item : items) {
       result.add(item);
     }
   }
 
   void multipleStatementsInLoop() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - multiple statements
+    for (String item : items) {
       System.out.println(item);
       result.add(item);
     }
@@ -122,7 +122,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void ifWithNonExpressionBody() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - if body is a return statement, not expression
+    for (String item : items) {
       if (item != null)
         return;
     }
@@ -130,7 +130,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void ifElseBranch() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - else branch present
+    for (String item : items) {
       if (item != null) {
         result.add(item);
       } else {
@@ -141,7 +141,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void breakInLoop() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - multi-statement with break
+    for (String item : items) {
       if (item == null) break;
       result.add(item);
     }
@@ -149,7 +149,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void continueInLoop() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - multi-statement with continue
+    for (String item : items) {
       if (item == null) continue;
       result.add(item);
     }
@@ -157,7 +157,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void returnInLoop() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - multi-statement with return
+    for (String item : items) {
       if (item == null) return;
       result.add(item);
     }
@@ -165,7 +165,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void nestedLoopBody() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - nested loop
+    for (String item : items) {
       for (char c : item.toCharArray()) {
         result.add(String.valueOf(c));
       }
@@ -173,54 +173,54 @@ class ForLoopStreamSuggestionCheckSample {
   }
 
   void localCollectionInLoop() {
-    for (String item : items) { // compliant - collection declared inside loop
+    for (String item : items) {
       List<String> temp = new ArrayList<>();
       temp.add(item);
     }
   }
 
   void noCollectionDeclared() {
-    for (String item : items) { // compliant - no collection variable before loop
+    for (String item : items) {
       System.out.println(item);
     }
   }
 
   void emptyLoop() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - empty body
+    for (String item : items) {
     }
   }
 
   void traditionalForLoop() {
     List<String> result = new ArrayList<>();
-    for (int i = 0; i < 10; i++) { // compliant - traditional for loop, not for-each
+    for (int i = 0; i < 10; i++) {
       result.add(String.valueOf(i));
     }
   }
 
   void nonCollectionTarget() {
     StringBuilder sb = new StringBuilder();
-    for (String item : items) { // compliant - StringBuilder is not a Collection
+    for (String item : items) {
       sb.append(item);
     }
   }
 
   void methodCallNotAdd() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - not an add method
+    for (String item : items) {
       result.remove(item);
     }
   }
 
   void noCollectionBeforeLoop(List<String> result) {
-    for (String item : items) { // compliant - result is a parameter, not declared in the block
+    for (String item : items) {
       result.add(item);
     }
   }
 
   void filterCollectPositionalAdd() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - add(int, E) inside filter has no stream equivalent
+    for (String item : items) {
       if (item != null) {
         result.add(0, item);
       }
@@ -229,21 +229,21 @@ class ForLoopStreamSuggestionCheckSample {
 
   void positionalAdd() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - add(int, E) is positional insert, no stream equivalent
+    for (String item : items) {
       result.add(0, item);
     }
   }
 
   void offerWithTimeout() throws InterruptedException {
     LinkedBlockingQueue<String> result = new LinkedBlockingQueue<>();
-    for (String item : items) { // compliant - offer(e, timeout, unit) has 3 args
+    for (String item : items) {
       result.offer(item, 1, java.util.concurrent.TimeUnit.SECONDS);
     }
   }
 
   void addWithoutMemberSelect() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - add is a plain method call, not member select
+    for (String item : items) {
       add(item);
     }
   }
@@ -253,21 +253,21 @@ class ForLoopStreamSuggestionCheckSample {
   void assignmentNotAdd() {
     int[] arr = new int[10];
     int i = 0;
-    for (String item : items) { // compliant - array assignment, not collection add
+    for (String item : items) {
       arr[i++] = item.length();
     }
   }
 
   void collectFromExistingCollection() {
     List<String> result = items;
-    for (String item : items) { // compliant - result is not a fresh collection
+    for (String item : items) {
       result.add(item);
     }
   }
 
   void collectFromCopiedCollection() {
     List<String> result = new ArrayList<>(items);
-    for (String item : items) { // compliant - result is pre-populated, not empty
+    for (String item : items) {
       result.add(item);
     }
   }
@@ -275,7 +275,7 @@ class ForLoopStreamSuggestionCheckSample {
   void selfModifyingLoop() {
     List<String> result = new ArrayList<>();
     result.add("seed");
-    for (String item : result) { // compliant - source and target are the same collection
+    for (String item : result) {
       result.add(item);
     }
   }
@@ -283,31 +283,31 @@ class ForLoopStreamSuggestionCheckSample {
   void preLoopMutation() {
     List<String> result = new ArrayList<>();
     result.add("seed");
-    for (String item : items) { // compliant - collection is mutated before the loop
+    for (String item : items) {
       result.add(item);
     }
   }
 
   void offerToQueueInterface() {
     Queue<String> result = new LinkedList<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.offer(item);
     }
   }
 
   void addLastToDequeInterface() {
     Deque<String> result = new ArrayDeque<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.addLast(item);
     }
   }
 
   void offerLastToDequeInterface() {
     Deque<String> result = new ArrayDeque<>();
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.offerLast(item);
     }
   }
@@ -318,7 +318,7 @@ class ForLoopStreamSuggestionCheckSample {
 
   void unrelatedAddOverload(CustomCollectionLike tracker) {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - tracker.add(int) is not Collection.add
+    for (String item : items) {
       tracker.add(item.length());
     }
   }
@@ -329,15 +329,15 @@ class ForLoopStreamSuggestionCheckSample {
 
   void nonCollectionAddOverload() {
     Metrics result = new Metrics();
-    for (String item : items) { // compliant - add(int) is Metrics' own overload, not Collection.add(E)
+    for (String item : items) {
       result.add(item.length());
     }
   }
 
   void newCollectionWithInitialCapacity() {
     List<String> result = new ArrayList<>(16);
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.add(item);
     }
   }
@@ -346,15 +346,15 @@ class ForLoopStreamSuggestionCheckSample {
     List<String> result = new ArrayList<>();
     int x = 0;
     x = 42;
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.add(item);
     }
   }
 
   void chainedMethodTarget() {
     List<String> result = new ArrayList<>();
-    for (String item : items) { // compliant - target is method call return, not a tracked variable
+    for (String item : items) {
       getList().add(item);
     }
   }
@@ -364,14 +364,14 @@ class ForLoopStreamSuggestionCheckSample {
   void staticMethodCallBeforeLoop() {
     List<String> result = new ArrayList<>();
     System.out.println("start");
-    for (String item : items) { // Noncompliant
-//  ^^^
+    for (String item : items) {
+
       result.add(item);
     }
   }
 
   void fieldTargetNotTracked() {
-    for (String item : items) { // compliant - this.items is a field, not a local fresh collection
+    for (String item : items) {
       this.items.add(item);
     }
   }

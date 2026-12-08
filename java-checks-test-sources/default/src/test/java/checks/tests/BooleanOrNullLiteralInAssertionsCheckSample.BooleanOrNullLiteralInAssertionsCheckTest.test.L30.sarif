@@ -1,0 +1,2735 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 62,
+                  "endLine": 100,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 100,
+                  "startColumn": 56,
+                  "endLine": 100,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 62,
+                  "endLine": 101,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 72,
+                  "endLine": 101,
+                  "endColumn": 76
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 56,
+                  "endLine": 101,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 62,
+                  "endLine": 106,
+                  "endColumn": 70
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 71,
+                  "endLine": 106,
+                  "endColumn": 75
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 56,
+                  "endLine": 106,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 22,
+                  "endLine": 12,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 7,
+                  "endLine": 14,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 7,
+                  "endLine": 16,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 22,
+                  "endLine": 19,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 44,
+                  "endLine": 19,
+                  "endColumn": 48
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 22,
+                  "endLine": 21,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 34,
+                  "endLine": 21,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 22,
+                  "endLine": 22,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 45,
+                  "endLine": 22,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 38,
+                  "endLine": 23,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 49,
+                  "endLine": 23,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 38,
+                  "endLine": 25,
+                  "endColumn": 49
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 50,
+                  "endLine": 25,
+                  "endColumn": 54
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 28,
+                  "endLine": 35,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 39,
+                  "endLine": 35,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 28,
+                  "endLine": 36,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 50,
+                  "endLine": 36,
+                  "endColumn": 54
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 28,
+                  "endLine": 37,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 50,
+                  "endLine": 37,
+                  "endColumn": 54
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 28,
+                  "endLine": 38,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 42,
+                  "endLine": 38,
+                  "endColumn": 46
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 28,
+                  "endLine": 40,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 40,
+                  "endLine": 40,
+                  "endColumn": 44
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 53,
+                  "endLine": 41,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 47,
+                  "endLine": 41,
+                  "endColumn": 51
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 22,
+                  "endLine": 44,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 33,
+                  "endLine": 44,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 22,
+                  "endLine": 45,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 33,
+                  "endLine": 45,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 39,
+                  "endLine": 45,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 30,
+                  "endLine": 47,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 41,
+                  "endLine": 47,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 22,
+                  "endLine": 55,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 33,
+                  "endLine": 55,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 22,
+                  "endLine": 56,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 35,
+                  "endLine": 56,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 41,
+                  "endLine": 56,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 22,
+                  "endLine": 61,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 33,
+                  "endLine": 61,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 39,
+                  "endLine": 61,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 22,
+                  "endLine": 7,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 7,
+                  "endLine": 9,
+                  "endColumn": 11
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 38,
+                  "endLine": 70,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 49,
+                  "endLine": 70,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 38,
+                  "endLine": 71,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 60,
+                  "endLine": 71,
+                  "endColumn": 64
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 66,
+                  "endLine": 71,
+                  "endColumn": 70
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 38,
+                  "endLine": 76,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 49,
+                  "endLine": 76,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 55,
+                  "endLine": 76,
+                  "endColumn": 59
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 28,
+                  "endLine": 86,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 39,
+                  "endLine": 86,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 28,
+                  "endLine": 87,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 41,
+                  "endLine": 87,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 47,
+                  "endLine": 87,
+                  "endColumn": 51
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this assertion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 28,
+                  "endLine": 90,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 39,
+                  "endLine": 90,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 45,
+                  "endLine": 90,
+                  "endColumn": 49
+                }
+              },
+              "message": {
+                "text": "There does not seem to be a reason to use a literal here."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertFalse instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 38,
+                  "endLine": 30,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 60,
+                  "endLine": 30,
+                  "endColumn": 65
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertFalse instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 38,
+                  "endLine": 32,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 54,
+                  "endLine": 32,
+                  "endColumn": 58
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 22,
+                  "endLine": 59,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 38,
+                  "endLine": 59,
+                  "endColumn": 42
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 22,
+                  "endLine": 60,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 51,
+                  "endLine": 60,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 22,
+                  "endLine": 64,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 36,
+                  "endLine": 64,
+                  "endColumn": 40
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 22,
+                  "endLine": 65,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 49,
+                  "endLine": 65,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 38,
+                  "endLine": 74,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 54,
+                  "endLine": 74,
+                  "endColumn": 58
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 38,
+                  "endLine": 75,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 67,
+                  "endLine": 75,
+                  "endColumn": 71
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 38,
+                  "endLine": 79,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 79,
+                  "startColumn": 52,
+                  "endLine": 79,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 38,
+                  "endLine": 80,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 65,
+                  "endLine": 80,
+                  "endColumn": 69
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 28,
+                  "endLine": 93,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 42,
+                  "endLine": 93,
+                  "endColumn": 46
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 28,
+                  "endLine": 94,
+                  "endColumn": 41
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 55,
+                  "endLine": 94,
+                  "endColumn": 59
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 22,
+                  "endLine": 57,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 35,
+                  "endLine": 57,
+                  "endColumn": 39
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 22,
+                  "endLine": 58,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 48,
+                  "endLine": 58,
+                  "endColumn": 52
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 22,
+                  "endLine": 62,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 33,
+                  "endLine": 62,
+                  "endColumn": 37
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 22,
+                  "endLine": 63,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 46,
+                  "endLine": 63,
+                  "endColumn": 50
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 38,
+                  "endLine": 72,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 51,
+                  "endLine": 72,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 38,
+                  "endLine": 73,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 73,
+                  "startColumn": 64,
+                  "endLine": 73,
+                  "endColumn": 68
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 38,
+                  "endLine": 77,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 49,
+                  "endLine": 77,
+                  "endColumn": 53
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 38,
+                  "endLine": 78,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 62,
+                  "endLine": 78,
+                  "endColumn": 66
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 28,
+                  "endLine": 88,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 41,
+                  "endLine": 88,
+                  "endColumn": 45
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 28,
+                  "endLine": 89,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 54,
+                  "endLine": 89,
+                  "endColumn": 58
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 28,
+                  "endLine": 91,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 39,
+                  "endLine": 91,
+                  "endColumn": 43
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 28,
+                  "endLine": 92,
+                  "endColumn": 38
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 92,
+                  "startColumn": 52,
+                  "endLine": 92,
+                  "endColumn": 56
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertTrue instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 38,
+                  "endLine": 28,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 51,
+                  "endLine": 28,
+                  "endColumn": 55
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use assertTrue instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 38,
+                  "endLine": 33,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 54,
+                  "endLine": 33,
+                  "endColumn": 59
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 60,
+                  "endLine": 103,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 73,
+                  "endLine": 103,
+                  "endColumn": 77
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 62,
+                  "endLine": 104,
+                  "endColumn": 74
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 56,
+                  "endLine": 104,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 62,
+                  "endLine": 109,
+                  "endColumn": 73
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 56,
+                  "endLine": 109,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNotNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 60,
+                  "endLine": 110,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 72,
+                  "endLine": 110,
+                  "endColumn": 76
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 62,
+                  "endLine": 102,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 102,
+                  "startColumn": 56,
+                  "endLine": 102,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 60,
+                  "endLine": 105,
+                  "endColumn": 69
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 70,
+                  "endLine": 105,
+                  "endColumn": 74
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 80,
+                  "endLine": 107,
+                  "endColumn": 88
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 56,
+                  "endLine": 107,
+                  "endColumn": 60
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 60,
+                  "endLine": 108,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 69,
+                  "endLine": 108,
+                  "endColumn": 73
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 18,
+                  "endLine": 116,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 28,
+                  "endLine": 116,
+                  "endColumn": 32
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S2701",
+          "level": "warning",
+          "message": {
+            "text": "Use isNull instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 9,
+                  "endLine": 123,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BooleanOrNullLiteralInAssertionsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 19,
+                  "endLine": 123,
+                  "endColumn": 23
+                }
+              },
+              "message": {
+                "text": "This literal can be avoided by using a different assertion method."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

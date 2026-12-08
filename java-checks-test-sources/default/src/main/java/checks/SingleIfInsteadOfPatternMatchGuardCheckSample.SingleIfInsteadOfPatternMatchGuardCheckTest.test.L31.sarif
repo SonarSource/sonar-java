@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6916",
+          "level": "warning",
+          "message": {
+            "text": "Merge this \"if\" statement with the enclosing pattern match guard."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 15,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Merge this \"if\" statement with the enclosing pattern match guard."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 13,
+                        "startColumn": 9,
+                        "endLine": 15,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "System.out.println(\"even\");"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 44,
+                        "endLine": 12,
+                        "endColumn": 44
+                      },
+                      "insertedContent": {
+                        "text": " \u0026\u0026 x % 2 \u003d\u003d 0 "
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 28,
+                        "endLine": 12,
+                        "endColumn": 28
+                      },
+                      "insertedContent": {
+                        "text": "("
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 12,
+                        "startColumn": 43,
+                        "endLine": 12,
+                        "endColumn": 43
+                      },
+                      "insertedContent": {
+                        "text": ")"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6916",
+          "level": "warning",
+          "message": {
+            "text": "Merge this \"if\" statement with the enclosing pattern match guard."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 9,
+                  "endLine": 32,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Merge this \"if\" statement with the enclosing pattern match guard."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 9,
+                        "endLine": 32,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "System.out.println(\"two\");"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 44,
+                        "endLine": 28,
+                        "endColumn": 44
+                      },
+                      "insertedContent": {
+                        "text": " \u0026\u0026 s.length() \u003d\u003d 2 "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6916",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"if\" statement with a pattern match guard."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 9,
+                  "endLine": 116,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace this \"if\" statement with a pattern match guard."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 114,
+                        "startColumn": 9,
+                        "endLine": 116,
+                        "endColumn": 10
+                      },
+                      "insertedContent": {
+                        "text": "System.out.println(\"two\");"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 113,
+                        "startColumn": 21,
+                        "endLine": 113,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": " when s.length() \u003d\u003d 2 "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6916",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"if\" statement with a pattern match guard."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 9,
+                  "endLine": 50,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace this \"if\" statement with a pattern match guard."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 50,
+                        "startColumn": 9,
+                        "endLine": 50,
+                        "endColumn": 32
+                      },
+                      "insertedContent": {
+                        "text": "{}"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 48,
+                        "startColumn": 21,
+                        "endLine": 48,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": " when s.length() \u003d\u003d 2 "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6916",
+          "level": "warning",
+          "message": {
+            "text": "Replace this \"if\" statement with a pattern match guard."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 9,
+                  "endLine": 67,
+                  "endColumn": 56
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Replace this \"if\" statement with a pattern match guard."
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SingleIfInsteadOfPatternMatchGuardCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 67,
+                        "startColumn": 9,
+                        "endLine": 67,
+                        "endColumn": 56
+                      },
+                      "insertedContent": {
+                        "text": "System.out.println(\"two\");"
+                      }
+                    },
+                    {
+                      "deletedRegion": {
+                        "startLine": 65,
+                        "startColumn": 21,
+                        "endLine": 65,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": " when s.length() \u003d\u003d 2 "
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

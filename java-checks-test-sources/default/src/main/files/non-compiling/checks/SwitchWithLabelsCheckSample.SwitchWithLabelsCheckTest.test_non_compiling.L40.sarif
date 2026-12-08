@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1219",
+          "level": "warning",
+          "message": {
+            "text": "Remove this misleading \"bar\" label."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchWithLabelsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 7,
+                  "endLine": 13,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1219",
+          "level": "warning",
+          "message": {
+            "text": "Remove this misleading \"foo\" label."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchWithLabelsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 7,
+                  "endLine": 10,
+                  "endColumn": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1219",
+          "level": "warning",
+          "message": {
+            "text": "Remove this misleading \"newSwitch\" label."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SwitchWithLabelsCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 9,
+                  "endLine": 25,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

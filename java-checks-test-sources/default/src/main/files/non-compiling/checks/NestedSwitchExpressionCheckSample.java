@@ -3,14 +3,14 @@ package checks;
 class NestedSwitchExpressionCheckSample {
   void foo() {
     int myVar = 0;
-    int i = switch (myVar) {  // Compliant
+    int i = switch (myVar) {
       case 0:
-        int iNested = switch (0) { // Noncompliant
+        int iNested = switch (0) {
           case 0:
           case 1:
             System.out.println();
-            switch (1){ // Noncompliant {{Refactor the code to eliminate this nested "switch".}}
-//          ^^^^^^
+            switch (1){
+
               case 0:
               case 1:
                 yield 2;
@@ -21,10 +21,10 @@ class NestedSwitchExpressionCheckSample {
             yield 3;
         };
       case 1:
-        int iNested2 = switch (2) { // Noncompliant
+        int iNested2 = switch (2) {
           case 0:
           case 1:
-            int nestedAgain = switch (3) { // Noncompliant {{Refactor the code to eliminate this nested "switch".}}
+            int nestedAgain = switch (3) {
               case 0:
                 System.out.println();
               case 1:
@@ -42,15 +42,15 @@ class NestedSwitchExpressionCheckSample {
       case 2:
         yield 2;
       default:{
-        yield switch(4) { // Noncompliant
+        yield switch(4) {
           case 0:
-            switch(5) { // Noncompliant
+            switch(5) {
               default:
                 break;
             }
             yield 2;
           case 1: {
-            yield switch (6) { // Noncompliant
+            yield switch (6) {
               case 0:
                 yield 4;
               default:
@@ -65,12 +65,12 @@ class NestedSwitchExpressionCheckSample {
 
     int j = switch (i) {
       case 1 -> {
-        yield switch (4) { // Noncompliant
+        yield switch (4) {
           case 1 -> 1;
           default -> 2;
         };
       }
-      case 2 -> switch (4) { // Noncompliant
+      case 2 -> switch (4) {
         case 1 -> 1;
         default -> 2;
       };

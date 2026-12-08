@@ -7,18 +7,18 @@ import java.util.Map;
 class IdentityHashMapBoxedKeyCheckSample {
 
   void boxedKeys(Map<Integer, String> source) {
-    Map<Boolean, String> booleans = new IdentityHashMap<>(); // Noncompliant
-    Map<Byte, String> bytes = new IdentityHashMap<>(); // Noncompliant
-    Map<Character, String> characters = new IdentityHashMap<>(); // Noncompliant
-    Map<Short, String> shorts = new IdentityHashMap<>(); // Noncompliant
-    Map<Integer, String> integers = new IdentityHashMap<>(); // Noncompliant
-    Map<Long, String> longs = new IdentityHashMap<>(); // Noncompliant
-    Map<Float, String> floats = new IdentityHashMap<>(); // Noncompliant
-    Map<Double, String> doubles = new IdentityHashMap<>(); // Noncompliant
-    Map<Integer, String> explicit = new IdentityHashMap<Integer, String>(); // Noncompliant
-    Map<Integer, String> copied = new IdentityHashMap<>(source); // Noncompliant
-    var inferred = new IdentityHashMap<Integer, String>(); // Noncompliant {{Use a map that compares keys by value because IdentityHashMap compares keys by reference.}}
-//                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Map<Boolean, String> booleans = new IdentityHashMap<>();
+    Map<Byte, String> bytes = new IdentityHashMap<>();
+    Map<Character, String> characters = new IdentityHashMap<>();
+    Map<Short, String> shorts = new IdentityHashMap<>();
+    Map<Integer, String> integers = new IdentityHashMap<>();
+    Map<Long, String> longs = new IdentityHashMap<>();
+    Map<Float, String> floats = new IdentityHashMap<>();
+    Map<Double, String> doubles = new IdentityHashMap<>();
+    Map<Integer, String> explicit = new IdentityHashMap<Integer, String>();
+    Map<Integer, String> copied = new IdentityHashMap<>(source);
+    var inferred = new IdentityHashMap<Integer, String>();
+
   }
 
   void compliant() {

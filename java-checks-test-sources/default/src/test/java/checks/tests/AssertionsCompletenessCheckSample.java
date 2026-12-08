@@ -25,18 +25,18 @@ public class AssertionsCompletenessCheckSample {
 
   @Test
   public void fest_assertions() {
-    org.fest.assertions.Assertions.assertThat(true); // Noncompliant {{Complete the assertion.}}
-    org.fest.assertions.Assertions.assertThat(true).as("foo"); // Noncompliant
-    org.fest.assertions.Assertions.assertThat(true).describedAs("foo"); // Noncompliant
-    org.fest.assertions.Assertions.assertThat(true).overridingErrorMessage("foo"); // Noncompliant
+    org.fest.assertions.Assertions.assertThat(true);
+    org.fest.assertions.Assertions.assertThat(true).as("foo");
+    org.fest.assertions.Assertions.assertThat(true).describedAs("foo");
+    org.fest.assertions.Assertions.assertThat(true).overridingErrorMessage("foo");
 
-    org.fest.assertions.Assertions.assertThat(true).isTrue(); // Compliant
-    org.fest.assertions.Assertions.assertThat(AssertionsCompletenessCheckSample.class.toString()).hasSize(0); // Compliant
-    org.fest.assertions.Assertions.assertThat(AssertionsCompletenessCheckSample.class.toString()).as("aa").hasSize(0); // Compliant
+    org.fest.assertions.Assertions.assertThat(true).isTrue();
+    org.fest.assertions.Assertions.assertThat(AssertionsCompletenessCheckSample.class.toString()).hasSize(0);
+    org.fest.assertions.Assertions.assertThat(AssertionsCompletenessCheckSample.class.toString()).as("aa").hasSize(0);
   }
 
   private BooleanAssert return_fest_assertion(String filename, String key) {
-    // Compliant, no issue is raised for return statements and variable assignments to allow helper methods
+
     BooleanAssert result = org.fest.assertions.Assertions.assertThat(filename.contains(key));
     return org.fest.assertions.Assertions.assertThat(filename.contains(key));
   }
@@ -51,8 +51,8 @@ public class AssertionsCompletenessCheckSample {
   public void mockito_assertions() {
     List<String> mockedList = Mockito.mock(List.class);
 
-    Mockito.verify(mockedList); // Noncompliant
-    Mockito.verify(mockedList, Mockito.times(0)); // Noncompliant
+    Mockito.verify(mockedList);
+    Mockito.verify(mockedList, Mockito.times(0));
 
     Mockito.verify(mockedList).add("one");
     Mockito.verify(mockedList, Mockito.times(0)).clear();
@@ -71,96 +71,96 @@ public class AssertionsCompletenessCheckSample {
     Truth.assertThat(b).isTrue();
     String s = "Hello Truth Framework World!";
     Truth.assertThat(s).contains("Hello");
-    Truth.assertThat(b); // Noncompliant
+    Truth.assertThat(b);
     Truth.assertWithMessage("Invalid option").that(b).isFalse();
-    Truth.assertWithMessage("Invalid option").that(b); // Noncompliant
+    Truth.assertWithMessage("Invalid option").that(b);
   }
 
   @Test
   public void google_truth8_assertions() {
-    Truth8.assertThat(Stream.of(1, 2, 3)); // Noncompliant
+    Truth8.assertThat(Stream.of(1, 2, 3));
     Truth8.assertThat(Stream.of(1, 2, 3)).containsAllOf(1, 2, 3).inOrder();
     boolean b = true;
-    Truth8.assertThat(Optional.of(b)); // Noncompliant
+    Truth8.assertThat(Optional.of(b));
     Truth8.assertThat(Optional.of(b)).isPresent();
-    Truth8.assertThat(OptionalInt.of(1)); // Noncompliant
+    Truth8.assertThat(OptionalInt.of(1));
     Truth8.assertThat(OptionalInt.of(1)).hasValue(0);
   }
 
   @Test
   public void assertj_assertions() {
     org.assertj.core.api.Assertions.assertThat(1).isGreaterThan(0);
-    org.assertj.core.api.Assertions.assertThat(1); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat(1);
     org.assertj.core.api.Assertions.assertThat(1).withThreadDumpOnError().isGreaterThan(0);
-    org.assertj.core.api.Assertions.assertThat(1).withThreadDumpOnError(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat(1).withThreadDumpOnError();
     org.assertj.core.api.Assertions.assertThat(1).overridingErrorMessage("error").isGreaterThan(0);
-    org.assertj.core.api.Assertions.assertThat(1).overridingErrorMessage("error"); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat(1).overridingErrorMessage("error");
     org.assertj.core.api.Assertions.assertThat(1).usingDefaultComparator().isGreaterThan(0);
-    org.assertj.core.api.Assertions.assertThat(1).usingDefaultComparator(); // Noncompliant
-    org.assertj.core.api.Assertions.assertThatObject(null).extracting("name"); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat(1).usingDefaultComparator();
+    org.assertj.core.api.Assertions.assertThatObject(null).extracting("name");
     org.assertj.core.api.Assertions.assertThatObject(null).extracting("name").isEqualTo("Paul");
-    org.assertj.core.api.Assertions.assertThatThrownBy(() -> {}).describedAs(""); // Compliant, can be used alone (will fail if not exception is used).
+    org.assertj.core.api.Assertions.assertThatThrownBy(() -> {}).describedAs("");
     org.assertj.core.api.Assertions.assertThatThrownBy(() -> {}).describedAs("").hasMessage("42");
-    org.assertj.core.api.Assertions.assertThatThrownBy(() -> {}, "desc", 42).usingComparator(null); // Compliant
+    org.assertj.core.api.Assertions.assertThatThrownBy(() -> {}, "desc", 42).usingComparator(null);
     org.assertj.core.api.Assertions.assertThatThrownBy(() -> {}, "desc", 42).usingComparator(null).isInstanceOf(IllegalStateException.class);
-    org.assertj.core.api.Assertions.assertThatCode(() -> {}); // Noncompliant
+    org.assertj.core.api.Assertions.assertThatCode(() -> {});
     org.assertj.core.api.Assertions.assertThatCode(() -> {}).isInstanceOf(IllegalStateException.class);
-    org.assertj.core.api.Assertions.assertThatExceptionOfType(IllegalStateException.class); // Noncompliant
+    org.assertj.core.api.Assertions.assertThatExceptionOfType(IllegalStateException.class);
     org.assertj.core.api.Assertions.assertThatExceptionOfType(IllegalStateException.class).isThrownBy(() -> {});
-    org.assertj.core.api.Assertions.assertThatNullPointerException(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThatNullPointerException();
     org.assertj.core.api.Assertions.assertThatNullPointerException().isThrownBy(() -> {});
-    org.assertj.core.api.Assertions.assertThatIllegalArgumentException(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThatIllegalArgumentException();
     org.assertj.core.api.Assertions.assertThatIllegalArgumentException().isThrownBy(() -> {});
-    org.assertj.core.api.Assertions.assertThatIOException(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThatIOException();
     org.assertj.core.api.Assertions.assertThatIOException().isThrownBy(() -> {});
-    org.assertj.core.api.Assertions.assertThatIllegalStateException(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThatIllegalStateException();
     org.assertj.core.api.Assertions.assertThatIllegalStateException().isThrownBy(() -> {});
 
-    org.assertj.core.api.AssertionsForClassTypes.assertThat(1); // Noncompliant
+    org.assertj.core.api.AssertionsForClassTypes.assertThat(1);
     org.assertj.core.api.AssertionsForClassTypes.assertThat(1).isGreaterThan(0);
-    org.assertj.core.api.AssertionsForInterfaceTypes.assertThat(1); // Noncompliant
+    org.assertj.core.api.AssertionsForInterfaceTypes.assertThat(1);
     org.assertj.core.api.AssertionsForInterfaceTypes.assertThat(1).isGreaterThan(0);
 
     // BDD
-    org.assertj.core.api.BDDAssertions.thenRuntimeException(); // Noncompliant
+    org.assertj.core.api.BDDAssertions.thenRuntimeException();
     org.assertj.core.api.BDDAssertions.thenRuntimeException().isThrownBy(() -> System.out.println("b"));
-    org.assertj.core.api.BDDAssertions.thenRuntimeException().describedAs((Description) null); // Noncompliant
+    org.assertj.core.api.BDDAssertions.thenRuntimeException().describedAs((Description) null);
     org.assertj.core.api.BDDAssertions.thenRuntimeException().describedAs((Description) null).isThrownBy(() -> System.out.println("b"));
 
 
     Comparator customComparator = null;
     org.assertj.core.api.Assertions.assertThat(1).usingComparator(customComparator).isGreaterThanOrEqualTo(0);
-    org.assertj.core.api.Assertions.assertThat(1).usingComparator(customComparator); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat(1).usingComparator(customComparator);
     org.assertj.core.api.Assertions.assertThat("a").asString().hasSize(1);
-    org.assertj.core.api.Assertions.assertThat("a").asString(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat("a").asString();
     List a = null;
     org.assertj.core.api.Assertions.assertThat(a).asList().hasSize(0);
-    org.assertj.core.api.Assertions.assertThat(a).asList(); // Noncompliant
+    org.assertj.core.api.Assertions.assertThat(a).asList();
     org.assertj.core.api.SoftAssertions softly = new org.assertj.core.api.SoftAssertions();
-    softly.assertThat((Path) null); // Noncompliant
+    softly.assertThat((Path) null);
     softly.assertAll();
   }
 
   @Test
   public void assertj_java6assertions() {
     org.assertj.core.api.Java6Assertions.assertThat(1).isGreaterThan(0);
-    org.assertj.core.api.Java6Assertions.assertThat(1); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat(1);
     org.assertj.core.api.Java6Assertions.assertThat(1).withThreadDumpOnError().isGreaterThan(0);
-    org.assertj.core.api.Java6Assertions.assertThat(1).withThreadDumpOnError(); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat(1).withThreadDumpOnError();
     org.assertj.core.api.Java6Assertions.assertThat(1).overridingErrorMessage("error").isGreaterThan(0);
-    org.assertj.core.api.Java6Assertions.assertThat(1).overridingErrorMessage("error"); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat(1).overridingErrorMessage("error");
     org.assertj.core.api.Java6Assertions.assertThat(1).usingDefaultComparator().isGreaterThan(0);
-    org.assertj.core.api.Java6Assertions.assertThat(1).usingDefaultComparator(); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat(1).usingDefaultComparator();
     Comparator customComparator = null;
     org.assertj.core.api.Java6Assertions.assertThat(1).usingComparator(customComparator).isGreaterThanOrEqualTo(0);
-    org.assertj.core.api.Java6Assertions.assertThat(1).usingComparator(customComparator); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat(1).usingComparator(customComparator);
     org.assertj.core.api.Java6Assertions.assertThat("a").asString().hasSize(1);
-    org.assertj.core.api.Java6Assertions.assertThat("a").asString(); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat("a").asString();
     List a = null;
     org.assertj.core.api.Java6Assertions.assertThat(a).asList().hasSize(0);
-    org.assertj.core.api.Java6Assertions.assertThat(a).asList(); // Noncompliant
+    org.assertj.core.api.Java6Assertions.assertThat(a).asList();
     org.assertj.core.api.SoftAssertions softly = new org.assertj.core.api.SoftAssertions();
-    softly.assertThat((String) null); // Noncompliant
+    softly.assertThat((String) null);
     softly.assertAll();
   }
 
@@ -169,14 +169,14 @@ public class AssertionsCompletenessCheckSample {
     org.assertj.core.api.SoftAssertions softly = new org.assertj.core.api.SoftAssertions();
     softly.assertThat(5).isLessThan(3);
     softly.assertThat(1).isGreaterThan(2);
-  } // Noncompliant {{Add a call to 'assertAll' after all 'assertThat'.}}
+  }
 
   @Test
   void assertj_java6_soft_assertions_without_assertAll() {
     org.assertj.core.api.Java6SoftAssertions softly = new org.assertj.core.api.Java6SoftAssertions();
-    softly.assertThat(new A()); // Noncompliant
+    softly.assertThat(new A());
     softly.assertThat(5).isLessThan(3);
-  } // Noncompliant
+  }
 
   @Test
   public void assertj_soft_assertions_ok() {
@@ -196,20 +196,20 @@ public class AssertionsCompletenessCheckSample {
   @Test
   public void assertj_soft_assertions_without_assertThat() {
     org.assertj.core.api.SoftAssertions softly = new org.assertj.core.api.SoftAssertions();
-    softly.assertAll(); // Noncompliant {{Add one or more 'assertThat' before 'assertAll'.}}
+    softly.assertAll();
   }
 
   @Test
   public void assertj_soft_assertions_try_with_resource() {
     try(org.assertj.core.api.AutoCloseableSoftAssertions softly = new org.assertj.core.api.AutoCloseableSoftAssertions()) {
       softly.assertThat(1).isLessThan(2);
-    } // Compliant, no need to call "assertAll()", it will be called by AutoCloseableSoftAssertions
+    }
   }
 
   @Test
   public void assertj_soft_assertions_try_with_resource_without_assertThat() {
     try(org.assertj.core.api.AutoCloseableSoftAssertions softly = new org.assertj.core.api.AutoCloseableSoftAssertions()) {
-    } // Noncompliant {{Add one or more 'assertThat' before the end of this try block.}}
+    }
   }
 
   @Test
@@ -217,19 +217,19 @@ public class AssertionsCompletenessCheckSample {
     try(org.assertj.core.api.AutoCloseableSoftAssertions softly = new org.assertj.core.api.AutoCloseableSoftAssertions()) {
       softly.assertThat(1).isLessThan(2);
       softly.assertAll();
-    } // Noncompliant {{Add one or more 'assertThat' before the end of this try block.}}
+    }
   }
 
   @Test
   public void assertj_junit_soft_assertions() {
     junit_soft_assertions.assertThat(1).isLessThan(2);
-  } // Compliant, no need to call "assertAll()", it will be called by the @Rule of junit_soft_assertions
+  }
 
   @Test
   public void assertj_soft_assertions_try_with_resource_java9() {
     try(org.assertj.core.api.AutoCloseableSoftAssertions softly = new org.assertj.core.api.AutoCloseableSoftAssertions()) {
       softly.assertThat(1).isLessThan(2);
-    } // Compliant, no need to call "assertAll()", it will be called by AutoCloseableSoftAssertions
+    }
   }
 
   @Test
@@ -260,12 +260,12 @@ public class AssertionsCompletenessCheckSample {
   @Test
   public void assertj_junit_soft_assertions_cross_methods_5() throws Exception {
     doIncompleteSoftAssertions1("expected");
-  } // Noncompliant {{Add a call to 'assertAll' after all 'assertThat'.}}
+  }
 
   @Test
   public void assertj_junit_soft_assertions_cross_methods_6() throws Exception {
-    doIncompleteSoftAssertions2(); // Noncompliant {{Add one or more 'assertThat' before 'assertAll'.}}
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    doIncompleteSoftAssertions2();
+
   }
 
   private void doSomething(org.assertj.core.api.SoftAssertions softly) {
@@ -289,13 +289,13 @@ public class AssertionsCompletenessCheckSample {
 
   private void doIncompleteSoftAssertions2() {
     doIncompleteSoftAssertions3();
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^<
+
   }
 
   private void doIncompleteSoftAssertions3() {
     org.assertj.core.api.SoftAssertions softly = new org.assertj.core.api.SoftAssertions();
     softly.assertAll();
-//  ^^^^^^^^^^^^^^^^<
+
   }
 
   private void doBoth(org.assertj.core.api.SoftAssertions softly, boolean doItAgain) {
@@ -311,7 +311,7 @@ public class AssertionsCompletenessCheckSample {
     org.assertj.core.api.SoftAssertions.assertSoftly(softly -> {
       softly.assertThat(5).isLessThan(3);
       softly.assertThat(1).isGreaterThan(2);
-      // Compliant the "assertAll" method will be called automatically
+
     });
   }
 
@@ -332,7 +332,7 @@ public class AssertionsCompletenessCheckSample {
       softly.assertThat(5).isLessThan(3);
     });
     // missing "assertThat"
-    mainSoftly.assertAll(); // Noncompliant
+    mainSoftly.assertAll();
   }
 
   static class A {
@@ -363,7 +363,7 @@ class JUnit5SoftAssertionsExample3 {
   @Test
   void junit5_soft_assertions_example(org.assertj.core.api.SoftAssertions softly) {
     softly.assertThat(5).isLessThan(3);
-  } // Noncompliant
+  }
 }
 
 class MyExtension implements AfterTestExecutionCallback {

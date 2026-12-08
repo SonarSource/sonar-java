@@ -36,45 +36,45 @@ class StaticMembersAccessCheckSampleB {
   }
 
   public void noncompliant() {
-    first.counter ++; // Noncompliant {{Change this instance-reference to a static reference.}} [[quickfixes=qf1]]
-//  ^^^^^
-    // fix@qf1 {{Replace "first" by "StaticMembersAccessCheckSampleA"}}
-    // edit@qf1 [[sc=5;ec=10]] {{StaticMembersAccessCheckSampleA}}
-    second.counter ++; // Noncompliant
-    second.method(); // Noncompliant [[quickfixes=qf2]]
-//  ^^^^^^
-    // fix@qf2 {{Replace "second" by "StaticMembersAccessCheckSampleA"}}
-    // edit@qf2 [[sc=5;ec=11]] {{StaticMembersAccessCheckSampleA}}
-    third.counter ++; // Noncompliant
-    first.d.counter++; // Noncompliant
-    first.c.d.counter++; // Noncompliant [[quickfixes=qf3]]
-//  ^^^^^^^^^
-    // fix@qf3 {{Replace the expression by "StaticMembersAccessCheckSampleD"}}
-    // edit@qf3 [[sc=5;ec=14]] {{StaticMembersAccessCheckSampleD}}
-    first.d().counter++; // Noncompliant [[quickfixes=qf4]]
-//  ^^^^^^^^^
-    // fix@qf4 {{Replace the expression by "StaticMembersAccessCheckSampleD"}}
-    // edit@qf4 [[sc=5;ec=14]] {{StaticMembersAccessCheckSampleD}}
-    d().counter++; // Noncompliant
+    first.counter ++;
 
-    // Noncompliant@+1 [[sl=+0;el=+2;sc=5;ec=6;quickfixes=qf5]]
+    // fix@qf1 {{Replace "first" by "StaticMembersAccessCheckSampleA"}}
+
+    second.counter ++;
+    second.method();
+
+    // fix@qf2 {{Replace "second" by "StaticMembersAccessCheckSampleA"}}
+
+    third.counter ++;
+    first.d.counter++;
+    first.c.d.counter++;
+
+    // fix@qf3 {{Replace the expression by "StaticMembersAccessCheckSampleD"}}
+
+    first.d().counter++;
+
+    // fix@qf4 {{Replace the expression by "StaticMembersAccessCheckSampleD"}}
+
+    d().counter++;
+
+
     (
       (StaticMembersAccessCheckSampleA.StaticMembersAccessCheckSampleD) d()
     ).counter++;
     // fix@qf5 {{Replace the expression by "StaticMembersAccessCheckSampleD"}}
-    // edit@qf5 [[sc=5;el=+2;ec=6]] {{StaticMembersAccessCheckSampleD}}
-    (d()).counter++; // Noncompliant
+
+    (d()).counter++;
     StaticMembersAccessCheckSampleA.StaticMembersAccessCheckSampleD[] darray = new StaticMembersAccessCheckSampleA.StaticMembersAccessCheckSampleD[1];
-    darray[0].counter++; // Noncompliant [[quickfixes=qf6]]
-//  ^^^^^^^^^
+    darray[0].counter++;
+
     // fix@qf6 {{Replace the expression by "StaticMembersAccessCheckSampleD"}}
-    // edit@qf6 [[sc=5;ec=14]] {{StaticMembersAccessCheckSampleD}}
+
     Path path = Paths.get("abc");
-    char separator = path.toFile().separatorChar; // Noncompliant [[quickfixes=qf7]]
-//                   ^^^^^^^^^^^^^
+    char separator = path.toFile().separatorChar;
+
     // fix@qf7 {{Replace the expression by "File"}}
-    // edit@qf7 [[sc=22;ec=35]] {{File}}
-    // edit@qf7 [[sl=3;sc=1;el=3;ec=1]] {{import java.io.File;\n}}
+
+
   }
 
   public void compliant() {

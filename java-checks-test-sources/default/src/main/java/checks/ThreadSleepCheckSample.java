@@ -12,9 +12,9 @@ class ThreadSleepCheckSample {
       Thread.sleep(12, 13);
       synchronized (monitor) {
         while (notReady()) {
-          Thread.sleep(200); // Noncompliant {{Replace the call to "Thread.sleep(...)" with a call to "wait(...)".}}
-//               ^^^^^
-          Thread.sleep(200, 12); // Noncompliant
+          Thread.sleep(200);
+
+          Thread.sleep(200, 12);
         }
         process();
       }
@@ -28,8 +28,8 @@ class ThreadSleepCheckSample {
     }
 
     synchronized void foo2() throws InterruptedException {
-      Thread.sleep(200); // Noncompliant
-      Thread.sleep(200, 12); // Noncompliant
+      Thread.sleep(200);
+      Thread.sleep(200, 12);
     }
   }
 
@@ -39,7 +39,7 @@ class ThreadSleepCheckSample {
         @Override
         public int compareTo(Object o) {
           try {
-            Thread.sleep(200);    // Compliant, this won't be invoked when the lock is held
+            Thread.sleep(200);
           } catch (InterruptedException e) {
             e.printStackTrace();
           } finally {
@@ -52,7 +52,7 @@ class ThreadSleepCheckSample {
     public synchronized Consumer<Object> get() {
       return s -> {
         try {
-          Thread.sleep(200);    // Compliant
+          Thread.sleep(200);
         } catch (InterruptedException e) {
           e.printStackTrace();
         }
@@ -63,8 +63,8 @@ class ThreadSleepCheckSample {
       return s -> {
         synchronized (new Object()) {
           try {
-            Thread.sleep(200); // Noncompliant {{Replace the call to "Thread.sleep(...)" with a call to "wait(...)".}}
-//                 ^^^^^
+            Thread.sleep(200);
+
           } catch (InterruptedException e) {
             e.printStackTrace();
           }

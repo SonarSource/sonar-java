@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 122,
+                  "startColumn": 7,
+                  "endLine": 122,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 122,
+                        "startColumn": 5,
+                        "endLine": 122,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 7,
+                  "endLine": 127,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 127,
+                        "startColumn": 5,
+                        "endLine": 127,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 13,
+                  "endLine": 13,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 7,
+                  "endLine": 134,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 134,
+                        "startColumn": 5,
+                        "endLine": 134,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 7,
+                  "endLine": 142,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 142,
+                        "startColumn": 5,
+                        "endLine": 142,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 17,
+                  "endLine": 16,
+                  "endColumn": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 7,
+                  "endLine": 26,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 26,
+                        "startColumn": 5,
+                        "endLine": 26,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 12,
+                  "endLine": 28,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 28,
+                        "startColumn": 5,
+                        "endLine": 28,
+                        "endColumn": 21
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 12,
+                  "endLine": 29,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 29,
+                        "startColumn": 5,
+                        "endLine": 29,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 10,
+                  "endLine": 31,
+                  "endColumn": 11
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 31,
+                        "startColumn": 5,
+                        "endLine": 31,
+                        "endColumn": 17
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 11,
+                  "endLine": 32,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 14,
+                  "endLine": 33,
+                  "endColumn": 15
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 33,
+                        "startColumn": 5,
+                        "endLine": 33,
+                        "endColumn": 25
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 36,
+                  "endLine": 52,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 52,
+                        "startColumn": 7,
+                        "endLine": 52,
+                        "endColumn": 40
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 17,
+                  "endLine": 7,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 7,
+                        "startColumn": 5,
+                        "endLine": 7,
+                        "endColumn": 31
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 7,
+                  "endLine": 70,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Disambiguate this self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 70,
+                        "startColumn": 5,
+                        "endLine": 70,
+                        "endColumn": 5
+                      },
+                      "insertedContent": {
+                        "text": "this."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 7,
+                  "endLine": 84,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Disambiguate this self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 84,
+                        "startColumn": 5,
+                        "endLine": 84,
+                        "endColumn": 5
+                      },
+                      "insertedContent": {
+                        "text": "this."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 7,
+                  "endLine": 89,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 89,
+                        "startColumn": 5,
+                        "endLine": 89,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 12,
+                  "endLine": 94,
+                  "endColumn": 13
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 94,
+                        "startColumn": 5,
+                        "endLine": 94,
+                        "endColumn": 16
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1656",
+          "level": "warning",
+          "message": {
+            "text": "Remove or correct this useless self-assignment."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SelfAssignmentCheckSample.java"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 7,
+                  "endLine": 99,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove this useless self-assignment"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "SelfAssignmentCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 99,
+                        "startColumn": 5,
+                        "endLine": 99,
+                        "endColumn": 11
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

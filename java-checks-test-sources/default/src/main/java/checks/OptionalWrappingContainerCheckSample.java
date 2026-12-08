@@ -13,53 +13,53 @@ import java.util.stream.Stream;
 
 class OptionalWrappingContainerCheckSample {
 
-  Optional<Collection<String>> collection() { // Noncompliant {{Return an empty collection instead of wrapping it in Optional.}}
-//^^^^^^^^
+  Optional<Collection<String>> collection() {
+
     return Optional.empty();
   }
 
-  Optional<List<String>> list() { // Noncompliant
-//^^^^^^^^
+  Optional<List<String>> list() {
+
     return Optional.empty();
   }
 
-  Optional<Set<String>> set() { // Noncompliant
-//^^^^^^^^
+  Optional<Set<String>> set() {
+
     return Optional.empty();
   }
 
-  Optional<Map<String, String>> map() { // Noncompliant {{Return an empty map instead of wrapping it in Optional.}}
-//^^^^^^^^
+  Optional<Map<String, String>> map() {
+
     return Optional.empty();
   }
 
-  Optional<ArrayList<String>> collectionImplementation() { // Noncompliant
-//^^^^^^^^
+  Optional<ArrayList<String>> collectionImplementation() {
+
     return Optional.empty();
   }
 
-  Optional<HashMap<String, String>> mapImplementation() { // Noncompliant
-//^^^^^^^^
+  Optional<HashMap<String, String>> mapImplementation() {
+
     return Optional.empty();
   }
 
-  Optional<String[]> objectArray() { // Noncompliant {{Return an empty array instead of wrapping it in Optional.}}
-//^^^^^^^^
+  Optional<String[]> objectArray() {
+
     return Optional.empty();
   }
 
-  Optional<byte[]> primitiveArray() { // Noncompliant
-//^^^^^^^^
+  Optional<byte[]> primitiveArray() {
+
     return Optional.empty();
   }
 
-  Optional<String[][]> multidimensionalArray() { // Noncompliant
-//^^^^^^^^
+  Optional<String[][]> multidimensionalArray() {
+
     return Optional.empty();
   }
 
-  <T extends Collection<String>> Optional<T> boundedCollection() { // Noncompliant
-//                               ^^^^^^^^
+  <T extends Collection<String>> Optional<T> boundedCollection() {
+
     return Optional.empty();
   }
 

@@ -14,21 +14,21 @@ class ToStringReturningNullCheckSample {
 
 class ToStringReturningNullCheckSampleB {
   public String toString() {
-    return null; // Noncompliant {{Return empty string instead.}}
+    return null;
   }  
 }
 
 class ToStringReturningNullCheckSampleC {
   public String toString() {
-    return (null); // Noncompliant
-//          ^^^^
+    return (null);
+
   }
 }
 
 class ToStringReturningNullCheckSampleD {
   protected Object clone() {
-    return null; // Noncompliant {{Return a non null object.}} [[quickfixes=!]]
-//         ^^^^
+    return null;
+
   }
 }
 
@@ -41,27 +41,27 @@ class ToStringReturningNullCheckSampleE {
 
 class QuickFixesA{
   public String toString() {
-    return (null); // Noncompliant [[quickfixes=qf1]]
-//          ^^^^
+    return (null);
+
     // fix@qf1 {{Replace null with an empty string}}
-    // edit@qf1 [[sc=12;ec=18]] {{""}}
+
   }
 }
 class QuickFixesB{
   public String toString() {
-    return null; // Noncompliant [[quickfixes=qf2]]
-//         ^^^^
+    return null;
+
     // fix@qf2 {{Replace null with an empty string}}
-    // edit@qf2 [[sc=12;ec=16]] {{""}}
+
   }
 }
 class QuickFixesC{
   public String toString() {
     if(someCondition()) {
-      return null; // Noncompliant [[quickfixes=qf3]]
-//           ^^^^
+      return null;
+
       // fix@qf3 {{Replace null with an empty string}}
-      // edit@qf3 [[sc=14;ec=18]] {{""}}
+
     }
     return "";
   }

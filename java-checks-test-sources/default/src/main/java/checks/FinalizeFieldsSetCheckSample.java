@@ -8,24 +8,24 @@ class FinalizeFieldsSetCheckSample {
 
     @Override
     protected void finalize() {
-      myString = null; // Noncompliant {{Remove this nullification of "myString".}}
-//               ^^^^
-      myInteger = null; // Noncompliant
-      myObject = null; // Noncompliant
+      myString = null;
+
+      myInteger = null;
+      myObject = null;
 
       String otherString;
-      otherString = null; // Compliant
-      myString = ""; // Compliant
-      myInteger = 42; // Compliant
-      myObject = new A(); // Compliant
+      otherString = null;
+      myString = "";
+      myInteger = 42;
+      myObject = new A();
 
-      this.myString = null; // Noncompliant
-      this.myInteger = null; // Noncompliant
-      this.myObject = null; // Noncompliant
+      this.myString = null;
+      this.myInteger = null;
+      this.myObject = null;
     }
 
     void finalize(Long value) {
-      value = null; // Compliant
+      value = null;
     }
   }
 
@@ -33,7 +33,7 @@ class FinalizeFieldsSetCheckSample {
     protected String myString;
 
     protected void finalize() {
-      myString = null; // Noncompliant
+      myString = null;
     }
   }
 
@@ -43,20 +43,20 @@ class FinalizeFieldsSetCheckSample {
 
     @Override
     protected void finalize() {
-      myString = null; // Noncompliant
-      myInteger = null; // Noncompliant
+      myString = null;
+      myInteger = null;
 
-      myArrayOfStrings[0] = null; // Compliant
-      myArrayOfStrings = null; // Noncompliant
+      myArrayOfStrings[0] = null;
+      myArrayOfStrings = null;
 
       class MyInnerClass {
         private Object myObject;
 
         public void finalize() {
-          myString = null; // Noncompliant
-          myObject = null; // Noncompliant
-          myInteger = null; // Noncompliant
-          myArrayOfStrings = null; // Noncompliant
+          myString = null;
+          myObject = null;
+          myInteger = null;
+          myArrayOfStrings = null;
         }
       }
     }
@@ -69,10 +69,10 @@ class FinalizeFieldsSetCheckSample {
 
       class MyInnerClass {
         public void finalize() {
-          myInteger = null; // Noncompliant
-          new D().myInteger = null; // Compliant
+          myInteger = null;
+          new D().myInteger = null;
           D d = new D();
-          d.myInteger = null; // Compliant
+          d.myInteger = null;
         }
       }
 

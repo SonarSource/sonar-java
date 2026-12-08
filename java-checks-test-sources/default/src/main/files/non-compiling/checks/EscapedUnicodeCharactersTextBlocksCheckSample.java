@@ -1,7 +1,7 @@
 package checks;
 
 class EscapedUnicodeCharactersCheck {
-// Noncompliant@+2 {{Remove this Unicode escape sequence and use the character instead.}}
+
   void method() {
     String prefix0 = """           
       
@@ -14,23 +14,23 @@ class EscapedUnicodeCharactersCheck {
       
       
       """;
-// Noncompliant@+1 {{Remove this Unicode escape sequence and use the character instead.}}
+
     String prefix = """               
       n\uuuu00E9e""";
-// Noncompliant@+1 {{Remove this Unicode escape sequence and use the character instead.}}
+
     String prefix2= """
       n\\\uuuu00E9e""";
     prefix = """
-      n\u00E9e\u0001v"""; // Noncompliant@-1
-    // compliant, only escaped
+      n\u00E9e\u0001v""";
+
     prefix = """
       \u00E9\u00E9\u00E9\u00E9""";
-    // compliant, only unprintable
+
     prefix = """
       a\u0001b\u0002c\u00A0""";
     prefix = """
       \u007f""";
-// Noncompliant@+1
+
     prefix = """
       a\u0080b\u0002c\u00A0\u0083\u0164""";
     prefix = """
@@ -41,12 +41,12 @@ class EscapedUnicodeCharactersCheck {
       """;
 
     prefix = """
-      a\u0045"""; // Noncompliant@-1
+      a\u0045""";
     prefix = """
-      aE"""; // Compliant
+      aE""";
 
     prefix = """
-      (\u25E3_\u25E2)"""; // Noncompliant@-1
+      (\u25E3_\u25E2)""";
     prefix = """
       (◣_◢)""";
 

@@ -24,69 +24,69 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class PublicStaticMutableMembersCheckSample {
-  public static String [] strings1 = {"first","second"}; // Noncompliant {{Make this member "protected".}}
-//                        ^^^^^^^^
-  public static String [] strings2 = {"first","second"}; // Noncompliant
+  public static String [] strings1 = {"first","second"};
+
+  public static String [] strings2 = {"first","second"};
 
   protected static final String [] strings3 = {"first","second"};
   private static String [] strings4 = {"first","second"};
   private String [] strings5 = {"first","second"};
 
-  public static Date beginning; // Noncompliant
-  public static Point point; // Noncompliant
+  public static Date beginning;
+  public static Point point;
 
   public static final Integer integer = 5;
   public static final Integer integer2 = integer;
 
-  public static final Hashtable h = new Hashtable(); // Noncompliant
+  public static final Hashtable h = new Hashtable();
 
-  public static final Map h2 = new Hashtable(); // Noncompliant
+  public static final Map h2 = new Hashtable();
 
-  public static final int[] data = new int[5]; // Noncompliant
-  public static final int[] data_unknown_size = new int[getDim()]; // Noncompliant
+  public static final int[] data = new int[5];
+  public static final int[] data_unknown_size = new int[getDim()];
 
   public static int getDim() {
     return 42;
   }
 
-  public static final int[] EMPTY_DATA_1 = new int[0]; // Compliant
-  public static final int[] EMPTY_DATA_2 = {}; // Compliant
-  public static final int[] EMPTY_DATA_3 = new int[]{}; // Compliant
-  public static final int[] EMPTY_DATA_4 = EMPTY_DATA_3; // Compliant
-  public static final int[] NON_EMPTY_DATA_1 = new int[]{ 0 }; // Noncompliant
-  public static final int[][] NON_EMPTY_DATA_2 = {new int[0], {}}; // Noncompliant
-  public static final int[] NON_EMPTY_DATA_3 = NON_EMPTY_DATA_1; // Noncompliant
+  public static final int[] EMPTY_DATA_1 = new int[0];
+  public static final int[] EMPTY_DATA_2 = {};
+  public static final int[] EMPTY_DATA_3 = new int[]{};
+  public static final int[] EMPTY_DATA_4 = EMPTY_DATA_3;
+  public static final int[] NON_EMPTY_DATA_1 = new int[]{ 0 };
+  public static final int[][] NON_EMPTY_DATA_2 = {new int[0], {}};
+  public static final int[] NON_EMPTY_DATA_3 = NON_EMPTY_DATA_1;
 
-  public static int[] data2 = new int[5]; // Noncompliant
+  public static int[] data2 = new int[5];
 
-  public static Point p = new Point(); // Noncompliant
-  public static Point p2 = p; // Noncompliant
+  public static Point p = new Point();
+  public static Point p2 = p;
 
   public static final List EMPTY_LIST = Arrays.asList();
 
-  public static final List LIST = Arrays.asList("a"); // Noncompliant
+  public static final List LIST = Arrays.asList("a");
 
-  public static final List<String> STREAM_TO_LIST = Stream.of("").toList(); // Compliant
+  public static final List<String> STREAM_TO_LIST = Stream.of("").toList();
 
   public static final List PROPER_LIST = Collections.unmodifiableList(Arrays.asList("a"));
 
-  public static final List EMPTY_ARRAY_LIST = new ArrayList(Arrays.asList()); // Noncompliant
+  public static final List EMPTY_ARRAY_LIST = new ArrayList(Arrays.asList());
 
-  public static final List ARRAY_LIST = new ArrayList(Arrays.asList("a")); // Noncompliant
+  public static final List ARRAY_LIST = new ArrayList(Arrays.asList("a"));
 
-  public static final Set SET = new HashSet(Arrays.asList("a")); // Noncompliant
+  public static final Set SET = new HashSet(Arrays.asList("a"));
 
   public static final Set PROPER_SET = Collections.unmodifiableSet(new HashSet(Arrays.asList("a")));
 
-  public static final Map MAP = new HashMap(); // Noncompliant
-  public static final Map otherMap = MAP; // Noncompliant
+  public static final Map MAP = new HashMap();
+  public static final Map otherMap = MAP;
 
   static {
     MAP.put("a", "b");
     MAP.put("c", "d");
   }
 
-  public static final Map MAP_ANONYMOUS = new HashMap() {{ // Noncompliant
+  public static final Map MAP_ANONYMOUS = new HashMap() {{
     put("a", "b");
     put("c", "d");
   }};
@@ -115,8 +115,8 @@ public class PublicStaticMutableMembersCheckSample {
   public static List emptyList = Arrays.asList();
   public static List otherEmptyList = Arrays.asList();
   public void changeEmptyList() {
-    emptyList = new ArrayList(); // Noncompliant {{Make member "emptyList" "protected".}}
-    PublicStaticMutableMembersCheckSample.otherEmptyList = new ArrayList(); // Noncompliant {{Make member "otherEmptyList" "protected".}}
+    emptyList = new ArrayList();
+    PublicStaticMutableMembersCheckSample.otherEmptyList = new ArrayList();
   }
 
   enum E {
@@ -129,7 +129,7 @@ public class PublicStaticMutableMembersCheckSample {
     E.C
   ));
 
-  public static final List<String> CUSTOM_MUTABLE_LIST = customMutableList(); // Noncompliant
+  public static final List<String> CUSTOM_MUTABLE_LIST = customMutableList();
   public static final List<String> CUSTOM_IMMUTABLE_LIST = customImmutableList();
   public static final List<String> CUSTOM_UNMODIFIABLE_LIST = customUnmodifiableList();
 
@@ -161,7 +161,7 @@ public class PublicStaticMutableMembersCheckSample {
       .collect(Collectors.toUnmodifiableList());
 
   // A known false-positive, hard to detect
-  public static final Map<Integer, Set<String>> unmodifiableFromStream4 = // Noncompliant
+  public static final Map<Integer, Set<String>> unmodifiableFromStream4 =
     Stream.of("first", "second", "second", "thirteen", "thirteen", "thirteen")
       .collect(
         Collectors.collectingAndThen(
@@ -184,29 +184,29 @@ public class PublicStaticMutableMembersCheckSample {
 }
 
 interface PublicStaticMutableMembersCheckSample_I {
-  public static String[] MY_ARRAY = null; // Noncompliant {{Move "MY_ARRAY" to a class and lower its visibility}}
-  public static Collection<String> MY_COLLECTION = null; // Noncompliant {{Move "MY_COLLECTION" to a class and lower its visibility}}
-  public static Collection MY_2ND_COLLECTION = null; // Noncompliant {{Move "MY_2ND_COLLECTION" to a class and lower its visibility}}
-  public static List<String> MY_LIST = null; // Noncompliant {{Move "MY_LIST" to a class and lower its visibility}}
-  public static List MY_2ND_LIST = null; // Noncompliant {{Move "MY_2ND_LIST" to a class and lower its visibility}}
-  public static Date MY_DATE = null; // Noncompliant {{Move "MY_DATE" to a class and lower its visibility}}
-  public static int MY_INT = 0; // Compliant
-  public static PublicStaticMutableMembersCheckSampleB<String> MY_PARAMETRIC_TYPE = null; // Compliant
-  public static PublicStaticMutableMembersCheckSampleC MY_FIELD = null; // Compliant
+  public static String[] MY_ARRAY = null;
+  public static Collection<String> MY_COLLECTION = null;
+  public static Collection MY_2ND_COLLECTION = null;
+  public static List<String> MY_LIST = null;
+  public static List MY_2ND_LIST = null;
+  public static Date MY_DATE = null;
+  public static int MY_INT = 0;
+  public static PublicStaticMutableMembersCheckSampleB<String> MY_PARAMETRIC_TYPE = null;
+  public static PublicStaticMutableMembersCheckSampleC MY_FIELD = null;
 
-  public Collection<String> myCollection = null; // Noncompliant
-  public Collection my2ndCollection = null; // Noncompliant
-  public List<String> myList = null; // Noncompliant
-  public List my2ndList = null; // Noncompliant
-  public Date myDate = null; // Noncompliant
-  public int myInt = 0; // Compliant
-  public PublicStaticMutableMembersCheckSampleB<String> myParametricType = null; // Compliant
-  public PublicStaticMutableMembersCheckSampleC myField = null; // Compliant
+  public Collection<String> myCollection = null;
+  public Collection my2ndCollection = null;
+  public List<String> myList = null;
+  public List my2ndList = null;
+  public Date myDate = null;
+  public int myInt = 0;
+  public PublicStaticMutableMembersCheckSampleB<String> myParametricType = null;
+  public PublicStaticMutableMembersCheckSampleC myField = null;
 
   public void doSomething(); // not a field
 
-  public static Point p = new Point(); // Noncompliant
-  public static Point otherP = p; // Noncompliant
+  public static Point p = new Point();
+  public static Point otherP = p;
 
   // apache commons collections 4.x
   public static final List<String> immutableListApacheNew = new org.apache.commons.collections4.list.UnmodifiableList(new ArrayList<>());

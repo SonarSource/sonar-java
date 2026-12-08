@@ -12,8 +12,8 @@ public abstract class AssertJAssertionsInConsumerCheckSample {
   @Test
   public void testIsInstanceOfSatisfying(Consumer<String> unknownRequirements) {
     Object myObj = getSomeObject();
-    assertThat(myObj).isInstanceOfSatisfying(String.class, "b"::equals); // Noncompliant
-    assertThat(myObj).isInstanceOfSatisfying(String.class, somethingUnknown()); // Compliant, unknown method call
+    assertThat(myObj).isInstanceOfSatisfying(String.class, "b"::equals);
+    assertThat(myObj).isInstanceOfSatisfying(String.class, somethingUnknown());
   }
 
   protected abstract Object getSomeObject();

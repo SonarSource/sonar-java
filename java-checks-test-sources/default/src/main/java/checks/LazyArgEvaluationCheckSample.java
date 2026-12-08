@@ -28,45 +28,45 @@ class LazyArgEvaluationCheckSample {
 
     Person person = new Person("John", "42");
     logger.log(Level.SEVERE, "Something went wrong: " + person.name()); // false-negative getter has not the same logic than identifier
-    logger.log(Level.SEVERE, person.name()); // Compliant - getters are OK
-    logger.log(Level.SEVERE, person.age()); // Compliant - getters are OK
-    logger.log(Level.SEVERE, person.age("12")); // Noncompliant
+    logger.log(Level.SEVERE, person.name());
+    logger.log(Level.SEVERE, person.age());
+    logger.log(Level.SEVERE, person.age("12"));
   }
 
   public static void main(String[] args) {
     String message = "";
 
-    logger.log(Level.SEVERE, message); // Compliant
+    logger.log(Level.SEVERE, message);
 
-    logger.log(Level.SEVERE, "Something went wrong: " + message); // Noncompliant {{Use the built-in formatting to construct this argument.}}
+    logger.log(Level.SEVERE, "Something went wrong: " + message);
 
     logger.log(Level.SEVERE, () -> "Something went wrong: " + message); // since Java 8, we can use Supplier , which will be evaluated lazily
 
-    checkState(System.currentTimeMillis() == new Date().getTime(), "Arg must be positive, but got " + System.currentTimeMillis()); // Noncompliant {{Invoke method(s) only conditionally. Use the built-in formatting to construct this argument.}}
+    checkState(System.currentTimeMillis() == new Date().getTime(), "Arg must be positive, but got " + System.currentTimeMillis());
 
-    Preconditions.checkState(System.currentTimeMillis() > 0, formatMessage()); // Noncompliant {{Invoke method(s) only conditionally. }}
+    Preconditions.checkState(System.currentTimeMillis() > 0, formatMessage());
 
-    checkState(System.currentTimeMillis() > 0, "message: %s", formatMessage()); // Noncompliant {{Invoke method(s) only conditionally. }}
+    checkState(System.currentTimeMillis() > 0, "message: %s", formatMessage());
 
-    checkState(System.currentTimeMillis() > 0, "message: %s", LazyArgEvaluationCheckSample.formatMessage()); // Noncompliant {{Invoke method(s) only conditionally. }}
+    checkState(System.currentTimeMillis() > 0, "message: %s", LazyArgEvaluationCheckSample.formatMessage());
   }
 
   public static void cachingOnDisk(File path) {
     logger.severe("Caching on disk @ " + path.getAbsolutePath()); // false-negative getter has not the same logic than identifier
     logger.severe("Caching on disk @ " + path.isAbsolute()); // false-negative getter has not the same logic than identifier
-    slf4j.info("Caching on disk @ {}", path.getAbsolutePath()); // Compliant - getters are OK
-    slf4j.info("Caching on disk @ {}", path.isAbsolute()); // Compliant - getters are OK
+    slf4j.info("Caching on disk @ {}", path.getAbsolutePath());
+    slf4j.info("Caching on disk @ {}", path.isAbsolute());
   }
 
   public void exceptionalPaths(File path) {
     try {
 
     } catch (Exception e) {
-      slf4j.info("Caching on disk @ {}", path.getAbsolutePath()); // Compliant - because we don't care about small performance loss in exceptional paths
+      slf4j.info("Caching on disk @ {}", path.getAbsolutePath());
       new Runnable() {
         @Override
         public void run() {
-          slf4j.info("logging all the time consuming resources for nothing " + computeValue()); // Noncompliant
+          slf4j.info("logging all the time consuming resources for nothing " + computeValue());
         }
 
         String computeValue() { return ""; }
@@ -75,7 +75,7 @@ class LazyArgEvaluationCheckSample {
   }
 
   public void multiArgs() {
-    checkState(System.currentTimeMillis() > 0, "message: %s %s", formatMessage(), "Something went wrong: " + System.currentTimeMillis()); // Noncompliant
+    checkState(System.currentTimeMillis() > 0, "message: %s %s", formatMessage(), "Something went wrong: " + System.currentTimeMillis());
   }
 
   private static String formatMessage() {
@@ -83,7 +83,7 @@ class LazyArgEvaluationCheckSample {
   }
 
   public void classTree() {
-    logger.log(Level.SEVERE, "Something went wrong: " + new Object() { // Noncompliant {{Invoke method(s) only conditionally. Use the built-in formatting to construct this argument.}}
+    logger.log(Level.SEVERE, "Something went wrong: " + new Object() {
       @Override
       public String toString() {
         return "tostring";
@@ -92,70 +92,70 @@ class LazyArgEvaluationCheckSample {
   }
 
   void slf4j(String csvPath, boolean condition) {
-    slf4j.trace("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    slf4j.debug("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    slf4j.info("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    slf4j.warn("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    slf4j.error("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant {{Use the built-in formatting to construct this argument.}}
+    slf4j.trace("Unable to open file " + csvPath, new RuntimeException());
+    slf4j.debug("Unable to open file " + csvPath, new RuntimeException());
+    slf4j.info("Unable to open file " + csvPath, new RuntimeException());
+    slf4j.warn("Unable to open file " + csvPath, new RuntimeException());
+    slf4j.error("Unable to open file " + csvPath, new RuntimeException());
 
-    slf4j.error("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant
-    slf4j.error("Unable to open file " + csvPath, new RuntimeException(), 1); // Noncompliant
-    slf4j.error("Unable to open file " + csvPath, new RuntimeException(), 1, 2); // Noncompliant
-    slf4j.error("Unable to open file " + csvPath, new RuntimeException(), 1, "vargs", "vargs", "vargs FTW!"); // Noncompliant
+    slf4j.error("Unable to open file " + csvPath, new RuntimeException());
+    slf4j.error("Unable to open file " + csvPath, new RuntimeException(), 1);
+    slf4j.error("Unable to open file " + csvPath, new RuntimeException(), 1, 2);
+    slf4j.error("Unable to open file " + csvPath, new RuntimeException(), 1, "vargs", "vargs", "vargs FTW!");
 
     Marker confidentialMarker = MarkerFactory.getMarker("CONFIDENTIAL");
-    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException()); // Noncompliant
-    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException(), 1); // Noncompliant
-    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException(), 1, 2); // Noncompliant
-    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException(), 1, "vargs", "vargs", "vargs FTW!"); // Noncompliant
+    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException());
+    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException(), 1);
+    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException(), 1, 2);
+    slf4j.error(confidentialMarker, "Unable to open file " + csvPath, new RuntimeException(), 1, "vargs", "vargs", "vargs FTW!");
 
     if (slf4j.isTraceEnabled()) {
-      slf4j.trace("Unable to open file " + csvPath, new RuntimeException());  // Compliant - inside if test
+      slf4j.trace("Unable to open file " + csvPath, new RuntimeException());
     }
     if (slf4j.isDebugEnabled()) {
-      slf4j.debug("Unable to open file " + csvPath, new RuntimeException());  // Compliant - inside if test
+      slf4j.debug("Unable to open file " + csvPath, new RuntimeException());
     }
     if (slf4j.isInfoEnabled()) {
-      slf4j.info("Unable to open file " + csvPath, new RuntimeException());  // Compliant - inside if test
+      slf4j.info("Unable to open file " + csvPath, new RuntimeException());
     }
     if (slf4j.isWarnEnabled()) {
-      slf4j.warn("Unable to open file " + csvPath, new RuntimeException());  // Compliant - inside if test
+      slf4j.warn("Unable to open file " + csvPath, new RuntimeException());
     }
     if (slf4j.isErrorEnabled()) {
-      slf4j.error("Unable to open file " + csvPath, new RuntimeException());  // Compliant - inside if test
+      slf4j.error("Unable to open file " + csvPath, new RuntimeException());
     }
     if (condition) {
-      slf4j.error("Unable to open file " + csvPath, new RuntimeException()); // Noncompliant
+      slf4j.error("Unable to open file " + csvPath, new RuntimeException());
     }
   }
 
   void jul(String csvPath) {
-    logger.finest("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    logger.finer("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    logger.fine("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    logger.config("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    logger.info("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    logger.warning("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    logger.severe("Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
+    logger.finest("Unable to open file " + csvPath);
+    logger.finer("Unable to open file " + csvPath);
+    logger.fine("Unable to open file " + csvPath);
+    logger.config("Unable to open file " + csvPath);
+    logger.info("Unable to open file " + csvPath);
+    logger.warning("Unable to open file " + csvPath);
+    logger.severe("Unable to open file " + csvPath);
 
     if (logger.isLoggable(Level.FINEST)) {
-      logger.finest("Unable to open file " + csvPath);  // Compliant - inside if test
+      logger.finest("Unable to open file " + csvPath);
     }
 
     if (logger.isLoggable(Level.INFO)) {
-      logger.finer("Unable to open file " + csvPath);  // Compliant - FN, we don't verify that level in "if" matches actual level used in logging
-      logger.info("Unable to open file " + csvPath);  // Compliant
+      logger.finer("Unable to open file " + csvPath);
+      logger.info("Unable to open file " + csvPath);
     }
   }
 
   void log4j(String csvPath, org.apache.logging.log4j.Marker marker) {
-    log4j.log(org.apache.logging.log4j.Level.DEBUG, "Unable to open file " + csvPath); // Noncompliant {{Use the built-in formatting to construct this argument.}}
-    log4j.debug("Unable to open file " + csvPath); // Noncompliant
-    log4j.error("Unable to open file " + csvPath); // Noncompliant
-    log4j.fatal("Unable to open file " + csvPath); // Noncompliant
-    log4j.info("Unable to open file " + csvPath); // Noncompliant
-    log4j.trace("Unable to open file " + csvPath); // Noncompliant
-    log4j.warn("Unable to open file " + csvPath); // Noncompliant
+    log4j.log(org.apache.logging.log4j.Level.DEBUG, "Unable to open file " + csvPath);
+    log4j.debug("Unable to open file " + csvPath);
+    log4j.error("Unable to open file " + csvPath);
+    log4j.fatal("Unable to open file " + csvPath);
+    log4j.info("Unable to open file " + csvPath);
+    log4j.trace("Unable to open file " + csvPath);
+    log4j.warn("Unable to open file " + csvPath);
 
     if (log4j.isDebugEnabled()) {
       log4j.debug("Unable to open file " + csvPath);
@@ -178,8 +178,8 @@ class AddTwoArguments {
   private static final XLogger X_LOGGER = XLoggerFactory.getXLogger(AddTwoArguments.class);
 
   void foo(int timeout, String units) {
-    LOGGER.debug("Setting read timeout to " + timeout + " " + units); // Noncompliant
-    X_LOGGER.debug("Setting read timeout to " + timeout + " " + units); // Noncompliant
+    LOGGER.debug("Setting read timeout to " + timeout + " " + units);
+    X_LOGGER.debug("Setting read timeout to " + timeout + " " + units);
   }
 }
 
@@ -193,8 +193,8 @@ class ConstantInlining {
   void foo(boolean answer) {
     logger.warn("hello " + MY_CONST + ". Is this inlined by the compiler? {}", answer);
     logger.warn("hello " + ConstantInlining.MY_CONST + ". Is this inlined by the compiler? {}", answer);
-    logger.warn("hello " + myField + ". Is this inlined by the compiler? {}", answer); // Noncompliant
-    logger.warn("hello " + myStaticField + ". Is this inlined by the compiler? {}", answer); // Noncompliant
+    logger.warn("hello " + myField + ". Is this inlined by the compiler? {}", answer);
+    logger.warn("hello " + myStaticField + ". Is this inlined by the compiler? {}", answer);
     logger.warn(MY_CONST + MY_CONST, answer);
   }
 }
@@ -205,6 +205,6 @@ class AnnotationMethods {
     String someOtherValue();
   }
   void foo(MyAnnotation annotation){
-    logger.info("Caching on disk @ {}", annotation.someOtherValue()); // Compliant - annotation methods are OK
+    logger.info("Caching on disk @ {}", annotation.someOtherValue());
   }
 }

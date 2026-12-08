@@ -2,33 +2,33 @@ package checks;
 
 class DeprecatedArgumentsCheckSample {
 
-  @Deprecated // Noncompliant {{Add 'since' and/or 'forRemoval' arguments to the @Deprecated annotation.}}
-//^^^^^^^^^^^
+  @Deprecated
+
   public int lim;
 
   /**
    * @deprecated
    */
-  @Deprecated // Noncompliant {{Add 'since' and/or 'forRemoval' arguments to the @Deprecated annotation.}}
-//^^^^^^^^^^^
+  @Deprecated
+
   public int foo;
 
   /**
    * @deprecated
    */
-  @Deprecated(since = "4.2") // Compliant
+  @Deprecated(since = "4.2")
   public int bar;
 
   /**
    * @deprecated
    */
-  @Deprecated(forRemoval = false) // Compliant
+  @Deprecated(forRemoval = false)
   public int gul;
 
   /**
    * @deprecated
    */
-  @Deprecated(since = "4.2", forRemoval = true) // Compliant
+  @Deprecated(since = "4.2", forRemoval = true)
   public int qix;
 
 }

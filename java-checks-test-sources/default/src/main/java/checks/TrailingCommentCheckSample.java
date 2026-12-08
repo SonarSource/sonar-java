@@ -2,13 +2,13 @@ package checks;
 
 class TrailingCommentCheckSample {
   int i = 0,
-    j = 0, // Noncompliant {{Move this trailing comment on the previous empty line.}}
+    j = 0, // trailing comment
     k = 0;
 
   // This is compliant
-  int a = 0; //    Compliant
+  int a = 0;
   int b = 0; /*    Compliant   */
-  int c = 0; // Noncompliant {{Move this trailing comment on the previous empty line.}}
+  int c = 0; // trailing comment
   int d = 0;
 
   int e = /* Compliant */ 0;

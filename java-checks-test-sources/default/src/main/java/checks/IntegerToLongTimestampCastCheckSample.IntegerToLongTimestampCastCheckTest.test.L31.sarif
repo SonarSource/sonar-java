@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 14,
+                  "endLine": 15,
+                  "endColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 27,
+                  "endLine": 17,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 26,
+                  "endLine": 18,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 19,
+                  "endLine": 19,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 14,
+                  "endLine": 24,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 27,
+                  "endLine": 25,
+                  "endColumn": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 26,
+                  "endLine": 26,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 19,
+                  "endLine": 27,
+                  "endColumn": 32
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 14,
+                  "endLine": 32,
+                  "endColumn": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 25,
+                  "endLine": 38,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 25,
+                  "endLine": 39,
+                  "endColumn": 38
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 25,
+                  "endLine": 45,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 14,
+                  "endLine": 50,
+                  "endColumn": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 14,
+                  "endLine": 57,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 14,
+                  "endLine": 58,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 14,
+                  "endLine": 59,
+                  "endColumn": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 14,
+                  "endLine": 63,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 27,
+                  "endLine": 67,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 72,
+                  "startColumn": 27,
+                  "endLine": 72,
+                  "endColumn": 33
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S9346",
+          "level": "warning",
+          "message": {
+            "text": "Use a \"long\" value to represent this timestamp."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "IntegerToLongTimestampCastCheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 14,
+                  "endLine": 77,
+                  "endColumn": 22
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

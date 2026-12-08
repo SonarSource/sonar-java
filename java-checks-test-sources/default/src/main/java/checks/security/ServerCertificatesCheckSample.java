@@ -14,11 +14,11 @@ class TrustAllManager implements X509TrustManager {
   private static Logger LOG = Logger.getLogger("TrustAllManager");
 
   @Override
-  public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Noncompliant {{Enable server certificate validation on this SSL/TLS connection.}}
+  public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
   }
 
   @Override
-  public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Noncompliant
+  public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
     LOG.log(Level.SEVERE, "ERROR " + s);
   }
 
@@ -34,11 +34,11 @@ class Main {
 
     X509TrustManager trustManager = new X509TrustManager() {
       @Override
-      public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Noncompliant
+      public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
       }
 
       @Override
-      public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Noncompliant
+      public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
         System.out.println("123");
       }
 
@@ -71,12 +71,12 @@ class Main {
 
     trustManager = new X509TrustManager() {
       @Override
-      public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Compliant, FN, it throws another kind of Exception
+      public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
         java.lang.Integer.parseInt("error");
       }
 
       @Override
-      public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException { // Compliant, FN, Exception is catched
+      public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {
         try {
           throw new CertificateException();
         } catch (CertificateException e) {
@@ -95,22 +95,22 @@ class Main {
 }
 class EmptyX509ExtendedTrustManager extends X509ExtendedTrustManager {
   @Override
-  public void checkClientTrusted(X509Certificate[] chain, String authType, Socket socket) throws CertificateException {} // Noncompliant
+  public void checkClientTrusted(X509Certificate[] chain, String authType, Socket socket) throws CertificateException {}
 
   @Override
-  public void checkClientTrusted(X509Certificate[] chain, String authType, SSLEngine engine) throws CertificateException {} // Noncompliant
+  public void checkClientTrusted(X509Certificate[] chain, String authType, SSLEngine engine) throws CertificateException {}
 
   @Override
-  public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {} // Noncompliant
+  public void checkClientTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {}
 
   @Override
-  public void checkServerTrusted(X509Certificate[] chain, String authType, Socket socket) throws CertificateException {} // Noncompliant
+  public void checkServerTrusted(X509Certificate[] chain, String authType, Socket socket) throws CertificateException {}
 
   @Override
-  public void checkServerTrusted(X509Certificate[] x509Certificates, String s, SSLEngine sslEngine) throws CertificateException {} // Noncompliant
+  public void checkServerTrusted(X509Certificate[] x509Certificates, String s, SSLEngine sslEngine) throws CertificateException {}
 
   @Override
-  public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {} // Noncompliant
+  public void checkServerTrusted(X509Certificate[] x509Certificates, String s) throws CertificateException {}
 
   @Override
   public X509Certificate[] getAcceptedIssuers() {

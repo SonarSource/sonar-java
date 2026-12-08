@@ -21,22 +21,22 @@ class DeadStoreCheckSample {
 
     AnalysisResult(List<Integer> issues, boolean ignored) {
       this(issues);
-      issues = List.of(); // Noncompliant {{Remove this useless assignment to local variable "issues".}}
-//           ^^^^^^^^^^^
-      ignored = false; // Noncompliant {{Remove this useless assignment to local variable "ignored".}}
-//            ^^^^^^^
+      issues = List.of();
+
+      ignored = false;
+
     }
 
     void update(List<Integer> issues) {
-      issues = List.copyOf(issues); // Noncompliant {{Remove this useless assignment to local variable "issues".}}
-//           ^^^^^^^^^^^^^^^^^^^^^
+      issues = List.copyOf(issues);
+
     }
   }
 
   record OverwrittenRecordParameter(List<Integer> issues) {
     OverwrittenRecordParameter {
-      issues = List.copyOf(issues); // Noncompliant {{Remove this useless assignment to local variable "issues".}}
-//           ^^^^^^^^^^^^^^^^^^^^^
+      issues = List.copyOf(issues);
+
       issues = List.of();
     }
   }
@@ -44,8 +44,8 @@ class DeadStoreCheckSample {
   record AssignedRecordParameter(int value) {
     AssignedRecordParameter {
       value = 42;
-      int local = 42; // Noncompliant {{Remove this useless assignment to local variable "local".}}
-//              ^^^^
+      int local = 42;
+
     }
   }
 
@@ -61,8 +61,8 @@ class DeadStoreCheckSample {
 
   record OverwrittenConditionalRecordParameter(int value, boolean replace) {
     OverwrittenConditionalRecordParameter {
-      value = 42; // Noncompliant {{Remove this useless assignment to local variable "value".}}
-//          ^^^^
+      value = 42;
+
       if (replace) {
         value = 24;
       } else {
@@ -90,8 +90,8 @@ class DeadStoreCheckSample {
 
   record CompoundRecordParameter(int value) {
     CompoundRecordParameter {
-      value += 2; // Noncompliant {{Remove this useless assignment to local variable "value".}}
-//          ^^^^
+      value += 2;
+
       value = 42;
       value += 2;
     }
@@ -102,8 +102,8 @@ class DeadStoreCheckSample {
       value = 42;
       class Local {
         void update(int value) {
-          value = 24; // Noncompliant {{Remove this useless assignment to local variable "value".}}
-//              ^^^^
+          value = 24;
+
         }
       }
     }
@@ -111,8 +111,8 @@ class DeadStoreCheckSample {
 
   record ThrowingRecordParameter(int value) {
     ThrowingRecordParameter {
-      value = 42; // Noncompliant {{Remove this useless assignment to local variable "value".}}
-//          ^^^^
+      value = 42;
+
       throw new IllegalArgumentException();
     }
   }
@@ -120,8 +120,8 @@ class DeadStoreCheckSample {
   record ExplicitCanonicalConstructor(int value) {
     ExplicitCanonicalConstructor(int value) {
       this.value = value;
-      value = 42; // Noncompliant {{Remove this useless assignment to local variable "value".}}
-//          ^^^^
+      value = 42;
+
     }
   }
 
@@ -129,11 +129,11 @@ class DeadStoreCheckSample {
 
   class ConstructorDeadStores {
     ConstructorDeadStores(int value) {
-      int x = compute(); // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//          ^^^^^^^^^^^
+      int x = compute();
+
       x = 3;
-      value = compute(); // Noncompliant {{Remove this useless assignment to local variable "value".}}
-//          ^^^^^^^^^^^
+      value = compute();
+
       value = x;
       var = value;
     }
@@ -146,8 +146,8 @@ class DeadStoreCheckSample {
         System.out.println("branch");
       }
       Runnable runnable = () -> {
-        int unused = compute(); // Noncompliant {{Remove this useless assignment to local variable "unused".}}
-//                 ^^^^^^^^^^^
+        int unused = compute();
+
         System.out.println(captured);
       };
       runnable.run();
@@ -155,39 +155,39 @@ class DeadStoreCheckSample {
   }
 
   void singleAssignment(){
-    int z = 10; // Noncompliant
+    int z = 10;
   }
 
   int foo(int u) {
-    int x = 0;// Compliant - default value
-    x = 3; // Noncompliant
+    int x = 0;
+    x = 3;
     x = 4;
-    int y = x + 1; // Noncompliant {{Remove this useless assignment to local variable "y".}}
-//        ^^^^^^^
-    x = 2; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//    ^^^
+    int y = x + 1;
+
+    x = 2;
+
     x = 3;
     y = 2;
     foo(y);
     foo(x);
     Object a = new Object();
     System.out.println(a);
-    a = null; // Noncompliant
-//    ^^^^^^
+    a = null;
+
     return 0;
   }
 
   void dead_store_in_condition(BufferedReader reader) throws IOException {
     String line;
-    if ((line = reader.readLine()) != null) { // Noncompliant {{Remove this useless assignment to local variable "line".}}
-//            ^^^^^^^^^^^^^^^^^^^
+    if ((line = reader.readLine()) != null) {
+
       System.out.println("Line available");
     }
   }
 
   void fields() {
-    this.var = 2; // Compliant
-    var = 3; // Compliant - do not check fields
+    this.var = 2;
+    var = 3;
   }
 
   void foo2() {
@@ -207,8 +207,8 @@ class DeadStoreCheckSample {
     int captured = compute();
     Runnable r = () -> {
       int live = compute();
-      int x = compute(); // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//          ^^^^^^^^^^^
+      int x = compute();
+
       x = 3;
       System.out.println(x + live + captured);
     };
@@ -217,8 +217,8 @@ class DeadStoreCheckSample {
 
   IntFunction<Integer> dead_store_in_lambda_parameter() {
     return x -> {
-      x = compute(); // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//      ^^^^^^^^^^^
+      x = compute();
+
       x = 3;
       return x;
     };
@@ -226,45 +226,45 @@ class DeadStoreCheckSample {
 
   IntFunction<Integer> assignment_result_used_in_block_lambda() {
     return x -> {
-      int y = x = x + 1; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//              ^^^^^^^
+      int y = x = x + 1;
+
       return y;
     };
   }
 
   IntFunction<Integer> dead_store_in_expression_lambda() {
-    return x -> x++; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//              ^^^
+    return x -> x++;
+
   }
 
-  IntConsumer prefix_increment_lambda = x -> ++x; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//                                           ^^^
+  IntConsumer prefix_increment_lambda = x -> ++x;
 
-  IntConsumer compound_assignment_lambda = x -> x += 2; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//                                                ^^^^
 
-  IntConsumer assignment_lambda = x -> x = 2; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//                                       ^^^
+  IntConsumer compound_assignment_lambda = x -> x += 2;
+
+
+  IntConsumer assignment_lambda = x -> x = 2;
+
 
   IntConsumer prefix_increment_block_lambda = x -> {
     System.out.println(++x);
-    ++x; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//  ^^^
+    ++x;
+
   };
 
   IntConsumer compound_assignment_block_lambda = x -> {
     System.out.println(x += 2);
-    x += 2; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//    ^^^^
+    x += 2;
+
   };
 
-  IntUnaryOperator prefix_increment_result_lambda = x -> ++x; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-  IntUnaryOperator compound_assignment_result_lambda = x -> x += 2; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-  IntUnaryOperator assignment_result_lambda = x -> x = x + 1; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//                                                   ^^^^^^^
+  IntUnaryOperator prefix_increment_result_lambda = x -> ++x;
+  IntUnaryOperator compound_assignment_result_lambda = x -> x += 2;
+  IntUnaryOperator assignment_result_lambda = x -> x = x + 1;
+
   IntUnaryOperator assignment_result_block_lambda = x -> {
-    return x = x + 1; // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//           ^^^^^^^
+    return x = x + 1;
+
   };
 
   Runnable prefix_increment_field_lambda = () -> ++var;
@@ -278,8 +278,8 @@ class DeadStoreCheckSample {
         System.out.println("branch");
       }
       Runnable nested = () -> {
-        int x = compute(); // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//            ^^^^^^^^^^^
+        int x = compute();
+
         x = captured;
         System.out.println(x);
       };
@@ -289,8 +289,8 @@ class DeadStoreCheckSample {
 
   Supplier<Runnable> expression_lambda_returning_lambda() {
     return () -> () -> {
-      int x = compute(); // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//          ^^^^^^^^^^^
+      int x = compute();
+
       x = 3;
       System.out.println(x);
     };
@@ -333,8 +333,8 @@ class DeadStoreCheckSample {
     return condition -> {
       int x = compute();
       if (condition > 0) {
-        x = compute(); // Noncompliant {{Remove this useless assignment to local variable "x".}}
-//        ^^^^^^^^^^^
+        x = compute();
+
         x = 3;
       }
       return x;
@@ -377,8 +377,8 @@ class DeadStoreCheckSample {
     int x = compute();
     try {
       return () -> {
-        int y = compute(); // Noncompliant {{Remove this useless assignment to local variable "y".}}
-//            ^^^^^^^^^^^
+        int y = compute();
+
         y = 3;
         System.out.println(y);
       };
@@ -388,12 +388,12 @@ class DeadStoreCheckSample {
   }
 
   Runnable try_finally_in_nested_lambda_should_not_exclude_enclosing_scopes() {
-    int unused = compute(); // Noncompliant {{Remove this useless assignment to local variable "unused".}}
-//             ^^^^^^^^^^^
+    int unused = compute();
+
     int capturedByOuterLambda = compute();
     return () -> {
-      int unusedInLambda = compute(); // Noncompliant {{Remove this useless assignment to local variable "unusedInLambda".}}
-//                       ^^^^^^^^^^^
+      int unusedInLambda = compute();
+
       int capturedByInnerLambda = compute();
       Runnable nested = () -> {
         try {
@@ -438,7 +438,7 @@ class DeadStoreCheckSample {
 
   public boolean try_finally_return(boolean satisfied) {
     try {
-      return satisfied = true; // compliant but by exclusion of try catch - CFG of try finally should be fixed.
+      return satisfied = true;
     } finally {
       if (!satisfied) {
       }
@@ -447,7 +447,7 @@ class DeadStoreCheckSample {
 
   void try_finally_in_inner_class_should_not_exclude_method() {
     int a;
-    a = 12; // Noncompliant
+    a = 12;
     class inner {
       void foo() {
         try {
@@ -493,43 +493,43 @@ class DeadStoreCheckSample {
   int increment_operator() {
     int i = 0;
     int b = 12;
-    ++b; // Noncompliant
-//  ^^^
+    ++b;
+
     int c = 0;
-    foo(++c); // Noncompliant {{Remove this useless assignment to local variable "c".}}
+    foo(++c);
     int j = -1;
-    while ((j = foo(++j)) != -1) { // Noncompliant {{Remove this useless assignment to local variable "j".}}
+    while ((j = foo(++j)) != -1) {
       System.out.println("");
     }
     if(i != 0) {
-      return i++; // Noncompliant
+      return i++;
     } else {
-      return ++i; // Noncompliant
+      return ++i;
     }
   }
 
   void parenthesis_identifier_in_assignment() {
     int i = 0;
     System.out.println(i);
-    (i) = 12; // Noncompliant
-//      ^^^^
+    (i) = 12;
+
   }
   int parenthesis_identifier_in_postfix_increment() {
     int j = 0;
     for (int i = 0; i < 10; ++j, ++i) ;
     int b = 0;
-    return (b)++; // Noncompliant
-//         ^^^^^
+    return (b)++;
+
   }
   void foo() {
     int i = 0;
-    ++i; // Noncompliant
+    ++i;
     System.out.println("");
     return;
   }
 
   Object variable_initialized() {
-    Object foo = null; // compliant variable should be initialized
+    Object foo = null;
     try {
       foo = raisingExceptionMethod();
     } catch (Exception e){
@@ -542,13 +542,13 @@ class DeadStoreCheckSample {
   }
 
   void try_with_resource(File storageFile) throws Exception {
-    String path = ""; // compliant
+    String path = "";
     try (BufferedReader br = new BufferedReader(new FileReader(path))) {
       br.readLine();
     }
 
     try ( FileInputStream in = new FileInputStream( storageFile );
-          java.nio.channels.FileLock lock = in.getChannel().lock(0, Long.MAX_VALUE, true) ) // compliant, this will be closed in the implicit finally
+          java.nio.channels.FileLock lock = in.getChannel().lock(0, Long.MAX_VALUE, true) )
     {
       in.read();
     }
@@ -556,7 +556,7 @@ class DeadStoreCheckSample {
   }
 
   void try_with_resource_java9() throws Exception {
-    final FileInputStream fis = new FileInputStream("..."); // compliant
+    final FileInputStream fis = new FileInputStream("...");
     try (fis) {
 
     }
@@ -569,23 +569,23 @@ class DeadStoreCheckSample {
     }
 
     public static void main(String... args) {
-      Foo x = new Foo(); // compliant
+      Foo x = new Foo();
       java.util.List<Integer> list = new java.util.ArrayList<>();
       list.forEach(x::bar);
     }
     int foo() {
       int i = 0;
       int j = 0;
-      i = i + 1; // Noncompliant
-      j += 1; // Noncompliant
+      i = i + 1;
+      j += 1;
       int k = 0;
       k += 2;
       System.out.println(k);
       int n;
       n = 2;
-      n += 12; // Noncompliant
+      n += 12;
       int order = 0;
-      return (short) (order &= 12); // Noncompliant
+      return (short) (order &= 12);
     }
   }
 
@@ -602,13 +602,13 @@ class DeadStoreCheckSample {
 
 class DeadStoreCheckSampleStuff {
   void foo(boolean b1, boolean b2) {
-    boolean x = false;  // Compliant
-    x = b1 && b2; // Noncompliant
-    ((x)) = b1 && b2; // Noncompliant
+    boolean x = false;
+    x = b1 && b2;
+    ((x)) = b1 && b2;
   }
 
   void assertStatement(boolean x) {
-    boolean y = !x; // compliant, y is used in assert statement.
+    boolean y = !x;
     assert y;
   }
 
@@ -618,15 +618,15 @@ class DeadStoreCheckSampleNoIssueOnInitializers {
 
   // no issue if variable initializer is 'true' or 'false'
   boolean testBoolean(boolean arg0) {
-    boolean b1 = true; // Compliant
-    b1 = false; // Noncompliant
+    boolean b1 = true;
+    b1 = false;
     b1 = arg0;
 
-    boolean b2 = false; // Compliant
-    b2 = true; // Noncompliant
+    boolean b2 = false;
+    b2 = true;
     b2 = arg0;
 
-    boolean b3 = arg0; // Noncompliant
+    boolean b3 = arg0;
     b3 = arg0;
 
     return b1 && b2 && b3;
@@ -634,12 +634,12 @@ class DeadStoreCheckSampleNoIssueOnInitializers {
 
   // no issue if initializer is 'null'
   Object testNull(boolean b, Object o) {
-    Object o1 = null;  // Compliant
-    o1 = new Object(); // Noncompliant
-    o1 = null; // Noncompliant
+    Object o1 = null;
+    o1 = new Object();
+    o1 = null;
     o1 = o;
 
-    Object o2 = o; // Noncompliant
+    Object o2 = o;
     o2 = null;
 
     return b ? o1 : o2;
@@ -647,11 +647,11 @@ class DeadStoreCheckSampleNoIssueOnInitializers {
 
   //no issue if initializer is the empty String
   String testNull(String s) {
-    String s1 = ""; // Compliant
-    s1 = "yolo"; // Noncompliant
+    String s1 = "";
+    s1 = "yolo";
     s1 = "hello";
 
-    String s2 = "world"; // Noncompliant
+    String s2 = "world";
     s2 = "moto";
 
     return s1 + s2;
@@ -660,23 +660,23 @@ class DeadStoreCheckSampleNoIssueOnInitializers {
   // no issue if variable initializer is '-1', '0', or '1'
   int testIntLiterals() {
 
-    int a = +42; // Noncompliant
+    int a = +42;
 
-    int b = (0);  // Compliant
-    b = -1; // Noncompliant
-    b = 0; // Noncompliant
-    b = 1; // Noncompliant
-    int c = +1;   // Compliant
-    int d = (-1); // Compliant
-    int e = -1;   // Compliant
+    int b = (0);
+    b = -1;
+    b = 0;
+    b = 1;
+    int c = +1;
+    int d = (-1);
+    int e = -1;
 
     // Only int literals are excluded
-    long myLong = -1L; // Noncompliant
-    double myDouble = -1.0d; // Noncompliant
-    float myFloat = -1.0f; // Noncompliant
+    long myLong = -1L;
+    double myDouble = -1.0d;
+    float myFloat = -1.0f;
 
-    short myShort = -1; // Compliant
-    byte myByte = 1; //Compliant
+    short myShort = -1;
+    byte myByte = 1;
 
     return 0;
   }
@@ -686,7 +686,7 @@ class DeadStoreCheckSampleB {
     int attemptNumber = 0;
     while (true) {
       try {
-        attemptNumber++; // compliant this is handled in the catch block
+        attemptNumber++;
         throw new MyException();
       } catch (MyException e) {
         if (attemptNumber >= 10) {

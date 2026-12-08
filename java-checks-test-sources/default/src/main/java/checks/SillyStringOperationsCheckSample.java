@@ -4,76 +4,76 @@ class SillyStringOperationsCheckSample {
   void f(String str, String other, int from, int to) {    
     
     "".contains("str");
-    "".contains(""); // Noncompliant {{Remove this "contains" call; it has predictable results.}}
-    str.contains(str); // Noncompliant
+    "".contains("");
+    str.contains(str);
     str.contains(other);
 
     "".compareTo("str");
-    "".compareTo(""); // Noncompliant {{Remove this "compareTo" call; it has predictable results.}}
-    str.compareTo(str); // Noncompliant
+    "".compareTo("");
+    str.compareTo(str);
     str.compareTo(other);
 
     "".compareToIgnoreCase("str");
-    "".compareToIgnoreCase(""); // Noncompliant {{Remove this "compareToIgnoreCase" call; it has predictable results.}}
-    str.compareToIgnoreCase(str); // Noncompliant
+    "".compareToIgnoreCase("");
+    str.compareToIgnoreCase(str);
     str.compareToIgnoreCase(other);
 
     "".endsWith("str");
-    "".endsWith(""); // Noncompliant {{Remove this "endsWith" call; it has predictable results.}}
-    str.endsWith(str); // Noncompliant
+    "".endsWith("");
+    str.endsWith(str);
     str.endsWith(other);
 
     "".indexOf("str");
-    "".indexOf(""); // Noncompliant {{Remove this "indexOf" call; it has predictable results.}}
-    str.indexOf(str); // Noncompliant
+    "".indexOf("");
+    str.indexOf(str);
     str.indexOf(other);
 
     "".indexOf("str", from);
-    "".indexOf("", from); // Noncompliant {{Remove this "indexOf" call; it has predictable results.}}
-    str.indexOf(str, from); // Noncompliant
+    "".indexOf("", from);
+    str.indexOf(str, from);
     str.indexOf(other, from);
 
     "".lastIndexOf("str");
-    "".lastIndexOf(""); // Noncompliant {{Remove this "lastIndexOf" call; it has predictable results.}}
-    str.lastIndexOf(str); // Noncompliant
+    "".lastIndexOf("");
+    str.lastIndexOf(str);
     str.lastIndexOf(other);
 
     "".lastIndexOf("str", from);
-    "".lastIndexOf("", from); // Noncompliant {{Remove this "lastIndexOf" call; it has predictable results.}}
-    str.lastIndexOf(str, from); // Noncompliant
+    "".lastIndexOf("", from);
+    str.lastIndexOf(str, from);
     str.lastIndexOf(other, from);
 
     "".matches("str");
-    "".matches(""); // Noncompliant {{Remove this "matches" call; it has predictable results.}}
-    str.matches(str); // Noncompliant
+    "".matches("");
+    str.matches(str);
     str.matches(other);
 
     "".split("str");
-    "".split(""); // Noncompliant {{Remove this "split" call; it has predictable results.}}
-    str.split(str); // Noncompliant
+    "".split("");
+    str.split(str);
     str.split(other);
 
     "".startsWith("str");
-    "".startsWith(""); // Noncompliant {{Remove this "startsWith" call; it has predictable results.}}
-    str.startsWith(str); // Noncompliant
+    "".startsWith("");
+    str.startsWith(str);
     str.startsWith(other);
 
     "".replaceFirst("str", "");
-    "".replaceFirst("", "str"); // Noncompliant {{Remove this "replaceFirst" call; it has predictable results.}}
-    "".replaceFirst("str", "str"); // Noncompliant
-    "".replaceFirst(other, other); // Noncompliant
+    "".replaceFirst("", "str");
+    "".replaceFirst("str", "str");
+    "".replaceFirst(other, other);
     "".replaceFirst("str", "");
-    str.replaceFirst(str, "str"); // Noncompliant
-    str.replaceFirst("str", "str"); // Noncompliant
-    str.replaceFirst(other, other); // Noncompliant
+    str.replaceFirst(str, "str");
+    str.replaceFirst("str", "str");
+    str.replaceFirst(other, other);
 
-    "".substring(0); // Noncompliant {{Remove this "substring" call; it has predictable results.}}
+    "".substring(0);
     "".substring(from);
     "".substring("".length());
     "".substring(other.length());
-    str.substring(0); // Noncompliant
+    str.substring(0);
     str.substring(from);
-    str.substring(str.length()); // Noncompliant
+    str.substring(str.length());
     str.substring(other.length());
 
     "".substring(0, "".length());
@@ -81,10 +81,10 @@ class SillyStringOperationsCheckSample {
     "".substring(1, to);
     "".substring("".length(), to);
     "".substring(from, "".length());
-    str.substring(0, str.length()); // Noncompliant {{Remove this "substring" call; it has predictable results.}}
+    str.substring(0, str.length());
     str.substring(0, other.length());
     str.substring(1, to);
-    str.substring(str.length(), to); // Noncompliant
+    str.substring(str.length(), to);
     str.substring(from, str.length());
   }
 }

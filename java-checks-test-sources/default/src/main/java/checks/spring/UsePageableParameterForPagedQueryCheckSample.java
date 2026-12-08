@@ -10,25 +10,25 @@ import org.springframework.data.repository.Repository;
 import java.util.List;
 
 public interface UsePageableParameterForPagedQueryCheckSample extends StandardInterface, Repository<Entity, String> {
-  Page<Entity> findByName(String name); // Noncompliant {{Add a "Pageable" parameter to this method to support pagination.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Page<Entity> findByName(String name);
 
-  Slice<Entity> findByLastName(String lastName); // Noncompliant {{Add a "Pageable" parameter to this method to support pagination.}}
 
-  Page<Entity> findByName(String name, Pageable pageable); // Compliant
+  Slice<Entity> findByLastName(String lastName);
 
-  Slice<Entity> findByLastName(String lastName, Pageable pageable); // Compliant
+  Page<Entity> findByName(String name, Pageable pageable);
 
-  Page<Entity> getAll(MyPageable pageable); // Compliant
+  Slice<Entity> findByLastName(String lastName, Pageable pageable);
+
+  Page<Entity> getAll(MyPageable pageable);
 
   void randomMethod();
 
 }
 
 interface CrudRepo extends CrudRepository<Entity, String> {
-  Page<Entity> findByName(String name); // Noncompliant {{Add a "Pageable" parameter to this method to support pagination.}}
+  Page<Entity> findByName(String name);
 
-  Page<Entity> findByName(String name, Pageable pageable); // Compliant
+  Page<Entity> findByName(String name, Pageable pageable);
 }
 
 interface StandardInterface {
@@ -36,13 +36,13 @@ interface StandardInterface {
 }
 
 class CustomSpringRepoImplementation implements Repository<Entity, String> {
-  Page<Entity> findByName(String name) { // Compliant, this is a custom implementation and will not cause issues to spring
+  Page<Entity> findByName(String name) {
     return new PageImpl<>(List.of(new Entity(name)));
   }
 }
 
 class NotASpringRepository {
-  public Page<Entity> findByName(String name) { // Compliant, not a spring repository
+  public Page<Entity> findByName(String name) {
     return new PageImpl<>(List.of(new Entity(name)));
   }
 }

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S6217",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant permitted list."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 27,
+                  "endLine": 25,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 35,
+                  "endLine": 25,
+                  "endColumn": 47
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 49,
+                  "endLine": 25,
+                  "endColumn": 61
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove permitted list"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "OmitPermittedTypesCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 25,
+                        "startColumn": 27,
+                        "endLine": 25,
+                        "endColumn": 62
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6217",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant permitted list."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 26,
+                  "endLine": 3,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 3,
+                  "endLine": 5,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 3,
+                  "endLine": 7,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 3,
+                  "endLine": 9,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 3,
+                  "endLine": 11,
+                  "endColumn": 14
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove permitted list"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "OmitPermittedTypesCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 3,
+                        "startColumn": 26,
+                        "endLine": 11,
+                        "endColumn": 15
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S6217",
+          "level": "warning",
+          "message": {
+            "text": "Remove this redundant permitted list."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 48,
+                  "endLine": 30,
+                  "endColumn": 55
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "OmitPermittedTypesCheckSample.java"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 56,
+                  "endLine": 30,
+                  "endColumn": 68
+                }
+              },
+              "message": {
+                "text": "Permitted type"
+              }
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove permitted list"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "OmitPermittedTypesCheckSample.java"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 30,
+                        "startColumn": 48,
+                        "endLine": 30,
+                        "endColumn": 69
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

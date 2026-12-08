@@ -34,19 +34,19 @@ class S1989noncompliantvavr extends HttpServlet {
   @Override
   protected final void doGet(HttpServletRequest request, HttpServletResponse response) {
 
-    Try.run(() -> { // Noncompliant
+    Try.run(() -> {
       // let's try to raise an exception
     });
 
-    Try.run(() -> { // Noncompliant
+    Try.run(() -> {
       // let's try to raise an exception
     }).isEmpty();
 
-    Try.runRunnable(() -> { // Noncompliant
+    Try.runRunnable(() -> {
       // let's try to raise an exception
     });
 
-    Try.runRunnable(() -> { // Noncompliant
+    Try.runRunnable(() -> {
       // let's try to raise an exception
     }).isEmpty();
   }
@@ -59,15 +59,15 @@ class S1989compliantvavr extends HttpServlet {
   @Override
   protected final void doGet(HttpServletRequest request, HttpServletResponse response) {
     final Consumer<Throwable> logError = x -> Logger.error("hey"+x.getMessage(), x);
-    Try.run(() -> { // Compliant
+    Try.run(() -> {
       // let's try to raise an exception
     }).onFailure(logError);
 
-    Try.runRunnable(() -> { // Compliant
+    Try.runRunnable(() -> {
       // let's try to raise an exception
     }).onFailure(logError);
 
-    Try.of(() -> { // Compliant
+    Try.of(() -> {
       // let's try to raise an exception
       return null;
     });
@@ -82,15 +82,15 @@ class ServletMethodsExceptionsThrownCheckSample extends HttpServlet {
 
   public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
     String ip = request.getRemoteAddr();
-    InetAddress addr = InetAddress.getByName(ip); // Noncompliant {{Handle the following exception that could be thrown by "getByName": UnknownHostException.}}
-//                                 ^^^^^^^^^
+    InetAddress addr = InetAddress.getByName(ip);
+
     try {
       addr = InetAddress.getByName(ip);
     } catch (IllegalArgumentException e) {
-      throw e; // Noncompliant {{Handle the "IllegalArgumentException" thrown here in a "try/catch" block.}}
-//    ^^^^^^^^
+      throw e;
+
     } catch (Exception e) {
-      throw e; // Noncompliant {{Handle the "Exception" thrown here in a "try/catch" block.}}
+      throw e;
     }
     staticMethod();
   }
@@ -101,7 +101,7 @@ class ServletMethodsExceptionsThrownCheckSample extends HttpServlet {
   }
 
   public void doPost(HttpServletRequest request, HttpServletResponse response) {
-    throw new IllegalStateException("bla"); // Noncompliant {{Handle the "IllegalStateException" thrown here in a "try/catch" block.}}
+    throw new IllegalStateException("bla");
   }
   public void bar(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
     throw new IllegalStateException("bla");
@@ -109,10 +109,10 @@ class ServletMethodsExceptionsThrownCheckSample extends HttpServlet {
 
   protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     try {
-      foo(request, response); // Noncompliant {{Handle the following exceptions that could be thrown by "foo": IOException, ServletException.}}
-//    ^^^
+      foo(request, response);
+
     } catch (NamingException ne) {
-      throw new ServletException(ne); // Noncompliant {{Handle the "ServletException" thrown here in a "try/catch" block.}}
+      throw new ServletException(ne);
     }
   }
 }
@@ -126,15 +126,15 @@ class JakartaServletMethodsExceptionsThrownCheckSample extends jakarta.servlet.h
 
   public void doGet(jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) throws IOException {
     String ip = request.getRemoteAddr();
-    InetAddress addr = InetAddress.getByName(ip); // Noncompliant {{Handle the following exception that could be thrown by "getByName": UnknownHostException.}}
-//                                 ^^^^^^^^^
+    InetAddress addr = InetAddress.getByName(ip);
+
     try {
       addr = InetAddress.getByName(ip);
     } catch (IllegalArgumentException e) {
-      throw e; // Noncompliant {{Handle the "IllegalArgumentException" thrown here in a "try/catch" block.}}
-//    ^^^^^^^^
+      throw e;
+
     } catch (Exception e) {
-      throw e; // Noncompliant {{Handle the "Exception" thrown here in a "try/catch" block.}}
+      throw e;
     }
     staticMethod();
   }
@@ -145,7 +145,7 @@ class JakartaServletMethodsExceptionsThrownCheckSample extends jakarta.servlet.h
   }
 
   public void doPost(jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) {
-    throw new IllegalStateException("bla"); // Noncompliant {{Handle the "IllegalStateException" thrown here in a "try/catch" block.}}
+    throw new IllegalStateException("bla");
   }
   public void bar(jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) throws IOException, jakarta.servlet.ServletException {
     throw new IllegalStateException("bla");
@@ -153,10 +153,10 @@ class JakartaServletMethodsExceptionsThrownCheckSample extends jakarta.servlet.h
 
   protected void doPut(jakarta.servlet.http.HttpServletRequest request, jakarta.servlet.http.HttpServletResponse response) throws jakarta.servlet.ServletException, IOException {
     try {
-      foo(request, response); // Noncompliant {{Handle the following exceptions that could be thrown by "foo": IOException, ServletException.}}
-//    ^^^
+      foo(request, response);
+
     } catch (NamingException ne) {
-      throw new jakarta.servlet.ServletException(ne); // Noncompliant {{Handle the "ServletException" thrown here in a "try/catch" block.}}
+      throw new jakarta.servlet.ServletException(ne);
     }
   }
 }
@@ -174,7 +174,7 @@ class ShouldNotRaiseIfOuterTryCatchesException extends HttpServlet {
       // This is a regression test:
       // There used to be an FP here because the handling of the inner catch erased the information about the outer one.
       // There is no issue here, because the IOException thrown by the method below is caught by the outer try-catch
-      writer.write("Just writing stuff."); // Compliant
+      writer.write("Just writing stuff.");
     } catch (IOException e) {
     }
   }
@@ -186,7 +186,7 @@ class ShouldHandleNestedTryCatchConstructs {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
       try {
         try {
-          throwIOException(); // Noncompliant {{Handle the following exception that could be thrown by "throwIOException": IOException.}}
+          throwIOException();
         } catch (ArrayIndexOutOfBoundsException e) {
         }
       } catch (IllegalArgumentException e) {
@@ -199,7 +199,7 @@ class ShouldHandleNestedTryCatchConstructs {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) {
       try {
         try {
-          throwIOException(); // Compliant
+          throwIOException();
         } catch (ArrayIndexOutOfBoundsException e) {
         }
       } catch (IOException e) {
@@ -210,7 +210,7 @@ class ShouldHandleNestedTryCatchConstructs {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) {
       try {
         try {
-          throwIOException(); // Compliant
+          throwIOException();
         } catch (IOException e) {
         }
       } catch (ArrayIndexOutOfBoundsException e) {
@@ -222,19 +222,19 @@ class ShouldHandleNestedTryCatchConstructs {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
       try {
-        throwIOException(); // Compliant
+        throwIOException();
       } catch (IOException e) {
       }
 
-      throwIOException(); // Noncompliant {{Handle the following exception that could be thrown by "throwIOException": IOException.}}
+      throwIOException();
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-      throwIOException(); // Noncompliant {{Handle the following exception that could be thrown by "throwIOException": IOException.}}
+      throwIOException();
 
       try {
-        throwIOException(); // Compliant
+        throwIOException();
       } catch (IOException e) {
       }
     }
@@ -242,10 +242,10 @@ class ShouldHandleNestedTryCatchConstructs {
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws IOException {
       try {
-        throwIOException(); // Noncompliant {{Handle the following exception that could be thrown by "throwIOException": IOException.}}
+        throwIOException();
 
         try {
-          throwIOException(); // Compliant
+          throwIOException();
         } catch (IOException e) {
         }
       } catch (ArrayIndexOutOfBoundsException e) {
@@ -259,13 +259,13 @@ class ShouldHandleNestedTryCatchConstructs {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
       try {
         try {
-          throwIOException(); // Compliant: Caught by inner try-catch
-          throwServletException(); // Compliant: Caught by outer try-catch
+          throwIOException();
+          throwServletException();
         } catch (IOException e) {
 
         }
 
-        throwIOException(); // Noncompliant {{Handle the following exception that could be thrown by "throwIOException": IOException.}}
+        throwIOException();
       } catch (ServletException e) {
 
       }
@@ -278,7 +278,7 @@ class ShouldHandleNestedTryCatchConstructs {
       try {
         throwServletException();
         try (OutputStream stream = new ByteArrayOutputStream()) {
-          stream.write(42); // Noncompliant {{Handle the following exception that could be thrown by "write": IOException.}}
+          stream.write(42);
         }
       } catch (ServletException e) {
 
@@ -289,7 +289,7 @@ class ShouldHandleNestedTryCatchConstructs {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) {
       try {
         try (OutputStream stream = new ByteArrayOutputStream()) {
-          stream.write(42); // Compliant: Caught by outer try-catch
+          stream.write(42);
         }
       } catch (IOException e) {
 
@@ -300,7 +300,7 @@ class ShouldHandleNestedTryCatchConstructs {
     protected void doHead(HttpServletRequest req, HttpServletResponse resp) throws IOException {
       try (OutputStream stream = new ByteArrayOutputStream()) {
         try {
-          stream.write(42); // Compliant
+          stream.write(42);
         } catch (IOException e) {
 
         }
@@ -321,7 +321,7 @@ class ShouldHandleMultipleCatchBlocksInSeries extends HttpServlet {
   @Override
   protected void doGet(HttpServletRequest req, HttpServletResponse resp) {
     try {
-      throwIOException(); // Compliant: Caught by second catch block
+      throwIOException();
     } catch (IllegalArgumentException e) {
 
     } catch (IOException e) {
@@ -332,7 +332,7 @@ class ShouldHandleMultipleCatchBlocksInSeries extends HttpServlet {
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
     try {
-      throwIOException(); // Noncompliant {{Handle the following exception that could be thrown by "throwIOException": IOException.}}
+      throwIOException();
     } catch (IllegalArgumentException e) {
 
     } catch (IllegalStateException e) {

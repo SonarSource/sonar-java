@@ -5,16 +5,16 @@ class IncorrectOrderOfMembersCheckSample {
     FieldAfterConstructor() {
     }
 
-    int field; // Noncompliant {{Move this variable to comply with Java Code Conventions.}}
-//      ^^^^^
+    int field;
+
   }
 
   class ConstructorAfterMethod {
     void method() {
     }
 
-    ConstructorAfterMethod() { // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^
+    ConstructorAfterMethod() {
+
     }
   }
 
@@ -30,11 +30,11 @@ class IncorrectOrderOfMembersCheckSample {
 
   static class WrongVariablesOrdering {
     boolean locked;
-    private static String MESSAGE = "Static variables should be declared before instance variables"; // Noncompliant {{Move this static variable to comply with Java Code Conventions.}}
-//                        ^^^^^^^
+    private static String MESSAGE = "Static variables should be declared before instance variables";
+
     public int current;
-    protected static int counter = 0; // Noncompliant {{Move this static variable to comply with Java Code Conventions.}}
-//                       ^^^^^^^
+    protected static int counter = 0;
+
   }
 
   // The visibility of variables is not taken into account
@@ -48,17 +48,17 @@ class IncorrectOrderOfMembersCheckSample {
   class OneLiner { void foo() {System.out.println("");} }
 
   record Output(String title, String summary, String text) {
-    public static final String TRUNCATE_MESSAGE = "abc"; // compliant
-    static final int GREAT_VALUE = 42; // compliant
-    private static final String DEFAULT = "xyz"; // compliant
+    public static final String TRUNCATE_MESSAGE = "abc";
+    static final int GREAT_VALUE = 42;
+    private static final String DEFAULT = "xyz";
 
     public boolean isTooLong() {
       return title.length() + summary.length() + text.length() > 1000;
     }
 
-    public static final int DEFAULT_NUMBER = 0; // Noncompliant
+    public static final int DEFAULT_NUMBER = 0;
 
-    Output(String s) { // Noncompliant
+    Output(String s) {
       this(s, s, s);
     }
   }

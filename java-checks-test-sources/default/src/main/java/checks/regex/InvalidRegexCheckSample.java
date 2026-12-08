@@ -5,20 +5,20 @@ import java.util.regex.Pattern;
 public class InvalidRegexCheckSample {
 
   void noncompliant(String str) {
-    Pattern.compile("("); // Noncompliant {{Fix the syntax error inside this regex.}}
-//                    ^
-//                    ^@-1<
+    Pattern.compile("(");
 
-    str.matches("("); // Noncompliant
-    str.replaceAll("(", "{"); // Noncompliant
 
-    str.replaceAll("x{1,2,3}|(", "x"); // Noncompliant {{Fix the syntax errors inside this regex.}}
-//                       ^
-//                       ^@-1<^@-1<
 
-    str.matches("(\\w+-(\\d+)"); // Noncompliant {{Fix the syntax error inside this regex.}}
-//                           ^
-//                           ^@-1<
+    str.matches("(");
+    str.replaceAll("(", "{");
+
+    str.replaceAll("x{1,2,3}|(", "x");
+
+
+
+    str.matches("(\\w+-(\\d+)");
+
+
   }
 
   void compliant(String str) {
@@ -41,15 +41,15 @@ public class InvalidRegexCheckSample {
     str.matches("(?<name>\\w+)-\\k<name>");
   }
 
-  @javax.validation.constraints.Pattern(regexp = "(") // Noncompliant {{Fix the syntax error inside this regex.}}
-//                                                 ^
-//                                                 ^@-1<
+  @javax.validation.constraints.Pattern(regexp = "(")
+
+
   String pattern;
 
   void unicode16(String str) {
-    str.matches("[😂😊]"); // Compliant
-    str.matches("[^\ud800\udc00-\udbff\udfff]"); // Compliant
-    str.matches("[^\\ud800\\udc00-\\udbff\\udfff]"); // Compliant
+    str.matches("[😂😊]");
+    str.matches("[^\ud800\udc00-\udbff\udfff]");
+    str.matches("[^\\ud800\\udc00-\\udbff\\udfff]");
   }
 
 }

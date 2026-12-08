@@ -5,14 +5,14 @@ import org.apache.commons.io.FileSystem;
 class SwitchLastCaseIsDefaultCheckSample {
   
   void function(MyEnum myEnum) {
-    switch (myEnum) { // Compliant
+    switch (myEnum) {
       case A:
         break;
       case default, B :
         break;
     }
 
-    switch (myEnum) { // Compliant
+    switch (myEnum) {
       case A, default:
         break;
       case B:
@@ -21,7 +21,7 @@ class SwitchLastCaseIsDefaultCheckSample {
   }
   
   void ignoreWhenSwitchIsIncompleteButEnumIsUnknown(FileSystem fileSystem) {
-    switch (fileSystem) { // Compliant, with incomplete semantics (or an empty classpath), we do not report an issue.
+    switch (fileSystem) {
       case GENERIC:
         break;
     }

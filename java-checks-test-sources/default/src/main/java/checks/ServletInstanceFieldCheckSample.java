@@ -7,8 +7,8 @@ import javax.servlet.http.HttpServlet;
 import org.apache.struts.action.Action;
 
 class S2226FP extends HttpServlet {
-  private int first; // Compliant
-  private long second; // Compliant
+  private int first;
+  private long second;
 
   @Override
   public void init() throws ServletException {
@@ -18,7 +18,7 @@ class S2226FP extends HttpServlet {
 }
 
 class S2226FP2 extends HttpServlet {
-  private int first; // Noncompliant {{Remove this misleading mutable servlet instance field or make it "static" and/or "final"}}
+  private int first;
   private final S2226FP2 inst = null;
 
   @Override
@@ -28,7 +28,7 @@ class S2226FP2 extends HttpServlet {
 }
 
 abstract class S2226FP3 extends HttpServlet {
-  private int first; // Noncompliant {{Remove this misleading mutable servlet instance field or make it "static" and/or "final"}}
+  private int first;
 
   @Override
   public void init() throws ServletException {
@@ -45,8 +45,8 @@ class HttpServletA {
 }
 
 class HttpServletB extends HttpServlet {
-  private String userName; // Noncompliant {{Remove this misleading mutable servlet instance field or make it "static" and/or "final"}}
-//               ^^^^^^^^
+  private String userName;
+
   private static String staticVar;
   private final String finalVar;
   private String storageType;
@@ -73,7 +73,7 @@ class HttpServletB extends HttpServlet {
 
 class HttpServletC extends Action {
 
-  private String userName; // Noncompliant
+  private String userName;
   private static String staticVar; 
   private final String finalVar;
 
@@ -84,22 +84,22 @@ class HttpServletC extends Action {
 
 class HttpServletD extends HttpServlet {
 
-  @javax.inject.Inject private String userName; // compliant annotated with inject;
-  @Inject private String userName1; // Noncompliant
-  @Resource private String city; // compliant annotated with resource;
+  @javax.inject.Inject private String userName;
+  @Inject private String userName1;
+  @Resource private String city;
   private static String staticVar;
 }
 
 public class ServletInstanceFieldCheckSample extends HttpServlet {
   @org.springframework.beans.factory.annotation.Autowired
-  private javax.sql.DataSource myDB; // Noncompliant
+  private javax.sql.DataSource myDB;
 }
 
 class HttpServletE extends HttpServlet {
-  private String userName; // Noncompliant {{Remove this misleading mutable servlet instance field or make it "static" and/or "final"}}
-//               ^^^^^^^^
+  private String userName;
+
   private final String finalVar;
-  private String storageType; // Compliant, initialized in init() method
+  private String storageType;
 
   public HttpServletE(String x) {
     String localVar;

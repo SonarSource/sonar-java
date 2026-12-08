@@ -7,73 +7,73 @@ class ValueAnnotationShouldInjectPropertyOrSpELCheckSample {
   private static final String COMPLIANT_CONSTANT = "${catalog.name}";
   private static final String NON_COMPLIANT_CONSTANT = "catalog.name";
 
-  @Value("catalog.name") // Noncompliant {{Either replace the "@Value" annotation with a standard field initialization, use "${propertyName}" to inject a property or use "#{expression}" to evaluate a SpEL expression.}}
-//^^^^^^^^^^^^^^^^^^^^^^
+  @Value("catalog.name")
+
   String catalogA;
 
-  @Value("${catalog.name}") // Compliant
+  @Value("${catalog.name}")
   String catalogB;
 
-  @Value(value = "catalog.name") // Noncompliant {{Either replace the "@Value" annotation with a standard field initialization, use "${propertyName}" to inject a property or use "#{expression}" to evaluate a SpEL expression.}}
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  @Value(value = "catalog.name")
+
   String catalogWithNamedArgumentA;
 
-  @Value(value = "${catalog.name}") // Compliant
+  @Value(value = "${catalog.name}")
   String catalogWithNamedArgumentB;
 
-  @Value(value = NON_COMPLIANT_CONSTANT) // Noncompliant
-//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  @Value(value = NON_COMPLIANT_CONSTANT)
+
   String catalogWithNamedArgumentC;
 
-  @Value(value = COMPLIANT_CONSTANT) // Compliant
+  @Value(value = COMPLIANT_CONSTANT)
   String catalogWithNamedArgumentD;
 
 
-  @Value("book.topics[0]") // Noncompliant
+  @Value("book.topics[0]")
   String topicA;
 
-  @Value("#{book.topics[0]}") // Compliant
+  @Value("#{book.topics[0]}")
   String topicB;
 
-  @Value("Hello, world!") // Noncompliant
+  @Value("Hello, world!")
   String greetingA;
 
 
-  String greetingB = "Hello, world!"; // Compliant
+  String greetingB = "Hello, world!";
 
-  @Value("") // Noncompliant
+  @Value("")
   String empty;
 
-  public void setValue(@Value("xxx") String x){ // Compliant
+  public void setValue(@Value("xxx") String x){
   }
 
   @Value("xxx")
-  public void setValueA(String x){ // Compliant
+  public void setValueA(String x){
   }
 
-  @Value("${a") // Noncompliant
+  @Value("${a")
   String a;
 
-  @Value("#{a") // Noncompliant
+  @Value("#{a")
   String b;
 
   @Autowired
   String c;
 
-  @Value("classpath:some.xml") // Compliant
+  @Value("classpath:some.xml")
   String classpath;
 
-  @Value("file:aPath") // Compliant
+  @Value("file:aPath")
   String file;
 
-  @Value("url:anUrl") // Compliant
+  @Value("url:anUrl")
   String url;
 
-  @Value("invlalidPrefix:xxxx") // Noncompliant
+  @Value("invlalidPrefix:xxxx")
   String notAResource;
 }
 
-@Value("${myValue.ok}") // Compliant
+@Value("${myValue.ok}")
 @interface MyValueOk {}
-@Value("myValue.not.ok") // Noncompliant
+@Value("myValue.not.ok")
 @interface MyValueNotOk {}

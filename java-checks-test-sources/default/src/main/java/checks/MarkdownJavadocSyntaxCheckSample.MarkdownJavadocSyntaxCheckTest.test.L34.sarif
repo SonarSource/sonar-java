@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 7,
+                  "endLine": 101,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 28,
+                  "endLine": 11,
+                  "endColumn": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 7,
+                  "endLine": 118,
+                  "endColumn": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 16,
+                  "endLine": 24,
+                  "endColumn": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 45,
+                  "endLine": 38,
+                  "endColumn": 59
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 7,
+                  "endLine": 46,
+                  "endColumn": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 34,
+                  "endLine": 5,
+                  "endColumn": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 7,
+                  "endLine": 70,
+                  "endColumn": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S7474",
+          "level": "warning",
+          "message": {
+            "text": "replace HTML syntax with Markdown syntax in javadoc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "MarkdownJavadocSyntaxCheckSample.java"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 7,
+                  "endLine": 82,
+                  "endColumn": 11
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

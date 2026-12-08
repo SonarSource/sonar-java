@@ -21,117 +21,117 @@ class SomeTestClass {
 
 public class SpringBeanNamingConventionCheckSample {
 
-  @Bean("my_bean") // Noncompliant {{Rename this bean to match the regular expression '^[a-z][a-zA-Z0-9]*$'.}}
-//      ^^^^^^^^^
+  @Bean("my_bean")
+
   SomeTestClass myBean1() {
     return null;
   }
 
-  @Bean(name = "MyBean") // Noncompliant
+  @Bean(name = "MyBean")
   SomeTestClass myBean2() {
     return null;
   }
 
-  @Bean(autowire = Autowire.NO, initMethod = "toString", name = "my_bean", destroyMethod = "toString") // Noncompliant
-//                                                       ^^^^^^^^^^^^^^^^
+  @Bean(autowire = Autowire.NO, initMethod = "toString", name = "my_bean", destroyMethod = "toString")
+
   SomeTestClass myBean3() {
     return null;
   }
 
-  @Bean(initMethod = "NO_camel_case", value = "my_bean") // Noncompliant
+  @Bean(initMethod = "NO_camel_case", value = "my_bean")
   SomeTestClass myBean5() {
     return null;
   }
 
-  @Bean("1bean") // Noncompliant
+  @Bean("1bean")
   SomeTestClass myBean8() {
     return null;
   }
 
   public final static String MY_BEAN = "my_bean";
-  @Bean(MY_BEAN) // Noncompliant
+  @Bean(MY_BEAN)
   SomeTestClass myBean10() {
     return null;
   }
 
-  @Bean(initMethod = "NO_camel_case") // Compliant, we are only interested in the bean name
+  @Bean(initMethod = "NO_camel_case")
   SomeTestClass myBean4() {
     return null;
   }
 
-  @Bean(initMethod = "NO_camel_case", name = "myBean") // Compliant, name is camel-cased
+  @Bean(initMethod = "NO_camel_case", name = "myBean")
   SomeTestClass myBean6() {
     return null;
   }
 
-  @Bean("a") // Compliant, name is camel-cased
+  @Bean("a")
   SomeTestClass myBean7() {
     return null;
   }
 
-  @Bean // Compliant, no name provided
+  @Bean
   SomeTestClass myBean9() {
     return null;
   }
 
   public final static String MY_BEAN2 = "myBean";
-  @Bean(MY_BEAN2) // Compliant, name is camel-cased
+  @Bean(MY_BEAN2)
   SomeTestClass myBean11() {
     return null;
   }
 }
 
-@Configuration("my_config") // Noncompliant
+@Configuration("my_config")
 class MyConfig1 {}
 
-@Configuration(value = "my_Config") // Noncompliant
+@Configuration(value = "my_Config")
 class MyConfig3 {}
 
-@Configuration("myConfig") // Compliant
+@Configuration("myConfig")
 class MyConfig2 {}
 
-@Configuration(value = "myConfig") // Compliant
+@Configuration(value = "myConfig")
 class MyConfig4 {}
 
-@Controller("my_controller") // Noncompliant
+@Controller("my_controller")
 class MyController1 {}
 
-@Controller("myController") // Compliant
+@Controller("myController")
 class MyController2 {}
 
-@Component("my_component") // Noncompliant
+@Component("my_component")
 class MyComponent1 {}
 
-@Component("myComponent") // Compliant
+@Component("myComponent")
 class MyComponent2 {}
 
-@Qualifier("my_qualifier") // Noncompliant
+@Qualifier("my_qualifier")
 class MyQualifier1 {}
 
-@Qualifier("myQualifier") // Compliant
+@Qualifier("myQualifier")
 class MyQualifier2 {}
 
-@Component("my_component") // Noncompliant
-@Qualifier("my_qualifier") // Noncompliant
+@Component("my_component")
+@Qualifier("my_qualifier")
 class MyComponentAndQualifier1 {}
 
-@Repository("my_repository") // Noncompliant
+@Repository("my_repository")
 class MyRepository1 {}
 
-@Repository("myRepository") // Compliant
+@Repository("myRepository")
 class MyRepository2 {}
 
-@Service("my_service") // Noncompliant
+@Service("my_service")
 class MyService1 {}
 
-@Service("myService") // Compliant
+@Service("myService")
 class MyService2 {}
 
-@RestController("my_rest_controller") // Noncompliant
+@RestController("my_rest_controller")
 class MyRestController1 {}
 
-@RestController("myRestController") // Compliant
+@RestController("myRestController")
 class MyRestController2 {}
 
-@MyAnnotationWithValue("my_value") // Compliant, not an annotation of interest
+@MyAnnotationWithValue("my_value")
 class MyValue1 {}

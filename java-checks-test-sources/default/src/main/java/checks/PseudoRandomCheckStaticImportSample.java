@@ -13,7 +13,7 @@ class PseudoRandomCheckStaticImportSample {
 
   void noKeywordsInScope() {
     int counter = 0;
-    Random r = new Random(); // Noncompliant {{Make sure that using this pseudorandom number generator is safe here.}}
+    Random r = new Random();
     counter += r.nextInt();
   }
 }

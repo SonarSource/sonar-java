@@ -10,8 +10,8 @@ class TransientFieldInNonSerializableCheckSample {
   }
 
   class B {
-    transient String x; // Noncompliant {{Remove the "transient" modifier from this field.}}
-//  ^^^^^^^^^
+    transient String x;
+
     String y;
     void myMethod() {}
   }

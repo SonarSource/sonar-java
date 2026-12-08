@@ -10,44 +10,44 @@ import java.util.List;
 class CollectionsSortCheckSample {
 
   void noncompliant(List<String> myList, Comparator<String> myComparator) {
-    Collections.sort(myList); // Noncompliant {{Replace this "Collections.sort()" with "List.sort()".}} [[quickfixes=qf1]]
-//              ^^^^
+    Collections.sort(myList);
+
     // fix@qf1 {{Replace with "List.sort()"}}
-    // edit@qf1 [[sc=5;ec=29]] {{myList.sort(null)}}
-    Collections.sort(myList, Comparator.naturalOrder()); // Noncompliant {{Replace this "Collections.sort()" with "List.sort()".}} [[quickfixes=qf2]]
-//              ^^^^
+
+    Collections.sort(myList, Comparator.naturalOrder());
+
     // fix@qf2 {{Replace with "List.sort()"}}
-    // edit@qf2 [[sc=5;ec=56]] {{myList.sort(Comparator.naturalOrder())}}
-    Collections.sort(myList, myComparator); // Noncompliant {{Replace this "Collections.sort()" with "List.sort()".}} [[quickfixes=qf3]]
-//              ^^^^
+
+    Collections.sort(myList, myComparator);
+
     // fix@qf3 {{Replace with "List.sort()"}}
-    // edit@qf3 [[sc=5;ec=43]] {{myList.sort(myComparator)}}
+
   }
 
   void noncompliantSubtypes() {
     ArrayList<String> arrayList = new ArrayList<>();
-    Collections.sort(arrayList); // Noncompliant
-//              ^^^^
+    Collections.sort(arrayList);
+
 
     LinkedList<Integer> linkedList = new LinkedList<>();
-    Collections.sort(linkedList); // Noncompliant
-//              ^^^^
+    Collections.sort(linkedList);
+
   }
 
   void noncompliantMethodReturn() {
-    Collections.sort(getList()); // Noncompliant
-//              ^^^^
+    Collections.sort(getList());
+
   }
 
   void noncompliantComplexExpression(boolean flag, List<String> a, List<String> b) {
-    Collections.sort(flag ? a : b); // Noncompliant [[quickfixes=qf4]]
-//              ^^^^
+    Collections.sort(flag ? a : b);
+
     // fix@qf4 {{Replace with "List.sort()"}}
-    // edit@qf4 [[sc=5;ec=35]] {{(flag ? a : b).sort(null)}}
+
   }
 
   void noncompliantFullyQualified(List<String> myList) {
-    java.util.Collections.sort(myList); // Noncompliant
+    java.util.Collections.sort(myList);
   }
 
   void compliant(List<String> myList, Comparator<String> comparator) {

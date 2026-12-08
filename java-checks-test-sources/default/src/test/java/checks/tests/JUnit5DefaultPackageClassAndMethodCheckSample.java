@@ -10,95 +10,95 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class JUnit5DefaultPackageClassAndMethodCheckSample { // Noncompliant {{Remove redundant visibility modifiers from the methods of this test class.}} [[quickfixes=qf1]]
-//    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+class JUnit5DefaultPackageClassAndMethodCheckSample {
+
   // fix@qf1 {{Remove all redundant visibility modifiers}}
-  // edit@qf1 [[sl=+12;sc=3;el=+12;ec=10]] {{}}
-  // edit@qf1 [[sl=+16;sc=3;el=+16;ec=13]] {{}}
-  // edit@qf1 [[sl=+20;sc=3;el=+20;ec=10]] {{}}
-  // edit@qf1 [[sl=+24;sc=3;el=+24;ec=10]] {{}}
-  // edit@qf1 [[sl=+28;sc=3;el=+28;ec=10]] {{}}
-  // edit@qf1 [[sl=+32;sc=3;el=+32;ec=10]] {{}}
-  // edit@qf1 [[sl=+36;sc=3;el=+36;ec=13]] {{}}
+
+
+
+
+
+
+
 
   @BeforeAll
   public static void beforeAll() {}
-//^^^^^^<
+
 
   @AfterAll
   protected static void afterAll() {}
-//^^^^^^^^^<
+
 
   @BeforeEach
   public void beforeEach() {}
-//^^^^^^<
+
 
   @AfterEach
   public void afterEach() {}
-//^^^^^^<
+
 
   @Test
   public void testPublic() {}
-//^^^^^^<
+
 
   @Test
   public static void testPublicStatic() {}
-//^^^^^^<
+
 
   @Test
   protected void testProtected() {}
-//^^^^^^^^^<
+
 
   @Test
-  private void testPrivate() {} // Compliant, bug raises by S5810
+  private void testPrivate() {}
 
   @Test
-  static void testStatic() {} // Compliant, bug raises by S5810
+  static void testStatic() {}
 
   @Test
-  int testReturnValue() { return 0; } // Compliant, bug raises by S5810
+  int testReturnValue() { return 0; }
 
   @Test
-  void testDefault() {} // Compliant
+  void testDefault() {}
 
-  public void notATest() {} // Compliant
+  public void notATest() {}
 
-  void noTestHereEither() {} // Compliant
+  void noTestHereEither() {}
 
   @org.junit.Test
-  public void testWithJUnit4Annotation() {} // Compliant, JUnit4 not JUnit5
+  public void testWithJUnit4Annotation() {}
 
   @Test
-  static final void staticFinalTestMethod() {} // Compliant
+  static final void staticFinalTestMethod() {}
 
-  public static class WithoutTest { // Compliant
+  public static class WithoutTest {
 
   }
 
-  protected static class PublicWithOneTest { // Compliant - test method is already package-private, class may legitimately need to be protected
+  protected static class PublicWithOneTest {
     @Test
     void test() {}
   }
 
-  public static class WithClassAndMethodModifiers { // Noncompliant {{Remove redundant visibility modifiers from the methods of this test class.}} [[quickfixes=qf3]]
-  //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  public static class WithClassAndMethodModifiers {
+
     // fix@qf3 {{Remove this 'public' modifier.}}
-    // edit@qf3 [[sl=+5;sc=5;el=+5;ec=12]] {{}}
+
     @Test
     public void test() {}
   }
 
-  private static class PrivateWithOneTest { // Compliant, bug handled by S5810
+  private static class PrivateWithOneTest {
     @Test
     void test() {}
   }
 
-  static class WithOneTest { // Compliant
+  static class WithOneTest {
     @Test
     void test() {}
   }
 
-  public static class PublicClassWithPackagePrivateTests { // Compliant - all JUnit5 methods are already package-private
+  public static class PublicClassWithPackagePrivateTests {
     @Test
     void test() {}
 
@@ -109,10 +109,10 @@ class JUnit5DefaultPackageClassAndMethodCheckSample { // Noncompliant {{Remove r
   public abstract class AbstractTest {
 
     @BeforeAll
-    public void beforeAll() {} // Compliant, the rule does not report on abstract classes
+    public void beforeAll() {}
 
     @BeforeEach
-    public void beforeEach() {} // Compliant, the rule does not report on abstract classes
+    public void beforeEach() {}
 
     @Test
     protected void test_inherited() {
@@ -141,11 +141,11 @@ class JUnit5DefaultPackageClassAndMethodCheckSample { // Noncompliant {{Remove r
 
     @BeforeAll
     @Override
-    public void beforeAll() {} // Compliant, the rule does not report because it overrides a method from a superclass
+    public void beforeAll() {}
 
     @BeforeEach
     @Override
-    public void beforeEach() {} // Compliant, the rule does not report because it overrides a method from a superclass
+    public void beforeEach() {}
 
     @Test
     @Override
@@ -169,6 +169,6 @@ class JUnit5DefaultPackageClassAndMethodCheckSample { // Noncompliant {{Remove r
 
   Object anonymousClassWithTest = new Object() {
     @Test
-    public void test() {} // Compliant, anonymous classes are ignored
+    public void test() {}
   };
 }

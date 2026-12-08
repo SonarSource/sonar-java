@@ -12,7 +12,7 @@ class MockitoStaticImportCheckNoStaticImportSample {
 
   @Test
   void compliant_consistent_prefixed_usage() {
-    MyService service = Mockito.mock(MyService.class); // Compliant - no static import of Mockito methods in this file
+    MyService service = Mockito.mock(MyService.class);
     MyService spied = Mockito.spy(service);
 
     Mockito.when(service.getValue()).thenReturn(42);

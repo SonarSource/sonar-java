@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SonarJava unit tests"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 21,
+                  "endLine": 20,
+                  "endColumn": 57
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 13,
+                  "endLine": 41,
+                  "endColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 14,
+                  "endLine": 43,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 17,
+                  "endLine": 45,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 14,
+                  "endLine": 47,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 19,
+                  "endLine": 51,
+                  "endColumn": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 23,
+                  "endLine": 53,
+                  "endColumn": 41
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 21,
+                  "endLine": 56,
+                  "endColumn": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 16,
+                  "endLine": 62,
+                  "endColumn": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 75,
+                  "startColumn": 42,
+                  "endLine": 75,
+                  "endColumn": 68
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 76,
+                  "startColumn": 33,
+                  "endLine": 76,
+                  "endColumn": 60
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 38,
+                  "endLine": 77,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 38,
+                  "endLine": 78,
+                  "endColumn": 47
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Refactor your code to get this URI from a customizable parameter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 21,
+                  "endLine": 81,
+                  "endColumn": 53
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Remove this hard-coded path-delimiter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 22,
+                  "endLine": 36,
+                  "endColumn": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Remove this hard-coded path-delimiter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 26,
+                  "endLine": 38,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Remove this hard-coded path-delimiter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 59,
+                  "startColumn": 20,
+                  "endLine": 59,
+                  "endColumn": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "java:S1075",
+          "level": "warning",
+          "message": {
+            "text": "Remove this hard-coded path-delimiter."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "HardcodedURICheckSample.java"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 20,
+                  "endLine": 60,
+                  "endColumn": 26
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,110 +5,110 @@ import javax.validation.constraints.Email;
 
 public class SuperLinearRegexCheckSample {
 
-  @Email(regexp = "(.*-)*@.*") // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-// ^^^^^
+  @Email(regexp = "(.*-)*@.*")
+
   String email;
 
-  @jakarta.validation.constraints.Email(regexp = "(.*-)*@.*") // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  @jakarta.validation.constraints.Email(regexp = "(.*-)*@.*")
+
   String email2;
 
   void realWorldExamples(String str) {
     String cloudflareAttack = "(?:(?:\"|'|\\]|\\}|\\\\|\\d|(?:nan|infinity|true|false|null|undefined|symbol|math)|\\`|\\-|\\+)+[)]*;?((?:\\s|-|~|!|\\{\\}|\\|\\||\\+)*.*(?:.*=.*)))";
     String stackOverflowAttack = "^[\\s\\u200c]+|[\\s\\u200c]+$";
-    str.matches(cloudflareAttack); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.replaceAll(stackOverflowAttack, ""); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches(cloudflareAttack);
+    str.replaceAll(stackOverflowAttack, "");
   }
 
   void fullAndPartialMatches(String str) {
-    Pattern p1 = Pattern.compile("(.*,)*"); // Compliant because it's never used for a full match
-    Pattern p2 = Pattern.compile("(.*,)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    Pattern p1 = Pattern.compile("(.*,)*");
+    Pattern p2 = Pattern.compile("(.*,)*");
     p1.matcher(str).find();
     p2.matcher(str).find();
     p2.matcher(str).matches();
   }
 
   void alwaysExponential(String str) {
-    str.matches("(.*,)*?"); // Compliant - always exponential, reported by S5852
-    str.matches("(.?,)*?"); // Compliant - always exponential, reported by S5852
-    str.matches("(a|.a)*?"); // Compliant - always exponential, reported by S5852
-    str.matches("(?:.*,)*(X)\\1"); // Compliant - QUADRATIC_WHEN_OPTIMIZED + backref on Java 9+, reported by S5852
-    str.matches("(.*,)*\\1"); // Compliant - QUADRATIC_WHEN_OPTIMIZED + backref on Java 9+, reported by S5852
+    str.matches("(.*,)*?");
+    str.matches("(.?,)*?");
+    str.matches("(a|.a)*?");
+    str.matches("(?:.*,)*(X)\\1");
+    str.matches("(.*,)*\\1");
   }
 
   void polynomialInJava9(String str) {
-    str.matches("(.*,)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*,)*.*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.split("(.*,)*X"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*,)*X"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*?,)+"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*?,){5,}"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("((.*,)*)*+"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("((.*,)*)?"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(?>(.*,)*)"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("((?>.*,)*)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*,)* (.*,)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.split("(.*,)*$"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*,)*$"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*,)*(..)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(.*,)*(.{2})*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("(.*,)*");
+    str.matches("(.*,)*.*");
+    str.split("(.*,)*X");
+    str.matches("(.*,)*X");
+    str.matches("(.*?,)+");
+    str.matches("(.*?,){5,}");
+    str.matches("((.*,)*)*+");
+    str.matches("((.*,)*)?");
+    str.matches("(?>(.*,)*)");
+    str.matches("((?>.*,)*)*");
+    str.matches("(.*,)* (.*,)*");
+    str.split("(.*,)*$");
+    str.matches("(.*,)*$");
+    str.matches("(.*,)*(..)*");
+    str.matches("(.*,)*(.{2})*");
   }
 
   void alwaysQuadratic(String str) {
     // Always polynomial when two non-possessive quantifiers overlap in a sequence
-    str.matches("x*\\w*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches(".*.*X"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("x*a*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("x*,a*x*"); // Compliant, can fail between the two quantifiers
-    str.matches("x*(xy?)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*\\w*");
+    str.matches(".*.*X");
+    str.matches("x*a*x*");
+    str.matches("x*,a*x*");
+    str.matches("x*(xy?)*");
     str.matches("(ab)*a(ba)*"); // False Negative :-(
-    str.matches("x*xx*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("x*yx*"); // Compliant
-    str.matches("x*a*b*c*d*e*f*g*h*i*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*xx*");
+    str.matches("x*yx*");
+    str.matches("x*a*b*c*d*e*f*g*h*i*x*");
     str.matches("x*a*b*c*d*e*f*g*h*i*j*x*"); // FN because we forget about the first x* when the maximum number of tracked repetitions is exceeded
-    str.matches("x*a*b*c*d*e*f*g*h*i*j*x*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*a*b*c*d*e*f*g*h*i*j*x*x*");
     // Non-possessive followed by possessive quantifier is actually polynomial
-    str.matches(".*\\s*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches(".*\\s*+"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches(".*+\\s*"); // Compliant, other way (possessive then non-possessive) is fine
-    str.matches(".*+\\s*+"); // Compliant, two possessives is fine
-    str.matches(".*,\\s*+,"); // Compliant, can fail between the two quantifiers
-    str.matches("\\s*\\s*+,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("a*\\s*+,"); // Compliant, no overlap
-    str.matches("[a\\s]*\\s*+,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("[a\\s]*b*\\s*+,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("\\s*+[a\\s]*b*,"); // Compliant, possessive then non-possessive
-    str.matches("\\s*+b*[a\\s]*,"); // Compliant, possessive then non-possessive
+    str.matches(".*\\s*");
+    str.matches(".*\\s*+");
+    str.matches(".*+\\s*");
+    str.matches(".*+\\s*+");
+    str.matches(".*,\\s*+,");
+    str.matches("\\s*\\s*+,");
+    str.matches("a*\\s*+,");
+    str.matches("[a\\s]*\\s*+,");
+    str.matches("[a\\s]*b*\\s*+,");
+    str.matches("\\s*+[a\\s]*b*,");
+    str.matches("\\s*+b*[a\\s]*,");
     // Implicit reluctant quantifier in partial match also leads to polynomial runtime
-    str.split("\\s*,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.split("\\s*+,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(?s:.*)\\s*,(?s:.*)"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.matches("(?s:.*)\\s*+,(?s:.*)"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
-    str.split(",\\s*+"); // Compliant
-    str.split(",\\s*+,"); // Compliant
-    str.split("\\s*+"); // Compliant
+    str.split("\\s*,");
+    str.split("\\s*+,");
+    str.matches("(?s:.*)\\s*,(?s:.*)");
+    str.matches("(?s:.*)\\s*+,(?s:.*)");
+    str.split(",\\s*+");
+    str.split(",\\s*+,");
+    str.split("\\s*+");
   }
 
   void differentPolynomials(String str) {
     // quadratic (O(n^2))
-    str.matches("x*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*x*");
     // cubic (O(n^3))
-    str.matches("x*x*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*x*x*");
     // O(n^4)
-    str.matches("x*x*x*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*x*x*x*");
     // O(n^5)
-    str.matches("x*x*x*x*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("x*x*x*x*x*");
     // cubic
-    str.matches("[^=]*.*.*=.*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+    str.matches("[^=]*.*.*=.*");
   }
 
   void fixedInJava9(String str) {
-    str.matches("(.?,)*X"); // Compliant - linear on Java 9+
+    str.matches("(.?,)*X");
   }
 
   void notFixedInJava9(String str) {
     // The back reference prevents the Java 9+ optimization from being applied
-    str.matches("(.?,)*\\1"); // Compliant - LINEAR_WHEN_OPTIMIZED + backref on Java 9+, reported by S5852
+    str.matches("(.?,)*\\1");
     str.matches("(?:(.?)\\1,)*"); // FN because RegexTreeHelpers.intersects can't currently handle backreferences inside the repetition
   }
 

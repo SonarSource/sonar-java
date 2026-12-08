@@ -17,6 +17,7 @@
 package org.sonar.java.checks.verifier.internal;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -372,6 +373,15 @@ public class JavaCheckVerifier implements CheckVerifier {
   public void verifyIssues() {
     requiresNonNull(checks, CHECK_OR_CHECKS);
     requiresNonNull(files, FILE_OR_FILES);
+    Path source = Paths.get(files.get(0).uri());
+    Path sarif = sarifPath(source);
+    if (Files.exists(sarif) || (Boolean.getBoolean("sonar.java.checks.generateSarif") && source.getFileName().toString().endsWith("Sample.java"))) {
+      if (Boolean.getBoolean("sonar.java.checks.validateInline")) {
+        createVerifier().assertOneOrMoreIssues();
+      }
+      SarifIssueVerifier.verify(sarif, scanFiles(new ArrayList<>(checks)));
+      return;
+    }
     createVerifier().assertOneOrMoreIssues();
   }
 
@@ -419,6 +429,11 @@ public class JavaCheckVerifier implements CheckVerifier {
     requiresNonNull(checks, CHECK_OR_CHECKS);
     requiresNonNull(files, FILE_OR_FILES);
     createVerifier().assertNoIssuesRaised();
+    Path source = Paths.get(files.get(0).uri());
+    Path sarif = sarifPath(source);
+    if (Files.exists(sarif) || (Boolean.getBoolean("sonar.java.checks.generateSarif") && source.getFileName().toString().endsWith("Sample.java"))) {
+      SarifIssueVerifier.verify(sarif, scanFiles(new ArrayList<>(checks)));
+    }
   }
 
   @Override
@@ -426,6 +441,17 @@ public class JavaCheckVerifier implements CheckVerifier {
     requiresNonNull(checks, CHECK_OR_CHECKS);
     requiresNonNull(files, FILE_OR_FILES);
     createVerifier();
+  }
+
+  private static Path sarifPath(Path source) {
+    String test = StackWalker.getInstance().walk(frames -> frames
+      .filter(frame -> frame.getClassName().endsWith("Test"))
+      .map(frame -> frame.getClassName().substring(frame.getClassName().lastIndexOf('.') + 1) + "." + frame.getMethodName() + ".L" + frame.getLineNumber())
+      .findFirst()
+      .orElse("expected"));
+    String name = source.getFileName().toString();
+    String base = name.endsWith(".java") ? name.substring(0, name.length() - 5) : name;
+    return source.resolveSibling(base + "." + test + ".sarif");
   }
 
 }

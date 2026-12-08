@@ -2,8 +2,8 @@ package checks;
 
 class BrainMethodCheckSample {
 
-  void foo() { // Noncompliant {{A "Brain Method" was detected. Refactor it to reduce at least one of the following metrics: LOC from 66 to 64, Complexity from 17 to 14, Nesting Level from 3 to 2, Number of Variables from 12 to 6.}}
-//     ^^^
+  void foo() {
+
     String a = "a";
     String b = "b";
     int x = 0;
@@ -70,7 +70,7 @@ class BrainMethodCheckSample {
     }
   }
 
-  void boo() { // Compliant: does not break LOC threshold
+  void boo() {
     String a = "a";
     String b = "b";
     int x = 0;
@@ -130,7 +130,7 @@ class BrainMethodCheckSample {
     }
   }
   
-  void doo() { // Compliant: does not break cyclomatic complexity threshold
+  void doo() {
     String a = "a";
     String b = "b";
     int x = 0;
@@ -200,7 +200,7 @@ class BrainMethodCheckSample {
     Triangle triangle = new Triangle(pointA, pointB, pointC);
   }
   
-  void zoo() { // Compliant: does not break number of accessed variables threshold
+  void zoo() {
     int x = 0;
     int y = 1;
     for (int i = 0; i < x; i++) {
@@ -282,7 +282,7 @@ class BrainMethodCheckSample {
 
   }
   
-  void moo() { // Compliant: does not break nesting level threshold
+  void moo() {
     String a = "a";
     String b = "b";
     int x = 0;

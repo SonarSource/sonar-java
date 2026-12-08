@@ -7,10 +7,10 @@ class InjectedService {
 
 class JakartaInject {
   @jakarta.inject.Inject
-  private InjectedService myService; // Compliant, fields annotated with Jakarta's @Inject should be ignored.
+  private InjectedService myService;
 }
 
 class JakartaImportedInject {
   @Inject
-  private InjectedService myService; // Compliant, fields annotated with Jakarta's @Inject should be ignored.
+  private InjectedService myService;
 }
