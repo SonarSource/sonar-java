@@ -75,6 +75,7 @@ import org.sonar.scanner.plugin.api.impl.config.MapSettings;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
@@ -711,6 +712,61 @@ class JavaFrontendTest {
     }
     verify(cleanup).run();
     assertThat(logTester.logs(Level.WARN)).noneMatch(message -> message.startsWith("Fallback to file by file analysis"));
+  }
+
+  @Test
+  void batch_cleanup_failures_should_preserve_the_analysis_exception() {
+    MapSettings settings = new MapSettings().setProperty(SonarComponents.FAIL_ON_EXCEPTION_KEY, true);
+    RuntimeException analysisFailure = new IllegalStateException("Stop the batch");
+    RuntimeException firstCleanupFailure = new IllegalStateException("First cleanup failed");
+    RuntimeException secondCleanupFailure = new IllegalStateException("Second cleanup failed");
+    Runnable firstCleanup = mock(Runnable.class);
+    Runnable secondCleanup = mock(Runnable.class);
+    doThrow(firstCleanupFailure).when(firstCleanup).run();
+    doThrow(secondCleanupFailure).when(secondCleanup).run();
+    mainCodeIssueScannerAndFilter = spy(mainCodeIssueScannerAndFilter);
+    doNothing().doThrow(analysisFailure).when(mainCodeIssueScannerAndFilter).scanFile(any());
+
+    try (var astUtils = mockStatic(ASTUtils.class, CALLS_REAL_METHODS)) {
+      astUtils.when(() -> ASTUtils.getEnvironmentCleaner(any())).thenReturn(firstCleanup, secondCleanup);
+
+      AnalysisException exception = catchThrowableOfType(AnalysisException.class,
+        () -> scan(settings, SONARQUBE_RUNTIME, "class A {}", "class B {}"));
+      assertThat(exception).hasMessage("Failing check").hasRootCause(analysisFailure);
+      assertThat(exception.getSuppressed()).containsExactlyInAnyOrder(firstCleanupFailure, secondCleanupFailure);
+    }
+    verify(firstCleanup).run();
+    verify(secondCleanup).run();
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  void batch_cleanup_should_run_every_cleaner_after_successful_analysis(boolean failFast) throws IOException {
+    MapSettings settings = new MapSettings().setProperty(SonarComponents.FAIL_ON_EXCEPTION_KEY, failFast);
+    RuntimeException firstCleanupFailure = new IllegalStateException("First cleanup failed");
+    RuntimeException secondCleanupFailure = new IllegalStateException("Second cleanup failed");
+    Runnable firstCleanup = mock(Runnable.class);
+    Runnable secondCleanup = mock(Runnable.class);
+    doThrow(firstCleanupFailure).when(firstCleanup).run();
+    doThrow(secondCleanupFailure).when(secondCleanup).run();
+
+    try (var astUtils = mockStatic(ASTUtils.class, CALLS_REAL_METHODS)) {
+      astUtils.when(() -> ASTUtils.getEnvironmentCleaner(any())).thenReturn(firstCleanup, secondCleanup);
+
+      if (failFast) {
+        AnalysisException exception = catchThrowableOfType(AnalysisException.class,
+          () -> scan(settings, SONARQUBE_RUNTIME, "class A {}", "class B {}"));
+        assertThat(exception).hasMessage("Batch Mode failed, analysis of Java Files stopped.");
+        Throwable cause = exception.getCause();
+        assertThat(cause).isIn(firstCleanupFailure, secondCleanupFailure);
+        assertThat(cause.getSuppressed()).containsExactly(cause == firstCleanupFailure ? secondCleanupFailure : firstCleanupFailure);
+      } else {
+        scan(settings, SONARQUBE_RUNTIME, "class A {}", "class B {}");
+      }
+    }
+    assertThat(logTester.logs(Level.ERROR)).containsExactly("Batch Mode failed, analysis of Java Files stopped.");
+    verify(firstCleanup).run();
+    verify(secondCleanup).run();
   }
 
   /*@Test
