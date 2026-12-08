@@ -23,6 +23,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Locale;
+import java.util.Optional;
+import org.junit.jupiter.api.Assumptions;
 import org.tukaani.xz.XZInputStream;
 
 /**
@@ -33,14 +35,24 @@ final class SemSitterTestServer {
 
   static final String EXECUTABLE_PROPERTY = "semsitter.executable";
   static final String ARCHIVE_PROPERTY = "semsitter.server.archive";
+  static final String SKIP_PROPERTY = "semsitter.server.skip";
 
   private SemSitterTestServer() {
   }
 
-  static synchronized Path executable() throws IOException {
+  static Path executableOrSkip() throws IOException {
+    Optional<Path> server = executable();
+    Assumptions.assumeTrue(server.isPresent(), "No pinned SemSitter server is available for this host and -D" + EXECUTABLE_PROPERTY + " is not set.");
+    return server.get();
+  }
+
+  static synchronized Optional<Path> executable() throws IOException {
     String override = System.getProperty(EXECUTABLE_PROPERTY);
     if (override != null && !override.isBlank()) {
-      return Path.of(override);
+      return Optional.of(Path.of(override));
+    }
+    if ("true".equalsIgnoreCase(System.getProperty(SKIP_PROPERTY))) {
+      return Optional.empty();
     }
     String archiveProperty = System.getProperty(ARCHIVE_PROPERTY);
     if (archiveProperty == null || archiveProperty.isBlank()) {
@@ -55,7 +67,7 @@ final class SemSitterTestServer {
     if (!Files.isRegularFile(binary)) {
       decompress(archive, binary);
     }
-    return binary;
+    return Optional.of(binary);
   }
 
   private static Path binaryPathFor(Path archive) {

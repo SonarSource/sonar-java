@@ -44,7 +44,7 @@ class SemSitterClientE2ETest {
     Files.writeString(pkg.resolve("A.java"), "package p;\nimport java.util.List;\npublic class A extends B { List<String> xs; int f() { return g(); } }\n");
     Files.writeString(pkg.resolve("B.java"), "package p;\nclass B { int g() { return 1; } }\n");
 
-    try (SemSitterClient client = SemSitterClient.start(SemSitterTestServer.executable(), project)) {
+    try (SemSitterClient client = SemSitterClient.start(SemSitterTestServer.executableOrSkip(), project)) {
       client.setSettings(Map.of("jvm.java_version", List.of("17")));
       assertThat(client.fullGen(List.of())).isEqualTo(2);
 
