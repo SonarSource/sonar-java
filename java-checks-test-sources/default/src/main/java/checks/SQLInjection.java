@@ -298,6 +298,11 @@ class SQLInjection {
     //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     statement.execute("SELECT %s".formatted(statement.enquoteIdentifier(input, false))); // Noncompliant
     //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    // Wrapping the quoted identifier in a string operation does not make it a trusted format operand
+    statement.execute(String.format("SELECT %s", quotedName.trim())); // Noncompliant
+    statement.execute(String.format("SELECT %s", quotedName.concat(".id"))); // Noncompliant
+    statement.execute(String.format("SELECT %s", String.join(".", quotedName, quotedName))); // Noncompliant
+    statement.execute(String.format("SELECT %s", String.format("%s", quotedName))); // Noncompliant
   }
 
   void quotedIdentifierStringOperations(Statement statement, String input) throws SQLException {

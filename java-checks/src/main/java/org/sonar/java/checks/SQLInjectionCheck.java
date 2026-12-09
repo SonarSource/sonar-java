@@ -595,6 +595,6 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean isDynamicFormatOperand(ExpressionTree operand) {
     Type type = operand.symbolType();
     return !type.isUnknown() && !isPrimitiveOrWrapper(type)
-      && operand.asConstant().isEmpty() && !isSafeExpression(operand, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL);
+      && operand.asConstant().isEmpty() && !isSafeExpression(operand, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL.withoutQuotedIdentifiers());
   }
 }
