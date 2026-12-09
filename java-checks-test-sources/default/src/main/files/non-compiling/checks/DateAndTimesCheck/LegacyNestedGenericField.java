@@ -1,14 +1,12 @@
-import checks.LegacyDateApi.Response;
+import checks.LegacyDateFields;
 import java.time.Instant;
 import java.util.Date;
 import java.util.Timer;
 import java.util.TimerTask;
 
 class LegacyNestedGenericField {
-  int schedule(Timer timer, TimerTask task, Instant time, Response response) {
+  int schedule(Timer timer, TimerTask task, Instant time, LegacyDateFields response) {
     timer.schedule(task, Date.from(time));
     return response.dates.size();
   }
 }
-
-// Noncompliant@0 {{Use the "java.time" API for date and time.}}

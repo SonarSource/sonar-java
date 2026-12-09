@@ -9,9 +9,18 @@ import java.util.Map;
 public interface LegacyDateApi {
   Date[] dates();
 
+  default Instant instant() {
+    Date date = dateList().get(0);
+    return date.toInstant();
+  }
+
   Date[][] dateMatrix();
 
   List<Date> dateList();
+
+  List<? extends Date> dateUpperBound();
+
+  Map<String, ? super Date> dateLowerBound();
 
   Instant[] instants();
 
@@ -20,10 +29,6 @@ public interface LegacyDateApi {
   List rawList();
 
   Timestamp[] timestamps();
-
-  class Response {
-    public Map<String, List<Date[]>> dates;
-    public List<? extends Date> upperBound;
-    public Map<String, ? super Date> lowerBound;
-  }
 }
+
+// Noncompliant@0 {{Use the "java.time" API for date and time.}}
