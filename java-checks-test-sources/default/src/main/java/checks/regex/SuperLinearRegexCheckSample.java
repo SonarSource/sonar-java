@@ -38,6 +38,7 @@ public class SuperLinearRegexCheckSample {
 
   void polynomialInJava9(String str) {
     str.matches("(.*,)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+//      ^^^^^^^   ^^<
     str.matches("(.*,)*.*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.split("(.*,)*X"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.matches("(.*,)*X"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
@@ -59,6 +60,7 @@ public class SuperLinearRegexCheckSample {
     str.matches("x*\\w*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.matches(".*.*X"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.matches("x*a*x*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+//      ^^^^^^^  ^^< ^^<
     str.matches("x*,a*x*"); // Compliant, can fail between the two quantifiers
     str.matches("x*(xy?)*"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.matches("(ab)*a(ba)*"); // False Negative :-(
@@ -81,6 +83,7 @@ public class SuperLinearRegexCheckSample {
     str.matches("\\s*+b*[a\\s]*,"); // Compliant, possessive then non-possessive
     // Implicit reluctant quantifier in partial match also leads to polynomial runtime
     str.split("\\s*,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
+//      ^^^^^  ^^^^<
     str.split("\\s*+,"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.matches("(?s:.*)\\s*,(?s:.*)"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
     str.matches("(?s:.*)\\s*+,(?s:.*)"); // Noncompliant {{Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.}}
