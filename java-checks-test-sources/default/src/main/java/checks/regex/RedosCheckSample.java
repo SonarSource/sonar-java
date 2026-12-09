@@ -148,4 +148,12 @@ public class RedosCheckSample {
     str.matches("(.*,)*("); // Rule is not applied to syntactically invalid regular expressions
   }
 
+
+  void equalSeverityCauses(String str) {
+    str.matches("(a|.a)*x(.*,)*\\1"); // Noncompliant
+//      ^^^^^^^   ^^^^<   ^^<
+    str.matches("(.*,)*x(a|.a)*\\1"); // Noncompliant
+//      ^^^^^^^   ^^<    ^^^^<
+  }
+
 }

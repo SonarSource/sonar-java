@@ -144,4 +144,12 @@ public class SuperLinearRegexCheckSample {
     str.matches("(.*,)*("); // Rule is not applied to syntactically invalid regular expressions
   }
 
+
+  void equalSeverityCauses(String str) {
+    str.matches("x*a*x*(.*,)*"); // Noncompliant
+//      ^^^^^^^  ^^< ^^<^^<
+    str.matches("(.*,)*x*a*x*"); // Noncompliant
+//      ^^^^^^^   ^^<  ^^< ^^<
+  }
+
 }
