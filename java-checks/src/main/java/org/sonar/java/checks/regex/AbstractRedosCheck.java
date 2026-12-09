@@ -19,12 +19,13 @@ package org.sonar.java.checks.regex;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonarsource.analyzer.commons.regex.MatchType;
@@ -100,16 +101,22 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
     intersectionChecker.clearCache();
     boolean isUsedForFullMatch = matchType == MatchType.FULL || matchType == MatchType.BOTH;
     boolean isUsedForPartialMatch = matchType == MatchType.PARTIAL || matchType == MatchType.BOTH;
-    RedosFinder visitor = new RedosFinder(regexForLiterals.getStartState(), regexForLiterals.getFinalState(), isUsedForFullMatch, isUsedForPartialMatch);
+    Set<RegexTree> backtrackingTrees = new LinkedHashSet<>();
+    RedosFinder visitor = new RedosFinder(regexForLiterals.getStartState(), regexForLiterals.getFinalState(), isUsedForFullMatch, isUsedForPartialMatch, backtrackingTrees);
     visitor.visit(regexForLiterals);
     buildMessage().ifPresent(message ->
-      reportIssue(methodOrAnnotationName(methodInvocationOrAnnotation), message, null, Collections.emptyList())
+      reportIssue(methodOrAnnotationName(methodInvocationOrAnnotation), message, null,
+        backtrackingTrees.stream().map(tree -> new RegexIssueLocation(tree, "Backtracking occurs here.")).toList())
     );
   }
 
-  private void addBacktracking(BacktrackingType newBacktrackingType) {
+  private void addBacktracking(BacktrackingType newBacktrackingType, Set<RegexTree> backtrackingTrees, RegexTree... trees) {
     if (newBacktrackingType.ordinal() < foundBacktrackingType.ordinal()) {
+      backtrackingTrees.clear();
       foundBacktrackingType = newBacktrackingType;
+    }
+    if (newBacktrackingType == foundBacktrackingType) {
+      backtrackingTrees.addAll(Arrays.asList(trees));
     }
   }
 
@@ -122,19 +129,22 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
     private final AutomatonState endOfRegex;
     private final boolean isUsedForFullMatch;
     private final boolean isUsedForPartialMatch;
+    private final Set<RegexTree> backtrackingTrees;
 
-    public RedosFinder(AutomatonState startOfRegex, AutomatonState endOfRegex, boolean isUsedForFullMatch, boolean isUsedForPartialMatch) {
+    public RedosFinder(AutomatonState startOfRegex, AutomatonState endOfRegex, boolean isUsedForFullMatch, boolean isUsedForPartialMatch,
+      Set<RegexTree> backtrackingTrees) {
       this.startOfRegex = startOfRegex;
       this.endOfRegex = endOfRegex;
       this.isUsedForFullMatch = isUsedForFullMatch;
       this.isUsedForPartialMatch = isUsedForPartialMatch;
+      this.backtrackingTrees = backtrackingTrees;
     }
 
     @Override
     public void visitRepetition(RepetitionTree tree) {
       if (canFail(tree.continuation())) {
         if (!tree.isPossessive() && tree.getQuantifier().isOpenEnded()) {
-          new BacktrackingFinder(tree.isReluctant(), tree.continuation()).visit(tree.getElement());
+          new BacktrackingFinder(tree.isReluctant(), tree.continuation(), backtrackingTrees).visit(tree.getElement());
         } else {
           super.visitRepetition(tree);
         }
@@ -152,12 +162,12 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
             if (subAutomatonCanConsume(repetitionAuto, continuationAuto)
               && automatonIsEmptyOrIntersects(continuationAuto, treeAuto)
               && intersectionChecker.check(repetitionAuto, treeAuto)) {
-              addBacktracking(BacktrackingType.ALWAYS_QUADRATIC);
+              addBacktracking(BacktrackingType.ALWAYS_QUADRATIC, backtrackingTrees, repetition, tree);
             }
           }
         }
         if (overlapsWithImplicitMatchAlls(tree)) {
-          addBacktracking(BacktrackingType.ALWAYS_QUADRATIC);
+          addBacktracking(BacktrackingType.ALWAYS_QUADRATIC, backtrackingTrees, tree);
         }
         addIfNonPossessive(tree);
       }
@@ -270,24 +280,26 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
 
     private final boolean isReluctant;
     private final AutomatonState endOfLoop;
+    private final Set<RegexTree> backtrackingTrees;
 
-    public BacktrackingFinder(boolean isReluctant, AutomatonState endOfLoop) {
+    public BacktrackingFinder(boolean isReluctant, AutomatonState endOfLoop, Set<RegexTree> backtrackingTrees) {
       this.isReluctant = isReluctant;
       this.endOfLoop = endOfLoop;
+      this.backtrackingTrees = backtrackingTrees;
     }
 
     @Override
     public void visitAtomicGroup(AtomicGroupTree tree) {
-      new RedosFinder(tree, tree.continuation(), false, false).visit(tree);
+      new RedosFinder(tree, tree.continuation(), false, false, backtrackingTrees).visit(tree);
     }
 
     @Override
     public void visitRepetition(RepetitionTree tree) {
       if (tree.isPossessive()) {
-        new RedosFinder(tree, tree.continuation(), false, false).visit(tree);
+        new RedosFinder(tree, tree.continuation(), false, false, backtrackingTrees).visit(tree);
       } else if (containsIntersections(Arrays.asList(tree.getElement(), tree.continuation()))) {
         BacktrackingType greedyComplexity = tree.getQuantifier().isOpenEnded() ? BacktrackingType.QUADRATIC_WHEN_OPTIMIZED : BacktrackingType.LINEAR_WHEN_OPTIMIZED;
-        addBacktracking(isReluctant ? BacktrackingType.ALWAYS_EXPONENTIAL : greedyComplexity);
+        addBacktracking(isReluctant ? BacktrackingType.ALWAYS_EXPONENTIAL : greedyComplexity, backtrackingTrees, tree);
         super.visitRepetition(tree);
       } else {
         super.visitRepetition(tree);
@@ -297,7 +309,7 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
     @Override
     public void visitDisjunction(DisjunctionTree tree) {
       if (containsIntersections(tree.getAlternatives())) {
-        addBacktracking(isReluctant ? BacktrackingType.ALWAYS_EXPONENTIAL : BacktrackingType.LINEAR_WHEN_OPTIMIZED);
+        addBacktracking(isReluctant ? BacktrackingType.ALWAYS_EXPONENTIAL : BacktrackingType.LINEAR_WHEN_OPTIMIZED, backtrackingTrees, tree);
       } else {
         super.visitDisjunction(tree);
       }
