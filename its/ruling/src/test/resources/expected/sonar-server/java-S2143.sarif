@@ -545,42 +545,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/notification/AbstractNewIssuesEmailTemplate.java",
-            "index" : -1
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/notification/MyNewIssuesEmailTemplate.java",
-            "index" : -1
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/issue/notification/NewIssuesNotification.java",
             "index" : -1
           }
@@ -797,24 +761,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/measure/ws/SearchHistoryAction.java",
-            "index" : -1
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/organization/OrganizationCreationImpl.java",
             "index" : -1
           }
@@ -924,24 +870,6 @@
         "physicalLocation" : {
           "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/platform/monitoring/SystemMonitor.java",
-            "index" : -1
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/platform/ws/IndexAction.java",
             "index" : -1
           }
         }
@@ -1103,24 +1031,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/qualityprofile/ws/ChangelogAction.java",
-            "index" : -1
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/rule/CachingRuleFinder.java",
             "index" : -1
           }
@@ -1158,24 +1068,6 @@
         "physicalLocation" : {
           "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/rule/Rule.java",
-            "index" : -1
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/rule/ws/RuleQueryFactory.java",
             "index" : -1
           }
         }
