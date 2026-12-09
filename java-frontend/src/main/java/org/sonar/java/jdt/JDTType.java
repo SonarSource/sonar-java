@@ -364,4 +364,17 @@ final class JDTType implements Type.ArrayType {
     return typeArguments;
   }
 
+  @Override
+  public List<Type> bounds() {
+    ITypeBinding wildcard = typeBinding.isCapture() ? typeBinding.getWildcard() : typeBinding;
+    if (wildcard != null && wildcard.isWildcardType()) {
+      ITypeBinding bound = wildcard.getBound();
+      return bound == null ? List.of() : List.of(sema.type(bound));
+    }
+    if (typeBinding.isTypeVariable() || typeBinding.isIntersectionType()) {
+      return sema.types(typeBinding.getTypeBounds());
+    }
+    return List.of();
+  }
+
 }
