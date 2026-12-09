@@ -300,6 +300,35 @@ class SQLInjection {
     //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   }
 
+  void quotedIdentifierStringOperations(Statement statement, String input) throws SQLException {
+    String quoted = statement.enquoteIdentifier(input, true);
+    // Replacing characters can remove the quotes or unescape the doubled quotes that make the identifier safe
+    statement.execute("SELECT COUNT(*) FROM " + quoted.replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.replace("\"\"", "\"")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + statement.enquoteIdentifier(input, true).replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.trim().replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.replace("\"", "").trim()); // Noncompliant
+    String stripped = quoted.replace("\"", "");
+    statement.execute("SELECT COUNT(*) FROM " + stripped); // Noncompliant
+    StringBuilder builder = new StringBuilder(quoted);
+    statement.execute("SELECT COUNT(*) FROM " + builder.toString().replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quotedHelper(statement, input).replace("\"", "")); // Noncompliant
+
+    // Operations that keep the quotes are still safe
+    statement.execute("SELECT COUNT(*) FROM " + quoted.trim()); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.toUpperCase()); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.concat(".id")); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + String.join(".", quoted, quoted)); // Compliant
+    statement.execute("SELECT COUNT(*) FROM TABLE".replace("TABLE", quoted)); // Compliant
+    statement.execute("SELECT " + getClass().getName().replace(".", "_")); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + builder.toString()); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + quotedHelper(statement, input)); // Compliant
+  }
+
+  private static String quotedHelper(Statement statement, String input) throws SQLException {
+    return statement.enquoteIdentifier(input, true);
+  }
+
   String enquoteIdentifier(String input, boolean alwaysQuote) {
     return input;
   }
