@@ -100,7 +100,7 @@ public class IndentationCheck extends BaseTreeVisitor implements JavaFileScanner
     newBlock();
     int oldExpectedLevel = expectedLevel;
     adjustBlockForExceptionalParents(tree);
-    if (Objects.requireNonNull(tree.parent()).is(Kind.METHOD)) {
+    if (Objects.requireNonNull(tree.parent()).is(Kind.METHOD, Kind.CONSTRUCTOR)) {
       excludeIssueAtLine = LineUtils.startLine(tree.openBraceToken());
     }
     checkIndentation(tree.body());
