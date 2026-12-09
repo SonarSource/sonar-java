@@ -20,6 +20,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -88,7 +89,7 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
     return context.getJavaVersion().isNotSet() || context.getJavaVersion().asInt() >= 9;
   }
 
-  abstract Optional<String> buildMessage();
+  abstract Optional<String> buildMessage(BacktrackingType backtrackingType);
 
   @Override
   public void checkRegex(RegexParseResult regexForLiterals, ExpressionTree methodInvocationOrAnnotation, MatchType matchType) {
@@ -101,23 +102,25 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
     intersectionChecker.clearCache();
     boolean isUsedForFullMatch = matchType == MatchType.FULL || matchType == MatchType.BOTH;
     boolean isUsedForPartialMatch = matchType == MatchType.PARTIAL || matchType == MatchType.BOTH;
-    Set<RegexTree> backtrackingTrees = new LinkedHashSet<>();
+    Map<BacktrackingType, Set<RegexTree>> backtrackingTrees = new EnumMap<>(BacktrackingType.class);
     RedosFinder visitor = new RedosFinder(regexForLiterals.getStartState(), regexForLiterals.getFinalState(), isUsedForFullMatch, isUsedForPartialMatch, backtrackingTrees);
     visitor.visit(regexForLiterals);
-    buildMessage().ifPresent(message ->
+    buildMessage(foundBacktrackingType).ifPresent(message ->
       reportIssue(methodOrAnnotationName(methodInvocationOrAnnotation), message, null,
-        backtrackingTrees.stream().map(tree -> new RegexIssueLocation(tree, "Backtracking occurs here.")).toList())
+        backtrackingTrees.entrySet().stream()
+          .filter(entry -> buildMessage(entry.getKey()).isPresent())
+          .flatMap(entry -> entry.getValue().stream())
+          .distinct()
+          .map(tree -> new RegexIssueLocation(tree, "Backtracking occurs here."))
+          .toList())
     );
   }
 
-  private void addBacktracking(BacktrackingType newBacktrackingType, Set<RegexTree> backtrackingTrees, RegexTree... trees) {
+  private void addBacktracking(BacktrackingType newBacktrackingType, Map<BacktrackingType, Set<RegexTree>> backtrackingTrees, RegexTree... trees) {
     if (newBacktrackingType.ordinal() < foundBacktrackingType.ordinal()) {
-      backtrackingTrees.clear();
       foundBacktrackingType = newBacktrackingType;
     }
-    if (newBacktrackingType == foundBacktrackingType) {
-      backtrackingTrees.addAll(Arrays.asList(trees));
-    }
+    backtrackingTrees.computeIfAbsent(newBacktrackingType, type -> new LinkedHashSet<>()).addAll(Arrays.asList(trees));
   }
 
   private class RedosFinder extends RegexBaseVisitor {
@@ -129,10 +132,10 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
     private final AutomatonState endOfRegex;
     private final boolean isUsedForFullMatch;
     private final boolean isUsedForPartialMatch;
-    private final Set<RegexTree> backtrackingTrees;
+    private final Map<BacktrackingType, Set<RegexTree>> backtrackingTrees;
 
     public RedosFinder(AutomatonState startOfRegex, AutomatonState endOfRegex, boolean isUsedForFullMatch, boolean isUsedForPartialMatch,
-      Set<RegexTree> backtrackingTrees) {
+      Map<BacktrackingType, Set<RegexTree>> backtrackingTrees) {
       this.startOfRegex = startOfRegex;
       this.endOfRegex = endOfRegex;
       this.isUsedForFullMatch = isUsedForFullMatch;
@@ -280,9 +283,9 @@ public abstract class AbstractRedosCheck extends AbstractRegexCheckTrackingMatch
 
     private final boolean isReluctant;
     private final AutomatonState endOfLoop;
-    private final Set<RegexTree> backtrackingTrees;
+    private final Map<BacktrackingType, Set<RegexTree>> backtrackingTrees;
 
-    public BacktrackingFinder(boolean isReluctant, AutomatonState endOfLoop, Set<RegexTree> backtrackingTrees) {
+    public BacktrackingFinder(boolean isReluctant, AutomatonState endOfLoop, Map<BacktrackingType, Set<RegexTree>> backtrackingTrees) {
       this.isReluctant = isReluctant;
       this.endOfLoop = endOfLoop;
       this.backtrackingTrees = backtrackingTrees;

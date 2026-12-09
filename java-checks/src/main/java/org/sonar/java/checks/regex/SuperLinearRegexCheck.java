@@ -26,9 +26,9 @@ public class SuperLinearRegexCheck extends AbstractRedosCheck {
     "as it has super-linear performance due to backtracking.";
 
   @Override
-  Optional<String> buildMessage() {
+  Optional<String> buildMessage(BacktrackingType backtrackingType) {
     boolean optimized = isJava9OrHigher() && !regexContainsBackReference;
-    return switch (foundBacktrackingType) {
+    return switch (backtrackingType) {
       case ALWAYS_EXPONENTIAL -> Optional.empty();
       case QUADRATIC_WHEN_OPTIMIZED -> optimized ? Optional.of(MESSAGE) : Optional.empty();
       case ALWAYS_QUADRATIC -> Optional.of(MESSAGE);
