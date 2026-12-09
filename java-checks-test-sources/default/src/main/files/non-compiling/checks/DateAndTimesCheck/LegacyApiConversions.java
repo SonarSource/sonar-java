@@ -17,7 +17,7 @@ import static java.util.Date.*;
 
 class LegacyApiConversions {
   void schedule(Timer timer, TimerTask task, Instant fireAt) {
-    timer.schedule(task, (Date.from(fireAt)));
+    timer.schedule(task, ((Date.from(fireAt))));
     timer.schedule(task, java.util.Date.from(fireAt));
   }
 

@@ -22,7 +22,6 @@ import java.util.Set;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.checks.helpers.ExpressionsHelper;
-import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.JavaVersionAwareVisitor;
@@ -37,6 +36,7 @@ import org.sonar.plugins.java.api.tree.ImportTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
+import org.sonar.plugins.java.api.tree.ParenthesizedTree;
 import org.sonar.plugins.java.api.tree.Tree;
 
 @Rule(key = "S2143")
@@ -103,7 +103,11 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     }
 
     private static boolean isLegacyArgument(MethodInvocationTree conversion) {
-      if (!(ExpressionUtils.skipParenthesesUpwards(conversion.parent()) instanceof Arguments arguments)) {
+      ExpressionTree argument = conversion;
+      while (argument.parent() instanceof ParenthesizedTree parentheses) {
+        argument = parentheses;
+      }
+      if (!(argument.parent() instanceof Arguments arguments)) {
         return false;
       }
       Symbol.MethodSymbol target;
@@ -117,12 +121,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       if (target.isUnknown()) {
         return false;
       }
-      for (int index = 0; index < arguments.size(); index++) {
-        if (ExpressionUtils.skipParentheses(arguments.get(index)) == conversion) {
-          return acceptsLegacyType(target, index, conversion.symbolType());
-        }
-      }
-      return false;
+      return acceptsLegacyType(target, arguments.indexOf(argument), conversion.symbolType());
     }
 
     /**
@@ -130,21 +129,12 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
      */
     private static boolean acceptsLegacyType(Symbol.MethodSymbol target, int index, Type convertedType) {
       List<Symbol> parameters = target.declarationParameters();
-      if (parameters.isEmpty() || (index >= parameters.size() && !target.isVarArgsMethod())) {
-        return false;
-      }
       int lastParameter = parameters.size() - 1;
       int parameterIndex = Math.min(index, lastParameter);
-      if (!(parameters.get(parameterIndex).owner() instanceof Symbol.MethodSymbol declaration)) {
-        return false;
-      }
-      List<Type> declaredTypes = declaration.parameterTypes();
-      if (parameterIndex >= declaredTypes.size()) {
-        return false;
-      }
-      Type parameterType = declaredTypes.get(parameterIndex);
-      if (index >= lastParameter && target.isVarArgsMethod() && parameterType.isArray() && parameterType instanceof Type.ArrayType arrayType) {
-        parameterType = arrayType.elementType();
+      Symbol.MethodSymbol declaration = (Symbol.MethodSymbol) parameters.get(parameterIndex).owner();
+      Type parameterType = declaration.parameterTypes().get(parameterIndex);
+      if (index >= lastParameter && target.isVarArgsMethod()) {
+        parameterType = ((Type.ArrayType) parameterType).elementType();
       }
       Type requiredType = parameterType.erasure();
       return isLegacyType(requiredType) && convertedType.isSubtypeOf(requiredType);

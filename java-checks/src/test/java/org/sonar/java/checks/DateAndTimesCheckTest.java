@@ -33,9 +33,15 @@ class DateAndTimesCheckTest {
     verifier(LEGACY_API_CONVERSIONS).verifyNoIssues();
   }
 
+  @Test
+  void test_conversions_for_legacy_varargs() {
+    verifier("LegacyVarargsConversions.java").verifyNoIssues();
+  }
+
   @ParameterizedTest
   @ValueSource(strings = {"MixedLegacyUses.java", "JdbcDateStringConversion.java", "JdbcTimeStringConversion.java",
-    "ObjectParameter.java", "InferredParameter.java", "UnresolvedLegacyApi.java", "StoredConversion.java", "ReturnedConversion.java"})
+    "ObjectParameter.java", "InferredParameter.java", "UnresolvedLegacyApi.java", "StoredConversion.java", "ReturnedConversion.java",
+    "ExpressionQualifiedConversion.java", "AnnotationArgument.java", "WrongArityLegacyCall.java"})
   void test_conversions_outside_legacy_api_boundaries(String fileName) {
     verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
   }
@@ -61,6 +67,11 @@ class DateAndTimesCheckTest {
       .withCheck(new DateAndTimesCheck())
       .withJavaVersion(8)
       .verifyIssueOnFile("Use the \"java.time\" API for date and time.");
+  }
+
+  @Test
+  void test_legacy_nested_type_import() {
+    verifier("LegacyNestedTypeImport.java").verifyIssueOnFile(ISSUE_MESSAGE);
   }
 
   @Test
@@ -115,5 +126,4 @@ class DateAndTimesCheckTest {
       .withCheck(new DateAndTimesCheck())
       .withJavaVersion(8);
   }
-
 }
