@@ -23,5 +23,7 @@ public interface LegacyDateApi {
 
   class Response {
     public Map<String, List<Date[]>> dates;
+    public List<? extends Date> upperBound;
+    public Map<String, ? super Date> lowerBound;
   }
 }

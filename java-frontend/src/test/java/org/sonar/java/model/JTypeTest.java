@@ -298,6 +298,35 @@ class JTypeTest {
       .isNotEqualTo(wildcardType3);
   }
 
+  @Test
+  void bounds() {
+    var cu = test("""
+      class C<T extends Number & Comparable<T>, A, B, D> {
+        C<T, ? extends String, ? super Integer, ?> field;
+
+        Object capture(java.util.List<? super Integer> values) {
+          return values.get(0);
+        }
+      }
+      """);
+    var c = (ClassTreeImpl) cu.types().get(0);
+    var field = (VariableTreeImpl) c.members().get(0);
+    var arguments = field.symbol().type().typeArguments();
+
+    assertThat(arguments.get(0).bounds()).extracting(Type::fullyQualifiedName)
+      .containsExactly("java.lang.Number", "java.lang.Comparable");
+    assertThat(arguments.get(0).bounds().get(1).typeArguments()).containsExactly(arguments.get(0));
+    assertThat(arguments.get(1).bounds()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.String");
+    assertThat(arguments.get(2).bounds()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Integer");
+    assertThat(arguments.get(3).bounds()).isEmpty();
+    assertThat(type("java.lang.String").bounds()).isEmpty();
+
+    var method = (MethodTreeImpl) c.members().get(1);
+    var statement = (ReturnStatementTreeImpl) Objects.requireNonNull(method.block()).body().get(0);
+    var invocation = Objects.requireNonNull(statement.expression());
+    assertThat(invocation.symbolType().bounds()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Integer");
+  }
+
   private static JavaTree.CompilationUnitTreeImpl test(String source) {
     return (JavaTree.CompilationUnitTreeImpl) JParserTestUtils.parse(source);
   }

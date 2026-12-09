@@ -270,6 +270,14 @@ public interface Type {
   List<Type> typeArguments();
 
   /**
+   * Returns the bound of a wildcard or its capture, or the bounds of a type variable or intersection.
+   * Unbounded wildcards and other types have no bounds.
+   */
+  default List<Type> bounds() {
+    return List.of();
+  }
+
+  /**
    * Type for arrays.
    */
   interface ArrayType extends Type {

@@ -103,13 +103,26 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     }
 
     private static boolean containsLegacyType(Type type) {
+      return containsLegacyType(type, new HashSet<>());
+    }
+
+    private static boolean containsLegacyType(Type type, Set<Type> visited) {
       if (type.isUnknown()) {
         return false;
       }
       if (type.isArray()) {
-        return containsLegacyType(((Type.ArrayType) type).elementType());
+        return containsLegacyType(((Type.ArrayType) type).elementType(), visited);
       }
-      return isLegacyType(type) || type.typeArguments().stream().anyMatch(LegacyUseVisitor::containsLegacyType);
+      if (isLegacyType(type)) {
+        return true;
+      }
+      List<Type> arguments = type.typeArguments();
+      List<Type> bounds = type.bounds();
+      if ((arguments.isEmpty() && bounds.isEmpty()) || !visited.add(type)) {
+        return false;
+      }
+      return arguments.stream().anyMatch(argument -> containsLegacyType(argument, visited))
+        || bounds.stream().anyMatch(bound -> containsLegacyType(bound, visited));
     }
 
     private static boolean isLegacyArgument(MethodInvocationTree conversion) {

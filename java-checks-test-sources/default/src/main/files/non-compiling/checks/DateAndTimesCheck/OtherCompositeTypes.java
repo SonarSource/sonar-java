@@ -1,6 +1,7 @@
 import checks.LegacyDateApi;
 import java.time.Instant;
 import java.util.Date;
+import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -12,5 +13,9 @@ class OtherCompositeTypes {
     api.rawList();
     api.timestamps();
     unavailableApi.values();
+  }
+
+  <T extends Comparable<T>> int count(List<T> values, List<?> unknownValues) {
+    return values.size() + unknownValues.size();
   }
 }

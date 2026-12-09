@@ -40,7 +40,7 @@ class DateAndTimesCheckTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"LegacyArrayReturn.java", "LegacyMultidimensionalArrayReturn.java", "LegacyGenericReturn.java",
-    "LegacyNestedGenericField.java"})
+    "LegacyNestedGenericField.java", "LegacyUpperBoundField.java", "LegacyLowerBoundField.java"})
   void test_composite_legacy_types(String fileName) {
     verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
   }
