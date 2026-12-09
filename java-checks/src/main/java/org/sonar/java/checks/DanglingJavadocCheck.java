@@ -35,8 +35,7 @@ public class DanglingJavadocCheck extends IssuableSubscriptionVisitor {
 
   @Override
   public void visitNode(Tree tree) {
-    int javadocCount = PublicApiChecker.getApiJavadocsCount(tree);
-    if (javadocCount > 1) {
+    if (PublicApiChecker.hasDanglingJavadoc(tree)) {
       reportIssue(reportTree(tree), "Remove or merge the dangling Javadoc comment(s).");
     }
   }
