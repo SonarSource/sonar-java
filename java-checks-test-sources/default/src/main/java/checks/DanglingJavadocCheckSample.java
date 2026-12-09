@@ -81,3 +81,48 @@ class CustomerCompliant { // Compliant
 class NoJavadoc { // Compliant
   private String field;
 }
+
+class CompliantSpaceBeforeJavadoc {
+  private String name;
+  /**
+   * Beginning of the section
+   */
+
+  /**
+   * This is the actual javadoc that will be used.
+   *
+   * @param name the name parameter
+   */
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  /**
+   * This is some comment to the following section
+   */
+
+  public void setName2(String name) {
+    this.name = name;
+  }
+}
+
+class JavadocAdjacency {
+  /** Earlier documentation. */ /** Active documentation. */
+  void sameLine() { // Noncompliant
+//     ^^^^^^^^
+  }
+
+  /** Section heading. */
+
+  /** Earlier documentation. */
+  /** Active documentation. */
+  void adjacentAfterGap() { // Noncompliant
+//     ^^^^^^^^^^^^^^^^
+  }
+
+  /** Section heading. */ /** Section details. */
+
+  /** Active documentation. */
+  void gapBeforeActive() {
+  }
+}
