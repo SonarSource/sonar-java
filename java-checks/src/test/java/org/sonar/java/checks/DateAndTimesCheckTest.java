@@ -39,6 +39,18 @@ class DateAndTimesCheckTest {
   }
 
   @ParameterizedTest
+  @ValueSource(strings = {"LegacyArrayReturn.java", "LegacyMultidimensionalArrayReturn.java", "LegacyGenericReturn.java",
+    "LegacyNestedGenericField.java"})
+  void test_composite_legacy_types(String fileName) {
+    verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
+  }
+
+  @Test
+  void test_other_composite_types() {
+    verifier("OtherCompositeTypes.java").verifyNoIssues();
+  }
+
+  @ParameterizedTest
   @ValueSource(strings = {"MixedLegacyUses.java", "JdbcDateStringConversion.java", "JdbcTimeStringConversion.java",
     "ObjectParameter.java", "InferredParameter.java", "UnresolvedLegacyApi.java", "StoredConversion.java", "ReturnedConversion.java",
     "ExpressionQualifiedConversion.java", "AnnotationArgument.java", "WrongArityLegacyCall.java"})

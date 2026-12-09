@@ -102,6 +102,16 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       return LEGACY_TYPES.stream().anyMatch(type::is);
     }
 
+    private static boolean containsLegacyType(Type type) {
+      if (type.isUnknown()) {
+        return false;
+      }
+      if (type.isArray()) {
+        return containsLegacyType(((Type.ArrayType) type).elementType());
+      }
+      return isLegacyType(type) || type.typeArguments().stream().anyMatch(LegacyUseVisitor::containsLegacyType);
+    }
+
     private static boolean isLegacyArgument(MethodInvocationTree conversion) {
       ExpressionTree argument = conversion;
       while (argument.parent() instanceof ParenthesizedTree parentheses) {
@@ -158,7 +168,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     public void visitIdentifier(IdentifierTree tree) {
       Symbol symbol = tree.symbol();
       Symbol owner = symbol.owner();
-      if (isLegacyType(symbol.type()) || (symbol.isStatic() && owner != null && isLegacyType(owner.type()))) {
+      if (containsLegacyType(symbol.type()) || (symbol.isStatic() && owner != null && isLegacyType(owner.type()))) {
         otherLegacyUse = true;
       }
       super.visitIdentifier(tree);
@@ -177,7 +187,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
         scan(tree.arguments());
       } else {
         createsLegacyValue |= CALENDAR_GET_INSTANCE.matches(tree);
-        otherLegacyUse |= isLegacyType(tree.symbolType());
+        otherLegacyUse |= containsLegacyType(tree.symbolType());
         super.visitMethodInvocation(tree);
       }
     }
