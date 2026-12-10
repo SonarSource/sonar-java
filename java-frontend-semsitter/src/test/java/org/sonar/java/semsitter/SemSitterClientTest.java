@@ -36,7 +36,7 @@ class SemSitterClientTest {
 
   @Test
   void command_starts_the_server_on_the_project_root() {
-    assertThat(SemSitterClient.command(List.of("/bin/udg-java-server"), ROOT))
+    assertThat(SemSitterClient.buildServerCommand(List.of("/bin/udg-java-server"), ROOT))
       .startsWith("/bin/udg-java-server", "--server", "--lang", "java")
       .endsWith("--src", ROOT.toString(), "--project-root", ROOT.toString());
   }
@@ -139,6 +139,6 @@ class SemSitterClientTest {
       "-cp", System.getProperty("java.class.path"),
       FakeServer.class.getName()));
     launcher.addAll(List.of(args));
-    return SemSitterClient.start(SemSitterClient.command(launcher, ROOT));
+    return SemSitterClient.start(SemSitterClient.buildServerCommand(launcher, ROOT));
   }
 }
