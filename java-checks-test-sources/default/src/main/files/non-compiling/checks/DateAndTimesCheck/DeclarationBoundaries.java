@@ -38,8 +38,7 @@ class DeclarationBoundaries implements DateMatrixApi {
     api.acceptObject(broad);
     api.acceptGeneric(inferred);
     acceptHere(own);
-    receiver.before(compared); // Noncompliant {{Use the "java.time" API for date and time.}}
-//  ^^^^^^^^
+    receiver.before(compared);
   }
 
   void varargs(DateBoundaryApi api, Date[] packed, GregorianCalendar expanded, Date[] broad) { // Noncompliant {{Use the "java.time" API for date and time.}}

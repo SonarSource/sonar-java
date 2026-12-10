@@ -19,8 +19,7 @@ class UnresolvedConversionTargets {
 //                           ^^^^^^^^^
     GregorianCalendar calendar = GregorianCalendar.from(time); // Noncompliant {{Use the "java.time" API for date and time.}}
 //                    ^^^^^^^^
-    formatter.setCalendar(calendar, null); // Noncompliant {{Use the "java.time" API for date and time.}}
-//  ^^^^^^^^^
+    formatter.setCalendar(calendar, null);
   }
 
   void unresolvedCalls() {

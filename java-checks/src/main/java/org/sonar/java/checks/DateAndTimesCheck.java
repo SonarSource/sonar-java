@@ -18,7 +18,9 @@ package org.sonar.java.checks;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -34,6 +36,7 @@ import org.sonar.plugins.java.api.semantic.Symbol.MethodSymbol;
 import org.sonar.plugins.java.api.semantic.Symbol.TypeSymbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.Arguments;
+import org.sonar.plugins.java.api.tree.ArrayAccessExpressionTree;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
@@ -58,15 +61,12 @@ import org.sonar.plugins.java.api.tree.VariableTree;
 import org.sonar.plugins.java.api.tree.YieldStatementTree;
 
 @Rule(key = "S2143")
-public class DateAndTimesCheck extends BaseTreeVisitor implements JavaFileScanner, JavaVersionAwareVisitor {
+public class DateAndTimesCheck implements JavaFileScanner, JavaVersionAwareVisitor {
 
   private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
   private static final Set<String> LEGACY_TYPES = Set.of(
     "java.util.Date", "java.util.Calendar", "java.util.GregorianCalendar", "java.sql.Date", "java.sql.Time",
     "java.text.DateFormat", "java.text.SimpleDateFormat");
-
-  private JavaFileScannerContext context;
-  private int expressionIssues;
 
   @Override
   public boolean isCompatibleWithJavaVersion(JavaVersion version) {
@@ -75,13 +75,7 @@ public class DateAndTimesCheck extends BaseTreeVisitor implements JavaFileScanne
 
   @Override
   public void scanFile(JavaFileScannerContext context) {
-    this.context = context;
-    try {
-      scan(context.getTree());
-    } finally {
-      expressionIssues = 0;
-      this.context = null;
-    }
+    new Scan(context).scan(context.getTree());
   }
 
   private static boolean isLegacyType(Type type) {
@@ -295,44 +289,90 @@ public class DateAndTimesCheck extends BaseTreeVisitor implements JavaFileScanne
     };
   }
 
-  @Override
-  public void visitMethod(MethodTree method) {
+  @Nullable
+  private static TypeTree legacyReturnType(MethodTree method) {
     TypeTree returnType = method.returnType();
-    if (returnType != null && containsLegacyType(returnType.symbolType())) {
-      context.reportIssue(this, returnType, MESSAGE);
-    }
-    super.visitMethod(method);
+    return returnType != null && containsLegacyType(returnType.symbolType()) ? returnType : null;
   }
 
-  @Override
-  public void visitVariable(VariableTree variable) {
+  private static boolean shouldReportVariable(VariableTree variable) {
     Symbol symbol = variable.symbol();
-    if (containsLegacyType(symbol.type())) {
-      TypeSymbol owner = symbol.enclosingClass();
-      Type declaringType = owner == null ? Type.UNKNOWN : owner.type().erasure();
-      List<ExpressionTree> references = symbol.usages().stream().map(DateAndTimesCheck::reference).toList();
-      if (references.stream().noneMatch(usage -> isPassedToExternalApi(usage, declaringType))
-        && !isObtainedFromExternalApi(variable, references, declaringType)) {
-        context.reportIssue(this, variable.simpleName(), MESSAGE);
-      }
+    if (!containsLegacyType(symbol.type())) {
+      return false;
     }
-    super.visitVariable(variable);
+    TypeSymbol owner = symbol.enclosingClass();
+    Type declaringType = owner == null ? Type.UNKNOWN : owner.type().erasure();
+    List<ExpressionTree> references = symbol.usages().stream().map(DateAndTimesCheck::reference).toList();
+    return references.stream().noneMatch(usage -> isPassedToExternalApi(usage, declaringType))
+      && !isObtainedFromExternalApi(variable, references, declaringType);
   }
 
-  @Override
-  protected void scan(@Nullable Tree tree) {
-    if (tree instanceof ListTree<?> list) {
-      list.forEach(this::scan);
-      return;
+  private class Scan extends BaseTreeVisitor {
+    private final JavaFileScannerContext context;
+    private final Map<VariableTree, Boolean> reportableVariables = new IdentityHashMap<>();
+    private int expressionIssues;
+
+    private Scan(JavaFileScannerContext context) {
+      this.context = context;
     }
-    int issuesBefore = expressionIssues;
-    super.scan(tree);
-    if (tree instanceof ClassTree || tree instanceof LambdaExpressionTree) {
-      expressionIssues = issuesBefore;
-    } else if (tree instanceof ExpressionTree expression && issuesBefore == expressionIssues
-      && isLegacyValue(expression) && hasReportableUse(expression)) {
-      context.reportIssue(this, expression, MESSAGE);
-      expressionIssues++;
+
+    @Override
+    public void visitMethod(MethodTree method) {
+      TypeTree returnType = legacyReturnType(method);
+      if (returnType != null) {
+        context.reportIssue(DateAndTimesCheck.this, returnType, MESSAGE);
+      }
+      super.visitMethod(method);
+    }
+
+    @Override
+    public void visitVariable(VariableTree variable) {
+      if (isReportableVariable(variable)) {
+        context.reportIssue(DateAndTimesCheck.this, variable.simpleName(), MESSAGE);
+      }
+      super.visitVariable(variable);
+    }
+
+    private boolean isReportableVariable(VariableTree variable) {
+      return reportableVariables.computeIfAbsent(variable, DateAndTimesCheck::shouldReportVariable);
+    }
+
+    private boolean isCoveredByDeclaration(ExpressionTree expression) {
+      return switch (ExpressionUtils.skipParentheses(expression)) {
+        case IdentifierTree identifier -> isReportableVariableReference(identifier);
+        case MemberSelectExpressionTree select -> isReportableVariableReference(select.identifier());
+        case ArrayAccessExpressionTree access -> isCoveredByDeclaration(access.expression());
+        case MethodInvocationTree call -> isCoveredMethodCall(call);
+        default -> false;
+      };
+    }
+
+    private boolean isReportableVariableReference(IdentifierTree identifier) {
+      return identifier.symbol().declaration() instanceof VariableTree variable && isReportableVariable(variable);
+    }
+
+    private boolean isCoveredMethodCall(MethodInvocationTree call) {
+      MethodTree declaration = call.methodSymbol().declaration();
+      return (declaration != null && legacyReturnType(declaration) != null)
+        || (!call.methodSymbol().isStatic() && call.methodSelect() instanceof MemberSelectExpressionTree select
+          && containsLegacyType(select.expression().symbolType()) && isCoveredByDeclaration(select.expression()));
+    }
+
+    @Override
+    protected void scan(@Nullable Tree tree) {
+      if (tree instanceof ListTree<?> list) {
+        list.forEach(this::scan);
+        return;
+      }
+      int issuesBefore = expressionIssues;
+      super.scan(tree);
+      if (tree instanceof ClassTree || tree instanceof LambdaExpressionTree) {
+        expressionIssues = issuesBefore;
+      } else if (tree instanceof ExpressionTree expression && issuesBefore == expressionIssues
+        && isLegacyValue(expression) && hasReportableUse(expression) && !isCoveredByDeclaration(expression)) {
+        context.reportIssue(DateAndTimesCheck.this, expression, MESSAGE);
+        expressionIssues++;
+      }
     }
   }
 }

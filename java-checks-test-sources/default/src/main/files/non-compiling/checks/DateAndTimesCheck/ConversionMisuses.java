@@ -52,8 +52,37 @@ class ConversionMisuses {
 
   Object returnedVariable(Date date) { // Noncompliant {{Use the "java.time" API for date and time.}}
 //                             ^^^^
-    return date; // Noncompliant {{Use the "java.time" API for date and time.}}
-//         ^^^^
+    return date;
+  }
+
+  boolean usesFieldBeforeDeclaration() {
+    return this.date.before(new Date());
+  }
+
+  Date date; // Noncompliant {{Use the "java.time" API for date and time.}}
+//     ^^^^
+
+  long usesDeclaredValues(
+    Calendar calendar, // Noncompliant {{Use the "java.time" API for date and time.}}
+//           ^^^^^^^^
+    Date[] dates) { // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^^
+    return calendar.getTime().getTime() + dates[0].getTime();
+  }
+
+  Object usesDeclaredReturnType(Instant instant) {
+    return expectedReturn(instant);
+  }
+
+  long usesExemptVariable(javax.swing.SpinnerDateModel model) {
+    Date dateFromApi = model.getDate();
+    return dateFromApi.getTime(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^^^^^^^^
+  }
+
+  boolean comparesIndependentValues() {
+    return Objects.equals(date, new Date()); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                              ^^^^^^^^^^
   }
 
   Supplier<Object> expressionLambda() {

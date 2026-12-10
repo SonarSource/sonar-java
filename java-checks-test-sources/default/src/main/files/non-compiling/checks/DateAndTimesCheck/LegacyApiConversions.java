@@ -36,15 +36,13 @@ class LegacyApiConversions {
 
     Date date = from(initial); // Noncompliant {{Use the "java.time" API for date and time.}}
 //       ^^^^
-    new DefaultMutableTreeNode(date); // Noncompliant {{Use the "java.time" API for date and time.}}
-//                             ^^^^
+    new DefaultMutableTreeNode(date);
   }
 
   void calendar(DatatypeFactory factory, DateFormat formatter, ZonedDateTime time) { // Noncompliant {{Use the "java.time" API for date and time.}}
 //                                                  ^^^^^^^^^
     factory.newXMLGregorianCalendar(GregorianCalendar.from(time));
-    formatter.setCalendar(GregorianCalendar.from(time)); // Noncompliant {{Use the "java.time" API for date and time.}}
-//  ^^^^^^^^^
+    formatter.setCalendar(GregorianCalendar.from(time));
   }
 
   void bind(PreparedStatement statement, LocalDate date, LocalTime time) throws SQLException {
