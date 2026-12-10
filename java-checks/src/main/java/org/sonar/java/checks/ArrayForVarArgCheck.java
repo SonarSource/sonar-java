@@ -17,6 +17,7 @@
 package org.sonar.java.checks;
 
 import org.sonar.check.Rule;
+import org.sonar.java.checks.helpers.VarArgsOverloadUtils;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.LiteralUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
@@ -33,6 +34,7 @@ import org.sonar.plugins.java.api.tree.Tree;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 @Rule(key = "S3878")
 public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
@@ -57,12 +59,12 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
     }
 
     if (!sym.isUnknown() && isLastArgumentVarargs(sym, args)) {
-      ExpressionTree lastArg = args.get(args.size() - 1);
-      checkInvokedMethod(sym, lastArg);
+      checkInvokedMethod(sym, args);
     }
   }
 
-  private void checkInvokedMethod(Symbol.MethodSymbol methodSymbol, ExpressionTree lastArg) {
+  private void checkInvokedMethod(Symbol.MethodSymbol methodSymbol, Arguments args) {
+    ExpressionTree lastArg = args.get(args.size() - 1);
     if (lastArg.is(Tree.Kind.NEW_ARRAY)) {
       Type lastParamType = getLastParameterType(methodSymbol.parameterTypes());
       Type lastArgType = lastArg.symbolType();
@@ -72,12 +74,12 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
       if ("java.lang.Object[]".equals(lastParamType.fullyQualifiedName())) {
         reportIssue(lastArg, "Disambiguate this call by either casting as \"Object\" or \"Object[]\".");
       } else if (lastArgType.isSubtypeOf(lastParamType)) {
-        reportIssueForSameType(methodSymbol, (NewArrayTree) lastArg);
+        reportIssueForSameType(methodSymbol, args, (NewArrayTree) lastArg);
       }
     }
   }
 
-  private void reportIssueForSameType(Symbol.MethodSymbol methodSymbol, NewArrayTree newArrayTree) {
+  private void reportIssueForSameType(Symbol.MethodSymbol methodSymbol, Arguments args, NewArrayTree newArrayTree) {
     String message = "Remove this array creation";
     if (newArrayTree.openBraceToken() == null) {
       ExpressionTree expression = newArrayTree.dimensions().get(0).expression();
@@ -88,7 +90,18 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
     } else if (!newArrayTree.initializers().isEmpty()) {
       message += " and simply pass the elements";
     }
+    if (VarArgsOverloadUtils.isAmbiguousWhenSpread(methodSymbol, unpackedArgumentTypes(args, newArrayTree))) {
+      return;
+    }
     reportIssue(newArrayTree, message + ".");
+  }
+
+  private static List<Type> unpackedArgumentTypes(Arguments args, NewArrayTree arrayArgument) {
+    return Stream.concat(
+      args.stream().limit(args.size() - 1L),
+      arrayArgument.initializers().stream())
+      .map(ExpressionTree::symbolType)
+      .toList();
   }
 
   private static boolean isLastArgumentVarargs(Symbol.MethodSymbol methodSymbol, Arguments args) {

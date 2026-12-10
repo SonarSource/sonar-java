@@ -22,3 +22,13 @@ class ArrayForVarArgCheckSample {
   }
 
 }
+
+class ArrayForVarArgCheckUnknownParent extends UnknownParent {
+
+  static void spread(String... args) {
+  }
+
+  void test() {
+    spread(new String[] {"a", "b"}); // Noncompliant
+  }
+}
