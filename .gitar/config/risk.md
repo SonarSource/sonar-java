@@ -27,9 +27,11 @@ changed test expectations, and agent instructions are not automatically prose-on
 ## High
 
 - Changes to shared parsing, AST, semantic model, type inference, symbolic execution, or cache
-  correctness when the feature is enabled by default. Changes scoped to a feature or alternative
-  frontend that is gated behind a feature flag and disabled by default are Low risk.
-- Changes to feature flag or gating mechanisms (at least Medium to High; require human approval).
+  correctness when the feature is enabled by default. Changes confined to code reachable only
+  through a feature flag that is disabled by default, and that leave the flag's default and the
+  default-enabled paths unchanged, do not by themselves make the PR High; assess them under the
+  other criteria in this policy.
+- Changes to feature flag or gating mechanisms, including changing a flag's default value.
 - Changes to sensor execution, classpath resolution, cancellation, or plugin lifecycle behavior.
 - Changes to release, signing, secrets, or artifact-promotion behavior.
 - Changes to approval or merge policy, required validation, or enforcement of those controls.
