@@ -1,6 +1,5 @@
-import static java.sql.Date.from;
+import static java.sql.Date.from; // Noncompliant {{Use the "java.time" API for date and time.}}
+//            ^^^^^^^^^^^^^^^^^^
 
-class JodaTime {
-  Date epochDate = from(Instant.EPOCH);
+class StaticImport {
 }
-// Noncompliant@0 {{Use the "java.time" API for date and time.}}

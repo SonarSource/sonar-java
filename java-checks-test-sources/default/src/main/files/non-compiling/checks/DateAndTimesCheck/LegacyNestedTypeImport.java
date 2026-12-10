@@ -1,7 +1,6 @@
 import java.util.Calendar.Builder;
 
 class LegacyNestedTypeImport {
-  Builder builder = new Builder();
+  Builder builder = new Builder(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//^^^^^^^
 }
-
-// Noncompliant@0 {{Use the "java.time" API for date and time.}}

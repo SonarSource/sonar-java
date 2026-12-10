@@ -25,8 +25,9 @@ import static org.sonar.java.checks.verifier.TestUtils.nonCompilingTestSourcesPa
 
 class DateAndTimesCheckTest {
 
-  private static final String ISSUE_MESSAGE = "Use the \"java.time\" API for date and time.";
   private static final String LEGACY_API_CONVERSIONS = "LegacyApiConversions.java";
+  private static final String MULTIPLE_IMPORTS = "MultipleImports.java";
+  private static final String WILDCARD_IMPORT = "WildcardImport.java";
 
   @Test
   void test_conversions_for_legacy_apis() {
@@ -38,11 +39,9 @@ class DateAndTimesCheckTest {
     verifier("LegacyVarargsConversions.java").verifyNoIssues();
   }
 
-  @ParameterizedTest
-  @ValueSource(strings = {"LegacyArrayReturn.java", "LegacyMultidimensionalArrayReturn.java", "LegacyGenericReturn.java",
-    "LegacyNestedGenericField.java", "LegacyUpperBoundField.java", "LegacyLowerBoundField.java"})
-  void test_composite_legacy_types(String fileName) {
-    verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
+  @Test
+  void test_composite_legacy_types() {
+    verifier("CompositeLegacyTypes.java").verifyIssues();
   }
 
   @Test
@@ -51,11 +50,14 @@ class DateAndTimesCheckTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"MixedLegacyUses.java", "JdbcDateStringConversion.java", "JdbcTimeStringConversion.java",
-    "ObjectParameter.java", "InferredParameter.java", "UnresolvedLegacyApi.java", "StoredConversion.java", "ReturnedConversion.java",
-    "ExpressionQualifiedConversion.java", "AnnotationArgument.java", "WrongArityLegacyCall.java"})
+  @ValueSource(strings = {"ConversionMisuses.java", "JdbcConversions.java", "UnresolvedConversionTargets.java"})
   void test_conversions_outside_legacy_api_boundaries(String fileName) {
-    verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
+    verifier(fileName).verifyIssues();
+  }
+
+  @Test
+  void test_mixed_legacy_uses() {
+    verifier("MixedLegacyUses.java").verifyIssues();
   }
 
   @Test
@@ -65,77 +67,49 @@ class DateAndTimesCheckTest {
 
   @Test
   void test_before_java_8() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/WildcardImport.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(7)
-      .verifyNoIssues();
+    verifier(WILDCARD_IMPORT, 7).verifyNoIssues();
   }
 
   @Test
   void test_multiple_imports() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/MultipleImports.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8)
-      .verifyIssueOnFile("Use the \"java.time\" API for date and time.");
+    verifier(MULTIPLE_IMPORTS).verifyIssues();
   }
 
   @Test
   void test_legacy_nested_type_import() {
-    verifier("LegacyNestedTypeImport.java").verifyIssueOnFile(ISSUE_MESSAGE);
+    verifier("LegacyNestedTypeImport.java").verifyIssues();
   }
 
   @Test
-  void test_joda_time() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/JodaTime.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8)
-      .verifyNoIssues();
+  void test_excluded_types() {
+    verifier("ExcludedTypes.java").verifyNoIssues();
   }
 
   @Test
   void test_wildcard_import() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/WildcardImport.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8)
-      .verifyIssueOnFile("Use the \"java.time\" API for date and time.");
+    verifier(WILDCARD_IMPORT).verifyIssues();
   }
 
   @Test
   void test_static_import() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/StaticImport.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8)
-      .verifyIssueOnFile("Use the \"java.time\" API for date and time.");
-  }
-
-  @Test
-  void test_sql_timestamp() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/SqlTimestamp.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8)
-      .verifyNoIssues();
+    verifier("StaticImport.java").verifyIssues();
   }
 
   @Test
   void test_without_semantic() {
-    CheckVerifier.newVerifier()
-      .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/MultipleImports.java"))
-      .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8)
+    verifier(MULTIPLE_IMPORTS)
       .withoutSemantic()
-      .verifyIssueOnFile("Use the \"java.time\" API for date and time.");
+      .verifyIssues();
   }
 
   private static CheckVerifier verifier(String fileName) {
+    return verifier(fileName, 8);
+  }
+
+  private static CheckVerifier verifier(String fileName, int javaVersion) {
     return CheckVerifier.newVerifier()
       .onFile(nonCompilingTestSourcesPath("checks/DateAndTimesCheck/" + fileName))
       .withCheck(new DateAndTimesCheck())
-      .withJavaVersion(8);
+      .withJavaVersion(javaVersion);
   }
 }

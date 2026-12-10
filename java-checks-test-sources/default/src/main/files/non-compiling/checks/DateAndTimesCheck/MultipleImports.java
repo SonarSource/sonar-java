@@ -1,24 +1,22 @@
-import java.util.Date;
-import java.util.Calendar;
+import java.util.Date; // Noncompliant {{Use the "java.time" API for date and time.}}
+//     ^^^^^^^^^^^^^^
+import java.util.Calendar; // Noncompliant {{Use the "java.time" API for date and time.}}
+//     ^^^^^^^^^^^^^^^^^^
 
-import java.sql.Date;
-import java.util.GregorianCalendar;
+import java.sql.Date; // Noncompliant {{Use the "java.time" API for date and time.}}
+//     ^^^^^^^^^^^^^
+import java.util.GregorianCalendar; // Noncompliant {{Use the "java.time" API for date and time.}}
+//     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 import java.util.Locale;
 
 import java.time.LocalDateTime;
 import java.time.Instant;
 
-import static java.util.Date.from;
-import static java.sql.Date.from;
+import static java.util.Date.from; // Noncompliant {{Use the "java.time" API for date and time.}}
+//            ^^^^^^^^^^^^^^^^^^^
+import static java.sql.Date.from; // Noncompliant {{Use the "java.time" API for date and time.}}
+//            ^^^^^^^^^^^^^^^^^^
 
-class A {
-  void javaUtil() {
-    Date now = new Date();
-    Date date = new Date(1499159427440L);
-    Calendar christmas  = Calendar.getInstance();
-    Date epochDate = from(Instant.EPOCH);
-  }
+class MultipleImports {
 }
-
-// Noncompliant@0 {{Use the "java.time" API for date and time.}}

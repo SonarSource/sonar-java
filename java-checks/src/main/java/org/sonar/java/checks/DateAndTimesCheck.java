@@ -17,11 +17,16 @@
 package org.sonar.java.checks;
 
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.checks.helpers.ExpressionsHelper;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.JavaVersionAwareVisitor;
@@ -35,12 +40,16 @@ import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.ImportTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
+import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.ParenthesizedTree;
 import org.sonar.plugins.java.api.tree.Tree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 
 @Rule(key = "S2143")
 public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements JavaVersionAwareVisitor {
+
+  private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
 
   @Override
   public boolean isCompatibleWithJavaVersion(JavaVersion version) {
@@ -56,9 +65,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
   public void visitNode(Tree tree) {
     LegacyUseVisitor visitor = new LegacyUseVisitor();
     tree.accept(visitor);
-    if (visitor.shouldReport()) {
-      addIssueOnFile("Use the \"java.time\" API for date and time.");
-    }
+    visitor.issueLocations().forEach(location -> reportIssue(location, MESSAGE));
   }
 
   private static final class LegacyUseVisitor extends BaseTreeVisitor {
@@ -89,10 +96,10 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       conversionMethod(UTIL_DATE, "from", "java.time.Instant"),
       conversionMethod(GREGORIAN_CALENDAR, "from", "java.time.ZonedDateTime"));
 
-    private final Set<String> legacyImports = new HashSet<>();
+    private final Map<Tree, String> legacyImports = new LinkedHashMap<>();
     private final Set<String> conversionImports = new HashSet<>();
-    private boolean createsLegacyValue;
-    private boolean otherLegacyUse;
+    private final Set<Tree> legacyCreations = new LinkedHashSet<>();
+    private final Set<Tree> otherLegacyUses = new LinkedHashSet<>();
 
     private static MethodMatchers conversionMethod(String owner, String method, String parameter) {
       return MethodMatchers.create().ofTypes(owner).names(method).addParametersMatcher(parameter).build();
@@ -147,9 +154,6 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       return acceptsLegacyType(target, arguments.indexOf(argument), conversion.symbolType());
     }
 
-    /**
-     * Checks that a type from the legacy Date API is expected as a parameter at a given index by a method symbol.
-     */
     private static boolean acceptsLegacyType(Symbol.MethodSymbol target, int index, Type convertedType) {
       List<Symbol> parameters = target.declarationParameters();
       int lastParameter = parameters.size() - 1;
@@ -163,8 +167,27 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       return isLegacyType(requiredType) && convertedType.isSubtypeOf(requiredType);
     }
 
-    private boolean shouldReport() {
-      return createsLegacyValue || (!legacyImports.isEmpty() && (otherLegacyUse || !conversionImports.containsAll(legacyImports)));
+    private static boolean isLegacyIdentifier(IdentifierTree tree) {
+      Symbol symbol = tree.symbol();
+      Symbol owner = symbol.owner();
+      return containsLegacyType(symbol.type()) || (symbol.isStatic() && owner != null && isLegacyType(owner.type()));
+    }
+
+    private static boolean isExplicitVariableName(IdentifierTree tree) {
+      return tree.parent() instanceof VariableTree variable && variable.simpleName() == tree
+        && !variable.type().is(Tree.Kind.VAR_TYPE, Tree.Kind.INFERED_TYPE);
+    }
+
+    private Stream<Tree> issueLocations() {
+      if (!legacyImports.isEmpty() && !otherLegacyUses.isEmpty()) {
+        return Stream.concat(legacyCreations.stream(), otherLegacyUses.stream());
+      }
+      if (!legacyCreations.isEmpty()) {
+        return legacyCreations.stream();
+      }
+      return legacyImports.entrySet().stream()
+        .filter(entry -> !conversionImports.contains(entry.getValue()))
+        .map(Map.Entry::getKey);
     }
 
     @Override
@@ -173,24 +196,28 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       int separator = name.lastIndexOf('.');
       String importedType = tree.isStatic() && separator >= 0 ? name.substring(0, separator) : name;
       if (LEGACY_TYPES.stream().anyMatch(known -> importedType.equals(known) || importedType.startsWith(known + "."))) {
-        legacyImports.add(name);
+        legacyImports.put(tree.qualifiedIdentifier(), name);
       }
     }
 
     @Override
     public void visitIdentifier(IdentifierTree tree) {
-      Symbol symbol = tree.symbol();
-      Symbol owner = symbol.owner();
-      if (containsLegacyType(symbol.type()) || (symbol.isStatic() && owner != null && isLegacyType(owner.type()))) {
-        otherLegacyUse = true;
+      if (isLegacyIdentifier(tree) && !isExplicitVariableName(tree)) {
+        otherLegacyUses.add(tree);
       }
-      super.visitIdentifier(tree);
     }
 
     @Override
     public void visitNewClass(NewClassTree tree) {
-      createsLegacyValue |= DATE_CONSTRUCTOR.matches(tree);
-      super.visitNewClass(tree);
+      if (!DATE_CONSTRUCTOR.matches(tree)) {
+        super.visitNewClass(tree);
+        return;
+      }
+      legacyCreations.add(tree.identifier());
+      scan(tree.enclosingExpression());
+      scan(tree.typeArguments());
+      scan(tree.arguments());
+      scan(tree.classBody());
     }
 
     @Override
@@ -198,10 +225,52 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       if (JAVA_TIME_CONVERSIONS.matches(tree) && isLegacyArgument(tree) && recordConversionImport(tree)) {
         scan(tree.typeArguments());
         scan(tree.arguments());
+        return;
+      }
+      IdentifierTree name = ExpressionUtils.methodName(tree);
+      boolean createsLegacyValue = CALENDAR_GET_INSTANCE.matches(tree);
+      if (createsLegacyValue) {
+        legacyCreations.add(name);
+      } else if (containsLegacyType(tree.symbolType()) || isLegacyIdentifier(name)) {
+        otherLegacyUses.add(name);
       } else {
-        createsLegacyValue |= CALENDAR_GET_INSTANCE.matches(tree);
-        otherLegacyUse |= containsLegacyType(tree.symbolType());
         super.visitMethodInvocation(tree);
+        return;
+      }
+      if (tree.methodSelect() instanceof MemberSelectExpressionTree select) {
+        scan(select.annotations());
+        scanNonTypeQualifier(select.expression());
+      }
+      scan(tree.typeArguments());
+      scan(tree.arguments());
+    }
+
+    @Override
+    public void visitMemberSelectExpression(MemberSelectExpressionTree tree) {
+      if (isLegacyIdentifier(tree.identifier())) {
+        scan(tree.annotations());
+        scanNonTypeQualifier(tree.expression());
+        otherLegacyUses.add(tree.identifier());
+      } else {
+        super.visitMemberSelectExpression(tree);
+      }
+    }
+
+    @Override
+    public void visitMethodReference(MethodReferenceTree tree) {
+      if (isLegacyIdentifier(tree.method())) {
+        scanNonTypeQualifier(tree.expression());
+        scan(tree.typeArguments());
+        otherLegacyUses.add(tree.method());
+      } else {
+        super.visitMethodReference(tree);
+      }
+    }
+
+    private void scanNonTypeQualifier(Tree qualifier) {
+      IdentifierTree name = typeName(qualifier);
+      if (name == null || !name.symbol().isTypeSymbol()) {
+        scan(qualifier);
       }
     }
 
@@ -225,7 +294,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     }
 
     @Nullable
-    private static IdentifierTree typeName(ExpressionTree tree) {
+    private static IdentifierTree typeName(Tree tree) {
       if (tree instanceof MemberSelectExpressionTree select) {
         return select.identifier();
       }
