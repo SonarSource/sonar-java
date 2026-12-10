@@ -170,3 +170,31 @@ class MostSpecificVarargs {
     new Child().o(new String[] {"a", "b"}); // Noncompliant
   }
 }
+
+class SpreadArgumentsConversions {
+  static void m(String... values) {}
+  static void m(String first, String... rest) {}
+
+  static void u(int... values) {}
+  static void u(Integer first, Integer... rest) {}
+
+  static void w(Integer... values) {}
+  static void w(int first, int... rest) {}
+
+  static void x(Integer... values) {}
+  static void x(long first, long... rest) {}
+
+  static void y(String... values) {}
+  static void y(Integer first, String... rest) {}
+
+  void test() {
+    m(new String[] {"a"}); // Compliant, unpacking would be ambiguous
+    m(new String[] {}); // Noncompliant
+    m(new String[0]); // Noncompliant
+    u(new int[] {1, 2}); // Compliant, int boxes to Integer
+    w(new Integer[] {1, 2}); // Compliant, Integer unboxes to int
+    x(new Integer[] {1, 2}); // Compliant, Integer unboxes then widens to long
+    y(new String[] {null, "b"}); // Compliant, null matches Integer
+    y(new String[] {"a", null}); // Noncompliant
+  }
+}
