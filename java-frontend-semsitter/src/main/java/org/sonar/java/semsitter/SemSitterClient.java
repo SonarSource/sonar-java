@@ -160,7 +160,7 @@ public final class SemSitterClient implements SemSitterApi {
     return id;
   }
 
-  private synchronized Answer exchange(JsonObject request) throws IOException {
+  private Answer exchange(JsonObject request) throws IOException {
     try {
       int id = write(request);
       String text = readLine(fromServer);
@@ -188,7 +188,7 @@ public final class SemSitterClient implements SemSitterApi {
     }
   }
 
-  private synchronized void quit() throws IOException {
+  private void quit() throws IOException {
     write(request("quit"));
     toServer.close();
   }
