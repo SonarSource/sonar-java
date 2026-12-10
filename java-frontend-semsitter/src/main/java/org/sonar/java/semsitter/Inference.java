@@ -149,7 +149,10 @@ final class Inference {
     return substituted.isUnknown() || leaks ? null : substituted;
   }
 
-  /** A library method with no type variables in play still returns the type arguments its signature spells out. */
+  /**
+   * A method with no type variables in play still returns the type arguments its signature spells out, wildcards captured
+   * as the compiler does. {@code getClass} is the exception: its result is typed at the call.
+   */
   @Nullable
   private JType libraryReturn(JMethodSymbol method, JsonObject declaredReturn) {
     if (method.isStatic() || method.declaration() != null) {
@@ -157,7 +160,7 @@ final class Inference {
     }
     JType plain = sema.factTypes().typeFromFact(declaredReturn, Map.of(), true);
     boolean spelledOut = !plain.isUnknown() && plain.isParameterized() && !Substitution.mentionsTypeVariable(plain);
-    return spelledOut && plain.args.stream().noneMatch(JType::isCapture) ? plain : null;
+    return spelledOut && !("getClass".equals(method.name()) && method.owner().type().is("java.lang.Object")) ? plain : null;
   }
 
   /** The erased return type of an instance method of a generic class called on a raw receiver, or null when it does not apply. */
