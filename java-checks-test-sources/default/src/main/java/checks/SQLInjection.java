@@ -1081,6 +1081,14 @@ class SQLInjectionLiteralLoops {
     }
   }
 
+  private static final String[] PARENTHESIZED_TABLES = {"A", "B"};
+
+  void staticFinalArrayIteratedInParentheses(Connection c) throws SQLException {
+    for (String t : (PARENTHESIZED_TABLES)) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
   void staticFinalList(Connection c) throws SQLException {
     for (String t : TABLE_LIST) {
       c.prepareStatement("DELETE FROM " + t); // Compliant
@@ -1115,6 +1123,13 @@ class SQLInjectionLiteralLoops {
     for (String t : List.of("A", "B")) {
       String query = "DELETE FROM " + t;
       c.prepareStatement(query); // Compliant
+    }
+  }
+
+  void loopVariableReassignedInParentheses(Connection c, String other) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      (t) = other;
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
     }
   }
 
