@@ -30,7 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -136,7 +136,7 @@ public final class SemSitterClient implements SemSitterApi {
   public Map<String, Boolean> hasPackage(Collection<String> names) throws IOException {
     JsonObject request = request("has-package");
     request.add("names", GSON.toJsonTree(names));
-    Map<String, Boolean> found = new LinkedHashMap<>();
+    Map<String, Boolean> found = new HashMap<>();
     for (Map.Entry<String, JsonElement> entry : send(request).getAsJsonObject("packages").entrySet()) {
       found.put(entry.getKey(), entry.getValue().getAsBoolean());
     }
