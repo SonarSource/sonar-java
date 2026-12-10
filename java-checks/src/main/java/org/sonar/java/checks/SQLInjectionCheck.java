@@ -128,6 +128,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       .build());
 
   private static final String JAVA_LANG_STRING = "java.lang.String";
+  private static final String JAVA_UTIL_LOCALE = "java.util.Locale";
 
   private static final MethodMatchers FORMAT_METHODS = MethodMatchers.create()
     .ofTypes(JAVA_LANG_STRING)
@@ -142,6 +143,18 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static final MethodMatchers STRING_JOIN = MethodMatchers.create()
     .ofTypes(JAVA_LANG_STRING)
     .names("join")
+    .withAnyParameters()
+    .build();
+
+  private static final MethodMatchers FIXED_STRING_OPERATIONS = MethodMatchers.create()
+    .ofTypes(JAVA_LANG_STRING)
+    .names("join", "replace", "concat", "stripIndent", "trim", "strip", "toUpperCase", "toLowerCase")
+    .withAnyParameters()
+    .build();
+
+  private static final MethodMatchers STRING_REPLACE = MethodMatchers.create()
+    .ofTypes(JAVA_LANG_STRING)
+    .names("replace")
     .withAnyParameters()
     .build();
 
@@ -196,20 +209,37 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       .build());
 
   /**
-   * Bounds the recursive analysis of helper methods and StringBuilder usages: inside a helper body other helpers are not
-   * followed, and inside the arguments appended to a builder neither helpers nor other builders are followed.
+   * Bounds the recursive analysis of helper methods, StringBuilder usages and static final fields: inside a helper body other
+   * helpers are not followed, inside the arguments appended to a builder neither helpers nor other builders are followed,
+   * and chains of static final fields initialized from other static final fields are followed up to MAX_FIELD_DEPTH hops.
+   * Quoted identifiers are only trusted while their quotes are kept: they are not trusted in the receiver of a replace.
    */
-  private enum Scope {
-    FULL(true, true),
-    IN_HELPER(false, true),
-    IN_BUILDER(false, false);
+  private record Scope(boolean followsHelpers, boolean followsBuilders, boolean trustsQuotedIdentifiers, int fieldDepth) {
+    private static final int MAX_FIELD_DEPTH = 5;
+    private static final Scope FULL = new Scope(true, true, true, 0);
 
-    private final boolean followsHelpers;
-    private final boolean followsBuilders;
+    private boolean canFollowField() {
+      return fieldDepth < MAX_FIELD_DEPTH;
+    }
 
-    Scope(boolean followsHelpers, boolean followsBuilders) {
-      this.followsHelpers = followsHelpers;
-      this.followsBuilders = followsBuilders;
+    private Scope followingField() {
+      return new Scope(followsHelpers, followsBuilders, trustsQuotedIdentifiers, fieldDepth + 1);
+    }
+
+    private Scope inHelper() {
+      return new Scope(false, true, trustsQuotedIdentifiers, 0);
+    }
+
+    private Scope inBuilder() {
+      return new Scope(false, false, trustsQuotedIdentifiers, 0);
+    }
+
+    private Scope withoutQuotedIdentifiers() {
+      return new Scope(followsHelpers, followsBuilders, false, fieldDepth);
+    }
+
+    private MethodMatchers safeConcatenationMethods() {
+      return trustsQuotedIdentifiers ? SAFE_CONCATENATION_METHODS : CLASS_NAME_METHODS;
     }
   }
 
@@ -312,7 +342,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean hasDynamicConcatenationOperand(ExpressionTree arg, Scope scope) {
     ExpressionTree expression = ExpressionUtils.skipParentheses(arg);
     if (expression.asConstant().isPresent() || isPrimitiveOrWrapper(expression.symbolType())
-      || isSafeExpression(expression, SAFE_CONCATENATION_METHODS, new HashSet<>(), scope)) {
+      || isSafeExpression(expression, scope.safeConcatenationMethods(), new HashSet<>(), scope)) {
       return false;
     }
     if (expression instanceof ConditionalExpressionTree conditional) {
@@ -335,6 +365,9 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     if (expression instanceof MethodInvocationTree methodInvocation) {
       return safeMethods.matches(methodInvocation) || hasFixedContent(methodInvocation, scope);
     }
+    if (isFixedStaticFinalField(expression, scope)) {
+      return true;
+    }
     if (expression instanceof IdentifierTree identifier) {
       Symbol symbol = identifier.symbol();
       if (symbol.isLocalVariable() && !symbol.isParameter() && visitedSymbols.add(symbol)) {
@@ -349,16 +382,54 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     return false;
   }
 
+  /**
+   * A reference to a static final String field declared in the same file is fixed-content when its initializer is
+   * fixed-content. Other fields and fields without an initializer are unknown.
+   */
+  private static boolean isFixedStaticFinalField(ExpressionTree expression, Scope scope) {
+    Symbol symbol = fieldSymbol(expression);
+    return symbol != null
+      && scope.canFollowField()
+      && symbol.isStatic()
+      && symbol.isFinal()
+      && symbol.type().is(JAVA_LANG_STRING)
+      && symbol.declaration() instanceof VariableTree variable
+      && variable.initializer() != null
+      && isFixed(variable.initializer(), scope.followingField());
+  }
+
+  @Nullable
+  private static Symbol fieldSymbol(ExpressionTree expression) {
+    if (expression instanceof IdentifierTree identifier) {
+      return identifier.symbol();
+    }
+    if (expression instanceof MemberSelectExpressionTree select) {
+      return select.identifier().symbol();
+    }
+    return null;
+  }
+
   private static boolean hasFixedContent(MethodInvocationTree mit, Scope scope) {
     return isJoinOfRepeatedFixedElement(mit, scope)
+      || isFixedStringOperation(mit, scope)
       || isJoinOfMappedFixedElement(mit, scope)
       || isFormatOfFixedContent(mit, scope)
       || (scope.followsBuilders && isFixedContentBuilderToString(mit, scope))
-      || (scope.followsHelpers && isFixedContentHelperCall(mit));
+      || (scope.followsHelpers && isFixedContentHelperCall(mit, scope));
   }
 
   private static boolean isFixed(ExpressionTree expression, Scope scope) {
     return !hasDynamicConcatenationOperand(expression, scope);
+  }
+
+  private static boolean isFixedStringOperation(MethodInvocationTree mit, Scope scope) {
+    if (!FIXED_STRING_OPERATIONS.matches(mit)) {
+      return false;
+    }
+    Scope receiverScope = STRING_REPLACE.matches(mit) ? scope.withoutQuotedIdentifiers() : scope;
+    boolean fixedReceiver = mit.methodSymbol().isStatic()
+      || (mit.methodSelect() instanceof MemberSelectExpressionTree select && isFixed(select.expression(), receiverScope));
+    return fixedReceiver && mit.arguments().stream().allMatch(argument -> argument.symbolType().is(JAVA_UTIL_LOCALE) || isFixed(argument, scope));
   }
 
   private static boolean isJoinOfRepeatedFixedElement(MethodInvocationTree mit, Scope scope) {
@@ -395,7 +466,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     boolean fixedReceiver = isStatic || (mit.methodSelect() instanceof MemberSelectExpressionTree select && isFixed(select.expression(), scope));
     List<ExpressionTree> arguments = mit.arguments();
     for (int i = 0; i < arguments.size(); i++) {
-      boolean isLeadingLocale = isStatic && i == 0 && arguments.get(i).symbolType().is("java.util.Locale");
+      boolean isLeadingLocale = isStatic && i == 0 && arguments.get(i).symbolType().is(JAVA_UTIL_LOCALE);
       if (!isLeadingLocale && !isFixed(arguments.get(i), scope)) {
         return false;
       }
@@ -428,23 +499,23 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     return symbol.isLocalVariable() && !symbol.isParameter()
       && symbol.declaration() instanceof VariableTree variable
       && isFixedBuilderInitializer(variable.initializer(), scope)
-      && symbol.usages().stream().allMatch(usage -> isFixedContentBuilderUsage(usage, variable));
+      && symbol.usages().stream().allMatch(usage -> isFixedContentBuilderUsage(usage, variable, scope));
   }
 
   private static boolean isFixedBuilderInitializer(@Nullable ExpressionTree initializer, Scope scope) {
     if (initializer instanceof NewClassTree creation) {
-      return creation.arguments().stream().allMatch(argument -> isFixed(argument, Scope.IN_BUILDER));
+      return creation.arguments().stream().allMatch(argument -> isFixed(argument, scope.inBuilder()));
     }
-    return scope.followsHelpers && initializer instanceof MethodInvocationTree call && isFixedContentHelperCall(call);
+    return scope.followsHelpers && initializer instanceof MethodInvocationTree call && isFixedContentHelperCall(call, scope);
   }
 
-  private static boolean isFixedContentBuilderUsage(IdentifierTree usage, VariableTree declaration) {
+  private static boolean isFixedContentBuilderUsage(IdentifierTree usage, VariableTree declaration, Scope scope) {
     Tree current = usage;
     while (current.parent() instanceof MemberSelectExpressionTree select && select.parent() instanceof MethodInvocationTree call) {
       if (BUILDER_TO_STRING.matches(call)) {
         return true;
       }
-      if (!BUILDER_APPEND.matches(call) || !call.arguments().stream().allMatch(argument -> isFixed(argument, Scope.IN_BUILDER))) {
+      if (!BUILDER_APPEND.matches(call) || !call.arguments().stream().allMatch(argument -> isFixed(argument, scope.inBuilder()))) {
         return false;
       }
       current = call;
@@ -466,7 +537,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
    * A call to a non-overridable method declared in the same file is fixed-content when it has at least one return
    * statement and all of them return fixed content. Other helpers called from inside the helper are not followed.
    */
-  private static boolean isFixedContentHelperCall(MethodInvocationTree mit) {
+  private static boolean isFixedContentHelperCall(MethodInvocationTree mit, Scope scope) {
     Symbol.MethodSymbol method = mit.methodSymbol();
     MethodTree declaration = method.declaration();
     if (declaration == null || declaration.block() == null || !(method.isPrivate() || method.isStatic() || method.isFinal())) {
@@ -475,7 +546,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     ReturnCollector collector = new ReturnCollector(declaration);
     declaration.block().accept(collector);
     return !collector.returns.isEmpty()
-      && collector.returns.stream().allMatch(returnTree -> isFixed(returnTree.expression(), Scope.IN_HELPER));
+      && collector.returns.stream().allMatch(returnTree -> isFixed(returnTree.expression(), scope.inHelper()));
   }
 
   private static class ReturnCollector extends BaseTreeVisitor {
@@ -512,7 +583,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean hasDynamicStringParameters(MethodInvocationTree mit) {
     boolean firstArg = true;
     for (ExpressionTree arg: mit.arguments()) {
-      boolean isFirstLocaleArgument = firstArg && arg.symbolType().is("java.util.Locale");
+      boolean isFirstLocaleArgument = firstArg && arg.symbolType().is(JAVA_UTIL_LOCALE);
       if (!isFirstLocaleArgument && isDynamicFormatOperand(arg)) {
         return true;
       }
@@ -524,6 +595,6 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean isDynamicFormatOperand(ExpressionTree operand) {
     Type type = operand.symbolType();
     return !type.isUnknown() && !isPrimitiveOrWrapper(type)
-      && operand.asConstant().isEmpty() && !isSafeExpression(operand, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL);
+      && operand.asConstant().isEmpty() && !isSafeExpression(operand, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL.withoutQuotedIdentifiers());
   }
 }

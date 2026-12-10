@@ -298,6 +298,40 @@ class SQLInjection {
     //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     statement.execute("SELECT %s".formatted(statement.enquoteIdentifier(input, false))); // Noncompliant
     //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    // Wrapping the quoted identifier in a string operation does not make it a trusted format operand
+    statement.execute(String.format("SELECT %s", quotedName.trim())); // Noncompliant
+    statement.execute(String.format("SELECT %s", quotedName.concat(".id"))); // Noncompliant
+    statement.execute(String.format("SELECT %s", String.join(".", quotedName, quotedName))); // Noncompliant
+    statement.execute(String.format("SELECT %s", String.format("%s", quotedName))); // Noncompliant
+  }
+
+  void quotedIdentifierStringOperations(Statement statement, String input) throws SQLException {
+    String quoted = statement.enquoteIdentifier(input, true);
+    // Replacing characters can remove the quotes or unescape the doubled quotes that make the identifier safe
+    statement.execute("SELECT COUNT(*) FROM " + quoted.replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.replace("\"\"", "\"")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + statement.enquoteIdentifier(input, true).replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.trim().replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.replace("\"", "").trim()); // Noncompliant
+    String stripped = quoted.replace("\"", "");
+    statement.execute("SELECT COUNT(*) FROM " + stripped); // Noncompliant
+    StringBuilder builder = new StringBuilder(quoted);
+    statement.execute("SELECT COUNT(*) FROM " + builder.toString().replace("\"", "")); // Noncompliant
+    statement.execute("SELECT COUNT(*) FROM " + quotedHelper(statement, input).replace("\"", "")); // Noncompliant
+
+    // Operations that keep the quotes are still safe
+    statement.execute("SELECT COUNT(*) FROM " + quoted.trim()); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.toUpperCase()); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + quoted.concat(".id")); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + String.join(".", quoted, quoted)); // Compliant
+    statement.execute("SELECT COUNT(*) FROM TABLE".replace("TABLE", quoted)); // Compliant
+    statement.execute("SELECT " + getClass().getName().replace(".", "_")); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + builder.toString()); // Compliant
+    statement.execute("SELECT COUNT(*) FROM " + quotedHelper(statement, input)); // Compliant
+  }
+
+  private static String quotedHelper(Statement statement, String input) throws SQLException {
+    return statement.enquoteIdentifier(input, true);
   }
 
   String enquoteIdentifier(String input, boolean alwaysQuote) {
@@ -796,7 +830,7 @@ class SQLFormat {
   }
 
   void conservativeShapes(String param, List<String> rows, StringBuilder parameterBuilder) {
-    fixedJdbc.query("SELECT 1 FROM t WHERE id IN (" + String.join(",", "a", "b") + ")", (rs, i) -> 1); // Noncompliant
+    fixedJdbc.query("SELECT 1 FROM t WHERE id IN (" + String.join(",", "a", "b") + ")", (rs, i) -> 1); // Compliant
     fixedJdbc.query("SELECT 1 FROM t WHERE id IN (" + String.join(",", columns()) + ")", (rs, i) -> 1); // Noncompliant
     fixedJdbc.query("SELECT 1 FROM t WHERE id IN " + rows.stream().collect(Collectors.toList()), (rs, i) -> 1); // Noncompliant
     fixedJdbc.query("SELECT 1 FROM t WHERE id IN " + rows.stream().filter(r -> true).collect(Collectors.joining(",")), (rs, i) -> 1); // Noncompliant
@@ -860,5 +894,66 @@ class SQLInjectionStaticFinalConstants {
 
   void notACompileTimeConstant(Connection connection) throws SQLException {
     connection.prepareStatement("DELETE FROM " + FROM_ENV); // Noncompliant
+  }
+}
+
+class SQLInjectionDerivedConstants {
+  private static final String SCHEMA = "app";
+  private static final String TABLE = SCHEMA + ".AUDIT";
+  private static final String FORMATTED_QUERY = "SELECT * FROM %s".formatted(TABLE);
+  private static final String COLUMNS = String.join(", ", "id", "name");
+  private static final String JOINED_QUERY = "SELECT %s FROM t".formatted(COLUMNS);
+  private static final String OPERAND = "x * %s".formatted("2");
+  private static final String TEXT_BLOCK_QUERY = """
+    UPDATE t SET v = %s
+    """.formatted(OPERAND);
+  private static final String REPLACED_QUERY = FORMATTED_QUERY.replace("*", "id");
+  private static final String UPPER_QUERY = FORMATTED_QUERY.toUpperCase().trim();
+  private static final String CONCAT_QUERY = SCHEMA.concat(".t");
+  private static final String LOCALE_QUERY = FORMATTED_QUERY.toUpperCase(java.util.Locale.ROOT).toLowerCase(java.util.Locale.ENGLISH);
+  private static final String PRIMITIVE_ARG_QUERY = String.format("SELECT * FROM t LIMIT %d", 10);
+  private static final String SELF_REFERENCE_QUERY = SQLInjectionDerivedConstants.SELF_REFERENCE_QUERY_B + "a";
+  private static final String SELF_REFERENCE_QUERY_B = SQLInjectionDerivedConstants.SELF_REFERENCE_QUERY + "b";
+
+  private static final String ENV = System.getenv("T");
+  private static final String ENV_QUERY = "SELECT * FROM %s".formatted(ENV);
+  private static final String TEMPLATE = "SELECT * FROM %s";
+  private static String mutable = "T";
+  private static final String MUTABLE_QUERY = "SELECT * FROM %s".formatted(mutable);
+  private static final String METHOD_QUERY = "SELECT * FROM %s".formatted(System.getProperty("t"));
+  private static final String NO_INITIALIZER;
+  private final String instanceFinal = "t";
+  private static final String INSTANCE_FINAL_QUERY = "SELECT * FROM %s".formatted(new SQLInjectionDerivedConstants().instanceFinal);
+
+  static {
+    NO_INITIALIZER = System.getenv("T");
+  }
+
+  void formatted(Statement st) throws SQLException {
+    st.execute(FORMATTED_QUERY); // Compliant
+    st.execute(JOINED_QUERY); // Compliant
+    st.execute(TEXT_BLOCK_QUERY); // Compliant
+    st.execute(REPLACED_QUERY); // Compliant
+    st.execute(UPPER_QUERY); // Compliant
+    st.execute(CONCAT_QUERY); // Compliant
+    st.execute(LOCALE_QUERY); // Compliant
+    st.execute(PRIMITIVE_ARG_QUERY); // Compliant
+    st.execute("SELECT * FROM " + FORMATTED_QUERY); // Compliant
+    st.execute(SQLInjectionDerivedConstants.FORMATTED_QUERY); // Compliant
+  }
+
+  void cycle(Statement st) throws SQLException {
+    st.execute(SELF_REFERENCE_QUERY); // Noncompliant
+  }
+
+  void notConstant(Statement st, String table) throws SQLException {
+    st.execute(ENV_QUERY); // Noncompliant
+    st.execute(MUTABLE_QUERY); // Noncompliant
+    st.execute(METHOD_QUERY); // Noncompliant
+    st.execute("SELECT * FROM " + NO_INITIALIZER); // Noncompliant
+    st.execute(INSTANCE_FINAL_QUERY); // Noncompliant
+    st.execute(TEMPLATE.formatted(table)); // Noncompliant
+    st.execute("SELECT " + String.join(",", "a", table)); // Noncompliant
+    st.execute("SELECT " + String.join(",", "a", "b")); // Compliant
   }
 }
