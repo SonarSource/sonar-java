@@ -1387,3 +1387,177 @@ class SQLInjectionGeneratedPlaceholders {
     }
   }
 }
+
+class SQLInjectionStringBuilders {
+  private static final String TABLE = "db_user";
+  private StringBuilder fieldBuilder = new StringBuilder("SELECT * FROM ");
+
+  public void customerReproducer(String username, String password, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder();
+    sb.append("SELECT * FROM db_user WHERE username = '");
+    sb.append(username);
+    sb.append("' AND PASSWORD = '");
+    sb.append(password);
+    sb.append("'");
+    String sql = sb.toString();
+    statement.executeQuery(sql); // Noncompliant
+  }
+
+  void directToString(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    sb.append(name);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void stringBuffer(String name, Statement statement) throws SQLException {
+    StringBuffer sb = new StringBuffer("SELECT * FROM t WHERE name = ");
+    sb.append(name);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void chained(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    statement.execute(sb.append(name).toString()); // Noncompliant
+    statement.execute(new StringBuilder("SELECT * FROM t WHERE name = ").append(name).toString()); // Noncompliant
+    statement.execute(new StringBuilder(name).toString()); // Noncompliant
+  }
+
+  void chainedAppends(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder();
+    sb.append("SELECT * FROM t WHERE name = ").append(name).append(" LIMIT 1");
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void insert(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder(" FROM t");
+    sb.insert(0, name);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void concatenatedArgument(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    sb.append("'" + name + "'");
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void formattedArgument(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder();
+    sb.append(String.format("SELECT * FROM t WHERE name = '%s'", name));
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void inLoop(List<String> names, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name IN (");
+    for (String name : names) {
+      sb.append("'").append(name).append("',");
+    }
+    sb.append("'')");
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void constants(Statement statement, int limit, long offset, char separator) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM ");
+    sb.append(TABLE);
+    sb.append(" WHERE a").append(separator).append(" = 1 LIMIT ").append(limit).append(" OFFSET ").append(offset);
+    sb.append(true);
+    statement.execute(sb.toString()); // Compliant
+    statement.execute(new StringBuilder("SELECT 1").append(" FROM t").toString()); // Compliant
+  }
+
+  void classNames(Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT ");
+    sb.append(SQLInjectionStringBuilders.class.getSimpleName());
+    statement.execute(sb.toString()); // Compliant
+  }
+
+  void builderParameter(StringBuilder sb, String name, Statement statement) throws SQLException {
+    sb.append(name);
+    statement.execute(sb.toString()); // Compliant
+  }
+
+  void builderField(String name, Statement statement) throws SQLException {
+    fieldBuilder.append(name);
+    statement.execute(fieldBuilder.toString()); // Compliant
+  }
+
+  void builderFromHelper(String name, Statement statement) throws SQLException {
+    StringBuilder sb = helper();
+    sb.append(name);
+    statement.execute(sb.toString()); // Noncompliant
+    StringBuilder untouched = helper();
+    statement.execute(untouched.toString()); // Compliant
+  }
+
+  private StringBuilder helper() {
+    return new StringBuilder("SELECT * FROM t WHERE name = ");
+  }
+
+  void toStringBeforeAppend(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT 1");
+    String sql = sb.toString();
+    statement.execute(sql); // Noncompliant
+    sb.append(name);
+  }
+
+  void appendedBuilders(String name, Statement statement) throws SQLException {
+    StringBuilder where = new StringBuilder(" WHERE 1=1");
+    where.append(" AND a = ?");
+    StringBuilder sql = new StringBuilder("SELECT * FROM t");
+    sql.append(where);
+    statement.execute(sql.toString()); // Compliant
+
+    StringBuilder dynamicWhere = new StringBuilder(" WHERE name = ");
+    dynamicWhere.append(name);
+    StringBuilder dynamicSql = new StringBuilder("SELECT * FROM t");
+    dynamicSql.append(dynamicWhere);
+    statement.execute(dynamicSql.toString()); // Noncompliant
+
+    StringBuilder self = new StringBuilder("SELECT * FROM t");
+    self.append(self);
+    statement.execute(self.toString()); // Compliant
+  }
+
+  void chainedInitializer(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ").append(name);
+    statement.execute(sb.toString()); // Noncompliant
+    StringBuilder fixed = new StringBuilder("SELECT * FROM t").append(" WHERE 1 = 1");
+    statement.execute(fixed.toString()); // Compliant
+    StringBuilder chainedReassignment;
+    chainedReassignment = new StringBuilder("SELECT ").append(name);
+    statement.execute(chainedReassignment.toString()); // Noncompliant
+  }
+
+  void toStringArguments(String name, Statement statement) throws SQLException {
+    StringBuilder where = new StringBuilder(" WHERE 1=1");
+    if (where.length() > 0) {
+      where.insert(0, " ");
+    }
+    StringBuilder sql = new StringBuilder("SELECT * FROM t");
+    sql.append(where.toString());
+    statement.execute(sql.toString()); // Compliant
+    StringBuilder dynamicSql = new StringBuilder("SELECT * FROM t");
+    dynamicSql.append(new StringBuilder(" AND name = ").append(name).toString());
+    statement.execute(dynamicSql.toString()); // Noncompliant
+  }
+
+  void reassignedBuilder(String name, Statement statement) throws SQLException {
+    StringBuilder late;
+    late = new StringBuilder(name);
+    statement.execute(late.toString()); // Noncompliant
+
+    StringBuilder replaced = new StringBuilder("SELECT 1");
+    replaced = new StringBuilder("SELECT " + name);
+    statement.execute(replaced.toString()); // Noncompliant
+
+    StringBuilder fixedReplacement = new StringBuilder("SELECT 1");
+    fixedReplacement = new StringBuilder("SELECT 2");
+    statement.execute(fixedReplacement.toString()); // Compliant
+  }
+
+  void otherSinks(String name, Connection connection, EntityManager entityManager) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    sb.append(name);
+    connection.prepareStatement(sb.toString()); // Noncompliant
+    entityManager.createNativeQuery(sb.toString()); // Noncompliant
+  }
+}
