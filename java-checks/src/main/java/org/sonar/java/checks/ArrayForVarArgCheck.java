@@ -106,8 +106,13 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
 
   private static boolean isUnpackedCallAmbiguous(Symbol.MethodSymbol methodSymbol, Arguments args) {
     List<Type> unpackedTypes = unpackedArgumentTypes(args);
-    return candidateOverloads(methodSymbol)
-      .anyMatch(candidate -> isApplicableByVariableArity(candidate, unpackedTypes));
+    List<Symbol.MethodSymbol> applicable = Stream.concat(
+      Stream.of(methodSymbol),
+      candidateOverloads(methodSymbol).filter(candidate -> isApplicableByVariableArity(candidate, unpackedTypes))).toList();
+    long mostSpecificCount = applicable.stream()
+      .filter(method -> applicable.stream().allMatch(other -> other == method || isMoreSpecific(method, other, unpackedTypes.size())))
+      .count();
+    return applicable.size() > 1 && mostSpecificCount != 1;
   }
 
   private static Stream<Symbol.MethodSymbol> candidateOverloads(Symbol.MethodSymbol methodSymbol) {
@@ -120,7 +125,8 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
       .map(Symbol.MethodSymbol.class::cast)
       .filter(candidate -> candidate != methodSymbol
         && candidate.isVarArgsMethod()
-        && candidate.name().equals(methodSymbol.name()));
+        && candidate.name().equals(methodSymbol.name())
+        && !hasSameParameterTypes(candidate, methodSymbol));
   }
 
   private static Stream<Symbol.TypeSymbol> superClassChain(Symbol.TypeSymbol typeSymbol) {
@@ -139,23 +145,43 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
     return types;
   }
 
+  private static boolean hasSameParameterTypes(Symbol.MethodSymbol first, Symbol.MethodSymbol second) {
+    List<Type> firstTypes = first.parameterTypes();
+    List<Type> secondTypes = second.parameterTypes();
+    return firstTypes.size() == secondTypes.size()
+      && IntStream.range(0, firstTypes.size()).allMatch(i -> firstTypes.get(i).fullyQualifiedName().equals(secondTypes.get(i).fullyQualifiedName()));
+  }
+
   private static boolean isApplicableByVariableArity(Symbol.MethodSymbol candidate, List<Type> argumentTypes) {
-    List<Type> parameterTypes = candidate.parameterTypes();
-    int fixedParameters = parameterTypes.size() - 1;
-    if (argumentTypes.size() < fixedParameters) {
+    if (argumentTypes.size() < candidate.parameterTypes().size() - 1) {
       return false;
     }
-    Type varargElementType = ((Type.ArrayType) parameterTypes.get(fixedParameters)).elementType();
     return IntStream.range(0, argumentTypes.size())
-      .allMatch(i -> isLooselyConvertible(argumentTypes.get(i), i < fixedParameters ? parameterTypes.get(i) : varargElementType));
+      .allMatch(i -> isLooselyConvertible(argumentTypes.get(i), variableArityParameterType(candidate, i)));
+  }
+
+  private static boolean isMoreSpecific(Symbol.MethodSymbol method, Symbol.MethodSymbol other, int argumentCount) {
+    int comparedParameters = Math.max(argumentCount, Math.max(method.parameterTypes().size(), other.parameterTypes().size()));
+    return IntStream.range(0, comparedParameters)
+      .allMatch(i -> isSubtypeOrWidening(variableArityParameterType(method, i), variableArityParameterType(other, i)));
+  }
+
+  private static Type variableArityParameterType(Symbol.MethodSymbol method, int index) {
+    List<Type> parameterTypes = method.parameterTypes();
+    int lastIndex = parameterTypes.size() - 1;
+    return index < lastIndex ? parameterTypes.get(index) : ((Type.ArrayType) parameterTypes.get(lastIndex)).elementType();
+  }
+
+  private static boolean isSubtypeOrWidening(Type from, Type to) {
+    return from.isSubtypeOf(to) || isWideningPrimitive(from, to);
   }
 
   private static boolean isLooselyConvertible(Type from, Type to) {
-    if (from.isSubtypeOf(to)) {
+    if (isSubtypeOrWidening(from, to)) {
       return true;
     }
     if (from.isPrimitive()) {
-      return isWideningPrimitive(from, to) || from.primitiveWrapperType().isSubtypeOf(to);
+      return from.primitiveWrapperType().isSubtypeOf(to);
     }
     return from.isPrimitiveWrapper() && to.isPrimitive() && isWideningPrimitive(from.primitiveType(), to);
   }

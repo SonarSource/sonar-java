@@ -133,7 +133,7 @@ class AmbiguousInheritedVarargs {
 
     void test() {
       m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous with the inherited overload
-      p(new int[] {1, 2}); // Compliant, int widens to long
+      p(new int[] {1, 2}); // Noncompliant
       q(new int[] {1, 2}); // Compliant, int boxes to Integer
     }
   }
@@ -149,5 +149,24 @@ class AmbiguousInheritedVarargs {
   void test() {
     r(new String[] {"a", "b"}); // Noncompliant
     Unrelated.s(new int[] {1, 2}); // Noncompliant
+  }
+}
+
+class MostSpecificVarargs {
+  static class Parent {
+    void o(String... values) {}
+  }
+
+  static class Child extends Parent {
+    @Override
+    void o(String... values) {}
+  }
+
+  static void a(String... values) {}
+  static void a(Object... values) {}
+
+  void test() {
+    a(new String[] {"a", "b"}); // Noncompliant
+    new Child().o(new String[] {"a", "b"}); // Noncompliant
   }
 }
