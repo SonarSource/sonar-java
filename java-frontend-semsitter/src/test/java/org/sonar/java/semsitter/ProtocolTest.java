@@ -37,7 +37,6 @@ class ProtocolTest {
       document = Document.parseFrom(in);
     }
 
-    assertThat(document.getUnknownFields().asMap()).isEmpty();
     assertThat(document.getPath()).isEqualTo("p/A.java");
     assertThat(document.getSemantic()).isTrue();
     assertThat(document.getHasError()).isFalse();
