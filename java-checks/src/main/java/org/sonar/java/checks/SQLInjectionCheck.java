@@ -474,8 +474,9 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isReassigned(Symbol symbol) {
-    return symbol.usages().stream()
-      .anyMatch(usage -> usage.parent() instanceof AssignmentExpressionTree assignment && assignment.variable() == usage);
+    return symbol.usages().stream().anyMatch(usage ->
+      ExpressionUtils.skipParenthesesUpwards(usage.parent()) instanceof AssignmentExpressionTree assignment
+        && ExpressionUtils.skipParentheses(assignment.variable()) == usage);
   }
 
   private static boolean isFixedLiteralIterable(ExpressionTree iterable, Scope scope) {
@@ -509,7 +510,8 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean isOnlyIterated(Symbol field) {
     return field.usages().stream().allMatch(usage -> {
       Tree expression = usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage ? select : usage;
-      return expression.parent() instanceof ForEachStatement forEach && forEach.expression() == expression;
+      return ExpressionUtils.skipParenthesesUpwards(expression.parent()) instanceof ForEachStatement forEach
+        && ExpressionUtils.skipParentheses(forEach.expression()) == expression;
     });
   }
 
