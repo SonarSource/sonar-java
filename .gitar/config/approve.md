@@ -8,3 +8,13 @@ missing, unavailable, unrecognized, or stale for the current PR changes. A clean
 diff, or a PR label alone does not establish Low risk.
 
 Low risk does not bypass Gitar's blocking review findings or any other approval criteria.
+
+## Performance Validation (PVF) requirement
+
+If the PR adds or modifies any rule, frontend, engine, symbolic execution, or other code that can
+change reported issues, withhold approval unless a completed PVF run is present on the PR for the
+current changes.
+
+Verify completion from a PR comment posted by `hashicorp-vault-sonar-prod` reporting
+`Performance Validation complete` (with new/lost issue counts and dashboard link). Withhold
+approval if the PVF comment is missing, still in progress, or predates the latest code changes.
