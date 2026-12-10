@@ -266,6 +266,7 @@ final class JSema implements Sema {
       typeInfos.put(entry.getKey(), info);
       lookup().invalidate(entry.getKey());
       libraryMembers().registerProjectMembers(info);
+      libraryMembers().markDeprecatedMembers(entry.getKey(), info);
       JTypeSymbol symbol = typesByName.get(entry.getKey());
       if (symbol == null) {
         symbol = new JTypeSymbol(this, entry.getKey(), simpleName(entry.getKey()), false);

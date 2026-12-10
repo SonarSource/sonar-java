@@ -90,6 +90,11 @@ final class MemberLookup {
       created.type(type.type());
     }
     created.addModifiers(List.of("public", "static", "final"));
+    if (sema.annotationFacts().declaredAnnotations(id).stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
+      created.deprecated(true);
+    } else {
+      sema.libraryMembers().applyDeprecation(created, sema.sourceName(ownerName), constName);
+    }
     sema.symbols.put(id, created);
     return created;
   }
