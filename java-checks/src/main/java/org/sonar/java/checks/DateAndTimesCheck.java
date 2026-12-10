@@ -16,40 +16,52 @@
  */
 package org.sonar.java.checks;
 
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
-import org.sonar.java.checks.helpers.ExpressionsHelper;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.JavaVersionAwareVisitor;
-import org.sonar.plugins.java.api.semantic.MethodMatchers;
 import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.semantic.Symbol.MethodSymbol;
+import org.sonar.plugins.java.api.semantic.Symbol.TypeSymbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.Arguments;
+import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
+import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
-import org.sonar.plugins.java.api.tree.ImportTree;
+import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
+import org.sonar.plugins.java.api.tree.ListTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
-import org.sonar.plugins.java.api.tree.MethodReferenceTree;
+import org.sonar.plugins.java.api.tree.MethodTree;
+import org.sonar.plugins.java.api.tree.NewArrayTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.ParenthesizedTree;
+import org.sonar.plugins.java.api.tree.ReturnStatementTree;
+import org.sonar.plugins.java.api.tree.SwitchExpressionTree;
 import org.sonar.plugins.java.api.tree.Tree;
+import org.sonar.plugins.java.api.tree.TypeCastTree;
+import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
+import org.sonar.plugins.java.api.tree.YieldStatementTree;
 
 @Rule(key = "S2143")
 public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements JavaVersionAwareVisitor {
 
   private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
+  private static final Set<String> LEGACY_TYPES = Set.of("java.util.Date", "java.util.Calendar", "java.util.GregorianCalendar", "java.sql.Date", "java.sql.Time");
 
   @Override
   public boolean isCompatibleWithJavaVersion(JavaVersion version) {
@@ -63,242 +75,264 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
   @Override
   public void visitNode(Tree tree) {
-    LegacyUseVisitor visitor = new LegacyUseVisitor();
-    tree.accept(visitor);
-    visitor.issueLocations().forEach(location -> reportIssue(location, MESSAGE));
+    tree.accept(new LegacyUseVisitor(location -> reportIssue(location, MESSAGE)));
+  }
+
+  private static boolean isLegacyType(Type type) {
+    return LEGACY_TYPES.stream().anyMatch(type::is);
+  }
+
+  private static boolean containsLegacyType(Type type) {
+    return containsLegacyType(type, new HashSet<>());
+  }
+
+  private static boolean containsLegacyType(Type type, Set<Type> visited) {
+    if (type.isUnknown()) {
+      return false;
+    }
+    if (type.isArray()) {
+      return containsLegacyType(((Type.ArrayType) type).elementType(), visited);
+    }
+    if (isLegacyType(type)) {
+      return true;
+    }
+    List<Type> arguments = type.typeArguments();
+    List<Type> bounds = type.bounds();
+    return !(arguments.isEmpty() && bounds.isEmpty()) && visited.add(type)
+      && Stream.concat(arguments.stream(), bounds.stream()).anyMatch(nested -> containsLegacyType(nested, visited));
+  }
+
+  private static boolean isExternalType(@Nullable TypeSymbol owner, Type declaringType) {
+    return owner != null && !owner.isUnknown() && !declaringType.isUnknown()
+      && !owner.type().erasure().equals(declaringType)
+      && !isLegacyType(owner.type().erasure()) && !isLegacyType(owner.outermostClass().type());
+  }
+
+  private static Collection<Symbol> declaredMembers(Symbol member) {
+    TypeSymbol owner = member.enclosingClass();
+    return owner == null ? Set.of() : owner.type().erasure().symbol().lookupSymbols(member.name());
+  }
+
+  @Nullable
+  private static MethodSymbol declaredMethod(MethodSymbol method) {
+    return declaredMembers(method).stream()
+      .filter(MethodSymbol.class::isInstance)
+      .map(MethodSymbol.class::cast)
+      .filter(candidate -> candidate.signature().equals(method.signature()))
+      .findFirst().orElse(null);
+  }
+
+  private static boolean requiresLegacyType(MethodSymbol method, Arguments arguments, ExpressionTree argument) {
+    if (method.isUnknown()) {
+      return false;
+    }
+    List<Type> parameters = method.parameterTypes();
+    int last = parameters.size() - 1;
+    int index = arguments.indexOf(argument);
+    boolean varargs = method.isVarArgsMethod();
+    if (last < 0 || index < 0 || (varargs ? arguments.size() < last : arguments.size() != parameters.size())) {
+      return false;
+    }
+    MethodSymbol declared = declaredMethod(method);
+    if (declared == null) {
+      return false;
+    }
+    int parameterIndex = Math.min(index, last);
+    Type formal = declared.parameterTypes().get(parameterIndex);
+    Type actual = parameters.get(parameterIndex);
+    Type value = argument.symbolType();
+    if (varargs && index >= last && actual.isArray() && !value.isSubtypeOf(actual)) {
+      return formal.isArray() && containsLegacyType(((Type.ArrayType) formal).elementType())
+        && value.isSubtypeOf(((Type.ArrayType) actual).elementType());
+    }
+    return containsLegacyType(formal) && value.isSubtypeOf(actual);
+  }
+
+  private static ExpressionTree enclosingParentheses(ExpressionTree expression) {
+    while (expression.parent() instanceof ParenthesizedTree parent) {
+      expression = parent;
+    }
+    return expression;
+  }
+
+  private static ExpressionTree reference(IdentifierTree usage) {
+    if (usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage) {
+      return enclosingParentheses(select);
+    }
+    return enclosingParentheses(usage);
+  }
+
+  private static boolean isPassedToExternalApi(ExpressionTree reference, Type declaringType) {
+    if (reference.parent() instanceof Arguments args && args.parent() instanceof MethodInvocationTree call) {
+      MethodSymbol method = call.methodSymbol();
+      return isExternalType(method.enclosingClass(), declaringType) && requiresLegacyType(method, args, reference);
+    }
+    return false;
+  }
+
+  @Nullable
+  private static ExpressionTree assignedValue(Tree reference) {
+    if (reference.parent() instanceof AssignmentExpressionTree assignment && assignment.is(Tree.Kind.ASSIGNMENT) && assignment.variable() == reference) {
+      return assignment.expression();
+    }
+    return null;
+  }
+
+  private static Symbol referencedSymbol(ExpressionTree expression) {
+    if (expression instanceof IdentifierTree identifier) {
+      return identifier.symbol();
+    }
+    if (expression instanceof MemberSelectExpressionTree select) {
+      return select.identifier().symbol();
+    }
+    return Symbol.UNKNOWN_SYMBOL;
+  }
+
+  private static boolean isFromExternalApi(ExpressionTree value, Type declaringType, Type variableType) {
+    ExpressionTree expression = ExpressionUtils.skipParentheses(value);
+    if (!expression.symbolType().isSubtypeOf(variableType)) {
+      return false;
+    }
+    if (expression instanceof MethodInvocationTree call) {
+      MethodSymbol method = call.methodSymbol();
+      if (method.isUnknown() || !isExternalType(method.enclosingClass(), declaringType)) {
+        return false;
+      }
+      MethodSymbol declared = declaredMethod(method);
+      return declared != null && containsLegacyType(declared.returnType().type());
+    }
+    Symbol field = referencedSymbol(expression);
+    return field.isVariableSymbol() && !field.isUnknown() && field.owner() instanceof TypeSymbol owner
+      && isExternalType(owner, declaringType)
+      && declaredMembers(field).stream().anyMatch(member -> member.isVariableSymbol() && containsLegacyType(member.type()));
+  }
+
+  private static boolean isObtainedFromExternalApi(VariableTree variable, List<ExpressionTree> references, Type declaringType) {
+    if (variable.symbol().isParameter()) {
+      return false;
+    }
+    List<ExpressionTree> values = Stream.concat(Stream.ofNullable(variable.initializer()), references.stream().map(DateAndTimesCheck::assignedValue))
+      .filter(Objects::nonNull)
+      .filter(value -> !ExpressionUtils.isNullLiteral(value))
+      .toList();
+    return !values.isEmpty() && values.stream().allMatch(value -> isFromExternalApi(value, declaringType, variable.symbol().type()));
+  }
+
+  private static boolean isLegacyValue(ExpressionTree expression) {
+    return switch (expression.kind()) {
+      case IDENTIFIER, MEMBER_SELECT -> referencedSymbol(expression).isVariableSymbol() && containsLegacyType(expression.symbolType());
+      case NEW_CLASS, NEW_ARRAY, METHOD_INVOCATION, ARRAY_ACCESS_EXPRESSION, TYPE_CAST -> containsLegacyType(expression.symbolType());
+      default -> false;
+    };
+  }
+
+  private static boolean expectsNonLegacyType(Type type) {
+    return !type.isUnknown() && !type.isVoid() && !containsLegacyType(type);
+  }
+
+  private static boolean isArgumentInComputation(ExpressionTree value, Arguments arguments) {
+    if (arguments.parent() instanceof MethodInvocationTree call) {
+      MethodSymbol method = call.methodSymbol();
+      return !method.isUnknown() && !call.symbolType().isUnknown() && !call.symbolType().isVoid()
+        && !requiresLegacyType(method, arguments, value);
+    }
+    if (arguments.parent() instanceof NewClassTree creation) {
+      MethodSymbol constructor = creation.methodSymbol();
+      return !constructor.isUnknown() && !requiresLegacyType(constructor, arguments, value);
+    }
+    return false;
+  }
+
+  private static Type returnType(@Nullable Tree function) {
+    if (function instanceof LambdaExpressionTree lambda) {
+      return lambda.symbol().returnType().type();
+    }
+    if (function instanceof MethodTree method && method.returnType() != null) {
+      return method.returnType().symbolType();
+    }
+    return Type.UNKNOWN;
+  }
+
+  private static ExpressionTree enclosingValue(ExpressionTree expression) {
+    ExpressionTree value = enclosingParentheses(expression);
+    while (true) {
+      if (value.parent() instanceof ConditionalExpressionTree conditional && conditional.condition() != value) {
+        value = enclosingParentheses(conditional);
+      } else if (value.parent() instanceof YieldStatementTree yield
+        && ExpressionUtils.getParentOfType(yield, Tree.Kind.SWITCH_EXPRESSION) instanceof SwitchExpressionTree switchExpression) {
+        value = enclosingParentheses(switchExpression);
+      } else {
+        return value;
+      }
+    }
+  }
+
+  private static boolean hasReportableUse(ExpressionTree expression) {
+    ExpressionTree value = enclosingValue(expression);
+    return switch (value.parent()) {
+      case VariableTree variable -> variable.initializer() == value && expectsNonLegacyType(variable.symbol().type());
+      case AssignmentExpressionTree assignment -> assignment.expression() == value && expectsNonLegacyType(assignment.variable().symbolType());
+      case ReturnStatementTree returned -> expectsNonLegacyType(returnType(ExpressionUtils.getParentOfType(returned, Tree.Kind.METHOD, Tree.Kind.LAMBDA_EXPRESSION)));
+      case LambdaExpressionTree lambda -> lambda.body() == value && expectsNonLegacyType(returnType(lambda));
+      case Arguments arguments -> isArgumentInComputation(value, arguments);
+      case ListTree<?> list when list.parent() instanceof NewArrayTree array && array.initializers() == list ->
+        array.symbolType().isArray() && expectsNonLegacyType(((Type.ArrayType) array.symbolType()).elementType());
+      case MemberSelectExpressionTree select -> select.expression() == value && !select.identifier().symbol().isStatic() && isLegacyType(expression.symbolType().erasure());
+      case TypeCastTree cast -> cast.expression() == value && expectsNonLegacyType(cast.symbolType());
+      case BinaryExpressionTree ignored -> true;
+      case ExpressionTree parent -> parent.is(Tree.Kind.INSTANCE_OF, Tree.Kind.PATTERN_INSTANCE_OF);
+      case null, default -> false;
+    };
   }
 
   private static final class LegacyUseVisitor extends BaseTreeVisitor {
 
-    private static final String SQL_TIME = "java.sql.Time";
-    private static final String SQL_DATE = "java.sql.Date";
-    private static final String UTIL_DATE = "java.util.Date";
-    private static final String CALENDAR = "java.util.Calendar";
-    private static final String GREGORIAN_CALENDAR = "java.util.GregorianCalendar";
+    private final Consumer<Tree> report;
+    private int expressionIssues;
 
-    private static final Set<String> LEGACY_TYPES = Set.of(SQL_TIME, SQL_DATE, UTIL_DATE, CALENDAR, GREGORIAN_CALENDAR);
-
-    private static final MethodMatchers DATE_CONSTRUCTOR = MethodMatchers.create()
-      .ofTypes(SQL_TIME, SQL_DATE, UTIL_DATE)
-      .constructor()
-      .withAnyParameters()
-      .build();
-
-    private static final MethodMatchers CALENDAR_GET_INSTANCE = MethodMatchers.create()
-      .ofSubTypes(CALENDAR)
-      .names("getInstance")
-      .withAnyParameters()
-      .build();
-
-    private static final MethodMatchers JAVA_TIME_CONVERSIONS = MethodMatchers.or(
-      conversionMethod(SQL_TIME, "valueOf", "java.time.LocalTime"),
-      conversionMethod(SQL_DATE, "valueOf", "java.time.LocalDate"),
-      conversionMethod(UTIL_DATE, "from", "java.time.Instant"),
-      conversionMethod(GREGORIAN_CALENDAR, "from", "java.time.ZonedDateTime"));
-
-    private final Map<Tree, String> legacyImports = new LinkedHashMap<>();
-    private final Set<String> conversionImports = new HashSet<>();
-    private final Set<Tree> legacyCreations = new LinkedHashSet<>();
-    private final Set<Tree> otherLegacyUses = new LinkedHashSet<>();
-
-    private static MethodMatchers conversionMethod(String owner, String method, String parameter) {
-      return MethodMatchers.create().ofTypes(owner).names(method).addParametersMatcher(parameter).build();
-    }
-
-    private static boolean isLegacyType(Type type) {
-      return LEGACY_TYPES.stream().anyMatch(type::is);
-    }
-
-    private static boolean containsLegacyType(Type type) {
-      return containsLegacyType(type, new HashSet<>());
-    }
-
-    private static boolean containsLegacyType(Type type, Set<Type> visited) {
-      if (type.isUnknown()) {
-        return false;
-      }
-      if (type.isArray()) {
-        return containsLegacyType(((Type.ArrayType) type).elementType(), visited);
-      }
-      if (isLegacyType(type)) {
-        return true;
-      }
-      List<Type> arguments = type.typeArguments();
-      List<Type> bounds = type.bounds();
-      if ((arguments.isEmpty() && bounds.isEmpty()) || !visited.add(type)) {
-        return false;
-      }
-      return arguments.stream().anyMatch(argument -> containsLegacyType(argument, visited))
-        || bounds.stream().anyMatch(bound -> containsLegacyType(bound, visited));
-    }
-
-    private static boolean isLegacyArgument(MethodInvocationTree conversion) {
-      ExpressionTree argument = conversion;
-      while (argument.parent() instanceof ParenthesizedTree parentheses) {
-        argument = parentheses;
-      }
-      if (!(argument.parent() instanceof Arguments arguments)) {
-        return false;
-      }
-      Symbol.MethodSymbol target;
-      if (arguments.parent() instanceof MethodInvocationTree method) {
-        target = method.methodSymbol();
-      } else if (arguments.parent() instanceof NewClassTree constructor) {
-        target = constructor.methodSymbol();
-      } else {
-        return false;
-      }
-      if (target.isUnknown()) {
-        return false;
-      }
-      return acceptsLegacyType(target, arguments.indexOf(argument), conversion.symbolType());
-    }
-
-    private static boolean acceptsLegacyType(Symbol.MethodSymbol target, int index, Type convertedType) {
-      List<Symbol> parameters = target.declarationParameters();
-      int lastParameter = parameters.size() - 1;
-      int parameterIndex = Math.min(index, lastParameter);
-      Symbol.MethodSymbol declaration = (Symbol.MethodSymbol) parameters.get(parameterIndex).owner();
-      Type parameterType = declaration.parameterTypes().get(parameterIndex);
-      if (index >= lastParameter && target.isVarArgsMethod()) {
-        parameterType = ((Type.ArrayType) parameterType).elementType();
-      }
-      Type requiredType = parameterType.erasure();
-      return isLegacyType(requiredType) && convertedType.isSubtypeOf(requiredType);
-    }
-
-    private static boolean isLegacyIdentifier(IdentifierTree tree) {
-      Symbol symbol = tree.symbol();
-      Symbol owner = symbol.owner();
-      return containsLegacyType(symbol.type()) || (symbol.isStatic() && owner != null && isLegacyType(owner.type()));
-    }
-
-    private static boolean isExplicitVariableName(IdentifierTree tree) {
-      return tree.parent() instanceof VariableTree variable && variable.simpleName() == tree
-        && !variable.type().is(Tree.Kind.VAR_TYPE, Tree.Kind.INFERED_TYPE);
-    }
-
-    private Stream<Tree> issueLocations() {
-      if (!legacyImports.isEmpty() && !otherLegacyUses.isEmpty()) {
-        return Stream.concat(legacyCreations.stream(), otherLegacyUses.stream());
-      }
-      if (!legacyCreations.isEmpty()) {
-        return legacyCreations.stream();
-      }
-      return legacyImports.entrySet().stream()
-        .filter(entry -> !conversionImports.contains(entry.getValue()))
-        .map(Map.Entry::getKey);
+    private LegacyUseVisitor(Consumer<Tree> report) {
+      this.report = report;
     }
 
     @Override
-    public void visitImport(ImportTree tree) {
-      String name = ExpressionsHelper.concatenate((ExpressionTree) tree.qualifiedIdentifier());
-      int separator = name.lastIndexOf('.');
-      String importedType = tree.isStatic() && separator >= 0 ? name.substring(0, separator) : name;
-      if (LEGACY_TYPES.stream().anyMatch(known -> importedType.equals(known) || importedType.startsWith(known + "."))) {
-        legacyImports.put(tree.qualifiedIdentifier(), name);
+    public void visitMethod(MethodTree method) {
+      TypeTree returnType = method.returnType();
+      if (returnType != null && containsLegacyType(returnType.symbolType())) {
+        report.accept(returnType);
       }
+      super.visitMethod(method);
     }
 
     @Override
-    public void visitIdentifier(IdentifierTree tree) {
-      if (isLegacyIdentifier(tree) && !isExplicitVariableName(tree)) {
-        otherLegacyUses.add(tree);
-      }
-    }
-
-    @Override
-    public void visitNewClass(NewClassTree tree) {
-      if (!DATE_CONSTRUCTOR.matches(tree)) {
-        super.visitNewClass(tree);
-        return;
-      }
-      legacyCreations.add(tree.identifier());
-      scan(tree.enclosingExpression());
-      scan(tree.typeArguments());
-      scan(tree.arguments());
-      scan(tree.classBody());
-    }
-
-    @Override
-    public void visitMethodInvocation(MethodInvocationTree tree) {
-      if (JAVA_TIME_CONVERSIONS.matches(tree) && isLegacyArgument(tree) && recordConversionImport(tree)) {
-        scan(tree.typeArguments());
-        scan(tree.arguments());
-        return;
-      }
-      IdentifierTree name = ExpressionUtils.methodName(tree);
-      boolean createsLegacyValue = CALENDAR_GET_INSTANCE.matches(tree);
-      if (createsLegacyValue) {
-        legacyCreations.add(name);
-      } else if (containsLegacyType(tree.symbolType()) || isLegacyIdentifier(name)) {
-        otherLegacyUses.add(name);
-      } else {
-        super.visitMethodInvocation(tree);
-        return;
-      }
-      if (tree.methodSelect() instanceof MemberSelectExpressionTree select) {
-        scan(select.annotations());
-        scanNonTypeQualifier(select.expression());
-      }
-      scan(tree.typeArguments());
-      scan(tree.arguments());
-    }
-
-    @Override
-    public void visitMemberSelectExpression(MemberSelectExpressionTree tree) {
-      if (isLegacyIdentifier(tree.identifier())) {
-        scan(tree.annotations());
-        scanNonTypeQualifier(tree.expression());
-        otherLegacyUses.add(tree.identifier());
-      } else {
-        super.visitMemberSelectExpression(tree);
-      }
-    }
-
-    @Override
-    public void visitMethodReference(MethodReferenceTree tree) {
-      if (isLegacyIdentifier(tree.method())) {
-        scanNonTypeQualifier(tree.expression());
-        scan(tree.typeArguments());
-        otherLegacyUses.add(tree.method());
-      } else {
-        super.visitMethodReference(tree);
-      }
-    }
-
-    private void scanNonTypeQualifier(Tree qualifier) {
-      IdentifierTree name = typeName(qualifier);
-      if (name == null || !name.symbol().isTypeSymbol()) {
-        scan(qualifier);
-      }
-    }
-
-    private boolean recordConversionImport(MethodInvocationTree tree) {
-      Symbol.MethodSymbol method = tree.methodSymbol();
-      String owner = method.owner().type().fullyQualifiedName();
-      if (tree.methodSelect() instanceof MemberSelectExpressionTree select) {
-        ExpressionTree qualifier = select.expression();
-        IdentifierTree typeName = typeName(qualifier);
-        if (typeName == null || !typeName.symbol().isTypeSymbol() || !typeName.symbol().type().is(owner)) {
-          return false;
+    public void visitVariable(VariableTree variable) {
+      Symbol symbol = variable.symbol();
+      if (containsLegacyType(symbol.type())) {
+        TypeSymbol owner = symbol.enclosingClass();
+        Type declaringType = owner == null ? Type.UNKNOWN : owner.type().erasure();
+        List<ExpressionTree> references = symbol.usages().stream().map(DateAndTimesCheck::reference).toList();
+        if (references.stream().noneMatch(usage -> isPassedToExternalApi(usage, declaringType))
+          && !isObtainedFromExternalApi(variable, references, declaringType)) {
+          report.accept(variable.simpleName());
         }
-        if (qualifier instanceof IdentifierTree) {
-          conversionImports.add(owner);
-        }
-      } else {
-        conversionImports.add(owner + "." + method.name());
-        conversionImports.add(owner + ".*");
       }
-      return true;
+      super.visitVariable(variable);
     }
 
-    @Nullable
-    private static IdentifierTree typeName(Tree tree) {
-      if (tree instanceof MemberSelectExpressionTree select) {
-        return select.identifier();
+    @Override
+    protected void scan(@Nullable Tree tree) {
+      if (tree instanceof ListTree<?> list) {
+        list.forEach(this::scan);
+        return;
       }
-      return tree instanceof IdentifierTree identifier ? identifier : null;
+      int issuesBefore = expressionIssues;
+      super.scan(tree);
+      if (tree instanceof ClassTree || tree instanceof LambdaExpressionTree) {
+        expressionIssues = issuesBefore;
+      } else if (tree instanceof ExpressionTree expression && issuesBefore == expressionIssues
+        && isLegacyValue(expression) && hasReportableUse(expression)) {
+        report.accept(expression);
+        expressionIssues++;
+      }
     }
   }
 }

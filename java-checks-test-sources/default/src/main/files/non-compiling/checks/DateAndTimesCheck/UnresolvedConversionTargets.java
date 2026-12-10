@@ -6,12 +6,18 @@ import java.util.GregorianCalendar;
 
 class UnresolvedConversionTargets {
   void missingApi(UnavailableScheduler scheduler, Instant time) {
-    scheduler.startAt(Date.from(time)); // Noncompliant {{Use the "java.time" API for date and time.}}
-    //                     ^^^^
+    Date start = Date.from(time); // Noncompliant {{Use the "java.time" API for date and time.}}
+//       ^^^^^
+    scheduler.startAt(start);
+    Date fromUnresolvedMethod = scheduler.read(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//       ^^^^^^^^^^^^^^^^^^^^
+    Date fromUnresolvedField = scheduler.date; // Noncompliant {{Use the "java.time" API for date and time.}}
+//       ^^^^^^^^^^^^^^^^^^^
   }
 
   void wrongArity(DateFormat formatter, ZonedDateTime time) {
-    formatter.setCalendar(GregorianCalendar.from(time), null); // Noncompliant {{Use the "java.time" API for date and time.}}
-    //                                      ^^^^
+    GregorianCalendar calendar = GregorianCalendar.from(time); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                    ^^^^^^^^
+    formatter.setCalendar(calendar, null);
   }
 }

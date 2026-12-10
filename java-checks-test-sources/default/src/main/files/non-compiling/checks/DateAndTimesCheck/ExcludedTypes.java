@@ -1,4 +1,5 @@
 import java.sql.Timestamp;
+import java.time.Instant;
 import org.joda.time.LocalDate;
 
 class ExcludedTypes {
@@ -6,5 +7,13 @@ class ExcludedTypes {
 
   void initTimestamp() {
     Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+  }
+
+  Timestamp timestamp() {
+    return new Timestamp(System.currentTimeMillis());
+  }
+
+  Instant instant() {
+    return Instant.now();
   }
 }

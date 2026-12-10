@@ -17,12 +17,16 @@ import static java.util.Date.*;
 
 class LegacyApiConversions {
   void schedule(Timer timer, TimerTask task, Instant fireAt) {
-    timer.schedule(task, ((Date.from(fireAt))));
+    Date date = Date.from(fireAt);
+    timer.schedule(task, ((date)));
     timer.schedule(task, java.util.Date.from(fireAt));
   }
 
-  Object model(Instant initial) {
-    return new SpinnerDateModel(from(initial), null, null, 5);
+  Date model(Instant initial) { // Noncompliant {{Use the "java.time" API for date and time.}}
+//^^^^
+    SpinnerDateModel model = new SpinnerDateModel(from(initial), null, null, 5);
+    Date date = model.getDate();
+    return date;
   }
 
   void calendar(DatatypeFactory factory, DateFormat formatter, ZonedDateTime time) {

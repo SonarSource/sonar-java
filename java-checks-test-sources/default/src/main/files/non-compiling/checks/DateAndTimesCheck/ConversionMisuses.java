@@ -1,54 +1,106 @@
 import java.time.Instant;
-import java.time.ZonedDateTime;
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
-import java.util.function.Function;
-import javax.swing.SpinnerDateModel;
+import java.util.function.Supplier;
 
-@Label(
-  Date.from(Instant.EPOCH)) // Noncompliant {{Use the "java.time" API for date and time.}}
-  //   ^^^^
 class ConversionMisuses {
-  void storedConversion(Instant instant) {
-    Object date = Date.from(instant); // Noncompliant {{Use the "java.time" API for date and time.}}
-    //                 ^^^^
+  Object field = new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//               ^^^^^^^^^^
+
+  void storedConversion(boolean flag) {
+    Object date = Date.from(Instant.EPOCH); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                ^^^^^^^^^^^^^^^^^^^^^^^^
+    date = (new Date()); // Noncompliant {{Use the "java.time" API for date and time.}}
+//          ^^^^^^^^^^
+    date = flag ? new Date() : "none"; // Noncompliant {{Use the "java.time" API for date and time.}}
+//                ^^^^^^^^^^
+    Date typed = flag ? new Date() : null; // Noncompliant {{Use the "java.time" API for date and time.}}
+//       ^^^^^
   }
 
   Object returnedConversion(Instant instant) {
     return Date.from(instant); // Noncompliant {{Use the "java.time" API for date and time.}}
-    //          ^^^^
+//         ^^^^^^^^^^^^^^^^^^
   }
 
-  Function<Instant, Object> conversionReference() {
-    return Date::from; // Noncompliant {{Use the "java.time" API for date and time.}}
-    //           ^^^^
+  Date expectedReturn(Instant instant) { // Noncompliant {{Use the "java.time" API for date and time.}}
+//^^^^
+    return Date.from(instant);
   }
 
-  void inferredParameter(Instant instant) {
-    Collections.singleton( // Noncompliant {{Use the "java.time" API for date and time.}}
-    //          ^^^^^^^^^
-      Date.from(instant)); // Noncompliant {{Use the "java.time" API for date and time.}}
-      //   ^^^^
+  Object switchReturn(boolean flag) {
+    return switch (flag ? 1 : 0) {
+      case 1 -> new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//              ^^^^^^^^^^
+      default -> {
+        yield new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//            ^^^^^^^^^^
+      }
+    };
   }
 
-  void objectParameter(Map<String, Object> properties, ZonedDateTime time) {
-    properties.put("lastModified", GregorianCalendar.from(time)); // Noncompliant {{Use the "java.time" API for date and time.}}
-    //                                               ^^^^
+  Object[] arrayInitializer() {
+    return new Object[] { new Date() }; // Noncompliant {{Use the "java.time" API for date and time.}}
+//                        ^^^^^^^^^^
   }
 
-  void expressionQualifiedConversion(Timer timer, TimerTask task, Instant time, SpinnerDateModel model) {
-    timer.schedule(task, Date.from(time));
-    timer.schedule(task, model.getDate() // Noncompliant {{Use the "java.time" API for date and time.}}
-    //                         ^^^^^^^
-      .from(time)); // Noncompliant {{Use the "java.time" API for date and time.}}
-    // ^^^^
+  Object returnedVariable(Date date) { // Noncompliant {{Use the "java.time" API for date and time.}}
+//                             ^^^^
+    return date; // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^
   }
-}
 
-@interface Label {
-  String value();
+  Supplier<Object> expressionLambda() {
+    return () -> new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//               ^^^^^^^^^^
+  }
+
+  Supplier<Object> blockLambda() {
+    return () -> {
+      return new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//           ^^^^^^^^^^
+    };
+  }
+
+  Supplier<Date> expectedLambdaReturn() { // Noncompliant {{Use the "java.time" API for date and time.}}
+//^^^^^^^^^^^^^^
+    return () -> new Date();
+  }
+
+  Runnable voidLambda() {
+    return () -> new Date();
+  }
+
+  Object nestedUses(Instant instant, Timer timer, TimerTask task) {
+    Instant modern = new Date(0).toInstant(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                   ^^^^^^^^^^^
+    long millis = Calendar.getInstance().getTime().getTime(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                ^^^^^^^^^^^^^^^^^^^^^^
+    Object dates = Collections.singleton(Date.from(instant)); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                                       ^^^^^^^^^^^^^^^^^^
+    boolean equal = Objects.equals(new Date(), modern); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                                 ^^^^^^^^^^
+    timer.schedule(task, Date.from(instant));
+    timer.schedule(task, new GregorianCalendar().getTime()); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                       ^^^^^^^^^^^^^^^^^^^^^^^
+    return modern;
+  }
+
+  int readFromApi(javax.swing.SpinnerDateModel model) {
+    Object raw = model.getDate(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//               ^^^^^^^^^^^^^^^
+    return model.getDate().getDay(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^^^^^^^^^^^^
+  }
+
+  void widerMethodParameter(Map<String, Object> values, Instant instant) {
+    values.put("lastModified", Date.from(instant)); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                             ^^^^^^^^^^^^^^^^^^
+  }
 }
