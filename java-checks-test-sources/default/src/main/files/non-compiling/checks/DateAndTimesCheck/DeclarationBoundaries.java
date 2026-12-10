@@ -116,6 +116,29 @@ class DeclarationBoundaries implements DateMatrixApi {
     return new Date[0][0];
   }
 
+  void localAlias(DateBoundaryApi api) {
+    Date fromApi = api.date;
+    Date localAlias = fromApi; // Noncompliant {{Use the "java.time" API for date and time.}}
+//       ^^^^^^^^^^
+  }
+
+  String format() {
+    return String.format("%s", new Date()); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                             ^^^^^^^^^^
+  }
+
+  void cloneArray(Date[] dates) { // Noncompliant {{Use the "java.time" API for date and time.}}
+//                       ^^^^^
+    Date[] copy = dates.clone(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^
+  }
+
+  <T extends Date & AutoCloseable> void resource(T value) throws Exception { // Noncompliant {{Use the "java.time" API for date and time.}}
+//                                                 ^^^^^
+    try (value) {
+    }
+  }
+
   void acceptHere(Date value) { // Noncompliant {{Use the "java.time" API for date and time.}}
 //                     ^^^^^
   }
@@ -151,6 +174,7 @@ abstract class DateBoundaryApi {
 
 abstract class DateGenericApi<T> {
   T date;
+  abstract T date();
 
   abstract T read();
   abstract List<Date> dates(); // Noncompliant {{Use the "java.time" API for date and time.}}

@@ -103,4 +103,35 @@ class ConversionMisuses {
     values.put("lastModified", Date.from(instant)); // Noncompliant {{Use the "java.time" API for date and time.}}
 //                             ^^^^^^^^^^^^^^^^^^
   }
+
+  Object castToObject() {
+    return (Object) new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                  ^^^^^^^^^^
+  }
+
+  Object castToLegacyType() {
+    return (Date) new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^^^^^^^^^^^^^^
+  }
+
+  boolean typeTest() {
+    return new Date() instanceof java.io.Serializable; // Noncompliant {{Use the "java.time" API for date and time.}}
+//         ^^^^^^^^^^
+  }
+
+  boolean comparison(Instant time) {
+    return (Date.from(time)) != null; // Noncompliant {{Use the "java.time" API for date and time.}}
+//          ^^^^^^^^^^^^^^^
+  }
+
+  void switchStatement(int choice) {
+    switch (choice) {
+      case 1 -> new Date();
+      default -> {}
+    }
+  }
+
+  void staticMemberThroughInstance() {
+    int january = Calendar.getInstance().JANUARY;
+  }
 }

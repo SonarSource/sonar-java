@@ -22,4 +22,44 @@ class UnresolvedConversionTargets {
     formatter.setCalendar(calendar, null); // Noncompliant {{Use the "java.time" API for date and time.}}
 //  ^^^^^^^^^
   }
+
+  void unresolvedCalls() {
+    missing(new Date());
+    new Unavailable(new Date());
+    WithUnavailableReturn.convert(new Date());
+  }
+
+  void invalidAssignment() {
+    Date date = new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//       ^^^^
+    date += "";
+  }
+
+  void invalidCondition() {
+    Object value = new Date() ? "then" : "else";
+  }
+}
+
+class WithUnavailableReturn {
+  static Unavailable convert(Object date) {
+    return null;
+  }
+}
+
+class IncompleteReturn {
+  {
+    return new Date();
+  }
+}
+
+@When(DateConstants.DATE)
+class AnnotationExample {}
+
+@interface When {
+  String value();
+}
+
+class DateConstants {
+  static final Date DATE = new Date(); // Noncompliant {{Use the "java.time" API for date and time.}}
+//                  ^^^^
 }

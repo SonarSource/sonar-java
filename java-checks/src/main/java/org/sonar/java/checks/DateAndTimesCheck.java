@@ -21,12 +21,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.model.ExpressionUtils;
-import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
+import org.sonar.plugins.java.api.JavaFileScanner;
+import org.sonar.plugins.java.api.JavaFileScannerContext;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.JavaVersionAwareVisitor;
 import org.sonar.plugins.java.api.semantic.Symbol;
@@ -58,12 +58,15 @@ import org.sonar.plugins.java.api.tree.VariableTree;
 import org.sonar.plugins.java.api.tree.YieldStatementTree;
 
 @Rule(key = "S2143")
-public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements JavaVersionAwareVisitor {
+public class DateAndTimesCheck extends BaseTreeVisitor implements JavaFileScanner, JavaVersionAwareVisitor {
 
   private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
   private static final Set<String> LEGACY_TYPES = Set.of(
     "java.util.Date", "java.util.Calendar", "java.util.GregorianCalendar", "java.sql.Date", "java.sql.Time",
     "java.text.DateFormat", "java.text.SimpleDateFormat");
+
+  private JavaFileScannerContext context;
+  private int expressionIssues;
 
   @Override
   public boolean isCompatibleWithJavaVersion(JavaVersion version) {
@@ -71,13 +74,14 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
   }
 
   @Override
-  public List<Tree.Kind> nodesToVisit() {
-    return List.of(Tree.Kind.COMPILATION_UNIT);
-  }
-
-  @Override
-  public void visitNode(Tree tree) {
-    tree.accept(new LegacyUseVisitor(location -> reportIssue(location, MESSAGE)));
+  public void scanFile(JavaFileScannerContext context) {
+    this.context = context;
+    try {
+      scan(context.getTree());
+    } finally {
+      expressionIssues = 0;
+      this.context = null;
+    }
   }
 
   private static boolean isLegacyType(Type type) {
@@ -132,7 +136,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     int last = parameters.size() - 1;
     int index = arguments.indexOf(argument);
     boolean varargs = method.isVarArgsMethod();
-    if (last < 0 || index < 0 || (varargs ? arguments.size() < last : arguments.size() != parameters.size())) {
+    if (last < 0 || index < 0 || (varargs ? (arguments.size() < last) : (arguments.size() != parameters.size()))) {
       return false;
     }
     MethodSymbol declared = declaredMethod(method);
@@ -264,8 +268,8 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     while (true) {
       if (value.parent() instanceof ConditionalExpressionTree conditional && conditional.condition() != value) {
         value = enclosingParentheses(conditional);
-      } else if (value.parent() instanceof YieldStatementTree yield
-        && ExpressionUtils.getParentOfType(yield, Tree.Kind.SWITCH_EXPRESSION) instanceof SwitchExpressionTree switchExpression) {
+      } else if (value.parent() instanceof YieldStatementTree yieldStmt
+        && ExpressionUtils.getParentOfType(yieldStmt, Tree.Kind.SWITCH_EXPRESSION) instanceof SwitchExpressionTree switchExpression) {
         value = enclosingParentheses(switchExpression);
       } else {
         return value;
@@ -291,54 +295,44 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     };
   }
 
-  private static final class LegacyUseVisitor extends BaseTreeVisitor {
-
-    private final Consumer<Tree> report;
-    private int expressionIssues;
-
-    private LegacyUseVisitor(Consumer<Tree> report) {
-      this.report = report;
+  @Override
+  public void visitMethod(MethodTree method) {
+    TypeTree returnType = method.returnType();
+    if (returnType != null && containsLegacyType(returnType.symbolType())) {
+      context.reportIssue(this, returnType, MESSAGE);
     }
+    super.visitMethod(method);
+  }
 
-    @Override
-    public void visitMethod(MethodTree method) {
-      TypeTree returnType = method.returnType();
-      if (returnType != null && containsLegacyType(returnType.symbolType())) {
-        report.accept(returnType);
+  @Override
+  public void visitVariable(VariableTree variable) {
+    Symbol symbol = variable.symbol();
+    if (containsLegacyType(symbol.type())) {
+      TypeSymbol owner = symbol.enclosingClass();
+      Type declaringType = owner == null ? Type.UNKNOWN : owner.type().erasure();
+      List<ExpressionTree> references = symbol.usages().stream().map(DateAndTimesCheck::reference).toList();
+      if (references.stream().noneMatch(usage -> isPassedToExternalApi(usage, declaringType))
+        && !isObtainedFromExternalApi(variable, references, declaringType)) {
+        context.reportIssue(this, variable.simpleName(), MESSAGE);
       }
-      super.visitMethod(method);
     }
+    super.visitVariable(variable);
+  }
 
-    @Override
-    public void visitVariable(VariableTree variable) {
-      Symbol symbol = variable.symbol();
-      if (containsLegacyType(symbol.type())) {
-        TypeSymbol owner = symbol.enclosingClass();
-        Type declaringType = owner == null ? Type.UNKNOWN : owner.type().erasure();
-        List<ExpressionTree> references = symbol.usages().stream().map(DateAndTimesCheck::reference).toList();
-        if (references.stream().noneMatch(usage -> isPassedToExternalApi(usage, declaringType))
-          && !isObtainedFromExternalApi(variable, references, declaringType)) {
-          report.accept(variable.simpleName());
-        }
-      }
-      super.visitVariable(variable);
+  @Override
+  protected void scan(@Nullable Tree tree) {
+    if (tree instanceof ListTree<?> list) {
+      list.forEach(this::scan);
+      return;
     }
-
-    @Override
-    protected void scan(@Nullable Tree tree) {
-      if (tree instanceof ListTree<?> list) {
-        list.forEach(this::scan);
-        return;
-      }
-      int issuesBefore = expressionIssues;
-      super.scan(tree);
-      if (tree instanceof ClassTree || tree instanceof LambdaExpressionTree) {
-        expressionIssues = issuesBefore;
-      } else if (tree instanceof ExpressionTree expression && issuesBefore == expressionIssues
-        && isLegacyValue(expression) && hasReportableUse(expression)) {
-        report.accept(expression);
-        expressionIssues++;
-      }
+    int issuesBefore = expressionIssues;
+    super.scan(tree);
+    if (tree instanceof ClassTree || tree instanceof LambdaExpressionTree) {
+      expressionIssues = issuesBefore;
+    } else if (tree instanceof ExpressionTree expression && issuesBefore == expressionIssues
+      && isLegacyValue(expression) && hasReportableUse(expression)) {
+      context.reportIssue(this, expression, MESSAGE);
+      expressionIssues++;
     }
   }
 }
