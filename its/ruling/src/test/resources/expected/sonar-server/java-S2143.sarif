@@ -2207,6 +2207,30 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
+            "uri" : "sonar-server:src/main/java/org/sonar/server/platform/ServerIdManager.java",
+            "index" : -1
+          },
+          "region" : {
+            "startLine" : 80,
+            "startColumn" : 7,
+            "endLine" : 80,
+            "endColumn" : 45
+          }
+        }
+      } ],
+      "rank" : -1.0
+    }, {
+      "ruleId" : "java:S2143",
+      "ruleIndex" : -1,
+      "kind" : "fail",
+      "level" : "warning",
+      "message" : {
+        "text" : "Use the \"java.time\" API for date and time."
+      },
+      "locations" : [ {
+        "id" : -1,
+        "physicalLocation" : {
+          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/platform/ServerImpl.java",
             "index" : -1
           },
