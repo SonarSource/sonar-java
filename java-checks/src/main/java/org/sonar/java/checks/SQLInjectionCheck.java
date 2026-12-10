@@ -38,6 +38,7 @@ import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
 import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.Arguments;
+import org.sonar.plugins.java.api.tree.ArrayTypeTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.ExpressionStatementTree;
 import org.sonar.plugins.java.api.tree.ForEachStatement;
@@ -488,6 +489,9 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       return LITERAL_COLLECTION_FACTORIES.matches(call) && call.arguments().stream().allMatch(argument -> isFixed(argument, scope));
     }
     Symbol field = fieldSymbol(expression);
+    if (field != null && field.isParameter()) {
+      return isFixedPrivateMethodArrayParameter(field, scope);
+    }
     return field != null
       && scope.canFollow()
       && field.isStatic()
@@ -520,37 +524,59 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
    * passes a fixed-content argument for it. Any other use of the method, such as a method reference, makes it unknown.
    */
   private static boolean isFixedPrivateMethodParameter(Symbol symbol, Scope scope) {
-    if (!scope.canFollow() || !symbol.isParameter() || symbol.type().isArray() || !symbol.owner().isMethodSymbol() || isReassigned(symbol)) {
+    if (!scope.canFollow() || symbol.type().isArray() || isReassigned(symbol)) {
       return false;
     }
-    Symbol.MethodSymbol method = (Symbol.MethodSymbol) symbol.owner();
+    PrivateMethodCalls calls = privateMethodCalls(symbol);
+    return calls != null && calls.calls().stream().allMatch(call -> isFixed(call.arguments().get(calls.index()), scope.following()));
+  }
+
+  /**
+   * An array or varargs parameter of a private method holds fixed-content elements when it is only iterated and every call
+   * of the method in the same file passes fixed-content elements for it.
+   */
+  private static boolean isFixedPrivateMethodArrayParameter(Symbol parameter, Scope scope) {
+    if (!scope.canFollow() || !parameter.type().isArray() || !isOnlyIterated(parameter)) {
+      return false;
+    }
+    PrivateMethodCalls calls = privateMethodCalls(parameter);
+    if (calls == null) {
+      return false;
+    }
+    int index = calls.index();
+    boolean isVarArgs = calls.declaration().parameters().get(index).type() instanceof ArrayTypeTree arrayType && arrayType.ellipsisToken() != null;
+    return calls.calls().stream().allMatch(call -> isVarArgs
+      ? call.arguments().subList(index, call.arguments().size()).stream().allMatch(argument -> isFixed(argument, scope.following()))
+      : isFixedLiteralIterable(call.arguments().get(index), scope.following()));
+  }
+
+  private record PrivateMethodCalls(MethodTree declaration, int index, List<MethodInvocationTree> calls) {
+  }
+
+  /**
+   * The calls of the private method owning the given parameter, or null when the symbol is not a parameter of a private method
+   * declared in the file, the method is never called, or it is used in a way other than a direct call (method reference).
+   */
+  @Nullable
+  private static PrivateMethodCalls privateMethodCalls(Symbol parameter) {
+    if (!parameter.isParameter() || !parameter.owner().isMethodSymbol()) {
+      return null;
+    }
+    Symbol.MethodSymbol method = (Symbol.MethodSymbol) parameter.owner();
     MethodTree declaration = method.declaration();
     if (declaration == null || !method.isPrivate() || method.usages().isEmpty()) {
-      return false;
+      return null;
     }
-    int index = parameterIndex(declaration, symbol);
-    return index >= 0 && method.usages().stream().allMatch(usage -> isFixedArgumentAt(usage, index, scope.following()));
-  }
-
-  private static int parameterIndex(MethodTree declaration, Symbol parameter) {
-    List<VariableTree> parameters = declaration.parameters();
-    for (int i = 0; i < parameters.size(); i++) {
-      if (parameters.get(i).symbol() == parameter) {
-        return i;
+    List<MethodInvocationTree> calls = new ArrayList<>();
+    for (IdentifierTree usage : method.usages()) {
+      Tree methodSelect = usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage ? select : usage;
+      if (!(methodSelect.parent() instanceof MethodInvocationTree call) || call.methodSelect() != methodSelect) {
+        return null;
       }
+      calls.add(call);
     }
-    return -1;
-  }
-
-  private static boolean isFixedArgumentAt(IdentifierTree usage, int index, Scope scope) {
-    Tree methodSelect = usage;
-    if (usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage) {
-      methodSelect = select;
-    }
-    return methodSelect.parent() instanceof MethodInvocationTree call
-      && call.methodSelect() == methodSelect
-      && call.arguments().size() > index
-      && isFixed(call.arguments().get(index), scope);
+    int index = declaration.parameters().stream().map(VariableTree::symbol).toList().indexOf(parameter);
+    return new PrivateMethodCalls(declaration, index, calls);
   }
 
   @Nullable
