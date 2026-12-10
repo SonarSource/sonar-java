@@ -51,54 +51,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 136,
-            "startColumn" : 9,
-            "endLine" : 136,
-            "endColumn" : 12
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/authentication/JwtHttpHandler.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 141,
-            "startColumn" : 9,
-            "endLine" : 141,
-            "endColumn" : 12
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/authentication/JwtHttpHandler.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 152,
             "startColumn" : 18,
             "endLine" : 152,
@@ -175,30 +127,6 @@
             "startColumn" : 10,
             "endLine" : 152,
             "endColumn" : 13
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/authentication/SsoAuthenticator.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 155,
-            "startColumn" : 34,
-            "endLine" : 155,
-            "endColumn" : 37
           }
         }
       } ],
@@ -767,30 +695,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/es/EsUtils.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 97,
-            "startColumn" : 49,
-            "endLine" : 97,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueFieldsSetter.java",
             "index" : -1
           },
@@ -843,54 +747,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 347,
-            "startColumn" : 28,
-            "endLine" : 347,
-            "endColumn" : 48
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueFieldsSetter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 347,
-            "startColumn" : 50,
-            "endLine" : 347,
-            "endColumn" : 71
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueFieldsSetter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 350,
             "startColumn" : 18,
             "endLine" : 350,
@@ -919,30 +775,6 @@
             "startColumn" : 53,
             "endLine" : 350,
             "endColumn" : 54
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueFieldsSetter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 354,
-            "startColumn" : 22,
-            "endLine" : 354,
-            "endColumn" : 23
           }
         }
       } ],
@@ -1203,30 +1035,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 392,
-            "startColumn" : 52,
-            "endLine" : 392,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueQuery.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 396,
             "startColumn" : 48,
             "endLine" : 396,
@@ -1251,58 +1059,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 397,
-            "startColumn" : 55,
-            "endLine" : 397,
-            "endColumn" : 56
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueQuery.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 401,
             "startColumn" : 49,
             "endLine" : 401,
             "endColumn" : 50
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssueQuery.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 402,
-            "startColumn" : 56,
-            "endLine" : 402,
-            "endColumn" : 57
           }
         }
       } ],
@@ -1519,30 +1279,6 @@
             "startColumn" : 22,
             "endLine" : 154,
             "endColumn" : 30
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/IssuesFinderSort.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 158,
-            "startColumn" : 14,
-            "endLine" : 158,
-            "endColumn" : 22
           }
         }
       } ],
@@ -1947,54 +1683,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 347,
-            "startColumn" : 57,
-            "endLine" : 347,
-            "endColumn" : 69
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/index/IssueIndex.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 349,
-            "startColumn" : 82,
-            "endLine" : 349,
-            "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/issue/index/IssueIndex.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 435,
             "startColumn" : 19,
             "endLine" : 435,
@@ -2351,30 +2039,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/project/ws/ProvisionedAction.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 143,
-            "startColumn" : 18,
-            "endLine" : 143,
-            "endColumn" : 23
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/projectanalysis/ws/SearchAction.java",
             "index" : -1
           },
@@ -2447,30 +2111,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/qualityprofile/BuiltInQProfileInsertImpl.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 86,
-            "startColumn" : 79,
-            "endLine" : 86,
-            "endColumn" : 82
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "sonar-server:src/main/java/org/sonar/server/qualityprofile/QualityProfile.java",
             "index" : -1
           },
@@ -2523,82 +2163,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 44,
-            "startColumn" : 42,
-            "endLine" : 44,
-            "endColumn" : 56
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/qualityprofile/QualityProfile.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 59,
             "startColumn" : 10,
             "endLine" : 59,
             "endColumn" : 14
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/qualityprofile/QualityProfile.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 60,
-            "startColumn" : 21,
-            "endLine" : 60,
-            "endColumn" : 35
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/qualityprofile/QualityProfile.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 87,
-            "startColumn" : 30,
-            "endLine" : 87,
-            "endColumn" : 44
           }
         }
       } ],
@@ -2911,30 +2479,6 @@
             "startColumn" : 34,
             "endLine" : 30,
             "endColumn" : 35
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/main/java/org/sonar/server/util/DateCollector.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 32,
-            "startColumn" : 11,
-            "endLine" : 32,
-            "endColumn" : 12
           }
         }
       } ],

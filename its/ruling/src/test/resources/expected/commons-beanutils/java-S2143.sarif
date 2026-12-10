@@ -147,30 +147,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 247,
-            "startColumn" : 22,
-            "endLine" : 247,
-            "endColumn" : 28
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 311,
             "startColumn" : 24,
             "endLine" : 311,
@@ -195,58 +171,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 312,
-            "startColumn" : 39,
-            "endLine" : 312,
-            "endColumn" : 43
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 317,
             "startColumn" : 28,
             "endLine" : 317,
             "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 318,
-            "startColumn" : 39,
-            "endLine" : 318,
-            "endColumn" : 47
           }
         }
       } ],
@@ -295,54 +223,6 @@
             "startColumn" : 34,
             "endLine" : 339,
             "endColumn" : 40
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 343,
-            "startColumn" : 40,
-            "endLine" : 343,
-            "endColumn" : 48
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 345,
-            "startColumn" : 39,
-            "endLine" : 345,
-            "endColumn" : 47
           }
         }
       } ],
@@ -459,78 +339,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 406,
-            "startColumn" : 13,
-            "endLine" : 406,
-            "endColumn" : 21
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 407,
-            "startColumn" : 13,
-            "endLine" : 407,
-            "endColumn" : 21
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 408,
-            "startColumn" : 30,
-            "endLine" : 408,
-            "endColumn" : 38
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 442,
             "startColumn" : 34,
             "endLine" : 442,
@@ -627,30 +435,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 494,
-            "startColumn" : 13,
-            "endLine" : 494,
-            "endColumn" : 19
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 505,
             "startColumn" : 13,
             "endLine" : 505,
@@ -679,30 +463,6 @@
             "startColumn" : 26,
             "endLine" : 506,
             "endColumn" : 32
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 508,
-            "startColumn" : 13,
-            "endLine" : 508,
-            "endColumn" : 19
           }
         }
       } ],
@@ -843,82 +603,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 557,
-            "startColumn" : 9,
-            "endLine" : 557,
-            "endColumn" : 15
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 559,
             "startColumn" : 20,
             "endLine" : 559,
             "endColumn" : 30
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 559,
-            "startColumn" : 33,
-            "endLine" : 559,
-            "endColumn" : 39
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 562,
-            "startColumn" : 17,
-            "endLine" : 562,
-            "endColumn" : 23
           }
         }
       } ],
@@ -987,58 +675,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 570,
-            "startColumn" : 35,
-            "endLine" : 570,
-            "endColumn" : 41
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 609,
             "startColumn" : 66,
             "endLine" : 609,
             "endColumn" : 72
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/DateTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 615,
-            "startColumn" : 17,
-            "endLine" : 615,
-            "endColumn" : 23
           }
         }
       } ],
@@ -1175,30 +815,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/SqlTimeConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 88,
-            "startColumn" : 13,
-            "endLine" : 88,
-            "endColumn" : 19
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/SqlTimestampConverter.java",
             "index" : -1
           },
@@ -1247,30 +863,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/converters/SqlTimestampConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 88,
-            "startColumn" : 13,
-            "endLine" : 88,
-            "endColumn" : 19
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/locale/converters/DateLocaleConverter.java",
             "index" : -1
           },
@@ -1303,54 +895,6 @@
             "startColumn" : 27,
             "endLine" : 278,
             "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/locale/converters/DateLocaleConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 280,
-            "startColumn" : 10,
-            "endLine" : 280,
-            "endColumn" : 19
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/locale/converters/DateLocaleConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 286,
-            "startColumn" : 36,
-            "endLine" : 286,
-            "endColumn" : 45
           }
         }
       } ],
@@ -1447,30 +991,6 @@
             "startColumn" : 36,
             "endLine" : 252,
             "endColumn" : 46
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/locale/converters/StringLocaleConverter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 255,
-            "startColumn" : 22,
-            "endLine" : 255,
-            "endColumn" : 32
           }
         }
       } ],
