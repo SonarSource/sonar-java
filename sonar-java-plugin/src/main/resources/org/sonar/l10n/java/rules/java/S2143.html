@@ -5,6 +5,8 @@ framework that addresses these long-standing design flaws.</p>
 <p>This applies not only to <code>java.util.Date</code> and <code>java.util.Calendar</code>, but also to their JDBC counterparts
 <code>java.sql.Date</code> and <code>java.sql.Time</code>, which inherit the same design problems and should be replaced with <code>java.time</code>
 types when interacting with modern JDBC drivers (JDBC 4.2+).</p>
+<p><code>java.text.DateFormat</code> and its subclasses, including <code>java.text.SimpleDateFormat</code>, are mutable and require external
+synchronization when shared across threads. <code>java.time.format.DateTimeFormatter</code> is immutable and thread-safe.</p>
 <p><strong>Note</strong>: While Joda-Time remains the standard for handling date and time in java versions prior to 8, users of newer versions should
 consider migration to the <code>java.time</code> API.</p>
 <p>The <code>java.time</code> package offers specific classes for:</p>
@@ -137,14 +139,14 @@ consider migration to the <code>java.time</code> API.</p>
 <h2>How to fix it</h2>
 <p>Use the <code>java.time</code> API instead of <code>java.util.Calendar</code>, <code>java.util.Date</code>, <code>java.sql.Date</code>, or
 <code>java.sql.Time</code>.</p>
+<p>Use <code>DateTimeFormatter</code> to parse and format dates instead of <code>DateFormat</code> or <code>SimpleDateFormat</code>.</p>
 <h3>Exceptions</h3>
 <p><code>java.sql.Timestamp</code> is excluded from this rule because it may still be required for compatibility with older JDBC drivers that do not
 support the <code>java.time</code> types introduced in JDBC 4.2.</p>
 <h3>Noncompliant code example</h3>
-<p>Use of <code>java.util.Date</code>, <code>java.util.Calendar</code>, <code>java.sql.Date</code>, or <code>java.sql.Time</code></p>
 <pre>
 Date now = new Date();  // Noncompliant
-DateFormat df = new SimpleDateFormat("dd.MM.yyyy");
+DateFormat df = new SimpleDateFormat("dd.MM.yyyy");  // Noncompliant
 Calendar christmas  = Calendar.getInstance();  // Noncompliant
 christmas.setTime(df.parse("25.12.2020"));
 
@@ -154,7 +156,9 @@ java.sql.Time sqlTime = new java.sql.Time(System.currentTimeMillis());  // Nonco
 <h3>Compliant solution</h3>
 <pre>
 LocalDate nowUTC = LocalDate.now(ZoneOffset.UTC);  // gets current date in UTC
-LocalDate christmas = LocalDate.of(2020, Month.DECEMBER, 25); // create date from year/month/day
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.uuuu");
+LocalDate christmas = LocalDate.parse("25.12.2020", formatter);
+String formattedChristmas = formatter.format(christmas);
 ZonedDateTime nowParis = ZonedDateTime.now(ZoneId.of("Europe/Paris")); // get current time in Paris with time-zone information
 
 LocalDate sqlDate = LocalDate.now();  // use LocalDate instead of java.sql.Date

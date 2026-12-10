@@ -1,10 +1,10 @@
-import java.text.DateFormat;
 import java.time.ZonedDateTime;
 import java.util.GregorianCalendar;
+import javax.swing.JSpinner.DateEditor;
 
 class WrongArityLegacyCall {
-  void setCalendar(DateFormat formatter, ZonedDateTime time) {
-    formatter.setCalendar(GregorianCalendar.from(time), null);
+  void setCalendar(DateEditor editor, ZonedDateTime time) {
+    editor.getFormat().setCalendar(GregorianCalendar.from(time), null);
   }
 }
 

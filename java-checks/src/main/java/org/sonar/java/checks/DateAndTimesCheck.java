@@ -71,17 +71,14 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
     private static final String SQL_TIME = "java.sql.Time";
     private static final String SQL_DATE = "java.sql.Date";
+    private static final String SQL_TIMESTAMP = "java.sql.Timestamp";
     private static final String UTIL_DATE = "java.util.Date";
     private static final String CALENDAR = "java.util.Calendar";
     private static final String GREGORIAN_CALENDAR = "java.util.GregorianCalendar";
+    private static final String DATE_FORMAT = "java.text.DateFormat";
+    private static final String SIMPLE_DATE_FORMAT = "java.text.SimpleDateFormat";
 
-    private static final Set<String> LEGACY_TYPES = Set.of(SQL_TIME, SQL_DATE, UTIL_DATE, CALENDAR, GREGORIAN_CALENDAR);
-
-    private static final MethodMatchers DATE_CONSTRUCTOR = MethodMatchers.create()
-      .ofTypes(SQL_TIME, SQL_DATE, UTIL_DATE)
-      .constructor()
-      .withAnyParameters()
-      .build();
+    private static final Set<String> LEGACY_TYPES = Set.of(SQL_TIME, SQL_DATE, UTIL_DATE, CALENDAR, GREGORIAN_CALENDAR, DATE_FORMAT, SIMPLE_DATE_FORMAT);
 
     private static final MethodMatchers CALENDAR_GET_INSTANCE = MethodMatchers.create()
       .ofTypes(CALENDAR)
@@ -98,7 +95,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     private final Set<String> legacyImports = new HashSet<>();
     private final Set<String> interopImports = new HashSet<>();
     private final Set<Symbol> apiValueLocals = new HashSet<>();
-    private boolean createsLegacyValue;
+    private boolean directLegacyUse;
     private boolean otherLegacyUse;
 
     private static MethodMatchers conversionMethod(String owner, String method, String parameter) {
@@ -107,6 +104,10 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
     private static boolean isLegacyType(Type type) {
       return LEGACY_TYPES.stream().anyMatch(type::is);
+    }
+
+    private static boolean isLegacyTypeOrSubtype(Type type) {
+      return type.isSubtypeOf(DATE_FORMAT) || ((type.isSubtypeOf(UTIL_DATE) || type.isSubtypeOf(CALENDAR)) && !type.isSubtypeOf(SQL_TIMESTAMP));
     }
 
     private static boolean containsLegacyType(Type type) {
@@ -134,8 +135,12 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
     private static boolean isApiCall(MethodInvocationTree tree) {
       Symbol.MethodSymbol method = tree.methodSymbol();
-      Symbol owner = method.owner();
-      return !method.isUnknown() && !(method.isStatic() && owner != null && isLegacyType(owner.type()));
+      return !method.isUnknown() && !isStaticLegacyMember(method);
+    }
+
+    private static boolean isStaticLegacyMember(Symbol symbol) {
+      Symbol owner = symbol.owner();
+      return symbol.isStatic() && owner != null && owner.isTypeSymbol() && isLegacyTypeOrSubtype(owner.type());
     }
 
     private static boolean isLegacyApiValue(ExpressionTree expression) {
@@ -153,7 +158,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     private static boolean isExternalFieldAccess(IdentifierTree identifier) {
       Symbol field = identifier.symbol();
       Symbol owner = field.owner();
-      if (field.isUnknown() || !field.isVariableSymbol() || owner == null || !owner.isTypeSymbol()) {
+      if (field.isUnknown() || !field.isVariableSymbol() || owner == null || !owner.isTypeSymbol() || isStaticLegacyMember(field)) {
         return false;
       }
       Symbol enclosingClass = JUtils.enclosingClass(identifier);
@@ -169,10 +174,6 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       IdentifierTree field = selectedIdentifier(target);
       Type requiredType = target.symbolType();
       return field != null && isExternalFieldAccess(field) && isLegacyType(requiredType) && value.symbolType().isSubtypeOf(requiredType);
-    }
-
-    private static boolean isLegacyFieldConstructor(NewClassTree tree) {
-      return !tree.methodSymbol().isUnknown() && isLegacyType(tree.identifier().symbolType()) && isLegacyFieldAssignment(tree);
     }
 
     private static boolean isLegacyArgument(MethodInvocationTree conversion) {
@@ -214,7 +215,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     }
 
     private boolean shouldReport() {
-      return createsLegacyValue || (!legacyImports.isEmpty() && (otherLegacyUse || !interopImports.containsAll(legacyImports)));
+      return directLegacyUse || (!legacyImports.isEmpty() && (otherLegacyUse || !interopImports.containsAll(legacyImports)));
     }
 
     @Override
@@ -230,18 +231,18 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     @Override
     public void visitIdentifier(IdentifierTree tree) {
       Symbol symbol = tree.symbol();
-      Symbol owner = symbol.owner();
-      boolean legacyType = containsLegacyType(symbol.type());
-      if (legacyType || (symbol.isStatic() && owner != null && isLegacyType(owner.type()))) {
-        otherLegacyUse |= !isApiValueUse(tree, legacyType);
+      if (symbol.isVariableSymbol() && isStaticLegacyMember(symbol)) {
+        directLegacyUse = true;
+      } else if (containsLegacyType(symbol.type())) {
+        otherLegacyUse |= !isApiValueUse(tree);
       }
       super.visitIdentifier(tree);
     }
 
-    private boolean isApiValueUse(IdentifierTree tree, boolean legacyType) {
+    private boolean isApiValueUse(IdentifierTree tree) {
       Symbol symbol = tree.symbol();
       if (!symbol.isTypeSymbol()) {
-        return apiValueLocals.contains(symbol) || (legacyType && isExternalFieldAccess(tree));
+        return apiValueLocals.contains(symbol) || isExternalFieldAccess(tree);
       }
       Tree type = tree;
       while (type.parent() instanceof TypeTree || type.parent() instanceof TypeArguments) {
@@ -270,12 +271,13 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
     @Override
     public void visitNewClass(NewClassTree tree) {
-      if (isLegacyFieldConstructor(tree)) {
+      boolean legacyConstructor = !tree.methodSymbol().isUnknown() && isLegacyTypeOrSubtype(tree.identifier().symbolType());
+      if (legacyConstructor && isLegacyFieldAssignment(tree)) {
         if (tree.identifier() instanceof IdentifierTree) {
           interopImports.add(tree.identifier().symbolType().fullyQualifiedName());
         }
       } else {
-        createsLegacyValue |= DATE_CONSTRUCTOR.matches(tree);
+        directLegacyUse |= legacyConstructor;
       }
       super.visitNewClass(tree);
     }
@@ -289,7 +291,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
         scan(tree.typeArguments());
         scan(tree.arguments());
       } else {
-        createsLegacyValue |= calendarFactory;
+        directLegacyUse |= isStaticLegacyMember(tree.methodSymbol());
         otherLegacyUse |= containsLegacyType(tree.symbolType()) && !isApiCall(tree);
         super.visitMethodInvocation(tree);
       }

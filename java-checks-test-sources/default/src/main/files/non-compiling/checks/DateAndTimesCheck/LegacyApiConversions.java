@@ -1,7 +1,6 @@
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Time;
-import java.text.DateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -10,6 +9,7 @@ import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Timer;
 import java.util.TimerTask;
+import javax.swing.JSpinner.DateEditor;
 import javax.swing.SpinnerDateModel;
 import javax.xml.datatype.DatatypeFactory;
 import static java.sql.Date.valueOf;
@@ -25,9 +25,9 @@ class LegacyApiConversions {
     return new SpinnerDateModel(from(initial), null, null, 5);
   }
 
-  void calendar(DatatypeFactory factory, DateFormat formatter, ZonedDateTime time) {
+  void calendar(DatatypeFactory factory, DateEditor editor, ZonedDateTime time) {
     factory.newXMLGregorianCalendar(GregorianCalendar.from(time));
-    formatter.setCalendar(GregorianCalendar.from(time));
+    editor.getFormat().setCalendar(GregorianCalendar.from(time));
   }
 
   void bind(PreparedStatement statement, LocalDate date, LocalTime time) throws SQLException {

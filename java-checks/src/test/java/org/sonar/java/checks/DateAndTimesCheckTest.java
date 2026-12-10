@@ -50,6 +50,22 @@ class DateAndTimesCheckTest {
     verifier("ProjectLegacyDateCaller.java").verifyNoIssues();
   }
 
+  @Test
+  void test_legacy_subtype_values_from_external_api() {
+    verifier("ExternalLegacySubtype.java").verifyNoIssues();
+  }
+
+  @Test
+  void test_date_format_values_from_external_api() {
+    verifier("ExternalDateFormat.java").verifyNoIssues();
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"DateFormatDeclaration.java", "DateFormatFactory.java", "DateFormatSubtypeConstructor.java", "SimpleDateFormatConstructor.java"})
+  void test_legacy_date_formats(String fileName) {
+    verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
+  }
+
   @ParameterizedTest
   @ValueSource(strings = {"LegacyDateApi.java", "LegacyDateFields.java"})
   void test_project_declarations_of_legacy_types(String fileName) {
@@ -60,7 +76,8 @@ class DateAndTimesCheckTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"LegacyCreationInApiCall.java", "CalendarFactory.java", "OtherLegacyCreation.java", "LegacyCreationForObjectField.java"})
+  @ValueSource(strings = {"LegacyCreationInApiCall.java", "CalendarFactory.java", "OtherLegacyCreation.java", "LegacyCreationForObjectField.java",
+    "LegacySubtypeConstructor.java", "LegacySubtypeStaticMethod.java", "LegacySubtypeStaticField.java"})
   void test_legacy_creation(String fileName) {
     verifier(fileName).verifyIssueOnFile(ISSUE_MESSAGE);
   }
