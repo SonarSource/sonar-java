@@ -69,7 +69,7 @@ public final class SemSitterClient implements SemSitterApi {
    * Starts the server on the sources of {@code projectRoot} and waits for it to answer {@code hello}.
    */
   public static SemSitterClient start(Path executable, Path projectRoot) throws IOException {
-    return start(command(List.of(executable.toAbsolutePath().toString()), projectRoot));
+    return start(buildServerCommand(List.of(executable.toAbsolutePath().toString()), projectRoot));
   }
 
   static SemSitterClient start(List<String> command) throws IOException {
@@ -84,7 +84,7 @@ public final class SemSitterClient implements SemSitterApi {
     return client;
   }
 
-  static List<String> command(List<String> launcher, Path projectRoot) {
+  static List<String> buildServerCommand(List<String> launcher, Path projectRoot) {
     String root = projectRoot.toAbsolutePath().toString();
     List<String> command = new ArrayList<>(launcher);
     command.addAll(SERVER_FLAGS);
