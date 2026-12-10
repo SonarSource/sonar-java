@@ -30,12 +30,25 @@ import org.sonar.plugins.java.api.tree.NewArrayTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.Tree;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 @Rule(key = "S3878")
 public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
+
+  private static final String CONSTRUCTOR_NAME = "<init>";
+  private static final Map<String, Set<String>> WIDENING_TARGETS = Map.of(
+    "byte", Set.of("short", "int", "long", "float", "double"),
+    "short", Set.of("int", "long", "float", "double"),
+    "char", Set.of("int", "long", "float", "double"),
+    "int", Set.of("long", "float", "double"),
+    "long", Set.of("float", "double"),
+    "float", Set.of("double"));
 
   @Override
   public List<Tree.Kind> nodesToVisit() {
@@ -57,12 +70,12 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
     }
 
     if (!sym.isUnknown() && isLastArgumentVarargs(sym, args)) {
-      ExpressionTree lastArg = args.get(args.size() - 1);
-      checkInvokedMethod(sym, lastArg);
+      checkInvokedMethod(sym, args);
     }
   }
 
-  private void checkInvokedMethod(Symbol.MethodSymbol methodSymbol, ExpressionTree lastArg) {
+  private void checkInvokedMethod(Symbol.MethodSymbol methodSymbol, Arguments args) {
+    ExpressionTree lastArg = args.get(args.size() - 1);
     if (lastArg.is(Tree.Kind.NEW_ARRAY)) {
       Type lastParamType = getLastParameterType(methodSymbol.parameterTypes());
       Type lastArgType = lastArg.symbolType();
@@ -71,7 +84,7 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
       }
       if ("java.lang.Object[]".equals(lastParamType.fullyQualifiedName())) {
         reportIssue(lastArg, "Disambiguate this call by either casting as \"Object\" or \"Object[]\".");
-      } else if (lastArgType.isSubtypeOf(lastParamType)) {
+      } else if (lastArgType.isSubtypeOf(lastParamType) && !isUnpackedCallAmbiguous(methodSymbol, args)) {
         reportIssueForSameType(methodSymbol, (NewArrayTree) lastArg);
       }
     }
@@ -89,6 +102,66 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
       message += " and simply pass the elements";
     }
     reportIssue(newArrayTree, message + ".");
+  }
+
+  private static boolean isUnpackedCallAmbiguous(Symbol.MethodSymbol methodSymbol, Arguments args) {
+    List<Type> unpackedTypes = unpackedArgumentTypes(args);
+    return candidateOverloads(methodSymbol)
+      .anyMatch(candidate -> isApplicableByVariableArity(candidate, unpackedTypes));
+  }
+
+  private static Stream<Symbol.MethodSymbol> candidateOverloads(Symbol.MethodSymbol methodSymbol) {
+    Stream<Symbol.TypeSymbol> declaringTypes = CONSTRUCTOR_NAME.equals(methodSymbol.name())
+      ? Stream.of(methodSymbol.enclosingClass())
+      : superClassChain(methodSymbol.enclosingClass());
+    return declaringTypes
+      .flatMap(type -> type.memberSymbols().stream())
+      .filter(Symbol::isMethodSymbol)
+      .map(Symbol.MethodSymbol.class::cast)
+      .filter(candidate -> candidate != methodSymbol
+        && candidate.isVarArgsMethod()
+        && candidate.name().equals(methodSymbol.name()));
+  }
+
+  private static Stream<Symbol.TypeSymbol> superClassChain(Symbol.TypeSymbol typeSymbol) {
+    return Stream.iterate(typeSymbol, type -> type != null && !type.isUnknown(), type -> {
+      Type superClass = type.superClass();
+      return superClass == null ? null : superClass.symbol();
+    });
+  }
+
+  private static List<Type> unpackedArgumentTypes(Arguments args) {
+    List<Type> types = new ArrayList<>();
+    for (int i = 0; i < args.size() - 1; i++) {
+      types.add(args.get(i).symbolType());
+    }
+    ((NewArrayTree) args.get(args.size() - 1)).initializers().forEach(initializer -> types.add(initializer.symbolType()));
+    return types;
+  }
+
+  private static boolean isApplicableByVariableArity(Symbol.MethodSymbol candidate, List<Type> argumentTypes) {
+    List<Type> parameterTypes = candidate.parameterTypes();
+    int fixedParameters = parameterTypes.size() - 1;
+    if (argumentTypes.size() < fixedParameters) {
+      return false;
+    }
+    Type varargElementType = ((Type.ArrayType) parameterTypes.get(fixedParameters)).elementType();
+    return IntStream.range(0, argumentTypes.size())
+      .allMatch(i -> isLooselyConvertible(argumentTypes.get(i), i < fixedParameters ? parameterTypes.get(i) : varargElementType));
+  }
+
+  private static boolean isLooselyConvertible(Type from, Type to) {
+    if (from.isSubtypeOf(to)) {
+      return true;
+    }
+    if (from.isPrimitive()) {
+      return isWideningPrimitive(from, to) || from.primitiveWrapperType().isSubtypeOf(to);
+    }
+    return from.isPrimitiveWrapper() && to.isPrimitive() && isWideningPrimitive(from.primitiveType(), to);
+  }
+
+  private static boolean isWideningPrimitive(Type from, Type to) {
+    return WIDENING_TARGETS.getOrDefault(from.fullyQualifiedName(), Set.of()).contains(to.fullyQualifiedName());
   }
 
   private static boolean isLastArgumentVarargs(Symbol.MethodSymbol methodSymbol, Arguments args) {

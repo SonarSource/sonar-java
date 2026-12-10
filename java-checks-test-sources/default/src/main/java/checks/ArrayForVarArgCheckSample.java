@@ -101,3 +101,53 @@ class ParametrizedType<U> {
     new ParametrizedType<>(o, new String[] {"hello", "world"}); // Noncompliant {{Remove this array creation and simply pass the elements.}}
   }
 }
+
+class AmbiguousVarargsOverloads {
+  AmbiguousVarargsOverloads(String... values) {}
+  AmbiguousVarargsOverloads(String first, String... rest) {}
+
+  static void m(String... values) {}
+  static void m(String first, String... rest) {}
+
+  static void n(String... values) {}
+  static void n(int first, String... rest) {}
+
+  void test() {
+    new AmbiguousVarargsOverloads(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    n(new String[] {"a", "b"}); // Noncompliant {{Remove this array creation and simply pass the elements.}}
+  }
+}
+
+class AmbiguousInheritedVarargs {
+  static class Parent {
+    static void m(String first, String... rest) {}
+    static void p(long first, long... rest) {}
+    static void q(Integer first, Integer... rest) {}
+  }
+
+  static class Child extends Parent {
+    static void m(String... values) {}
+    static void p(int... values) {}
+    static void q(int... values) {}
+
+    void test() {
+      m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous with the inherited overload
+      p(new int[] {1, 2}); // Compliant, int widens to long
+      q(new int[] {1, 2}); // Compliant, int boxes to Integer
+    }
+  }
+
+  static class Unrelated {
+    static void r(String first, String... rest) {}
+    static void s(int... values) {}
+    static void s(String first, String... rest) {}
+  }
+
+  static void r(String... values) {}
+
+  void test() {
+    r(new String[] {"a", "b"}); // Noncompliant
+    Unrelated.s(new int[] {1, 2}); // Noncompliant
+  }
+}
