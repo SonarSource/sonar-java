@@ -27,6 +27,7 @@ class DateAndTimesCheckTest {
 
   private static final DateAndTimesCheck CHECK = new DateAndTimesCheck();
   private static final String CONVERSION_MISUSES = "ConversionMisuses.java";
+  private static final String DATE_FORMATTERS = "DateFormatters.java";
   private static final String LEGACY_API_CONVERSIONS = "LegacyApiConversions.java";
   private static final String IMPORTS = "Imports.java";
 
@@ -43,6 +44,16 @@ class DateAndTimesCheckTest {
   @Test
   void test_conversions_for_legacy_apis() {
     verifier(LEGACY_API_CONVERSIONS).verifyIssues();
+  }
+
+  @Test
+  void test_date_formatters() {
+    verifier(DATE_FORMATTERS).verifyIssues();
+  }
+
+  @Test
+  void test_date_formatters_without_dependencies() {
+    verifier(DATE_FORMATTERS).withoutSemantic().verifyIssues();
   }
 
   @Test

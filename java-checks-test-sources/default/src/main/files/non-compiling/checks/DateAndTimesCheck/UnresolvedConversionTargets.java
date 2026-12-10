@@ -15,9 +15,11 @@ class UnresolvedConversionTargets {
 //       ^^^^^^^^^^^^^^^^^^^
   }
 
-  void wrongArity(DateFormat formatter, ZonedDateTime time) {
+  void wrongArity(DateFormat formatter, ZonedDateTime time) { // Noncompliant {{Use the "java.time" API for date and time.}}
+//                           ^^^^^^^^^
     GregorianCalendar calendar = GregorianCalendar.from(time); // Noncompliant {{Use the "java.time" API for date and time.}}
 //                    ^^^^^^^^
-    formatter.setCalendar(calendar, null);
+    formatter.setCalendar(calendar, null); // Noncompliant {{Use the "java.time" API for date and time.}}
+//  ^^^^^^^^^
   }
 }

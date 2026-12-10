@@ -61,7 +61,9 @@ import org.sonar.plugins.java.api.tree.YieldStatementTree;
 public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements JavaVersionAwareVisitor {
 
   private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
-  private static final Set<String> LEGACY_TYPES = Set.of("java.util.Date", "java.util.Calendar", "java.util.GregorianCalendar", "java.sql.Date", "java.sql.Time");
+  private static final Set<String> LEGACY_TYPES = Set.of(
+    "java.util.Date", "java.util.Calendar", "java.util.GregorianCalendar", "java.sql.Date", "java.sql.Time",
+    "java.text.DateFormat", "java.text.SimpleDateFormat");
 
   @Override
   public boolean isCompatibleWithJavaVersion(JavaVersion version) {
@@ -163,11 +165,15 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
   }
 
   private static boolean isPassedToExternalApi(ExpressionTree reference, Type declaringType) {
-    if (reference.parent() instanceof Arguments args && args.parent() instanceof MethodInvocationTree call) {
-      MethodSymbol method = call.methodSymbol();
-      return isExternalType(method.enclosingClass(), declaringType) && requiresLegacyType(method, args, reference);
+    if (!(reference.parent() instanceof Arguments args)) {
+      return false;
     }
-    return false;
+    MethodSymbol method = switch (args.parent()) {
+      case MethodInvocationTree call -> call.methodSymbol();
+      case NewClassTree creation -> creation.methodSymbol();
+      case null, default -> null;
+    };
+    return method != null && isExternalType(method.enclosingClass(), declaringType) && requiresLegacyType(method, args, reference);
   }
 
   @Nullable
