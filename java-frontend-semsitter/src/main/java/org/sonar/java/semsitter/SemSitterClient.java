@@ -16,7 +16,7 @@
  */
 package org.sonar.java.semsitter;
 
-import com.google.gson.JsonArray;
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -45,6 +45,8 @@ public final class SemSitterClient implements SemSitterApi {
 
   /** Deeper documents are rejected with an {@link IOException} before parsing them could overflow the stack. */
   static final int MAX_TREE_DEPTH = 1_000;
+
+  private static final Gson GSON = new Gson();
 
   private static final List<String> SERVER_FLAGS = List.of("--server", "--lang", "java", "--modifiers", "--structural",
     "--decl-location", "--field-items", "--field-reference-edges", "--override-edges");
@@ -90,13 +92,7 @@ public final class SemSitterClient implements SemSitterApi {
   @Override
   public void setSettings(Map<String, List<String>> settings) throws IOException {
     JsonObject request = request("set-settings");
-    JsonObject values = new JsonObject();
-    settings.forEach((key, list) -> {
-      JsonArray array = new JsonArray();
-      list.forEach(array::add);
-      values.add(key, array);
-    });
-    request.add("settings", values);
+    request.add("settings", GSON.toJsonTree(settings));
     send(request);
   }
 
@@ -108,9 +104,7 @@ public final class SemSitterClient implements SemSitterApi {
   public int fullGen(Collection<String> files) throws IOException {
     JsonObject request = request("full-gen");
     if (!files.isEmpty()) {
-      JsonArray array = new JsonArray();
-      files.forEach(array::add);
-      request.add("files", array);
+      request.add("files", GSON.toJsonTree(files));
     }
     return send(request).get("files").getAsInt();
   }
@@ -131,18 +125,14 @@ public final class SemSitterClient implements SemSitterApi {
   @Override
   public byte[] getTypes(Collection<String> names) throws IOException {
     JsonObject request = request("get-types");
-    JsonArray array = new JsonArray();
-    names.forEach(array::add);
-    request.add("names", array);
+    request.add("names", GSON.toJsonTree(names));
     return exchange(request).payload;
   }
 
   @Override
   public Map<String, Boolean> hasPackage(Collection<String> names) throws IOException {
     JsonObject request = request("has-package");
-    JsonArray array = new JsonArray();
-    names.forEach(array::add);
-    request.add("names", array);
+    request.add("names", GSON.toJsonTree(names));
     Map<String, Boolean> found = new LinkedHashMap<>();
     for (Map.Entry<String, JsonElement> entry : send(request).getAsJsonObject("packages").entrySet()) {
       found.put(entry.getKey(), entry.getValue().getAsBoolean());
