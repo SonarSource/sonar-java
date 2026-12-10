@@ -16,5 +16,8 @@ change reported issues, withhold approval unless a completed PVF run is present 
 current changes.
 
 Verify completion from a PR comment posted by `hashicorp-vault-sonar-prod` reporting
-`Performance Validation complete` (with new/lost issue counts and dashboard link). Withhold
-approval if the PVF comment is missing, still in progress, or predates the latest code changes.
+`Performance Validation complete` (with new/lost issue counts and dashboard link). The comment
+must identify the tested commit SHA or plugin build version, and it must match the current PR
+head commit. Withhold approval if the PVF comment is missing, still in progress, does not
+identify the tested revision, or the tested revision is not the current head, even if the
+comment was posted after the latest push.
