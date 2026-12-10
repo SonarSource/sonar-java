@@ -34,6 +34,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sonarsource.semsitter.wire.Document;
 
 /**
@@ -46,6 +48,7 @@ public final class SemSitterClient implements SemSitterApi {
   /** Deeper documents are rejected with an {@link IOException} before parsing them could overflow the stack. */
   static final int MAX_TREE_DEPTH = 1_000;
 
+  private static final Logger LOG = LoggerFactory.getLogger(SemSitterClient.class);
   private static final Gson GSON = new Gson();
 
   private static final List<String> SERVER_FLAGS = List.of("--server", "--lang", "java", "--modifiers", "--structural",
@@ -211,6 +214,12 @@ public final class SemSitterClient implements SemSitterApi {
     } catch (InterruptedException e) {
       process.destroyForcibly();
       Thread.currentThread().interrupt();
+    } finally {
+      try {
+        fromServer.close();
+      } catch (IOException e) {
+        LOG.debug("Failed to close SemSitter server output stream", e);
+      }
     }
   }
 
