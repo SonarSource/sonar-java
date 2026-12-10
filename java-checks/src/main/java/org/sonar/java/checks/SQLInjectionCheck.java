@@ -40,11 +40,13 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.Arguments;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.ExpressionStatementTree;
+import org.sonar.plugins.java.api.tree.ForEachStatement;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
+import org.sonar.plugins.java.api.tree.NewArrayTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.ReturnStatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -184,6 +186,20 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     .withAnyParameters()
     .build();
 
+  private static final MethodMatchers IMMUTABLE_COLLECTION_FACTORIES = MethodMatchers.create()
+    .ofTypes("java.util.List", "java.util.Set")
+    .names("of")
+    .withAnyParameters()
+    .build();
+
+  private static final MethodMatchers LITERAL_COLLECTION_FACTORIES = MethodMatchers.or(
+    IMMUTABLE_COLLECTION_FACTORIES,
+    MethodMatchers.create()
+      .ofTypes("java.util.Arrays")
+      .names("asList")
+      .withAnyParameters()
+      .build());
+
   private static final MethodMatchers FIXED_STRING_OPERATIONS = MethodMatchers.create()
     .ofTypes(JAVA_LANG_STRING)
     .names("join", "replace", "concat", "stripIndent", "trim", "strip", "toUpperCase", "toLowerCase")
@@ -249,19 +265,19 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   /**
    * Bounds the recursive analysis of helper methods, StringBuilder usages and static final fields: inside a helper body other
    * helpers are not followed, inside the arguments appended to a builder neither helpers nor other builders are followed,
-   * and chains of static final fields initialized from other static final fields are followed up to MAX_FIELD_DEPTH hops.
+   * and chains of static final fields, private method parameters and loop variables are followed up to MAX_DEPTH hops.
    * Quoted identifiers are only trusted while their quotes are kept: they are not trusted in the receiver of a replace.
    */
-  private record Scope(boolean followsHelpers, boolean followsBuilders, boolean trustsQuotedIdentifiers, int fieldDepth) {
-    private static final int MAX_FIELD_DEPTH = 5;
+  private record Scope(boolean followsHelpers, boolean followsBuilders, boolean trustsQuotedIdentifiers, int depth) {
+    private static final int MAX_DEPTH = 5;
     private static final Scope FULL = new Scope(true, true, true, 0);
 
-    private boolean canFollowField() {
-      return fieldDepth < MAX_FIELD_DEPTH;
+    private boolean canFollow() {
+      return depth < MAX_DEPTH;
     }
 
-    private Scope followingField() {
-      return new Scope(followsHelpers, followsBuilders, trustsQuotedIdentifiers, fieldDepth + 1);
+    private Scope following() {
+      return new Scope(followsHelpers, followsBuilders, trustsQuotedIdentifiers, depth + 1);
     }
 
     private Scope inHelper() {
@@ -273,7 +289,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     }
 
     private Scope withoutQuotedIdentifiers() {
-      return new Scope(followsHelpers, followsBuilders, false, fieldDepth);
+      return new Scope(followsHelpers, followsBuilders, false, depth);
     }
 
     private MethodMatchers safeConcatenationMethods() {
@@ -409,18 +425,22 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     if (isFixedStaticFinalField(expression, scope)) {
       return true;
     }
-    if (expression instanceof IdentifierTree identifier) {
-      Symbol symbol = identifier.symbol();
-      if (symbol.isLocalVariable() && !symbol.isParameter() && visitedSymbols.add(symbol)) {
-        if (isBuilder(symbol.type())) {
-          return scope.followsBuilders && isFixedContentBuilder(symbol, scope);
-        }
-        ExpressionTree singleWrite = ExpressionsHelper.getSingleWriteUsage(symbol);
-        return singleWrite != null && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope)
-          || ((singleWrite.is(Tree.Kind.PLUS) || singleWrite.asConstant().isPresent()) && isFixed(singleWrite, scope)));
-      }
+    return expression instanceof IdentifierTree identifier && isSafeIdentifier(identifier.symbol(), safeMethods, visitedSymbols, scope);
+  }
+
+  private static boolean isSafeIdentifier(Symbol symbol, MethodMatchers safeMethods, Set<Symbol> visitedSymbols, Scope scope) {
+    if (isFixedPrivateMethodParameter(symbol, scope) || isFixedForEachVariable(symbol, scope)) {
+      return true;
     }
-    return false;
+    if (!symbol.isLocalVariable() || symbol.isParameter() || !visitedSymbols.add(symbol)) {
+      return false;
+    }
+    if (isBuilder(symbol.type())) {
+      return scope.followsBuilders && isFixedContentBuilder(symbol, scope);
+    }
+    ExpressionTree singleWrite = ExpressionsHelper.getSingleWriteUsage(symbol);
+    return singleWrite != null && (isSafeExpression(singleWrite, safeMethods, visitedSymbols, scope)
+      || ((singleWrite.is(Tree.Kind.PLUS) || singleWrite.asConstant().isPresent()) && isFixed(singleWrite, scope)));
   }
 
   /**
@@ -430,13 +450,107 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   private static boolean isFixedStaticFinalField(ExpressionTree expression, Scope scope) {
     Symbol symbol = fieldSymbol(expression);
     return symbol != null
-      && scope.canFollowField()
+      && scope.canFollow()
       && symbol.isStatic()
       && symbol.isFinal()
       && symbol.type().is(JAVA_LANG_STRING)
       && symbol.declaration() instanceof VariableTree variable
       && variable.initializer() != null
-      && isFixed(variable.initializer(), scope.followingField());
+      && isFixed(variable.initializer(), scope.following());
+  }
+
+  /**
+   * The variable of an enhanced for loop is fixed-content when it is never reassigned and the iterated expression is an array
+   * initializer, a List.of/Set.of/Arrays.asList call, or a static final field initialized with one of them, all holding
+   * fixed-content elements.
+   */
+  private static boolean isFixedForEachVariable(Symbol symbol, Scope scope) {
+    return scope.canFollow()
+      && symbol.isLocalVariable()
+      && symbol.declaration() instanceof VariableTree variable
+      && variable.parent() instanceof ForEachStatement forEach
+      && !isReassigned(symbol)
+      && isFixedLiteralIterable(forEach.expression(), scope.following());
+  }
+
+  private static boolean isReassigned(Symbol symbol) {
+    return symbol.usages().stream().anyMatch(usage ->
+      ExpressionUtils.skipParenthesesUpwards(usage.parent()) instanceof AssignmentExpressionTree assignment
+        && ExpressionUtils.skipParentheses(assignment.variable()) == usage);
+  }
+
+  private static boolean isFixedLiteralIterable(ExpressionTree iterable, Scope scope) {
+    ExpressionTree expression = ExpressionUtils.skipParentheses(iterable);
+    if (expression instanceof NewArrayTree array) {
+      return !array.initializers().isEmpty() && array.initializers().stream().allMatch(element -> isFixed(element, scope));
+    }
+    if (expression instanceof MethodInvocationTree call) {
+      return LITERAL_COLLECTION_FACTORIES.matches(call) && call.arguments().stream().allMatch(argument -> isFixed(argument, scope));
+    }
+    Symbol field = fieldSymbol(expression);
+    return field != null
+      && scope.canFollow()
+      && field.isStatic()
+      && field.isFinal()
+      && field.isPrivate()
+      && field.declaration() instanceof VariableTree variable
+      && variable.initializer() != null
+      && (isImmutableLiteralCollection(variable.initializer()) || isOnlyIterated(field))
+      && isFixedLiteralIterable(variable.initializer(), scope.following());
+  }
+
+  private static boolean isImmutableLiteralCollection(ExpressionTree initializer) {
+    return ExpressionUtils.skipParentheses(initializer) instanceof MethodInvocationTree call && IMMUTABLE_COLLECTION_FACTORIES.matches(call);
+  }
+
+  /**
+   * Arrays and Arrays.asList lists can be modified element by element, so a field holding one is only trusted when it is
+   * private and used exclusively as the iterated expression of enhanced for loops.
+   */
+  private static boolean isOnlyIterated(Symbol field) {
+    return field.usages().stream().allMatch(usage -> {
+      Tree expression = usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage ? select : usage;
+      return ExpressionUtils.skipParenthesesUpwards(expression.parent()) instanceof ForEachStatement forEach
+        && ExpressionUtils.skipParentheses(forEach.expression()) == expression;
+    });
+  }
+
+  /**
+   * A parameter of a private method is fixed-content when it is never reassigned and every call of the method in the same file
+   * passes a fixed-content argument for it. Any other use of the method, such as a method reference, makes it unknown.
+   */
+  private static boolean isFixedPrivateMethodParameter(Symbol symbol, Scope scope) {
+    if (!scope.canFollow() || !symbol.isParameter() || symbol.type().isArray() || !symbol.owner().isMethodSymbol() || isReassigned(symbol)) {
+      return false;
+    }
+    Symbol.MethodSymbol method = (Symbol.MethodSymbol) symbol.owner();
+    MethodTree declaration = method.declaration();
+    if (declaration == null || !method.isPrivate() || method.usages().isEmpty()) {
+      return false;
+    }
+    int index = parameterIndex(declaration, symbol);
+    return index >= 0 && method.usages().stream().allMatch(usage -> isFixedArgumentAt(usage, index, scope.following()));
+  }
+
+  private static int parameterIndex(MethodTree declaration, Symbol parameter) {
+    List<VariableTree> parameters = declaration.parameters();
+    for (int i = 0; i < parameters.size(); i++) {
+      if (parameters.get(i).symbol() == parameter) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  private static boolean isFixedArgumentAt(IdentifierTree usage, int index, Scope scope) {
+    Tree methodSelect = usage;
+    if (usage.parent() instanceof MemberSelectExpressionTree select && select.identifier() == usage) {
+      methodSelect = select;
+    }
+    return methodSelect.parent() instanceof MethodInvocationTree call
+      && call.methodSelect() == methodSelect
+      && call.arguments().size() > index
+      && isFixed(call.arguments().get(index), scope);
   }
 
   @Nullable
