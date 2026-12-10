@@ -1,4 +1,4 @@
-# SonarJS risk policy
+# sonar-java risk policy
 
 Assess the whole PR and use the highest applicable risk. Assess changed behavior, not diff size,
 file extension, bot authorship, or dependency update type. Uncertain impact is at least Medium.
@@ -17,9 +17,8 @@ changed test expectations, and agent instructions are not automatically prose-on
 
 - Changes to rule detection, messages, issue locations, quick fixes, applicability, or defaults.
 - RSPEC metadata or quality-profile changes that affect analysis behavior.
-- Parser, compiler, ESLint, Stylelint, or analysis-plugin upgrades, including patch releases.
-- Dependency patches under `patches/` that change behavior.
-- Changes to Maven or npm generation, dependency resolution, or packaging behavior.
+- Parser, compiler (ECJ/JDT), ASM, or analysis-plugin upgrades, including patch releases.
+- Changes to Maven build configuration, dependency resolution, or plugin packaging behavior.
 - Agent instructions that change how code is produced or reviewed. Instructions that affect
   approval, merge controls, or required validation are High.
 - Changed test expectations or removed assertions when their effect on regression coverage is
@@ -27,11 +26,9 @@ changed test expectations, and agent instructions are not automatically prose-on
 
 ## High
 
-- Changes to shared parsing, type resolution, TypeScript program selection, or cache correctness.
-- Changes to SQAA context recording or replay, authoritative request contents, or operation with
-  filesystem access disabled.
-- Changes to Java–Node or external gRPC contracts, single-flight analysis, cancellation, or process
-  lifecycle behavior.
+- Changes to shared parsing, AST, semantic model, type inference, symbolic execution, or cache
+  correctness.
+- Changes to sensor execution, classpath resolution, cancellation, or plugin lifecycle behavior.
 - Changes to release, signing, secrets, or artifact-promotion behavior.
 - Changes to approval or merge policy, required validation, or enforcement of those controls.
 
