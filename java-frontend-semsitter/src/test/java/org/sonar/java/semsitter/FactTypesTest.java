@@ -176,16 +176,21 @@ class FactTypesTest {
   void type_from_name_resolves_declared_and_library_type_parameter_ids() {
     JSema withVars = new JSema();
     withVars.ingestDocument(Document.newBuilder()
-      .addSymbols(symbol("p.Box<T>::<T>", "type_parameter", "T"))
+      .addSymbols(symbol("p.Box<T>::<T>", "type", "T"))
+      .addSymbols(symbol("p.Pair<K,V>::<K>", "type", "K"))
+      .addSymbols(symbol("p.Pair<K,V>::<V>", "type", "V"))
       .build());
 
     Type declared = withVars.factTypes().typeFromName("p.Box<T>::<T>");
     Type library = withVars.factTypes().typeFromName("java.util.List<E>::<E>");
+    Type positional = withVars.factTypes().typeFromName("p.Pair`2::`1");
 
     assertThat(declared.isTypeVar()).isTrue();
     assertThat(declared.name()).isEqualTo("T");
     assertThat(library.isTypeVar()).isTrue();
     assertThat(library.name()).isEqualTo("E");
+    assertThat(positional.isTypeVar()).isTrue();
+    assertThat(positional.name()).isEqualTo("V");
   }
 
   private static org.sonarsource.semsitter.wire.Symbol.Builder symbol(String id, String kind, String name) {

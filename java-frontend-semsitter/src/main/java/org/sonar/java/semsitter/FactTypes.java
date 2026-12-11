@@ -324,22 +324,7 @@ final class FactTypes {
     if (typeVariablesByOwner == null) {
       typeVariablesByOwner = indexDeclaredVariables();
     }
-    List<String> direct = typeVariablesByOwner.get(owner);
-    String erased = erase(owner);
-    if (erased.equals(owner)) {
-      return direct == null ? List.of() : direct;
-    }
-    List<String> byErased = typeVariablesByOwner.get(erased);
-    if (direct == null) {
-      return byErased == null ? List.of() : byErased;
-    }
-    if (byErased == null) {
-      return direct;
-    }
-    List<String> combined = new ArrayList<>(direct.size() + byErased.size());
-    combined.addAll(direct);
-    combined.addAll(byErased);
-    return combined;
+    return typeVariablesByOwner.getOrDefault(erase(owner), List.of());
   }
 
   private Map<String, List<String>> indexDeclaredVariables() {
@@ -351,7 +336,7 @@ final class FactTypes {
         int open = key.lastIndexOf('<');
         int ownerEnd = sep > 0 ? sep : open;
         if (ownerEnd > 0 && open == SemaFacts.matchingAngleOpen(key)) {
-          index.computeIfAbsent(key.substring(0, ownerEnd), k -> new ArrayList<>()).add(key);
+          index.computeIfAbsent(erase(key.substring(0, ownerEnd)), k -> new ArrayList<>()).add(key);
         }
       }
     }
