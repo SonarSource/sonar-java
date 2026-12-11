@@ -150,22 +150,22 @@ class PublicApiCheckerTest {
     }
 
     @ParameterizedTest(name = "[{index}] {1}")
-    @MethodSource("getApiJavadocsCountTestCases")
-    void getApiJavadocsCount(String code, String description, TreeExtractor treeExtractor, int expectedCount) {
+    @MethodSource("hasDanglingJavadocTestCases")
+    void hasDanglingJavadoc(String code, String description, TreeExtractor treeExtractor, boolean expected) {
       CompilationUnitTree cut = JParserTestUtils.parse(code);
       Tree tree = treeExtractor.extract(cut);
-      assertThat(PublicApiChecker.getApiJavadocsCount(tree))
+      assertThat(PublicApiChecker.hasDanglingJavadoc(tree))
         .as(description)
-        .isEqualTo(expectedCount);
+        .isEqualTo(expected);
     }
 
-    private static Stream<Arguments> getApiJavadocsCountTestCases() {
+    private static Stream<Arguments> hasDanglingJavadocTestCases() {
       return Stream.of(
         Arguments.of(
           "class A { }",
           "No javadoc",
           (TreeExtractor) cut -> cut.types().get(0),
-          0
+          false
         ),
         Arguments.of(
           """
@@ -176,7 +176,7 @@ class PublicApiCheckerTest {
           """,
           "Single javadoc",
           (TreeExtractor) cut -> cut.types().get(0),
-          1
+          false
         ),
         Arguments.of(
           """
@@ -188,9 +188,9 @@ class PublicApiCheckerTest {
            */
           class A { }
           """,
-          "Multiple javadocs (2)",
+          "Two adjacent javadocs",
           (TreeExtractor) cut -> cut.types().get(0),
-          2
+          true
         ),
         Arguments.of(
           """
@@ -207,7 +207,7 @@ class PublicApiCheckerTest {
           """,
           "Three javadocs",
           (TreeExtractor) cut -> cut.types().get(0),
-          3
+          true
         ),
         Arguments.of(
           """
@@ -223,7 +223,7 @@ class PublicApiCheckerTest {
           """,
           "Method with multiple javadocs",
           (TreeExtractor) cut -> ((ClassTree) cut.types().get(0)).members().get(0),
-          2
+          true
         ),
         Arguments.of(
           """
@@ -239,7 +239,7 @@ class PublicApiCheckerTest {
           """,
           "Field with multiple javadocs",
           (TreeExtractor) cut -> ((ClassTree) cut.types().get(0)).members().get(0),
-          2
+          true
         ),
         Arguments.of(
           """
@@ -251,7 +251,7 @@ class PublicApiCheckerTest {
           """,
           "Traditional and markdown javadoc",
           (TreeExtractor) cut -> cut.types().get(0),
-          2
+          true
         ),
         Arguments.of(
           """
@@ -260,17 +260,17 @@ class PublicApiCheckerTest {
           """,
           "Markdown javadoc",
           (TreeExtractor) cut -> cut.types().get(0),
-          1
+          false
         ),
         Arguments.of(
-          "class A { void foo() { int x = 1 + 2; } }",
-          "Non-API kind returns zero",
+          "class A { void foo() { /** first */ /** second */ return; } }",
+          "Non-API kind with adjacent javadocs",
           (TreeExtractor) cut -> {
             ClassTree classTree = (ClassTree) cut.types().get(0);
             MethodTree method = (MethodTree) classTree.members().get(0);
             return method.block().body().get(0);
           },
-          0
+          false
         )
       );
     }

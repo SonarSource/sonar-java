@@ -137,14 +137,20 @@ public class PublicApiChecker {
       .reduce((first, second) -> second);
   }
 
-  public static int getApiJavadocsCount(Tree tree) {
+  public static boolean hasDanglingJavadoc(Tree tree) {
     if (!tree.is(API_KINDS)) {
-      return 0;
+      return false;
     }
-    return (int) tree.firstToken()
-      .trivias()
-      .stream()
-      .filter(trivia -> trivia.isComment(CommentKind.JAVADOC, CommentKind.MARKDOWN))
-      .count();
+
+    SyntaxTrivia closestJavadoc = null;
+    for (SyntaxTrivia trivia : tree.firstToken().trivias().reversed()) {
+      if (trivia.isComment(CommentKind.JAVADOC, CommentKind.MARKDOWN)) {
+        if (closestJavadoc != null) {
+          return closestJavadoc.range().start().line() - trivia.range().end().line() <= 1;
+        }
+        closestJavadoc = trivia;
+      }
+    }
+    return false;
   }
 }
