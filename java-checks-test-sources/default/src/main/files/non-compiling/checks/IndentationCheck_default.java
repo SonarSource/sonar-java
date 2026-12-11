@@ -1,5 +1,22 @@
 import java.util.stream.IntStream;
 
+public class InlineMethodBodyIndentation {
+  public static void main(String[] args) {
+    System.out.println("Hello, World!");
+  }
+  void hello() {
+     System.out.println("Good morning!"); // Noncompliant {{Make this line start after 4 spaces instead of 5 in order to indent the code consistently. (Indentation level is at 2.)}}
+  }
+  int oneLineMethod() { return 100; } // Compliant
+
+  int inlineBodyAfterMultilineSignature(
+    int value) { return value; } // Compliant
+
+  void inlineBodyWithMisindentedNextStatement() { hello(); // Compliant
+   hello(); // Noncompliant {{Make this line start after 4 spaces instead of 3 in order to indent the code consistently. (Indentation level is at 2.)}}
+  }
+}
+
 class TestSwitch {
 
   public record QonId(String value) {

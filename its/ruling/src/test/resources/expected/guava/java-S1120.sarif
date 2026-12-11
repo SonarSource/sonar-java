@@ -57137,30 +57137,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Make this line start after 8 spaces instead of 36 in order to indent the code consistently. (Indentation level is at 4.)"
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/cache/LongAdder.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 56,
-            "startColumn" : 1,
-            "endLine" : 56,
-            "endColumn" : 52
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1120",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Make this line start after 6 spaces instead of 4 in order to indent the code consistently. (Indentation level is at 4.)"
       },
       "locations" : [ {
@@ -57871,30 +57847,6 @@
             "startColumn" : 1,
             "endLine" : 109,
             "endColumn" : 40
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1120",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Make this line start after 12 spaces instead of 23 in order to indent the code consistently. (Indentation level is at 4.)"
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/cache/Striped64.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 97,
-            "startColumn" : 1,
-            "endLine" : 97,
-            "endColumn" : 36
           }
         }
       } ],
@@ -403865,30 +403817,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Make this line start after 12 spaces instead of 41 in order to indent the code consistently. (Indentation level is at 4.)"
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/util/concurrent/ServiceManager.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 780,
-            "startColumn" : 1,
-            "endLine" : 780,
-            "endColumn" : 60
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1120",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Make this line start after 8 spaces instead of 4 in order to indent the code consistently. (Indentation level is at 4.)"
       },
       "locations" : [ {
@@ -403903,30 +403831,6 @@
             "startColumn" : 1,
             "endLine" : 780,
             "endColumn" : 60
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1120",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Make this line start after 12 spaces instead of 40 in order to indent the code consistently. (Indentation level is at 4.)"
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/util/concurrent/ServiceManager.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 781,
-            "startColumn" : 1,
-            "endLine" : 781,
-            "endColumn" : 59
           }
         }
       } ],
