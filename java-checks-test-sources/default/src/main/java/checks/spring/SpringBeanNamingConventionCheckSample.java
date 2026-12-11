@@ -95,6 +95,22 @@ public class SpringBeanNamingConventionCheckSample {
   SomeTestClass springPrefixedBean() {
     return null;
   }
+
+  @Bean
+  Object awsRegistries(
+    @Qualifier(KclBeanNames.CONTAINER_REGISTRY_BEAN_NAME) Object kinesis,
+    @Qualifier(value = "io.awspring.cloud.messaging.internalEndpointRegistryBeanName") Object sqs) {
+    return null;
+  }
+
+  @Bean(name = KclBeanNames.CONTAINER_REGISTRY_BEAN_NAME) // Noncompliant
+  Object applicationRegistry() {
+    return null;
+  }
+
+  static class KclBeanNames {
+    static final String CONTAINER_REGISTRY_BEAN_NAME = "io.awspring.cloud.kinesis.internalContainerRegistry";
+  }
 }
 
 @Configuration("my_config") // Noncompliant
@@ -121,20 +137,17 @@ class MyComponent1 {}
 @Component("myComponent") // Compliant
 class MyComponent2 {}
 
-@Qualifier("my_qualifier") // Noncompliant
+@Qualifier("my_qualifier")
 class MyQualifier1 {}
 
 @Qualifier("myQualifier") // Compliant
 class MyQualifier2 {}
 
-@Qualifier("com.example.myBean") // Noncompliant
+@Qualifier("com.example.myBean")
 class ApplicationBeanQualifier {}
 
-@Qualifier("org.springframeworkish.myBean") // Noncompliant
-class SimilarPrefixQualifier {}
-
 @Component("my_component") // Noncompliant
-@Qualifier("my_qualifier") // Noncompliant
+@Qualifier("my_qualifier")
 class MyComponentAndQualifier1 {}
 
 @Repository("my_repository") // Noncompliant
