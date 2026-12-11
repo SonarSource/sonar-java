@@ -171,11 +171,11 @@ final class CompilerWarnings extends BaseTreeVisitor {
     boolean widening = !cast.isUnknown() && !operand.isUnknown() && !uncheckedConversion && operand.isSubtypeOf(cast) && CastChecks.satisfiesBounds(tree, operand)
       && sema.substitution().preservesArguments(operand, cast) && !CastChecks.changesTypeFor(tree, operand, sema.substitution())
       && !isResultOfArgumentLambda(tree);
-    boolean identity = widening && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
+    boolean identity = widening && !CastChecks.isRawCastOfThis(tree) && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
       && elementType(cast).typeArguments().isEmpty() == elementType(operand).typeArguments().isEmpty();
     boolean narrowing = cast.isTypeVar() && !operand.isSubtypeOf(cast);
     boolean acceptedAsIs = !cast.isUnknown() && !operand.isUnknown() && !narrowing && !uncheckedConversion &&!CastChecks.changesTypeFor(tree, operand, sema.substitution())
-      && CastChecks.castKeepsValue(operand, cast, sema.substitution())
+      && CastChecks.castKeepsValue(operand, cast, sema.substitution()) && !(cast.isPrimitive() && isResultOfArgumentLambda(tree))
       && assignedTo(tree).filter(target -> !target.isUnknown() && (!cast.isPrimitive() || target.isPrimitive())
         && CastChecks.isAssignable(operand, target, sema.substitution())).isPresent();
     if ((identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) && !CastChecks.fixesInference(tree, operand)) {

@@ -30,6 +30,7 @@ import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BlockTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
@@ -52,14 +53,26 @@ final class CastChecks {
   private CastChecks() {
   }
 
-  /** Whether the cast is an argument of a generic method and names another type than the operand has: it can fix what the call infers. */
+  /**
+   * Whether the cast is an argument of a generic method, names another type than the operand has, and the parameter it is passed to
+   * mentions a type variable: it can fix what the call infers.
+   */
   static boolean fixesInference(TypeCastTree cast, Type operand) {
+    Tree child = cast;
     Tree parent = cast.parent();
     while (parent instanceof ParenthesizedTree) {
+      child = parent;
       parent = parent.parent();
     }
     return parent instanceof Arguments arguments && calledMethod(arguments) instanceof Symbol.MethodSymbol method
-      && method.isParametrizedMethod() && !displayName(cast.symbolType()).equals(displayName(operand));
+      && method.isParametrizedMethod() && !displayName(cast.symbolType()).equals(displayName(operand))
+      && parameterMayDependOnTypeVariable(method, arguments.indexOf(child));
+  }
+
+  private static boolean parameterMayDependOnTypeVariable(Symbol.MethodSymbol method, int index) {
+    List<Type> parameters = method.parameterTypes();
+    return method.isVarArgsMethod() || index < 0 || index >= parameters.size() || parameters.get(index).isUnknown()
+      || Substitution.mentionsTypeVariable(parameters.get(index));
   }
 
   /** Whether the cast is the result of a lambda passed as an argument: it can fix the type the call infers. */
@@ -72,6 +85,12 @@ final class CastChecks {
       parent = parent.parent();
     }
     return parent instanceof LambdaExpressionTree lambda && lambda.parent() instanceof Arguments;
+  }
+
+  /** Whether the cast names a generic class without type arguments for {@code this}: the cast is an unchecked conversion. */
+  static boolean isRawCastOfThis(TypeCastTree cast) {
+    return cast.symbolType().isRawType() && ExpressionUtils.skipParentheses(cast.expression()) instanceof IdentifierTree identifier
+      && "this".equals(identifier.name());
   }
 
   /** The innermost element type of an array type; the type itself otherwise. */
