@@ -34,7 +34,9 @@ final class OverloadRanking {
 
   /** The overload that matches {@code arguments} when {@code candidate} is more specific than {@code current}. */
   Symbol.MethodSymbol preferOverload(Symbol.MethodSymbol current, @Nullable Symbol.MethodSymbol candidate, List<Type> arguments, Set<Integer> functions) {
-    if (candidate == null || candidate == current || candidate.isUnknown() || !MemberLookup.arityMatches(candidate, arguments.size())) {
+    if (candidate == null || candidate == current || candidate.isUnknown()
+      || current.signature().equals(candidate.signature())
+      || !MemberLookup.arityMatches(candidate, arguments.size())) {
       return current;
     }
     if (!functions.isEmpty() && sema.lookup().takesNoFunction(candidate, functions)) {

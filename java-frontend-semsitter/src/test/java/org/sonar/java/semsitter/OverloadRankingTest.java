@@ -190,6 +190,15 @@ class OverloadRankingTest {
     assertThat(OverloadRanking.moreSpecific(valueOf(OBJECT), valueOf("int"))).isFalse();
   }
 
+  @Test
+  void prefer_overload_keeps_current_when_candidate_has_same_signature() {
+    JMethodSymbol declared = valueOf(OBJECT);
+    JMethodSymbol substituted = declared.withSignature(List.of(fixtures.type("java.lang.Integer")), fixtures.type(STRING));
+
+    assertThat(fixtures.sema.overloads().preferOverload(declared, substituted, List.of(fixtures.primitive("int")), Set.of()))
+      .isSameAs(declared);
+  }
+
   private JMethodSymbol valueOf(String... parameters) {
     return fixtures.method(STRING, VALUE_OF, parameters);
   }
