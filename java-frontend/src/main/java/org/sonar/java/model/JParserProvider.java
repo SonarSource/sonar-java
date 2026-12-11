@@ -34,6 +34,11 @@ public interface JParserProvider {
   /** Whether the parsers of this provider must be used for the analysis in progress. At most one provider may be enabled at a time. */
   boolean isEnabled();
 
+  /** Whether this provider supplies the default frontend used when no other provider is enabled. */
+  default boolean isDefault() {
+    return false;
+  }
+
   JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
     boolean shouldUseJdkReleaseOption);
 }

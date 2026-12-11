@@ -22,7 +22,6 @@ import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.sonar.api.config.Configuration;
-import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.model.RegisteredParserProviders.CreatedParser;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
@@ -80,14 +79,16 @@ class JParserProvidersTest {
 
     JParserProviders.configure(settings(Map.of()));
 
-    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
   }
 
   @Test
   void default_frontend_is_used_when_no_discovered_provider_is_enabled() {
     JParserProviders.configure(settings(Map.of()));
 
-    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
   }
 
   @Test

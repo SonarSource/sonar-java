@@ -47,6 +47,17 @@ public final class RegisteredParserProviders {
     }
   }
 
+  public static final class Default extends Registered {
+    public Default() {
+      super("default");
+    }
+
+    @Override
+    public boolean isDefault() {
+      return true;
+    }
+  }
+
   public record CreatedParser(String provider, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean ignoreUnnamedModule) implements JParser {
     @Override
     public void parse(Iterable<InputFile> inputFiles, BooleanSupplier isCanceled, AnalysisProgress analysisProgress, BiConsumer<InputFile, JParseResult> action) {
