@@ -3,6 +3,7 @@ package checks.spring;
 
 import org.springframework.beans.factory.annotation.Autowire;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.AnnotationConfigUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
@@ -79,6 +80,37 @@ public class SpringBeanNamingConventionCheckSample {
   SomeTestClass myBean11() {
     return null;
   }
+
+  @Bean
+  Object injected(@Qualifier(AnnotationConfigUtils.CONFIGURATION_ANNOTATION_PROCESSOR_BEAN_NAME) Object processor) {
+    return processor;
+  }
+
+  @Bean
+  Object injectedByLiteral(@Qualifier(value = "org.springframework.context.annotation.internalAutowiredAnnotationProcessor") Object processor) {
+    return processor;
+  }
+
+  @Bean(name = "org.springframework.context.annotation.internalAutowiredAnnotationProcessor") // Noncompliant
+  SomeTestClass springPrefixedBean() {
+    return null;
+  }
+
+  @Bean
+  Object awsRegistries(
+    @Qualifier(KclBeanNames.CONTAINER_REGISTRY_BEAN_NAME) Object kinesis,
+    @Qualifier(value = "io.awspring.cloud.messaging.internalEndpointRegistryBeanName") Object sqs) {
+    return null;
+  }
+
+  @Bean(name = KclBeanNames.CONTAINER_REGISTRY_BEAN_NAME) // Noncompliant
+  Object applicationRegistry() {
+    return null;
+  }
+
+  static class KclBeanNames {
+    static final String CONTAINER_REGISTRY_BEAN_NAME = "io.awspring.cloud.kinesis.internalContainerRegistry";
+  }
 }
 
 @Configuration("my_config") // Noncompliant
@@ -105,14 +137,17 @@ class MyComponent1 {}
 @Component("myComponent") // Compliant
 class MyComponent2 {}
 
-@Qualifier("my_qualifier") // Noncompliant
+@Qualifier("my_qualifier")
 class MyQualifier1 {}
 
 @Qualifier("myQualifier") // Compliant
 class MyQualifier2 {}
 
+@Qualifier("com.example.myBean")
+class ApplicationBeanQualifier {}
+
 @Component("my_component") // Noncompliant
-@Qualifier("my_qualifier") // Noncompliant
+@Qualifier("my_qualifier")
 class MyComponentAndQualifier1 {}
 
 @Repository("my_repository") // Noncompliant

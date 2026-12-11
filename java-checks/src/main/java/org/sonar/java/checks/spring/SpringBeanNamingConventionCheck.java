@@ -17,9 +17,7 @@
 package org.sonar.java.checks.spring;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.regex.Pattern;
-import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.checks.helpers.ExpressionsHelper;
@@ -35,7 +33,6 @@ import org.sonar.plugins.java.api.tree.Tree;
 public class SpringBeanNamingConventionCheck extends IssuableSubscriptionVisitor {
 
   private static final List<String> ANNOTATIONS_TO_CHECK = List.of(
-    "org.springframework.beans.factory.annotation.Qualifier",
     SpringUtils.BEAN_ANNOTATION,
     SpringUtils.CONFIGURATION_ANNOTATION,
     SpringUtils.CONTROLLER_ANNOTATION,
@@ -54,21 +51,13 @@ public class SpringBeanNamingConventionCheck extends IssuableSubscriptionVisitor
   @Override
   public void visitNode(Tree tree) {
     var annotation = (AnnotationTree) tree;
-    ANNOTATIONS_TO_CHECK.stream().filter(a -> annotation.symbolType().is(a)).findFirst()
-      .map(a -> getNoncompliantNameArgument(annotation))
+    if (ANNOTATIONS_TO_CHECK.stream().noneMatch(annotation.symbolType()::is)) {
+      return;
+    }
+    annotation.arguments().stream()
+      .filter(arg -> breaksNamingConvention(getArgValue(arg)))
+      .findFirst()
       .ifPresent(n -> reportIssue(n, "Rename this bean to match the regular expression '" + NAMING_CONVENTION.pattern() + "'."));
-  }
-
-  @CheckForNull
-  private static ExpressionTree getNoncompliantNameArgument(AnnotationTree annotation) {
-    return annotation.arguments().stream()
-      .map(arg -> {
-        if (breaksNamingConvention(getArgValue(arg))) {
-          return arg;
-        } else  {
-          return null;
-        }
-      }).filter(Objects::nonNull).findFirst().orElse(null);
   }
 
   private static ExpressionTree getArgValue(ExpressionTree argument) {
@@ -88,9 +77,8 @@ public class SpringBeanNamingConventionCheck extends IssuableSubscriptionVisitor
   private static boolean breaksNamingConvention(@Nullable ExpressionTree nameTree) {
     if (nameTree == null) {
       return false;
-    } else {
-      var name = ExpressionsHelper.getConstantValueAsString(nameTree).value();
-      return name != null && !NAMING_CONVENTION.matcher(name).matches();
     }
+    var name = ExpressionsHelper.getConstantValueAsString(nameTree).value();
+    return name != null && !NAMING_CONVENTION.matcher(name).matches();
   }
 }
