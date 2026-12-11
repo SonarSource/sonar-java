@@ -3,6 +3,7 @@ package checks.spring;
 
 import org.springframework.beans.factory.annotation.Autowire;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.AnnotationConfigUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
@@ -79,6 +80,21 @@ public class SpringBeanNamingConventionCheckSample {
   SomeTestClass myBean11() {
     return null;
   }
+
+  @Bean
+  Object injected(@Qualifier(AnnotationConfigUtils.CONFIGURATION_ANNOTATION_PROCESSOR_BEAN_NAME) Object processor) {
+    return processor;
+  }
+
+  @Bean
+  Object injectedByLiteral(@Qualifier(value = "org.springframework.context.annotation.internalAutowiredAnnotationProcessor") Object processor) {
+    return processor;
+  }
+
+  @Bean(name = "org.springframework.context.annotation.internalAutowiredAnnotationProcessor") // Noncompliant
+  SomeTestClass springPrefixedBean() {
+    return null;
+  }
 }
 
 @Configuration("my_config") // Noncompliant
@@ -110,6 +126,12 @@ class MyQualifier1 {}
 
 @Qualifier("myQualifier") // Compliant
 class MyQualifier2 {}
+
+@Qualifier("com.example.myBean") // Noncompliant
+class ApplicationBeanQualifier {}
+
+@Qualifier("org.springframeworkish.myBean") // Noncompliant
+class SimilarPrefixQualifier {}
 
 @Component("my_component") // Noncompliant
 @Qualifier("my_qualifier") // Noncompliant
