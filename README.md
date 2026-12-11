@@ -80,6 +80,10 @@ Testing
 
 To run tests locally, follow these instructions.
 
+### Tools
+
+Install [mise](https://mise.jdx.dev/), then run `mise install` from the repository root. It installs the JDK and Maven versions of [`mise.toml`](mise.toml) and downloads the Maven dependencies. Run `mise run doctor` to check the setup, and `mise tasks` to list the build and test tasks. CI runs the same tasks.
+
 ### Java versions
 
 You need `Java 26` to compile and run the Unit Tests of the project and `Java 21` to run most Integration Tests (ITs).

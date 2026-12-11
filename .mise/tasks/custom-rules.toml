@@ -1,0 +1,10 @@
+["doctor:test:custom-rules"]
+extends = "doctor-check"
+vars = { check = 'java -version && mvn --version', cache = '{{ vars.maven_ready }}' }
+
+["test:custom-rules"]
+description = "Build and test the custom rules example with the oldest supported SonarQube API"
+depends = ["deps:repox-warn"]
+dir = "docs/java-custom-rules-example"
+shell = "bash -c"
+run = "mvn -B clean package -f pom_SQ_10_6_LATEST.xml"

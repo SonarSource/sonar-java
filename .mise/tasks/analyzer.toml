@@ -1,0 +1,44 @@
+["deps:analyzer"]
+description = "Download the Maven dependencies and install the analyzer modules in the local Maven repository (no tests)"
+depends = ["deps:repox-warn", "deps:maven-warn"]
+shell = "bash -c"
+run = "mvn -B -q install -DskipTests -pl '!its/scanner-integration-tests'"
+
+["doctor:build:analyzer"]
+extends = "doctor-check"
+vars = { check = 'java -version && mvn --version && {{ vars.maven_settings_ready }}', cache = '{{ vars.maven_ready }}' }
+
+["build:analyzer"]
+description = "Build the analyzer and the plugin and install them in the local Maven repository (no tests). Pass extra options to Maven."
+depends = ["deps:repox-warn", "deps:maven-warn"]
+shell = "bash -c"
+run = "mvn -B install -DskipTests"
+
+["doctor:test:analyzer"]
+extends = "doctor-check"
+vars = { check = 'java -version && mvn --version && {{ vars.maven_settings_ready }}', cache = '{{ vars.maven_ready }}' }
+
+["test:analyzer"]
+description = "Build the analyzer and the plugin and run the unit tests. Pass extra options to Maven, for example -pl java-checks -Dtest=AbsOnNegativeCheckTest"
+depends = ["deps:repox-warn", "deps:maven-warn"]
+shell = "bash -c"
+run = "mvn -B clean verify"
+
+["test:analyzer:sanity"]
+description = "Compile the rule test sources and check that no rule crashes on them"
+depends = ["deps:repox-warn", "deps:maven-warn"]
+shell = "bash -c"
+run = [
+  "mvn -B -f java-checks-test-sources/pom.xml clean compile",
+  "mvn -B -e -V -f sonar-java-plugin/pom.xml verify -Psanity -Dtest=SanityTest",
+]
+
+["doctor:verify:licenses"]
+extends = "doctor-check"
+vars = { check = 'java -version && mvn --version && {{ vars.maven_settings_ready }}', cache = '{{ vars.maven_ready }}' }
+
+["verify:licenses"]
+description = "Check the licenses of the third-party Maven dependencies"
+depends = ["deps:repox-warn", "deps:maven-warn"]
+shell = "bash -c"
+run = 'mvn -B org.codehaus.mojo:license-maven-plugin:aggregate-add-third-party "-Dlicense.missingFile={{ config_root }}/missing-dep-licenses.properties" -DuseMissingFile'
