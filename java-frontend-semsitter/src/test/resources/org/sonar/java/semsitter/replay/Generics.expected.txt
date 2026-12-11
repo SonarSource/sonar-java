@@ -241,11 +241,11 @@ BLOCK @23:61
 TOKEN @23:61
 RETURN_STATEMENT @24:7
 TOKEN @24:7
-NEW_CLASS @24:14 new Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+NEW_CLASS @24:14 new Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
   details declared false usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @24:14
 PARAMETERIZED_TYPE @24:18 : Generics$Box
-IDENTIFIER @24:18 id Box Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+IDENTIFIER @24:18 id Box Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
 TOKEN @24:18
 TYPE_ARGUMENTS @24:21
 TOKEN @24:21
@@ -354,11 +354,11 @@ TOKEN @31:13
 IDENTIFIER @31:15 id box Generics.box [v package] : Generics$Box<java.lang.String> : Generics$Box<java.lang.String>
 TOKEN @31:15
 TOKEN @31:19
-NEW_CLASS @31:21 new Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+NEW_CLASS @31:21 new Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
   details declared false usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing Box flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @31:21
 PARAMETERIZED_TYPE @31:25 : Generics$Box
-IDENTIFIER @31:25 id Box Box.<init> [m package] : ? (?) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
+IDENTIFIER @31:25 id Box Box.<init> [m package] : ? (E erasure java.lang.Object) returns void throws [] sig Generics$Box#<init>(Ljava/lang/Object;)V : Generics$Box
 TOKEN @31:25
 TYPE_ARGUMENTS @31:28
 TOKEN @31:28
