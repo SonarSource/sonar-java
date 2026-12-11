@@ -28,11 +28,19 @@ public class RedosCheckSample {
 
   void alwaysExponential(String str) {
     str.matches("(.*,)*?"); // Noncompliant {{Make sure the regex used here, which is vulnerable to exponential runtime due to backtracking, cannot lead to denial of service.}}
-//      ^^^^^^^
+//      ^^^^^^^   ^^<
     str.matches("(.?,)*?"); // Noncompliant {{Make sure the regex used here, which is vulnerable to exponential runtime due to backtracking, cannot lead to denial of service.}}
     str.matches("(a|.a)*?"); // Noncompliant {{Make sure the regex used here, which is vulnerable to exponential runtime due to backtracking, cannot lead to denial of service.}}
+//      ^^^^^^^   ^^^^<
     str.matches("(?:.*,)*(X)\\1"); // Noncompliant {{Make sure the regex used here, which is vulnerable to exponential runtime due to backtracking, cannot lead to denial of service.}}
     str.matches("(.*,)*\\1"); // Noncompliant {{Make sure the regex used here, which is vulnerable to exponential runtime due to backtracking, cannot lead to denial of service.}}
+  }
+
+  void mixedBacktracking(String str) {
+    str.matches("x*x*(.*,)*?"); // Noncompliant
+//      ^^^^^^^       ^^<
+    str.matches("(.*,)*?x*x*"); // Noncompliant
+//      ^^^^^^^   ^^<
   }
 
   void polynomialInJava9(String str) {
@@ -138,6 +146,14 @@ public class RedosCheckSample {
     str.matches("(?s)x*.*");
     str.matches("x*(?s)*"); // Coverage
     str.matches("(.*,)*("); // Rule is not applied to syntactically invalid regular expressions
+  }
+
+
+  void equalSeverityCauses(String str) {
+    str.matches("(a|.a)*x(.*,)*\\1"); // Noncompliant
+//      ^^^^^^^   ^^^^<   ^^<
+    str.matches("(.*,)*x(a|.a)*\\1"); // Noncompliant
+//      ^^^^^^^   ^^<    ^^^^<
   }
 
 }
