@@ -519,7 +519,7 @@ class JavaFrontendTest {
     assertThat(sensorContext.allAnalysisErrors()).isEmpty();
     String allLogs = String.join("\n", logTester.logs());
     assertThat(allLogs)
-      .doesNotContain("Using ECJ batch to parse source files.")
+      .doesNotContain("Using batch mode to parse")
       .contains("2 source files to be analyzed");
     assertThat(mainCodeIssueScannerAndFilter.scanFileInvocationCount).isEqualTo(2);
     assertThat(testCodeIssueScannerAndFilter.scanFileInvocationCount).isZero();
@@ -832,7 +832,7 @@ class JavaFrontendTest {
     String allLogs = String.join("\n", logTester.logs());
     assertThat(allLogs)
       .doesNotContain("Unresolved imports/types")
-      .contains("Using ECJ batch to parse 2 Main and Test java source files in a single batch.");
+      .contains("Using batch mode to parse 2 Main and Test java source files in a single batch.");
   }
 
   @Test
@@ -844,7 +844,7 @@ class JavaFrontendTest {
     String allLogs = String.join("\n", logTester.logs());
     assertThat(allLogs)
       .doesNotContain("Unresolved imports/types")
-      .containsOnlyOnce("Using ECJ batch to parse 2 Main java source files with batch size 1 KB.");
+      .containsOnlyOnce("Using batch mode to parse 2 Main java source files with batch size 1 KB.");
   }
 
   @Test
@@ -858,7 +858,7 @@ class JavaFrontendTest {
     assertThat(allLogs)
       .doesNotContain("Unresolved imports/types")
       .doesNotContainPattern("Scanning with batch size .*")
-      .contains("Using ECJ batch to parse 2 Main java source files in a single batch.");
+      .contains("Using batch mode to parse 2 Main java source files in a single batch.");
   }
 
   @Test
@@ -870,7 +870,7 @@ class JavaFrontendTest {
     String allLogs = String.join("\n", logTester.logs());
     assertThat(allLogs)
       .contains("Unresolved imports/types")
-      .contains("Using ECJ batch to parse 2 Main java source files with batch size 0 KB.");
+      .contains("Using batch mode to parse 2 Main java source files with batch size 0 KB.");
   }
 
   @Test
