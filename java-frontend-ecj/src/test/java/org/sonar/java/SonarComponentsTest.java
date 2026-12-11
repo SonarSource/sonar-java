@@ -722,7 +722,7 @@ class SonarComponentsTest {
   }
 
   @Test
-  void jsp_classpath_should_include_plugin() {
+  void jsp_classpath_should_include_plugin() throws Exception {
     SensorContextTester sensorContextTester = SensorContextTester.create(new File(""));
     TestFileSystem fs = sensorContextTester.fileSystem();
 
@@ -730,7 +730,7 @@ class SonarComponentsTest {
     File someJar = new File("some.jar");
     when(javaClasspath.getElements()).thenReturn(Collections.singletonList(someJar));
 
-    File plugin = new File("target/classes");
+    File plugin = Path.of(SonarComponents.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toFile();
     SonarComponents sonarComponents = new SonarComponents(fileLinesContextFactory, fs, javaClasspath, mock(ClasspathForTest.class),
       checkFactory, context.activeRules());
     List<String> jspClassPath = sonarComponents.getJspClasspath().stream().map(File::getAbsolutePath).toList();
