@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.semantic.SymbolMetadata;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ArrayTypeTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
@@ -153,6 +154,12 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   /** The view of the functional method a lambda implements, with an identity of its own: two lambdas are never the same symbol. */
   JMethodSymbol lambdaView(String lambdaId) {
     return withSignature(lambdaId, parameterTypes, returnTypeSymbol.type());
+  }
+
+  JMethodSymbol withMetadata(SymbolMetadata extra) {
+    JMethodSymbol view = withSignature(parameterTypes, returnTypeSymbol.type());
+    view.metadata(JSymbolMetadata.overlay(metadata(), extra));
+    return view;
   }
 
   @Override
