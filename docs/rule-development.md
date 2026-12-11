@@ -1,3 +1,8 @@
+---
+title: 'SonarJava rule development'
+description: 'Module structure, rule API, test conventions and ruling tests of the SonarJava rules.'
+---
+
 # SonarJava rule development
 
 This guide describes the module structure, the rule API and the rule tests.

@@ -1,3 +1,8 @@
+---
+title: 'Writing Custom Java Rules 101'
+description: 'How to write, test and package custom Java rules in a SonarQube plugin.'
+---
+
 Writing Custom Java Rules 101
 ==========
 
