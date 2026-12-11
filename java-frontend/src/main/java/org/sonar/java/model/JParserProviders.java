@@ -43,6 +43,10 @@ public final class JParserProviders {
     configured = discovered;
   }
 
+  static void reset() {
+    configured = null;
+  }
+
   private static List<JParserProvider> discover() {
     return ServiceLoader.load(JParserProvider.class, JParserProviders.class.getClassLoader())
       .stream().map(ServiceLoader.Provider::get).toList();
@@ -70,7 +74,7 @@ public final class JParserProviders {
     return chosen.create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
   }
 
-  private static JParserProvider selectDefault(List<JParserProvider> providers) {
+  static JParserProvider selectDefault(List<JParserProvider> providers) {
     List<JParserProvider> defaults = providers.stream().filter(JParserProvider::isDefault).toList();
     if (defaults.isEmpty()) {
       throw new IllegalStateException("No default parser provider is available.");

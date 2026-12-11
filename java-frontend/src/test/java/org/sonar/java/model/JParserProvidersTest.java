@@ -118,6 +118,32 @@ class JParserProvidersTest {
       .hasMessage("alpha fails at enabled");
   }
 
+  @Test
+  void default_frontend_is_discovered_lazily_when_not_configured() {
+    JParserProviders.reset();
+
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
+  }
+
+  @Test
+  void missing_default_provider_fails() {
+    List<JParserProvider> providers = List.of(new RegisteredParserProviders.Alpha());
+
+    assertThatThrownBy(() -> JParserProviders.selectDefault(providers))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessage("No default parser provider is available.");
+  }
+
+  @Test
+  void several_default_providers_fail() {
+    List<JParserProvider> providers = List.of(new RegisteredParserProviders.Default(), new RegisteredParserProviders.Default());
+
+    assertThatThrownBy(() -> JParserProviders.selectDefault(providers))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessageStartingWith("Several default parser providers are registered: ");
+  }
+
   private static Configuration settings(Map<String, String> properties) {
     MapSettings settings = new MapSettings();
     properties.forEach(settings::setProperty);
