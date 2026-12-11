@@ -27,6 +27,7 @@ public final class EcjParserProvider implements JParserProvider {
 
   @Override
   public void configure(Configuration configuration) {
+    // ECJ needs no configuration.
   }
 
   @Override
