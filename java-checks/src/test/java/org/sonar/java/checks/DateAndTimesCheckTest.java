@@ -33,7 +33,7 @@ class DateAndTimesCheckTest {
     CheckVerifier.newVerifier()
       .onFile(SAMPLE)
       .withCheck(CHECK)
-      .withJavaVersion(8)
+      .withJavaVersion(11)
       .verifyIssues();
   }
 

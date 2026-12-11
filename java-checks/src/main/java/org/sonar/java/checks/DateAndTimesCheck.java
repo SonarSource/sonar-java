@@ -79,7 +79,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
   private void checkVariable(VariableTree variable) {
     Tree parent = variable.parent();
-    if (parent.is(Tree.Kind.LAMBDA_EXPRESSION) && variable.type().is(Tree.Kind.INFERED_TYPE)) {
+    if (parent.is(Tree.Kind.LAMBDA_EXPRESSION) && variable.type().is(Tree.Kind.INFERED_TYPE, Tree.Kind.VAR_TYPE)) {
       return;
     }
     if (parent instanceof MethodTree method && method.is(Tree.Kind.METHOD) && !Boolean.FALSE.equals(method.isOverriding())) {

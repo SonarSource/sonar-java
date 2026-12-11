@@ -101,6 +101,7 @@ class DateAndTimesCheckSample {
   void lambdaParameters(List<Date> dates) { // Noncompliant
 //                                 ^^^^^
     dates.forEach(date -> date.getTime());
+    dates.forEach((var date) -> date.getTime());
     dates.forEach((Date date) -> date.getTime()); // Noncompliant
 //                      ^^^^
   }
