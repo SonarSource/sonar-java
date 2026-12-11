@@ -42,7 +42,7 @@ class DateAndTimesCheckTest {
     CheckVerifier.newVerifier()
       .onFile(UNRESOLVED_SAMPLE)
       .withCheck(CHECK)
-      .verifyIssues();
+      .verifyNoIssues();
   }
 
   @Test

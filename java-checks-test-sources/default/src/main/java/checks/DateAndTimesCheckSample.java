@@ -78,8 +78,10 @@ class DateAndTimesCheckSample {
 //       ^^^^^^^^
     GregorianCalendar gregorianCalendar = new GregorianCalendar(); // Noncompliant
 //                    ^^^^^^^^^^^^^^^^^
-    Timestamp timestamp = new Timestamp(0);
-    Timestamp.from(Instant.now());
+    Timestamp timestamp = new Timestamp(0); // Noncompliant
+//            ^^^^^^^^^
+    Timestamp.from(Instant.now()); // Noncompliant
+//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     Object stored = Date.from(Instant.now());
     Calendar.Builder builder = new Calendar.Builder(); // Noncompliant
 //                   ^^^^^^^
@@ -111,6 +113,7 @@ class DateAndTimesCheckSample {
 //                        ^^^^^^^^^
     Date fromProject = ((api.loadDate()));
     Date fromJdbc = resultSet.getDate(1);
+    Timestamp timestampFromJdbc = resultSet.getTimestamp(2);
     List<Date> fromCompositeReturn = api.loadDates();
     Date fromStatic = ProjectApi.loadDefaultDate();
     Date fromConditional = peer == this ? (Date) resultSet.getDate(1) : new Date();
@@ -191,6 +194,11 @@ class DateAndTimesCheckSample {
     new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH);
     statement.setDate(1, valueOf(LocalDate.now()));
     statement.setTime(2, Time.valueOf(LocalTime.now()));
+    statement.setTimestamp(3, Timestamp.from(instant));
+    Timestamp timestamp = new Timestamp(0);
+    statement.setTimestamp(4, timestamp);
+    statement.setObject(5, Timestamp.from(instant)); // Noncompliant
+//                         ^^^^^^^^^^^^^^^^^^^^^^^
     api.acceptCalendars(GregorianCalendar.from(time), GregorianCalendar.from(time));
     api.acceptDateAndLabels(Date.from(instant));
     Calendar forwarded = new Calendar.Builder().build();

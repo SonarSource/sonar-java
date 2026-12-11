@@ -10,12 +10,9 @@ class DateAndTimesCheckUnresolvedSample {
   LocalDate jodaDate;
 
   void calls(UnavailableScheduler scheduler, Timer timer, TimerTask task, Instant instant) {
-    Date unknownSource = scheduler.loadDate(); // Noncompliant {{Use the "java.time" API for date and time.}}
-//       ^^^^^^^^^^^^^
-    scheduler.schedule(Date.from(instant)); // Noncompliant
-//                     ^^^^^^^^^^^^^^^^^^
-    timer.schedule(task, Date.from(instant), 1L, 2L); // Noncompliant
-//                       ^^^^^^^^^^^^^^^^^^
+    Date unknownSource = scheduler.loadDate();
+    scheduler.schedule(Date.from(instant));
+    timer.schedule(task, Date.from(instant), 1L, 2L);
   }
 
   static class Callback extends UnavailableCallback {

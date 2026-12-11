@@ -48,7 +48,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
   private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
   private static final Set<String> LEGACY_TYPES = Set.of(
-    "java.sql.Time", "java.sql.Date", "java.util.Date", "java.util.Calendar", "java.util.Calendar$Builder", "java.util.GregorianCalendar",
+    "java.sql.Time", "java.sql.Date", "java.sql.Timestamp", "java.util.Date", "java.util.Calendar", "java.util.Calendar$Builder", "java.util.GregorianCalendar",
     "java.text.DateFormat", "java.text.SimpleDateFormat");
 
   @Override
@@ -155,7 +155,9 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
       case ConditionalExpressionTree conditional -> isFromExternalApi(conditional.trueExpression()) || isFromExternalApi(conditional.falseExpression());
       case MethodInvocationTree invocation -> {
         Symbol.MethodSymbol method = invocation.methodSymbol();
-        yield !method.isUnknown() && !isLegacyApi(method) && containsLegacyType(invocation.symbolType()) && containsLegacyType(declaredMethod(method).returnType().type());
+        Type resultType = invocation.symbolType();
+        yield method.isUnknown() || resultType.isUnknown()
+          || (!isLegacyApi(method) && containsLegacyType(resultType) && containsLegacyType(declaredMethod(method).returnType().type()));
       }
       default -> false;
     };
@@ -178,9 +180,9 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
     Symbol.MethodSymbol target = switch (arguments.parent()) {
       case MethodInvocationTree invocation -> invocation.methodSymbol();
       case NewClassTree creation -> creation.methodSymbol();
-      default -> Symbol.MethodSymbol.UNKNOWN_METHOD;
+      default -> null;
     };
-    return !target.isUnknown() && !isLegacyApi(target) && requiresLegacyType(target, arguments, argument);
+    return target != null && (target.isUnknown() || (!isLegacyApi(target) && requiresLegacyType(target, arguments, argument)));
   }
 
   private static boolean requiresLegacyType(Symbol.MethodSymbol target, Arguments arguments, ExpressionTree argument) {
