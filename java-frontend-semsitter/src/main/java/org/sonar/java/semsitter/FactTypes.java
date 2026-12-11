@@ -37,6 +37,10 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 final class FactTypes {
 
   private static final String OBJECT = "java.lang.Object";
+  private static final String TERM = "java::";
+  private static final String ARRAY_TERM = "{array}(";
+  private static final String INSTANCE_TERM = "{instance}(";
+  private static final String WILDCARD_TERM = "{wildcard}(";
   private final JSema sema;
   private final Map<String, Symbol> placeholders = new HashMap<>();
   private final Map<String, List<Type>> descriptorParameters = new HashMap<>();
@@ -140,7 +144,18 @@ final class FactTypes {
     return values;
   }
 
-  Type typeFromName(String name) {
+  /**
+   * The type a fact names: a class, a primitive, a type variable item, an array or a structured SemSitter type term
+   * ({@code {array}(...)}, {@code {instance}(...)}, {@code {wildcard}(...)}). Unrecognized {@code {...}} terms stay unknown.
+   */
+  Type typeFromName(String id) {
+    String name = id.startsWith(TERM) ? id.substring(TERM.length()) : id;
+    if (name.startsWith("{")) {
+      return typeFromTerm(name);
+    }
+    if (name.endsWith(SemaFacts.ARRAY_SUFFIX)) {
+      return JType.array(sema, sema.asJType(typeFromName(name.substring(0, name.length() - SemaFacts.ARRAY_SUFFIX.length()))));
+    }
     if (SemaFacts.isTypeParameterId(name)) {
       if (sema.resolve(name) instanceof JTypeSymbol variable && variable.isTypeParameter()) {
         if (variable.type().isUnknown()) {
@@ -159,10 +174,72 @@ final class FactTypes {
     if (JSema.PRIMITIVES.contains(erased)) {
       return sema.primitiveType(erased);
     }
-    if (erased.endsWith(SemaFacts.ARRAY_SUFFIX)) {
-      return JType.array(sema, sema.asJType(typeFromName(erased.substring(0, erased.length() - SemaFacts.ARRAY_SUFFIX.length()))));
-    }
     return sema.getClassType(erased);
+  }
+
+  private Type typeFromTerm(String term) {
+    if (!term.endsWith(")")) {
+      return JType.unknown(sema);
+    }
+    if (term.startsWith(ARRAY_TERM)) {
+      String element = term.substring(ARRAY_TERM.length(), term.length() - 1);
+      return JType.array(sema, sema.asJType(typeFromName(element)));
+    }
+    if (term.startsWith(INSTANCE_TERM)) {
+      return instanceFromTerm(term.substring(INSTANCE_TERM.length(), term.length() - 1));
+    }
+    if (term.startsWith(WILDCARD_TERM)) {
+      return wildcardFromTerm(term.substring(WILDCARD_TERM.length(), term.length() - 1));
+    }
+    return JType.unknown(sema);
+  }
+
+  private Type instanceFromTerm(String body) {
+    List<String> parts = splitTermArgs(body);
+    if (parts.isEmpty()) {
+      return JType.unknown(sema);
+    }
+    List<JType> args = new ArrayList<>(Math.max(0, parts.size() - 1));
+    for (int i = 1; i < parts.size(); i++) {
+      args.add(sema.asJType(typeFromName(parts.get(i))));
+    }
+    return namedType(parts.get(0), args, false);
+  }
+
+  private Type wildcardFromTerm(String body) {
+    List<String> parts = splitTermArgs(body);
+    if (parts.size() == 1 && "@bound_kind=unbounded".equals(parts.get(0))) {
+      return JType.wildcard(sema, sema.asJType(sema.getClassType(OBJECT)));
+    }
+    if (parts.size() == 2 && "@bound_kind=extends".equals(parts.get(1))) {
+      return JType.wildcard(sema, sema.asJType(typeFromName(parts.get(0))));
+    }
+    if (parts.size() == 2 && "@bound_kind=super".equals(parts.get(1))) {
+      return JType.superWildcard(sema, sema.asJType(typeFromName(parts.get(0))));
+    }
+    return JType.unknown(sema);
+  }
+
+  private static List<String> splitTermArgs(String body) {
+    if (body.isEmpty()) {
+      return List.of();
+    }
+    List<String> parts = new ArrayList<>();
+    int depth = 0;
+    int start = 0;
+    for (int i = 0; i < body.length(); i++) {
+      char c = body.charAt(i);
+      if (c == '(') {
+        depth++;
+      } else if (c == ')') {
+        depth--;
+      } else if (c == ';' && depth == 0) {
+        parts.add(body.substring(start, i));
+        start = i + 1;
+      }
+    }
+    parts.add(body.substring(start));
+    return parts;
   }
 
   /** The parameter of a method no source declares: one symbol per method and position, whichever call it is seen from. */

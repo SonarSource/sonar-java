@@ -156,6 +156,42 @@ class FactTypesTest {
     assertThat(types.typeFromName("p.A::`").isTypeVar()).isFalse();
     assertThat(types.typeFromName("p.A::`x").isTypeVar()).isFalse();
     assertThat(types.typeFromName("int[]").fullyQualifiedName()).isEqualTo("int[]");
+    assertThat(types.typeFromName("java::p.G`1::`0[]")).satisfies(array -> {
+      assertThat(array.isArray()).isTrue();
+      assertThat(((Type.ArrayType) array).elementType().name()).isEqualTo("E");
+    });
+  }
+
+  @Test
+  void array_terms_are_the_arrays_of_their_element() {
+    assertThat(types.typeFromName("java::byte[]").fullyQualifiedName()).isEqualTo("byte[]");
+    assertThat(types.typeFromName("java::int[][]").fullyQualifiedName()).isEqualTo("int[][]");
+    assertThat(types.typeFromName("java::java.lang.String[]").fullyQualifiedName()).isEqualTo("java.lang.String[]");
+    assertThat(types.typeFromName("java::java.util.List`1[]").fullyQualifiedName()).isEqualTo("java.util.List[]");
+    assertThat(types.typeFromName("java::byte[]")).isEqualTo(types.typeFromName("byte[]"));
+    assertThat(types.typeFromName("java::{a1b2}").isUnknown()).isTrue();
+  }
+
+  @Test
+  void structured_type_terms_build_parameterized_array_and_wildcard_types() {
+    Type listOfString = types.typeFromName("java::{instance}(java.util.List<E>;java.lang.String)");
+    assertThat(listOfString.fullyQualifiedName()).isEqualTo("java.util.List");
+    assertThat(listOfString.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.String");
+
+    Type arrayOfList = types.typeFromName("java::{array}({instance}(java.util.List<E>;{wildcard}(java.lang.Number;@bound_kind=extends)))");
+    assertThat(arrayOfList.isArray()).isTrue();
+    Type element = ((Type.ArrayType) arrayOfList).elementType();
+    assertThat(element.fullyQualifiedName()).isEqualTo("java.util.List");
+    assertThat(element.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Number");
+
+    Type unbounded = types.typeFromName("java::{instance}(java.lang.Class<T>;{wildcard}(@bound_kind=unbounded))");
+    assertThat(unbounded.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Object");
+
+    Type superWildcard = types.typeFromName("java::{instance}(java.util.List<E>;{wildcard}(java.lang.Integer;@bound_kind=super))");
+    assertThat(superWildcard.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Object");
+
+    assertThat(types.typeFromName("java::{instance}()").isUnknown()).isTrue();
+    assertThat(types.typeFromName("java::{unknown}(java.lang.String)").isUnknown()).isTrue();
   }
 
   @Test
