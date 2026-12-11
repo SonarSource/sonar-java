@@ -187,6 +187,11 @@ final class Substitution {
     return retType;
   }
 
+  /** Whether {@code from}, read as {@code to}'s class, gives it the type arguments {@code to} names; a wildcard argument takes any. */
+  boolean preservesArguments(Type from, Type to) {
+    return preservesArguments(from, to, new HashSet<>());
+  }
+
   /** The instantiation of {@code targetFqn} reached from {@code from}, which is itself or one of its supertypes. */
   @Nullable
   Type asSuperType(Type from, String targetFqn, Set<String> visited) {
@@ -416,5 +421,40 @@ final class Substitution {
       substitution.put(names.get(i), enclosing.args.get(i));
     }
     return substitution;
+  }
+
+  private boolean preservesArguments(Type from, Type to, Set<String> visitedVars) {
+    if (from.isArray() && to.isArray()) {
+      return preservesArguments(((Type.ArrayType) from).elementType(), ((Type.ArrayType) to).elementType(), visitedVars);
+    }
+    if (!to.isParameterized()) {
+      return true;
+    }
+    if (from instanceof JType jType && (jType.isTypeVar() || jType.isCapture() || jType.isWildcard())) {
+      return preservesVariableArguments(jType, to, visitedVars);
+    }
+    Type aligned = asSuperType(from, to.erasure().fullyQualifiedName(), new HashSet<>());
+    if (aligned == null || !aligned.isParameterized() || aligned.typeArguments().size() != to.typeArguments().size()) {
+      return false;
+    }
+    for (int i = 0; i < to.typeArguments().size(); i++) {
+      Type written = to.typeArguments().get(i);
+      if (!(written instanceof JType type && type.isWildcard()) && !written.equals(aligned.typeArguments().get(i))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private boolean preservesVariableArguments(JType from, Type to, Set<String> visitedVars) {
+    if (from.isCapture() || from.isWildcard()) {
+      JType ground = from.isCapture() ? from.element : from.groundType();
+      return ground != null && ground != from && !ground.isUnknown() && preservesArguments(ground, to, visitedVars);
+    }
+    if (from.typeVarId != null && visitedVars.add(from.typeVarId)) {
+      return sema.memberFactory().typeVariableBounds(from.typeVarId).stream()
+        .anyMatch(bound -> bound != from && !bound.isUnknown() && preservesArguments(bound, to, visitedVars));
+    }
+    return false;
   }
 }
