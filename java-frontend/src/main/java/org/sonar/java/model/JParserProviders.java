@@ -24,65 +24,57 @@ import org.sonar.api.config.Configuration;
 import org.sonar.plugins.java.api.JavaVersion;
 
 /**
- * Chooses the frontend that parses the files: the one enabled {@link JParserProvider}, or the default provider when
- * none is enabled. Several enabled providers fail the analysis, since the discovery order is not a priority. The
+ * Chooses the frontend that parses the files: the one enabled {@link JParserProvider}, or the {@link DefaultJParserProvider}
+ * when none is enabled. Several enabled providers fail the analysis, since the discovery order is not a priority. The
  * frontends are independent: a provider that fails to load, to configure or to create its parser fails the analysis
  * instead of handing the files to another frontend.
  */
 public final class JParserProviders {
 
-  private static List<JParserProvider> configured;
+  private static List<JParserProvider> configured = List.of();
 
   private JParserProviders() {
   }
 
   /** Loads and configures fresh providers for the current analysis. Nothing is loaded where no analysis configures them. */
   public static void configure(Configuration configuration) {
-    List<JParserProvider> discovered = discover();
+    List<JParserProvider> discovered = ServiceLoader.load(JParserProvider.class, JParserProviders.class.getClassLoader())
+      .stream().map(ServiceLoader.Provider::get).toList();
     discovered.forEach(provider -> provider.configure(configuration));
     configured = discovered;
   }
 
   static void reset() {
-    configured = null;
-  }
-
-  private static List<JParserProvider> discover() {
-    return ServiceLoader.load(JParserProvider.class, JParserProviders.class.getClassLoader())
-      .stream().map(ServiceLoader.Provider::get).toList();
+    configured = List.of();
   }
 
   static JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
     boolean shouldUseJdkReleaseOption) {
-    if (configured == null) {
-      return selectDefault(discover()).create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
-    }
-    return create(configured, mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
-  }
-
-  private static JParser create(List<JParserProvider> providers, JParser.Mode mode, JavaVersion javaVersion, List<File> classpath,
-    boolean shouldIgnoreUnnamedModuleForSplitPackage, boolean shouldUseJdkReleaseOption) {
-    List<JParserProvider> enabled = providers.stream()
-      .filter(provider -> !provider.isDefault())
-      .filter(JParserProvider::isEnabled)
-      .toList();
+    List<JParserProvider> enabled = configured.stream().filter(JParserProvider::isEnabled).toList();
     if (enabled.size() > 1) {
       String names = enabled.stream().map(provider -> provider.getClass().getName()).collect(Collectors.joining(", "));
       throw new IllegalStateException("Several parser providers are enabled but at most one is allowed: " + names);
     }
-    JParserProvider chosen = enabled.isEmpty() ? selectDefault(providers) : enabled.getFirst();
-    return chosen.create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
+    if (enabled.isEmpty()) {
+      return DefaultHolder.INSTANCE.create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
+    }
+    return enabled.getFirst().create(mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
   }
 
-  static JParserProvider selectDefault(List<JParserProvider> providers) {
-    List<JParserProvider> defaults = providers.stream().filter(JParserProvider::isDefault).toList();
-    if (defaults.isEmpty()) {
+  static DefaultJParserProvider selectDefault(List<DefaultJParserProvider> providers) {
+    if (providers.isEmpty()) {
       throw new IllegalStateException("No default parser provider is available.");
     }
-    if (defaults.size() > 1) {
-      String names = defaults.stream().map(provider -> provider.getClass().getName()).collect(Collectors.joining(", "));
+    if (providers.size() > 1) {
+      String names = providers.stream().map(provider -> provider.getClass().getName()).collect(Collectors.joining(", "));
       throw new IllegalStateException("Several default parser providers are registered: " + names);
     }
-    return defaults.getFirst();
+    return providers.getFirst();
+  }
+
+  private static final class DefaultHolder {
+    private static final DefaultJParserProvider INSTANCE = selectDefault(
+      ServiceLoader.load(DefaultJParserProvider.class, JParserProviders.class.getClassLoader())
+        .stream().map(ServiceLoader.Provider::get).toList());
   }
 }

@@ -35,7 +35,7 @@ class JParserProvidersTest {
 
   @AfterEach
   void forgetTheAnalysis() {
-    JParserProviders.configure(settings(Map.of()));
+    JParserProviders.reset();
   }
 
   @Test
@@ -119,16 +119,18 @@ class JParserProvidersTest {
   }
 
   @Test
-  void default_frontend_is_discovered_lazily_when_not_configured() {
+  void default_frontend_is_used_without_loading_optional_providers_when_not_configured() {
     JParserProviders.reset();
+    int before = RegisteredParserProviders.OPTIONAL_PROVIDER_INSTANTIATIONS.get();
 
     assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
       .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
+    assertThat(RegisteredParserProviders.OPTIONAL_PROVIDER_INSTANTIATIONS.get()).isEqualTo(before);
   }
 
   @Test
   void missing_default_provider_fails() {
-    List<JParserProvider> providers = List.of(new RegisteredParserProviders.Alpha());
+    List<DefaultJParserProvider> providers = List.of();
 
     assertThatThrownBy(() -> JParserProviders.selectDefault(providers))
       .isInstanceOf(IllegalStateException.class)
@@ -137,7 +139,7 @@ class JParserProvidersTest {
 
   @Test
   void several_default_providers_fail() {
-    List<JParserProvider> providers = List.of(new RegisteredParserProviders.Default(), new RegisteredParserProviders.Default());
+    List<DefaultJParserProvider> providers = List.of(new RegisteredParserProviders.Default(), new RegisteredParserProviders.Default());
 
     assertThatThrownBy(() -> JParserProviders.selectDefault(providers))
       .isInstanceOf(IllegalStateException.class)

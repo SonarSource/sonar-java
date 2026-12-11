@@ -28,12 +28,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 class EcjParserProviderTest {
 
   @Test
-  void ecj_provider_is_the_default_provider() {
+  void ecj_provider_creates_jdt_parser() {
     EcjParserProvider provider = new EcjParserProvider();
-    provider.configure(new MapSettings().asConfig());
 
-    assertThat(provider.isDefault()).isTrue();
-    assertThat(provider.isEnabled()).isFalse();
     assertThat(provider.create(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), false, true))
       .isInstanceOf(JDTParser.class);
   }

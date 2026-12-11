@@ -18,6 +18,7 @@ package org.sonar.java.model;
 
 import java.io.File;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import org.sonar.api.batch.fs.InputFile;
@@ -31,6 +32,8 @@ import org.sonar.plugins.java.api.JavaVersion;
  * {@code enabled} or {@code create} makes that step throw.
  */
 public final class RegisteredParserProviders {
+
+  static final AtomicInteger OPTIONAL_PROVIDER_INSTANTIATIONS = new AtomicInteger();
 
   private RegisteredParserProviders() {
   }
@@ -47,14 +50,11 @@ public final class RegisteredParserProviders {
     }
   }
 
-  public static final class Default extends Registered {
-    public Default() {
-      super("default");
-    }
-
+  public static final class Default implements DefaultJParserProvider {
     @Override
-    public boolean isDefault() {
-      return true;
+    public JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
+      boolean shouldUseJdkReleaseOption) {
+      return new CreatedParser("default", mode, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage);
     }
   }
 
@@ -71,6 +71,7 @@ public final class RegisteredParserProviders {
     private String failure = "";
 
     Registered(String name) {
+      OPTIONAL_PROVIDER_INSTANTIATIONS.incrementAndGet();
       this.name = name;
     }
 

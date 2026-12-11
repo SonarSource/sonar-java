@@ -18,27 +18,11 @@ package org.sonar.java.jdt;
 
 import java.io.File;
 import java.util.List;
-import org.sonar.api.config.Configuration;
+import org.sonar.java.model.DefaultJParserProvider;
 import org.sonar.java.model.JParser;
-import org.sonar.java.model.JParserProvider;
 import org.sonar.plugins.java.api.JavaVersion;
 
-public final class EcjParserProvider implements JParserProvider {
-
-  @Override
-  public void configure(Configuration configuration) {
-    // ECJ needs no configuration.
-  }
-
-  @Override
-  public boolean isEnabled() {
-    return false;
-  }
-
-  @Override
-  public boolean isDefault() {
-    return true;
-  }
+public final class EcjParserProvider implements DefaultJParserProvider {
 
   @Override
   public JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
