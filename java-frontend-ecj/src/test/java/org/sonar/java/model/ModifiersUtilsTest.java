@@ -86,7 +86,7 @@ class ModifiersUtilsTest {
 
   @Test
   void test_package_annotations() {
-    File file = new File("src/main/java/org/sonar/java/model/package-info.java");
+    File file = new File("src/main/java/org/sonar/java/jdt/package-info.java");
     CompilationUnitTree tree = JParserTestUtils.parse(file);
     PackageDeclarationTree packageDeclaration = tree.packageDeclaration();
     assertThat(ModifiersUtils.getAnnotations(packageDeclaration)).hasSize(2);

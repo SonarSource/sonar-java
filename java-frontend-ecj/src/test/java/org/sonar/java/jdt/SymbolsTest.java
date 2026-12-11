@@ -96,7 +96,7 @@ class SymbolsTest {
 
   @Test
   void package_metadata_nullability_is_not_supported() {
-    File file = new File("src/main/java/org/sonar/java/model/package-info.java");
+    File file = new File("src/main/java/org/sonar/java/jdt/package-info.java");
     CompilationUnitTree tree = JParserTestUtils.parse(file);
     SymbolMetadata metadata = tree.packageDeclaration().packageName().symbolType().symbol().metadata();
     assertThat(metadata.nullabilityData().type()).isEqualTo(NullabilityType.UNKNOWN);
