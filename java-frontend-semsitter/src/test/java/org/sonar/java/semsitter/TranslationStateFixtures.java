@@ -35,6 +35,7 @@ import org.sonarsource.semsitter.wire.Ref;
 final class TranslationStateFixtures {
 
   private static JsonObject types;
+  private static JsonObject packages;
 
   private TranslationStateFixtures() {
   }
@@ -51,7 +52,7 @@ final class TranslationStateFixtures {
     return translate(recorded(sample), Replays.javaVersion(sample));
   }
 
-  /** Translates a document with the type declarations recorded for all the replay samples. */
+  /** Translates a document with the type declarations and package answers recorded for all the replay samples. */
   static CompilationUnitTree translate(Document document, int javaVersion) {
     loadRecordings();
     SessionTypes session = new SessionTypes(names -> {
@@ -59,7 +60,7 @@ final class TranslationStateFixtures {
       names.stream().filter(types::has).forEach(name -> answer.add(name, types.get(name)));
       return answer;
     });
-    JParseResult result = SemSitterTranslator.translate(document, session::get, true, javaVersion);
+    JParseResult result = SemSitterTranslator.translate(document, session::get, TranslationStateFixtures::hasPackage, true, javaVersion);
     try {
       return result.get();
     } catch (Exception e) {
@@ -134,9 +135,17 @@ final class TranslationStateFixtures {
     if (types == null) {
       try {
         types = Replays.readJson(Replays.TYPES);
+        packages = Replays.readJson(Replays.PACKAGES);
       } catch (IOException e) {
         throw new UncheckedIOException(e);
       }
     }
+  }
+
+  private static JSema.PackagePresence hasPackage(String name) {
+    if (!packages.has(name) || packages.get(name).isJsonNull()) {
+      return JSema.PackagePresence.UNKNOWN;
+    }
+    return JSema.PackagePresence.of(packages.get(name).getAsBoolean());
   }
 }
