@@ -125,6 +125,14 @@ abstract class JSymbol implements Symbol {
     }
   }
 
+  void removeModifier(String modifier) {
+    modifiers.remove(modifier);
+  }
+
+  Set<String> modifiers() {
+    return modifiers;
+  }
+
   boolean hasModifier(String modifier) {
     return modifiers.contains(modifier);
   }
