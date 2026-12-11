@@ -22,7 +22,6 @@ import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.sonar.api.config.Configuration;
-import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.model.RegisteredParserProviders.CreatedParser;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
@@ -36,7 +35,7 @@ class JParserProvidersTest {
 
   @AfterEach
   void forgetTheAnalysis() {
-    JParserProviders.configure(settings(Map.of()));
+    JParserProviders.reset();
   }
 
   @Test
@@ -80,14 +79,16 @@ class JParserProvidersTest {
 
     JParserProviders.configure(settings(Map.of()));
 
-    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
   }
 
   @Test
   void default_frontend_is_used_when_no_discovered_provider_is_enabled() {
     JParserProviders.configure(settings(Map.of()));
 
-    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true)).isInstanceOf(JDTParser.class);
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
   }
 
   @Test
@@ -115,6 +116,34 @@ class JParserProvidersTest {
 
     assertThatThrownBy(() -> JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
       .hasMessage("alpha fails at enabled");
+  }
+
+  @Test
+  void default_frontend_is_used_without_loading_optional_providers_when_not_configured() {
+    JParserProviders.reset();
+    int before = RegisteredParserProviders.OPTIONAL_PROVIDER_INSTANTIATIONS.get();
+
+    assertThat(JParserProviders.create(JParser.Mode.BATCH, VERSION, List.of(), false, true))
+      .isEqualTo(new CreatedParser("default", JParser.Mode.BATCH, VERSION, List.of(), false));
+    assertThat(RegisteredParserProviders.OPTIONAL_PROVIDER_INSTANTIATIONS.get()).isEqualTo(before);
+  }
+
+  @Test
+  void missing_default_provider_fails() {
+    List<DefaultJParserProvider> providers = List.of();
+
+    assertThatThrownBy(() -> JParserProviders.selectDefault(providers))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessage("No default parser provider is available.");
+  }
+
+  @Test
+  void several_default_providers_fail() {
+    List<DefaultJParserProvider> providers = List.of(new RegisteredParserProviders.Default(), new RegisteredParserProviders.Default());
+
+    assertThatThrownBy(() -> JParserProviders.selectDefault(providers))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessageStartingWith("Several default parser providers are registered: ");
   }
 
   private static Configuration settings(Map<String, String> properties) {
