@@ -16,7 +16,9 @@
  */
 package org.sonar.java.semsitter;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,6 +26,7 @@ import org.sonar.java.ast.parser.ResourceListTreeImpl;
 import org.sonar.java.ast.parser.StatementListTreeImpl;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.declaration.VariableTreeImpl;
+import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.java.model.expression.LiteralTreeImpl;
 import org.sonar.java.model.pattern.DefaultPatternTreeImpl;
 import org.sonar.java.model.pattern.GuardedPatternTreeImpl;
@@ -36,11 +39,13 @@ import org.sonar.java.model.statement.SwitchExpressionTreeImpl;
 import org.sonar.java.model.statement.SwitchStatementTreeImpl;
 import org.sonar.java.model.statement.TryStatementTreeImpl;
 import org.sonar.java.model.statement.YieldStatementTreeImpl;
+import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.PatternTree;
 
 import static org.sonar.java.semsitter.Bindings.ascribe;
+import static org.sonar.java.semsitter.Bindings.bind;
 import static org.sonar.java.semsitter.Bindings.switchResultType;
 import static org.sonar.java.semsitter.CstNodes.childKind;
 import static org.sonar.java.semsitter.CstNodes.field;
@@ -52,6 +57,8 @@ import static org.sonar.java.semsitter.CstNodes.requiredField;
 
 /** Translates try statements, switch statements and switch expressions. */
 final class SwitchTranslator extends TranslatorPart {
+
+  private final Deque<ExpressionTree> selectors = new ArrayDeque<>();
 
   SwitchTranslator(TranslationState state) {
     super(state);
@@ -117,13 +124,14 @@ final class SwitchTranslator extends TranslatorPart {
   SwitchStatementTreeImpl switchStatement(CstNode node) {
     Parens parens = parens(requiredField(node, "condition", childKind(node, "parenthesized_expression")));
     CstNode body = requiredField(node, "body", node);
+    List<CaseGroupTreeImpl> groups = switchGroups(parens.expr(), body);
     return new SwitchStatementTreeImpl(
       token(required(node, "switch")),
       parens.open(),
       parens.expr(),
       parens.close(),
       token(required(body, "{")),
-      switchGroups(body),
+      groups,
       token(required(body, "}")));
   }
 
@@ -132,17 +140,27 @@ final class SwitchTranslator extends TranslatorPart {
     state.switchExpression = true;
     Parens parens = parens(requiredField(node, "condition", childKind(node, "parenthesized_expression")));
     CstNode body = requiredField(node, "body", node);
+    List<CaseGroupTreeImpl> groups = switchGroups(parens.expr(), body);
     SwitchExpressionTreeImpl tree = new SwitchExpressionTreeImpl(
       token(required(node, "switch")),
       parens.open(),
       parens.expr(),
       parens.close(),
       token(required(body, "{")),
-      switchGroups(body),
+      groups,
       token(required(body, "}")));
     state.switchExpression = previous;
     ascribe(tree, switchResultType(tree));
     return tree;
+  }
+
+  private List<CaseGroupTreeImpl> switchGroups(ExpressionTree selector, CstNode body) {
+    selectors.push(selector);
+    try {
+      return switchGroups(body);
+    } finally {
+      selectors.pop();
+    }
   }
 
   private List<CaseGroupTreeImpl> switchGroups(CstNode body) {
@@ -210,7 +228,26 @@ final class SwitchTranslator extends TranslatorPart {
     } else if ("null_literal".equals(child.k())) {
       expressions.add(new NullPatternTreeImpl((LiteralTreeImpl) expressions().expression(child)));
     } else {
-      expressions.add(expressions().expression(child));
+      ExpressionTree label = expressions().expression(child);
+      expressions.add(label);
+      if (caseLabel && label instanceof IdentifierTreeImpl constant && constant.symbol().isUnknown() && !selectors.isEmpty()) {
+        ExpressionTree selector = selectors.peek();
+        // The selector's type can be settled after the labels are read.
+        state.deferred.add(() -> bindEnumConstant(selector, constant));
+      }
+    }
+  }
+
+  /** A case label SemSitter left unresolved is the constant of the enum the selector has, as the compiler reads it. */
+  private void bindEnumConstant(ExpressionTree selector, IdentifierTreeImpl label) {
+    Type type = selector.symbolType();
+    if (!label.symbol().isUnknown() || !type.isClass() || type.isUnknown()) {
+      return;
+    }
+    Symbol.VariableSymbol constant = sema.lookup().declaredField(type.erasure().fullyQualifiedName(), label.name());
+    if (constant != null) {
+      bind(label, constant);
+      ascribe(label, constant.type());
     }
   }
 }

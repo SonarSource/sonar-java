@@ -73,9 +73,25 @@ class NameTranslatorTest {
     assertThat(describe(unit, "count")).hasSize(3).containsOnly("IteratorNextExceptionCheckSampleO.count int");
   }
 
+  @Test
+  void an_unresolved_case_label_is_the_constant_of_the_enum_the_selector_has() {
+    Predicate<Node> labels = REFERENCE.and(text("SECONDS").or(text("MINUTES")));
+    CompilationUnitTree unit = translate(mutate(recorded("SwitchOnEnum"), where(labels, TranslationStateFixtures::unresolved)), 21);
+
+    assertThat(describeAt(unit, "SECONDS", 6)).containsOnly("TimeUnit.SECONDS java.util.concurrent.TimeUnit");
+    assertThat(describeAt(unit, "MINUTES", 8)).containsOnly("TimeUnit.MINUTES java.util.concurrent.TimeUnit");
+  }
+
   private static List<String> describe(CompilationUnitTree unit, String name) {
     return all(unit, IdentifierTree.class).stream()
       .filter(identifier -> name.equals(identifier.name()) && identifier.identifierToken().range().start().line() > 4)
+      .map(identifier -> (identifier.symbol().owner() == null ? "" : identifier.symbol().owner().name()) + "." + identifier.symbol().name() + " " + identifier.symbolType().fullyQualifiedName())
+      .toList();
+  }
+
+  private static List<String> describeAt(CompilationUnitTree unit, String name, int line) {
+    return all(unit, IdentifierTree.class).stream()
+      .filter(identifier -> name.equals(identifier.name()) && identifier.identifierToken().range().start().line() == line)
       .map(identifier -> (identifier.symbol().owner() == null ? "" : identifier.symbol().owner().name()) + "." + identifier.symbol().name() + " " + identifier.symbolType().fullyQualifiedName())
       .toList();
   }
