@@ -19,6 +19,7 @@ package org.sonar.java.semsitter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
@@ -115,14 +116,19 @@ final class InvocationTranslator extends TranslatorPart {
         .anyMatch(type -> sema.lookup().hasMethodNamed(type.type().fullyQualifiedName(), identifier.name()));
       if (!declaredHere) {
         List<String> owners = state.imports.staticImports.get(identifier.name());
-        Symbol.MethodSymbol imported = owners.stream().map(owner -> sema.lookup().applicableMethod(owner, identifier.name(), arguments))
-          .filter(Objects::nonNull).findFirst()
+        Symbol.MethodSymbol imported = mostSpecificImported(owners, identifier.name(), arguments)
           .orElseGet(() -> owners.stream().map(owner -> sema.lookup().declaredMethod(owner, identifier.name(), arguments)).filter(Objects::nonNull).findFirst().orElse(null));
         if (imported != null) {
           rebindMethod(identifier, imported, initialTarget);
         }
       }
     }
+  }
+
+  /** The methods of every owner form one overload set: the call's arguments pick among them, not the import order. */
+  private Optional<Symbol.MethodSymbol> mostSpecificImported(List<String> owners, String name, List<Type> arguments) {
+    return owners.stream().map(owner -> sema.lookup().applicableMethod(owner, name, arguments)).filter(Objects::nonNull)
+      .reduce((current, candidate) -> sema.overloads().preferOverload(current, candidate, arguments, Set.of()));
   }
 
   /** An unresolved or arity-only call is looked up, a bound one prefers its best overload. */
