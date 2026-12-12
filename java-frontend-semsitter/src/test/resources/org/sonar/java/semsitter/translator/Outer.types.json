@@ -1,7 +1,7 @@
 {
   "e.Outer": {
     "annotations": [],
-    "id": "e.Outer`1",
+    "id": "e.Outer<T>",
     "interfaceTypes": [],
     "interfaces": [],
     "kind": "class",
@@ -10,24 +10,24 @@
         "annotations": [],
         "facts": {
           "kind": "enum",
-          "parent": "e.Outer`1",
+          "parent": "e.Outer<T>",
           "props": {
             "simple_name": [
               "Type"
             ],
             "type_fqn": [
-              "e.Outer`1$Type"
+              "e.Outer<T>$Type"
             ]
           },
           "tier": "IN_PROJECT"
         },
-        "id": "e.Outer`1$Type"
+        "id": "e.Outer<T>$Type"
       },
       {
         "annotations": [],
         "facts": {
           "kind": "typeparameter",
-          "parent": "e.Outer`1",
+          "parent": "e.Outer<T>",
           "props": {
             "name": [
               "T"
@@ -41,7 +41,7 @@
           },
           "tier": "IN_PROJECT"
         },
-        "id": "e.Outer`1::`0"
+        "id": "e.Outer<T>::<T>"
       }
     ],
     "modifiers": [],
@@ -53,7 +53,7 @@
   },
   "e.Outer$Type": {
     "annotations": [],
-    "id": "e.Outer`1$Type",
+    "id": "e.Outer<T>$Type",
     "interfaceTypes": [],
     "interfaces": [],
     "kind": "enum",
@@ -62,7 +62,7 @@
         "annotations": [],
         "facts": {
           "kind": "method",
-          "parent": "e.Outer`1$Type",
+          "parent": "e.Outer<T>$Type",
           "props": {
             "member_name": [
               "Type"
@@ -70,13 +70,16 @@
             "param_types": [
               ""
             ],
+            "simple_name": [
+              "Type"
+            ],
             "type_fqn": [
-              "e.Outer`1$Type"
+              "e.Outer<T>$Type"
             ]
           },
           "tier": "IN_PROJECT"
         },
-        "id": "e.Outer`1$Type#\u003cinit\u003e()",
+        "id": "e.Outer<T>$Type#<init>()",
         "throws": [],
         "varargs": false
       },
@@ -84,7 +87,7 @@
         "annotations": [],
         "facts": {
           "kind": "field",
-          "parent": "e.Outer`1$Type",
+          "parent": "e.Outer<T>$Type",
           "props": {
             "member_name": [
               "FLOAT32"
@@ -93,21 +96,21 @@
               "FLOAT32"
             ],
             "type_fqn": [
-              "e.Outer`1$Type"
+              "e.Outer<T>$Type"
             ]
           },
           "tier": "IN_PROJECT",
           "type": [
-            "e.Outer`1$Type"
+            "e.Outer<T>$Type"
           ]
         },
-        "id": "e.Outer`1$Type#FLOAT32"
+        "id": "e.Outer<T>$Type#FLOAT32"
       },
       {
         "annotations": [],
         "facts": {
           "kind": "field",
-          "parent": "e.Outer`1$Type",
+          "parent": "e.Outer<T>$Type",
           "props": {
             "member_name": [
               "FLOAT64"
@@ -116,21 +119,21 @@
               "FLOAT64"
             ],
             "type_fqn": [
-              "e.Outer`1$Type"
+              "e.Outer<T>$Type"
             ]
           },
           "tier": "IN_PROJECT",
           "type": [
-            "e.Outer`1$Type"
+            "e.Outer<T>$Type"
           ]
         },
-        "id": "e.Outer`1$Type#FLOAT64"
+        "id": "e.Outer<T>$Type#FLOAT64"
       },
       {
         "annotations": [],
         "facts": {
           "kind": "method",
-          "parent": "e.Outer`1$Type",
+          "parent": "e.Outer<T>$Type",
           "props": {
             "member_name": [
               "values"
@@ -143,15 +146,15 @@
               ""
             ],
             "type_fqn": [
-              "e.Outer`1$Type"
+              "e.Outer<T>$Type"
             ]
           },
           "returns": [
-            "e.Outer`1$Type[]"
+            "e.Outer<T>$Type[]"
           ],
           "tier": "IN_PROJECT"
         },
-        "id": "e.Outer`1$Type#values()",
+        "id": "e.Outer<T>$Type#values()",
         "throws": [],
         "varargs": false
       },
@@ -162,7 +165,7 @@
           "params": [
             "java.lang.String"
           ],
-          "parent": "e.Outer`1$Type",
+          "parent": "e.Outer<T>$Type",
           "props": {
             "member_name": [
               "valueOf"
@@ -175,15 +178,15 @@
               "java.lang.String"
             ],
             "type_fqn": [
-              "e.Outer`1$Type"
+              "e.Outer<T>$Type"
             ]
           },
           "returns": [
-            "e.Outer`1$Type"
+            "e.Outer<T>$Type"
           ],
           "tier": "IN_PROJECT"
         },
-        "id": "e.Outer`1$Type#valueOf(java.lang.String)",
+        "id": "e.Outer<T>$Type#valueOf(java.lang.String)",
         "throws": [],
         "varargs": false
       }
@@ -210,6 +213,132 @@
     "interfaces": [],
     "kind": "interface",
     "members": [],
+    "modifiers": [
+      "public",
+      "abstract"
+    ],
+    "origin": "classpath",
+    "typeParameters": 0,
+    "typeVars": []
+  },
+  "java.lang.CharSequence": {
+    "annotations": [],
+    "interfaces": [],
+    "kind": "interface",
+    "members": [
+      {
+        "abstract": true,
+        "annotations": [],
+        "desc": "()I",
+        "final": false,
+        "k": "m",
+        "name": "length",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": true,
+        "annotations": [],
+        "desc": "(I)C",
+        "final": false,
+        "k": "m",
+        "name": "charAt",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": false,
+        "annotations": [],
+        "desc": "()Z",
+        "final": false,
+        "k": "m",
+        "name": "isEmpty",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": true,
+        "annotations": [],
+        "desc": "(II)Ljava/lang/CharSequence;",
+        "final": false,
+        "k": "m",
+        "name": "subSequence",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": true,
+        "annotations": [],
+        "desc": "()Ljava/lang/String;",
+        "final": false,
+        "k": "m",
+        "name": "toString",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": false,
+        "annotations": [],
+        "desc": "()Ljava/util/stream/IntStream;",
+        "final": false,
+        "k": "m",
+        "name": "chars",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": false,
+        "annotations": [],
+        "desc": "()Ljava/util/stream/IntStream;",
+        "final": false,
+        "k": "m",
+        "name": "codePoints",
+        "retSelf": false,
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      },
+      {
+        "abstract": false,
+        "annotations": [],
+        "desc": "(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)I",
+        "final": false,
+        "k": "m",
+        "name": "compare",
+        "retSelf": false,
+        "static": true,
+        "synchronized": false,
+        "throws": [],
+        "varargs": false,
+        "vis": "public"
+      }
+    ],
     "modifiers": [
       "public",
       "abstract"
@@ -337,13 +466,13 @@
         "desc": "(Ljava/lang/String;I)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -401,7 +530,7 @@
           "java.lang.CloneNotSupportedException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -571,7 +700,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -588,7 +717,7 @@
           "java.lang.ClassNotFoundException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -604,7 +733,7 @@
           "java.io.ObjectStreamException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "annotations": [],
@@ -686,7 +815,7 @@
         "desc": "()V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -777,7 +906,7 @@
           "java.lang.CloneNotSupportedException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -877,7 +1006,7 @@
           "java.lang.InterruptedException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -925,181 +1054,11 @@
           "java.lang.Throwable"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       }
     ],
     "modifiers": [
       "public"
-    ],
-    "origin": "classpath",
-    "typeParameters": 0,
-    "typeVars": []
-  },
-  "java.lang.constant.Constable": {
-    "annotations": [],
-    "interfaces": [],
-    "kind": "interface",
-    "members": [
-      {
-        "abstract": true,
-        "annotations": [],
-        "desc": "()Ljava/util/Optional;",
-        "final": false,
-        "k": "m",
-        "name": "describeConstable",
-        "paramTypes": [],
-        "paramVars": [],
-        "retSelf": false,
-        "retType": {
-          "args": [
-            {
-              "extends": {
-                "args": [],
-                "id": "java.lang.constant.ConstantDesc"
-              },
-              "kind": "wildcard"
-            }
-          ],
-          "id": "java.util.Optional"
-        },
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "typeVarBounds": [],
-        "typeVars": [],
-        "varargs": false,
-        "vis": "public"
-      }
-    ],
-    "modifiers": [
-      "public",
-      "abstract"
-    ],
-    "origin": "classpath",
-    "typeParameters": 0,
-    "typeVars": []
-  },
-  "java.lang.CharSequence": {
-    "annotations": [],
-    "interfaces": [],
-    "kind": "interface",
-    "members": [
-      {
-        "abstract": true,
-        "annotations": [],
-        "desc": "()I",
-        "final": false,
-        "k": "m",
-        "name": "length",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": true,
-        "annotations": [],
-        "desc": "(I)C",
-        "final": false,
-        "k": "m",
-        "name": "charAt",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": false,
-        "annotations": [],
-        "desc": "()Z",
-        "final": false,
-        "k": "m",
-        "name": "isEmpty",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": true,
-        "annotations": [],
-        "desc": "(II)Ljava/lang/CharSequence;",
-        "final": false,
-        "k": "m",
-        "name": "subSequence",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": true,
-        "annotations": [],
-        "desc": "()Ljava/lang/String;",
-        "final": false,
-        "k": "m",
-        "name": "toString",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": false,
-        "annotations": [],
-        "desc": "()Ljava/util/stream/IntStream;",
-        "final": false,
-        "k": "m",
-        "name": "chars",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": false,
-        "annotations": [],
-        "desc": "()Ljava/util/stream/IntStream;",
-        "final": false,
-        "k": "m",
-        "name": "codePoints",
-        "retSelf": false,
-        "static": false,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      },
-      {
-        "abstract": false,
-        "annotations": [],
-        "desc": "(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)I",
-        "final": false,
-        "k": "m",
-        "name": "compare",
-        "retSelf": false,
-        "static": true,
-        "synchronized": false,
-        "throws": [],
-        "varargs": false,
-        "vis": "public"
-      }
-    ],
-    "modifiers": [
-      "public",
-      "abstract"
     ],
     "origin": "classpath",
     "typeParameters": 0,
@@ -1149,7 +1108,7 @@
         "desc": "()V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1168,7 +1127,7 @@
         "desc": "(Ljava/lang/String;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1182,7 +1141,7 @@
         "desc": "([C)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1196,7 +1155,7 @@
         "desc": "([CII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1216,7 +1175,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1224,7 +1183,7 @@
         "desc": "([III)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1249,7 +1208,7 @@
         "desc": "([BIII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1274,7 +1233,7 @@
         "desc": "([BI)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1288,7 +1247,7 @@
         "desc": "([BIILjava/lang/String;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1304,7 +1263,7 @@
         "desc": "([BIILjava/nio/charset/Charset;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1318,13 +1277,13 @@
         "desc": "(Ljava/nio/charset/Charset;[BII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1338,7 +1297,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1354,7 +1313,7 @@
           "java.nio.charset.CharacterCodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1368,7 +1327,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1382,7 +1341,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1396,7 +1355,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1412,7 +1371,7 @@
           "java.io.UnsupportedEncodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1426,7 +1385,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1440,7 +1399,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1454,7 +1413,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1468,7 +1427,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1484,7 +1443,7 @@
           "java.nio.charset.CharacterCodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1498,7 +1457,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1512,7 +1471,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1526,7 +1485,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1540,7 +1499,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1554,7 +1513,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1568,7 +1527,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1582,7 +1541,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1596,7 +1555,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1610,7 +1569,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1624,7 +1583,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1638,7 +1597,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1652,7 +1611,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1666,7 +1625,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1680,7 +1639,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1694,7 +1653,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1708,7 +1667,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1724,7 +1683,7 @@
           "java.nio.charset.CharacterCodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1738,7 +1697,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1752,7 +1711,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1766,7 +1725,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1780,7 +1739,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1794,7 +1753,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1808,7 +1767,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1822,7 +1781,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1836,7 +1795,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1844,7 +1803,7 @@
         "desc": "([BLjava/lang/String;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1860,7 +1819,7 @@
         "desc": "([BLjava/nio/charset/Charset;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1874,7 +1833,7 @@
         "desc": "([BII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1888,7 +1847,7 @@
         "desc": "([B)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1902,7 +1861,7 @@
         "desc": "(Ljava/lang/StringBuffer;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1916,7 +1875,7 @@
         "desc": "(Ljava/lang/StringBuilder;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2145,7 +2104,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2411,7 +2370,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -2453,7 +2412,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -2635,7 +2594,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2649,7 +2608,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2696,7 +2655,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -2919,7 +2878,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2933,7 +2892,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2980,7 +2939,7 @@
         "typeVarBounds": [],
         "typeVars": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -3341,7 +3300,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3355,7 +3314,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3369,7 +3328,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3377,13 +3336,13 @@
         "desc": "([CIILjava/lang/Void;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3391,13 +3350,13 @@
         "desc": "(Ljava/lang/AbstractStringBuilder;Ljava/lang/Void;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3405,13 +3364,13 @@
         "desc": "([BB)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3425,7 +3384,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3439,7 +3398,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3453,7 +3412,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3467,7 +3426,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3481,7 +3440,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3495,7 +3454,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3509,7 +3468,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3523,7 +3482,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3698,6 +3657,50 @@
     },
     "typeParameters": 0,
     "typeVarBounds": [],
+    "typeVars": []
+  },
+  "java.lang.constant.Constable": {
+    "annotations": [],
+    "interfaces": [],
+    "kind": "interface",
+    "members": [
+      {
+        "abstract": true,
+        "annotations": [],
+        "desc": "()Ljava/util/Optional;",
+        "final": false,
+        "k": "m",
+        "name": "describeConstable",
+        "paramTypes": [],
+        "paramVars": [],
+        "retSelf": false,
+        "retType": {
+          "args": [
+            {
+              "extends": {
+                "args": [],
+                "id": "java.lang.constant.ConstantDesc"
+              },
+              "kind": "wildcard"
+            }
+          ],
+          "id": "java.util.Optional"
+        },
+        "static": false,
+        "synchronized": false,
+        "throws": [],
+        "typeVarBounds": [],
+        "typeVars": [],
+        "varargs": false,
+        "vis": "public"
+      }
+    ],
+    "modifiers": [
+      "public",
+      "abstract"
+    ],
+    "origin": "classpath",
+    "typeParameters": 0,
     "typeVars": []
   },
   "java.lang.constant.ConstantDesc": {

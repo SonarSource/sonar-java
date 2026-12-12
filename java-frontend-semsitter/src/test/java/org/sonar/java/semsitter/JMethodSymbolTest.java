@@ -66,12 +66,12 @@ class JMethodSymbolTest {
 
   @Test
   void views_keep_modifiers_and_detect_their_own_type_variables() {
-    JType variable = (JType) sema.memberFactory().typeParameter("p.A#m(T)<T>").type();
+    JType variable = (JType) sema.memberFactory().typeParameter("p.A#m<T>(T)::<T>").type();
     JType none = sema.primitiveType("void");
-    JMethodSymbol view = viewOf(method("p.A#m(T)", "native", "synchronized", "abstract", "default", "protected", "final"), List.of(JType.array(sema, variable)), none);
-    JMethodSymbol listView = viewOf(method("p.A#m(T)"), List.of(JType.named(sema, "java.util.List", List.of(JType.capture(sema, variable)))), none);
-    JMethodSymbol returned = viewOf(method("p.A#m(T)"), List.of(), variable);
-    JMethodSymbol foreign = viewOf(method("p.A#m(T)"), List.of(JType.typeVar(sema, "E", "p.A<E>"), sema.primitiveType("int")), none);
+    JMethodSymbol view = viewOf(method("p.A#m<T>(T)", "native", "synchronized", "abstract", "default", "protected", "final"), List.of(JType.array(sema, variable)), none);
+    JMethodSymbol listView = viewOf(method("p.A#m<T>(T)"), List.of(JType.named(sema, "java.util.List", List.of(JType.capture(sema, variable)))), none);
+    JMethodSymbol returned = viewOf(method("p.A#m<T>(T)"), List.of(), variable);
+    JMethodSymbol foreign = viewOf(method("p.A#m<T>(T)"), List.of(JType.typeVar(sema, "E", "p.A<E>::<E>"), sema.primitiveType("int")), none);
     JMethodSymbol anonymous = viewOf(new JMethodSymbol(sema, null, "m"), List.of(variable), variable);
 
     assertThat(view.isNativeMethod()).isTrue();
@@ -124,7 +124,7 @@ class JMethodSymbolTest {
 
   @Test
   void signature_of_an_unknown_method_or_one_owned_by_no_type_is_its_id() {
-    JMethodSymbol unknown = method("p.A#u`1()");
+    JMethodSymbol unknown = method("p.A<T>#u()");
     unknown.unknown(true);
     JMethodSymbol inMethod = new JMethodSymbol(sema, "p.A#m()#n()", "n");
     inMethod.owner(sema.packageSymbol("p"));

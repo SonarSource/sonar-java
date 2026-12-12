@@ -69,7 +69,7 @@ tree {
       start_byte: 18
       end_byte: 23
       text: "Outer"
-      decls: "e.Outer`1"
+      decls: "e.Outer<T>"
     }
     children {
       kind: "type_parameters"
@@ -110,7 +110,7 @@ tree {
           start_byte: 24
           end_byte: 25
           text: "T"
-          decls: "e.Outer`1<T>"
+          decls: "e.Outer<T>::<T>"
         }
       }
       children {
@@ -174,7 +174,7 @@ tree {
           start_byte: 36
           end_byte: 40
           text: "Type"
-          decls: "e.Outer`1$Type"
+          decls: "e.Outer<T>$Type"
         }
         children {
           kind: "enum_body"
@@ -216,7 +216,7 @@ tree {
               start_byte: 43
               end_byte: 50
               text: "FLOAT32"
-              decls: "e.Outer`1$Type#FLOAT32"
+              decls: "e.Outer<T>$Type#FLOAT32"
             }
           }
           children {
@@ -249,7 +249,7 @@ tree {
               start_byte: 52
               end_byte: 59
               text: "FLOAT64"
-              decls: "e.Outer`1$Type#FLOAT64"
+              decls: "e.Outer<T>$Type#FLOAT64"
             }
           }
           children {
@@ -276,13 +276,13 @@ tree {
     }
   }
 }
-path: "e/Outer.java"
+path: "TmpOuter.java"
 semantic: true
 symbols {
-  id: "e.Outer`1#<init>()"
+  id: "e.Outer<T>#<init>()"
   kind: "constructor"
   name: "Outer"
-  owner: "e.Outer`1"
+  owner: "e.Outer<T>"
   facts {
     key: "implicit"
     value {
@@ -291,10 +291,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1$Type#<init>()"
+  id: "e.Outer<T>$Type#<init>()"
   kind: "constructor"
   name: "Type"
-  owner: "e.Outer`1$Type"
+  owner: "e.Outer<T>$Type"
   facts {
     key: "implicit"
     value {
@@ -303,10 +303,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1$Type#valueOf(java.lang.String)"
+  id: "e.Outer<T>$Type#valueOf(java.lang.String)"
   kind: "method"
   name: "valueOf"
-  owner: "e.Outer`1$Type"
+  owner: "e.Outer<T>$Type"
   facts {
     key: "implicit"
     value {
@@ -315,10 +315,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1$Type#values()"
+  id: "e.Outer<T>$Type#values()"
   kind: "method"
   name: "values"
-  owner: "e.Outer`1$Type"
+  owner: "e.Outer<T>$Type"
   facts {
     key: "implicit"
     value {
@@ -327,7 +327,7 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1"
+  id: "e.Outer<T>"
   kind: "type"
   name: "Outer"
   place {
@@ -338,10 +338,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1<T>"
+  id: "e.Outer<T>::<T>"
   kind: "type"
   name: "T"
-  owner: "e.Outer`1"
+  owner: "e.Outer<T>"
   place {
     start_byte: 24
     end_byte: 25
@@ -350,10 +350,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1$Type"
+  id: "e.Outer<T>$Type"
   kind: "type"
   name: "Type"
-  owner: "e.Outer`1"
+  owner: "e.Outer<T>"
   place {
     start_byte: 36
     end_byte: 40
@@ -362,10 +362,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1$Type#FLOAT32"
+  id: "e.Outer<T>$Type#FLOAT32"
   kind: "enum_member"
   name: "FLOAT32"
-  owner: "e.Outer`1$Type"
+  owner: "e.Outer<T>$Type"
   place {
     start_byte: 43
     end_byte: 50
@@ -374,10 +374,10 @@ symbols {
   }
 }
 symbols {
-  id: "e.Outer`1$Type#FLOAT64"
+  id: "e.Outer<T>$Type#FLOAT64"
   kind: "enum_member"
   name: "FLOAT64"
-  owner: "e.Outer`1$Type"
+  owner: "e.Outer<T>$Type"
   place {
     start_byte: 52
     end_byte: 59
@@ -386,44 +386,44 @@ symbols {
   }
 }
 facts {
-  key: "e.Outer`1"
+  key: "e.Outer<T>"
   value {
     kind: "class"
     tier: "IN_PROJECT"
-    parent: "e/Outer.java::<module>"
+    parent: "TmpOuter.java::<module>"
     props {
       name: "simple_name"
       values: "Outer"
     }
     props {
       name: "type_fqn"
-      values: "e.Outer`1"
+      values: "e.Outer<T>"
     }
-    params: "e.Outer`1::`0"
+    params: "e.Outer<T>::<T>"
   }
 }
 facts {
-  key: "e.Outer`1$Type"
+  key: "e.Outer<T>$Type"
   value {
     kind: "enum"
     tier: "IN_PROJECT"
-    parent: "e.Outer`1"
+    parent: "e.Outer<T>"
     props {
       name: "simple_name"
       values: "Type"
     }
     props {
       name: "type_fqn"
-      values: "e.Outer`1$Type"
+      values: "e.Outer<T>$Type"
     }
   }
 }
 facts {
-  key: "e.Outer`1$Type#<init>()"
+  key: "e.Outer<T>$Type#<init>()"
   value {
     kind: "method"
     tier: "IN_PROJECT"
-    parent: "e.Outer`1$Type"
+    parent: "e.Outer<T>$Type"
     props {
       name: "member_name"
       values: "Type"
@@ -433,17 +433,21 @@ facts {
       values: ""
     }
     props {
+      name: "simple_name"
+      values: "Type"
+    }
+    props {
       name: "type_fqn"
-      values: "e.Outer`1$Type"
+      values: "e.Outer<T>$Type"
     }
   }
 }
 facts {
-  key: "e.Outer`1$Type#FLOAT32"
+  key: "e.Outer<T>$Type#FLOAT32"
   value {
     kind: "field"
     tier: "IN_PROJECT"
-    parent: "e.Outer`1$Type"
+    parent: "e.Outer<T>$Type"
     props {
       name: "member_name"
       values: "FLOAT32"
@@ -454,17 +458,17 @@ facts {
     }
     props {
       name: "type_fqn"
-      values: "e.Outer`1$Type"
+      values: "e.Outer<T>$Type"
     }
-    type: "e.Outer`1$Type"
+    type: "e.Outer<T>$Type"
   }
 }
 facts {
-  key: "e.Outer`1$Type#FLOAT64"
+  key: "e.Outer<T>$Type#FLOAT64"
   value {
     kind: "field"
     tier: "IN_PROJECT"
-    parent: "e.Outer`1$Type"
+    parent: "e.Outer<T>$Type"
     props {
       name: "member_name"
       values: "FLOAT64"
@@ -475,8 +479,28 @@ facts {
     }
     props {
       name: "type_fqn"
-      values: "e.Outer`1$Type"
+      values: "e.Outer<T>$Type"
     }
-    type: "e.Outer`1$Type"
+    type: "e.Outer<T>$Type"
+  }
+}
+facts {
+  key: "e.Outer<T>::<T>"
+  value {
+    kind: "typeparameter"
+    tier: "IN_PROJECT"
+    parent: "e.Outer<T>"
+    props {
+      name: "name"
+      values: "T"
+    }
+    props {
+      name: "parameter_kind"
+      values: "type"
+    }
+    props {
+      name: "simple_name"
+      values: "T"
+    }
   }
 }

@@ -55,7 +55,7 @@ class SemaAnnotationsTest {
 
   @Test
   void class_values_are_type_symbols() {
-    assertThat(element("{\"kind\": \"class\", \"value\": \"java.util.List`1\"}"))
+    assertThat(element("{\"kind\": \"class\", \"value\": \"java.util.List<E>\"}"))
       .isInstanceOfSatisfying(Symbol.TypeSymbol.class, type -> assertThat(type.type().fullyQualifiedName()).isEqualTo("java.util.List"));
   }
 
@@ -84,7 +84,7 @@ class SemaAnnotationsTest {
 
   @Test
   void declared_annotations_of_a_graph_fact_keep_no_values() {
-    sema.facts.put("p.A", Fact.newBuilder().addAnnotations("lib.Marker`1").build());
+    sema.facts.put("p.A", Fact.newBuilder().addAnnotations("lib.Marker<T>").build());
 
     List<DeclaredAnnotation> declared = annotations.declaredAnnotations("p.A");
 

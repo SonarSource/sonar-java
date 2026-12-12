@@ -128,7 +128,15 @@ final class MemberFactory {
       method.returnTypeSymbol(primitiveSymbol("void"));
     }
     fillVarArgs(method, fact, id);
-    method.parametrized(id.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
+    method.parametrized(declaresHead(id));
+  }
+
+  /** Whether the method the id names declares type parameters of its own, written as a head after its name. */
+  private static boolean declaresHead(String id) {
+    String name = id.substring(id.lastIndexOf('#') + 1);
+    int paren = name.indexOf('(');
+    String written = (paren < 0 ? name : name.substring(0, paren)).replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "");
+    return written.indexOf('<') >= 0;
   }
 
   void applyFact(JSymbol symbol, Fact fact) {

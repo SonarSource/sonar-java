@@ -72,6 +72,7 @@ public final class SemSitterParser implements JParser {
   private final DocumentTranslator translator;
   private final Path javaHome;
   private final List<String> fullSources;
+  private boolean useRelease = true;
 
   public SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentTranslator translator) {
     this(mode, javaVersion, classpath, launcher, translator, List.of());
@@ -95,6 +96,12 @@ public final class SemSitterParser implements JParser {
     this.translator = translator;
     this.javaHome = javaHome;
     this.fullSources = fullSources;
+  }
+
+  /** Whether a language level older than the JDK sees the API of that release only. */
+  public SemSitterParser withJdkRelease(boolean enabled) {
+    this.useRelease = enabled;
+    return this;
   }
 
   @Override
@@ -155,7 +162,7 @@ public final class SemSitterParser implements JParser {
     SemSitterApi api = null;
     try {
       api = launcher.start(root);
-      api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome));
+      api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome, useRelease));
       api.fullGen(graphFiles.stream().map(file -> ProjectRoot.relative(root, file)).sorted().toList());
       return new Session(api, root, javaVersion.isNotSet() ? Integer.MAX_VALUE : javaVersion.asInt(), classpath.isEmpty(), translator);
     } catch (IOException | RuntimeException e) {

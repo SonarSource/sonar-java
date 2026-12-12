@@ -67,6 +67,13 @@ class CompilerWarningsTest {
   }
 
   @Test
+  void a_deprecated_tag_starts_a_javadoc_line() {
+    assertThat(CompilerWarnings.hasDeprecatedTag("/**\n * Tests.\n *\n * @deprecated gone in 2.0.\n */")).isTrue();
+    assertThat(CompilerWarnings.hasDeprecatedTag("/** @deprecated gone */")).isTrue();
+    assertThat(CompilerWarnings.hasDeprecatedTag("/** The {@code @deprecated} tag and @deprecatedFoo are not it. */")).isFalse();
+  }
+
+  @Test
   void the_description_after_a_reference_names_nothing() {
     assertThat(CompilerWarnings.referenceNames("IllegalStateException if the cache (Set by init) is stale")).containsExactly("IllegalStateException");
     assertThat(CompilerWarnings.referenceNames("#m(A)) label (B)")).containsExactly("m", "A");

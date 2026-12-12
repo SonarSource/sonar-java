@@ -101,6 +101,7 @@ final class JSema implements Sema {
     private Function<String, PackagePresence> packageLoader = name -> PackagePresence.UNKNOWN;
     private int typeRevision;
     private boolean noLibraries;
+    private int release;
     private boolean typesLoaded;
   }
 
@@ -204,7 +205,6 @@ final class JSema implements Sema {
    * creating a second symbol.
    */
   void ingestDocument(Document document) {
-    factTypes.invalidateDeclaredVariables();
     for (FactEntry entry : document.getFactsList()) {
       facts.put(entry.getKey(), entry.getValue());
     }
@@ -212,7 +212,7 @@ final class JSema implements Sema {
       String id = element.getId();
       if (!id.isEmpty()) {
         dumpSymbols.put(id, element);
-        if ("type".equals(element.getKind()) && id.indexOf('<') < 0) {
+        if ("type".equals(element.getKind()) && !SemaFacts.isTypeParameterId(id)) {
           caches.binaryNames.binaryName(erase(id));
         }
       }
@@ -266,6 +266,7 @@ final class JSema implements Sema {
       typeInfos.put(entry.getKey(), info);
       lookup().invalidate(entry.getKey());
       libraryMembers().registerProjectMembers(info);
+      libraryMembers().markDeprecatedMembers(entry.getKey(), info);
       JTypeSymbol symbol = typesByName.get(entry.getKey());
       if (symbol == null) {
         symbol = new JTypeSymbol(this, entry.getKey(), simpleName(entry.getKey()), false);
@@ -319,6 +320,15 @@ final class JSema implements Sema {
   }
 
   /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
+  void release(int release) {
+    caches.release = release;
+  }
+
+  /** The configured language level, or 0 when the project sets none. */
+  int release() {
+    return caches.release;
+  }
+
   void noLibraries(boolean noLibraries) {
     caches.noLibraries = noLibraries;
   }
@@ -366,7 +376,7 @@ final class JSema implements Sema {
     if (id.indexOf('#') >= 0) {
       return memberFactory().createMember(id);
     }
-    if (id.indexOf('<') >= 0) {
+    if (SemaFacts.isTypeParameterId(id)) {
       return memberFactory().typeParameter(id);
     }
     return typeSymbol(erase(id));

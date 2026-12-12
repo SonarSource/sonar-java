@@ -1,0 +1,65 @@
+COMPILATION_UNIT @1:1
+PACKAGE @1:1
+TOKEN @1:1
+IDENTIFIER @1:9 id scopes .scopes [p package] : ? : ?
+TOKEN @1:9
+TOKEN @1:15
+IMPORT @3:1
+TOKEN @3:1
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+IDENTIFIER @3:8 id java unknown : ?
+TOKEN @3:8
+TOKEN @3:12
+IDENTIFIER @3:13 id util unknown : ?
+TOKEN @3:13
+TOKEN @3:17
+IDENTIFIER @3:18 id List unknown : ?
+TOKEN @3:18
+TOKEN @3:22
+IMPORT @4:1
+TOKEN @4:1
+MEMBER_SELECT @4:8 : ?
+IDENTIFIER @4:8 id scopes unknown : ?
+TOKEN @4:8
+TOKEN @4:14
+IDENTIFIER @4:15 id ImportOfDeclaredType unknown : ?
+TOKEN @4:15
+TOKEN @4:35
+CLASS @6:1 class scopes.ImportOfDeclaredType [t package] : scopes.ImportOfDeclaredType super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ImportOfDeclaredType flags [package] members [<init>, self] lookupToString 0 outermost ImportOfDeclaredType annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring ImportOfDeclaredType
+MODIFIERS
+TOKEN @6:1
+IDENTIFIER @6:7 id ImportOfDeclaredType scopes.ImportOfDeclaredType [t package] : scopes.ImportOfDeclaredType : scopes.ImportOfDeclaredType
+TOKEN @6:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @6:28
+METHOD @8:3 method ImportOfDeclaredType.self [m package] : ? () returns scopes.ImportOfDeclaredType throws [] sig scopes.ImportOfDeclaredType#self()Lscopes/ImportOfDeclaredType; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ImportOfDeclaredType flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @8:3 id ImportOfDeclaredType scopes.ImportOfDeclaredType [t package] : scopes.ImportOfDeclaredType : scopes.ImportOfDeclaredType
+TOKEN @8:3
+IDENTIFIER @8:24 id self ImportOfDeclaredType.self [m package] : ? () returns scopes.ImportOfDeclaredType throws [] sig scopes.ImportOfDeclaredType#self()Lscopes/ImportOfDeclaredType; : scopes.ImportOfDeclaredType
+TOKEN @8:24
+TOKEN @8:28
+TOKEN @8:29
+BLOCK @8:31
+TOKEN @8:31
+RETURN_STATEMENT @9:5
+TOKEN @9:5
+NEW_CLASS @9:12 new ImportOfDeclaredType.<init> [m package] : ? () returns void throws [] sig scopes.ImportOfDeclaredType#<init>()V : scopes.ImportOfDeclaredType
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ImportOfDeclaredType flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @9:12
+IDENTIFIER @9:16 id ImportOfDeclaredType ImportOfDeclaredType.<init> [m package] : ? () returns void throws [] sig scopes.ImportOfDeclaredType#<init>()V : scopes.ImportOfDeclaredType
+TOKEN @9:16
+ARGUMENTS @9:36
+TOKEN @9:36
+TOKEN @9:37
+TOKEN @9:38
+TOKEN @10:3
+TOKEN @11:1
+TOKEN @12:1
+WARNING UNUSED_IMPORT IMPORT @3:1 The import java.util.List is never used

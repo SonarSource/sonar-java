@@ -1,0 +1,89 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id concurrent unknown : ?
+TOKEN @1:18
+TOKEN @1:28
+IDENTIFIER @1:29 id TimeUnit unknown : ?
+TOKEN @1:29
+TOKEN @1:37
+CLASS @3:1 class .SwitchOnEnum [t package] : SwitchOnEnum super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing SwitchOnEnum flags [package] members [<init>, rank] lookupToString 0 outermost SwitchOnEnum annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring SwitchOnEnum
+MODIFIERS
+TOKEN @3:1
+IDENTIFIER @3:7 id SwitchOnEnum .SwitchOnEnum [t package] : SwitchOnEnum : SwitchOnEnum
+TOKEN @3:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @3:20
+METHOD @4:3 method SwitchOnEnum.rank [m package] : ? (java.util.concurrent.TimeUnit) returns int throws [] sig SwitchOnEnum#rank(Ljava/util/concurrent/TimeUnit;)I overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing SwitchOnEnum flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [unit] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @4:3 : int
+TOKEN @4:3
+IDENTIFIER @4:7 id rank SwitchOnEnum.rank [m package] : ? (java.util.concurrent.TimeUnit) returns int throws [] sig SwitchOnEnum#rank(Ljava/util/concurrent/TimeUnit;)I : int
+TOKEN @4:7
+TOKEN @4:11
+VARIABLE @4:12 var rank.unit [v package] : java.util.concurrent.TimeUnit
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing SwitchOnEnum flags [package] local true parameter true effectivelyFinal true constant null owner rank SwitchOnEnum#rank(Ljava/util/concurrent/TimeUnit;)I [package] returns int parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing SwitchOnEnum type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @4:12 id TimeUnit java.util.concurrent.TimeUnit [t final public enum] : java.util.concurrent.TimeUnit : java.util.concurrent.TimeUnit
+TOKEN @4:12
+IDENTIFIER @4:21 id unit rank.unit [v package] : java.util.concurrent.TimeUnit : java.util.concurrent.TimeUnit
+TOKEN @4:21
+TOKEN @4:25
+BLOCK @4:27
+TOKEN @4:27
+SWITCH_STATEMENT @5:5 : ?
+TOKEN @5:5
+TOKEN @5:12
+IDENTIFIER @5:13 id unit rank.unit [v package] : java.util.concurrent.TimeUnit : java.util.concurrent.TimeUnit
+TOKEN @5:13
+TOKEN @5:17
+TOKEN @5:19
+CASE_GROUP @6:7
+CASE_LABEL @6:7
+TOKEN @6:7
+IDENTIFIER @6:12 id SECONDS TimeUnit.SECONDS [v static final public enum] : java.util.concurrent.TimeUnit : java.util.concurrent.TimeUnit
+TOKEN @6:12
+TOKEN @6:19
+RETURN_STATEMENT @7:9
+TOKEN @7:9
+INT_LITERAL @7:16 : int = 1
+TOKEN @7:16
+TOKEN @7:17
+CASE_GROUP @8:7
+CASE_LABEL @8:7
+TOKEN @8:7
+IDENTIFIER @8:12 id MINUTES TimeUnit.MINUTES [v static final public enum] : java.util.concurrent.TimeUnit : java.util.concurrent.TimeUnit
+TOKEN @8:12
+TOKEN @8:19
+RETURN_STATEMENT @9:9
+TOKEN @9:9
+INT_LITERAL @9:16 : int = 2
+TOKEN @9:16
+TOKEN @9:17
+CASE_GROUP @10:7
+CASE_LABEL @10:7
+TOKEN @10:7
+TOKEN @10:14
+RETURN_STATEMENT @11:9
+TOKEN @11:9
+INT_LITERAL @11:16 : int = 0
+TOKEN @11:16
+TOKEN @11:17
+TOKEN @12:5
+TOKEN @13:3
+TOKEN @14:1
+TOKEN @15:1

@@ -1,0 +1,303 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id function unknown : ?
+TOKEN @1:18
+TOKEN @1:26
+IDENTIFIER @1:27 id Supplier unknown : ?
+TOKEN @1:27
+TOKEN @1:35
+CLASS @3:1 class .DefaultPackageOverload [t package] : DefaultPackageOverload super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] members [<init>, Factory, Token, lambdas] lookupToString 0 outermost DefaultPackageOverload annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring DefaultPackageOverload
+MODIFIERS
+TOKEN @3:1
+IDENTIFIER @3:7 id DefaultPackageOverload .DefaultPackageOverload [t package] : DefaultPackageOverload : DefaultPackageOverload
+TOKEN @3:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @3:30
+CLASS @4:3 class DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token super java.lang.Object interfaces []
+  details declared true usages 6 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [static, package] members [<init>, get, get] lookupToString 0 outermost DefaultPackageOverload annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring Token
+MODIFIERS @4:3
+TOKEN @4:3
+TOKEN @4:10
+IDENTIFIER @4:16 id Token DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token : DefaultPackageOverload$Token
+TOKEN @4:16
+TYPE_PARAMETERS @4:21
+TOKEN @4:21
+TYPE_PARAMETER @4:22
+IDENTIFIER @4:22 id T Token.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @4:22
+TOKEN @4:23
+LIST
+LIST
+TOKEN @4:25
+METHOD @5:5 method Token.get [m static package] : ? (java.lang.reflect.Type) returns DefaultPackageOverload$Token<java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/reflect/Type;)LDefaultPackageOverload$Token; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @5:5
+TOKEN @5:5
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @5:12 : DefaultPackageOverload$Token<java.lang.Object>
+IDENTIFIER @5:12 id Token DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token<java.lang.Object> : DefaultPackageOverload$Token<java.lang.Object>
+TOKEN @5:12
+TYPE_ARGUMENTS @5:17
+TOKEN @5:17
+UNBOUNDED_WILDCARD @5:18
+TOKEN @5:18
+TOKEN @5:19
+IDENTIFIER @5:21 id get Token.get [m static package] : ? (java.lang.reflect.Type) returns DefaultPackageOverload$Token<java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/reflect/Type;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<java.lang.Object>
+TOKEN @5:21
+TOKEN @5:24
+VARIABLE @5:25 var get.type [v package] : java.lang.reflect.Type
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Token flags [package] local true parameter true effectivelyFinal true constant null owner get DefaultPackageOverload$Token#get(Ljava/lang/reflect/Type;)LDefaultPackageOverload$Token; [static, package] returns DefaultPackageOverload$Token<java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Token type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
+MODIFIERS
+MEMBER_SELECT @5:25 : java.lang.reflect.Type
+MEMBER_SELECT @5:25 : ?
+MEMBER_SELECT @5:25 : ?
+IDENTIFIER @5:25 id java .java [p package] : ? : ?
+TOKEN @5:25
+TOKEN @5:29
+IDENTIFIER @5:30 id lang .java.lang [p package] : ? : ?
+TOKEN @5:30
+TOKEN @5:34
+IDENTIFIER @5:35 id reflect .java.lang.reflect [p package] : ? : ?
+TOKEN @5:35
+TOKEN @5:42
+IDENTIFIER @5:43 id Type java.lang.reflect.Type [t public interface] : java.lang.reflect.Type : java.lang.reflect.Type
+TOKEN @5:43
+IDENTIFIER @5:48 id type get.type [v package] : java.lang.reflect.Type : java.lang.reflect.Type
+TOKEN @5:48
+TOKEN @5:52
+BLOCK @5:54
+TOKEN @5:54
+RETURN_STATEMENT @6:7
+TOKEN @6:7
+NEW_CLASS @6:14 new Token.<init> [m package] : ? () returns void throws [] sig DefaultPackageOverload$Token#<init>()V : DefaultPackageOverload$Token<java.lang.Object>
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Token flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @6:14
+PARAMETERIZED_TYPE @6:18 : DefaultPackageOverload$Token<java.lang.Object>
+IDENTIFIER @6:18 id Token Token.<init> [m package] : ? () returns void throws [] sig DefaultPackageOverload$Token#<init>()V : DefaultPackageOverload$Token<java.lang.Object>
+TOKEN @6:18
+TYPE_ARGUMENTS @6:23
+TOKEN @6:23
+TOKEN @6:24
+ARGUMENTS @6:25
+TOKEN @6:25
+TOKEN @6:26
+TOKEN @6:27
+TOKEN @7:5
+METHOD @9:5 method Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<U erasure java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @9:5
+TOKEN @9:5
+TYPE_PARAMETERS @9:12
+TOKEN @9:12
+TYPE_PARAMETER @9:13
+IDENTIFIER @9:13 id U get.U [t package] : U erasure java.lang.Object : U erasure java.lang.Object
+TOKEN @9:13
+TOKEN @9:14
+PARAMETERIZED_TYPE @9:16 : DefaultPackageOverload$Token<U erasure java.lang.Object>
+IDENTIFIER @9:16 id Token DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token<U erasure java.lang.Object> : DefaultPackageOverload$Token<U erasure java.lang.Object>
+TOKEN @9:16
+TYPE_ARGUMENTS @9:21
+TOKEN @9:21
+IDENTIFIER @9:22 id U get.U [t package] : U erasure java.lang.Object : U erasure java.lang.Object
+TOKEN @9:22
+TOKEN @9:23
+IDENTIFIER @9:25 id get Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<U erasure java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<U erasure java.lang.Object>
+TOKEN @9:25
+TOKEN @9:28
+VARIABLE @9:29 var get.type [v package] : java.lang.Class<U erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [package] local true parameter true effectivelyFinal true constant null owner get DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; [static, package] returns DefaultPackageOverload$Token<U erasure java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Token type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @9:29 : java.lang.Class<U erasure java.lang.Object>
+IDENTIFIER @9:29 id Class java.lang.Class [t final public] : java.lang.Class<U erasure java.lang.Object> : java.lang.Class<U erasure java.lang.Object>
+TOKEN @9:29
+TYPE_ARGUMENTS @9:34
+TOKEN @9:34
+IDENTIFIER @9:35 id U get.U [t package] : U erasure java.lang.Object : U erasure java.lang.Object
+TOKEN @9:35
+TOKEN @9:36
+IDENTIFIER @9:38 id type get.type [v package] : java.lang.Class<U erasure java.lang.Object> : java.lang.Class<U erasure java.lang.Object>
+TOKEN @9:38
+TOKEN @9:42
+BLOCK @9:44
+TOKEN @9:44
+RETURN_STATEMENT @10:7
+TOKEN @10:7
+NEW_CLASS @10:14 new Token.<init> [m package] : ? () returns void throws [] sig DefaultPackageOverload$Token#<init>()V : DefaultPackageOverload$Token<U erasure java.lang.Object>
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Token flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @10:14
+PARAMETERIZED_TYPE @10:18 : DefaultPackageOverload$Token<U erasure java.lang.Object>
+IDENTIFIER @10:18 id Token Token.<init> [m package] : ? () returns void throws [] sig DefaultPackageOverload$Token#<init>()V : DefaultPackageOverload$Token<U erasure java.lang.Object>
+TOKEN @10:18
+TYPE_ARGUMENTS @10:23
+TOKEN @10:23
+TOKEN @10:24
+ARGUMENTS @10:25
+TOKEN @10:25
+TOKEN @10:26
+TOKEN @10:27
+TOKEN @11:5
+TOKEN @12:3
+CLASS @14:3 class DefaultPackageOverload.Factory [t static package] : DefaultPackageOverload$Factory super java.lang.Object interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [static, package] members [<init>, get] lookupToString 0 outermost DefaultPackageOverload annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Factory
+MODIFIERS @14:3
+TOKEN @14:3
+TOKEN @14:10
+IDENTIFIER @14:16 id Factory DefaultPackageOverload.Factory [t static package] : DefaultPackageOverload$Factory : DefaultPackageOverload$Factory
+TOKEN @14:16
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @14:24
+METHOD @15:5 method Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<T erasure java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS @15:5
+TOKEN @15:5
+TYPE_PARAMETER @15:6
+IDENTIFIER @15:6 id T get.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @15:6
+TOKEN @15:7
+PARAMETERIZED_TYPE @15:9 : java.util.function.Supplier<T erasure java.lang.Object>
+IDENTIFIER @15:9 id Supplier java.util.function.Supplier [t public interface] : java.util.function.Supplier<T erasure java.lang.Object> @java.lang.FunctionalInterface : java.util.function.Supplier<T erasure java.lang.Object>
+TOKEN @15:9
+TYPE_ARGUMENTS @15:17
+TOKEN @15:17
+IDENTIFIER @15:18 id T get.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @15:18
+TOKEN @15:19
+IDENTIFIER @15:21 id get Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<T erasure java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<T erasure java.lang.Object>
+TOKEN @15:21
+TOKEN @15:24
+VARIABLE @15:25 var get.token [v package] : DefaultPackageOverload$Token<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] local true parameter true effectivelyFinal true constant null owner get DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; [package] returns java.util.function.Supplier<T erasure java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Factory type true kinds truefalsefalse other falsefalsefalsefalsetruetrue1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @15:25 : DefaultPackageOverload$Token<T erasure java.lang.Object>
+IDENTIFIER @15:25 id Token DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token<T erasure java.lang.Object> : DefaultPackageOverload$Token<T erasure java.lang.Object>
+TOKEN @15:25
+TYPE_ARGUMENTS @15:30
+TOKEN @15:30
+IDENTIFIER @15:31 id T get.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @15:31
+TOKEN @15:32
+IDENTIFIER @15:34 id token get.token [v package] : DefaultPackageOverload$Token<T erasure java.lang.Object> : DefaultPackageOverload$Token<T erasure java.lang.Object>
+TOKEN @15:34
+TOKEN @15:39
+BLOCK @15:41
+TOKEN @15:41
+RETURN_STATEMENT @16:7
+TOKEN @16:7
+LAMBDA_EXPRESSION @16:14 : java.util.function.Supplier<T erasure java.lang.Object>
+TOKEN @16:14
+TOKEN @16:15
+TOKEN @16:17
+NULL_LITERAL @16:20 : <nulltype>
+TOKEN @16:20
+TOKEN @16:24
+TOKEN @17:5
+TOKEN @18:3
+METHOD @20:3 method DefaultPackageOverload.lambdas [m package] : ? (DefaultPackageOverload$Factory,java.lang.Class<java.lang.Object>) returns void throws [] sig DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [factory, type] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @20:3 : void
+TOKEN @20:3
+IDENTIFIER @20:8 id lambdas DefaultPackageOverload.lambdas [m package] : ? (DefaultPackageOverload$Factory,java.lang.Class<java.lang.Object>) returns void throws [] sig DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V : void
+TOKEN @20:8
+TOKEN @20:15
+VARIABLE @20:16 var lambdas.factory [v package] : DefaultPackageOverload$Factory
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @20:16 id Factory DefaultPackageOverload.Factory [t static package] : DefaultPackageOverload$Factory : DefaultPackageOverload$Factory
+TOKEN @20:16
+IDENTIFIER @20:24 id factory lambdas.factory [v package] : DefaultPackageOverload$Factory : DefaultPackageOverload$Factory
+TOKEN @20:24
+TOKEN @20:31
+VARIABLE @20:33 var lambdas.type [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing DefaultPackageOverload flags [package] local true parameter true effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @20:33 : java.lang.Class<java.lang.Object>
+IDENTIFIER @20:33 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @20:33
+TYPE_ARGUMENTS @20:38
+TOKEN @20:38
+UNBOUNDED_WILDCARD @20:39
+TOKEN @20:39
+TOKEN @20:40
+IDENTIFIER @20:42 id type lambdas.type [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @20:42
+TOKEN @20:46
+BLOCK @20:48
+TOKEN @20:48
+VARIABLE @21:5 var lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+VAR_TYPE @21:5
+TOKEN @21:5
+IDENTIFIER @21:9 id supplier lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object> : ?
+TOKEN @21:9
+TOKEN @21:18
+METHOD_INVOCATION @21:20 call Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MEMBER_SELECT @21:20 : ?
+IDENTIFIER @21:20 id factory lambdas.factory [v package] : DefaultPackageOverload$Factory : DefaultPackageOverload$Factory
+TOKEN @21:20
+TOKEN @21:27
+IDENTIFIER @21:28 id get Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+TOKEN @21:28
+ARGUMENTS @21:31
+TOKEN @21:31
+METHOD_INVOCATION @21:32 call Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<!capture! erasure java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MEMBER_SELECT @21:32 : ?
+IDENTIFIER @21:32 id Token DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token : DefaultPackageOverload$Token
+TOKEN @21:32
+TOKEN @21:37
+IDENTIFIER @21:38 id get Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<!capture! erasure java.lang.Object>
+TOKEN @21:38
+ARGUMENTS @21:41
+TOKEN @21:41
+IDENTIFIER @21:42 id type lambdas.type [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @21:42
+TOKEN @21:46
+TOKEN @21:47
+TOKEN @21:48
+VARIABLE @22:5 var lambdas.run [v package] : java.lang.Runnable
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DefaultPackageOverload flags [package] local true parameter false effectivelyFinal true constant null owner lambdas DefaultPackageOverload#lambdas(LDefaultPackageOverload$Factory;Ljava/lang/Class;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DefaultPackageOverload type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @22:5 id Runnable java.lang.Runnable [t public interface] : java.lang.Runnable @java.lang.FunctionalInterface : java.lang.Runnable
+TOKEN @22:5
+IDENTIFIER @22:14 id run lambdas.run [v package] : java.lang.Runnable : java.lang.Runnable
+TOKEN @22:14
+TOKEN @22:18
+LAMBDA_EXPRESSION @22:20 : java.lang.Runnable
+TOKEN @22:20
+TOKEN @22:21
+TOKEN @22:23
+METHOD_INVOCATION @22:26 call Supplier.get [m abstract public] : ? () returns java.lang.Object throws [] sig java.util.function.Supplier#get()Ljava/lang/Object; : java.lang.Object
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Supplier flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @22:26 : ?
+IDENTIFIER @22:26 id supplier lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object> : java.util.function.Supplier<java.lang.Object>
+TOKEN @22:26
+TOKEN @22:34
+IDENTIFIER @22:35 id get Supplier.get [m abstract public] : ? () returns java.lang.Object throws [] sig java.util.function.Supplier#get()Ljava/lang/Object; : java.lang.Object
+TOKEN @22:35
+ARGUMENTS @22:38
+TOKEN @22:38
+TOKEN @22:39
+TOKEN @22:40
+TOKEN @23:3
+TOKEN @24:1
+TOKEN @25:1

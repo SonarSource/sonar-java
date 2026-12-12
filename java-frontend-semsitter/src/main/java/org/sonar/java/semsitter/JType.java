@@ -471,8 +471,13 @@ final class JType implements Type.ArrayType {
 
   /** The type written with its own type parameters is the generic declaration itself, not a parameterization. */
   private boolean isGenericSelf() {
-    String owner = fqn + "`" + args.size() + "<";
-    return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && argument.typeVarId.startsWith(owner));
+    String source = sema.sourceName(fqn);
+    return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && declaredBy(argument.typeVarId, source));
+  }
+
+  private boolean declaredBy(String variableId, String ownerName) {
+    int marker = variableId.lastIndexOf("::<");
+    return marker > 0 && ownerName.equals(SemaFacts.erase(variableId.substring(0, marker)));
   }
 
   /** A type variable a signature names by its simple name is the one of that name the declaration spells with its full id. */

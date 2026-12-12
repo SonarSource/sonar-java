@@ -1,0 +1,145 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+TOKEN @1:8
+MEMBER_SELECT @1:15 : ?
+MEMBER_SELECT @1:15 : ?
+MEMBER_SELECT @1:15 : ?
+IDENTIFIER @1:15 id java unknown : ?
+TOKEN @1:15
+TOKEN @1:19
+IDENTIFIER @1:20 id util unknown : ?
+TOKEN @1:20
+TOKEN @1:24
+IDENTIFIER @1:25 id Objects unknown : ?
+TOKEN @1:25
+TOKEN @1:32
+IDENTIFIER @1:33 id requireNonNull unknown : ?
+TOKEN @1:33
+TOKEN @1:47
+CLASS @3:1 class .ShadowedStaticImport [t package] : ShadowedStaticImport super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] members [<init>, m, requireNonNull, use] lookupToString 0 outermost ShadowedStaticImport annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring ShadowedStaticImport
+MODIFIERS
+TOKEN @3:1
+IDENTIFIER @3:7 id ShadowedStaticImport .ShadowedStaticImport [t package] : ShadowedStaticImport : ShadowedStaticImport
+TOKEN @3:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @3:28
+METHOD @4:3 method ShadowedStaticImport.requireNonNull [m package] : ? (java.lang.Class<java.lang.Object>) returns T erasure java.lang.Object throws [] sig ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [type] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS @4:3
+TOKEN @4:3
+TYPE_PARAMETER @4:4
+IDENTIFIER @4:4 id T requireNonNull.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @4:4
+TOKEN @4:5
+IDENTIFIER @4:7 id T requireNonNull.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @4:7
+IDENTIFIER @4:9 id requireNonNull ShadowedStaticImport.requireNonNull [m package] : ? (java.lang.Class<java.lang.Object>) returns T erasure java.lang.Object throws [] sig ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; : T erasure java.lang.Object
+TOKEN @4:9
+TOKEN @4:23
+VARIABLE @4:24 var requireNonNull.type [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing ShadowedStaticImport flags [package] local true parameter true effectivelyFinal true constant null owner requireNonNull ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; [package] returns T erasure java.lang.Object parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing ShadowedStaticImport type true kinds truefalsefalse other falsefalsefalsefalsetruetrue1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @4:24 : java.lang.Class<java.lang.Object>
+IDENTIFIER @4:24 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @4:24
+TYPE_ARGUMENTS @4:29
+TOKEN @4:29
+UNBOUNDED_WILDCARD @4:30
+TOKEN @4:30
+TOKEN @4:31
+IDENTIFIER @4:33 id type requireNonNull.type [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @4:33
+TOKEN @4:37
+BLOCK @4:39
+TOKEN @4:39
+RETURN_STATEMENT @5:5
+TOKEN @5:5
+NULL_LITERAL @5:12 : <nulltype>
+TOKEN @5:12
+TOKEN @5:16
+TOKEN @6:3
+METHOD @8:3 method ShadowedStaticImport.use [m package] : ? (java.lang.Object) returns void throws [] sig ShadowedStaticImport#use(Ljava/lang/Object;)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @8:3 : void
+TOKEN @8:3
+IDENTIFIER @8:8 id use ShadowedStaticImport.use [m package] : ? (java.lang.Object) returns void throws [] sig ShadowedStaticImport#use(Ljava/lang/Object;)V : void
+TOKEN @8:8
+TOKEN @8:11
+VARIABLE @8:12 var use.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] local true parameter true effectivelyFinal true constant null owner use ShadowedStaticImport#use(Ljava/lang/Object;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ShadowedStaticImport type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @8:12 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @8:12
+IDENTIFIER @8:19 id value use.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @8:19
+TOKEN @8:24
+BLOCK @8:26
+TOKEN @8:26
+TOKEN @9:3
+METHOD @11:3 method ShadowedStaticImport.m [m package] : ? () returns void throws [] sig ShadowedStaticImport#m()V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @11:3 : void
+TOKEN @11:3
+IDENTIFIER @11:8 id m ShadowedStaticImport.m [m package] : ? () returns void throws [] sig ShadowedStaticImport#m()V : void
+TOKEN @11:8
+TOKEN @11:9
+TOKEN @11:10
+BLOCK @11:12
+TOKEN @11:12
+VARIABLE @12:5 var m.direct [v package] : java.lang.String
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] local true parameter false effectivelyFinal true constant null owner m ShadowedStaticImport#m()V [package] returns void parameters 0 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ShadowedStaticImport type true kinds truefalsefalse other falsefalsefalsefalsetruefalse0falsefalse
+MODIFIERS
+IDENTIFIER @12:5 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @12:5
+IDENTIFIER @12:12 id direct m.direct [v package] : java.lang.String : java.lang.String
+TOKEN @12:12
+TOKEN @12:19
+METHOD_INVOCATION @12:21 call ShadowedStaticImport.requireNonNull [m package] : ? (java.lang.Class<java.lang.Object>) returns java.lang.String throws [] sig ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [type] parameterMetadata []
+IDENTIFIER @12:21 id requireNonNull ShadowedStaticImport.requireNonNull [m package] : ? (java.lang.Class<java.lang.Object>) returns java.lang.String throws [] sig ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; : java.lang.String
+TOKEN @12:21
+ARGUMENTS @12:35
+TOKEN @12:35
+MEMBER_SELECT @12:36 : java.lang.Class<java.lang.String>
+IDENTIFIER @12:36 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @12:36
+TOKEN @12:42
+IDENTIFIER @12:43 id class unknown : ?
+TOKEN @12:43
+TOKEN @12:48
+TOKEN @12:49
+EXPRESSION_STATEMENT @13:5
+METHOD_INVOCATION @13:5 call ShadowedStaticImport.use [m package] : ? (java.lang.Object) returns void throws [] sig ShadowedStaticImport#use(Ljava/lang/Object;)V : void
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+IDENTIFIER @13:5 id use ShadowedStaticImport.use [m package] : ? (java.lang.Object) returns void throws [] sig ShadowedStaticImport#use(Ljava/lang/Object;)V : void
+TOKEN @13:5
+ARGUMENTS @13:8
+TOKEN @13:8
+METHOD_INVOCATION @13:9 call ShadowedStaticImport.requireNonNull [m package] : ? (java.lang.Class<java.lang.Object>) returns java.lang.Object throws [] sig ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; : java.lang.Object
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ShadowedStaticImport flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [type] parameterMetadata []
+IDENTIFIER @13:9 id requireNonNull ShadowedStaticImport.requireNonNull [m package] : ? (java.lang.Class<java.lang.Object>) returns java.lang.Object throws [] sig ShadowedStaticImport#requireNonNull(Ljava/lang/Class;)Ljava/lang/Object; : java.lang.Object
+TOKEN @13:9
+ARGUMENTS @13:23
+TOKEN @13:23
+MEMBER_SELECT @13:24 : java.lang.Class<java.lang.Integer>
+IDENTIFIER @13:24 id Integer java.lang.Integer [t final public] : java.lang.Integer @jdk.internal.ValueBased : java.lang.Integer
+TOKEN @13:24
+TOKEN @13:31
+IDENTIFIER @13:32 id class unknown : ?
+TOKEN @13:32
+TOKEN @13:37
+TOKEN @13:38
+TOKEN @13:39
+TOKEN @14:3
+TOKEN @15:1
+TOKEN @16:1
+WARNING UNUSED_IMPORT IMPORT @1:1 The import java.util.Objects.requireNonNull is never used

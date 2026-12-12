@@ -18,6 +18,8 @@ package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
@@ -107,18 +109,26 @@ final class InvocationTranslator extends TranslatorPart {
     return tree;
   }
 
-  /** An unqualified call to a statically imported name binds the imported method unless an enclosing type declares it. */
+  /** An unqualified call to a statically imported name binds the imported method unless an enclosing type has a method of that name, which shadows the import. */
   private void bindStaticImport(IdentifierTreeImpl identifier, @Nullable ExpressionTree qualifier, List<Type> arguments, @Nullable String initialTarget) {
     if (qualifier == null && state.imports.staticImports.containsKey(identifier.name())) {
       boolean declaredHere = state.types.stream().filter(type -> !type.isUnknown())
-        .anyMatch(type -> sema.lookup().declaredMethod(type.type().fullyQualifiedName(), identifier.name(), arguments) != null);
+        .anyMatch(type -> sema.lookup().hasMethodNamed(type.type().fullyQualifiedName(), identifier.name()));
       if (!declaredHere) {
-        Symbol.MethodSymbol imported = sema.lookup().declaredMethod(state.imports.staticImports.get(identifier.name()), identifier.name(), arguments);
+        List<String> owners = state.imports.staticImports.get(identifier.name());
+        Symbol.MethodSymbol imported = mostSpecificImported(owners, identifier.name(), arguments)
+          .orElseGet(() -> owners.stream().map(owner -> sema.lookup().declaredMethod(owner, identifier.name(), arguments)).filter(Objects::nonNull).findFirst().orElse(null));
         if (imported != null) {
           rebindMethod(identifier, imported, initialTarget);
         }
       }
     }
+  }
+
+  /** The methods of every owner form one overload set: the call's arguments pick among them, not the import order. */
+  private Optional<Symbol.MethodSymbol> mostSpecificImported(List<String> owners, String name, List<Type> arguments) {
+    return owners.stream().map(owner -> sema.lookup().applicableMethod(owner, name, arguments)).filter(Objects::nonNull)
+      .reduce((current, candidate) -> sema.overloads().preferOverload(current, candidate, arguments, Set.of()));
   }
 
   /** An unresolved or arity-only call is looked up, a bound one prefers its best overload. */

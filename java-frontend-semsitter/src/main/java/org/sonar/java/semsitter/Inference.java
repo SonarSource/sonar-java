@@ -24,8 +24,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.MethodTree;
 
 import static org.sonar.java.semsitter.SemaFacts.strings;
 import static org.sonar.java.semsitter.SemaFacts.text;
@@ -147,7 +149,10 @@ final class Inference {
     return substituted.isUnknown() || leaks ? null : substituted;
   }
 
-  /** A library method with no type variables in play still returns the type arguments its signature spells out. */
+  /**
+   * A method with no type variables in play still returns the type arguments its signature spells out, wildcards captured
+   * as the compiler does. {@code getClass} is the exception: its result is typed at the call.
+   */
   @Nullable
   private JType libraryReturn(JMethodSymbol method, JsonObject declaredReturn) {
     if (method.isStatic() || method.declaration() != null) {
@@ -155,7 +160,7 @@ final class Inference {
     }
     JType plain = sema.factTypes().typeFromFact(declaredReturn, Map.of(), true);
     boolean spelledOut = !plain.isUnknown() && plain.isParameterized() && !Substitution.mentionsTypeVariable(plain);
-    return spelledOut && plain.args.stream().noneMatch(JType::isCapture) ? plain : null;
+    return spelledOut && !("getClass".equals(method.name()) && method.owner().type().is("java.lang.Object")) ? plain : null;
   }
 
   /** The erased return type of an instance method of a generic class called on a raw receiver, or null when it does not apply. */
@@ -239,9 +244,54 @@ final class Inference {
     names.forEach(name -> own.add(name.getAsString()));
     List<JsonObject> declared = sema.substitution().declaredParameters(method);
     for (int i = 0; i < declared.size() && i < arguments.size(); i++) {
-      sema.functionalInference().bindFromType(declared.get(i), arguments.get(i), own, substitution);
+      sema.functionalInference().bindFromType(declared.get(i), captureWildcards(arguments.get(i)), own, substitution);
     }
     return substitution;
+  }
+
+  /**
+   * The type {@code method} returns when its call has no target type, which leaves the type variables that the
+   * arguments do not fix to {@code Object}, or null when none stays open.
+   */
+  @Nullable
+  Type defaultedReturn(JMethodSymbol method, Type current) {
+    if (method.declaration() instanceof MethodTree declaration && !declaration.typeParameters().isEmpty()) {
+      if (current.isTypeVar() || declaration.typeParameters().stream().anyMatch(parameter -> !parameter.bounds().isEmpty())) {
+        return null;
+      }
+      Set<String> own = declaration.typeParameters().stream().map(parameter -> parameter.identifier().name()).collect(Collectors.toSet());
+      Type replaced = withObjectFor(own, current);
+      return replaced == current ? null : replaced;
+    }
+    JsonObject member = sema.substitution().lookupGenericMember(method);
+    JsonObject declared = sema.substitution().declaredReturn(method);
+    if (member == null || declared == null || !(member.get(TYPE_VARS) instanceof JsonArray names) || names.isEmpty()) {
+      return null;
+    }
+    if (isTypeVariable(declared) || (method.id != null && method.id.matches(".*#[^(]*<[^>(]*:.*"))) {
+      return null;
+    }
+    String descriptor = text(member, "desc");
+    boolean open = descriptor == null ? Substitution.mentionsTypeVariable(current) : current.equals(sema.factTypes().returnTypeOf(descriptor));
+    if (!open) {
+      return null;
+    }
+    Type object = sema.getClassType(SemaFacts.OBJECT_TYPE);
+    Map<String, Type> bound = new HashMap<>();
+    names.forEach(name -> bound.put(name.getAsString(), object));
+    JType result = sema.factTypes().typeFromFact(declared, bound);
+    return result.isUnknown() || Substitution.mentionsTypeVariable(result) ? null : result;
+  }
+
+  private Type withObjectFor(Set<String> variables, Type type) {
+    if (type instanceof JType variable && variable.isTypeVar() && variables.contains(variable.name())) {
+      return sema.getClassType(SemaFacts.OBJECT_TYPE);
+    }
+    if (type instanceof JType parameterized && parameterized.isParameterized()) {
+      List<JType> arguments = parameterized.args.stream().map(argument -> sema.asJType(withObjectFor(variables, argument))).toList();
+      return arguments.equals(parameterized.args) ? type : JType.named(sema, parameterized.erasure().fullyQualifiedName(), arguments);
+    }
+    return type;
   }
 
   /**

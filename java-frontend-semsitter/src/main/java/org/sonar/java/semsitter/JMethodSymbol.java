@@ -319,7 +319,7 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
     if (id == null) {
       return false;
     }
-    String prefix = id + "<";
+    String prefix = id + "::<";
     if (mentionsVariable(returnTypeSymbol.type(), prefix)) {
       return true;
     }

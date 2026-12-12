@@ -1,0 +1,468 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id ArrayList unknown : ?
+TOKEN @1:18
+TOKEN @1:27
+CLASS @3:1 class .CastShapes [t package] : CastShapes super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CastShapes flags [package] members [<init>, Adapter, Base, Node, Nodes, Record, diamondOperand, rawOperand] lookupToString 0 outermost CastShapes annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring CastShapes
+MODIFIERS
+TOKEN @3:1
+IDENTIFIER @3:7 id CastShapes .CastShapes [t package] : CastShapes : CastShapes
+TOKEN @3:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @3:18
+CLASS @4:3 class CastShapes.Adapter [t static abstract package] : CastShapes$Adapter super java.lang.Object interfaces []
+  details declared true usages 5 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CastShapes flags [static, abstract, package] members [<init>] lookupToString 0 outermost CastShapes annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring Adapter
+MODIFIERS @4:3
+TOKEN @4:3
+TOKEN @4:12
+TOKEN @4:19
+IDENTIFIER @4:25 id Adapter CastShapes.Adapter [t static abstract package] : CastShapes$Adapter : CastShapes$Adapter
+TOKEN @4:25
+TYPE_PARAMETERS @4:32
+TOKEN @4:32
+TYPE_PARAMETER @4:33
+IDENTIFIER @4:33 id T Adapter.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @4:33
+TOKEN @4:34
+LIST
+LIST
+TOKEN @4:36
+TOKEN @4:37
+CLASS @6:3 class CastShapes.Base [t static abstract package] : CastShapes$Base super CastShapes$Adapter<T erasure java.lang.Object> interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CastShapes flags [static, abstract, package] members [<init>] lookupToString 0 outermost CastShapes annotation false subtypeOf [java.lang.Object] superTypes [CastShapes$Adapter<T erasure java.lang.Object>, java.lang.Object] numerical false wrapper false raw true declaring Base
+MODIFIERS @6:3
+TOKEN @6:3
+TOKEN @6:12
+TOKEN @6:19
+IDENTIFIER @6:25 id Base CastShapes.Base [t static abstract package] : CastShapes$Base : CastShapes$Base
+TOKEN @6:25
+TYPE_PARAMETERS @6:29
+TOKEN @6:29
+TYPE_PARAMETER @6:30
+IDENTIFIER @6:30 id T Base.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @6:30
+TOKEN @6:31
+TYPE_PARAMETER @6:33
+IDENTIFIER @6:33 id A Base.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @6:33
+TOKEN @6:34
+TOKEN @6:36
+PARAMETERIZED_TYPE @6:44 : CastShapes$Adapter<T erasure java.lang.Object>
+IDENTIFIER @6:44 id Adapter CastShapes.Adapter [t static abstract package] : CastShapes$Adapter<T erasure java.lang.Object> : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @6:44
+TYPE_ARGUMENTS @6:51
+TOKEN @6:51
+IDENTIFIER @6:52 id T Base.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @6:52
+TOKEN @6:53
+LIST
+LIST
+TOKEN @6:55
+TOKEN @6:56
+CLASS @8:3 class CastShapes.Record [t static final package] : CastShapes$Record super CastShapes$Base<T erasure java.lang.Object,java.lang.Object[]> interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CastShapes flags [static, final, package] members [<init>] lookupToString 0 outermost CastShapes annotation false subtypeOf [java.lang.Object] superTypes [CastShapes$Adapter<T erasure java.lang.Object>, CastShapes$Base<T erasure java.lang.Object,java.lang.Object[]>, java.lang.Object] numerical false wrapper false raw true declaring Record
+MODIFIERS @8:3
+TOKEN @8:3
+TOKEN @8:10
+TOKEN @8:16
+IDENTIFIER @8:22 id Record CastShapes.Record [t static final package] : CastShapes$Record : CastShapes$Record
+TOKEN @8:22
+TYPE_PARAMETERS @8:28
+TOKEN @8:28
+TYPE_PARAMETER @8:29
+IDENTIFIER @8:29 id T Record.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @8:29
+TOKEN @8:30
+TOKEN @8:32
+PARAMETERIZED_TYPE @8:40 : CastShapes$Base<T erasure java.lang.Object,java.lang.Object[]>
+IDENTIFIER @8:40 id Base CastShapes.Base [t static abstract package] : CastShapes$Base<T erasure java.lang.Object,java.lang.Object[]> : CastShapes$Base<T erasure java.lang.Object,java.lang.Object[]>
+TOKEN @8:40
+TYPE_ARGUMENTS @8:44
+TOKEN @8:44
+IDENTIFIER @8:45 id T Record.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @8:45
+TOKEN @8:46
+ARRAY_TYPE @8:48 : java.lang.Object[]
+IDENTIFIER @8:48 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @8:48
+TOKEN @8:54
+TOKEN @8:55
+TOKEN @8:56
+LIST
+LIST
+TOKEN @8:58
+CONSTRUCTOR @9:5 method Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Record flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [raw] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @9:5 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : void
+TOKEN @9:5
+TOKEN @9:11
+VARIABLE @9:12 var <init>.raw [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Record flags [package] local true parameter true effectivelyFinal true constant null owner <init> CastShapes$Record#<init>(Ljava/lang/Class;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Record type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @9:12 : java.lang.Class<java.lang.Object>
+IDENTIFIER @9:12 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @9:12
+TYPE_ARGUMENTS @9:17
+TOKEN @9:17
+SUPER_WILDCARD @9:18
+TOKEN @9:18
+TOKEN @9:20
+IDENTIFIER @9:26 id T Record.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @9:26
+TOKEN @9:27
+IDENTIFIER @9:29 id raw <init>.raw [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @9:29
+TOKEN @9:32
+BLOCK @9:34
+TOKEN @9:34
+TOKEN @9:35
+TOKEN @10:3
+METHOD @12:3 method CastShapes.diamondOperand [m package] : ? (java.lang.Class<java.lang.Object>) returns CastShapes$Adapter<T erasure java.lang.Object> throws [] sig CastShapes#diamondOperand(Ljava/lang/Class;)LCastShapes$Adapter; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastShapes flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [raw] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS @12:3
+TOKEN @12:3
+TYPE_PARAMETER @12:4
+IDENTIFIER @12:4 id T diamondOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @12:4
+TOKEN @12:5
+PARAMETERIZED_TYPE @12:7 : CastShapes$Adapter<T erasure java.lang.Object>
+IDENTIFIER @12:7 id Adapter CastShapes.Adapter [t static abstract package] : CastShapes$Adapter<T erasure java.lang.Object> : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @12:7
+TYPE_ARGUMENTS @12:14
+TOKEN @12:14
+IDENTIFIER @12:15 id T diamondOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @12:15
+TOKEN @12:16
+IDENTIFIER @12:18 id diamondOperand CastShapes.diamondOperand [m package] : ? (java.lang.Class<java.lang.Object>) returns CastShapes$Adapter<T erasure java.lang.Object> throws [] sig CastShapes#diamondOperand(Ljava/lang/Class;)LCastShapes$Adapter; : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @12:18
+TOKEN @12:32
+VARIABLE @12:33 var diamondOperand.raw [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastShapes flags [package] local true parameter true effectivelyFinal true constant null owner diamondOperand CastShapes#diamondOperand(Ljava/lang/Class;)LCastShapes$Adapter; [package] returns CastShapes$Adapter<T erasure java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing CastShapes type true kinds truefalsefalse other falsefalsefalsefalsetruetrue1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @12:33 : java.lang.Class<java.lang.Object>
+IDENTIFIER @12:33 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @12:33
+TYPE_ARGUMENTS @12:38
+TOKEN @12:38
+SUPER_WILDCARD @12:39
+TOKEN @12:39
+TOKEN @12:41
+IDENTIFIER @12:47 id T diamondOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @12:47
+TOKEN @12:48
+IDENTIFIER @12:50 id raw diamondOperand.raw [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @12:50
+TOKEN @12:53
+BLOCK @12:55
+TOKEN @12:55
+RETURN_STATEMENT @13:5
+TOKEN @13:5
+TYPE_CAST @13:12 : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @13:12
+PARAMETERIZED_TYPE @13:13 : CastShapes$Adapter<T erasure java.lang.Object>
+IDENTIFIER @13:13 id Adapter CastShapes.Adapter [t static abstract package] : CastShapes$Adapter<T erasure java.lang.Object> : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @13:13
+TYPE_ARGUMENTS @13:20
+TOKEN @13:20
+IDENTIFIER @13:21 id T diamondOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @13:21
+TOKEN @13:22
+LIST
+TOKEN @13:23
+NEW_CLASS @13:25 new Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Record flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [raw] parameterMetadata []
+TOKEN @13:25
+PARAMETERIZED_TYPE @13:29 : CastShapes$Record
+IDENTIFIER @13:29 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
+TOKEN @13:29
+TYPE_ARGUMENTS @13:35
+TOKEN @13:35
+TOKEN @13:36
+ARGUMENTS @13:37
+TOKEN @13:37
+IDENTIFIER @13:38 id raw diamondOperand.raw [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @13:38
+TOKEN @13:41
+TOKEN @13:42
+TOKEN @14:3
+METHOD @16:3 method CastShapes.rawOperand [m package] : ? @java.lang.SuppressWarnings (java.lang.Class<java.lang.Object>) returns CastShapes$Adapter<T erasure java.lang.Object> throws [] sig CastShapes#rawOperand(Ljava/lang/Class;)LCastShapes$Adapter; overrides false
+  details declared true usages 0 metadata [java.lang.SuppressWarnings(value={rawtypes,unchecked})] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.SuppressWarnings tree true values 1 annotated true] typeArguments [[]] enclosing CastShapes flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [raw] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @16:3
+ANNOTATION @16:3 : java.lang.SuppressWarnings
+TOKEN @16:3
+IDENTIFIER @16:4 id SuppressWarnings java.lang.SuppressWarnings [t public interface] : java.lang.SuppressWarnings @java.lang.annotation.Retention : java.lang.SuppressWarnings
+TOKEN @16:4
+ARGUMENTS @16:20
+TOKEN @16:20
+NEW_ARRAY @16:21 : java.lang.String[]
+TOKEN @16:21
+LIST @16:22
+STRING_LITERAL @16:22 : java.lang.String = rawtypes
+TOKEN @16:22
+TOKEN @16:32
+STRING_LITERAL @16:34 : java.lang.String = unchecked
+TOKEN @16:34
+TOKEN @16:45
+TOKEN @16:46
+TYPE_PARAMETERS @17:3
+TOKEN @17:3
+TYPE_PARAMETER @17:4
+IDENTIFIER @17:4 id T rawOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @17:4
+TOKEN @17:5
+PARAMETERIZED_TYPE @17:7 : CastShapes$Adapter<T erasure java.lang.Object>
+IDENTIFIER @17:7 id Adapter CastShapes.Adapter [t static abstract package] : CastShapes$Adapter<T erasure java.lang.Object> : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @17:7
+TYPE_ARGUMENTS @17:14
+TOKEN @17:14
+IDENTIFIER @17:15 id T rawOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @17:15
+TOKEN @17:16
+IDENTIFIER @17:18 id rawOperand CastShapes.rawOperand [m package] : ? @java.lang.SuppressWarnings (java.lang.Class<java.lang.Object>) returns CastShapes$Adapter<T erasure java.lang.Object> throws [] sig CastShapes#rawOperand(Ljava/lang/Class;)LCastShapes$Adapter; : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @17:18
+TOKEN @17:28
+VARIABLE @17:29 var rawOperand.raw [v package] : java.lang.Class<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastShapes flags [package] local true parameter true effectivelyFinal true constant null owner rawOperand CastShapes#rawOperand(Ljava/lang/Class;)LCastShapes$Adapter; [package] returns CastShapes$Adapter<T erasure java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 1 enclosing CastShapes type true kinds truefalsefalse other falsefalsefalsefalsetruetrue1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @17:29 : java.lang.Class<java.lang.Object>
+IDENTIFIER @17:29 id Class java.lang.Class [t final public] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @17:29
+TYPE_ARGUMENTS @17:34
+TOKEN @17:34
+SUPER_WILDCARD @17:35
+TOKEN @17:35
+TOKEN @17:37
+IDENTIFIER @17:43 id T rawOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @17:43
+TOKEN @17:44
+IDENTIFIER @17:46 id raw rawOperand.raw [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @17:46
+TOKEN @17:49
+BLOCK @17:51
+TOKEN @17:51
+RETURN_STATEMENT @18:5
+TOKEN @18:5
+TYPE_CAST @18:12 : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @18:12
+PARAMETERIZED_TYPE @18:13 : CastShapes$Adapter<T erasure java.lang.Object>
+IDENTIFIER @18:13 id Adapter CastShapes.Adapter [t static abstract package] : CastShapes$Adapter<T erasure java.lang.Object> : CastShapes$Adapter<T erasure java.lang.Object>
+TOKEN @18:13
+TYPE_ARGUMENTS @18:20
+TOKEN @18:20
+IDENTIFIER @18:21 id T rawOperand.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @18:21
+TOKEN @18:22
+LIST
+TOKEN @18:23
+NEW_CLASS @18:25 new Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Record flags [package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [raw] parameterMetadata []
+TOKEN @18:25
+IDENTIFIER @18:29 id Record Record.<init> [m package] : ? (java.lang.Class<java.lang.Object>) returns void throws [] sig CastShapes$Record#<init>(Ljava/lang/Class;)V : CastShapes$Record
+TOKEN @18:29
+ARGUMENTS @18:35
+TOKEN @18:35
+IDENTIFIER @18:36 id raw rawOperand.raw [v package] : java.lang.Class<java.lang.Object> : java.lang.Class<java.lang.Object>
+TOKEN @18:36
+TOKEN @18:39
+TOKEN @18:40
+TOKEN @19:3
+CLASS @21:3 class CastShapes.Node [t static package] : CastShapes$Node super java.lang.Object interfaces [java.lang.Cloneable]
+  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CastShapes flags [static, package] members [<init>, clone] lookupToString 0 outermost CastShapes annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Cloneable, java.lang.Object] numerical false wrapper false raw false declaring Node
+MODIFIERS @21:3
+TOKEN @21:3
+TOKEN @21:10
+IDENTIFIER @21:16 id Node CastShapes.Node [t static package] : CastShapes$Node : CastShapes$Node
+TOKEN @21:16
+TYPE_PARAMETERS
+TOKEN @21:21
+LIST @21:32
+IDENTIFIER @21:32 id Cloneable java.lang.Cloneable [t public interface] : java.lang.Cloneable : java.lang.Cloneable
+TOKEN @21:32
+LIST
+TOKEN @21:42
+METHOD @22:5 method Node.clone [m public] : ? @java.lang.Override () returns CastShapes$Node throws [] sig CastShapes$Node#clone()LCastShapes$Node; overrides true
+  details declared true usages 1 metadata [java.lang.Override()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Override tree true values 0 annotated true] typeArguments [] enclosing Node flags [public] overridden [Object.clone[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS @22:5
+ANNOTATION @22:5 : java.lang.Override
+TOKEN @22:5
+IDENTIFIER @22:6 id Override java.lang.Override [t public interface] : java.lang.Override @java.lang.annotation.Retention,java.lang.annotation.Target : java.lang.Override
+TOKEN @22:6
+ARGUMENTS
+TOKEN @23:5
+TYPE_PARAMETERS
+IDENTIFIER @23:12 id Node CastShapes.Node [t static package] : CastShapes$Node : CastShapes$Node
+TOKEN @23:12
+IDENTIFIER @23:17 id clone Node.clone [m public] : ? @java.lang.Override () returns CastShapes$Node throws [] sig CastShapes$Node#clone()LCastShapes$Node; : CastShapes$Node
+TOKEN @23:17
+TOKEN @23:22
+TOKEN @23:23
+BLOCK @23:25
+TOKEN @23:25
+RETURN_STATEMENT @24:7
+TOKEN @24:7
+NEW_CLASS @24:14 new Node.<init> [m package] : ? () returns void throws [] sig CastShapes$Node#<init>()V : CastShapes$Node
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @24:14
+IDENTIFIER @24:18 id Node Node.<init> [m package] : ? () returns void throws [] sig CastShapes$Node#<init>()V : CastShapes$Node
+TOKEN @24:18
+ARGUMENTS @24:22
+TOKEN @24:22
+TOKEN @24:23
+TOKEN @24:24
+TOKEN @25:5
+TOKEN @26:3
+CLASS @28:3 class CastShapes.Nodes [t static package] : CastShapes$Nodes super java.util.ArrayList<T erasure java.lang.Object> interfaces []
+  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing CastShapes flags [static, package] members [<init>, copy] lookupToString 0 outermost CastShapes annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.util.Collection] superTypes [java.io.Serializable, java.lang.Cloneable, java.lang.Iterable<T erasure java.lang.Object>, java.lang.Object, java.util.AbstractCollection<T erasure java.lang.Object>, java.util.AbstractList<T erasure java.lang.Object>, java.util.ArrayList<T erasure java.lang.Object>, java.util.Collection<T erasure java.lang.Object>, java.util.List<T erasure java.lang.Object>, java.util.RandomAccess, java.util.SequencedCollection<T erasure java.lang.Object>] numerical false wrapper false raw true declaring Nodes
+MODIFIERS @28:3
+TOKEN @28:3
+TOKEN @28:10
+IDENTIFIER @28:16 id Nodes CastShapes.Nodes [t static package] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @28:16
+TYPE_PARAMETERS @28:21
+TOKEN @28:21
+TYPE_PARAMETER @28:22
+IDENTIFIER @28:22 id T Nodes.T [t package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @28:22
+TOKEN @28:24
+LIST @28:32
+IDENTIFIER @28:32 id Node CastShapes.Node [t static package] : CastShapes$Node : CastShapes$Node
+TOKEN @28:32
+TOKEN @28:36
+TOKEN @28:38
+PARAMETERIZED_TYPE @28:46 : java.util.ArrayList<T erasure CastShapes$Node>
+IDENTIFIER @28:46 id ArrayList java.util.ArrayList [t public] : java.util.ArrayList<T erasure CastShapes$Node> : java.util.ArrayList<T erasure CastShapes$Node>
+TOKEN @28:46
+TYPE_ARGUMENTS @28:55
+TOKEN @28:55
+IDENTIFIER @28:56 id T Nodes.T [t package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @28:56
+TOKEN @28:57
+LIST
+LIST
+TOKEN @28:59
+METHOD @29:5 method Nodes.copy [m package] : ? @java.lang.SuppressWarnings () returns CastShapes$Nodes throws [] sig CastShapes$Nodes#copy()LCastShapes$Nodes; overrides false
+  details declared true usages 0 metadata [java.lang.SuppressWarnings(value={unchecked})] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.SuppressWarnings tree true values 1 annotated true] typeArguments [[]] enclosing Nodes flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @29:5
+ANNOTATION @29:5 : java.lang.SuppressWarnings
+TOKEN @29:5
+IDENTIFIER @29:6 id SuppressWarnings java.lang.SuppressWarnings [t public interface] : java.lang.SuppressWarnings @java.lang.annotation.Retention : java.lang.SuppressWarnings
+TOKEN @29:6
+ARGUMENTS @29:22
+TOKEN @29:22
+STRING_LITERAL @29:23 : java.lang.String = unchecked
+TOKEN @29:23
+TOKEN @29:34
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @30:5 : CastShapes$Nodes
+IDENTIFIER @30:5 id Nodes CastShapes.Nodes [t static package] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @30:5
+TYPE_ARGUMENTS @30:10
+TOKEN @30:10
+IDENTIFIER @30:11 id T Nodes.T [t package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @30:11
+TOKEN @30:12
+IDENTIFIER @30:14 id copy Nodes.copy [m package] : ? @java.lang.SuppressWarnings () returns CastShapes$Nodes throws [] sig CastShapes$Nodes#copy()LCastShapes$Nodes; : CastShapes$Nodes
+TOKEN @30:14
+TOKEN @30:18
+TOKEN @30:19
+BLOCK @30:21
+TOKEN @30:21
+VARIABLE @31:7 var copy.result [v package] : CastShapes$Nodes
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Nodes flags [package] local true parameter false effectivelyFinal true constant null owner copy CastShapes$Nodes#copy()LCastShapes$Nodes; [package] returns CastShapes$Nodes parameters 0 thrown 0 overridden 0 declared true usages 0 metadata 1 enclosing Nodes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse0falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @31:7 : CastShapes$Nodes
+IDENTIFIER @31:7 id Nodes CastShapes.Nodes [t static package] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @31:7
+TYPE_ARGUMENTS @31:12
+TOKEN @31:12
+IDENTIFIER @31:13 id T Nodes.T [t package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @31:13
+TOKEN @31:14
+IDENTIFIER @31:16 id result copy.result [v package] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @31:16
+TOKEN @31:23
+NEW_CLASS @31:25 new Nodes.<init> [m package] : ? () returns void throws [] sig CastShapes$Nodes#<init>()V : CastShapes$Nodes
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Nodes flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+TOKEN @31:25
+PARAMETERIZED_TYPE @31:29 : CastShapes$Nodes
+IDENTIFIER @31:29 id Nodes Nodes.<init> [m package] : ? () returns void throws [] sig CastShapes$Nodes#<init>()V : CastShapes$Nodes
+TOKEN @31:29
+TYPE_ARGUMENTS @31:34
+TOKEN @31:34
+TOKEN @31:35
+ARGUMENTS @31:36
+TOKEN @31:36
+TOKEN @31:37
+TOKEN @31:38
+FOR_EACH_STATEMENT @32:7
+TOKEN @32:7
+TOKEN @32:11
+VARIABLE @32:12 var copy.node [v package] : T erasure CastShapes$Node
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Nodes flags [package] local true parameter false effectivelyFinal true constant null owner copy CastShapes$Nodes#copy()LCastShapes$Nodes; [package] returns CastShapes$Nodes parameters 0 thrown 0 overridden 0 declared true usages 0 metadata 1 enclosing Nodes type true kinds truefalsefalse other falsefalsefalsefalsetruefalse0falsefalse
+MODIFIERS
+IDENTIFIER @32:12 id T Nodes.T [t package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @32:12
+IDENTIFIER @32:14 id node copy.node [v package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @32:14
+TOKEN @32:19
+IDENTIFIER @32:21 id this Nodes.this [v final] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @32:21
+TOKEN @32:25
+BLOCK @32:27
+TOKEN @32:27
+EXPRESSION_STATEMENT @33:9
+METHOD_INVOCATION @33:9 call ArrayList.add [m public] : ? (java.lang.Object) returns boolean throws [] sig java.util.ArrayList#add(Ljava/lang/Object;)Z : boolean
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [AbstractList.add[], AbstractCollection.add[], Collection.add[], List.add[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @33:9 : ?
+IDENTIFIER @33:9 id result copy.result [v package] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @33:9
+TOKEN @33:15
+IDENTIFIER @33:16 id add ArrayList.add [m public] : ? (java.lang.Object) returns boolean throws [] sig java.util.ArrayList#add(Ljava/lang/Object;)Z : boolean
+TOKEN @33:16
+ARGUMENTS @33:19
+TOKEN @33:19
+TYPE_CAST @33:20 : T erasure CastShapes$Node
+TOKEN @33:20
+IDENTIFIER @33:21 id T Nodes.T [t package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @33:21
+LIST
+TOKEN @33:22
+METHOD_INVOCATION @33:24 call Node.clone [m public] : ? @java.lang.Override () returns CastShapes$Node throws [] sig CastShapes$Node#clone()LCastShapes$Node; : CastShapes$Node
+  details declared true usages 1 metadata [java.lang.Override()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Override tree true values 0 annotated true] typeArguments [] enclosing Node flags [public] overridden [Object.clone[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @33:24 : ?
+IDENTIFIER @33:24 id node copy.node [v package] : T erasure CastShapes$Node : T erasure CastShapes$Node
+TOKEN @33:24
+TOKEN @33:28
+IDENTIFIER @33:29 id clone Node.clone [m public] : ? @java.lang.Override () returns CastShapes$Node throws [] sig CastShapes$Node#clone()LCastShapes$Node; : CastShapes$Node
+TOKEN @33:29
+ARGUMENTS @33:34
+TOKEN @33:34
+TOKEN @33:35
+TOKEN @33:36
+TOKEN @33:37
+TOKEN @34:7
+RETURN_STATEMENT @35:7
+TOKEN @35:7
+IDENTIFIER @35:14 id result copy.result [v package] : CastShapes$Nodes : CastShapes$Nodes
+TOKEN @35:14
+TOKEN @35:20
+TOKEN @36:5
+TOKEN @37:3
+TOKEN @38:1
+TOKEN @39:1
+WARNING REDUNDANT_CAST TYPE_CAST @18:12 Unnecessary cast from CastShapes.Record to CastShapes.Adapter<T>

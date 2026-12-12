@@ -43,15 +43,8 @@ final class FactTypes {
   private final Map<String, Symbol> placeholders = new HashMap<>();
   private final Map<String, List<Type>> descriptorParameters = new HashMap<>();
 
-  @Nullable
-  private Map<String, List<String>> typeVariablesByOwner;
-
   FactTypes(JSema sema) {
     this.sema = sema;
-  }
-
-  void invalidateDeclaredVariables() {
-    typeVariablesByOwner = null;
   }
 
   JType typeFromFact(JsonObject fact) {
@@ -147,6 +140,13 @@ final class FactTypes {
    * {@code java::byte[]} over its element; a hashed term, {@code java::{...}}, spells no element and stays unknown.
    */
   Type typeFromName(String id) {
+    if (id.startsWith(SemaFacts.ARRAY_TERM) && id.endsWith(")")) {
+      String element = id.substring(SemaFacts.ARRAY_TERM.length(), id.length() - 1);
+      return JType.array(sema, sema.asJType(typeFromName(element.startsWith("{") ? TERM + element : element)));
+    }
+    if (id.startsWith(SemaFacts.INSTANCE_TERM) && id.endsWith(")")) {
+      return typeFromName(SemaFacts.operands(id.substring(SemaFacts.INSTANCE_TERM.length(), id.length() - 1)).get(0));
+    }
     if (id.startsWith(HASHED_TERM)) {
       return JType.unknown(sema);
     }
@@ -291,73 +291,18 @@ final class FactTypes {
     return JType.wildcard(sema, upper);
   }
 
-  /**
-   * The type variable a result names as {@code <owner>::``<position>} for a callable, the position-th variable the dump
-   * declares as {@code <owner><name>}, or as {@code <owner>::`<position>} for a class, where the variables of the
-   * enclosing classes come first.
-   */
+  /** The type variable a result names as {@code <owner>::<T>}, when the dump declares it. */
   @Nullable
   private JTypeSymbol typeParameterItem(String name) {
-    int marker = name.lastIndexOf("::`");
-    boolean callable = marker >= 0 && name.startsWith("::``", marker);
-    int digits = -1;
-    if (marker >= 0) {
-      digits = marker + (callable ? 4 : 3);
-    }
-    if (marker <= 0 || name.length() == digits || !name.substring(digits).chars().allMatch(Character::isDigit)) {
+    if (!SemaFacts.isTypeParameterId(name) || !sema.inDocument(name) && !sema.symbols.containsKey(name)) {
       return null;
     }
-    String owner = name.substring(0, marker);
-    int position = Integer.parseInt(name.substring(digits));
-    List<String> variables = new ArrayList<>();
-    if (!callable) {
-      for (int nested = owner.indexOf('$'); nested > 0; nested = owner.indexOf('$', nested + 1)) {
-        variables.addAll(declaredVariables(owner.substring(0, nested)));
-      }
-    }
-    variables.addAll(declaredVariables(owner));
-    if (position >= variables.size() || !(sema.resolve(variables.get(position)) instanceof JTypeSymbol variable) || !variable.isTypeParameter()) {
+    if (!(sema.resolve(name) instanceof JTypeSymbol variable) || !variable.isTypeParameter()) {
       return null;
     }
     if (variable.type().isUnknown()) {
-      variable.type(JType.typeVar(sema, variable.name(), variables.get(position)));
+      variable.type(JType.typeVar(sema, variable.name(), name));
     }
     return variable;
-  }
-
-  private List<String> declaredVariables(String owner) {
-    if (typeVariablesByOwner == null) {
-      typeVariablesByOwner = indexDeclaredVariables();
-    }
-    List<String> direct = typeVariablesByOwner.get(owner);
-    String erased = erase(owner);
-    if (erased.equals(owner)) {
-      return direct == null ? List.of() : direct;
-    }
-    List<String> byErased = typeVariablesByOwner.get(erased);
-    if (direct == null) {
-      return byErased == null ? List.of() : byErased;
-    }
-    if (byErased == null) {
-      return direct;
-    }
-    List<String> combined = new ArrayList<>(direct.size() + byErased.size());
-    combined.addAll(direct);
-    combined.addAll(byErased);
-    return combined;
-  }
-
-  private Map<String, List<String>> indexDeclaredVariables() {
-    Map<String, List<String>> index = new HashMap<>();
-    for (Map.Entry<String, org.sonarsource.semsitter.wire.Symbol> entry : sema.dumpSymbols.entrySet()) {
-      String key = entry.getKey();
-      if ("type".equals(entry.getValue().getKind()) && key.endsWith(">")) {
-        int open = key.lastIndexOf('<');
-        if (open > 0 && key.length() > open + 2) {
-          index.computeIfAbsent(key.substring(0, open), k -> new ArrayList<>()).add(key);
-        }
-      }
-    }
-    return index;
   }
 }

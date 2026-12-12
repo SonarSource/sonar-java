@@ -96,8 +96,8 @@ final class SessionTypes {
     return names;
   }
 
-  /** The name without the generic arity suffix ({@code `1}) SemSitter ids may carry. */
+  /** The name without the type parameter names SemSitter ids may carry. */
   static String erase(String name) {
-    return name.replaceAll("`\\d+", "");
+    return SemaFacts.erase(name);
   }
 }

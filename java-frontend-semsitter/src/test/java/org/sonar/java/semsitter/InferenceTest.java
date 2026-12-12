@@ -57,6 +57,7 @@ class InferenceTest {
         + "\"paramVars\": [\"m0\", \"m0[]\"], \"paramTypes\": [{\"id\": \"E\", \"kind\": \"typevar\"}, {\"kind\": \"array\", \"elem\": {\"id\": \"E\", \"kind\": \"typevar\"}}],"
         + "\"retType\": {\"id\": \"java.util.List\", \"args\": [{\"id\": \"E\", \"kind\": \"typevar\"}]}"),
       member("listed", "()Ljava/util/List;", "\"retType\": {\"id\": \"java.util.List\", \"args\": [{\"id\": \"java.lang.String\"}]}"),
+      member("wildcarded", "()Ljava/util/List;", "\"retType\": {\"id\": \"java.util.List\", \"args\": [{\"kind\": \"wildcard\"}]}"),
       member("fail", "(Ljava/util/function/Supplier;)V", "\"typeVars\": [\"X\"], \"paramVars\": [\"\"], \"throwsTypes\": [{\"id\": \"java.io.IOException\"}, " + X + "],"
         + "\"paramTypes\": [{\"id\": \"java.util.function.Supplier\", \"args\": [{\"kind\": \"wildcard\", \"extends\": " + X + "}]}]"),
       member("id", "(Ljava/lang/Object;)Ljava/lang/Object;", "\"typeVars\": [\"T\"], \"paramVars\": [\"m0\"], \"paramTypes\": [" + T + "], \"retType\": " + T),
@@ -65,6 +66,14 @@ class InferenceTest {
     library("lib.Box$Nested", "\"modifiers\": [\"public\", \"static\"]"),
     library("lib.Box.Deep", ""));
   private final Inference inference = fixtures.sema.inference();
+
+  @Test
+  void wildcard_return_of_an_instance_method_keeps_its_type_arguments() {
+    Type returned = inference.invocationReturn(boxMethod("wildcarded"), box(fixtures.string()), List.of());
+
+    assertThat(returned.isParameterized()).isTrue();
+    assertThat(returned.typeArguments()).hasSize(1);
+  }
 
   @Test
   void clone_of_an_array_is_the_array_type() {
@@ -115,7 +124,7 @@ class InferenceTest {
 
   @Test
   void type_argument_still_open_is_not_the_return() {
-    JType open = JType.typeVar(fixtures.sema, "E", "lib.Other`1<E>");
+    JType open = JType.typeVar(fixtures.sema, "E", "lib.Other<E>::<E>");
 
     assertThat(inference.invocationReturn(fixtures.method(OPTIONAL, "get"), fixtures.type(OPTIONAL, open), List.of())).isEqualTo(open);
     assertThat(inference.invocationReturn(fixtures.method(OPTIONAL, "get"), fixtures.type(OPTIONAL), List.of())).isEqualTo(fixtures.object());
@@ -229,7 +238,7 @@ class InferenceTest {
     assertThat(inference.rawReturn(fixtures.method("java.lang.Object", "clone"))).isNull();
     assertThat(inference.rawReturn(boxMethod("held"))).isEqualTo(fixtures.object());
     JMethodSymbol sourceHeld = boxMethod("held");
-    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>").symbol());
+    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>::<T>").symbol());
     assertThat(inference.rawReturn(sourceHeld)).isEqualTo(fixtures.object());
   }
 

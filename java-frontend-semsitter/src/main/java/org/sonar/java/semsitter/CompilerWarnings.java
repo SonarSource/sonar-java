@@ -28,12 +28,14 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.plugins.java.api.diagnostics.ProblemKind;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.AnnotationTree;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
@@ -44,15 +46,18 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.ImportClauseTree;
 import org.sonar.plugins.java.api.tree.ImportTree;
+import org.sonar.plugins.java.api.tree.LiteralTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.ModuleDeclarationTree;
+import org.sonar.plugins.java.api.tree.NewArrayTree;
 import org.sonar.plugins.java.api.tree.PackageDeclarationTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TryStatementTree;
+import org.sonar.plugins.java.api.tree.TypeParameterTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.UnionTypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
@@ -77,6 +82,7 @@ import static org.sonar.java.semsitter.ImportScopes.isOwnPackage;
  * unused imports and assignments without effect.
  */
 final class CompilerWarnings extends BaseTreeVisitor {
+  private static final Pattern JAVADOC_DEPRECATED = Pattern.compile("^[ \\t/*]*+@deprecated\\b", Pattern.MULTILINE);
   private static final Pattern JAVADOC_REFERENCE = Pattern.compile("\\{@(?:link|linkplain|value)\\s++([^}]*)\\}|@(?:see|throws|exception)\\s++([^\\r\\n]*)");
 
   private static final Pattern CONTINUATION_STARS = Pattern.compile("(\\R)\\h*+\\*++(?!/)");
@@ -152,19 +158,27 @@ final class CompilerWarnings extends BaseTreeVisitor {
   }
 
   @Override
+  public void visitTypeParameter(TypeParameterTree tree) {
+    scan(tree.identifier().annotations());
+    super.visitTypeParameter(tree);
+  }
+
+  @Override
   public void visitTypeCast(org.sonar.plugins.java.api.tree.TypeCastTree tree) {
     Type cast = tree.type().symbolType();
     Type operand = tree.expression().symbolType();
-    boolean widening = !cast.isUnknown() && !operand.isUnknown() && operand.isSubtypeOf(cast) && CastChecks.satisfiesBounds(tree, operand)
+    boolean uncheckedConversion = cast.isParameterized() && CastChecks.isDiamondCreation(tree.expression());
+    boolean widening = !cast.isUnknown() && !operand.isUnknown() && !uncheckedConversion && operand.isSubtypeOf(cast) && CastChecks.satisfiesBounds(tree, operand)
       && sema.substitution().preservesArguments(operand, cast) && !CastChecks.changesTypeFor(tree, operand, sema.substitution())
       && !isResultOfArgumentLambda(tree);
-    boolean identity = widening && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
+    boolean identity = widening && !CastChecks.isRawCastOfThis(tree) && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
       && elementType(cast).typeArguments().isEmpty() == elementType(operand).typeArguments().isEmpty();
-    boolean acceptedAsIs = !cast.isUnknown() && !operand.isUnknown() && !CastChecks.changesTypeFor(tree, operand, sema.substitution())
-      && CastChecks.castKeepsValue(operand, cast, sema.substitution())
+    boolean narrowing = cast.isTypeVar() && !operand.isSubtypeOf(cast);
+    boolean acceptedAsIs = !cast.isUnknown() && !operand.isUnknown() && !narrowing && !uncheckedConversion &&!CastChecks.changesTypeFor(tree, operand, sema.substitution())
+      && CastChecks.castKeepsValue(operand, cast, sema.substitution()) && !(cast.isPrimitive() && isResultOfArgumentLambda(tree))
       && assignedTo(tree).filter(target -> !target.isUnknown() && (!cast.isPrimitive() || target.isPrimitive())
         && CastChecks.isAssignable(operand, target, sema.substitution())).isPresent();
-    if (identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) {
+    if ((identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) && !CastChecks.fixesInference(tree, operand)) {
       String target = CastChecks.intersectionName(java.util.stream.Stream.concat(java.util.stream.Stream.of(tree.type()), tree.bounds().stream())
         .map(TypeTree::symbolType).toList());
       add(ProblemKind.REDUNDANT_CAST, "Unnecessary cast from " + CastChecks.displayName(operand) + " to " + target, tree);
@@ -206,12 +220,15 @@ final class CompilerWarnings extends BaseTreeVisitor {
 
   /** Flow analysis is not done for a unit that has unresolved names. */
   private void reportUnreachableCatches(JavaTree.CompilationUnitTreeImpl unit) {
-    String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
-    boolean unresolved = identifiers.stream().anyMatch(identifier -> identifier.symbol().isUnknown() && !isUnnamed(identifier))
-      || unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage));
-    if (!unresolved) {
+    if (!hasUnresolvedNames(unit)) {
       tries.forEach(this::reportUnreachableCatches);
     }
+  }
+
+  private boolean hasUnresolvedNames(JavaTree.CompilationUnitTreeImpl unit) {
+    String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
+    return identifiers.stream().anyMatch(identifier -> identifier.symbol().isUnknown() && !isUnnamed(identifier))
+      || unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage));
   }
 
   private static boolean isUnnamed(IdentifierTree identifier) {
@@ -294,11 +311,28 @@ final class CompilerWarnings extends BaseTreeVisitor {
       for (SyntaxTrivia trivia : first.trivias()) {
         if (trivia.comment().startsWith("/**") || trivia.comment().startsWith("///")) {
           javadocNames.addAll(javadocReferenceNames(trivia.comment()));
+          if (hasDeprecatedTag(trivia.comment())) {
+            markDeprecated(tree);
+          }
         }
       }
     }
     if (tree instanceof JavaTree javaTree && !javaTree.isLeaf()) {
       javaTree.getChildren().forEach(this::collectJavadocNames);
+    }
+  }
+
+  static boolean hasDeprecatedTag(String comment) {
+    return JAVADOC_DEPRECATED.matcher(comment).find();
+  }
+
+  /** The compiler treats a declaration whose Javadoc has a {@code @deprecated} tag as deprecated, annotation or not. */
+  private static void markDeprecated(Tree tree) {
+    Symbol symbol = tree instanceof ClassTree classTree ? classTree.symbol()
+      : tree instanceof MethodTree method ? method.symbol()
+      : tree instanceof VariableTree variable ? variable.symbol() : null;
+    if (symbol instanceof JSymbol written && !written.isUnknown()) {
+      written.deprecated(true);
     }
   }
 
@@ -367,7 +401,11 @@ final class CompilerWarnings extends BaseTreeVisitor {
       // The compiler reports no unused import in a module declaration unit.
       return;
     }
+    if (suppressesUnused(unit)) {
+      return;
+    }
     Set<String> seen = new HashSet<>();
+    Set<String> declared = declaredTypeNames(unit);
     String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
     loadImportedTypes(unit);
     List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier)).toList();
@@ -378,10 +416,36 @@ final class CompilerWarnings extends BaseTreeVisitor {
       String name = dotted(importTree.qualifiedIdentifier());
       String key = (importTree.isStatic() ? "static " : "") + name;
       boolean duplicate = !seen.add(key);
-      if (isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope))) {
+      boolean ownType = !importTree.isStatic() && importTree.qualifiedIdentifier() instanceof MemberSelectExpressionTree select && declared.contains(select.identifier().name());
+      if (!ownType && isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope))) {
         add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
       }
     }
+  }
+
+  /** The compiler honours a suppression of unused code on the first type declaration of the unit for its imports too. */
+  private static boolean suppressesUnused(JavaTree.CompilationUnitTreeImpl unit) {
+    return unit.types().stream().filter(ClassTree.class::isInstance).map(ClassTree.class::cast).findFirst()
+      .map(first -> first.modifiers().annotations().stream().anyMatch(CompilerWarnings::suppressesUnused)).orElse(false);
+  }
+
+  /** The compiler never reports a single-type import of a type the unit itself declares. */
+  private static Set<String> declaredTypeNames(JavaTree.CompilationUnitTreeImpl unit) {
+    return unit.types().stream().filter(ClassTree.class::isInstance).map(ClassTree.class::cast)
+      .map(type -> type.simpleName() == null ? "" : type.simpleName().name()).collect(Collectors.toSet());
+  }
+
+  private static boolean suppressesUnused(AnnotationTree annotation) {
+    String name = dotted(annotation.annotationType());
+    if (!"SuppressWarnings".equals(name) && !"java.lang.SuppressWarnings".equals(name)) {
+      return false;
+    }
+    return annotation.arguments().stream().anyMatch(argument -> {
+      ExpressionTree value = argument instanceof AssignmentExpressionTree assignment ? assignment.expression() : (ExpressionTree) argument;
+      List<? extends Tree> literals = value instanceof NewArrayTree array ? array.initializers() : List.of(value);
+      return literals.stream().anyMatch(literal -> literal instanceof LiteralTree string && string.is(Tree.Kind.STRING_LITERAL)
+        && Set.of("\"unused\"", "\"all\"").contains(string.value()));
+    });
   }
 
   /** Loads the imported types first, so that an on-demand import of their package is known to exist. */
@@ -470,7 +534,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
     if (!importTree.isStatic()) {
       return denotesType(symbol, dotted, identifier);
     }
-    return isMemberOf(symbol, qualifier.replace('$', '.')) || (symbol.isTypeSymbol() && dottedType(symbol).equals(dotted));
+    return isMemberOf(symbol, qualifier.replace('$', '.')) || denotesType(symbol, dotted, identifier);
   }
 
   /** A static import also brings in the members the named type inherits. */

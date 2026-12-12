@@ -20,14 +20,21 @@ import com.google.gson.JsonObject;
 import com.sonar.sslr.api.RecognitionException;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.sonar.java.model.JParseResult;
+import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
+import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -94,6 +101,55 @@ class ReplayTest {
       Replays.write(approved, String.join("\n", actual) + "\n");
     }
     assertThat(actual).containsExactlyElementsOf(Replays.read(approved).lines().toList());
+  }
+
+  @Test
+  void every_use_of_a_deprecated_enum_constant_is_deprecated() throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) translate("DeprecatedEnumConstants").get();
+    List<String> uses = new ArrayList<>();
+    unit.accept(new BaseTreeVisitor() {
+      @Override
+      public void visitIdentifier(IdentifierTree tree) {
+        if (tree.symbol().isVariableSymbol() && !tree.symbol().isUnknown()) {
+          uses.add(tree.name() + "=" + tree.symbol().metadata().isAnnotatedWith("java.lang.Deprecated"));
+        }
+      }
+    });
+
+    assertThat(uses).contains("OLD=true").doesNotContain("OLD=false", "CURRENT=true");
+  }
+
+  @Test
+  void a_generic_library_method_is_parametrized() throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) translate("InheritedGenericCalls").get();
+    List<String> calls = new ArrayList<>();
+    unit.accept(new BaseTreeVisitor() {
+      @Override
+      public void visitMethodInvocation(MethodInvocationTree tree) {
+        calls.add(tree.methodSymbol().name() + "=" + tree.methodSymbol().isParametrizedMethod());
+        super.visitMethodInvocation(tree);
+      }
+    });
+
+    assertThat(calls).contains("emptyList=true", "setBlockSize=false");
+  }
+
+  @Test
+  void a_type_variable_inherits_from_the_class_it_is_bounded_by() throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) translate("TypeVariableBounds").get();
+    List<String> operands = new ArrayList<>();
+    unit.accept(new BaseTreeVisitor() {
+      @Override
+      public void visitBinaryExpression(BinaryExpressionTree tree) {
+        Type type = tree.leftOperand().symbolType();
+        if (type.isTypeVar()) {
+          operands.add(type.name() + " extends " + type.symbol().superClass().fullyQualifiedName());
+        }
+        super.visitBinaryExpression(tree);
+      }
+    });
+
+    assertThat(operands).containsExactly("E extends TypeVariableBounds$Element", "T extends TypeVariableBounds$Node");
   }
 
   private static List<String> describe(JParseResult result) {

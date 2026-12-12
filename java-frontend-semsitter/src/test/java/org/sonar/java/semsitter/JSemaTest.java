@@ -115,18 +115,18 @@ class JSemaTest {
     JSema sema = sema(Document.getDefaultInstance());
     JsonObject answer = JsonParser.parseString("""
       {"q.G": {"origin":"project","kind":"class","members":[
-        {"id":"q.G`1#max<``0:java.lang.Comparable<``0>>(``0,``0)","name":"max","desc":"(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable;",
+        {"id":"q.G<E>#max<M:java.lang.Comparable<M>>(M,M)","name":"max","desc":"(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable;",
          "paramVars":["m0","m0"],"facts":{"kind":"method","returns":["java.lang.Comparable"],"params":["java.lang.Comparable","java.lang.Comparable"],
          "props":{"member_name":["max"],"simple_name":["max"],"modifiers":["static"]}}},
-        {"id":"q.G`1#other(q.G)","name":"other","facts":{"kind":"method","returns":["void"],"params":["q.G"],"props":{"member_name":["other"],"simple_name":["other"]}}}
+        {"id":"q.G<E>#other(q.G)","name":"other","facts":{"kind":"method","returns":["void"],"params":["q.G"],"props":{"member_name":["other"],"simple_name":["other"]}}}
       ]},
       "q.H": {"origin":"project","kind":"class","super":"q.G","members":[]}}
       """).getAsJsonObject();
     sema.loadTypes(names -> answer);
 
     assertThat(sema.lookup().membersNamed("q.G", "max")).hasSize(1);
-    assertThat(sema.resolve("q.H#max<``0:java.lang.Comparable<``0>>(``0,``0)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
-    assertThat(sema.resolve("q.H#max(``0,``0)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
+    assertThat(sema.resolve("q.H#max<M:java.lang.Comparable<M>>(M,M)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
+    assertThat(sema.resolve("q.H#max(M,M)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
     JTypeSymbol type = sema.typeSymbol("q.G");
     assertThat(type.membersNamed("other")).extracting(Symbol::name).containsExactly("other");
     assertThat(type.membersNamed("other")).extracting(Symbol::name).containsExactly("other");

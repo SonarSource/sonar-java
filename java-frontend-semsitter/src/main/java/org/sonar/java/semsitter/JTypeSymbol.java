@@ -176,6 +176,11 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     this.typeParameterCount = typeParameterCount;
   }
 
+  @Nullable
+  String superName() {
+    return superName;
+  }
+
   void superName(@Nullable String superName) {
     this.superName = superName;
     sema.invalidateTypeCaches();
@@ -348,10 +353,10 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
 
   @Nullable
   private Type computeSuperClass() {
-    if (typeParameter || elementFqn != null) {
-      return sema.getClassType(OBJECT);
+    if (typeParameter) {
+      return classBound();
     }
-    if (isInterface()) {
+    if (elementFqn != null || isInterface()) {
       return sema.getClassType(OBJECT);
     }
     String erased = SemaFacts.erase(id == null ? name() : id);
@@ -367,9 +372,30 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return sema.getClassType(OBJECT);
     }
     if (namesSameClass(superTypeFact, superName)) {
-      return sema.factTypes().supertypeFromFact(superTypeFact);
+      Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
+      boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
+        && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
+      return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
     }
     return withDeclaredArguments(sema.getClassType(SemaFacts.erase(superName)), declaredSuperClass == null ? List.of() : List.of(declaredSuperClass));
+  }
+
+  /** The class a type parameter is bounded by, which its members and equals/hashCode come from, or Object when the bounds are interfaces. */
+  private Type classBound() {
+    for (Type bound : bounds()) {
+      if (bound.isUnknown() || bound.symbol().isInterface()) {
+        continue;
+      }
+      if (bound.isTypeVar()) {
+        Type inherited = bound.symbol().superClass();
+        if (inherited != null) {
+          return inherited;
+        }
+      } else if (bound.isClass()) {
+        return bound;
+      }
+    }
+    return sema.getClassType(OBJECT);
   }
 
   private static Type withDeclaredArguments(Type erased, List<Type> declared) {
