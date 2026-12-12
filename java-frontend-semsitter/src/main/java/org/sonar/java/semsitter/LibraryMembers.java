@@ -118,7 +118,7 @@ final class LibraryMembers {
 
   JSymbol memberFromTypeInfo(JTypeSymbol owner, JsonObject member) {
     if (member.has("id") && !member.get("id").isJsonNull()) {
-      return projectMember(member);
+      return projectMember(owner, member);
     }
     String name = text(member, "name");
     String descriptor = text(member, "desc");
@@ -228,7 +228,7 @@ final class LibraryMembers {
     }
   }
 
-  private JSymbol projectMember(JsonObject member) {
+  private JSymbol projectMember(JTypeSymbol owner, JsonObject member) {
     JSymbol project = sema.resolve(member.get("id").getAsString());
     if (sema.annotationFacts().declaredAnnotations(project.id).stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
       project.deprecated(true);
@@ -237,7 +237,30 @@ final class LibraryMembers {
     if (constant != null && project instanceof JVariableSymbol field && field.declaration() == null) {
       field.constantValue(constantOf(field.type(), constant));
     }
+    if (project instanceof JVariableSymbol field && field.declaration() == null && impliesStatic(owner, member)) {
+      field.addModifiers(List.of("public", "static", "final"));
+    }
     return project;
+  }
+
+  /**
+   * Whether a served project field is implicitly {@code public static final}: a field of an interface, or a constant of an
+   * enum. The served facts list no modifier for them; an enum constant is the field of the enum's own type that has none.
+   */
+  private boolean impliesStatic(JTypeSymbol owner, JsonObject member) {
+    if (!(member.get("facts") instanceof JsonObject facts) || !"field".equals(text(facts, "kind"))) {
+      return false;
+    }
+    String ownerName = owner.id == null ? owner.name() : owner.id;
+    if (!(sema.typeInfos.get(sema.sourceName(ownerName)) instanceof JsonObject info)) {
+      return false;
+    }
+    String kind = text(info, "kind");
+    if ("interface".equals(kind) || "annotation".equals(kind)) {
+      return true;
+    }
+    boolean written = facts.get("props") instanceof JsonObject props && props.get("modifiers") instanceof JsonArray modifiers && !modifiers.isEmpty();
+    return "enum".equals(kind) && !written && strings(facts, "type").contains(erase(ownerName));
   }
 
   private JSymbol newField(JTypeSymbol owner, String id, @Nullable String name, @Nullable String descriptor, JsonObject member) {
