@@ -51,6 +51,20 @@ public class UnreachableCatchCheck {
       // ...
     }
 
+    try {
+      throwExtendsCustomException();
+    } catch (Unknown e) {
+      // ...
+    }
+
+    try (UnknownResource r = getUnknownResource()) {
+    } catch (CustomException e) {
+    }
+
+    try (Object o = new Object()) {
+    } catch (CustomException e) {
+    }
+
   }
 
   void throwUnknownException() throws Unknown {

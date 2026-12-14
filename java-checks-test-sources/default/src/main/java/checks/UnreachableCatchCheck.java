@@ -335,6 +335,18 @@ public class UnreachableCatchCheck {
     }
   }
 
+  interface SubCloseable extends java.io.Closeable {
+  }
+
+  void subInterfaceAndExpressionResource(SubCloseable sub) {
+    try (SubCloseable c = sub) {
+    } catch (java.io.IOException e) {
+    }
+    try (sub) {
+    } catch (java.io.IOException e) {
+    }
+  }
+
   void takeNoArgs() {
   }
 
