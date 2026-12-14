@@ -1657,7 +1657,8 @@ final class JDTAstConverter {
         TypeTree patternType = convertType(recordPattern.getPatternType());
         var openParenToken = firstTokenIn(recordPattern, TerminalToken.TokenNameLPAREN);
         var closeParenToken = lastTokenIn(recordPattern, TerminalToken.TokenNameRPAREN);
-        return new RecordPatternTreeImpl(patternType, openParenToken, nestedPatterns, closeParenToken);
+        var componentTypes = ASTUtils.recordPatternComponentTypes(recordPattern).stream().map(sema::typeOrUnknown).toList();
+        return new RecordPatternTreeImpl(patternType, openParenToken, nestedPatterns, closeParenToken, componentTypes);
       case ASTNode.GUARDED_PATTERN:
         GuardedPattern g = (GuardedPattern) p;
         return convertGuardedPattern(g, convertPattern(g.getPattern()));

@@ -16,6 +16,8 @@
  */
 package org.eclipse.jdt.core.dom;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import javax.annotation.Nullable;
 import org.eclipse.jdt.core.compiler.CharOperation;
@@ -26,6 +28,7 @@ import org.eclipse.jdt.internal.compiler.env.NameEnvironmentAnswer;
 import org.eclipse.jdt.internal.compiler.lookup.AnnotationBinding;
 import org.eclipse.jdt.internal.compiler.lookup.BinaryTypeBinding;
 import org.eclipse.jdt.internal.compiler.lookup.LookupEnvironment;
+import org.eclipse.jdt.internal.compiler.lookup.RecordComponentBinding;
 import org.eclipse.jdt.internal.compiler.lookup.ReferenceBinding;
 import org.eclipse.jdt.internal.compiler.lookup.TypeConstants;
 import org.slf4j.Logger;
@@ -97,6 +100,18 @@ public final class ASTUtils {
   public static String signature(IMethodBinding methodBinding) {
     char[] signature = ((MethodBinding) methodBinding).binding.signature();
     return new String(signature);
+  }
+
+  public static List<ITypeBinding> recordPatternComponentTypes(RecordPattern pattern) {
+    BindingResolver resolver = pattern.getAST().getBindingResolver();
+    if (resolver.getCorrespondingNode(pattern) instanceof org.eclipse.jdt.internal.compiler.ast.RecordPattern resolvedPattern
+      && resolvedPattern.resolvedType != null && resolvedPattern.resolvedType.isValidBinding() && resolvedPattern.resolvedType.isRecord()) {
+      RecordComponentBinding[] components = resolvedPattern.resolvedType.components();
+      if (components != null && components.length == pattern.patterns().size()) {
+        return Arrays.stream(components).map(component -> resolver.getTypeBinding(component.type)).toList();
+      }
+    }
+    return List.of();
   }
 
   private static class EnvironmentCleaner implements Runnable {

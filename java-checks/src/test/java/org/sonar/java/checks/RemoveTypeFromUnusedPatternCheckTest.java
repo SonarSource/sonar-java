@@ -23,6 +23,8 @@ import static org.sonar.java.checks.verifier.TestUtils.mainCodeSourcesPath;
 
 class RemoveTypeFromUnusedPatternCheckTest {
 
+  private static final String CLASSPATH_SAMPLE = "checks/RemoveTypeFromUnusedPatternCheckClasspathSample.java";
+
   @Test
   void test() {
     CheckVerifier.newVerifier()
@@ -42,13 +44,22 @@ class RemoveTypeFromUnusedPatternCheckTest {
   }
 
   @Test
+  void test_generic_classpath_record() {
+    CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath(CLASSPATH_SAMPLE))
+      .withCheck(new RemoveTypeFromUnusedPatternCheck())
+      .withJavaVersion(22)
+      .verifyIssues();
+  }
+
+  @Test
   void test_without_semantic() {
     CheckVerifier.newVerifier()
-      .onFile(mainCodeSourcesPath("checks/RemoveTypeFromUnusedPatternCheckSample.java"))
+      .onFile(mainCodeSourcesPath(CLASSPATH_SAMPLE))
       .withCheck(new RemoveTypeFromUnusedPatternCheck())
       .withJavaVersion(22)
       .withoutSemantic()
-      .verifyIssues();
+      .verifyNoIssues();
   }
 
 }
