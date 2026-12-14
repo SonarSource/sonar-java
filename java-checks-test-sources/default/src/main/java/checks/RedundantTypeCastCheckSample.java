@@ -568,6 +568,11 @@ class OverloadAndCoverageCases {
     boolean boolCast = (boolean) true; // Noncompliant
     int unboxObj = (int) rawObj; // Compliant
     Object outerNonParam = (Object) (List<?>) list; // Noncompliant 2
+    long widenUnbox = (long) boxed; // Noncompliant
+    Number boxToSuper = (Number) i; // Noncompliant
+    Comparable<String> boxToUnrelated = (Comparable<String>) rawObj; // Compliant
+    java.util.function.Function<String, Object> fnLambda = x -> (Object) x; // Noncompliant
+    List<String> copy = new java.util.ArrayList<>((java.util.Collection<String>) col); // Noncompliant
     String nullCtor = new String((String) null); // Compliant
     List<String>[] arrCast = (List<String>[]) new List[0]; // Compliant
   }
