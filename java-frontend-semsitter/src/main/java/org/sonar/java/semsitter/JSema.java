@@ -72,8 +72,11 @@ final class JSema implements Sema {
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
-  /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
-  private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "true"));
+  /**
+   * Types of the built-in library table, which are not on the analyzed classpath: off by default, so that they stay unresolved
+   * as they do for ECJ.
+   */
+  private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "false"));
 
   private static final MemberId NOT_A_MEMBER = new MemberId("", "", null, false, -1, List.of());
 
