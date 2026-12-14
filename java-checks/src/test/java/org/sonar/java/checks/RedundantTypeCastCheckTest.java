@@ -40,7 +40,7 @@ class RedundantTypeCastCheckTest {
   }
 
   @Test
-  void test_without_semantic_both_samples() {
+  void test_without_semantic() {
     CheckVerifier.newVerifier()
       .onFile(mainCodeSourcesPath("checks/RedundantTypeCastCheckSample.java"))
       .withCheck(new RedundantTypeCastCheck())

@@ -565,6 +565,9 @@ class OverloadAndCoverageCases {
     Object rawObj = new Object();
     @SuppressWarnings("unchecked")
     List<String> fromRawObj = (List<String>) rawObj; // Compliant
+    boolean boolCast = (boolean) true; // Noncompliant
+    int unboxObj = (int) rawObj; // Compliant
+    Object outerNonParam = (Object) (List<?>) list; // Noncompliant 2
     String nullCtor = new String((String) null); // Compliant
     List<String>[] arrCast = (List<String>[]) new List[0]; // Compliant
   }
