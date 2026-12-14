@@ -560,5 +560,8 @@ class OverloadAndCoverageCases {
     List<Integer> retyped = (List<Integer>) (List<?>) list; // Compliant
     @SuppressWarnings("unchecked")
     List<String> fromObj = (List<String>) (Object) list; // Compliant
+    double standalone = (double) i; // Noncompliant
+    String nullCtor = new String((String) null); // Compliant
+    List<String>[] arrCast = (List<String>[]) new List[0]; // Compliant
   }
 }
