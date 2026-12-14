@@ -17,13 +17,22 @@
 package org.sonar.java.model.pattern;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.sonar.java.model.JParserTestUtils;
 import org.sonar.java.model.location.InternalPosition;
+import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
+import org.sonar.plugins.java.api.tree.PatternInstanceOfTree;
+import org.sonar.plugins.java.api.tree.RecordPatternTree;
+import org.sonar.plugins.java.api.tree.ReturnStatementTree;
 import org.sonar.plugins.java.api.tree.SwitchStatementTree;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mock;
 
 class RecordPatternTreeImplTest {
 
@@ -47,7 +56,7 @@ class RecordPatternTreeImplTest {
     var method = ((MethodTree) clazz.members().get(1));
     var switchh = (SwitchStatementTree) method.block().body().get(0);
     var caze = switchh.cases().get(0);
-    var pattern = (RecordPatternTreeImpl) caze.labels().get(0).expressions().get(0);
+    var pattern = (RecordPatternTree) caze.labels().get(0).expressions().get(0);
     var firstToken = pattern.firstToken();
     var lastToken = pattern.lastToken();
     var start = firstToken.range().start();
@@ -58,6 +67,45 @@ class RecordPatternTreeImplTest {
     assertEquals(lastToken, pattern.closeParenToken());
     assertEquals(new InternalPosition(7, 12), start);
     assertEquals(new InternalPosition(7, 28), end);
+    assertThat(pattern.componentTypes()).extracting(Type::fullyQualifiedName).containsExactly("int", "java.lang.String");
+  }
+
+  @Test
+  void component_types_follow_record_order_after_generic_substitution() {
+    RecordPatternTree pattern = parsePattern("Pair<Number>", "Pair(var label, Integer value)");
+
+    assertThat(pattern.componentTypes()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.String", "java.lang.Number");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"MissingRecord(var label, var value)", "Pair(var label)", "String(var value)"})
+  void component_types_are_empty_for_an_invalid_record_pattern(String sourcePattern) {
+    RecordPatternTree pattern = parsePattern("Object", sourcePattern);
+
+    assertThat(pattern.componentTypes()).isEmpty();
+  }
+
+  @Test
+  void component_types_default_to_empty() {
+    RecordPatternTree pattern = mock(RecordPatternTree.class, CALLS_REAL_METHODS);
+
+    assertThat(pattern.componentTypes()).isEmpty();
+  }
+
+  private static RecordPatternTree parsePattern(String parameterType, String pattern) {
+    var cu = JParserTestUtils.parse("""
+      class Example {
+        record Pair<T>(String label, T value) {}
+
+        boolean matches(%s input) {
+          return input instanceof %s;
+        }
+      }
+      """.formatted(parameterType, pattern));
+    var clazz = (ClassTree) cu.types().get(0);
+    var method = (MethodTree) clazz.members().get(1);
+    var statement = (ReturnStatementTree) method.block().body().get(0);
+    return (RecordPatternTree) ((PatternInstanceOfTree) statement.expression()).pattern();
   }
 
 }

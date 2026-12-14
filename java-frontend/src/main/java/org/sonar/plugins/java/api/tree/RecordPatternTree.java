@@ -45,7 +45,9 @@ public interface RecordPatternTree extends PatternTree {
    * The record component types after generic type substitution, in the same order as {@link #patterns()}.
    * Returns an empty list if the record pattern could not be resolved.
    */
-  List<Type> componentTypes();
+  default List<Type> componentTypes() {
+    return List.of();
+  }
 
   SyntaxToken closeParenToken();
 }

@@ -71,9 +71,12 @@ public class RemoveTypeFromUnusedPatternCheck extends IssuableSubscriptionVisito
 
   private static boolean hasRedundantType(VariableTree variable, Type componentType) {
     TypeTree type = variable.type();
-    return variable.simpleName().isUnnamedVariable()
-      && !type.is(Tree.Kind.INFERED_TYPE)
-      && !componentType.isUnknown()
-      && (type.is(Tree.Kind.VAR_TYPE) || type.symbolType().equals(componentType));
+    if (!variable.simpleName().isUnnamedVariable() || type.is(Tree.Kind.INFERED_TYPE)) {
+      return false;
+    }
+    if (type.is(Tree.Kind.VAR_TYPE)) {
+      return true;
+    }
+    return !componentType.isUnknown() && componentType.isSubtypeOf(type.symbolType());
   }
 }
