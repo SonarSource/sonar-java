@@ -27,6 +27,7 @@ import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.ImportTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -178,6 +179,46 @@ class CompilerWarningsTest {
     Tree unit = Replays.parseWithEcj(baseDir, "A", source).get();
 
     assertThat(all(unit, AnnotationTree.class)).extracting(CompilerWarnings::suppressesUnused).containsExactly(false, true, false, true, false, false);
+  }
+
+  @Test
+  void only_an_enum_constant_labelling_a_case_is_not_a_use_of_an_import() throws Exception {
+    String source = """
+      class S {
+        enum Mode { ON, OFF }
+
+        static final int LIMIT = 3;
+
+        int m(Mode mode, int size) {
+          switch (mode) {
+            case ON:
+              return mode == Mode.OFF ? 1 : 0;
+            default:
+              break;
+          }
+          switch (size) {
+            case LIMIT:
+              return 3;
+            default:
+              return 0;
+          }
+        }
+      }
+      """;
+    List<IdentifierTree> names = new ArrayList<>();
+    Replays.parseWithEcj(baseDir, "S", source).get().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitIdentifier(IdentifierTree tree) {
+        if (List.of("ON", "OFF", "LIMIT").contains(tree.name())) {
+          names.add(tree);
+        }
+        super.visitIdentifier(tree);
+      }
+    });
+
+    // An int constant labelling a case still uses its import, as does an enum constant elsewhere.
+    assertThat(names).filteredOn(CompilerWarnings::isEnumCaseLabel).extracting(IdentifierTree::name).containsExactly("ON");
+    assertThat(names).filteredOn(name -> name.parent().is(Tree.Kind.CASE_LABEL)).extracting(IdentifierTree::name).containsExactly("ON", "LIMIT");
   }
 
   private Tree parse() throws Exception {

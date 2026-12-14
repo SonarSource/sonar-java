@@ -39,6 +39,7 @@ import org.sonar.plugins.java.api.tree.AnnotationTree;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.BinaryExpressionTree;
+import org.sonar.plugins.java.api.tree.CaseLabelTree;
 import org.sonar.plugins.java.api.tree.CatchTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
@@ -417,7 +418,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
       // The compiler reports no unused import in a unit with an error, and an import it cannot resolve is one.
       return;
     }
-    List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier)).toList();
+    List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier) && !isEnumCaseLabel(identifier)).toList();
     for (ImportClauseTree clause : unit.imports()) {
       if (clause instanceof ImportTree importTree) {
         String name = dotted(importTree.qualifiedIdentifier());
@@ -427,6 +428,11 @@ final class CompilerWarnings extends BaseTreeVisitor {
         }
       }
     }
+  }
+
+  /** An enum constant labelling a case is looked up in the enum type of the selector, never through an import. */
+  static boolean isEnumCaseLabel(IdentifierTree identifier) {
+    return identifier.parent() instanceof CaseLabelTree && identifier.symbol().isVariableSymbol() && identifier.symbolType().symbol().isEnum();
   }
 
   private boolean isUnused(ImportTree importTree, String name, boolean duplicate, Set<String> declared, String currentPackage, List<IdentifierTree> outOfScope) {
