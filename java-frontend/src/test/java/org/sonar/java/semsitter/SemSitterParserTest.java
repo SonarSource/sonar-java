@@ -42,8 +42,10 @@ import org.sonar.api.testfixtures.log.LogTesterJUnit5;
 import org.sonar.java.AnalysisProgress;
 import org.sonar.java.model.JParseResult;
 import org.sonar.java.model.JParser;
+import org.sonar.java.model.JParserFactory;
 import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.JavaVersionImpl;
+import org.sonar.scanner.plugin.api.impl.config.MapSettings;
 import org.sonarsource.semsitter.wire.Document;
 import org.sonarsource.semsitter.wire.Node;
 
@@ -342,6 +344,27 @@ class SemSitterParserTest {
     })).isInstanceOf(IllegalStateException.class);
 
     assertThat(server.closed).isTrue();
+  }
+
+  @Test
+  void factory_reads_property_before_environment_and_fails_when_missing() {
+    MapSettings empty = new MapSettings();
+    var emptyConfig = empty.asConfig();
+    assertThatThrownBy(() -> SemSitterParser.factory(emptyConfig, key -> null, this::convert))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessageContaining(SemSitterParser.EXECUTABLE_PROPERTY)
+      .hasMessageContaining(SemSitterParser.EXECUTABLE_ENVIRONMENT);
+
+    JParserFactory fromEnv = SemSitterParser.factory(empty.asConfig(), key -> "/env/server", this::convert);
+    assertThat(fromEnv.create(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), false, false))
+      .isInstanceOf(SemSitterParser.class);
+    assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains("/env/server"));
+
+    MapSettings withProperty = new MapSettings().setProperty(SemSitterParser.EXECUTABLE_PROPERTY, "/prop/server");
+    JParserFactory fromProp = SemSitterParser.factory(withProperty.asConfig(), key -> "/env/server", this::convert);
+    assertThat(fromProp.create(JParser.Mode.FILE_BY_FILE, new JavaVersionImpl(17), List.of(), false, false))
+      .isInstanceOf(SemSitterParser.class);
+    assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains("/prop/server"));
   }
 
   private SemSitterParser parser(JParser.Mode mode, JavaVersionImpl version, List<File> classpath, SemSitterParser.Launcher launcher) {
