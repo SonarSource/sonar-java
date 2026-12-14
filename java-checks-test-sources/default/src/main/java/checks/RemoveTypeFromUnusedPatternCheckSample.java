@@ -8,6 +8,8 @@ public class RemoveTypeFromUnusedPatternCheckSample {
 
   record Bar(String a, int b){}
   record Foo(String a, Bar b){}
+  record MyRecord(Object obj) {}
+  record NestedRecord(MyRecord inner, String name) {}
 
   void nonCompliantExamples(Object o) {
     if (o instanceof Guest(String name, String _, String phoneNumber)) { // Noncompliant
@@ -103,4 +105,16 @@ public class RemoveTypeFromUnusedPatternCheckSample {
     };
   }
 
+  void subtypeSwitch(MyRecord value) {
+    switch (value) {
+      case MyRecord(String str) -> System.out.println(str);
+      case MyRecord(Integer _) -> System.out.println("An integer was found");
+      default -> System.out.println("Ignoring call");
+    }
+  }
+
+  boolean nestedSubtype(Object value) {
+    return value instanceof NestedRecord(MyRecord(Integer _), String _); // Noncompliant
+    //                                                        ^^^^^^^^
+  }
 }

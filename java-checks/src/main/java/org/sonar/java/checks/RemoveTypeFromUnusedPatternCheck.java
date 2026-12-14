@@ -24,7 +24,7 @@ import org.sonar.java.reporting.JavaTextEdit;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.JavaVersionAwareVisitor;
-import org.sonar.plugins.java.api.tree.InferedTypeTree;
+import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.PatternTree;
 import org.sonar.plugins.java.api.tree.RecordPatternTree;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -43,19 +43,19 @@ public class RemoveTypeFromUnusedPatternCheck extends IssuableSubscriptionVisito
   @Override
   public void visitNode(Tree tree) {
     RecordPatternTree pattern = (RecordPatternTree) tree;
-    for (PatternTree patternTree : pattern.patterns()) {
-      if (patternTree instanceof TypePatternTree pat
-        && pat.patternVariable().simpleName().isUnnamedVariable()
-        && !typeIsMissing(pat.patternVariable())) {
+    List<PatternTree> patterns = pattern.patterns();
+    List<Type> componentTypes = pattern.componentTypes();
+    for (int i = 0; i < componentTypes.size(); i++) {
+      if (patterns.get(i) instanceof TypePatternTree typePattern && hasRedundantType(typePattern.patternVariable(), componentTypes.get(i))) {
+        VariableTree variable = typePattern.patternVariable();
         QuickFixHelper.newIssue(context)
           .forRule(this)
-          .onTree(pat.patternVariable())
+          .onTree(variable)
           .withMessage("Remove unused type from unnamed pattern")
-          .withQuickFix(() -> getQuickFix(pat.patternVariable().type()))
+          .withQuickFix(() -> getQuickFix(variable.type()))
           .report();
       }
     }
-
   }
 
   @Override
@@ -69,7 +69,14 @@ public class RemoveTypeFromUnusedPatternCheck extends IssuableSubscriptionVisito
       .build();
   }
 
-  private static boolean typeIsMissing(VariableTree v) {
-    return v.type() instanceof InferedTypeTree;
+  private static boolean hasRedundantType(VariableTree variable, Type componentType) {
+    TypeTree type = variable.type();
+    if (!variable.simpleName().isUnnamedVariable() || type.is(Tree.Kind.INFERED_TYPE)) {
+      return false;
+    }
+    if (type.is(Tree.Kind.VAR_TYPE)) {
+      return true;
+    }
+    return !componentType.isUnknown() && componentType.isSubtypeOf(type.symbolType());
   }
 }

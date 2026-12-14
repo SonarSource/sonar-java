@@ -18,6 +18,7 @@ package org.sonar.plugins.java.api.tree;
 
 import java.util.List;
 import org.sonar.java.annotations.Beta;
+import org.sonar.plugins.java.api.semantic.Type;
 
 /**
  * Record pattern tree.
@@ -39,6 +40,15 @@ public interface RecordPatternTree extends PatternTree {
   SyntaxToken openParenToken();
 
   List<PatternTree> patterns();
+
+  /**
+   * The record component types after generic type substitution, in the same order as {@link #patterns()}.
+   * If the record pattern can be resolved, the returned list has the same size as {@link #patterns()}.
+   * Returns an empty list if the record pattern could not be resolved.
+   */
+  default List<Type> componentTypes() {
+    return List.of();
+  }
 
   SyntaxToken closeParenToken();
 }

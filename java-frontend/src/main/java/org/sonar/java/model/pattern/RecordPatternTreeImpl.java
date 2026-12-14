@@ -36,13 +36,15 @@ public class RecordPatternTreeImpl extends AbstractPatternTree implements Record
   private final InternalSyntaxToken openParenToken;
   private final List<PatternTree> patterns;
   private final InternalSyntaxToken closeParenToken;
+  private final List<Type> componentTypes;
 
-  public RecordPatternTreeImpl(TypeTree type, InternalSyntaxToken openParenToken, List<PatternTree> patterns, InternalSyntaxToken closeParenToken) {
+  public RecordPatternTreeImpl(TypeTree type, InternalSyntaxToken openParenToken, List<PatternTree> patterns, InternalSyntaxToken closeParenToken, List<Type> componentTypes) {
     super(Kind.RECORD_PATTERN, Type.UNKNOWN);
     this.type = type;
     this.openParenToken = openParenToken;
     this.patterns = patterns;
     this.closeParenToken = closeParenToken;
+    this.componentTypes = componentTypes;
   }
 
   @Override
@@ -73,6 +75,11 @@ public class RecordPatternTreeImpl extends AbstractPatternTree implements Record
   @Override
   public List<PatternTree> patterns() {
     return patterns;
+  }
+
+  @Override
+  public List<Type> componentTypes() {
+    return componentTypes;
   }
 
   @Override
