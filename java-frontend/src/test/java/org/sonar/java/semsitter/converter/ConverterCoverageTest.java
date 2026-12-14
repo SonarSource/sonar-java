@@ -420,8 +420,8 @@ class ConverterCoverageTest {
           .filter(s -> !s.isEmpty())
           .sorted(Comparator.comparing(String::length))
           .toList();
-        overloaded(s -> System.out.println(s));
-        overloaded(s -> s.length());
+        overloaded((String s) -> { System.out.println(s); });
+        overloaded((String s) -> s.length());
         overloaded(String::length);
         consumeBox(new ArrayList<>(input), s -> System.out.println(s.trim()));
         List<String> anonDiamond = new ArrayList<>() {};
