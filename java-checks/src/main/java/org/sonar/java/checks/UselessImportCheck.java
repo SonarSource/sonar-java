@@ -359,7 +359,7 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
 
     @Override
     public void visitIdentifier(IdentifierTree tree) {
-      if (!isEnumSwitchCaseLabel(tree)) {
+      if (!isEnumSwitchCaseLabel(tree) && !tree.isUnnamedVariable()) {
         identifiers.add(tree);
       }
       super.visitIdentifier(tree);

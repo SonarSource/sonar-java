@@ -16,7 +16,10 @@
  */
 package org.sonar.java.checks;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.sonar.java.checks.verifier.CheckVerifier;
 
 import static org.sonar.java.checks.verifier.TestUtils.mainCodeSourcesPath;
@@ -141,6 +144,27 @@ class UselessImportCheckTest {
       .onFile(nonCompilingTestSourcesPath("checks/UnreachableCatchCheck.java"))
       .withCheck(new UselessImportCheck())
       .verifyNoIssues();
+  }
+
+  @Test
+  void unnamed_variable_does_not_suppress_unused_wildcard_import(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("UnnamedVar.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.*; // Noncompliant
+      class UnnamedVar {
+        void f() {
+          try {
+          } catch (Exception _) {
+          }
+        }
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .withJavaVersion(22)
+      .verifyIssues();
   }
 
 }
