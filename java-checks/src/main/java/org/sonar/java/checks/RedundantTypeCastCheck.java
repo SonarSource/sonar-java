@@ -125,6 +125,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
       && elementType(cast).typeArguments().isEmpty() == elementType(operand).typeArguments().isEmpty();
     boolean acceptedAsIs = !changesTypeFor(tree, operand)
+      && satisfiesBounds(tree, operand)
       && castKeepsValue(operand, cast)
       && assignedTo(tree)
         .filter(target -> !target.isUnknown()

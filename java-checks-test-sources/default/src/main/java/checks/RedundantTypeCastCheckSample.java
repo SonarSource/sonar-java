@@ -552,5 +552,13 @@ class OverloadAndCoverageCases {
     java.util.Collection<String> col = (java.util.Collection<String>) new java.util.ArrayList<String>(); // Noncompliant
     List<?> wild = (List<?>) list; // Noncompliant
     Class<?> cls = ((Object) sub).getClass(); // Compliant
+    Object inter = (java.io.Serializable & Comparable<String>) "abc"; // Noncompliant
+    Object interFail = (java.io.Serializable & Runnable) "abc"; // Compliant
+    @SuppressWarnings("unchecked")
+    List<String> fromRaw = (List<String>) raw; // Compliant
+    @SuppressWarnings("unchecked")
+    List<Integer> retyped = (List<Integer>) (List<?>) list; // Compliant
+    @SuppressWarnings("unchecked")
+    List<String> fromObj = (List<String>) (Object) list; // Compliant
   }
 }
