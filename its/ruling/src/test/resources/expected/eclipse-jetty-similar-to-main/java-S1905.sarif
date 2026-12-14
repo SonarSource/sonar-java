@@ -17,6 +17,30 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
+        "text" : "Remove this unnecessary cast to \"Cookie[]\"."
+      },
+      "locations" : [ {
+        "id" : -1,
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "eclipse-jetty:jetty-server/src/main/java/org/eclipse/jetty/server/Cookies.java",
+            "index" : -1
+          },
+          "region" : {
+            "startLine" : 102,
+            "startColumn" : 20,
+            "endLine" : 102,
+            "endColumn" : 30
+          }
+        }
+      } ],
+      "rank" : -1.0
+    }, {
+      "ruleId" : "java:S1905",
+      "ruleIndex" : -1,
+      "kind" : "fail",
+      "level" : "warning",
+      "message" : {
         "text" : "Remove this unnecessary cast to \"Context\"."
       },
       "locations" : [ {
