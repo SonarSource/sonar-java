@@ -16,7 +16,9 @@
  */
 package org.sonar.java.semsitter.converter;
 
+import org.sonar.java.semsitter.JMethodSymbol;
 import org.sonar.java.semsitter.JType;
+import org.sonar.java.semsitter.JTypeSymbol;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +27,7 @@ import org.sonar.java.ast.parser.ArgumentListTreeImpl;
 import org.sonar.java.ast.parser.QualifiedIdentifierListTreeImpl;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.InternalSyntaxToken;
+import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.LiteralUtils;
 import org.sonar.java.model.declaration.VariableTreeImpl;
 import org.sonar.java.model.expression.AssignmentExpressionTreeImpl;
@@ -35,7 +38,9 @@ import org.sonar.java.model.expression.InstanceOfTreeImpl;
 import org.sonar.java.model.expression.InternalPostfixUnaryExpression;
 import org.sonar.java.model.expression.InternalPrefixUnaryExpression;
 import org.sonar.java.model.expression.LambdaExpressionTreeImpl;
+import org.sonar.java.model.expression.MethodInvocationTreeImpl;
 import org.sonar.java.model.expression.NewArrayTreeImpl;
+import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.java.model.expression.ParenthesizedTreeImpl;
 import org.sonar.java.model.expression.TypeCastExpressionTreeImpl;
 import org.sonar.java.model.pattern.TypePatternTreeImpl;
@@ -43,13 +48,17 @@ import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 
+import static org.sonar.java.semsitter.converter.BindingUtils.argumentTypes;
 import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
 import static org.sonar.java.semsitter.converter.BindingUtils.assignmentKind;
 import static org.sonar.java.semsitter.converter.BindingUtils.binaryKind;
 import static org.sonar.java.semsitter.converter.BindingUtils.binaryType;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.bindMethod;
 import static org.sonar.java.semsitter.converter.BindingUtils.keepsArguments;
 import static org.sonar.java.semsitter.converter.BindingUtils.literal;
 import static org.sonar.java.semsitter.converter.BindingUtils.sameErasure;
@@ -112,7 +121,12 @@ final class ExpressionConverter extends ConverterPart {
     ExpressionTree unwrapped = ExpressionUtils.skipParentheses(expression);
     ascribeTargetTyped(unwrapped, target);
     ascribeArrayElements(unwrapped, target);
+    if (unwrapped instanceof NewClassTreeImpl newClass) {
+      inferDiamond(newClass, target);
+    }
     ascribePolyExpression(unwrapped, target);
+    ascribeGenericCall(unwrapped, target);
+    ascribeCollectorCall(unwrapped, target);
     if (unwrapped instanceof LambdaExpressionTreeImpl lambda) {
       lambdas().bindLambdaParameterOwner(lambda, lambda.symbolType());
     }
@@ -123,11 +137,11 @@ final class ExpressionConverter extends ConverterPart {
     }
   }
 
-  private static void ascribeTargetTyped(ExpressionTree expression, Type target) {
+  private void ascribeTargetTyped(ExpressionTree expression, Type target) {
     boolean targetTyped = expression.is(Tree.Kind.LAMBDA_EXPRESSION, Tree.Kind.METHOD_REFERENCE) || (expression instanceof NewArrayTreeImpl array && array.type() == null);
     // an erased type variable (Object) is not a functional interface: wait for the inferred parameter
     if (targetTyped && expression.symbolType().isUnknown() && !target.isUnknown() && !target.is("java.lang.Object")) {
-      ascribe(expression, target);
+      ascribe(expression, expression instanceof NewArrayTreeImpl ? target : sema.inference().groundType(target));
     }
   }
 
@@ -146,6 +160,94 @@ final class ExpressionConverter extends ConverterPart {
     if (expression instanceof ConditionalExpressionTree && keepsArguments(target) && sameErasure(target, expression.symbolType())) {
       ascribe(expression, target);
     }
+  }
+
+  private void ascribeGenericCall(ExpressionTree expression, Type target) {
+    if (expression instanceof MethodInvocationTreeImpl call
+      && call.methodSymbol() instanceof JMethodSymbol generic
+      && !generic.isUnknown()
+      && (!call.symbolType().isParameterized() || capturesAnArgument(call.symbolType()))) {
+      Type current = capturesAnArgument(call.symbolType()) ? JType.unknown(sema) : call.symbolType();
+      Type inferred = sema.inference().targetedReturn(generic, current, target);
+      if (inferred != null) {
+        retargetInvocation(call, generic, inferred);
+        List<Type> parameters = sema.functionalInference().targetedParameters(generic, target);
+        if (parameters != null && parameters.size() == generic.parameterTypes().size()) {
+          ascribeArguments(generic, parameters, call.arguments());
+        }
+      }
+    }
+  }
+
+  private static boolean capturesAnArgument(Type type) {
+    return type.typeArguments().stream().anyMatch(argument -> argument instanceof JType captured && captured.isCapture());
+  }
+
+  private void ascribeCollectorCall(ExpressionTree expression, Type target) {
+    if (expression instanceof MethodInvocationTreeImpl call
+      && call.methodSymbol() instanceof JMethodSymbol generic
+      && !generic.isUnknown()
+      && call.symbolType().isParameterized()
+      && target.isParameterized()
+      && call.arguments().stream().anyMatch(argument -> argument.is(Tree.Kind.METHOD_INVOCATION) && argument.symbolType().is("java.util.stream.Collector"))) {
+      Type retargeted = sema.inference().retargetedElement(generic, generic.owner().type(), call.symbolType(), target);
+      if (retargeted != null) {
+        retargetInvocation(call, generic, retargeted);
+      }
+    }
+  }
+
+  private void retargetInvocation(MethodInvocationTreeImpl call, JMethodSymbol generic, Type returned) {
+    JMethodSymbol view = sema.substitution().invocationView(generic, generic.owner().type(), generic.parameterTypes(), returned);
+    bindMethod(call, view);
+    ascribe(call, returned);
+    IdentifierTreeImpl identifier = invocationIdentifier(call);
+    if (identifier != null) {
+      bind(identifier, view);
+      ascribe(identifier, returned);
+    }
+  }
+
+  @Nullable
+  private static IdentifierTreeImpl invocationIdentifier(MethodInvocationTreeImpl call) {
+    if (call.methodSelect() instanceof IdentifierTreeImpl identifier) {
+      return identifier;
+    }
+    if (call.methodSelect() instanceof MemberSelectExpressionTree select && select.identifier() instanceof IdentifierTreeImpl identifier) {
+      return identifier;
+    }
+    return null;
+  }
+
+  /** A diamond takes the type arguments its target gives the created class, and its constructor is seen from that type. */
+  void inferDiamond(NewClassTreeImpl tree, Type target) {
+    if (!(tree.identifier() instanceof JavaTree.ParameterizedTypeTreeImpl generic) || !generic.typeArguments().isEmpty() || !target.isParameterized()) {
+      return;
+    }
+    if (generic.symbolType().isParameterized() && target instanceof JType expected && containsWildcard(expected)) {
+      return;
+    }
+    boolean anonymous = tree.classBody() != null && tree.classBody().symbol() instanceof JTypeSymbol body && !body.isUnknown();
+    Type inferred = sema.inference().inferDiamond(anonymous ? generic.symbolType() : tree.symbolType(), sema.inference().groundType(target));
+    if (!inferred.isParameterized()) {
+      return;
+    }
+    ascribe(generic, inferred);
+    if (anonymous) {
+      ((JTypeSymbol) tree.classBody().symbol()).declaredSupertype(inferred);
+      return;
+    }
+    ascribe(tree, inferred);
+    IdentifierTreeImpl identifier = (IdentifierTreeImpl) tree.getConstructorIdentifier();
+    ascribe(identifier, inferred);
+    if (identifier.symbol() instanceof JMethodSymbol constructor && !constructor.isUnknown()) {
+      List<Type> parameters = sema.substitution().invocationParameters(constructor, inferred, argumentTypes(tree.arguments()));
+      bind(identifier, sema.substitution().invocationView(constructor, inferred, parameters, constructor.returnType().type()));
+    }
+  }
+
+  private static boolean containsWildcard(JType type) {
+    return type.isWildcard() || type.args.stream().anyMatch(ExpressionConverter::containsWildcard);
   }
 
   void ascribeArguments(Symbol.MethodSymbol method, List<ExpressionTree> arguments) {
@@ -370,7 +472,7 @@ final class ExpressionConverter extends ConverterPart {
       // The cast type is the target of a lambda operand (JLS 15.16). Only its parameters are rebound: typing the lambda itself would make the cast look redundant.
       // The rebinding mirrors the ECJ-based analysis, which suppresses S1117 for a lambda parameter whose target is a nested, implicitly static interface.
       if (value instanceof LambdaExpressionTreeImpl lambda && !type.symbolType().isUnknown()) {
-        lambdas().bindLambdaParameterOwner(lambda, type.symbolType());
+        lambdas().bindLambdaParameterOwner(lambda, sema.inference().groundType(type.symbolType()));
       }
     } else {
       List<JType> parts = new ArrayList<>();

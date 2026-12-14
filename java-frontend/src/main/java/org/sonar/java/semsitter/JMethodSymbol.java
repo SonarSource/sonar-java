@@ -39,11 +39,17 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
   private boolean varArgsKnown;
   private boolean parametrized;
   private final String signature;
+  @Nullable
+  private Integer returnTypeParameter;
+  private boolean returnsSelf;
 
   @Nullable
   private List<String> parameterVariables;
   @Nullable
   private List<JsonObject> declaredParameters;
+  private boolean declaredReturnLoaded;
+  @Nullable
+  private JsonObject declaredReturn;
 
   private List<MethodSymbol> overridden;
 
@@ -83,6 +89,23 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
     this.parametrized = parametrized;
   }
 
+  public void returnTypeParameter(@Nullable Integer returnTypeParameter) {
+    this.returnTypeParameter = returnTypeParameter;
+  }
+
+  @Nullable
+  public Integer returnTypeParameter() {
+    return returnTypeParameter;
+  }
+
+  public void returnsSelf(boolean returnsSelf) {
+    this.returnsSelf = returnsSelf;
+  }
+
+  public boolean returnsSelf() {
+    return returnsSelf;
+  }
+
   public boolean substitutes(List<Type> parameters, Type returned) {
     return !returned.equals(returnTypeSymbol.type()) || !parameters.equals(parameterTypes);
   }
@@ -103,6 +126,20 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
   @Nullable
   public List<JsonObject> declaredParameters() {
     return declaredParameters;
+  }
+
+  public void declaredReturn(@Nullable JsonObject declaredReturn) {
+    this.declaredReturnLoaded = true;
+    this.declaredReturn = declaredReturn;
+  }
+
+  public boolean declaredReturnLoaded() {
+    return declaredReturnLoaded;
+  }
+
+  @Nullable
+  public JsonObject declaredReturn() {
+    return declaredReturn;
   }
 
   /**
@@ -254,10 +291,14 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
     view.parameterTypes = List.copyOf(parameterTypes);
     view.parameterVariables = parameterVariables;
     view.declaredParameters = declaredParameters;
+    view.declaredReturnLoaded = declaredReturnLoaded;
+    view.declaredReturn = declaredReturn;
     view.returnTypeSymbol = returnType.symbol();
     view.varArgs = varArgs;
     view.varArgsKnown = varArgsKnown;
     view.parametrized = parametrized || declaresTypeVariable();
+    view.returnTypeParameter = returnTypeParameter;
+    view.returnsSelf = returnsSelf;
     view.thrownTypes = thrownTypes;
     view.unknown(isUnknown());
     view.deprecated(isDeprecated());

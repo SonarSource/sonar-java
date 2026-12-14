@@ -284,7 +284,7 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     if (generic != null) {
       return generic.membersNamed(name);
     }
-    if (members != null || id == null || sema.inDocument(id) || declaration() != null) {
+    if (members != null || id == null || isDeclaredInDocument()) {
       if (memberIndex.byName == null) {
         memberIndex.byName = indexSymbolsByName(memberSymbols());
       }
@@ -302,6 +302,11 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     }
     memberIndex.resolvedByName.put(name, resolved);
     return resolved;
+  }
+
+  /** True for a type the analyzed file declares, even before its declaration tree is attached. */
+  public boolean isDeclaredInDocument() {
+    return (id != null && sema.inDocument(id)) || declaration() != null;
   }
 
   @Nullable

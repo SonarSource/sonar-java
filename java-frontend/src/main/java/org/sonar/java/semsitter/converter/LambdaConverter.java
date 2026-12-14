@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import javax.annotation.Nullable;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.declaration.VariableTreeImpl;
 import org.sonar.java.model.expression.IdentifierTreeImpl;
@@ -51,6 +52,7 @@ import org.sonar.plugins.java.api.tree.VariableTree;
 
 import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
 import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.namesType;
 import static org.sonar.java.semsitter.converter.BindingUtils.variableType;
 import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
 import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
@@ -74,7 +76,7 @@ final class LambdaConverter extends ConverterPart {
     }
     List<Type> substituted = sema.substitution().invocationParameters(functional, target, List.of());
     List<Type> types = lambdaParameterTypes(lambda, functional, substituted);
-    JMethodSymbol shared = sema.substitution().invocationView(functional, target, types, functional.returnType().type());
+    JMethodSymbol shared = sema.substitution().invocationView(functional, target, types, sema.inference().invocationReturn(functional, target, List.of()));
     var arrow = lambda.arrowToken().range().start();
     JMethodSymbol view = shared.lambdaView(functional.id + "$lambda$" + arrow.line() + ":" + arrow.column() + "()");
     lambda.setSymbol(view);
@@ -163,6 +165,22 @@ final class LambdaConverter extends ConverterPart {
         // local and anonymous classes have their own methods
       }
     });
+  }
+
+  /**
+   * The type a method reference yields, or null when it is a constructor reference or the method is generic or unknown.
+   * An unbound {@code Type::method} returning a class type variable takes it from the function's first parameter.
+   */
+  @Nullable
+  Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
+    if (!(reference.method().symbol() instanceof JMethodSymbol method) || method.isUnknown() || "new".equals(method.name()) || "<init>".equals(method.name())) {
+      return null;
+    }
+    Type returned = method.returnType().type();
+    if (sema.functionalInference().returnsClassVariable(method) && namesType(reference.expression())) {
+      return sema.functionalInference().unboundReferenceResult(method, function);
+    }
+    return returned == null || returned.isUnknown() || returned.isTypeVar() || returned.isVoid() ? null : returned;
   }
 
   PatternTree pattern(CstNode node) {

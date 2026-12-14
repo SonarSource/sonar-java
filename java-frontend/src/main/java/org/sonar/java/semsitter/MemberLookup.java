@@ -43,11 +43,17 @@ public final class MemberLookup {
   private static final Set<String> OBJECT_METHODS = Set.of("equals/1", "hashCode/0", "toString/0");
 
   private final JSema sema;
+  private final OverloadRanking overloads;
   private final Map<String, Map<String, List<JsonObject>>> membersByTypeName = new HashMap<>();
   private final Map<String, Optional<JMethodSymbol>> functionalMethods = new HashMap<>();
 
   public MemberLookup(JSema sema) {
     this.sema = sema;
+    this.overloads = new OverloadRanking(sema);
+  }
+
+  public OverloadRanking overloads() {
+    return overloads;
   }
 
   public void invalidate(String typeKey) {
