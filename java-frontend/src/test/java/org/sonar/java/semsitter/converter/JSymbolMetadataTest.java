@@ -108,14 +108,22 @@ class JSymbolMetadataTest {
         meta.annotations();
         meta.nullabilityData();
         meta.parametersMetadata();
+        if ("field".equals(varTree.simpleName().name())) {
+          assertThat(meta.isAnnotatedWith("p.meta.Marker")).isTrue();
+          assertThat(meta.isAnnotatedWith("p.meta.TypeUseOnly")).isTrue();
+        }
         for (AnnotationInstance ann : meta.annotations()) {
-          meta.findAnnotationTree(ann);
+          assertThat(meta.findAnnotationTree(ann)).isNotNull();
         }
       } else if (member instanceof MethodTree methodTree) {
         SymbolMetadata meta = methodTree.symbol().metadata();
         meta.annotations();
-        meta.nullabilityData();
+        SymbolMetadata.NullabilityData methodNullability = meta.nullabilityData();
         SymbolMetadata[] paramsMeta = meta.parametersMetadata();
+        if ("inherited".equals(methodTree.simpleName().name())) {
+          assertThat(methodNullability.level()).isEqualTo(NullabilityLevel.METHOD);
+          assertThat(methodNullability.type()).isEqualTo(SymbolMetadata.NullabilityType.UNKNOWN);
+        }
         if ("method".equals(methodTree.simpleName().name())) {
           assertThat(paramsMeta).hasSize(1);
           assertThat(paramsMeta[0].annotations()).isNotEmpty();
@@ -166,8 +174,10 @@ class JSymbolMetadataTest {
     JTypeFixtures.ServerDocument parsed = parse("RootClass.java", DEFAULT_PKG, 21);
     CompilationUnitTree unit = convert(parsed.document(), parsed.types(), 21);
     ClassTree rootClass = (ClassTree) unit.types().get(0);
-    assertThat(rootClass.symbol().metadata().nullabilityData(SymbolMetadata.NullabilityTarget.CLASS)).isNotNull();
+    assertThat(rootClass.symbol().metadata().nullabilityData(SymbolMetadata.NullabilityTarget.CLASS).type())
+      .isEqualTo(SymbolMetadata.NullabilityType.NO_ANNOTATION);
     VariableTree field = (VariableTree) rootClass.members().get(0);
-    assertThat(field.symbol().metadata().nullabilityData()).isNotNull();
+    assertThat(field.symbol().metadata().nullabilityData().type())
+      .isEqualTo(SymbolMetadata.NullabilityType.NO_ANNOTATION);
   }
 }
