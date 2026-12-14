@@ -182,7 +182,8 @@ final class InvocationTranslator extends TranslatorPart {
     expressions().ascribeArguments(method, parameters, tree.arguments());
     List<Type> typed = typedArguments(tree, arguments, parameters);
     Type returned = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationReturn(method, receiver, typed));
-    Type erased = qualifier != null && receiver.isRawType() && isWrittenRaw(qualifier) ? sema.inference().rawReturn(method) : null;
+    boolean rawReceiver = qualifier != null && receiver.isRawType() && isWrittenRaw(qualifier);
+    Type erased = rawReceiver ? sema.inference().rawReturn(method) : null;
     if (erased != null) {
       // a member of a raw type has the erasure of its declared type
       returned = erased;
@@ -196,6 +197,10 @@ final class InvocationTranslator extends TranslatorPart {
     List<Type> thrownArguments = withCreatedTypes(tree.arguments(), typed);
     List<Type> thrown = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationThrown(method, receiver, thrownArguments));
     JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, sema.substitution().uncaptured(returned), thrown);
+    if (rawReceiver && !method.isStatic() && method.owner() instanceof JTypeSymbol owner && owner.typeParameterCount() > 0 && view.isParametrizedMethod()) {
+      // the erased member of a raw type is not generic either
+      view = view.asRawMember();
+    }
     bindMethod(tree, view);
     bind(identifier, view);
     ascribe(identifier, returned);
