@@ -242,8 +242,7 @@ class RedundantTypeCastCheckSample_G<T> {
       return s;
     }
     String foo() {
-      // FN introduced due to ECJ 3.44
-      return (String) getValue(""); // Compliant
+      return (String) getValue(""); // Noncompliant
     }
   }
 
@@ -509,4 +508,49 @@ class PrecisionLossCasts {
 
   void takeFloat(float value) {}
   void takeDouble(double value) {}
+}
+
+class OverloadAndCoverageCases {
+  static class Base {
+    void take(Base b) {}
+  }
+
+  static class Sub extends Base {
+    void take(Sub s) {}
+
+    void callImplicit(Sub s) {
+      take((Base) s); // Compliant: selects Base.take(Base) over Sub.take(Sub)
+    }
+  }
+
+  static <T> T identity(T value) {
+    return value;
+  }
+
+  void takeSupplier(java.util.function.Supplier<Object> supplier) {}
+  <T> void takeGenericSupplier(java.util.function.Supplier<T> supplier) {}
+
+  @SuppressWarnings("rawtypes")
+  void cases(Sub sub, List<String> list, String[] arr, int i, byte b, double d, Integer boxed) {
+    sub.take((Base) sub); // Compliant: selects Base.take(Base) over Sub.take(Sub)
+    List raw = identity((List) list); // Compliant: raw cast in generic call
+    var kept = (Object) "hello"; // Compliant: var adopts cast type
+    String s = ((String[]) arr)[0]; // Noncompliant
+    double sum1 = (double) i + d; // Noncompliant
+    double sum2 = d + (double) i; // Noncompliant
+    double sum3 = (double) i + i; // Compliant
+    int shift1 = (int) b << 2; // Noncompliant
+    long shift2 = (long) i << 2; // Compliant
+    Object o = (Integer) i; // Noncompliant
+    int unboxed = (int) boxed; // Noncompliant
+    java.util.function.Supplier<Object> sup = () -> (Object) "a"; // Noncompliant
+    java.util.function.Supplier<Object> supBlock = () -> {
+      return (Object) "a"; // Compliant: block lambda return
+    };
+    takeSupplier(() -> (Object) "a"); // Noncompliant
+    takeGenericSupplier(() -> (Object) "a"); // Compliant: generic call lambda
+    java.util.Collection<String> col = (java.util.Collection<String>) new java.util.ArrayList<String>(); // Noncompliant
+    List<?> wild = (List<?>) list; // Noncompliant
+    Class<?> cls = ((Object) sub).getClass(); // Compliant
+  }
 }
