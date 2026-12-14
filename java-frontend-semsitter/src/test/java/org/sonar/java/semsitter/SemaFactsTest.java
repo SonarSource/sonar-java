@@ -115,6 +115,40 @@ class SemaFactsTest {
   }
 
   @Test
+  void a_member_spelled_with_its_descriptor_names_its_parameter_types() {
+    MemberId described = SemaFacts.parseMember("p.A#m([[IJLjava/lang/String;[ZBCDFS)V");
+
+    assertThat(described.name()).isEqualTo("m");
+    assertThat(described.paramList()).containsExactly("int[][]", "long", "java.lang.String", "boolean[]", "byte", "char", "double", "float", "short");
+    assertThat(SemaFacts.parseMember("p.A#m()[Ljava/util/List;").paramList()).isEmpty();
+    // A descriptor cut short or without a result is read as a plain member id.
+    assertThat(SemaFacts.parseMember("p.A#m(Ljava/lang/String)V").arity()).isEqualTo(-1);
+    assertThat(SemaFacts.parseMember("p.A#m([)V").arity()).isEqualTo(-1);
+    assertThat(SemaFacts.parseMember("p.A#m(I)").paramList()).containsExactly("I");
+    assertThat(SemaFacts.parseMember("p.A#(I)V").name()).isEqualTo("(I)V");
+  }
+
+  @Test
+  void erasure_drops_the_type_arguments_but_keeps_the_head_of_a_method() {
+    assertThat(SemaFacts.erase("p.G<T>#m<E>(java.util.List<E>)")).isEqualTo("p.G#m<E>(java.util.List)");
+    assertThat(SemaFacts.erase("p.G<T>::<T>")).isEqualTo("p.G::<T>");
+    assertThat(SemaFacts.erase("java::{instance}(p.G<T>;p.H)")).isEqualTo("p.G");
+    assertThat(SemaFacts.erase("java::{instance}(p.G<T>")).isEqualTo("java::{instance}(p.G");
+    assertThat(SemaFacts.erase("<T>p.G")).isEqualTo("p.G");
+    assertThat(SemaFacts.erase("p.F<java.util.function.Function<A,B>->C>")).isEqualTo("p.F");
+    // An unclosed type argument list runs to the end of the id.
+    assertThat(SemaFacts.erase("p.G<T")).isEqualTo("p.G");
+  }
+
+  @Test
+  void operands_and_lists_split_outside_brackets_and_arrows() {
+    assertThat(SemaFacts.operands("p.G<A;B>;(x;y);{z;w};a->b;c")).containsExactly("p.G<A;B>", "(x;y)", "{z;w}", "a->b", "c");
+    assertThat(SemaFacts.operands(">;a")).containsExactly(">;a");
+    assertThat(SemaFacts.flat(List.of("p.G<A,B>, (x,y), {z,w}", "a->b,c"))).containsExactly("p.G<A,B>", "(x,y)", "{z,w}", "a->b", "c");
+    assertThat(SemaFacts.flat(List.of(">,a"))).containsExactly(">,a");
+  }
+
+  @Test
   void json_readers_ignore_values_of_another_shape() {
     JsonObject object = json("{\"o\":{},\"a\":[1,{},\"x\"],\"n\":null,\"p\":\"v\"}");
 

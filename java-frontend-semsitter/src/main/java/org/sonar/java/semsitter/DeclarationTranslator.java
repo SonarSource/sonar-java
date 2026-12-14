@@ -32,6 +32,7 @@ import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.java.model.statement.EmptyStatementTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
@@ -192,7 +193,8 @@ final class DeclarationTranslator extends TranslatorPart {
       } else if (kind == Tree.Kind.ENUM) {
         declared.superName("java.lang.Enum");
       }
-      declared.declaredSupertypes(superType == null ? null : superType.symbolType(), (interfaces == null ? List.<TypeTree>of() : interfaces).stream().map(TypeTree::symbolType).toList());
+      List<Type> declaredInterfaces = (interfaces == null ? List.<TypeTree>of() : interfaces).stream().map(TypeTree::symbolType).toList();
+      declared.declaredSupertypes(superType == null ? null : superType.symbolType(), declaredInterfaces);
     }
   }
 

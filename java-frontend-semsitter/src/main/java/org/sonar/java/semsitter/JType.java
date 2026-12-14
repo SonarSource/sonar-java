@@ -490,7 +490,7 @@ final class JType implements Type.ArrayType {
     return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && declaredBy(argument.typeVarId, source));
   }
 
-  private boolean declaredBy(String variableId, String ownerName) {
+  private static boolean declaredBy(String variableId, String ownerName) {
     int marker = variableId.lastIndexOf("::<");
     return marker > 0 && ownerName.equals(SemaFacts.erase(variableId.substring(0, marker)));
   }

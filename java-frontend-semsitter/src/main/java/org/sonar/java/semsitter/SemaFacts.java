@@ -20,6 +20,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -40,6 +41,8 @@ final class SemaFacts {
   static final String UNKNOWN_TYPE_NAME = "!Unknown!";
   static final String OBJECT_TYPE = "java.lang.Object";
   private static final Pattern DESCRIPTOR_RESULT = Pattern.compile("\\[*(?:[VZBCSIJFD]|L[^;()]+;)");
+  private static final Map<String, String> PRIMITIVE_DESCRIPTORS = Map.of("B", "byte", "C", "char", "D", "double", "F", "float", "I", "int", "J", "long", "S", "short",
+    "Z", "boolean");
   static final String INSTANCE_TERM = "java::{instance}(";
   static final String ARRAY_TERM = "java::{array}(";
   static final String DEPRECATED_ANNOTATION = "java.lang.Deprecated";
@@ -201,10 +204,6 @@ final class SemaFacts {
     return new MemberId(owner, name, params, arityOnly, arity, paramList);
   }
 
-  /**
-   * The id without the type parameter names of its types ({@code Owner<T>#m<E>(List<E>)} is {@code Owner#m<E>(List)}).
-   * The head of a method and the {@code ::<T>} of a type parameter item are kept.
-   */
   /** A member spelled with its JVM descriptor, {@code name(Ljava/lang/String;I)V}, read as its name and parameter type names. */
   @Nullable
   private static MemberId parseDescriptorMember(String owner, String rest) {
@@ -221,7 +220,7 @@ final class SemaFacts {
       while (descriptor.charAt(index) == '[') {
         index++;
       }
-      index = descriptor.charAt(index) == 'L' ? descriptor.indexOf(';', index) + 1 : index + 1;
+      index = descriptor.charAt(index) == 'L' ? (descriptor.indexOf(';', index) + 1) : (index + 1);
       if (index <= start || index > descriptor.length() - 1) {
         return null;
       }
@@ -236,20 +235,14 @@ final class SemaFacts {
       dimensions++;
     }
     String element = descriptor.substring(dimensions);
-    String name = element.startsWith("L") ? element.substring(1, element.length() - 1).replace('/', '.') : switch (element.charAt(0)) {
-      case 'B' -> "byte";
-      case 'C' -> "char";
-      case 'D' -> "double";
-      case 'F' -> "float";
-      case 'I' -> "int";
-      case 'J' -> "long";
-      case 'S' -> "short";
-      case 'Z' -> "boolean";
-      default -> element;
-    };
+    String name = element.startsWith("L") ? element.substring(1, element.length() - 1).replace('/', '.') : PRIMITIVE_DESCRIPTORS.getOrDefault(element, element);
     return name + ARRAY_SUFFIX.repeat(dimensions);
   }
 
+  /**
+   * The id without the type parameter names of its types ({@code Owner<T>#m<E>(List<E>)} is {@code Owner#m<E>(List)}).
+   * The head of a method and the {@code ::<T>} of a type parameter item are kept.
+   */
   static String erase(String id) {
     if (id.startsWith(INSTANCE_TERM) && id.endsWith(")")) {
       return erase(operands(id.substring(INSTANCE_TERM.length(), id.length() - 1)).get(0));
@@ -284,8 +277,11 @@ final class SemaFacts {
       char current = id.charAt(i);
       if (current == '<') {
         depth++;
-      } else if (current == '>' && (i == 0 || id.charAt(i - 1) != '-') && --depth == 0) {
-        return i;
+      } else if (current == '>' && id.charAt(i - 1) != '-') {
+        depth--;
+        if (depth == 0) {
+          return i;
+        }
       }
     }
     return id.length() - 1;

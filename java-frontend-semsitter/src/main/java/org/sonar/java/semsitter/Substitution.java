@@ -486,8 +486,14 @@ final class Substitution {
     if (written.element.is("java.lang.Object")) {
       return true;
     }
-    Type ground = argument instanceof JType other && (other.isWildcard() || other.isCapture()) ? (other.lower != null ? null : other.element) : argument;
+    Type ground = argument instanceof JType other && (other.isWildcard() || other.isCapture()) ? upperGround(other) : argument;
     return ground != null && ground.isSubtypeOf(written.element);
+  }
+
+  /** The upper bound a wildcard or capture argument stands for, or null when it is bounded from below. */
+  @Nullable
+  private static Type upperGround(JType argument) {
+    return argument.lower != null ? null : argument.element;
   }
 
   private boolean preservesVariableArguments(JType from, Type to, Set<String> visitedVars) {

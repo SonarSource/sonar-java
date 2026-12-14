@@ -326,11 +326,14 @@ final class CompilerWarnings extends BaseTreeVisitor {
     return JAVADOC_DEPRECATED.matcher(comment).find();
   }
 
-  /** The compiler treats a declaration whose Javadoc has a {@code @deprecated} tag as deprecated, annotation or not. */
-  private static void markDeprecated(Tree tree) {
-    Symbol symbol = tree instanceof ClassTree classTree ? classTree.symbol()
-      : tree instanceof MethodTree method ? method.symbol()
-      : tree instanceof VariableTree variable ? variable.symbol() : null;
+  /** The compiler treats a declaration whose Javadoc has a deprecation tag as deprecated, annotation or not. */
+  static void markDeprecated(Tree tree) {
+    Symbol symbol = switch (tree) {
+      case ClassTree classTree -> classTree.symbol();
+      case MethodTree method -> method.symbol();
+      case VariableTree variable -> variable.symbol();
+      default -> null;
+    };
     if (symbol instanceof JSymbol written && !written.isUnknown()) {
       written.deprecated(true);
     }
@@ -410,17 +413,19 @@ final class CompilerWarnings extends BaseTreeVisitor {
     loadImportedTypes(unit);
     List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier)).toList();
     for (ImportClauseTree clause : unit.imports()) {
-      if (!(clause instanceof ImportTree importTree)) {
-        continue;
-      }
-      String name = dotted(importTree.qualifiedIdentifier());
-      String key = (importTree.isStatic() ? "static " : "") + name;
-      boolean duplicate = !seen.add(key);
-      boolean ownType = !importTree.isStatic() && importTree.qualifiedIdentifier() instanceof MemberSelectExpressionTree select && declared.contains(select.identifier().name());
-      if (!ownType && isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope))) {
-        add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
+      if (clause instanceof ImportTree importTree) {
+        String name = dotted(importTree.qualifiedIdentifier());
+        boolean duplicate = !seen.add((importTree.isStatic() ? "static " : "") + name);
+        if (isUnused(importTree, name, duplicate, declared, currentPackage, outOfScope)) {
+          add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
+        }
       }
     }
+  }
+
+  private boolean isUnused(ImportTree importTree, String name, boolean duplicate, Set<String> declared, String currentPackage, List<IdentifierTree> outOfScope) {
+    boolean ownType = !importTree.isStatic() && importTree.qualifiedIdentifier() instanceof MemberSelectExpressionTree select && declared.contains(select.identifier().name());
+    return !ownType && isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope));
   }
 
   /** The compiler honours a suppression of unused code on the first type declaration of the unit for its imports too. */
@@ -435,7 +440,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
       .map(type -> type.simpleName() == null ? "" : type.simpleName().name()).collect(Collectors.toSet());
   }
 
-  private static boolean suppressesUnused(AnnotationTree annotation) {
+  static boolean suppressesUnused(AnnotationTree annotation) {
     String name = dotted(annotation.annotationType());
     if (!"SuppressWarnings".equals(name) && !"java.lang.SuppressWarnings".equals(name)) {
       return false;

@@ -61,4 +61,19 @@ class SemSitterSettingsTest {
     assertThat(SemSitterSettings.of(new JavaVersionImpl(25), List.of(), javaHome)).doesNotContainKey(SemSitterSettings.ENABLE_PREVIEW);
     assertThat(SemSitterSettings.of(new JavaVersionImpl(25, true), List.of(), javaHome)).containsEntry(SemSitterSettings.ENABLE_PREVIEW, List.of("true"));
   }
+
+  @Test
+  void an_older_language_level_sees_the_api_of_its_release_unless_told_otherwise() {
+    Path runningHome = Path.of(System.getProperty("java.home"));
+    int running = Runtime.version().feature();
+    if (!Files.isRegularFile(runningHome.resolve("lib").resolve("ct.sym")) || running < 10) {
+      return;
+    }
+    Path image = runningHome.resolve("lib").resolve("modules");
+
+    assertThat(SemSitterSettings.of(new JavaVersionImpl(running - 1), List.of(), runningHome).get(SemSitterSettings.LIBRARIES))
+      .singleElement().isNotEqualTo(image.toString());
+    assertThat(SemSitterSettings.of(new JavaVersionImpl(running - 1), List.of(), runningHome, false).get(SemSitterSettings.LIBRARIES))
+      .containsExactly(image.toString());
+  }
 }

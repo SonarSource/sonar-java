@@ -21,14 +21,24 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.tree.AnnotationTree;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.plugins.java.api.tree.ImportTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.VariableTree;
+import org.sonarsource.semsitter.wire.Document;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.sonar.java.semsitter.TranslationStateFixtures.all;
+import static org.sonar.java.semsitter.TranslationStateFixtures.mutate;
+import static org.sonar.java.semsitter.TranslationStateFixtures.recorded;
+import static org.sonar.java.semsitter.TranslationStateFixtures.text;
+import static org.sonar.java.semsitter.TranslationStateFixtures.where;
 
 class CompilerWarningsTest {
 
@@ -117,6 +127,49 @@ class CompilerWarningsTest {
     });
 
     assertThat(declarations).extracting(CompilerWarnings::isDocumentedDeclaration).containsExactly(true, true, true, true, false, false);
+  }
+
+  @Test
+  void a_deprecation_tag_in_the_javadoc_of_a_type_deprecates_it() {
+    Document tagged = mutate(recorded("JavadocImports"), where(text("/** {@link List} */"), node -> node.toBuilder().setText("/** @deprecated  */").build()));
+
+    CompilationUnitTree untouched = TranslationStateFixtures.translate("JavadocImports");
+    CompilationUnitTree deprecated = TranslationStateFixtures.translate(tagged, 21);
+
+    assertThat(all(untouched, ClassTree.class).get(0).symbol().isDeprecated()).isFalse();
+    assertThat(all(deprecated, ClassTree.class).get(0).symbol().isDeprecated()).isTrue();
+  }
+
+  @Test
+  void only_the_symbol_of_a_type_a_method_or_a_variable_is_marked_deprecated() {
+    CompilationUnitTree unit = TranslationStateFixtures.translate("Declarations");
+    MethodTree method = all(unit, MethodTree.class).stream().filter(declared -> "run".equals(declared.simpleName().name())).findFirst().orElseThrow();
+    VariableTree field = all(unit, VariableTree.class).stream().filter(declared -> "names".equals(declared.simpleName().name())).findFirst().orElseThrow();
+    ImportTree imported = all(unit, ImportTree.class).get(0);
+
+    List<Symbol> marked = List.of(method.symbol(), field.symbol());
+    assertThat(marked).noneMatch(Symbol::isDeprecated);
+    CompilerWarnings.markDeprecated(method);
+    CompilerWarnings.markDeprecated(field);
+    CompilerWarnings.markDeprecated(imported);
+
+    assertThat(marked).allMatch(Symbol::isDeprecated);
+    assertThat(imported.symbol().isDeprecated()).isFalse();
+  }
+
+  @Test
+  void only_a_suppression_of_unused_or_all_code_suppresses_unused_imports() throws Exception {
+    String source = """
+      @Deprecated class A {}
+      @java.lang.SuppressWarnings(value = "all") class B {}
+      @SuppressWarnings({"rawtypes", "unchecked"}) class C {}
+      @SuppressWarnings(value = {"unused"}) class D {}
+      @SuppressWarnings(D.UNUSED) class E {}
+      @SuppressWarnings(1) class F {}
+      """;
+    Tree unit = Replays.parseWithEcj(baseDir, "A", source).get();
+
+    assertThat(all(unit, AnnotationTree.class)).extracting(CompilerWarnings::suppressesUnused).containsExactly(false, true, false, true, false, false);
   }
 
   private Tree parse() throws Exception {

@@ -110,6 +110,10 @@ final class ReleaseLibrary {
         }
       }
       Files.createFile(staging.resolve(COMPLETE));
+      if (!Files.exists(target.resolve(COMPLETE))) {
+        // Left over from an interrupted unpack or a partly cleaned temporary directory: a moved target has its marker.
+        delete(target);
+      }
       try {
         Files.move(staging, target, StandardCopyOption.ATOMIC_MOVE);
       } catch (IOException alreadyThere) {
@@ -125,7 +129,9 @@ final class ReleaseLibrary {
   private static void delete(Path directory) throws IOException {
     if (Files.exists(directory)) {
       try (Stream<Path> paths = Files.walk(directory)) {
-        paths.sorted(Comparator.reverseOrder()).forEach(path -> path.toFile().delete());
+        for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+          Files.deleteIfExists(path);
+        }
       }
     }
   }

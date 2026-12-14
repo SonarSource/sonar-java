@@ -289,6 +289,21 @@ class InferenceTest {
     assertThat(inference.declaresTypeVariables(boxMethod("untyped", "java.lang.Object"), true)).isFalse();
   }
 
+  @Test
+  void a_library_call_without_target_type_leaves_its_open_type_variables_to_object() {
+    JMethodSymbol pair = boxMethod("pair", "java.lang.Object", "java.lang.Object[]");
+
+    Type defaulted = inference.defaultedReturn(pair, fixtures.type(LIST));
+
+    assertThat(defaulted.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Object");
+    // The arguments fixed the variable, or the method declares none or returns the variable itself.
+    assertThat(inference.defaultedReturn(pair, fixtures.type(LIST, fixtures.string()))).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("listed"), fixtures.type(LIST))).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("id", "java.lang.Object"), fixtures.object())).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("silent"), fixtures.object())).isNull();
+    assertThat(inference.defaultedReturn(unknown(), fixtures.object())).isNull();
+  }
+
   private JMethodSymbol unknown() {
     JMethodSymbol unknown = new JMethodSymbol(fixtures.sema, null, "get");
     unknown.unknown(true);

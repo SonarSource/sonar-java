@@ -189,6 +189,30 @@ class SubstitutionTest {
     assertThat(substitution.preservesArguments(JType.capture(fixtures.sema, stringList), stringList)).isTrue();
   }
 
+  @Test
+  void preserved_arguments_lie_within_the_bounds_of_a_wildcard() {
+    JType number = fixtures.type("java.lang.Number");
+    JType integer = fixtures.integer();
+    JType extendsNumber = fixtures.type(LIST, fixtures.extending(number));
+    JType superInteger = fixtures.type(LIST, JType.superWildcard(fixtures.sema, integer));
+
+    // An upper bound takes its subtypes and the wildcards and captures under it.
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, integer), extendsNumber)).isTrue();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, fixtures.string()), extendsNumber)).isFalse();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, fixtures.extending(integer)), extendsNumber)).isTrue();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, fixtures.capture(integer)), extendsNumber)).isTrue();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, JType.superWildcard(fixtures.sema, integer)), extendsNumber)).isFalse();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, integer), fixtures.type(LIST, fixtures.extending(fixtures.object())))).isTrue();
+    // A lower bound takes its supertypes and the wildcards bounded from below by them.
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, number), superInteger)).isTrue();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, fixtures.string()), superInteger)).isFalse();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, JType.superWildcard(fixtures.sema, number)), superInteger)).isTrue();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, fixtures.extending(number)), superInteger)).isFalse();
+    // An unknown argument or bound is taken as contained.
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, JType.unknown(fixtures.sema)), extendsNumber)).isTrue();
+    assertThat(substitution.preservesArguments(fixtures.type(LIST, integer), fixtures.type(LIST, JType.superWildcard(fixtures.sema, JType.unknown(fixtures.sema))))).isTrue();
+  }
+
   private Type withExplicit(List<Type> explicit, List<String> variables, String base, List<Type> arguments) {
     return substitution.withExplicitTypeArguments(explicit, () -> substitution.methodArgument(variables, base, arguments));
   }

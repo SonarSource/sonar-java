@@ -324,16 +324,17 @@ final class JSema implements Sema {
     }
   }
 
-  /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
+  /** Sets the configured language level. */
   void release(int release) {
     caches.release = release;
   }
 
-  /** The configured language level, or 0 when the project sets none. */
+  /** The configured language level: {@code Integer.MAX_VALUE} when the project sets none, 0 before it is set. */
   int release() {
     return caches.release;
   }
 
+  /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
   void noLibraries(boolean noLibraries) {
     caches.noLibraries = noLibraries;
   }

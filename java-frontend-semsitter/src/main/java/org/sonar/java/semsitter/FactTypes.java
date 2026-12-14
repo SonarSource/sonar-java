@@ -142,7 +142,7 @@ final class FactTypes {
   Type typeFromName(String id) {
     if (id.startsWith(SemaFacts.ARRAY_TERM) && id.endsWith(")")) {
       String element = id.substring(SemaFacts.ARRAY_TERM.length(), id.length() - 1);
-      return JType.array(sema, sema.asJType(typeFromName(element.startsWith("{") ? TERM + element : element)));
+      return JType.array(sema, sema.asJType(typeFromName(element.startsWith("{") ? (TERM + element) : element)));
     }
     if (id.startsWith(SemaFacts.INSTANCE_TERM) && id.endsWith(")")) {
       return typeFromName(SemaFacts.operands(id.substring(SemaFacts.INSTANCE_TERM.length(), id.length() - 1)).get(0));
@@ -294,7 +294,7 @@ final class FactTypes {
   /** The type variable a result names as {@code <owner>::<T>}, when the dump declares it. */
   @Nullable
   private JTypeSymbol typeParameterItem(String name) {
-    if (!SemaFacts.isTypeParameterId(name) || !sema.inDocument(name) && !sema.symbols.containsKey(name)) {
+    if (!SemaFacts.isTypeParameterId(name) || (!sema.inDocument(name) && !sema.symbols.containsKey(name))) {
       return null;
     }
     if (!(sema.resolve(name) instanceof JTypeSymbol variable) || !variable.isTypeParameter()) {

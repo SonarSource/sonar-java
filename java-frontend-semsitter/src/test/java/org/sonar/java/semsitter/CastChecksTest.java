@@ -34,6 +34,7 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeCastTree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -110,6 +111,66 @@ class CastChecksTest {
         super.visitBinaryExpression(tree);
       }
     });
+  }
+
+  @Test
+  void only_a_cast_argument_of_a_generic_method_can_fix_inference() throws Exception {
+    String source = """
+      import java.util.List;
+
+      class F {
+        static <T> void generic(T t, List<T> l, String s) {
+        }
+
+        static <T> void varargs(T... ts) {
+        }
+
+        static void plain(Object o) {
+        }
+
+        void m(Object o, List<String> list) {
+          generic((String) o, list, (String) o);
+          generic(((Object) o), list, "");
+          varargs((String) o);
+          plain((String) o);
+          String s = (String) o;
+        }
+      }
+      """;
+    List<TypeCastTree> written = new ArrayList<>();
+    Replays.parseWithEcj(baseDir, "F", source).get().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitTypeCast(TypeCastTree tree) {
+        written.add(tree);
+        super.visitTypeCast(tree);
+      }
+    });
+
+    // ECJ states the parameters of a generic call with the inferred arguments: only a variable arity parameter is left open.
+    assertThat(written).extracting(cast -> CastChecks.fixesInference(cast, cast.expression().symbolType())).containsExactly(false, false, false, true, false, false);
+  }
+
+  @Test
+  void only_a_creation_with_an_empty_diamond_infers_its_type_arguments() throws Exception {
+    String source = """
+      import java.util.ArrayList;
+
+      class D {
+        Object diamond = ((new ArrayList<>()));
+        Object explicit = new ArrayList<String>();
+        Object plain = new Object();
+        Object literal = 1;
+      }
+      """;
+    List<ExpressionTree> initializers = new ArrayList<>();
+    Replays.parseWithEcj(baseDir, "D", source).get().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitVariable(VariableTree tree) {
+        initializers.add(tree.initializer());
+      }
+    });
+
+    assertThat(initializers).extracting(CastChecks::isDiamondCreation).containsExactly(true, false, false, false);
   }
 
   @Test

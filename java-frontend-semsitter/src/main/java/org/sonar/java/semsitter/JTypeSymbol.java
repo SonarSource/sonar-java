@@ -399,12 +399,17 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return sema.getClassType(OBJECT);
     }
     if (namesSameClass(superTypeFact, superName)) {
-      Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
-      boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
-        && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
-      return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
+      return superClassFromFact();
     }
     return withDeclaredArguments(sema.getClassType(SemaFacts.erase(superName)), declaredSuperClass == null ? List.of() : List.of(declaredSuperClass));
+  }
+
+  /** The superclass the fact names, or the declared one when it spells type arguments the fact leaves out. */
+  private Type superClassFromFact() {
+    Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
+    boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
+      && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
+    return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
   }
 
   /** The class a type parameter is bounded by, which its members and equals/hashCode come from, or Object when the bounds are interfaces. */
