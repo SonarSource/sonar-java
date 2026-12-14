@@ -16,10 +16,8 @@
  */
 package org.sonar.java.checks;
 
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+import javax.annotation.CheckForNull;
 import org.sonar.check.Rule;
 import org.sonar.java.checks.helpers.QuickFixHelper;
 import org.sonar.java.model.ExpressionUtils;
@@ -27,11 +25,9 @@ import org.sonar.java.model.SyntacticEquivalence;
 import org.sonar.java.reporting.JavaQuickFix;
 import org.sonar.java.reporting.JavaTextEdit;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
-import org.sonar.plugins.java.api.diagnostics.ProblemKind;
-import org.sonar.plugins.java.api.diagnostics.Warning;
+import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
-import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
@@ -46,22 +42,17 @@ import static org.sonar.java.reporting.AnalyzerMessage.textSpanBetween;
 public class SelfAssignmentCheck extends IssuableSubscriptionVisitor {
 
   private static final String ISSUE_MESSAGE = "Remove or correct this useless self-assignment.";
-  private final Set<Warning> warnings = new HashSet<>();
 
   @Override
   public List<Tree.Kind> nodesToVisit() {
-    return Arrays.asList(Tree.Kind.COMPILATION_UNIT, Tree.Kind.ASSIGNMENT);
+    return List.of(Tree.Kind.ASSIGNMENT);
   }
 
   @Override
   public void visitNode(Tree tree) {
-    if (tree.is(Tree.Kind.COMPILATION_UNIT)) {
-      warnings.clear();
-      warnings.addAll(((CompilationUnitTree) tree).warnings(ProblemKind.ASSIGNMENT_HAS_NO_EFFECT));
-      return;
-    }
     AssignmentExpressionTree node = (AssignmentExpressionTree) tree;
-    if (SyntacticEquivalence.areEquivalent(node.expression(), node.variable())) {
+    boolean syntactic = SyntacticEquivalence.areEquivalent(node.expression(), node.variable());
+    if (syntactic || (!node.parent().is(Tree.Kind.VARIABLE) && isSemanticSelfAssignment(node))) {
       var issueBuilder = QuickFixHelper.newIssue(context)
         .forRule(this)
         .onTree(reportTree(node))
@@ -70,8 +61,42 @@ public class SelfAssignmentCheck extends IssuableSubscriptionVisitor {
         issueBuilder.withQuickFix(() -> getQuickFix(node));
       }
       issueBuilder.report();
-      updateWarnings(node);
     }
+  }
+
+  private static boolean isSemanticSelfAssignment(AssignmentExpressionTree node) {
+    Symbol target = assignedVariable(node.variable());
+    return target != null && !target.isVolatile() && target.equals(assignedVariable(node.expression()));
+  }
+
+  @CheckForNull
+  private static Symbol assignedVariable(ExpressionTree tree) {
+    ExpressionTree expression = ExpressionUtils.skipParentheses(tree);
+    IdentifierTree name = null;
+    if (expression.is(Tree.Kind.IDENTIFIER)) {
+      name = (IdentifierTree) expression;
+    } else if (expression.is(Tree.Kind.MEMBER_SELECT)) {
+      MemberSelectExpressionTree select = (MemberSelectExpressionTree) expression;
+      if (isThisOrType(ExpressionUtils.skipParentheses(select.expression()))) {
+        name = select.identifier();
+      }
+    }
+    if (name == null || !name.symbol().isVariableSymbol() || name.symbol().isUnknown()) {
+      return null;
+    }
+    return name.symbol();
+  }
+
+  private static boolean isThisOrType(ExpressionTree qualifier) {
+    if (qualifier.is(Tree.Kind.IDENTIFIER)) {
+      IdentifierTree owner = (IdentifierTree) qualifier;
+      return "this".equals(owner.name()) || owner.symbol().isTypeSymbol();
+    }
+    if (qualifier.is(Tree.Kind.MEMBER_SELECT)) {
+      IdentifierTree identifier = ((MemberSelectExpressionTree) qualifier).identifier();
+      return "this".equals(identifier.name()) || identifier.symbol().isTypeSymbol();
+    }
+    return false;
   }
 
   private static JavaQuickFix getQuickFix(AssignmentExpressionTree tree) {
@@ -115,33 +140,6 @@ public class SelfAssignmentCheck extends IssuableSubscriptionVisitor {
 
   private static SyntaxToken reportTree(AssignmentExpressionTree node) {
     return node.operatorToken();
-  }
-
-  @Override
-  public void leaveNode(Tree tree) {
-    if (tree.is(Tree.Kind.COMPILATION_UNIT)) {
-      warnings.forEach(warning -> {
-        AssignmentExpressionTree node = (AssignmentExpressionTree) warning.syntaxTree();
-        if (node.parent().is(Tree.Kind.VARIABLE)) {
-          return;
-        }
-        QuickFixHelper.newIssue(context)
-          .forRule(this)
-          .onTree(reportTree(node))
-          .withMessage(ISSUE_MESSAGE)
-          .withQuickFix(() -> getQuickFix(node))
-          .report();
-      });
-    }
-  }
-
-  private void updateWarnings(AssignmentExpressionTree tree) {
-    warnings.removeIf(warning -> tree.equals(warning.syntaxTree()));
-  }
-
-  @Override
-  protected void clearState() {
-    warnings.clear();
   }
 
 }

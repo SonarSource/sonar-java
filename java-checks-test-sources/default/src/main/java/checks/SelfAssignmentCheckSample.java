@@ -8,6 +8,7 @@ class SelfAssignmentCheckSample {
   }
   
   int a, c = 0;
+  volatile int volatileField = 0;
   int[] b = {0};
 
   int m = a = a; // Noncompliant [[quickfixes=!]]
@@ -28,6 +29,7 @@ class SelfAssignmentCheckSample {
     this.a = this.a; // Noncompliant
     this.a = a; // Noncompliant {{Remove or correct this useless self-assignment.}}
 //         ^
+    this.volatileField = volatileField; // Compliant
     b[0] = b[0]; // Noncompliant
     a = c = c; // Noncompliant
     b[fun()] = b[fun()]; // Noncompliant
