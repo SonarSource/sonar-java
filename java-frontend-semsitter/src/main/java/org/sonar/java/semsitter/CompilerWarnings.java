@@ -410,24 +410,26 @@ final class CompilerWarnings extends BaseTreeVisitor {
     if (suppressesUnused(unit)) {
       return;
     }
-    Set<String> seen = new HashSet<>();
     Set<String> declared = declaredTypeNames(unit);
     String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
     loadImportedTypes(unit);
-    if (unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage))) {
+    if (hasUnresolvableImport(unit, currentPackage)) {
       // The compiler reports no unused import in a unit with an error, and an import it cannot resolve is one.
       return;
     }
     List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier) && !isEnumCaseLabel(identifier)).toList();
-    for (ImportClauseTree clause : unit.imports()) {
-      if (clause instanceof ImportTree importTree) {
-        String name = dotted(importTree.qualifiedIdentifier());
-        boolean duplicate = !seen.add((importTree.isStatic() ? "static " : "") + name);
-        if (isUnused(importTree, name, duplicate, declared, currentPackage, outOfScope)) {
-          add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
-        }
+    Set<String> seen = new HashSet<>();
+    unit.imports().stream().filter(ImportTree.class::isInstance).map(ImportTree.class::cast).forEach(importTree -> {
+      String name = dotted(importTree.qualifiedIdentifier());
+      boolean duplicate = !seen.add((importTree.isStatic() ? "static " : "") + name);
+      if (isUnused(importTree, name, duplicate, declared, currentPackage, outOfScope)) {
+        add(ProblemKind.UNUSED_IMPORT, "The import " + (name.endsWith(".*") ? name.substring(0, name.length() - 2) : name) + " is never used", importTree);
       }
-    }
+    });
+  }
+
+  private boolean hasUnresolvableImport(JavaTree.CompilationUnitTreeImpl unit, String currentPackage) {
+    return unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage));
   }
 
   /** An enum constant labelling a case is looked up in the enum type of the selector, never through an import. */
