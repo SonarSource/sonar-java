@@ -49,6 +49,7 @@ import org.sonar.java.GeneratedCheckList;
 import org.sonar.java.SonarComponents;
 import org.sonar.java.ast.JavaAstScanner;
 import org.sonar.java.checks.verifier.FilesUtils;
+import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.model.JParser;
 import org.sonar.java.telemetry.NoOpTelemetry;
 import org.sonar.java.telemetry.TelemetryKey;
@@ -231,7 +232,7 @@ class SanityTest {
 
   private static List<SanityCheckException> scanFiles(File moduleBaseDir, List<InputFile> inputFiles, List<JavaCheck> checks, List<File> classpath) {
     SonarComponents sonarComponents = sonarComponents(moduleBaseDir, inputFiles);
-    JavaAstScanner scanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN);
+    JavaAstScanner scanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN, JDTParser::create);
     JavaVersion javaVersion = JParser.MAXIMUM_SUPPORTED_JAVA_VERSION;
     scanner.setVisitorBridge(new VisitorsBridgeForTests.Builder(checks)
       .enableSemanticWithProjectClasspath(classpath)
@@ -240,8 +241,8 @@ class SanityTest {
       .build());
     List<SanityCheckException> exceptions = new ArrayList<>();
     AnalysisProgress analysisProgress = new AnalysisProgress(inputFiles.size());
-    JParser.Mode.BATCH
-      .create(javaVersion, classpath, true, true)
+    JDTParser
+      .create(JParser.Mode.BATCH, javaVersion, classpath, true, true)
       .parse(inputFiles, () -> false, analysisProgress, (input, result) -> {
         try {
           scanner.simpleScan(input, result, ast -> {

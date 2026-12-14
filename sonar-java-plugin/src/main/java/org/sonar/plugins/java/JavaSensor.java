@@ -41,6 +41,7 @@ import org.sonar.java.Measurer;
 import org.sonar.java.SonarComponents;
 import org.sonar.java.classpath.DependencyVersionInference;
 import org.sonar.java.filters.PostAnalysisIssueFilter;
+import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.jsp.Jasper;
 import org.sonar.java.model.GeneratedFile;
 import org.sonar.java.model.JavaVersionImpl;
@@ -134,6 +135,7 @@ public class JavaSensor implements Sensor {
       telemetry,
       javaResourceLocator,
       postAnalysisIssueFilter,
+      JDTParser::create,
       mainChecks.toArray(new JavaCheck[0]));
     frontend.scan(getSourceFiles(context.fileSystem()), getTestFiles(context.fileSystem()), runJasper(context));
 

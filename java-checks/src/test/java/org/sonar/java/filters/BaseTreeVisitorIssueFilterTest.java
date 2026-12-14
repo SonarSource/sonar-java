@@ -34,6 +34,7 @@ import org.sonar.plugins.java.api.JavaCheck;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
+import org.sonar.java.jdt.JDTParser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -176,6 +177,6 @@ class BaseTreeVisitorIssueFilterTest {
 
   private static void scanFile(JavaIssueFilter filter) {
     VisitorsBridgeForTests visitorsBridge = new VisitorsBridgeForTests.Builder(filter).build();
-    JavaAstScanner.scanSingleFileForTests(INPUT_FILE, visitorsBridge);
+    JavaAstScanner.scanSingleFileForTests(INPUT_FILE, visitorsBridge, JDTParser::create);
   }
 }

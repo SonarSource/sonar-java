@@ -31,6 +31,7 @@ import org.sonar.plugins.java.api.location.Range;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.VariableTree;
+import org.sonar.java.jdt.JDTParser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -135,7 +136,7 @@ class AnyRuleIssueFilterTest {
       new VisitorsBridgeForTests.Builder(filter)
         .enableSemanticWithProjectClasspath(Collections.emptyList())
         .build();
-    JavaAstScanner.scanSingleFileForTests(INPUT_FILE, visitorsBridge);
+    JavaAstScanner.scanSingleFileForTests(INPUT_FILE, visitorsBridge, JDTParser::create);
   }
 
   private static class AnyRuleOnVariableIssueFilter extends AnyRuleIssueFilter {

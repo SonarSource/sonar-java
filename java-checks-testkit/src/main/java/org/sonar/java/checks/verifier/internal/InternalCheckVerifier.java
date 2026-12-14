@@ -43,6 +43,7 @@ import org.sonar.java.SonarComponents;
 import org.sonar.java.annotations.Beta;
 import org.sonar.java.annotations.VisibleForTesting;
 import org.sonar.java.ast.JavaAstScanner;
+import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.caching.DummyCache;
 import org.sonar.java.caching.JavaReadCacheImpl;
 import org.sonar.java.caching.JavaWriteCacheImpl;
@@ -333,7 +334,7 @@ public class InternalCheckVerifier implements CheckVerifier {
     }
     VisitorsBridgeForTests visitorsBridge = visitorsBridgeBuilder.build();
 
-    JavaAstScanner astScanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN);
+    JavaAstScanner astScanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN, JDTParser::create);
     astScanner.setVisitorBridge(visitorsBridge);
 
     List<InputFile> filesToParse = files;

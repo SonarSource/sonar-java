@@ -26,6 +26,7 @@ import org.sonar.java.model.VisitorsBridge;
 import org.sonar.plugins.java.api.semantic.MethodMatchers;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
+import org.sonar.java.jdt.JDTParser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -38,7 +39,7 @@ class AbstractMethodDetectionTest {
         .addParametersMatcher("int")
         .addParametersMatcher("java.lang.String[]")
         .build());
-    JavaAstScanner.scanSingleFileForTests(TestUtils.inputFile("src/test/files/checks/AbstractMethodDetection.java"), new VisitorsBridge(visitor));
+    JavaAstScanner.scanSingleFileForTests(TestUtils.inputFile("src/test/files/checks/AbstractMethodDetection.java"), new VisitorsBridge(visitor), JDTParser::create);
 
     assertThat(visitor.lines)
       .hasSize(3)
@@ -49,7 +50,7 @@ class AbstractMethodDetectionTest {
   void withAnyParameters() {
     Visitor visitor = new Visitor(
       MethodMatchers.create().ofTypes("A").names("method").withAnyParameters().build());
-    JavaAstScanner.scanSingleFileForTests(TestUtils.inputFile("src/test/files/checks/AbstractMethodDetection.java"), new VisitorsBridge(visitor));
+    JavaAstScanner.scanSingleFileForTests(TestUtils.inputFile("src/test/files/checks/AbstractMethodDetection.java"), new VisitorsBridge(visitor), JDTParser::create);
 
     assertThat(visitor.lines).containsExactly(14, 15, 16, 17, 19);
   }
@@ -58,7 +59,7 @@ class AbstractMethodDetectionTest {
   void withoutParameter() {
     Visitor visitor = new Visitor(
       MethodMatchers.create().ofTypes("A").names("method").addWithoutParametersMatcher().build());
-    JavaAstScanner.scanSingleFileForTests(TestUtils.inputFile("src/test/files/checks/AbstractMethodDetection.java"), new VisitorsBridge(visitor));
+    JavaAstScanner.scanSingleFileForTests(TestUtils.inputFile("src/test/files/checks/AbstractMethodDetection.java"), new VisitorsBridge(visitor), JDTParser::create);
 
     assertThat(visitor.lines).containsExactly(14);
   }

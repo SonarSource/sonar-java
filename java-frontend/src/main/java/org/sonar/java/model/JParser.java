@@ -23,7 +23,6 @@ import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.java.AnalysisProgress;
-import org.sonar.java.jdt.JDTParser;
 import org.sonar.plugins.java.api.JavaVersion;
 
 public interface JParser {
@@ -32,19 +31,7 @@ public interface JParser {
 
   enum Mode {
     BATCH,
-    FILE_BY_FILE;
-
-    public JParser create(JavaVersion javaVersion, List<File> classpath) {
-      return create(javaVersion, classpath, false, true);
-    }
-
-    public JParser create(JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage, boolean shouldUseJdkReleaseOption) {
-      return JDTParser.create(this, javaVersion, classpath, shouldIgnoreUnnamedModuleForSplitPackage, shouldUseJdkReleaseOption);
-    }
-  }
-
-  static JavaTree.CompilationUnitTreeImpl parse(InputFile inputFile, List<File> classpath, JavaVersion javaVersion) {
-    return parse(inputFile, classpath, javaVersion, JDTParser::create);
+    FILE_BY_FILE
   }
 
   static JavaTree.CompilationUnitTreeImpl parse(InputFile inputFile, List<File> classpath, JavaVersion javaVersion, JParserFactory parserFactory) {

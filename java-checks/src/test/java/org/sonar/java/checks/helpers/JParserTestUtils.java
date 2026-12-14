@@ -36,6 +36,7 @@ import org.sonar.plugins.java.api.tree.ReturnStatementTree;
 import org.sonar.plugins.java.api.tree.StatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.VariableTree;
+import org.sonar.java.jdt.JDTParser;
 
 public abstract class JParserTestUtils {
 
@@ -89,7 +90,7 @@ public abstract class JParserTestUtils {
       .setContents(source)
       .setCharset(StandardCharsets.UTF_8)
       .build();
-    return JParser.parse(inputFile, classpath, version);
+    return JDTParser.parse(inputFile, classpath, version);
   }
 
 }

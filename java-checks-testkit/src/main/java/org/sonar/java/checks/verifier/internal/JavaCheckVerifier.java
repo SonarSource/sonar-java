@@ -34,6 +34,7 @@ import org.sonar.api.batch.sensor.cache.WriteCache;
 import org.sonar.java.SonarComponents;
 import org.sonar.java.annotations.VisibleForTesting;
 import org.sonar.java.ast.JavaAstScanner;
+import org.sonar.java.jdt.JDTParser;
 import org.sonar.java.ast.visitors.CommentLinesVisitor;
 import org.sonar.java.caching.DummyCache;
 import org.sonar.java.caching.JavaReadCacheImpl;
@@ -109,7 +110,7 @@ public class JavaCheckVerifier implements CheckVerifier {
       visitorsBridgeBuilder.enableSemanticWithProjectClasspath(actualClasspath);
     }
 
-    JavaAstScanner astScanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN);
+    JavaAstScanner astScanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN, JDTParser::create);
     VisitorsBridgeForTests visitorsBridge = visitorsBridgeBuilder.build();
     astScanner.setVisitorBridge(visitorsBridge);
 

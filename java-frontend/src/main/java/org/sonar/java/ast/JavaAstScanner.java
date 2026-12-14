@@ -67,10 +67,6 @@ public class JavaAstScanner {
   private VisitorsBridge visitor;
   private boolean reportedMisconfiguredVersion = false;
 
-  public JavaAstScanner(@Nullable SonarComponents sonarComponents, Telemetry telemetry, JavaAnalysisKeys javaAnalysisKeys) {
-    this(sonarComponents, telemetry, javaAnalysisKeys, JParser.Mode::create);
-  }
-
   public JavaAstScanner(@Nullable SonarComponents sonarComponents, Telemetry telemetry, JavaAnalysisKeys javaAnalysisKeys, JParserFactory parserFactory) {
     this.sonarComponents = sonarComponents;
     this.telemetry = telemetry;
@@ -262,13 +258,13 @@ public class JavaAstScanner {
   }
 
   @VisibleForTesting
-  public static void scanSingleFileForTests(InputFile file, VisitorsBridge visitorsBridge) {
-    scanSingleFileForTests(file, visitorsBridge, null);
+  public static void scanSingleFileForTests(InputFile file, VisitorsBridge visitorsBridge, JParserFactory parserFactory) {
+    scanSingleFileForTests(file, visitorsBridge, null, parserFactory);
   }
 
   @VisibleForTesting
-  public static void scanSingleFileForTests(InputFile inputFile, VisitorsBridge visitorsBridge, @Nullable SonarComponents sonarComponents) {
-    JavaAstScanner astScanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN);
+  public static void scanSingleFileForTests(InputFile inputFile, VisitorsBridge visitorsBridge, @Nullable SonarComponents sonarComponents, JParserFactory parserFactory) {
+    JavaAstScanner astScanner = new JavaAstScanner(sonarComponents, new NoOpTelemetry(), TelemetryKey.JAVA_ANALYSIS_MAIN, parserFactory);
     astScanner.setVisitorBridge(visitorsBridge);
     astScanner.scan(Collections.singleton(inputFile));
   }

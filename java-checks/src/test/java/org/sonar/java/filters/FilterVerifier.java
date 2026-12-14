@@ -47,6 +47,7 @@ import org.sonar.plugins.java.api.JavaCheck;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
+import org.sonar.java.jdt.JDTParser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -86,7 +87,7 @@ public class FilterVerifier {
       visitorsBridgeBuilder.enableSemanticWithProjectClasspath(projectClasspath);
     }
     VisitorsBridgeForTests visitorsBridge = visitorsBridgeBuilder.build();
-    JavaAstScanner.scanSingleFileForTests(inputFile, visitorsBridge);
+    JavaAstScanner.scanSingleFileForTests(inputFile, visitorsBridge, JDTParser::create);
 
     Set<AnalyzerMessage> issues = new HashSet<>();
     for (var testJavaFileScannerContext : visitorsBridge.testContexts()) {

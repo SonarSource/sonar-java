@@ -41,6 +41,11 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>java-frontend-ecj</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>java-checks</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -229,6 +234,12 @@
                 </filter>
                 <filter>
                   <artifact>org.sonarsource.java:java-frontend</artifact>
+                  <includes>
+                    <include>**</include>
+                  </includes>
+                </filter>
+                <filter>
+                  <artifact>org.sonarsource.java:java-frontend-ecj</artifact>
                   <includes>
                     <include>**</include>
                   </includes>

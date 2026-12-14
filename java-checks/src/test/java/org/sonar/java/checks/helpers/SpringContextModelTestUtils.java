@@ -43,6 +43,7 @@ import org.sonar.java.telemetry.NoOpTelemetry;
 import org.sonar.java.test.classpath.TestClasspathUtils;
 import org.sonar.plugins.java.api.JavaCheck;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.java.jdt.JDTParser;
 
 /**
  * Builds a {@link SpringContextModel} for the tests of rules that consume one instead of visiting an AST, either
@@ -165,6 +166,6 @@ public final class SpringContextModelTestUtils {
   }
 
   private static CompilationUnitTree parse(File file, List<File> classpath) {
-    return JParser.parse(inputFile(file), classpath, JParser.MAXIMUM_SUPPORTED_JAVA_VERSION);
+    return JDTParser.parse(inputFile(file), classpath, JParser.MAXIMUM_SUPPORTED_JAVA_VERSION);
   }
 }

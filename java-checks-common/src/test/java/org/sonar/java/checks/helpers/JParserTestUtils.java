@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 import org.sonar.java.model.JParser;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.tree.*;
+import org.sonar.java.jdt.JDTParser;
 
 public abstract class JParserTestUtils {
 
@@ -79,7 +80,7 @@ public abstract class JParserTestUtils {
       .setContents(source)
       .setCharset(StandardCharsets.UTF_8)
       .build();
-    return JParser.parse(inputFile, classpath, version);
+    return JDTParser.parse(inputFile, classpath, version);
   }
 
 }
