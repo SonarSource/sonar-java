@@ -19,5 +19,8 @@ package org.sonar.java.semsitter;
 import java.util.List;
 import org.sonar.plugins.java.api.semantic.SymbolMetadata;
 
-record DeclaredAnnotation(String name, List<SymbolMetadata.AnnotationValue> values) {
+record DeclaredAnnotation(String name, List<SymbolMetadata.AnnotationValue> values, boolean valuesKnown) {
+  DeclaredAnnotation(String name, List<SymbolMetadata.AnnotationValue> values) {
+    this(name, values, true);
+  }
 }
