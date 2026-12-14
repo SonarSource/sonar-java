@@ -73,8 +73,8 @@ final class JSema implements Sema {
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
   /**
-   * Types of the built-in library table, which are not on the analyzed classpath: off by default, so that they stay unresolved
-   * as they do for ECJ.
+   * Types of the built-in library and JDK tables, which are not on the analyzed classpath: off by default, so that they stay
+   * unresolved as they do for ECJ.
    */
   private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "false"));
 
@@ -107,6 +107,8 @@ final class JSema implements Sema {
     private boolean noLibraries;
     private int release;
     private boolean typesLoaded;
+    @Nullable
+    private Boolean jdkOnClasspath;
   }
 
   private final Caches caches = new Caches();
@@ -267,7 +269,8 @@ final class JSema implements Sema {
     boolean changed = false;
     for (Map.Entry<String, JsonElement> entry : types.entrySet()) {
       JsonObject info = entry.getValue().getAsJsonObject();
-      if (!FRAMEWORK_TYPES && "framework-db".equals(text(info, "origin"))) {
+      String origin = text(info, "origin");
+      if (!FRAMEWORK_TYPES && ("framework-db".equals(origin) || ("jdk".equals(origin) && jdkOnClasspath(types)))) {
         continue;
       }
       changed = true;
@@ -344,6 +347,24 @@ final class JSema implements Sema {
 
   boolean noLibraries() {
     return caches.noLibraries;
+  }
+
+  /**
+   * Whether the JDK comes from a runtime image on the classpath. A type only the built-in JDK table knows, such as an API
+   * newer than that image, is then missing, as it is for ECJ.
+   */
+  private boolean jdkOnClasspath(JsonObject batch) {
+    if (caches.jdkOnClasspath == null) {
+      JsonObject object = typeInfos.get(SemaFacts.OBJECT_TYPE);
+      if (object == null && batch.get(SemaFacts.OBJECT_TYPE) instanceof JsonObject inBatch) {
+        object = inBatch;
+      }
+      if (object == null && typeLoader.apply(Set.of(SemaFacts.OBJECT_TYPE)).get(SemaFacts.OBJECT_TYPE) instanceof JsonObject loaded) {
+        object = loaded;
+      }
+      caches.jdkOnClasspath = object != null && "classpath".equals(text(object, "origin"));
+    }
+    return caches.jdkOnClasspath;
   }
 
   /** Whether a type no jar declares is answered from the built-in library table instead of staying unknown. */
