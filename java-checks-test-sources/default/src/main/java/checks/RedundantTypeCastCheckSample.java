@@ -531,7 +531,7 @@ class OverloadAndCoverageCases {
   <T> void takeGenericSupplier(java.util.function.Supplier<T> supplier) {}
 
   @SuppressWarnings("rawtypes")
-  void cases(Sub sub, List<String> list, String[] arr, int i, byte b, double d, Integer boxed) {
+  void cases(Sub sub, List<String> list, String[] arr, int i, byte b, double d, Integer boxed, CharSequence cs) {
     sub.take((Base) sub); // Compliant: selects Base.take(Base) over Sub.take(Sub)
     List raw = identity((List) list); // Compliant: raw cast in generic call
     var kept = (Object) "hello"; // Compliant: var adopts cast type
@@ -553,7 +553,7 @@ class OverloadAndCoverageCases {
     List<?> wild = (List<?>) list; // Noncompliant
     Class<?> cls = ((Object) sub).getClass(); // Compliant
     Object inter = (java.io.Serializable & Comparable<String>) "abc"; // Noncompliant
-    Object interFail = (java.io.Serializable & Runnable) "abc"; // Compliant
+    Object interFail = (java.io.Serializable & Runnable) cs; // Compliant
     @SuppressWarnings("unchecked")
     List<String> fromRaw = (List<String>) raw; // Compliant
     @SuppressWarnings("unchecked")
