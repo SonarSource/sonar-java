@@ -130,6 +130,12 @@ class UselessImportCheckTest {
       .onFile(mainCodeSourcesPath("checks/UselessImportCheck/EdgeCases.java"))
       .withCheck(new UselessImportCheck())
       .verifyIssues();
+
+    CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath("checks/UselessImportCheck/EdgeCases.java"))
+      .withCheck(new UselessImportCheck())
+      .withoutSemantic()
+      .verifyNoIssues();
   }
 
 }
