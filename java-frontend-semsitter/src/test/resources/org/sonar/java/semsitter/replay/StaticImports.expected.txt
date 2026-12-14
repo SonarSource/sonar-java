@@ -243,7 +243,7 @@ VARIABLE @20:14 var key.entry [v package] : java.util.Map$Entry<java.lang.String
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing StaticImports flags [package] local true parameter true effectivelyFinal true constant null owner key StaticImports#key(Ljava/util/Map$Entry;)Ljava/lang/String; [package] returns java.lang.String parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing StaticImports type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @20:14 : java.util.Map$Entry<java.lang.String,java.lang.Integer>
-IDENTIFIER @20:14 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.lang.Integer> : java.util.Map$Entry<java.lang.String,java.lang.Integer>
+IDENTIFIER @20:14 id Entry Map.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.lang.Integer> : java.util.Map$Entry<java.lang.String,java.lang.Integer>
 TOKEN @20:14
 TYPE_ARGUMENTS @20:19
 TOKEN @20:19
@@ -285,7 +285,7 @@ MEMBER_SELECT @24:3 : java.util.Locale$Category
 IDENTIFIER @24:3 id Locale java.util.Locale [t final public] : java.util.Locale : java.util.Locale
 TOKEN @24:3
 TOKEN @24:9
-IDENTIFIER @24:10 id Category java.util.Category [t static final public enum] : java.util.Locale$Category : java.util.Locale$Category
+IDENTIFIER @24:10 id Category Locale.Category [t static final public enum] : java.util.Locale$Category : java.util.Locale$Category
 TOKEN @24:10
 IDENTIFIER @24:19 id category StaticImports.category [m package] : ? () returns java.util.Locale$Category throws [] sig StaticImports#category()Ljava/util/Locale$Category; : java.util.Locale$Category
 TOKEN @24:19
@@ -345,7 +345,7 @@ VARIABLE @30:10 var sum.entry [v package] : java.util.Map$Entry<java.lang.String
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing StaticImports flags [package] local true parameter false effectivelyFinal true constant null owner sum StaticImports#sum(Ljava/util/Map;)I [package] returns int parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing StaticImports type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @30:10 : java.util.Map$Entry<java.lang.String,java.lang.Integer>
-IDENTIFIER @30:10 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.lang.Integer> : java.util.Map$Entry<java.lang.String,java.lang.Integer>
+IDENTIFIER @30:10 id Entry Map.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.lang.Integer> : java.util.Map$Entry<java.lang.String,java.lang.Integer>
 TOKEN @30:10
 TYPE_ARGUMENTS @30:15
 TOKEN @30:15

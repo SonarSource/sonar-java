@@ -281,7 +281,7 @@ final class JSema implements Sema {
       JTypeSymbol symbol = typesByName.get(entry.getKey());
       if (symbol == null) {
         symbol = new JTypeSymbol(this, entry.getKey(), simpleName(entry.getKey()), false);
-        symbol.owner(packageSymbol(packageName(entry.getKey())));
+        symbol.owner(ownerOf(entry.getKey()));
         symbol.type(rawNamed(entry.getKey()));
         typesByName.put(entry.getKey(), symbol);
         symbols.putIfAbsent(entry.getKey(), symbol);
@@ -417,6 +417,15 @@ final class JSema implements Sema {
     return typeSymbol(erase(id));
   }
 
+  /** The type a member type ({@code a.Outer$Inner}) belongs to, as ECJ owns it; the package of a top-level or anonymous type. */
+  private Symbol ownerOf(String fqn) {
+    int nested = fqn.lastIndexOf('$');
+    if (nested > fqn.lastIndexOf('.') + 1 && nested < fqn.length() - 1 && !Character.isDigit(fqn.charAt(nested + 1))) {
+      return typeSymbol(fqn.substring(0, nested));
+    }
+    return packageSymbol(packageName(fqn));
+  }
+
   Symbol.TypeSymbol resolveTypeSymbol(@Nullable String id) {
     JSymbol symbol = resolve(id);
     return symbol instanceof Symbol.TypeSymbol typeSymbol ? typeSymbol : Symbol.TypeSymbol.UNKNOWN_TYPE;
@@ -429,7 +438,7 @@ final class JSema implements Sema {
       return found;
     }
     JTypeSymbol created = new JTypeSymbol(this, fqn, simpleName(fqn), false);
-    created.owner(packageSymbol(packageName(fqn)));
+    created.owner(ownerOf(fqn));
     created.type(rawNamed(fqn));
     typesByName.put(fqn, created);
     symbols.putIfAbsent(fqn, created);

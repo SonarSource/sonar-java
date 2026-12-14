@@ -313,7 +313,7 @@ MEMBER_SELECT @23:3 : java.util.Map$Entry<K erasure java.lang.Object,V erasure j
 IDENTIFIER @23:3 id Map java.util.Map [t public interface] : java.util.Map : java.util.Map
 TOKEN @23:3
 TOKEN @23:6
-IDENTIFIER @23:7 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
+IDENTIFIER @23:7 id Entry Map.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
 TOKEN @23:7
 TYPE_ARGUMENTS @23:12
 TOKEN @23:12

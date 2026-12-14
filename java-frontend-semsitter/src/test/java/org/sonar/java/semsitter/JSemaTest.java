@@ -86,6 +86,26 @@ class JSemaTest {
   }
 
   @Test
+  void a_member_type_of_another_file_belongs_to_its_enclosing_type() {
+    JSema sema = sema(Document.getDefaultInstance());
+    JsonObject answer = JsonParser.parseString("""
+      {"q.Outer": {"origin":"project","kind":"class","modifiers":["public"],"members":[]},
+       "q.Outer$Inner": {"origin":"project","kind":"class","modifiers":["protected","abstract"],"members":[]},
+       "q.Outer$1": {"origin":"project","kind":"class","modifiers":[],"members":[]}}
+      """).getAsJsonObject();
+    sema.loadTypes(names -> answer);
+
+    // An inner class is owned by its enclosing class, so a check sees it is neither top-level nor static.
+    Symbol inner = sema.typeSymbol("q.Outer$Inner");
+    assertThat(inner.owner().isTypeSymbol()).isTrue();
+    assertThat(inner.owner().name()).isEqualTo("Outer");
+    assertThat(inner.isStatic()).isFalse();
+    // A top-level type and an anonymous class stay owned by the package.
+    assertThat(sema.typeSymbol("q.Outer").owner().isPackageSymbol()).isTrue();
+    assertThat(sema.typeSymbol("q.Outer$1").owner().isPackageSymbol()).isTrue();
+  }
+
+  @Test
   void member_facts_of_a_types_answer_read_like_document_facts() {
     JSema sema = sema(Document.getDefaultInstance());
     JsonObject answer = JsonParser.parseString("""
