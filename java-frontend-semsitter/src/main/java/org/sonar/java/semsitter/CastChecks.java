@@ -75,6 +75,25 @@ final class CastChecks {
       || Substitution.mentionsTypeVariable(parameters.get(index));
   }
 
+  /**
+   * Whether the operand calls a generic method that returns one of its type variables, and the cast names both the type the call
+   * infers and the type its context expects: ECJ reads such a cast as part of the inference and does not report it.
+   */
+  static boolean namesInferredResult(TypeCastTree cast, Type operand) {
+    ExpressionTree expression = ExpressionUtils.skipParentheses(cast.expression());
+    String named = displayName(cast.symbolType());
+    return expression instanceof MethodInvocationTree call && call.methodSymbol() instanceof JMethodSymbol method && method.isParametrizedMethod()
+      && named.equals(displayName(operand)) && returnsTypeVariable(method) && assignedTo(cast).filter(target -> named.equals(displayName(target))).isPresent();
+  }
+
+  private static boolean returnsTypeVariable(JMethodSymbol method) {
+    if (method.declaration() instanceof MethodTree declaration) {
+      return declaration.returnType() != null && Substitution.mentionsTypeVariable(declaration.returnType().symbolType());
+    }
+    com.google.gson.JsonObject declared = method.sema.substitution().declaredReturn(method);
+    return declared != null && Substitution.mentionsTypeVariable(method.sema.factTypes().typeFromFact(declared));
+  }
+
   /** Whether the cast is the result of a lambda passed as an argument: it can fix the type the call infers. */
   static boolean isResultOfArgumentLambda(TypeCastTree cast) {
     Tree parent = cast.parent();

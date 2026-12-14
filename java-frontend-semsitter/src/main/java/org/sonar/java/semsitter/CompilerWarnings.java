@@ -178,7 +178,8 @@ final class CompilerWarnings extends BaseTreeVisitor {
       && CastChecks.castKeepsValue(operand, cast, sema.substitution()) && !(cast.isPrimitive() && isResultOfArgumentLambda(tree))
       && assignedTo(tree).filter(target -> !target.isUnknown() && (!cast.isPrimitive() || target.isPrimitive())
         && CastChecks.isAssignable(operand, target, sema.substitution())).isPresent();
-    if ((identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) && !CastChecks.fixesInference(tree, operand)) {
+    if ((identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree))) && !CastChecks.fixesInference(tree, operand)
+      && !CastChecks.namesInferredResult(tree, operand)) {
       String target = CastChecks.intersectionName(java.util.stream.Stream.concat(java.util.stream.Stream.of(tree.type()), tree.bounds().stream())
         .map(TypeTree::symbolType).toList());
       add(ProblemKind.REDUNDANT_CAST, "Unnecessary cast from " + CastChecks.displayName(operand) + " to " + target, tree);
