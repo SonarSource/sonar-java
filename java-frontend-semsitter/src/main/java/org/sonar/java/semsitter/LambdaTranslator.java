@@ -163,8 +163,8 @@ final class LambdaTranslator extends TranslatorPart {
 
   /**
    * The type a method reference yields, or null when it is a constructor reference of a generic class or the method is
-   * generic or unknown. A constructor reference yields the type it names, and an unbound {@code Type::method}
-   * returning a class type variable takes it from the function's first parameter.
+   * generic or unknown. A constructor reference yields the type it names, and a {@code Type::method} returning a class
+   * type variable takes it from the function's first parameter, an {@code expression::method} from the expression's type.
    */
   @Nullable
   Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
@@ -176,8 +176,11 @@ final class LambdaTranslator extends TranslatorPart {
       return null;
     }
     Type returned = method.returnType().type();
-    if (sema.functionalInference().returnsClassVariable(method) && namesType(reference.expression())) {
-      return sema.functionalInference().unboundReferenceResult(method, function);
+    if (sema.functionalInference().returnsClassVariable(method)) {
+      if (namesType(reference.expression())) {
+        return sema.functionalInference().unboundReferenceResult(method, function);
+      }
+      return reference.expression() instanceof ExpressionTree receiver ? sema.functionalInference().boundReferenceResult(method, receiver.symbolType()) : null;
     }
     return returned == null || returned.isUnknown() || returned.isTypeVar() || returned.isVoid() ? null : returned;
   }

@@ -1,0 +1,350 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id Collection unknown : ?
+TOKEN @1:18
+TOKEN @1:28
+IMPORT @2:1
+TOKEN @2:1
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+IDENTIFIER @2:8 id java unknown : ?
+TOKEN @2:8
+TOKEN @2:12
+IDENTIFIER @2:13 id util unknown : ?
+TOKEN @2:13
+TOKEN @2:17
+IDENTIFIER @2:18 id List unknown : ?
+TOKEN @2:18
+TOKEN @2:22
+IMPORT @3:1
+TOKEN @3:1
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+IDENTIFIER @3:8 id java unknown : ?
+TOKEN @3:8
+TOKEN @3:12
+IDENTIFIER @3:13 id util unknown : ?
+TOKEN @3:13
+TOKEN @3:17
+IDENTIFIER @3:18 id stream unknown : ?
+TOKEN @3:18
+TOKEN @3:24
+IDENTIFIER @3:25 id Collectors unknown : ?
+TOKEN @3:25
+TOKEN @3:35
+CLASS @5:1 class .MethodReferenceResults [t package] : MethodReferenceResults super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing MethodReferenceResults flags [package] members [<init>, boundToClassLiteral, boundToParameterizedVariable, boundToWildcardReceiver] lookupToString 0 outermost MethodReferenceResults annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring MethodReferenceResults
+MODIFIERS
+TOKEN @5:1
+IDENTIFIER @5:7 id MethodReferenceResults .MethodReferenceResults [t package] : MethodReferenceResults : MethodReferenceResults
+TOKEN @5:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @5:30
+METHOD @6:3 method MethodReferenceResults.boundToParameterizedVariable [m package] : ? (java.util.List<java.lang.String>,java.util.Collection<java.lang.Integer>) returns java.util.List<java.lang.String> throws [] sig MethodReferenceResults#boundToParameterizedVariable(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [names, indexes] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @6:3 : java.util.List<java.lang.String>
+IDENTIFIER @6:3 id List java.util.List [t public interface] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @6:3
+TYPE_ARGUMENTS @6:7
+TOKEN @6:7
+IDENTIFIER @6:8 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @6:8
+TOKEN @6:14
+IDENTIFIER @6:16 id boundToParameterizedVariable MethodReferenceResults.boundToParameterizedVariable [m package] : ? (java.util.List<java.lang.String>,java.util.Collection<java.lang.Integer>) returns java.util.List<java.lang.String> throws [] sig MethodReferenceResults#boundToParameterizedVariable(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; : java.util.List<java.lang.String>
+TOKEN @6:16
+TOKEN @6:44
+VARIABLE @6:45 var boundToParameterizedVariable.names [v package] : java.util.List<java.lang.String>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] local true parameter true effectivelyFinal true constant null owner boundToParameterizedVariable MethodReferenceResults#boundToParameterizedVariable(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; [package] returns java.util.List<java.lang.String> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing MethodReferenceResults type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @6:45 : java.util.List<java.lang.String>
+IDENTIFIER @6:45 id List java.util.List [t public interface] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @6:45
+TYPE_ARGUMENTS @6:49
+TOKEN @6:49
+IDENTIFIER @6:50 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @6:50
+TOKEN @6:56
+IDENTIFIER @6:58 id names boundToParameterizedVariable.names [v package] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @6:58
+TOKEN @6:63
+VARIABLE @6:65 var boundToParameterizedVariable.indexes [v package] : java.util.Collection<java.lang.Integer>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] local true parameter true effectivelyFinal true constant null owner boundToParameterizedVariable MethodReferenceResults#boundToParameterizedVariable(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; [package] returns java.util.List<java.lang.String> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing MethodReferenceResults type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @6:65 : java.util.Collection<java.lang.Integer>
+IDENTIFIER @6:65 id Collection java.util.Collection [t public interface] : java.util.Collection<java.lang.Integer> : java.util.Collection<java.lang.Integer>
+TOKEN @6:65
+TYPE_ARGUMENTS @6:75
+TOKEN @6:75
+IDENTIFIER @6:76 id Integer java.lang.Integer [t final public] : java.lang.Integer @jdk.internal.ValueBased : java.lang.Integer
+TOKEN @6:76
+TOKEN @6:83
+IDENTIFIER @6:85 id indexes boundToParameterizedVariable.indexes [v package] : java.util.Collection<java.lang.Integer> : java.util.Collection<java.lang.Integer>
+TOKEN @6:85
+TOKEN @6:92
+BLOCK @6:94
+TOKEN @6:94
+RETURN_STATEMENT @7:5
+TOKEN @7:5
+METHOD_INVOCATION @7:12 call Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.String>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @7:12 : ?
+METHOD_INVOCATION @7:12 call Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @7:12 : ?
+METHOD_INVOCATION @7:12 call Collection.stream [m public] : ? () returns java.util.stream.Stream<java.lang.Integer> throws [] sig java.util.Collection#stream()Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Integer>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collection flags [public] overridden [] overridable true generic false default true synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @7:12 : ?
+IDENTIFIER @7:12 id indexes boundToParameterizedVariable.indexes [v package] : java.util.Collection<java.lang.Integer> : java.util.Collection<java.lang.Integer>
+TOKEN @7:12
+TOKEN @7:19
+IDENTIFIER @7:20 id stream Collection.stream [m public] : ? () returns java.util.stream.Stream<java.lang.Integer> throws [] sig java.util.Collection#stream()Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Integer>
+TOKEN @7:20
+ARGUMENTS @7:26
+TOKEN @7:26
+TOKEN @7:27
+TOKEN @7:28
+IDENTIFIER @7:29 id map Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
+TOKEN @7:29
+ARGUMENTS @7:32
+TOKEN @7:32
+METHOD_REFERENCE @7:33 : java.util.function.Function<java.lang.Integer,R erasure java.lang.Object>
+IDENTIFIER @7:33 id names boundToParameterizedVariable.names [v package] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @7:33
+TOKEN @7:38
+IDENTIFIER @7:40 id get List.get [m abstract public] : ? (int) returns java.lang.Object throws [] sig java.util.List#get(I)Ljava/lang/Object; : java.lang.Object
+TOKEN @7:40
+TOKEN @7:43
+TOKEN @7:44
+IDENTIFIER @7:45 id collect Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.String>
+TOKEN @7:45
+ARGUMENTS @7:52
+TOKEN @7:52
+METHOD_INVOCATION @7:53 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @7:53 : ?
+IDENTIFIER @7:53 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
+TOKEN @7:53
+TOKEN @7:63
+IDENTIFIER @7:64 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
+TOKEN @7:64
+ARGUMENTS @7:70
+TOKEN @7:70
+TOKEN @7:71
+TOKEN @7:72
+TOKEN @7:73
+TOKEN @8:3
+METHOD @10:3 method MethodReferenceResults.boundToClassLiteral [m package] : ? (java.util.Collection<java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig MethodReferenceResults#boundToClassLiteral(Ljava/util/Collection;)Ljava/util/List; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [values] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @10:3 : java.util.List<java.lang.String>
+IDENTIFIER @10:3 id List java.util.List [t public interface] : java.util.List<java.lang.String> : java.util.List<java.lang.String>
+TOKEN @10:3
+TYPE_ARGUMENTS @10:7
+TOKEN @10:7
+IDENTIFIER @10:8 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @10:8
+TOKEN @10:14
+IDENTIFIER @10:16 id boundToClassLiteral MethodReferenceResults.boundToClassLiteral [m package] : ? (java.util.Collection<java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig MethodReferenceResults#boundToClassLiteral(Ljava/util/Collection;)Ljava/util/List; : java.util.List<java.lang.String>
+TOKEN @10:16
+TOKEN @10:35
+VARIABLE @10:36 var boundToClassLiteral.values [v package] : java.util.Collection<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] local true parameter true effectivelyFinal true constant null owner boundToClassLiteral MethodReferenceResults#boundToClassLiteral(Ljava/util/Collection;)Ljava/util/List; [package] returns java.util.List<java.lang.String> parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing MethodReferenceResults type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @10:36 : java.util.Collection<java.lang.Object>
+IDENTIFIER @10:36 id Collection java.util.Collection [t public interface] : java.util.Collection<java.lang.Object> : java.util.Collection<java.lang.Object>
+TOKEN @10:36
+TYPE_ARGUMENTS @10:46
+TOKEN @10:46
+IDENTIFIER @10:47 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @10:47
+TOKEN @10:53
+IDENTIFIER @10:55 id values boundToClassLiteral.values [v package] : java.util.Collection<java.lang.Object> : java.util.Collection<java.lang.Object>
+TOKEN @10:55
+TOKEN @10:61
+BLOCK @10:63
+TOKEN @10:63
+RETURN_STATEMENT @11:5
+TOKEN @11:5
+METHOD_INVOCATION @11:12 call Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.String>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @11:12 : ?
+METHOD_INVOCATION @11:12 call Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @11:12 : ?
+METHOD_INVOCATION @11:12 call Stream.filter [m abstract public] : ? (java.util.function.Predicate<java.lang.Object>) returns java.util.stream.Stream<java.lang.Object> throws [] sig java.util.stream.Stream#filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Object>
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @11:12 : ?
+METHOD_INVOCATION @11:12 call Collection.stream [m public] : ? () returns java.util.stream.Stream<java.lang.Object> throws [] sig java.util.Collection#stream()Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Object>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collection flags [public] overridden [] overridable true generic false default true synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @11:12 : ?
+IDENTIFIER @11:12 id values boundToClassLiteral.values [v package] : java.util.Collection<java.lang.Object> : java.util.Collection<java.lang.Object>
+TOKEN @11:12
+TOKEN @11:18
+IDENTIFIER @11:19 id stream Collection.stream [m public] : ? () returns java.util.stream.Stream<java.lang.Object> throws [] sig java.util.Collection#stream()Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Object>
+TOKEN @11:19
+ARGUMENTS @11:25
+TOKEN @11:25
+TOKEN @11:26
+TOKEN @11:27
+IDENTIFIER @11:28 id filter Stream.filter [m abstract public] : ? (java.util.function.Predicate<java.lang.Object>) returns java.util.stream.Stream<java.lang.Object> throws [] sig java.util.stream.Stream#filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Object>
+TOKEN @11:28
+ARGUMENTS @11:34
+TOKEN @11:34
+METHOD_REFERENCE @11:35 : java.util.function.Predicate<java.lang.Object>
+MEMBER_SELECT @11:35 : java.lang.Class<java.lang.String>
+IDENTIFIER @11:35 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @11:35
+TOKEN @11:41
+IDENTIFIER @11:42 id class unknown : ?
+TOKEN @11:42
+TOKEN @11:47
+IDENTIFIER @11:49 id isInstance Class.isInstance [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.Object) returns boolean throws [] sig java.lang.Class#isInstance(Ljava/lang/Object;)Z : boolean
+TOKEN @11:49
+TOKEN @11:59
+TOKEN @11:60
+IDENTIFIER @11:61 id map Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
+TOKEN @11:61
+ARGUMENTS @11:64
+TOKEN @11:64
+METHOD_REFERENCE @11:65 : java.util.function.Function<java.lang.Object,R erasure java.lang.Object>
+MEMBER_SELECT @11:65 : java.lang.Class<java.lang.String>
+IDENTIFIER @11:65 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @11:65
+TOKEN @11:71
+IDENTIFIER @11:72 id class unknown : ?
+TOKEN @11:72
+TOKEN @11:77
+IDENTIFIER @11:79 id cast Class.cast [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.Object) returns java.lang.Object throws [] sig java.lang.Class#cast(Ljava/lang/Object;)Ljava/lang/Object; : java.lang.Object
+TOKEN @11:79
+TOKEN @11:83
+TOKEN @11:84
+IDENTIFIER @11:85 id collect Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.String>
+TOKEN @11:85
+ARGUMENTS @11:92
+TOKEN @11:92
+METHOD_INVOCATION @11:93 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @11:93 : ?
+IDENTIFIER @11:93 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
+TOKEN @11:93
+TOKEN @11:103
+IDENTIFIER @11:104 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
+TOKEN @11:104
+ARGUMENTS @11:110
+TOKEN @11:110
+TOKEN @11:111
+TOKEN @11:112
+TOKEN @11:113
+TOKEN @12:3
+METHOD @14:3 method MethodReferenceResults.boundToWildcardReceiver [m package] : ? (java.util.List<java.lang.Object>,java.util.Collection<java.lang.Integer>) returns java.util.List<java.lang.Object> throws [] sig MethodReferenceResults#boundToWildcardReceiver(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [items, indexes] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @14:3 : java.util.List<java.lang.Object>
+IDENTIFIER @14:3 id List java.util.List [t public interface] : java.util.List<java.lang.Object> : java.util.List<java.lang.Object>
+TOKEN @14:3
+TYPE_ARGUMENTS @14:7
+TOKEN @14:7
+IDENTIFIER @14:8 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @14:8
+TOKEN @14:14
+IDENTIFIER @14:16 id boundToWildcardReceiver MethodReferenceResults.boundToWildcardReceiver [m package] : ? (java.util.List<java.lang.Object>,java.util.Collection<java.lang.Integer>) returns java.util.List<java.lang.Object> throws [] sig MethodReferenceResults#boundToWildcardReceiver(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; : java.util.List<java.lang.Object>
+TOKEN @14:16
+TOKEN @14:39
+VARIABLE @14:40 var boundToWildcardReceiver.items [v package] : java.util.List<java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] local true parameter true effectivelyFinal true constant null owner boundToWildcardReceiver MethodReferenceResults#boundToWildcardReceiver(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; [package] returns java.util.List<java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing MethodReferenceResults type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @14:40 : java.util.List<java.lang.Object>
+IDENTIFIER @14:40 id List java.util.List [t public interface] : java.util.List<java.lang.Object> : java.util.List<java.lang.Object>
+TOKEN @14:40
+TYPE_ARGUMENTS @14:44
+TOKEN @14:44
+UNBOUNDED_WILDCARD @14:45
+TOKEN @14:45
+TOKEN @14:46
+IDENTIFIER @14:48 id items boundToWildcardReceiver.items [v package] : java.util.List<java.lang.Object> : java.util.List<java.lang.Object>
+TOKEN @14:48
+TOKEN @14:53
+VARIABLE @14:55 var boundToWildcardReceiver.indexes [v package] : java.util.Collection<java.lang.Integer>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing MethodReferenceResults flags [package] local true parameter true effectivelyFinal true constant null owner boundToWildcardReceiver MethodReferenceResults#boundToWildcardReceiver(Ljava/util/List;Ljava/util/Collection;)Ljava/util/List; [package] returns java.util.List<java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing MethodReferenceResults type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @14:55 : java.util.Collection<java.lang.Integer>
+IDENTIFIER @14:55 id Collection java.util.Collection [t public interface] : java.util.Collection<java.lang.Integer> : java.util.Collection<java.lang.Integer>
+TOKEN @14:55
+TYPE_ARGUMENTS @14:65
+TOKEN @14:65
+IDENTIFIER @14:66 id Integer java.lang.Integer [t final public] : java.lang.Integer @jdk.internal.ValueBased : java.lang.Integer
+TOKEN @14:66
+TOKEN @14:73
+IDENTIFIER @14:75 id indexes boundToWildcardReceiver.indexes [v package] : java.util.Collection<java.lang.Integer> : java.util.Collection<java.lang.Integer>
+TOKEN @14:75
+TOKEN @14:82
+BLOCK @14:84
+TOKEN @14:84
+RETURN_STATEMENT @15:5
+TOKEN @15:5
+METHOD_INVOCATION @15:12 call Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.Object> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.Object>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @15:12 : ?
+METHOD_INVOCATION @15:12 call Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<R erasure java.lang.Object> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<R erasure java.lang.Object>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @15:12 : ?
+METHOD_INVOCATION @15:12 call Collection.stream [m public] : ? () returns java.util.stream.Stream<java.lang.Integer> throws [] sig java.util.Collection#stream()Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Integer>
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collection flags [public] overridden [] overridable true generic false default true synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @15:12 : ?
+IDENTIFIER @15:12 id indexes boundToWildcardReceiver.indexes [v package] : java.util.Collection<java.lang.Integer> : java.util.Collection<java.lang.Integer>
+TOKEN @15:12
+TOKEN @15:19
+IDENTIFIER @15:20 id stream Collection.stream [m public] : ? () returns java.util.stream.Stream<java.lang.Integer> throws [] sig java.util.Collection#stream()Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.Integer>
+TOKEN @15:20
+ARGUMENTS @15:26
+TOKEN @15:26
+TOKEN @15:27
+TOKEN @15:28
+IDENTIFIER @15:29 id map Stream.map [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>) returns java.util.stream.Stream<R erasure java.lang.Object> throws [] sig java.util.stream.Stream#map(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<R erasure java.lang.Object>
+TOKEN @15:29
+ARGUMENTS @15:32
+TOKEN @15:32
+METHOD_REFERENCE @15:33 : java.util.function.Function<java.lang.Integer,R erasure java.lang.Object>
+IDENTIFIER @15:33 id items boundToWildcardReceiver.items [v package] : java.util.List<java.lang.Object> : java.util.List<java.lang.Object>
+TOKEN @15:33
+TOKEN @15:38
+IDENTIFIER @15:40 id get List.get [m abstract public] : ? (int) returns java.lang.Object throws [] sig java.util.List#get(I)Ljava/lang/Object; : java.lang.Object
+TOKEN @15:40
+TOKEN @15:43
+TOKEN @15:44
+IDENTIFIER @15:45 id collect Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.Object> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.Object>
+TOKEN @15:45
+ARGUMENTS @15:52
+TOKEN @15:52
+METHOD_INVOCATION @15:53 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @15:53 : ?
+IDENTIFIER @15:53 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
+TOKEN @15:53
+TOKEN @15:63
+IDENTIFIER @15:64 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector
+TOKEN @15:64
+ARGUMENTS @15:70
+TOKEN @15:70
+TOKEN @15:71
+TOKEN @15:72
+TOKEN @15:73
+TOKEN @16:3
+TOKEN @17:1
+TOKEN @18:1
