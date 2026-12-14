@@ -30,34 +30,34 @@ import org.sonarsource.semsitter.wire.Prop;
 import org.sonarsource.semsitter.wire.TypeRef;
 
 /** Stateless readers of the facts and member ids served by SemSitter. */
-final class SemaFacts {
+public final class SemaFacts {
 
-  static final String ARRAY_SUFFIX = "[]";
-  static final String SCOPE_SEPARATOR = "::";
-  static final String CONSTRUCTOR_NAME = "<init>";
-  static final String NULL_TYPE_NAME = "<nulltype>";
-  static final String UNKNOWN_TYPE_NAME = "!Unknown!";
-  static final String OBJECT_TYPE = "java.lang.Object";
-  static final String DEPRECATED_ANNOTATION = "java.lang.Deprecated";
+  public static final String ARRAY_SUFFIX = "[]";
+  public static final String SCOPE_SEPARATOR = "::";
+  public static final String CONSTRUCTOR_NAME = "<init>";
+  public static final String NULL_TYPE_NAME = "<nulltype>";
+  public static final String UNKNOWN_TYPE_NAME = "!Unknown!";
+  public static final String OBJECT_TYPE = "java.lang.Object";
+  public static final String DEPRECATED_ANNOTATION = "java.lang.Deprecated";
 
   private SemaFacts() {
   }
 
   /** The name a member symbol created from {@code id} gets, or null when the id names no member. */
   @Nullable
-  static String memberName(String id) {
+  public static String memberName(String id) {
     MemberId parsed = parseMember(id);
     return parsed == null ? null : parsed.name();
   }
 
   /** The declared type a document gives a symbol, or null when it gives none. */
   @Nullable
-  static TypeRef typeFact(org.sonarsource.semsitter.wire.Symbol symbol) {
+  public static TypeRef typeFact(org.sonarsource.semsitter.wire.Symbol symbol) {
     FactValue value = symbol.getFactsMap().get("type");
     return value != null && value.hasType() ? value.getType() : null;
   }
 
-  static void addTypeName(Set<String> names, @Nullable String id) {
+  public static void addTypeName(Set<String> names, @Nullable String id) {
     if (id == null || id.isEmpty()) {
       return;
     }
@@ -72,7 +72,7 @@ final class SemaFacts {
     }
   }
 
-  static void collectFactNames(Set<String> names, TypeRef type) {
+  public static void collectFactNames(Set<String> names, TypeRef type) {
     addTypeName(names, type.getId());
     for (TypeRef argument : type.getArgumentsList()) {
       collectFactNames(names, argument);
@@ -82,17 +82,17 @@ final class SemaFacts {
     }
   }
 
-  static boolean isWellKnown(String fqn) {
+  public static boolean isWellKnown(String fqn) {
     return OBJECT_TYPE.equals(fqn) || "java.lang.Cloneable".equals(fqn) || "java.io.Serializable".equals(fqn);
   }
 
   /** Whether {@code fqn} is a plain class name rather than a primitive, type parameter, array or synthetic scope name. */
-  static boolean isPlainTypeName(String fqn) {
+  public static boolean isPlainTypeName(String fqn) {
     return !JSema.PRIMITIVES.contains(fqn) && fqn.indexOf('<') < 0 && !fqn.endsWith(ARRAY_SUFFIX) && !fqn.contains(SCOPE_SEPARATOR);
   }
 
   /** The graph fact a {@code types} answer gives a project member, in the shape a document gives it. */
-  static Fact fact(JsonObject json) {
+  public static Fact fact(JsonObject json) {
     Objects.requireNonNull(json);
     Fact.Builder fact = Fact.newBuilder()
       .setKind(Objects.requireNonNullElse(text(json, "kind"), ""))
@@ -111,12 +111,12 @@ final class SemaFacts {
     return fact.build();
   }
 
-  static String parameterKey(String methodId, int index) {
+  public static String parameterKey(String methodId, int index) {
     return methodId + "@param" + index;
   }
 
   /** A constant spelled as text, as the boxed value of the field's primitive type. */
-  static Object constantOf(@Nullable Type type, String text) {
+  public static Object constantOf(@Nullable Type type, String text) {
     String name = type == null ? "" : type.fullyQualifiedName();
     try {
       return switch (name) {
@@ -135,13 +135,13 @@ final class SemaFacts {
     }
   }
 
-  static boolean isTypeFact(Fact fact) {
+  public static boolean isTypeFact(Fact fact) {
     String kind = fact.getKind();
     return "class".equals(kind) || "interface".equals(kind) || "enum".equals(kind) || JSema.RECORD.equals(kind)
       || "annotation".equals(kind) || "exception".equals(kind);
   }
 
-  static void applyMemberFlags(JSymbol symbol, JsonObject member) {
+  public static void applyMemberFlags(JSymbol symbol, JsonObject member) {
     List<String> modifiers = new ArrayList<>();
     if (truth(member, JSema.STATIC)) {
       modifiers.add(JSema.STATIC);
@@ -162,7 +162,7 @@ final class SemaFacts {
     symbol.addModifiers(modifiers);
   }
 
-  static List<String> parents(JsonObject info) {
+  public static List<String> parents(JsonObject info) {
     List<String> parents = new ArrayList<>();
     String superName = text(info, "super");
     if (superName != null) {
@@ -174,7 +174,7 @@ final class SemaFacts {
   }
 
   @Nullable
-  static MemberId parseMember(String id) {
+  public static MemberId parseMember(String id) {
     int hash = id.indexOf('#');
     if (hash < 0) {
       return null;
@@ -193,17 +193,17 @@ final class SemaFacts {
     return new MemberId(owner, name, params, arityOnly, arity, paramList);
   }
 
-  static String erase(String id) {
+  public static String erase(String id) {
     return SessionTypes.erase(id);
   }
 
   /** Whether {@code id} names a type parameter (e.g. {@code p.Box<T>::<T>} or {@code p.A#f()::<T>}). */
-  static boolean isTypeParameterId(String id) {
+  public static boolean isTypeParameterId(String id) {
     return id.contains("::<") && id.endsWith(">");
   }
 
   /** Whether a symbol in the document dump declares a type parameter rather than a class or interface. */
-  static boolean isDeclaredTypeParameter(org.sonarsource.semsitter.wire.Symbol dump, @Nullable Fact fact) {
+  public static boolean isDeclaredTypeParameter(org.sonarsource.semsitter.wire.Symbol dump, @Nullable Fact fact) {
     String id = dump.getId();
     if (!"type".equals(dump.getKind()) || !id.endsWith(">")) {
       return false;
@@ -219,7 +219,7 @@ final class SemaFacts {
     return open > 0 && !name.isEmpty() && id.substring(open + 1, id.length() - 1).startsWith(name);
   }
 
-  static int matchingAngleOpen(String id) {
+  public static int matchingAngleOpen(String id) {
     if (!id.endsWith(">")) {
       return -1;
     }
@@ -238,18 +238,18 @@ final class SemaFacts {
     return -1;
   }
 
-  static String simpleName(String fqn) {
+  public static String simpleName(String fqn) {
     int boundary = Math.max(fqn.lastIndexOf('.'), fqn.lastIndexOf('$'));
     String name = boundary < 0 ? fqn : fqn.substring(boundary + 1);
     return isAnonymousName(name) ? "" : name;
   }
 
   /** An anonymous class is named by its ordinal, which a source name never is. */
-  static boolean isAnonymousName(String name) {
+  public static boolean isAnonymousName(String name) {
     return !name.isEmpty() && name.chars().allMatch(Character::isDigit);
   }
 
-  static String packageName(String fqn) {
+  public static String packageName(String fqn) {
     String top = fqn;
     int nested = top.indexOf('$');
     if (nested >= 0) {
@@ -260,18 +260,18 @@ final class SemaFacts {
   }
 
   @Nullable
-  static String text(@Nullable JsonObject object, String key) {
+  public static String text(@Nullable JsonObject object, String key) {
     JsonElement element = object == null ? null : object.get(key);
     return element != null && element.isJsonPrimitive() ? element.getAsString() : null;
   }
 
   @Nullable
-  static String text(String value) {
+  public static String text(String value) {
     return value.isEmpty() ? null : value;
   }
 
   /** The values of the last property named {@code name}, as a later key of a JSON object replaces an earlier one. */
-  static List<String> prop(Fact fact, String name) {
+  public static List<String> prop(Fact fact, String name) {
     List<String> values = List.of();
     for (Prop prop : fact.getPropsList()) {
       if (name.equals(prop.getName())) {
@@ -281,11 +281,11 @@ final class SemaFacts {
     return values;
   }
 
-  static boolean truth(JsonObject object, String key) {
+  public static boolean truth(JsonObject object, String key) {
     return object.has(key) && object.get(key).isJsonPrimitive() && object.get(key).getAsBoolean();
   }
 
-  static List<String> strings(JsonObject object, String key) {
+  public static List<String> strings(JsonObject object, String key) {
     if (object == null || !object.has(key) || object.get(key).isJsonNull()) {
       return List.of();
     }
@@ -305,11 +305,11 @@ final class SemaFacts {
     return values;
   }
 
-  static List<String> flat(JsonObject object, String key) {
+  public static List<String> flat(JsonObject object, String key) {
     return flat(strings(object, key));
   }
 
-  static List<String> flat(List<String> strings) {
+  public static List<String> flat(List<String> strings) {
     List<String> values = new ArrayList<>();
     for (String value : strings) {
       for (String part : splitParams(value)) {

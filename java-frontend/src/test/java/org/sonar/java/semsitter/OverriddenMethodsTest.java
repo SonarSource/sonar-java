@@ -49,6 +49,7 @@ class OverriddenMethodsTest {
           {"on": "interface", "index": 0, "path": ["<1>"], "name": "javax.annotation.Nullable", "values": []}
         ],
         "members": [
+          {"k": "m", "name": "<init>", "desc": "()V", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "convert", "desc": "(Ljava/lang/String;)Ljava/lang/Boolean;", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "reset", "desc": "()V", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "helper", "desc": "()V", "vis": "private", "static": false, "throws": []},
@@ -59,6 +60,7 @@ class OverriddenMethodsTest {
         "origin": "classpath", "kind": "class", "modifiers": ["public"], "super": "lib.Impl", "interfaces": [],
         "typeParameters": 0, "typeVars": [],
         "members": [
+          {"k": "m", "name": "<init>", "desc": "()V", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "convert", "desc": "(Ljava/lang/String;)Ljava/lang/Boolean;", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "convert", "desc": "(Ljava/lang/Integer;)Ljava/lang/Boolean;", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "helper", "desc": "()V", "vis": "private", "static": false, "throws": []},
@@ -117,6 +119,7 @@ class OverriddenMethodsTest {
   void private_and_static_methods_override_nothing() {
     assertThat(method("lib.Sub", "helper").overriddenSymbols()).isEmpty();
     assertThat(method("lib.Sub", "create").overriddenSymbols()).isEmpty();
+    assertThat(method("lib.Sub", "<init>").overriddenSymbols()).isEmpty();
   }
 
   @Test
@@ -132,6 +135,14 @@ class OverriddenMethodsTest {
     unknown.unknown(true);
 
     assertThat(unknown.overriddenSymbols()).isEmpty();
+  }
+
+  @Test
+  void a_substituted_view_keeps_its_declared_overridden_methods() {
+    JMethodSymbol declared = (JMethodSymbol) method("lib.Sub", "convert", "java.lang.String");
+    JMethodSymbol view = declared.withSignature(List.of(sema.getClassType("java.lang.Integer")), sema.getClassType("java.lang.Boolean"));
+
+    assertThat(view.overriddenSymbols()).containsExactlyElementsOf(declared.overriddenSymbols());
   }
 
   private Symbol.MethodSymbol method(String type, String name, String... parameters) {
