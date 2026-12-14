@@ -40,6 +40,7 @@ import org.sonar.java.annotations.VisibleForTesting;
 import org.sonar.java.model.InputFileUtils;
 import org.sonar.java.model.JParseResult;
 import org.sonar.java.model.JParser;
+import org.sonar.java.model.JParserFactory;
 import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.VisitorsBridge;
 import org.sonar.java.telemetry.NoOpTelemetry;
@@ -62,13 +63,23 @@ public class JavaAstScanner {
   private final SonarComponents sonarComponents;
   private final Telemetry telemetry;
   private final JavaAnalysisKeys javaAnalysisKeys;
+  private JParserFactory parserFactory;
   private VisitorsBridge visitor;
   private boolean reportedMisconfiguredVersion = false;
 
   public JavaAstScanner(@Nullable SonarComponents sonarComponents, Telemetry telemetry, JavaAnalysisKeys javaAnalysisKeys) {
+    this(sonarComponents, telemetry, javaAnalysisKeys, JParser.Mode::create);
+  }
+
+  public JavaAstScanner(@Nullable SonarComponents sonarComponents, Telemetry telemetry, JavaAnalysisKeys javaAnalysisKeys, JParserFactory parserFactory) {
     this.sonarComponents = sonarComponents;
     this.telemetry = telemetry;
     this.javaAnalysisKeys = javaAnalysisKeys;
+    this.parserFactory = parserFactory;
+  }
+
+  public void setParserFactory(JParserFactory parserFactory) {
+    this.parserFactory = parserFactory;
   }
 
   public List<File> getClasspath() {
@@ -111,8 +122,8 @@ public class JavaAstScanner {
         sonarComponents.shouldIgnoreUnnamedModuleForSplitPackage();
       boolean shouldUseJdkReleaseOption = sonarComponents != null &&
         sonarComponents.shouldUseJdkReleaseOption();
-      JParser.Mode.FILE_BY_FILE
-        .create(visitor.getJavaVersion(), visitor.getClasspath(), shouldIgnoreUnnamedModuleForSplitPacakge, shouldUseJdkReleaseOption)
+      parserFactory
+        .create(JParser.Mode.FILE_BY_FILE, visitor.getJavaVersion(), visitor.getClasspath(), shouldIgnoreUnnamedModuleForSplitPacakge, shouldUseJdkReleaseOption)
         .parse(filesNames,
           this::analysisCancelled,
           analysisProgress,
