@@ -589,6 +589,21 @@ class OverloadAndCoverageCases {
     double d2 = (double) (1 + 2); // Noncompliant
     String[] strArr = (String[]) new String[0]; // Noncompliant
     Object[] objArr = (Object[]) new String[0]; // Noncompliant
+    int rshift1 = (int) b >> 2; // Noncompliant
+    int rshift2 = (int) b >>> 2; // Noncompliant
+    int rshift3 = 1 >> (int) b; // Noncompliant
+    int rshift4 = 1 >> (long) i; // Compliant
+    char ch = 'a';
+    short chToShort = (short) ch; // Compliant
+    int chToInt2 = (int) ch + 1; // Noncompliant
+    String concat1 = "x" + (double) i; // Compliant
+    String concat2 = (double) i + "x"; // Compliant
+    int[] ints = new int[5];
+    ints[(int) b] = 1; // Compliant
+    int boxedSum = (int) boxed + 1; // Compliant
+    Object boxedConcat = "x" + (Object) boxed; // Compliant
+    int x = 0;
+    x += (double) i; // Compliant
   }
 
   void takeObj(Object o) {}
