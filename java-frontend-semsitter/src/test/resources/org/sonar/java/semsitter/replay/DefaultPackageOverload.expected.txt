@@ -249,23 +249,23 @@ TOKEN @21:5
 IDENTIFIER @21:9 id supplier lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object> : ?
 TOKEN @21:9
 TOKEN @21:18
-METHOD_INVOCATION @21:20 call Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @21:20 call Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MEMBER_SELECT @21:20 : ?
 IDENTIFIER @21:20 id factory lambdas.factory [v package] : DefaultPackageOverload$Factory : DefaultPackageOverload$Factory
 TOKEN @21:20
 TOKEN @21:27
-IDENTIFIER @21:28 id get Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+IDENTIFIER @21:28 id get Factory.get [m package] : ? (DefaultPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<java.lang.Object> throws [] sig DefaultPackageOverload$Factory#get(LDefaultPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
 TOKEN @21:28
 ARGUMENTS @21:31
 TOKEN @21:31
-METHOD_INVOCATION @21:32 call Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @21:32 call Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MEMBER_SELECT @21:32 : ?
 IDENTIFIER @21:32 id Token DefaultPackageOverload.Token [t static package] : DefaultPackageOverload$Token : DefaultPackageOverload$Token
 TOKEN @21:32
 TOKEN @21:37
-IDENTIFIER @21:38 id get Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<!capture! erasure java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<!capture! erasure java.lang.Object>
+IDENTIFIER @21:38 id get Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns DefaultPackageOverload$Token<java.lang.Object> throws [] sig DefaultPackageOverload$Token#get(Ljava/lang/Class;)LDefaultPackageOverload$Token; : DefaultPackageOverload$Token<!capture! erasure java.lang.Object>
 TOKEN @21:38
 ARGUMENTS @21:41
 TOKEN @21:41

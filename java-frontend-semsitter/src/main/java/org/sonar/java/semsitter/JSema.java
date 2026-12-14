@@ -93,6 +93,7 @@ final class JSema implements Sema {
 
   private static final class Caches {
     private final Map<String, JType> rawTypes = new HashMap<>();
+    private final Map<JType, JType> parameterizedTypes = new HashMap<>();
     private final BinaryNames binaryNames = new BinaryNames();
     private final Set<String> requestedTypes = new HashSet<>();
     private final Set<JProblem> undefinedTypes = new HashSet<>();
@@ -153,6 +154,10 @@ final class JSema implements Sema {
 
   FactTypes factTypes() {
     return factTypes;
+  }
+
+  JType interned(JType type) {
+    return caches.parameterizedTypes.computeIfAbsent(type, key -> key);
   }
 
   int typeRevision() {

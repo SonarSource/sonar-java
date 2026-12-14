@@ -195,7 +195,7 @@ final class InvocationTranslator extends TranslatorPart {
     }
     List<Type> thrownArguments = withCreatedTypes(tree.arguments(), typed);
     List<Type> thrown = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationThrown(method, receiver, thrownArguments));
-    JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, returned, thrown);
+    JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, sema.substitution().uncaptured(returned), thrown);
     bindMethod(tree, view);
     bind(identifier, view);
     ascribe(identifier, returned);

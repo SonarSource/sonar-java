@@ -254,23 +254,23 @@ TOKEN @23:5
 IDENTIFIER @23:9 id supplier lambdas.supplier [v package] : java.util.function.Supplier<java.lang.Object> : ?
 TOKEN @23:9
 TOKEN @23:18
-METHOD_INVOCATION @23:20 call Factory.get [m package] : ? (replay.NamedPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig replay.NamedPackageOverload$Factory#get(Lreplay/NamedPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @23:20 call Factory.get [m package] : ? (replay.NamedPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<java.lang.Object> throws [] sig replay.NamedPackageOverload$Factory#get(Lreplay/NamedPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MEMBER_SELECT @23:20 : ?
 IDENTIFIER @23:20 id factory lambdas.factory [v package] : replay.NamedPackageOverload$Factory : replay.NamedPackageOverload$Factory
 TOKEN @23:20
 TOKEN @23:27
-IDENTIFIER @23:28 id get Factory.get [m package] : ? (replay.NamedPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig replay.NamedPackageOverload$Factory#get(Lreplay/NamedPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+IDENTIFIER @23:28 id get Factory.get [m package] : ? (replay.NamedPackageOverload$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<java.lang.Object> throws [] sig replay.NamedPackageOverload$Factory#get(Lreplay/NamedPackageOverload$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
 TOKEN @23:28
 ARGUMENTS @23:31
 TOKEN @23:31
-METHOD_INVOCATION @23:32 call Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns replay.NamedPackageOverload$Token<!capture! erasure java.lang.Object> throws [] sig replay.NamedPackageOverload$Token#get(Ljava/lang/Class;)Lreplay/NamedPackageOverload$Token; : replay.NamedPackageOverload$Token<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @23:32 call Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns replay.NamedPackageOverload$Token<java.lang.Object> throws [] sig replay.NamedPackageOverload$Token#get(Ljava/lang/Class;)Lreplay/NamedPackageOverload$Token; : replay.NamedPackageOverload$Token<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MEMBER_SELECT @23:32 : ?
 IDENTIFIER @23:32 id Token NamedPackageOverload.Token [t static package] : replay.NamedPackageOverload$Token : replay.NamedPackageOverload$Token
 TOKEN @23:32
 TOKEN @23:37
-IDENTIFIER @23:38 id get Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns replay.NamedPackageOverload$Token<!capture! erasure java.lang.Object> throws [] sig replay.NamedPackageOverload$Token#get(Ljava/lang/Class;)Lreplay/NamedPackageOverload$Token; : replay.NamedPackageOverload$Token<!capture! erasure java.lang.Object>
+IDENTIFIER @23:38 id get Token.get [m static package] : ? (java.lang.Class<U erasure java.lang.Object>) returns replay.NamedPackageOverload$Token<java.lang.Object> throws [] sig replay.NamedPackageOverload$Token#get(Ljava/lang/Class;)Lreplay/NamedPackageOverload$Token; : replay.NamedPackageOverload$Token<!capture! erasure java.lang.Object>
 TOKEN @23:38
 ARGUMENTS @23:41
 TOKEN @23:41

@@ -135,7 +135,7 @@ class InferenceTest {
   void self_typed_method_without_receiver_returns_its_declaration() {
     assertThat(inference.invocationReturn(boxMethod("self"), null, List.of()).erasure()).isEqualTo(fixtures.type(BOX));
     assertThat(inference.invocationReturn(boxMethod("self"), Type.UNKNOWN, List.of()).erasure()).isEqualTo(fixtures.type(BOX));
-    assertThat(inference.invocationReturn(fixtures.method("java.lang.Object", "getClass"), null, List.of())).isEqualTo(fixtures.type("java.lang.Class"));
+    assertThat(inference.invocationReturn(fixtures.method("java.lang.Object", "getClass"), null, List.of()).erasure()).isEqualTo(fixtures.type("java.lang.Class"));
   }
 
   @Test

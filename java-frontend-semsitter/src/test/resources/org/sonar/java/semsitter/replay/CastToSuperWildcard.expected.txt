@@ -105,9 +105,9 @@ TOKEN @6:31
 TOKEN @6:32
 LIST
 TOKEN @6:33
-METHOD_INVOCATION @6:35 call CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<!capture! erasure java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @6:35 call CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing CastToSuperWildcard flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
-IDENTIFIER @6:35 id fromObject CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<!capture! erasure java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<!capture! erasure java.lang.Object>
+IDENTIFIER @6:35 id fromObject CastToSuperWildcard.fromObject [m static package] : ? (java.lang.Object) returns java.lang.Class<java.lang.Object> throws [] sig CastToSuperWildcard#fromObject(Ljava/lang/Object;)Ljava/lang/Class; : java.lang.Class<!capture! erasure java.lang.Object>
 TOKEN @6:35
 ARGUMENTS @6:45
 TOKEN @6:45

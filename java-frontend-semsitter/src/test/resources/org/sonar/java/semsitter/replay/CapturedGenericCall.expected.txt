@@ -255,23 +255,23 @@ TOKEN @22:5
 IDENTIFIER @22:9 id supplier wildcardArgument.supplier [v package] : java.util.function.Supplier<java.lang.Object> : ?
 TOKEN @22:9
 TOKEN @22:18
-METHOD_INVOCATION @22:20 call Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @22:20 call Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Factory flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [token] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MEMBER_SELECT @22:20 : ?
 IDENTIFIER @22:20 id factory wildcardArgument.factory [v package] : CapturedGenericCall$Factory : CapturedGenericCall$Factory
 TOKEN @22:20
 TOKEN @22:27
-IDENTIFIER @22:28 id get Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
+IDENTIFIER @22:28 id get Factory.get [m package] : ? (CapturedGenericCall$Token<T erasure java.lang.Object>) returns java.util.function.Supplier<java.lang.Object> throws [] sig CapturedGenericCall$Factory#get(LCapturedGenericCall$Token;)Ljava/util/function/Supplier; : java.util.function.Supplier<!capture! erasure java.lang.Object>
 TOKEN @22:28
 ARGUMENTS @22:31
 TOKEN @22:31
-METHOD_INVOCATION @22:32 call Token.get [m static package] : ? (java.lang.Class<java.lang.Object>) returns CapturedGenericCall$Token<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Class;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<!capture! erasure java.lang.Object>
+METHOD_INVOCATION @22:32 call Token.get [m static package] : ? (java.lang.Class<java.lang.Object>) returns CapturedGenericCall$Token<java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Class;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<!capture! erasure java.lang.Object>
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Token flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
 MEMBER_SELECT @22:32 : ?
 IDENTIFIER @22:32 id Token CapturedGenericCall.Token [t static package] : CapturedGenericCall$Token : CapturedGenericCall$Token
 TOKEN @22:32
 TOKEN @22:37
-IDENTIFIER @22:38 id get Token.get [m static package] : ? (java.lang.Class<java.lang.Object>) returns CapturedGenericCall$Token<!capture! erasure java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Class;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<!capture! erasure java.lang.Object>
+IDENTIFIER @22:38 id get Token.get [m static package] : ? (java.lang.Class<java.lang.Object>) returns CapturedGenericCall$Token<java.lang.Object> throws [] sig CapturedGenericCall$Token#get(Ljava/lang/Class;)LCapturedGenericCall$Token; : CapturedGenericCall$Token<!capture! erasure java.lang.Object>
 TOKEN @22:38
 ARGUMENTS @22:41
 TOKEN @22:41
