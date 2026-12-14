@@ -341,9 +341,11 @@ public class UnreachableCatchCheck {
   void subInterfaceAndExpressionResource(SubCloseable sub) {
     try (SubCloseable c = sub) {
     } catch (java.io.IOException e) {
+    } catch (Exception e) {
     }
     try (sub) {
     } catch (java.io.IOException e) {
+    } catch (Exception e) {
     }
   }
 
