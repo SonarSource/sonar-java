@@ -29,18 +29,23 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
+import java.util.function.UnaryOperator;
 import javax.annotation.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.sonar.api.batch.fs.InputFile;
+import org.sonar.api.config.Configuration;
 import org.sonar.java.AnalysisProgress;
 import org.sonar.java.ExecutionTimeReport;
 import org.sonar.java.model.JParseResult;
 import org.sonar.java.model.JParser;
+import org.sonar.java.model.JParserFactory;
+import org.sonar.java.semsitter.converter.SemSitterAstConverter;
 import org.sonar.plugins.java.api.JavaVersion;
 import org.sonarsource.semsitter.wire.Document;
 
@@ -58,9 +63,29 @@ public final class SemSitterParser implements JParser {
     SemSitterApi start(Path projectRoot) throws IOException;
   }
 
+  public static final String EXECUTABLE_PROPERTY = "sonar.java.semsitter.executable";
+  public static final String EXECUTABLE_ENVIRONMENT = "SEMSITTER_ANALYZER";
+
   private static final Logger LOG = LoggerFactory.getLogger(SemSitterParser.class);
 
   static final int FILES_AHEAD = 64;
+
+  public static JParserFactory factory(Configuration configuration) {
+    return factory(configuration, System::getenv, SemSitterAstConverter::convert);
+  }
+
+  static JParserFactory factory(Configuration configuration, UnaryOperator<String> environment, DocumentConverter converter) {
+    String path = configuration.get(EXECUTABLE_PROPERTY)
+      .filter(value -> !value.isBlank())
+      .or(() -> Optional.ofNullable(environment.apply(EXECUTABLE_ENVIRONMENT)).filter(value -> !value.isBlank()))
+      .orElseThrow(() -> new IllegalStateException(
+        "The SemSitter frontend is turned on by " + SemSitterFlag.ENABLED_PROPERTY + " but no SemSitter executable is known: set "
+          + EXECUTABLE_PROPERTY + " or the environment variable " + EXECUTABLE_ENVIRONMENT));
+    Path executable = Path.of(path);
+    LOG.info("The Java analyzer will use the SemSitter frontend with the server {}.", path);
+    return (mode, javaVersion, classpath, ignoreUnnamedModule, useJdkRelease) ->
+      new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(executable, root), converter);
+  }
 
   private final Mode mode;
   private final JavaVersion javaVersion;
