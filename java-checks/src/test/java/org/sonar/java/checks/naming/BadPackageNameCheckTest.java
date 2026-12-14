@@ -51,7 +51,7 @@ class BadPackageNameCheckTest {
     CheckVerifier.newVerifier()
       .onFile(NONCOMPLIANT_FILE)
       .withCheck(new BadPackageNameCheck())
-      .verifyIssueOnProject("Rename package \"PACKAGE\" to match the regular expression '" + DEFAULT_FORMAT + "'.");
+      .verifyIssueOnProject(expectedMessage("PACKAGE", "PACKAGE"));
   }
 
   @Test
@@ -69,7 +69,7 @@ class BadPackageNameCheckTest {
     CheckVerifier.newVerifier()
       .onFile("src/test/files/checks/PACKAGE/BadQualifiedIdentifierPackageName.java")
       .withCheck(new BadPackageNameCheck())
-      .verifyIssueOnProject("Rename package \"com.foo.PACKAGE\" to match the regular expression '" + DEFAULT_FORMAT + "'.");
+      .verifyIssueOnProject(expectedMessage("com.foo.PACKAGE", "PACKAGE"));
   }
 
   @Test
@@ -78,15 +78,50 @@ class BadPackageNameCheckTest {
       .onFile(NONCOMPLIANT_FILE)
       .withCheck(new BadPackageNameCheck())
       .withoutSemantic()
-      .verifyIssueOnProject("Rename package \"PACKAGE\" to match the regular expression '" + DEFAULT_FORMAT + "'.");
+      .verifyIssueOnProject(expectedMessage("PACKAGE", "PACKAGE"));
+  }
+
+  @Test
+  void reports_the_declared_ancestor_and_suppresses_inherited_violations() {
+    CheckVerifier.newVerifier()
+      .addFiles(InputFile.Status.ADDED, attributionSample("Ancestor.java"), attributionSample("LowercaseSegment.java"), attributionSample("SegmentWithDigit.java"))
+      .withCheck(new BadPackageNameCheck())
+      .verifyIssueOnProject(expectedMessage("a.B", "B"));
+  }
+
+  @Test
+  void reports_a_descendant_with_its_own_violation() {
+    CheckVerifier.newVerifier()
+      .addFiles(InputFile.Status.ADDED, attributionSample("UppercaseSegment.java"), attributionSample("LowercaseSegment.java"))
+      .withCheck(new BadPackageNameCheck())
+      .verifyIssueOnProject(expectedMessage("a.B.C", "C"));
+  }
+
+  @Test
+  void suppresses_an_inherited_violation_from_an_undeclared_ancestor() {
+    CheckVerifier.newVerifier()
+      .onFile(attributionSample("UndeclaredAncestor.java"))
+      .withCheck(new BadPackageNameCheck())
+      .verifyNoIssues();
+  }
+
+  @Test
+  void finds_the_longest_matching_prefix_even_when_a_shorter_prefix_does_not_match() {
+    var check = new BadPackageNameCheck();
+    check.format = "^a(?:\\.B\\.C(?:\\.utils2)?)?$";
+    CheckVerifier.newVerifier()
+      .onFile(attributionSample("CustomFormat.java"))
+      .withCheck(check)
+      .verifyNoIssues();
   }
 
   @Test
   void caching() {
-    String expectedMessage = "Rename package \"PACKAGE\" to match the regular expression '" + DEFAULT_FORMAT + "'.";
+    String expectedMessage = expectedMessage("PACKAGE", "PACKAGE");
+    String inheritedViolationFile = attributionSample("LowercaseSegment.java");
 
     CheckVerifier.newVerifier()
-      .onFile(NONCOMPLIANT_FILE)
+      .addFiles(InputFile.Status.ADDED, NONCOMPLIANT_FILE, inheritedViolationFile)
       .withCheck(new BadPackageNameCheck())
       .withCache(readCache, writeCache)
       .verifyIssueOnProject(expectedMessage);
@@ -96,12 +131,12 @@ class BadPackageNameCheckTest {
     var writeCache2 = new InternalWriteCache().bind(populatedReadCache);
     CheckVerifier.newVerifier()
       .withCache(populatedReadCache, writeCache2)
-      .addFiles(InputFile.Status.SAME, NONCOMPLIANT_FILE)
+      .addFiles(InputFile.Status.SAME, NONCOMPLIANT_FILE, inheritedViolationFile)
       .withCheck(check)
       .verifyIssueOnProject(expectedMessage);
 
     verify(check, times(0)).scanFile(any());
-    verify(check, times(1)).scanWithoutParsing(any());
+    verify(check, times(2)).scanWithoutParsing(any());
     assertThat(writeCache2.getData()).containsExactlyInAnyOrderEntriesOf(writeCache.getData());
   }
 
@@ -155,7 +190,7 @@ class BadPackageNameCheckTest {
 
   @Test
   void cached_file_can_be_parsed_when_another_scanner_requires_it() {
-    String expectedMessage = "Rename package \"PACKAGE\" to match the regular expression '" + DEFAULT_FORMAT + "'.";
+    String expectedMessage = expectedMessage("PACKAGE", "PACKAGE");
     CheckVerifier.newVerifier()
       .onFile(NONCOMPLIANT_FILE)
       .withCheck(new BadPackageNameCheck())
@@ -174,5 +209,13 @@ class BadPackageNameCheckTest {
     verify(check).scanWithoutParsing(any());
     verify(check).scanFile(any());
     assertThat(nextWriteCache.getData()).containsExactlyInAnyOrderEntriesOf(writeCache.getData());
+  }
+
+  private static String attributionSample(String fileName) {
+    return mainCodeSourcesPath("checks/badpackagename/" + fileName);
+  }
+
+  private static String expectedMessage(String packageName, String segment) {
+    return "Rename package \"" + packageName + "\": segment \"" + segment + "\" does not match the regular expression '" + DEFAULT_FORMAT + "'.";
   }
 }

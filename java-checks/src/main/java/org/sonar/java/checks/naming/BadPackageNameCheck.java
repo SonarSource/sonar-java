@@ -86,15 +86,32 @@ public class BadPackageNameCheck implements JavaFileScanner, EndOfAnalysis {
     if (pattern == null) {
       pattern = Pattern.compile(format, Pattern.DOTALL);
     }
-    if (!pattern.matcher(name).matches()) {
+    if (!pattern.matcher(name).matches() && lastSegmentViolatesFormat(name)) {
       badPackageNames.add(name);
     }
+  }
+
+  /**
+   * Tests the last segment after the longest matching prefix to preserve position-dependent formats.
+   */
+  private boolean lastSegmentViolatesFormat(String name) {
+    int lastDot = name.lastIndexOf('.');
+    String lastSegment = name.substring(lastDot + 1);
+    for (int dot = lastDot; dot >= 0; dot = name.lastIndexOf('.', dot - 1)) {
+      String prefix = name.substring(0, dot);
+      if (pattern.matcher(prefix).matches()) {
+        return !pattern.matcher(prefix + '.' + lastSegment).matches();
+      }
+    }
+    return !pattern.matcher(lastSegment).matches();
   }
 
   @Override
   public void endOfAnalysis(ModuleScannerContext context) {
     for (String badPackageName : badPackageNames) {
-      context.addIssueOnProject(this, "Rename package \"" + badPackageName + "\" to match the regular expression '" + format + "'.");
+      String lastSegment = badPackageName.substring(badPackageName.lastIndexOf('.') + 1);
+      context.addIssueOnProject(this, "Rename package \"" + badPackageName + "\": segment \"" + lastSegment
+        + "\" does not match the regular expression '" + format + "'.");
     }
     badPackageNames.clear();
   }
