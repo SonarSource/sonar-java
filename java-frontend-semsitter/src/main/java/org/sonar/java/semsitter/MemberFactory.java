@@ -286,7 +286,8 @@ final class MemberFactory {
 
   private JSymbol createMethod(String id, MemberId parsed, JTypeSymbol owner, String ownerName, boolean noLibraryMember) {
     JMethodSymbol method = new JMethodSymbol(sema, id, parsed.name());
-    boolean undeclaredOwner = sema.noLibraries() && noLibraryMember && !sema.declaresType(ownerName);
+    // Like ECJ, a method of a type no jar declares is unknown, unless the library table may name it.
+    boolean undeclaredOwner = (sema.noLibraries() || !JSema.frameworkTypes()) && noLibraryMember && !sema.declaresType(ownerName);
     method.owner(parsed.arityOnly() || undeclaredOwner ? Symbol.TypeSymbol.UNKNOWN_TYPE : owner);
     method.unknown(parsed.arityOnly() || undeclaredOwner);
     fillMethod(method, factOf(id), id);
