@@ -26,9 +26,9 @@ public class RedosCheck extends AbstractRedosCheck {
     "exponential runtime due to backtracking, cannot lead to denial of service.";
 
   @Override
-  Optional<String> buildMessage() {
+  Optional<String> buildMessage(BacktrackingType backtrackingType) {
     boolean optimized = isJava9OrHigher() && !regexContainsBackReference;
-    return switch (foundBacktrackingType) {
+    return switch (backtrackingType) {
       case ALWAYS_EXPONENTIAL -> Optional.of(MESSAGE);
       case QUADRATIC_WHEN_OPTIMIZED, LINEAR_WHEN_OPTIMIZED -> optimized ? Optional.empty() : Optional.of(MESSAGE);
       default -> Optional.empty();
