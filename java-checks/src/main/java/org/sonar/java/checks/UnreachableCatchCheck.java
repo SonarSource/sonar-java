@@ -69,58 +69,71 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       return;
     }
 
-    List<Type> remaining = new ArrayList<>(body.thrown);
-    List<Type> previousHandled = new ArrayList<>();
-    List<TypeTree> unreachableTypes = new ArrayList<>();
-    List<UnionTypeTree> unionTypes = new ArrayList<>();
-    Map<TypeTree, Type> typeByExceptions = new HashMap<>();
-    Map<TypeTree, Tree> reportTrees = new HashMap<>();
-
+    TryCatchState state = new TryCatchState(body.thrown);
     for (CatchTree catchTree : tryStatementTree.catches()) {
+      if (!state.recordCatch(catchTree)) {
+        return;
+      }
+    }
+
+    reportUnreachableCatch(state.unreachableTypes, state.typeByExceptions, state.reportTrees, state.unionTypes);
+  }
+
+  private static final class TryCatchState {
+    private final List<Type> allThrown;
+    private final List<Type> remaining;
+    private final List<Type> previousHandled = new ArrayList<>();
+    private final List<TypeTree> unreachableTypes = new ArrayList<>();
+    private final List<UnionTypeTree> unionTypes = new ArrayList<>();
+    private final Map<TypeTree, Type> typeByExceptions = new HashMap<>();
+    private final Map<TypeTree, Tree> reportTrees = new HashMap<>();
+
+    private TryCatchState(List<Type> thrown) {
+      this.allThrown = thrown;
+      this.remaining = new ArrayList<>(thrown);
+    }
+
+    private boolean recordCatch(CatchTree catchTree) {
       SyntaxToken catchKeyword = catchTree.catchKeyword();
       TypeTree caughtException = catchTree.parameter().type();
-
       boolean withinUnionType = caughtException.is(Tree.Kind.UNION_TYPE);
       if (withinUnionType) {
         reportTrees.put(caughtException, catchKeyword);
         unionTypes.add((UnionTypeTree) caughtException);
       }
-
       List<Type> handledInCatch = new ArrayList<>();
       for (TypeTree typeTree : caughtExceptionTypes(caughtException)) {
         Type type = typeTree.symbolType();
         if (type.isUnknown()) {
-          return;
+          return false;
         }
         typeByExceptions.put(typeTree, type);
         reportTrees.put(typeTree, withinUnionType ? typeTree : catchKeyword);
         handledInCatch.add(type);
-
-        if (isMaskedCatch(type, body.thrown, remaining, previousHandled)) {
+        if (isMaskedCatch(type)) {
           unreachableTypes.add(typeTree);
         }
       }
       remaining.removeIf(thrown -> handledInCatch.stream().anyMatch(thrown::isSubtypeOf));
       previousHandled.addAll(handledInCatch);
+      return true;
     }
 
-    reportUnreachableCatch(unreachableTypes, typeByExceptions, reportTrees, unionTypes);
-  }
+    private boolean isMaskedCatch(Type type) {
+      return isCheckedException(type)
+        && allThrown.stream().anyMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
+        && remaining.stream().noneMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
+        && previousHandled.stream().anyMatch(prev -> prev.isSubtypeOf(type));
+    }
 
-  private static boolean isMaskedCatch(Type type, List<Type> allThrown, List<Type> remaining, List<Type> previousHandled) {
-    return isCheckedException(type)
-      && allThrown.stream().anyMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
-      && remaining.stream().noneMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
-      && previousHandled.stream().anyMatch(prev -> prev.isSubtypeOf(type));
-  }
-
-  private static boolean isCheckedException(Type type) {
-    return type.isClass()
-      && type.isSubtypeOf("java.lang.Throwable")
-      && !type.isSubtypeOf("java.lang.RuntimeException")
-      && !type.isSubtypeOf("java.lang.Error")
-      && !type.is("java.lang.Exception")
-      && !type.is("java.lang.Throwable");
+    private static boolean isCheckedException(Type type) {
+      return type.isClass()
+        && type.isSubtypeOf("java.lang.Throwable")
+        && !type.isSubtypeOf("java.lang.RuntimeException")
+        && !type.isSubtypeOf("java.lang.Error")
+        && !type.is("java.lang.Exception")
+        && !type.is("java.lang.Throwable");
+    }
   }
 
   private static List<TypeTree> caughtExceptionTypes(TypeTree caughtException) {
@@ -200,17 +213,41 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
         unknown = true;
         return;
       }
-      List<Type> candidates = new ArrayList<>(List.of(type));
-      candidates.addAll(type.symbol().superTypes());
-      for (Type candidate : candidates) {
-        for (Symbol member : candidate.symbol().memberSymbols()) {
-          if (member instanceof Symbol.MethodSymbol method && "close".equals(method.name()) && method.parameterTypes().isEmpty()) {
-            addAll(method);
-            return;
-          }
-        }
+      if (addCloseFromSuperClasses(type.symbol()) || addCloseFromInterfaces(type.symbol())) {
+        return;
       }
       unknown = true;
+    }
+
+    private boolean addCloseFromSuperClasses(Symbol.TypeSymbol start) {
+      Symbol.TypeSymbol current = start;
+      while (current != null && !current.isUnknown()) {
+        if (addDeclaredClose(current)) {
+          return true;
+        }
+        Type superClass = current.superClass();
+        current = superClass == null ? null : superClass.symbol();
+      }
+      return false;
+    }
+
+    private boolean addCloseFromInterfaces(Symbol.TypeSymbol start) {
+      for (Type supertype : start.superTypes()) {
+        if (supertype.symbol().isInterface() && addDeclaredClose(supertype.symbol())) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    private boolean addDeclaredClose(Symbol.TypeSymbol owner) {
+      for (Symbol member : owner.memberSymbols()) {
+        if (member instanceof Symbol.MethodSymbol method && "close".equals(method.name()) && method.parameterTypes().isEmpty()) {
+          addAll(method);
+          return true;
+        }
+      }
+      return false;
     }
 
     private void addAll(Symbol.MethodSymbol method) {
@@ -264,6 +301,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
     @Override
     public void visitLambdaExpression(LambdaExpressionTree tree) {
+      // Exceptions thrown inside a lambda body do not propagate to the enclosing try statement.
     }
 
     @Override
@@ -273,6 +311,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
     @Override
     public void visitClass(ClassTree tree) {
+      // Exceptions thrown inside a nested or anonymous class do not propagate to the enclosing try statement.
     }
   }
 

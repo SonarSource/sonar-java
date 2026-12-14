@@ -305,4 +305,37 @@ public class UnreachableCatchCheck {
     }
   }
 
+  static class MyStringReader extends java.io.StringReader {
+    MyStringReader(String s) {
+      super(s);
+    }
+  }
+
+  void resourceInheritedClose() {
+    try (MyStringReader r = new MyStringReader("")) {
+      throw new java.io.FileNotFoundException();
+    } catch (java.io.FileNotFoundException e) {
+    } catch (java.io.IOException e) { // Noncompliant
+    }
+  }
+
+  void interfaceResourceAndNestedConstructs(java.io.Closeable closeable) {
+    try (java.io.Closeable c = closeable) {
+      Runnable r = () -> { };
+      Runnable m = this::takeNoArgs;
+      class Local { }
+      try {
+        throw new ExtendsCustomException();
+      } catch (ExtendsCustomException ignored) {
+      } finally {
+        takeNoArgs();
+      }
+    } catch (java.io.IOException e) {
+    } catch (Exception e) {
+    }
+  }
+
+  void takeNoArgs() {
+  }
+
 }
