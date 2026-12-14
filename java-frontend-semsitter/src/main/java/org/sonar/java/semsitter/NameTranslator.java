@@ -226,7 +226,8 @@ final class NameTranslator extends TranslatorPart {
     Symbol owner = qualifierSymbol(qualifier);
     String candidate;
     if (owner.isTypeSymbol() && !owner.isUnknown()) {
-      candidate = owner.type().fullyQualifiedName() + "$" + identifier.name();
+      // a member type of the qualifier may be one it inherits
+      candidate = memberTypeOf(owner.type(), identifier.name(), new HashSet<>());
     } else if (owner.isUnknown() || owner.isPackageSymbol()) {
       String prefix = dottedName(qualifier);
       candidate = prefix.isEmpty() ? null : (prefix + "." + identifier.name());
