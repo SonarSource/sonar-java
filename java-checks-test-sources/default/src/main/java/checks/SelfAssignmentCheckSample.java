@@ -144,3 +144,30 @@ enum SelfAssignmentCheckSampleEnum {
     a = a; // Noncompliant
   }
 }
+
+class SelfAssignmentSemanticCases {
+  static int staticField;
+  volatile int volatileField;
+  int field;
+
+  class SubInner extends SelfAssignmentSemanticCases {
+    void copyToOuter() {
+      SelfAssignmentSemanticCases.this.field = field; // Compliant
+    }
+  }
+
+  void cases(SelfAssignmentSemanticCases other, int[] arr) {
+    SelfAssignmentSemanticCases.staticField = staticField; // Noncompliant
+    checks.SelfAssignmentSemanticCases.staticField = staticField; // Noncompliant
+    this.volatileField = volatileField; // Compliant
+    other.field = field; // Compliant
+    other().field = field; // Compliant
+    arr[0] = field; // Compliant
+    int chained = this.field = field; // Compliant
+    this.field = other.field; // Compliant
+  }
+
+  SelfAssignmentSemanticCases other() {
+    return this;
+  }
+}

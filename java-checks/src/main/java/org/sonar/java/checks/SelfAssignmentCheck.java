@@ -94,7 +94,7 @@ public class SelfAssignmentCheck extends IssuableSubscriptionVisitor {
     }
     if (qualifier.is(Tree.Kind.MEMBER_SELECT)) {
       IdentifierTree identifier = ((MemberSelectExpressionTree) qualifier).identifier();
-      return "this".equals(identifier.name()) || identifier.symbol().isTypeSymbol();
+      return !"this".equals(identifier.name()) && identifier.symbol().isTypeSymbol();
     }
     return false;
   }
