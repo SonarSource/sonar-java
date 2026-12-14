@@ -387,6 +387,63 @@ class ConverterCoverageTest {
     assertThat(countNodes(unit)).isGreaterThan(150);
   }
 
+  private static final String INFERENCE_CONSTRUCTS = """
+    package p.cov;
+
+    import java.util.*;
+    import java.util.function.*;
+    import java.util.stream.*;
+
+    public class InferenceConstructs {
+      static <T> T pick(T a, T b) { return a; }
+      static <T, R> List<R> transform(List<T> items, Function<? super T, ? extends R> fn) {
+        return items.stream().map(fn).collect(Collectors.toList());
+      }
+      static <T> Optional<T> wrap(T value) { return Optional.ofNullable(value); }
+      static void overloaded(Consumer<String> c) {}
+      static void overloaded(Function<String, Integer> f) {}
+      static <T> void consumeBox(List<T> list, Consumer<T> consumer) { list.forEach(consumer); }
+
+      List<String> diamondReturn(boolean flag) {
+        if (flag) {
+          return new ArrayList<>();
+        }
+        return flag ? new ArrayList<>() : Collections.emptyList();
+      }
+
+      Map<String, Integer> run(List<String> input, boolean cond) {
+        List<Integer> lengths = transform(input, s -> s.length());
+        List<Integer> lengthsRef = transform(input, String::length);
+        Optional<Integer> mapped = wrap("hello").map(String::length).filter(n -> n > 0);
+        int orElse = mapped.orElseGet(() -> 0);
+        List<String> sorted = input.stream()
+          .filter(s -> !s.isEmpty())
+          .sorted(Comparator.comparing(String::length))
+          .toList();
+        overloaded(s -> System.out.println(s));
+        overloaded(s -> s.length());
+        overloaded(String::length);
+        consumeBox(new ArrayList<>(input), s -> System.out.println(s.trim()));
+        List<String> anonDiamond = new ArrayList<>() {};
+        Map<String, Integer> byLen = input.stream().collect(Collectors.toMap(Function.identity(), String::length));
+        Map<Integer, List<String>> grouped = input.stream().collect(Collectors.groupingBy(String::length));
+        List<String> ofList = List.of("a", "b");
+        String picked = pick("a", cond ? "b" : "c");
+        Map<String, Integer> result = new HashMap<>();
+        result.put(picked, lengths.size() + lengthsRef.size() + orElse + sorted.size() + anonDiamond.size() + byLen.size() + grouped.size() + ofList.size());
+        return result;
+      }
+    }
+    """;
+
+  @Test
+  void converts_type_inference_and_poly_expressions() {
+    JTypeFixtures.ServerDocument parsed = parse("InferenceConstructs.java", INFERENCE_CONSTRUCTS, 21);
+    CompilationUnitTree unit = convert(parsed.document(), parsed.types(), 21);
+    assertThat(unit.types()).hasSize(1);
+    assertThat(countNodes(unit)).isGreaterThan(150);
+  }
+
   @Test
   void converts_module_info_and_package_info() {
     JTypeFixtures.ServerDocument mod = parse("module-info.java", MODULE_INFO, 21);
