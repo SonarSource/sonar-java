@@ -17,20 +17,68 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Remove this unnecessary cast to \"IdentityConverter\"."
+        "text" : "Remove this unnecessary cast to \"Object\"."
       },
       "locations" : [ {
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Converter.java",
+            "uri" : "guava:src/com/google/common/collect/ImmutableTable.java",
             "index" : -1
           },
           "region" : {
-            "startLine" : 456,
-            "startColumn" : 12,
-            "endLine" : 456,
-            "endColumn" : 34
+            "startLine" : 101,
+            "startColumn" : 24,
+            "endLine" : 101,
+            "endColumn" : 27
+          }
+        }
+      } ],
+      "rank" : -1.0
+    }, {
+      "ruleId" : "java:S1905",
+      "ruleIndex" : -1,
+      "kind" : "fail",
+      "level" : "warning",
+      "message" : {
+        "text" : "Remove this unnecessary cast to \"Object\"."
+      },
+      "locations" : [ {
+        "id" : -1,
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "guava:src/com/google/common/collect/ImmutableTable.java",
+            "index" : -1
+          },
+          "region" : {
+            "startLine" : 101,
+            "startColumn" : 46,
+            "endLine" : 101,
+            "endColumn" : 49
+          }
+        }
+      } ],
+      "rank" : -1.0
+    }, {
+      "ruleId" : "java:S1905",
+      "ruleIndex" : -1,
+      "kind" : "fail",
+      "level" : "warning",
+      "message" : {
+        "text" : "Remove this unnecessary cast to \"Object\"."
+      },
+      "locations" : [ {
+        "id" : -1,
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "guava:src/com/google/common/collect/ImmutableTable.java",
+            "index" : -1
+          },
+          "region" : {
+            "startLine" : 101,
+            "startColumn" : 71,
+            "endLine" : 101,
+            "endColumn" : 74
           }
         }
       } ],
@@ -78,54 +126,6 @@
             "startLine" : 570,
             "startColumn" : 15,
             "endLine" : 570,
-            "endColumn" : 23
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1905",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Remove this unnecessary cast to \"long\"."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/hash/Murmur3_128HashFunction.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 136,
-            "startColumn" : 17,
-            "endLine" : 136,
-            "endColumn" : 23
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1905",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Remove this unnecessary cast to \"long\"."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/hash/Murmur3_128HashFunction.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 153,
-            "startColumn" : 17,
-            "endLine" : 153,
             "endColumn" : 23
           }
         }
