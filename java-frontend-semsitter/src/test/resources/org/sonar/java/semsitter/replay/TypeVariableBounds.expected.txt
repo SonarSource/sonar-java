@@ -206,7 +206,7 @@ IDENTIFIER @21:22 id seen collect.seen [v package] : java.util.HashSet<TypeVaria
 TOKEN @21:22
 TOKEN @21:27
 NEW_CLASS @21:29 new HashSet.<init> [m public] : ? () returns void throws [] sig java.util.HashSet#<init>()V : java.util.HashSet<TypeVariableBounds$Element>
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashSet flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashSet flags [public] overridden [AbstractSet.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @21:29
 PARAMETERIZED_TYPE @21:33 : java.util.HashSet<TypeVariableBounds$Element>
 IDENTIFIER @21:33 id HashSet HashSet.<init> [m public] : ? () returns void throws [] sig java.util.HashSet#<init>()V : java.util.HashSet<TypeVariableBounds$Element>

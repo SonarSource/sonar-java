@@ -667,7 +667,7 @@ TOKEN @48:29
 THROW_STATEMENT @49:7
 TOKEN @49:7
 NEW_CLASS @49:13 new IllegalStateException.<init> [m public] : ? (java.lang.Throwable) returns void throws [] sig java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V : java.lang.IllegalStateException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IllegalStateException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IllegalStateException flags [public] overridden [RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @49:13
 IDENTIFIER @49:17 id IllegalStateException IllegalStateException.<init> [m public] : ? (java.lang.Throwable) returns void throws [] sig java.lang.IllegalStateException#<init>(Ljava/lang/Throwable;)V : java.lang.IllegalStateException
 TOKEN @49:17
@@ -999,7 +999,7 @@ IDENTIFIER @78:26 id counts effectivelyFinal.counts [v package] : java.util.Map<
 TOKEN @78:26
 TOKEN @78:33
 NEW_CLASS @78:35 new HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<java.lang.String,java.lang.Integer>
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [AbstractMap.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @78:35
 PARAMETERIZED_TYPE @78:39 : java.util.HashMap<java.lang.String,java.lang.Integer>
 IDENTIFIER @78:39 id HashMap HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<java.lang.String,java.lang.Integer>

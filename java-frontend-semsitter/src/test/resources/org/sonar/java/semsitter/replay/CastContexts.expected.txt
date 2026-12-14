@@ -959,7 +959,7 @@ TOKEN @83:9
 THROW_STATEMENT @84:7
 TOKEN @84:7
 NEW_CLASS @84:13 new FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
-  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [IOException.<init>[], Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @84:13
 IDENTIFIER @84:17 id FileNotFoundException FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
 TOKEN @84:17
@@ -1189,7 +1189,7 @@ TOKEN @104:11
 THROW_STATEMENT @105:9
 TOKEN @105:9
 NEW_CLASS @105:15 new FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
-  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [IOException.<init>[], Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @105:15
 IDENTIFIER @105:19 id FileNotFoundException FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
 TOKEN @105:19
@@ -1327,7 +1327,7 @@ TOKEN @119:27
 THROW_STATEMENT @120:9
 TOKEN @120:9
 NEW_CLASS @120:15 new FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
-  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [IOException.<init>[], Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @120:15
 IDENTIFIER @120:19 id FileNotFoundException FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
 TOKEN @120:19

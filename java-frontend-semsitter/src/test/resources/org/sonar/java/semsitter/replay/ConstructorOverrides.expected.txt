@@ -1,0 +1,333 @@
+COMPILATION_UNIT @1:1
+CLASS @1:1 class .ConstructorOverrides [t package] : ConstructorOverrides super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ConstructorOverrides flags [package] members [<init>, Failure, Narrower, Same] lookupToString 0 outermost ConstructorOverrides annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring ConstructorOverrides
+MODIFIERS
+TOKEN @1:1
+IDENTIFIER @1:7 id ConstructorOverrides .ConstructorOverrides [t package] : ConstructorOverrides : ConstructorOverrides
+TOKEN @1:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @1:28
+CLASS @2:3 class ConstructorOverrides.Failure [t static package] : ConstructorOverrides$Failure super java.lang.RuntimeException interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ConstructorOverrides flags [static, package] members [<init>, <init>, <init>] lookupToString 0 outermost ConstructorOverrides annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.lang.Throwable] superTypes [java.io.Serializable, java.lang.Exception, java.lang.Object, java.lang.RuntimeException, java.lang.Throwable] numerical false wrapper false raw false declaring Failure
+MODIFIERS @2:3
+TOKEN @2:3
+TOKEN @2:10
+IDENTIFIER @2:16 id Failure ConstructorOverrides.Failure [t static package] : ConstructorOverrides$Failure : ConstructorOverrides$Failure
+TOKEN @2:16
+TYPE_PARAMETERS
+TOKEN @2:24
+IDENTIFIER @2:32 id RuntimeException java.lang.RuntimeException [t public] : java.lang.RuntimeException : java.lang.RuntimeException
+TOKEN @2:32
+LIST
+LIST
+TOKEN @2:49
+CONSTRUCTOR @3:5 method Failure.<init> [m public] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;)V overrides true
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [public] overridden [RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [message] parameterMetadata []
+MODIFIERS @3:5
+TOKEN @3:5
+TYPE_PARAMETERS
+IDENTIFIER @3:12 id Failure Failure.<init> [m public] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;)V : void
+TOKEN @3:12
+TOKEN @3:19
+VARIABLE @3:20 var <init>.message [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Failure#<init>(Ljava/lang/String;)V [public] returns void parameters 1 thrown 0 overridden 3 declared true usages 1 metadata 0 enclosing Failure type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @3:20 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @3:20
+IDENTIFIER @3:27 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @3:27
+TOKEN @3:34
+BLOCK @3:36
+TOKEN @3:36
+EXPRESSION_STATEMENT @4:7
+METHOD_INVOCATION @4:7 call RuntimeException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;)V : java.lang.RuntimeException
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+IDENTIFIER @4:7 id super RuntimeException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;)V : ?
+TOKEN @4:7
+ARGUMENTS @4:12
+TOKEN @4:12
+IDENTIFIER @4:13 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @4:13
+TOKEN @4:20
+TOKEN @4:21
+TOKEN @5:5
+CONSTRUCTOR @7:5 method Failure.<init> [m protected] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [message, cause] parameterMetadata []
+MODIFIERS @7:5
+TOKEN @7:5
+TYPE_PARAMETERS
+IDENTIFIER @7:15 id Failure Failure.<init> [m protected] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : void
+TOKEN @7:15
+TOKEN @7:22
+VARIABLE @7:23 var <init>.message [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Failure#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V [protected] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Failure type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @7:23 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @7:23
+IDENTIFIER @7:30 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @7:30
+TOKEN @7:37
+VARIABLE @7:39 var <init>.cause [v package] : java.lang.Throwable
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Failure#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V [protected] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Failure type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @7:39 id Throwable java.lang.Throwable [t public] : java.lang.Throwable : java.lang.Throwable
+TOKEN @7:39
+IDENTIFIER @7:49 id cause <init>.cause [v package] : java.lang.Throwable : java.lang.Throwable
+TOKEN @7:49
+TOKEN @7:54
+BLOCK @7:56
+TOKEN @7:56
+EXPRESSION_STATEMENT @8:7
+METHOD_INVOCATION @8:7 call RuntimeException.<init> [m public] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : java.lang.RuntimeException
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0, arg1] parameterMetadata []
+IDENTIFIER @8:7 id super RuntimeException.<init> [m public] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : ?
+TOKEN @8:7
+ARGUMENTS @8:12
+TOKEN @8:12
+IDENTIFIER @8:13 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @8:13
+TOKEN @8:20
+IDENTIFIER @8:22 id cause <init>.cause [v package] : java.lang.Throwable : java.lang.Throwable
+TOKEN @8:22
+TOKEN @8:27
+TOKEN @8:28
+TOKEN @9:5
+CONSTRUCTOR @11:5 method Failure.<init> [m package] : ? (int) returns void throws [] sig ConstructorOverrides$Failure#<init>(I)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [code] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @11:5 id Failure Failure.<init> [m package] : ? (int) returns void throws [] sig ConstructorOverrides$Failure#<init>(I)V : void
+TOKEN @11:5
+TOKEN @11:12
+VARIABLE @11:13 var <init>.code [v package] : int
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Failure#<init>(I)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing Failure type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @11:13 : int
+TOKEN @11:13
+IDENTIFIER @11:17 id code <init>.code [v package] : int : int
+TOKEN @11:17
+TOKEN @11:21
+BLOCK @11:23
+TOKEN @11:23
+EXPRESSION_STATEMENT @12:7
+METHOD_INVOCATION @12:7 call RuntimeException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;)V : java.lang.RuntimeException
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+IDENTIFIER @12:7 id super RuntimeException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;)V : ?
+TOKEN @12:7
+ARGUMENTS @12:12
+TOKEN @12:12
+PLUS @12:13 : java.lang.String
+STRING_LITERAL @12:13 : java.lang.String = code 
+TOKEN @12:13
+TOKEN @12:21
+IDENTIFIER @12:23 id code <init>.code [v package] : int : int
+TOKEN @12:23
+TOKEN @12:27
+TOKEN @12:28
+TOKEN @13:5
+TOKEN @14:3
+CLASS @16:3 class ConstructorOverrides.Same [t static package] : ConstructorOverrides$Same super ConstructorOverrides$Failure interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ConstructorOverrides flags [static, package] members [<init>, <init>, <init>] lookupToString 0 outermost ConstructorOverrides annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.lang.Throwable] superTypes [ConstructorOverrides$Failure, java.io.Serializable, java.lang.Exception, java.lang.Object, java.lang.RuntimeException, java.lang.Throwable] numerical false wrapper false raw false declaring Same
+MODIFIERS @16:3
+TOKEN @16:3
+TOKEN @16:10
+IDENTIFIER @16:16 id Same ConstructorOverrides.Same [t static package] : ConstructorOverrides$Same : ConstructorOverrides$Same
+TOKEN @16:16
+TYPE_PARAMETERS
+TOKEN @16:21
+IDENTIFIER @16:29 id Failure ConstructorOverrides.Failure [t static package] : ConstructorOverrides$Failure : ConstructorOverrides$Failure
+TOKEN @16:29
+LIST
+LIST
+TOKEN @16:37
+CONSTRUCTOR @17:5 method Same.<init> [m public] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Same#<init>(Ljava/lang/String;)V overrides true
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [public] overridden [Failure.<init>[], RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [message] parameterMetadata []
+MODIFIERS @17:5
+TOKEN @17:5
+TYPE_PARAMETERS
+IDENTIFIER @17:12 id Same Same.<init> [m public] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Same#<init>(Ljava/lang/String;)V : void
+TOKEN @17:12
+TOKEN @17:16
+VARIABLE @17:17 var <init>.message [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Same#<init>(Ljava/lang/String;)V [public] returns void parameters 1 thrown 0 overridden 4 declared true usages 0 metadata 0 enclosing Same type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @17:17 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @17:17
+IDENTIFIER @17:24 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @17:24
+TOKEN @17:31
+BLOCK @17:33
+TOKEN @17:33
+EXPRESSION_STATEMENT @18:7
+METHOD_INVOCATION @18:7 call Failure.<init> [m public] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;)V : ConstructorOverrides$Failure
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [public] overridden [RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [message] parameterMetadata []
+IDENTIFIER @18:7 id super Failure.<init> [m public] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;)V : ?
+TOKEN @18:7
+ARGUMENTS @18:12
+TOKEN @18:12
+IDENTIFIER @18:13 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @18:13
+TOKEN @18:20
+TOKEN @18:21
+TOKEN @19:5
+CONSTRUCTOR @21:5 method Same.<init> [m public] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig ConstructorOverrides$Same#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V overrides true
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [public] overridden [Failure.<init>[], RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [message, cause] parameterMetadata []
+MODIFIERS @21:5
+TOKEN @21:5
+TYPE_PARAMETERS
+IDENTIFIER @21:12 id Same Same.<init> [m public] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig ConstructorOverrides$Same#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : void
+TOKEN @21:12
+TOKEN @21:16
+VARIABLE @21:17 var <init>.message [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Same#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V [public] returns void parameters 2 thrown 0 overridden 4 declared true usages 0 metadata 0 enclosing Same type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:17 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @21:17
+IDENTIFIER @21:24 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @21:24
+TOKEN @21:31
+VARIABLE @21:33 var <init>.cause [v package] : java.lang.Throwable
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Same#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V [public] returns void parameters 2 thrown 0 overridden 4 declared true usages 0 metadata 0 enclosing Same type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:33 id Throwable java.lang.Throwable [t public] : java.lang.Throwable : java.lang.Throwable
+TOKEN @21:33
+IDENTIFIER @21:43 id cause <init>.cause [v package] : java.lang.Throwable : java.lang.Throwable
+TOKEN @21:43
+TOKEN @21:48
+BLOCK @21:50
+TOKEN @21:50
+EXPRESSION_STATEMENT @22:7
+METHOD_INVOCATION @22:7 call Failure.<init> [m protected] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : ConstructorOverrides$Failure
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [message, cause] parameterMetadata []
+IDENTIFIER @22:7 id super Failure.<init> [m protected] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig ConstructorOverrides$Failure#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : ?
+TOKEN @22:7
+ARGUMENTS @22:12
+TOKEN @22:12
+IDENTIFIER @22:13 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @22:13
+TOKEN @22:20
+IDENTIFIER @22:22 id cause <init>.cause [v package] : java.lang.Throwable : java.lang.Throwable
+TOKEN @22:22
+TOKEN @22:27
+TOKEN @22:28
+TOKEN @23:5
+CONSTRUCTOR @25:5 method Same.<init> [m package] : ? (int) returns void throws [] sig ConstructorOverrides$Same#<init>(I)V overrides true
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [package] overridden [Failure.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [code] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @25:5 id Same Same.<init> [m package] : ? (int) returns void throws [] sig ConstructorOverrides$Same#<init>(I)V : void
+TOKEN @25:5
+TOKEN @25:9
+VARIABLE @25:10 var <init>.code [v package] : int
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Same flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Same#<init>(I)V [package] returns void parameters 1 thrown 0 overridden 1 declared true usages 0 metadata 0 enclosing Same type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @25:10 : int
+TOKEN @25:10
+IDENTIFIER @25:14 id code <init>.code [v package] : int : int
+TOKEN @25:14
+TOKEN @25:18
+BLOCK @25:20
+TOKEN @25:20
+EXPRESSION_STATEMENT @26:7
+METHOD_INVOCATION @26:7 call Failure.<init> [m package] : ? (int) returns void throws [] sig ConstructorOverrides$Failure#<init>(I)V : ConstructorOverrides$Failure
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Failure flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [code] parameterMetadata []
+IDENTIFIER @26:7 id super Failure.<init> [m package] : ? (int) returns void throws [] sig ConstructorOverrides$Failure#<init>(I)V : ?
+TOKEN @26:7
+ARGUMENTS @26:12
+TOKEN @26:12
+IDENTIFIER @26:13 id code <init>.code [v package] : int : int
+TOKEN @26:13
+TOKEN @26:17
+TOKEN @26:18
+TOKEN @27:5
+TOKEN @28:3
+CLASS @30:3 class ConstructorOverrides.Narrower [t static package] : ConstructorOverrides$Narrower super java.lang.RuntimeException interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ConstructorOverrides flags [static, package] members [<init>, <init>] lookupToString 0 outermost ConstructorOverrides annotation false subtypeOf [java.lang.Object, java.io.Serializable, java.lang.Throwable] superTypes [java.io.Serializable, java.lang.Exception, java.lang.Object, java.lang.RuntimeException, java.lang.Throwable] numerical false wrapper false raw false declaring Narrower
+MODIFIERS @30:3
+TOKEN @30:3
+TOKEN @30:10
+IDENTIFIER @30:16 id Narrower ConstructorOverrides.Narrower [t static package] : ConstructorOverrides$Narrower : ConstructorOverrides$Narrower
+TOKEN @30:16
+TYPE_PARAMETERS
+TOKEN @30:25
+IDENTIFIER @30:33 id RuntimeException java.lang.RuntimeException [t public] : java.lang.RuntimeException : java.lang.RuntimeException
+TOKEN @30:33
+LIST
+LIST
+TOKEN @30:50
+CONSTRUCTOR @31:5 method Narrower.<init> [m protected] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Narrower#<init>(Ljava/lang/String;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Narrower flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [message] parameterMetadata []
+MODIFIERS @31:5
+TOKEN @31:5
+TYPE_PARAMETERS
+IDENTIFIER @31:15 id Narrower Narrower.<init> [m protected] : ? (java.lang.String) returns void throws [] sig ConstructorOverrides$Narrower#<init>(Ljava/lang/String;)V : void
+TOKEN @31:15
+TOKEN @31:23
+VARIABLE @31:24 var <init>.message [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Narrower flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Narrower#<init>(Ljava/lang/String;)V [protected] returns void parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Narrower type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @31:24 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @31:24
+IDENTIFIER @31:31 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @31:31
+TOKEN @31:38
+BLOCK @31:40
+TOKEN @31:40
+EXPRESSION_STATEMENT @32:7
+METHOD_INVOCATION @32:7 call RuntimeException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;)V : java.lang.RuntimeException
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+IDENTIFIER @32:7 id super RuntimeException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;)V : ?
+TOKEN @32:7
+ARGUMENTS @32:12
+TOKEN @32:12
+IDENTIFIER @32:13 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @32:13
+TOKEN @32:20
+TOKEN @32:21
+TOKEN @33:5
+CONSTRUCTOR @35:5 method Narrower.<init> [m public] : ? (java.lang.Throwable,java.lang.String) returns void throws [] sig ConstructorOverrides$Narrower#<init>(Ljava/lang/Throwable;Ljava/lang/String;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Narrower flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [cause, message] parameterMetadata []
+MODIFIERS @35:5
+TOKEN @35:5
+TYPE_PARAMETERS
+IDENTIFIER @35:12 id Narrower Narrower.<init> [m public] : ? (java.lang.Throwable,java.lang.String) returns void throws [] sig ConstructorOverrides$Narrower#<init>(Ljava/lang/Throwable;Ljava/lang/String;)V : void
+TOKEN @35:12
+TOKEN @35:20
+VARIABLE @35:21 var <init>.cause [v package] : java.lang.Throwable
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Narrower flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Narrower#<init>(Ljava/lang/Throwable;Ljava/lang/String;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Narrower type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @35:21 id Throwable java.lang.Throwable [t public] : java.lang.Throwable : java.lang.Throwable
+TOKEN @35:21
+IDENTIFIER @35:31 id cause <init>.cause [v package] : java.lang.Throwable : java.lang.Throwable
+TOKEN @35:31
+TOKEN @35:36
+VARIABLE @35:38 var <init>.message [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Narrower flags [package] local true parameter true effectivelyFinal true constant null owner <init> ConstructorOverrides$Narrower#<init>(Ljava/lang/Throwable;Ljava/lang/String;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Narrower type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @35:38 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @35:38
+IDENTIFIER @35:45 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @35:45
+TOKEN @35:52
+BLOCK @35:54
+TOKEN @35:54
+EXPRESSION_STATEMENT @36:7
+METHOD_INVOCATION @36:7 call RuntimeException.<init> [m public] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : java.lang.RuntimeException
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0, arg1] parameterMetadata []
+IDENTIFIER @36:7 id super RuntimeException.<init> [m public] : ? (java.lang.String,java.lang.Throwable) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/String;Ljava/lang/Throwable;)V : ?
+TOKEN @36:7
+ARGUMENTS @36:12
+TOKEN @36:12
+IDENTIFIER @36:13 id message <init>.message [v package] : java.lang.String : java.lang.String
+TOKEN @36:13
+TOKEN @36:20
+IDENTIFIER @36:22 id cause <init>.cause [v package] : java.lang.Throwable : java.lang.Throwable
+TOKEN @36:22
+TOKEN @36:27
+TOKEN @36:28
+TOKEN @37:5
+TOKEN @38:3
+TOKEN @39:1
+TOKEN @40:1

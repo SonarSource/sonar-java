@@ -571,7 +571,7 @@ TOKEN @61:15
 THROW_STATEMENT @61:18
 TOKEN @61:18
 NEW_CLASS @61:24 new IllegalStateException.<init> [m public] : ? () returns void throws [] sig java.lang.IllegalStateException#<init>()V : java.lang.IllegalStateException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IllegalStateException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IllegalStateException flags [public] overridden [RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @61:24
 IDENTIFIER @61:28 id IllegalStateException IllegalStateException.<init> [m public] : ? () returns void throws [] sig java.lang.IllegalStateException#<init>()V : java.lang.IllegalStateException
 TOKEN @61:28
@@ -676,7 +676,7 @@ TOKEN @65:66
 THROW_STATEMENT @66:7
 TOKEN @66:7
 NEW_CLASS @66:13 new RuntimeException.<init> [m public] : ? (java.lang.Throwable) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/Throwable;)V : java.lang.RuntimeException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RuntimeException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @66:13
 IDENTIFIER @66:17 id RuntimeException RuntimeException.<init> [m public] : ? (java.lang.Throwable) returns void throws [] sig java.lang.RuntimeException#<init>(Ljava/lang/Throwable;)V : java.lang.RuntimeException
 TOKEN @66:17

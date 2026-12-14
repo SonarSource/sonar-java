@@ -292,7 +292,7 @@ IDENTIFIER @29:11 id items Generics.items [v package] : java.util.List<T erasure
 TOKEN @29:11
 TOKEN @29:17
 NEW_CLASS @29:19 new ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList<T erasure java.lang.Object>
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [AbstractList.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @29:19
 PARAMETERIZED_TYPE @29:23 : java.util.ArrayList<T erasure java.lang.Object>
 IDENTIFIER @29:23 id ArrayList ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList<T erasure java.lang.Object>
@@ -328,7 +328,7 @@ IDENTIFIER @30:30 id map Generics.map [v package] : java.util.Map<java.lang.Stri
 TOKEN @30:30
 TOKEN @30:34
 NEW_CLASS @30:36 new HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<java.lang.String,java.util.List<java.lang.Integer>>
-  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [AbstractMap.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @30:36
 PARAMETERIZED_TYPE @30:40 : java.util.HashMap<java.lang.String,java.util.List<java.lang.Integer>>
 IDENTIFIER @30:40 id HashMap HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<java.lang.String,java.util.List<java.lang.Integer>>
@@ -938,7 +938,7 @@ IDENTIFIER @54:15 id result invert.result [v package] : java.util.Map<V erasure 
 TOKEN @54:15
 TOKEN @54:22
 NEW_CLASS @54:24 new HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<V erasure java.lang.Object,K erasure java.lang.Object>
-  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [AbstractMap.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @54:24
 PARAMETERIZED_TYPE @54:28 : java.util.HashMap<V erasure java.lang.Object,K erasure java.lang.Object>
 IDENTIFIER @54:28 id HashMap HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<V erasure java.lang.Object,K erasure java.lang.Object>

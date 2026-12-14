@@ -183,8 +183,8 @@ TOKEN @20:63
 LIST
 LIST
 TOKEN @20:65
-CONSTRUCTOR @21:5 method Builder.<init> [m package] : ? () returns void throws [] sig Base16$Builder#<init>()V overrides false
-  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Builder flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+CONSTRUCTOR @21:5 method Builder.<init> [m package] : ? () returns void throws [] sig Base16$Builder#<init>()V overrides true
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Builder flags [package] overridden [AbstractBuilder.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 MODIFIERS
 TYPE_PARAMETERS
 IDENTIFIER @21:5 id Builder Builder.<init> [m package] : ? () returns void throws [] sig Base16$Builder#<init>()V : void
