@@ -201,4 +201,34 @@ class JTypeSymbolTest {
     assertThat(parameterized.symbol().isUnknown()).isFalse();
     assertThat(sema.lookup().membersNamed("p.LateChild", "work")).hasSize(1);
   }
+
+  @Test
+  void parameterized_view_substitutes_superclass_and_raw_declaring_type_is_not_parameterized() {
+    sema.ingestTypes(JsonParser.parseString("""
+      {
+        "p.GenBase": {"kind": "class", "typeParameters": 1, "typeVars": ["T"], "members": []},
+        "p.GenSub": {
+          "kind": "class",
+          "typeParameters": 1,
+          "typeVars": ["E"],
+          "super": "p.GenBase",
+          "superType": {"id": "p.GenBase", "args": [{"id": "E", "kind": "typevar"}]},
+          "members": []
+        }
+      }
+      """).getAsJsonObject());
+
+    JTypeSymbol sub = sema.typeSymbol("p.GenSub");
+    JType stringType = (JType) sema.getClassType("java.lang.String");
+    JType subString = JType.named(sema, "p.GenSub", List.of(stringType));
+    Type superOfView = subString.symbol().superClass();
+
+    assertThat(superOfView).isNotNull();
+    assertThat(superOfView.isParameterized()).isTrue();
+    assertThat(superOfView.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.String");
+
+    JType rawSub = sema.rawNamed("p.GenSub");
+    JType declaring = sub.declaringType(rawSub);
+    assertThat(declaring.isParameterized()).isFalse();
+  }
 }

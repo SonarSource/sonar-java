@@ -161,7 +161,7 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     if (declaringType == null) {
       List<JType> variables = new ArrayList<>();
       for (int i = 0; i < typeParameterCount; i++) {
-        variables.add(JType.typeVar(sema, "T" + i, raw.fqn + "<" + i + ">"));
+        variables.add(JType.typeVar(sema, "T" + i, raw.fqn + "`" + typeParameterCount + "<T" + i + ">"));
       }
       declaringType = JType.named(sema, raw.fqn, variables);
     }
@@ -228,6 +228,9 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return hierarchy.superClass;
     }
     Type computed = computeSuperClass();
+    if (computed != null && generic != null && type().isParameterized()) {
+      computed = sema.substitution().instantiateSupertype(type(), computed);
+    }
     hierarchy.superClass = computed;
     hierarchy.superClassRevision = sema.typeRevision();
     return computed;
