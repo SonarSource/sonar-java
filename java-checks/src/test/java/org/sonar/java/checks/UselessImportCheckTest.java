@@ -136,6 +136,11 @@ class UselessImportCheckTest {
       .withCheck(new UselessImportCheck())
       .withoutSemantic()
       .verifyNoIssues();
+
+    CheckVerifier.newVerifier()
+      .onFile(nonCompilingTestSourcesPath("checks/UnreachableCatchCheck.java"))
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
   }
 
 }
