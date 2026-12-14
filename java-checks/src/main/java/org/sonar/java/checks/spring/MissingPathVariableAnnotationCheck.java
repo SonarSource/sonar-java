@@ -92,17 +92,18 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
       }
     }
 
-    Optional<Set<String>> modelAttributePathVariables = extractModelAttributePathVariables(clazzTree);
+    Set<String> modelAttributePathVariables = extractModelAttributePathVariables(clazzTree);
     checkParametersAndPathTemplate(methods, modelAttributePathVariables, requestMappingTemplateVariables);
   }
 
-  private static Optional<Set<String>> extractModelAttributePathVariables(ClassTree clazz) {
+  @Nullable
+  private static Set<String> extractModelAttributePathVariables(ClassTree clazz) {
     Set<String> pathVariables = new HashSet<>();
     try {
       collectModelAttributePathVariables(clazz, pathVariables);
-      return Optional.of(pathVariables);
+      return pathVariables;
     } catch (DoNotReport ignored) {
-      return Optional.empty();
+      return null;
     }
   }
 
@@ -126,7 +127,7 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
     }
   }
 
-  private void checkParametersAndPathTemplate(List<MethodTree> methods, Optional<Set<String>> modelAttributePathVariables, Set<String> requestMappingTemplateVariables) {
+  private void checkParametersAndPathTemplate(List<MethodTree> methods, @Nullable Set<String> modelAttributePathVariables, Set<String> requestMappingTemplateVariables) {
     for (var method : methods) {
       if (!method.symbol().metadata().isAnnotatedWith(MODEL_ATTRIBUTE_ANNOTATION)) {
         try {
@@ -138,7 +139,7 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
     }
   }
 
-  private void checkParametersAndPathTemplate(MethodTree method, Optional<Set<String>> modelAttributePathVariables, Set<String> requestMappingTemplateVars) {
+  private void checkParametersAndPathTemplate(MethodTree method, @Nullable Set<String> modelAttributePathVariables, Set<String> requestMappingTemplateVars) {
     // we find path variable annotations and extract the name
     // example find : @PathVariable() String id and extract id
     List<ParameterInfo> methodParameters = new ArrayList<>();
@@ -191,7 +192,7 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
        */
       return;
     }
-    if (modelAttributePathVariables.isEmpty()) {
+    if (modelAttributePathVariables == null) {
       return;
     }
 
@@ -200,7 +201,7 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
       .map(ParameterInfo::value)
       .collect(Collectors.toSet());
     // Add properties inherited from @ModelAttribute methods
-    allPathVariables.addAll(modelAttributePathVariables.get());
+    allPathVariables.addAll(modelAttributePathVariables);
     // Add properties inherited from class and record parameters
     allPathVariables.addAll(extractClassAndRecordProperties(method));
 
