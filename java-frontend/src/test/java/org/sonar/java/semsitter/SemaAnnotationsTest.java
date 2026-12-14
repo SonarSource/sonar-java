@@ -89,7 +89,10 @@ class SemaAnnotationsTest {
     List<DeclaredAnnotation> declared = annotations.declaredAnnotations("p.A");
 
     assertThat(names(declared)).containsExactly("lib.Marker");
-    assertThat(declared.get(0).values()).isEmpty();
+    assertThat(declared.get(0).valuesKnown()).isFalse();
+    FactAnnotation instance = new FactAnnotation(sema, "lib.Marker", declared.get(0).values());
+    assertThat(instance.symbol().name()).isEqualTo("Marker");
+    assertThat(instance.values()).isEmpty();
     assertThat(annotations.declaredAnnotations("p.Other")).isEmpty();
     assertThat(annotations.declaredAnnotations(null)).isEmpty();
   }

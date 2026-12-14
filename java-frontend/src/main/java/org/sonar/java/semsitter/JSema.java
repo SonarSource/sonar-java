@@ -153,6 +153,14 @@ public final class JSema implements Sema {
     return caches.typeRevision;
   }
 
+  JsonObject fetchTypes(Set<String> names) {
+    return typeLoader.apply(names);
+  }
+
+  public boolean typesLoaded() {
+    return caches.typesLoaded;
+  }
+
   public void invalidateTypeCaches() {
     caches.typeRevision++;
     caches.subtypeCache.clear();
