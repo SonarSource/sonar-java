@@ -169,8 +169,7 @@ final class LambdaTranslator extends TranslatorPart {
   @Nullable
   Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
     if ("new".equals(reference.method().name())) {
-      Type created = reference.expression() instanceof TypeTree typeTree ? typeTree.symbolType() : null;
-      return created == null || created.isUnknown() || created.isRawType() || !(created.isClass() || created.isArray()) ? null : created;
+      return constructorReferenceResult(reference);
     }
     if (!(reference.method().symbol() instanceof JMethodSymbol method) || method.isUnknown() || "new".equals(method.name()) || "<init>".equals(method.name())) {
       return null;
@@ -183,6 +182,12 @@ final class LambdaTranslator extends TranslatorPart {
       return reference.expression() instanceof ExpressionTree receiver ? sema.functionalInference().boundReferenceResult(method, receiver.symbolType()) : null;
     }
     return returned == null || returned.isUnknown() || returned.isTypeVar() || returned.isVoid() ? null : returned;
+  }
+
+  @Nullable
+  private static Type constructorReferenceResult(MethodReferenceTreeImpl reference) {
+    Type created = reference.expression() instanceof TypeTree typeTree ? typeTree.symbolType() : null;
+    return created == null || created.isUnknown() || created.isRawType() || !(created.isClass() || created.isArray()) ? null : created;
   }
 
   PatternTree pattern(CstNode node) {
