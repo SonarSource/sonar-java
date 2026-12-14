@@ -124,4 +124,12 @@ class UselessImportCheckTest {
       .verifyIssues();
   }
 
+  @Test
+  void edge_cases() {
+    CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath("checks/UselessImportCheck/EdgeCases.java"))
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+  }
+
 }
