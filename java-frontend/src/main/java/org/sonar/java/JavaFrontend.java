@@ -42,6 +42,7 @@ import org.sonar.java.exceptions.ApiMismatchException;
 import org.sonar.java.filters.SonarJavaIssueFilter;
 import org.sonar.java.model.JParseResult;
 import org.sonar.java.model.JParser;
+import org.sonar.java.model.JParserFactory;
 import org.sonar.java.model.VisitorsBridge;
 import org.sonar.java.telemetry.Telemetry;
 import org.sonar.java.telemetry.TelemetryKey;
@@ -72,6 +73,7 @@ public class JavaFrontend {
   private final JavaVersion javaVersion;
   private final SonarComponents sonarComponents;
   private final Telemetry telemetry;
+  private final JParserFactory parserFactory;
   private final List<File> globalClasspath;
   private final JavaAstScanner astScanner;
   private final JavaAstScanner astScannerForTests;
@@ -79,9 +81,17 @@ public class JavaFrontend {
 
   public JavaFrontend(JavaVersion javaVersion, SonarComponents sonarComponents, Measurer measurer, Telemetry telemetry,
     JavaResourceLocator javaResourceLocator, @Nullable SonarJavaIssueFilter postAnalysisIssueFilter, JavaCheck... visitors) {
+    this(javaVersion, sonarComponents, measurer, telemetry, javaResourceLocator, postAnalysisIssueFilter,
+      JParser.Mode::create, visitors);
+  }
+
+  public JavaFrontend(JavaVersion javaVersion, SonarComponents sonarComponents, Measurer measurer, Telemetry telemetry, // NOSONAR
+    JavaResourceLocator javaResourceLocator, @Nullable SonarJavaIssueFilter postAnalysisIssueFilter, JParserFactory parserFactory,
+    JavaCheck... visitors) {
     this.javaVersion = javaVersion;
     this.sonarComponents = sonarComponents;
     this.telemetry = telemetry;
+    this.parserFactory = parserFactory;
     List<JavaCheck> commonVisitors = new ArrayList<>();
     commonVisitors.add(javaResourceLocator);
     commonVisitors.add(new Java25FeaturesTelemetryVisitor(telemetry));
@@ -113,15 +123,15 @@ public class JavaFrontend {
       .flatMap(Collection::stream).distinct().toList();
 
     //AstScanner for main files
-    astScanner = new JavaAstScanner(sonarComponents, telemetry, TelemetryKey.JAVA_ANALYSIS_MAIN);
+    astScanner = new JavaAstScanner(sonarComponents, telemetry, TelemetryKey.JAVA_ANALYSIS_MAIN, parserFactory);
     astScanner.setVisitorBridge(new VisitorsBridge(codeVisitors, classpath, sonarComponents, javaVersion, inAndroidContext));
 
     //AstScanner for test files
-    astScannerForTests = new JavaAstScanner(sonarComponents, telemetry, TelemetryKey.JAVA_ANALYSIS_TEST);
+    astScannerForTests = new JavaAstScanner(sonarComponents, telemetry, TelemetryKey.JAVA_ANALYSIS_TEST, parserFactory);
     astScannerForTests.setVisitorBridge(new VisitorsBridge(testCodeVisitors, testClasspath, sonarComponents, javaVersion, inAndroidContext));
 
     //AstScanner for generated files
-    astScannerForGeneratedFiles = new JavaAstScanner(sonarComponents, telemetry, TelemetryKey.JAVA_ANALYSIS_GENERATED);
+    astScannerForGeneratedFiles = new JavaAstScanner(sonarComponents, telemetry, TelemetryKey.JAVA_ANALYSIS_GENERATED, parserFactory);
     astScannerForGeneratedFiles.setVisitorBridge(new VisitorsBridge(jspCodeVisitors, jspClasspath, sonarComponents, javaVersion, inAndroidContext));
   }
 
@@ -240,8 +250,8 @@ public class JavaFrontend {
     Set<Runnable> environmentsCleaners = new HashSet<>();
     Throwable analysisFailure = null;
     try {
-      JParser.Mode.BATCH
-        .create(javaVersion, context.getClasspath(), sonarComponents.shouldIgnoreUnnamedModuleForSplitPackage(), sonarComponents.shouldUseJdkReleaseOption())
+      parserFactory
+        .create(JParser.Mode.BATCH, javaVersion, context.getClasspath(), sonarComponents.shouldIgnoreUnnamedModuleForSplitPackage(), sonarComponents.shouldUseJdkReleaseOption())
         .parse(batchFiles, sonarComponents::analysisCancelled, analysisProgress, (input, result) -> scanAsBatchCallback(input, result, context, environmentsCleaners));
     } catch (RuntimeException | Error e) {
       analysisFailure = e;
