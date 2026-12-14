@@ -575,5 +575,28 @@ class OverloadAndCoverageCases {
     List<String> copy = new java.util.ArrayList<>((java.util.Collection<String>) col); // Noncompliant
     String nullCtor = new String((String) null); // Compliant
     List<String>[] arrCast = (List<String>[]) new List[0]; // Compliant
+    takeSupplier(() -> { return (Object) "b"; }); // Compliant: block lambda return
+    Object nonAssign = (Object) "c"; // Noncompliant
+    Object paren = (((Object) "d")); // Noncompliant
+    int a = 1;
+    a += (int) 2; // Noncompliant
+    int neg = (int) -1; // Noncompliant
+    double dbl = (double) 1.0f; // Noncompliant
+    float flt = (float) 1; // Noncompliant
+    long lng = (long) 1; // Noncompliant
+    short sh = (short) b; // Noncompliant
+    int charToInt = (int) 'a'; // Noncompliant
+    double d2 = (double) (1 + 2); // Noncompliant
+    String[] strArr = (String[]) new String[0]; // Noncompliant
+    Object[] objArr = (Object[]) new String[0]; // Noncompliant
+  }
+
+  void takeObj(Object o) {}
+  void callUnqualified(String s) {
+    takeObj((Object) s); // Noncompliant
+    new Holder((Object) s); // Noncompliant
+  }
+  static class Holder {
+    Holder(Object o) {}
   }
 }
