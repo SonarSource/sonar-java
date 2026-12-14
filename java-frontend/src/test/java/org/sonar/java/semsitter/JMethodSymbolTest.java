@@ -65,6 +65,36 @@ class JMethodSymbolTest {
   }
 
   @Test
+  void views_keep_modifiers_and_detect_their_own_type_variables() {
+    JType variable = (JType) sema.memberFactory().typeParameter("p.A#m(T)<T>").type();
+    JType none = sema.primitiveType("void");
+    JMethodSymbol view = viewOf(method("p.A#m(T)", "native", "synchronized", "abstract", "default", "protected", "final"), List.of(JType.array(sema, variable)), none);
+    JMethodSymbol listView = viewOf(method("p.A#m(T)"), List.of(JType.named(sema, "java.util.List", List.of(JType.capture(sema, variable)))), none);
+    JMethodSymbol returned = viewOf(method("p.A#m(T)"), List.of(), variable);
+    JMethodSymbol foreign = viewOf(method("p.A#m(T)"), List.of(JType.typeVar(sema, "E", "p.A<E>"), sema.primitiveType("int")), none);
+    JMethodSymbol anonymous = viewOf(new JMethodSymbol(sema, null, "m"), List.of(variable), variable);
+
+    assertThat(view.isNativeMethod()).isTrue();
+    assertThat(view.isSynchronizedMethod()).isTrue();
+    assertThat(view.isDefaultMethod()).isTrue();
+    assertThat(view.isProtected()).isTrue();
+    assertThat(view.isFinal()).isTrue();
+    assertThat(view.isParametrizedMethod()).isTrue();
+    assertThat(listView.isParametrizedMethod()).isTrue();
+    assertThat(returned.isParametrizedMethod()).isTrue();
+    assertThat(foreign.isParametrizedMethod()).isFalse();
+    assertThat(anonymous.isParametrizedMethod()).isFalse();
+    assertThat(view.lambdaView("p.A#m(T)$lambda$1:2()")).isNotEqualTo(view);
+  }
+
+  @Test
+  void a_lambda_view_keeps_its_declared_signature() {
+    JMethodSymbol view = method("p.A#m()").lambdaView("p.A#m()$lambda$1:2()");
+
+    assertThat(view.signature()).isEqualTo("p.A#m()Ljava/lang/Object;");
+  }
+
+  @Test
   void signature_is_the_descriptor_of_erased_types() {
     JMethodSymbol method = method("p.A#m(byte,char,double,float,int,long,short,boolean,java.lang.String[],X)");
     method.parameterTypes(List.of(primitive("byte"), primitive("char"), primitive("double"), primitive("float"), primitive("int"), primitive("long"),
@@ -163,6 +193,12 @@ class JMethodSymbolTest {
     assertThat((Object[]) all.annotationElementDefaultValue()).containsExactly("a", "b");
     assertThat(served.annotationElementDefaultValue()).isEqualTo(3);
     assertThat(new JMethodSymbol(sema, null, "x").annotationElementDefaultValue()).isNull();
+  }
+
+  private static JMethodSymbol viewOf(JMethodSymbol method, List<Type> parameters, Type returned) {
+    method.parameterTypes(parameters);
+    method.returnTypeSymbol(returned.symbol());
+    return method.withSignature(parameters, returned);
   }
 
   private Type primitive(String name) {

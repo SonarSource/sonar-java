@@ -36,17 +36,17 @@ import org.sonar.plugins.java.api.tree.VariableTree;
  * A symbol keyed by its SemSitter id. Two symbols with the same id are equal across files,
  * which is what a rule needs when the declaration and the use were translated separately.
  */
-abstract class JSymbol implements Symbol {
+public abstract class JSymbol implements Symbol {
 
-  enum Kind {
+  public enum Kind {
     TYPE, METHOD, VARIABLE, PACKAGE
   }
 
-  final JSema sema;
-  final Kind kind;
+  public final JSema sema;
+  public final Kind kind;
 
   @Nullable
-  final String id;
+  public final String id;
 
   private final String name;
   private Symbol owner = Symbol.UNKNOWN_SYMBOL;
@@ -61,51 +61,51 @@ abstract class JSymbol implements Symbol {
   private final Set<String> modifiers = new HashSet<>();
   private int hash;
 
-  JSymbol(JSema sema, Kind kind, @Nullable String id, String name) {
+  protected JSymbol(JSema sema, Kind kind, @Nullable String id, String name) {
     this.sema = Objects.requireNonNull(sema);
     this.kind = kind;
     this.id = id;
     this.name = name;
   }
 
-  void owner(Symbol owner) {
+  public void owner(Symbol owner) {
     this.owner = owner;
   }
 
-  void type(Type type) {
+  public void type(Type type) {
     this.type = type == null ? Type.UNKNOWN : type;
   }
 
-  void unknown(boolean unknown) {
+  public void unknown(boolean unknown) {
     this.unknown = unknown;
   }
 
-  void enumSymbol(boolean enumSymbol) {
+  public void enumSymbol(boolean enumSymbol) {
     this.enumSymbol = enumSymbol;
   }
 
-  void interfaceSymbol(boolean interfaceSymbol) {
+  public void interfaceSymbol(boolean interfaceSymbol) {
     this.interfaceSymbol = interfaceSymbol;
   }
 
-  void annotationSymbol(boolean annotationSymbol) {
+  public void annotationSymbol(boolean annotationSymbol) {
     this.annotationSymbol = annotationSymbol;
   }
 
-  boolean isAnnotationSymbol() {
+  public boolean isAnnotationSymbol() {
     return annotationSymbol;
   }
 
   /** {@code this} and {@code super}, which have no visibility. */
-  void receiver(boolean receiver) {
+  public void receiver(boolean receiver) {
     this.receiver = receiver;
   }
 
-  void deprecated(boolean deprecated) {
+  public void deprecated(boolean deprecated) {
     this.deprecated = deprecated;
   }
 
-  void copyStateFrom(JSymbol other) {
+  public void copyStateFrom(JSymbol other) {
     owner = other.owner;
     unknown = other.unknown;
     enumSymbol = other.enumSymbol;
@@ -115,11 +115,19 @@ abstract class JSymbol implements Symbol {
     modifiers.addAll(other.modifiers);
   }
 
-  void addModifiers(Collection<String> values) {
+  public void addModifiers(Collection<String> values) {
     modifiers.addAll(values);
   }
 
-  boolean hasModifier(String modifier) {
+  public void removeModifier(String modifier) {
+    modifiers.remove(modifier);
+  }
+
+  public Set<String> modifiers() {
+    return modifiers;
+  }
+
+  public boolean hasModifier(String modifier) {
     return modifiers.contains(modifier);
   }
 

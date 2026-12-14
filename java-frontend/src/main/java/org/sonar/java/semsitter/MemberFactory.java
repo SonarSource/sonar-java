@@ -19,8 +19,10 @@ package org.sonar.java.semsitter;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -36,7 +38,7 @@ import static org.sonar.java.semsitter.SemaFacts.strings;
 import static org.sonar.java.semsitter.SemaFacts.text;
 
 /** Creates method, field, type parameter, array, primitive and local type symbols. */
-final class MemberFactory {
+public final class MemberFactory {
 
   private static final String PUBLIC = "public";
   private static final String FINAL = "final";
@@ -46,12 +48,14 @@ final class MemberFactory {
   private static final String TYPE_PARAMETERS = "typeParameters";
   private final JSema sema;
   private final Set<String> creating = new HashSet<>();
+  private final Map<Symbol.TypeSymbol, JInitializerBlockSymbol> initializerBlockSymbols = new HashMap<>();
+  private final Map<Symbol.TypeSymbol, JInitializerBlockSymbol> staticInitializerBlockSymbols = new HashMap<>();
 
-  MemberFactory(JSema sema) {
+  public MemberFactory(JSema sema) {
     this.sema = sema;
   }
 
-  Symbol.TypeSymbol arraySymbol(JType element) {
+  public Symbol.TypeSymbol arraySymbol(JType element) {
     String name = element.fullyQualifiedName() + SemaFacts.ARRAY_SUFFIX;
     JTypeSymbol found = sema.typesByName.get(name);
     if (found != null) {
@@ -65,7 +69,7 @@ final class MemberFactory {
     return symbol;
   }
 
-  Symbol.TypeSymbol primitiveSymbol(String name) {
+  public Symbol.TypeSymbol primitiveSymbol(String name) {
     JTypeSymbol found = sema.typesByName.get(name);
     if (found != null) {
       return found;
@@ -78,7 +82,7 @@ final class MemberFactory {
   }
 
   /** The upper bound of the type variable with this id: its first declared bound, or {@code Object}. */
-  Type typeVariableBound(@Nullable String id) {
+  public Type typeVariableBound(@Nullable String id) {
     if (id != null && sema.symbols.get(id) instanceof JTypeSymbol parameter && parameter.firstBound() instanceof Type bound && !bound.isUnknown()) {
       return bound;
     }
@@ -86,14 +90,14 @@ final class MemberFactory {
   }
 
   /** Every declared bound of the type variable with this id, or {@code Object} when it has none. */
-  List<Type> typeVariableBounds(@Nullable String id) {
+  public List<Type> typeVariableBounds(@Nullable String id) {
     if (id != null && sema.symbols.get(id) instanceof JTypeSymbol parameter && !parameter.bounds().isEmpty()) {
       return parameter.bounds();
     }
     return List.of(sema.getClassType(SemaFacts.OBJECT_TYPE));
   }
 
-  JSymbol typeParameter(String id) {
+  public JSymbol typeParameter(String id) {
     int open = id.lastIndexOf('<');
     String name = open >= 0 && id.endsWith(">") ? id.substring(open + 1, id.length() - 1) : id;
     JTypeSymbol symbol = new JTypeSymbol(sema, id, name, true);
@@ -102,7 +106,7 @@ final class MemberFactory {
     return symbol;
   }
 
-  JSymbol createMember(String id) {
+  public JSymbol createMember(String id) {
     if (!creating.add(id)) {
       return sema.unknownSymbol;
     }
@@ -113,7 +117,7 @@ final class MemberFactory {
     }
   }
 
-  void fillMethod(JMethodSymbol method, @Nullable Fact fact, String id) {
+  public void fillMethod(JMethodSymbol method, @Nullable Fact fact, String id) {
     MemberId parsed = sema.parseMember(id);
     List<String> returns = fact == null ? List.of() : flat(fact.getReturnsList());
     if (!returns.isEmpty()) {
@@ -131,7 +135,7 @@ final class MemberFactory {
     method.parametrized(methodHead.replace(SemaFacts.CONSTRUCTOR_NAME, "").replace("<clinit>", "").indexOf('<') >= 0);
   }
 
-  void applyFact(JSymbol symbol, Fact fact) {
+  public void applyFact(JSymbol symbol, Fact fact) {
     String kind = fact.getKind();
     if (symbol instanceof JTypeSymbol type) {
       applyTypeFact(type, fact, kind);
@@ -151,7 +155,7 @@ final class MemberFactory {
     }
   }
 
-  void applyTypeInfo(JTypeSymbol symbol, JsonObject info) {
+  public void applyTypeInfo(JTypeSymbol symbol, JsonObject info) {
     JsonObject genericSuper = info.get("superType") instanceof JsonObject superType ? superType : null;
     String kind = text(info, "kind");
     boolean interfaceKind = INTERFACE.equals(kind) || ANNOTATION.equals(kind);
@@ -183,6 +187,23 @@ final class MemberFactory {
     symbol.unknown(false);
   }
 
+  public JInitializerBlockSymbol initializerBlockSymbol(JTypeSymbol owner) {
+    return initializerBlockSymbols.computeIfAbsent(owner, k -> new JInitializerBlockSymbol(k, false));
+  }
+
+  public JInitializerBlockSymbol staticInitializerBlockSymbol(JTypeSymbol owner) {
+    return staticInitializerBlockSymbols.computeIfAbsent(owner, k -> new JInitializerBlockSymbol(k, true));
+  }
+
+  /** The unknown type a written name stands for when nothing declares it. */
+  public JTypeSymbol recoveredType(String name) {
+    JTypeSymbol recovered = sema.typeSymbol(name);
+    if (!recovered.isUnknown() && !sema.declaresType(name)) {
+      recovered.unknown(true);
+    }
+    return recovered;
+  }
+
   private JSymbol createMemberOnce(String id) {
     MemberId parsed = Objects.requireNonNull(sema.parseMember(id));
     if (JSema.ARRAY.equals(parsed.owner()) && "length".equals(parsed.name())) {
@@ -201,7 +222,7 @@ final class MemberFactory {
     if (parsed.params() == null) {
       return createFieldLikeMember(id, parsed, owner);
     }
-    return createMethod(id, parsed, owner, member == null);
+    return createMethod(id, parsed, owner, ownerName, member == null);
   }
 
   private JSymbol createArrayLength(String id) {
@@ -259,10 +280,11 @@ final class MemberFactory {
     return field;
   }
 
-  private JSymbol createMethod(String id, MemberId parsed, JTypeSymbol owner, boolean noLibraryMember) {
+  private JSymbol createMethod(String id, MemberId parsed, JTypeSymbol owner, String ownerName, boolean noLibraryMember) {
     JMethodSymbol method = new JMethodSymbol(sema, id, parsed.name());
-    method.owner(parsed.arityOnly() ? Symbol.TypeSymbol.UNKNOWN_TYPE : owner);
-    method.unknown(parsed.arityOnly());
+    boolean undeclaredOwner = sema.noLibraries() && noLibraryMember && !sema.declaresType(ownerName);
+    method.owner(parsed.arityOnly() || undeclaredOwner ? Symbol.TypeSymbol.UNKNOWN_TYPE : owner);
+    method.unknown(parsed.arityOnly() || undeclaredOwner);
     fillMethod(method, factOf(id), id);
     if (SemaFacts.CONSTRUCTOR_NAME.equals(parsed.name()) && factOf(id) == null && noLibraryMember) {
       // The implicit default constructor has the access of its class.

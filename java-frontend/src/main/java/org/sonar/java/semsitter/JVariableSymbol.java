@@ -32,7 +32,7 @@ import org.sonar.plugins.java.api.tree.LiteralTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
+public final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
 
   private final boolean parameter;
   private final boolean local;
@@ -43,7 +43,7 @@ final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
 
   private boolean constantResolved;
 
-  JVariableSymbol(JSema sema, @Nullable String id, String name, String dumpKind) {
+  public JVariableSymbol(JSema sema, @Nullable String id, String name, String dumpKind) {
     super(sema, Kind.VARIABLE, id, name);
     this.parameter = "param".equals(dumpKind);
     this.local = "local".equals(dumpKind);
@@ -51,11 +51,11 @@ final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
     enumSymbol("enum_member".equals(dumpKind));
   }
 
-  void effectivelyFinal(boolean effectivelyFinal) {
+  public void effectivelyFinal(boolean effectivelyFinal) {
     this.effectivelyFinal = effectivelyFinal;
   }
 
-  void constantValue(@Nullable Object value) {
+  public void constantValue(@Nullable Object value) {
     this.constant = value;
     this.constantResolved = true;
   }
@@ -133,7 +133,7 @@ final class JVariableSymbol extends JSymbol implements Symbol.VariableSymbol {
     return value;
   }
 
-  static class ParameterPlaceholderSymbol extends Symbols.DefaultSymbol implements Symbol.VariableSymbol {
+  public static class ParameterPlaceholderSymbol extends Symbols.DefaultSymbol implements Symbol.VariableSymbol {
 
     private final String name;
     private final Symbol owner;

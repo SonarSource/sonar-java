@@ -37,7 +37,9 @@ final class OverriddenMethods {
   }
 
   List<MethodSymbol> find() {
-    if (!(symbol.owner() instanceof JTypeSymbol typeSymbol) || symbol.isUnknown() || symbol.isStatic() || symbol.isPrivate()) {
+    if (!(symbol.owner() instanceof JTypeSymbol typeSymbol)
+      || symbol.isUnknown() || symbol.isStatic() || symbol.isPrivate()
+      || SemaFacts.CONSTRUCTOR_NAME.equals(symbol.name())) {
       return List.of();
     }
     List<MethodSymbol> found = new ArrayList<>();

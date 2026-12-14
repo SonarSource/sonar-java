@@ -36,7 +36,7 @@ import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
+public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
 
   private static final String ENUM = "java.lang.Enum";
   private static final String OBJECT = "java.lang.Object";
@@ -96,13 +96,13 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
 
   private final HierarchyCache hierarchy = new HierarchyCache();
 
-  JTypeSymbol(JSema sema, @Nullable String id, String name, boolean typeParameter) {
+  public JTypeSymbol(JSema sema, @Nullable String id, String name, boolean typeParameter) {
     super(sema, Kind.TYPE, id, name);
     this.typeParameter = typeParameter;
   }
 
   @Override
-  void unknown(boolean unknown) {
+  public void unknown(boolean unknown) {
     if (isUnknown() != unknown) {
       super.unknown(unknown);
       sema.invalidateTypeCaches();
@@ -113,7 +113,7 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
    * A view of this generic type symbol whose {@link #type()} is the given parameterization,
    * so that {@code type.symbol().type()} keeps the type arguments.
    */
-  JTypeSymbol parameterizedAs(JType parameterized) {
+  public JTypeSymbol parameterizedAs(JType parameterized) {
     JTypeSymbol view = new JTypeSymbol(sema, id, name(), typeParameter);
     view.copyStateFrom(this);
     view.type(parameterized);
@@ -130,34 +130,34 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     return view;
   }
 
-  void declaredSupertypes(@Nullable Type superClass, List<Type> interfaces) {
+  public void declaredSupertypes(@Nullable Type superClass, List<Type> interfaces) {
     this.declaredSuperClass = superClass;
     this.declaredInterfaces = List.copyOf(interfaces);
     sema.invalidateTypeCaches();
   }
 
-  boolean isTypeParameter() {
+  public boolean isTypeParameter() {
     return typeParameter;
   }
 
-  void boundTrees(List<TypeTree> bounds) {
+  public void boundTrees(List<TypeTree> bounds) {
     this.boundTrees = List.copyOf(bounds);
     sema.invalidateTypeCaches();
   }
 
   /** The first declared bound of a type parameter, or {@code null} when it has none. */
   @Nullable
-  Type firstBound() {
+  public Type firstBound() {
     return boundTrees.isEmpty() ? null : boundTrees.get(0).symbolType();
   }
 
   /** Every declared bound of a type parameter. */
-  List<Type> bounds() {
+  public List<Type> bounds() {
     return boundTrees.stream().map(TypeTree::symbolType).toList();
   }
 
   /** The generic declaration of a raw use of this type: its type parameters as arguments, one instance per symbol. */
-  JType declaringType(JType raw) {
+  public JType declaringType(JType raw) {
     if (declaringType == null) {
       List<JType> variables = new ArrayList<>();
       for (int i = 0; i < typeParameterCount; i++) {
@@ -168,33 +168,33 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     return declaringType;
   }
 
-  int typeParameterCount() {
+  public int typeParameterCount() {
     return typeParameterCount;
   }
 
-  void typeParameterCount(int typeParameterCount) {
+  public void typeParameterCount(int typeParameterCount) {
     this.typeParameterCount = typeParameterCount;
   }
 
-  void superName(@Nullable String superName) {
+  public void superName(@Nullable String superName) {
     this.superName = superName;
     sema.invalidateTypeCaches();
   }
 
-  void interfaceNames(List<String> interfaceNames) {
+  public void interfaceNames(List<String> interfaceNames) {
     this.interfaceNames = interfaceNames;
     sema.invalidateTypeCaches();
   }
 
   /** Supertypes with their type arguments, used when they name the same classes as the erased ones. */
-  void genericSupertypes(@Nullable JsonObject superType, List<JsonObject> interfaceTypes) {
+  public void genericSupertypes(@Nullable JsonObject superType, List<JsonObject> interfaceTypes) {
     this.superTypeFact = superType;
     this.interfaceTypeFacts = interfaceTypes;
     sema.invalidateTypeCaches();
   }
 
   /** The parameterization an anonymous class takes from a diamond on its named supertype. */
-  void declaredSupertype(Type inferred) {
+  public void declaredSupertype(Type inferred) {
     if (inferred.symbol().isInterface()) {
       declaredInterfaces = List.of(inferred);
     } else {
@@ -203,20 +203,20 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     sema.invalidateTypeCaches();
   }
 
-  void memberFacts(List<JsonObject> memberFacts) {
+  public void memberFacts(List<JsonObject> memberFacts) {
     this.memberFacts = memberFacts;
     memberIndex.factsByName = null;
     memberIndex.unindexedFacts = null;
     invalidateMembers();
   }
 
-  void invalidateMembers() {
+  public void invalidateMembers() {
     this.members = null;
     memberIndex.byName = null;
     memberIndex.resolvedByName = null;
   }
 
-  void elementFqn(@Nullable String elementFqn) {
+  public void elementFqn(@Nullable String elementFqn) {
     this.elementFqn = elementFqn;
   }
 
@@ -280,7 +280,7 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
    * The members named {@code name}, in the order of {@link #memberSymbols()}. Of a type another file or a library declares,
    * only the members that may have that name are created, so a type with thousands of members costs a few per lookup.
    */
-  List<Symbol> membersNamed(String name) {
+  public List<Symbol> membersNamed(String name) {
     if (generic != null) {
       return generic.membersNamed(name);
     }

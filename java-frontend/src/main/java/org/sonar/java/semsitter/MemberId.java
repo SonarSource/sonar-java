@@ -19,5 +19,5 @@ package org.sonar.java.semsitter;
 import java.util.List;
 import javax.annotation.Nullable;
 
-record MemberId(String owner, String name, @Nullable String params, boolean arityOnly, int arity, List<String> paramList) {
+public record MemberId(String owner, String name, @Nullable String params, boolean arityOnly, int arity, List<String> paramList) {
 }
