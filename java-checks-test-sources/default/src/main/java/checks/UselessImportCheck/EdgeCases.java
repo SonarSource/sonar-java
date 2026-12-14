@@ -20,7 +20,6 @@ import java.time.DayOfWeek;
 /**
  * References {@link java.util.Date} in javadoc.
  */
-@SuppressWarnings("unused")
 class EdgeCases<T extends Serializable> implements Comparable<EdgeCases<T>> {
   @Override
   public int compareTo(EdgeCases<T> other) {

@@ -167,4 +167,53 @@ class UselessImportCheckTest {
       .verifyIssues();
   }
 
+  @Test
+  void diamond_constructor_factory_symbol_is_recognized_as_used(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("DiamondFactory.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.ArrayList;
+      import java.util.HashMap;
+      class DiamondFactory {
+        void f() {
+          UnknownHelper.add("a", new ArrayList<>());
+          UnknownHelper.add("b", new HashMap<>());
+        }
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
+  @Test
+  void suppress_warnings_unused_on_top_level_type_suppresses_unused_imports(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("SuppressedUnused.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.HashSet;
+      @SuppressWarnings({"unchecked", "unused"})
+      class SuppressedUnused {
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+
+    Path fileAll = tempDir.resolve("SuppressedAll.java");
+    Files.writeString(fileAll, """
+      package p;
+      import java.util.HashSet;
+      @SuppressWarnings("all")
+      class SuppressedAll {
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(fileAll.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
 }

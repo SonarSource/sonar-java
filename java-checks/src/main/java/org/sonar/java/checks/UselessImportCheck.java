@@ -34,6 +34,7 @@ import org.sonar.java.reporting.JavaTextEdit;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.semantic.Sema;
 import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.semantic.SymbolMetadata;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ArrayTypeTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
@@ -81,7 +82,7 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
       .filter(importTree -> importTree.is(Tree.Kind.IMPORT))
       .map(ImportTree.class::cast)
       .toList();
-    if (imports.isEmpty()) {
+    if (imports.isEmpty() || isSuppressedByTopLevelTypes(compilationUnit)) {
       return;
     }
 
@@ -101,6 +102,36 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     for (ImportTree importTree : imports) {
       checkImport(importTree, imports, currentPackage, seen, outOfScope, collector.commentWords, hasUnknownIdentifier);
     }
+  }
+
+  private static boolean isSuppressedByTopLevelTypes(CompilationUnitTree compilationUnit) {
+    List<Tree> types = compilationUnit.types();
+    return !types.isEmpty() && types.stream().allMatch(UselessImportCheck::suppressesUnused);
+  }
+
+  private static boolean suppressesUnused(Tree typeTree) {
+    if (!(typeTree instanceof ClassTree classTree)) {
+      return false;
+    }
+    List<SymbolMetadata.AnnotationValue> values = classTree.symbol().metadata().valuesForAnnotation("java.lang.SuppressWarnings");
+    if (values == null) {
+      return false;
+    }
+    return values.stream().anyMatch(v -> hasUnusedSuppression(v.value()));
+  }
+
+  private static boolean hasUnusedSuppression(Object value) {
+    if (value instanceof String s) {
+      return "unused".equals(s) || "all".equals(s);
+    }
+    if (value instanceof Object[] arr) {
+      for (Object item : arr) {
+        if (hasUnusedSuppression(item)) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   private static boolean isModuleImport(ImportTree importTree) {
@@ -199,11 +230,15 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     if (importTree.isStatic()) {
       return symbol.isTypeSymbol() ? directlyIn(dottedType(symbol), owner) : isMemberOf(symbol, owner);
     }
-    if ("<init>".equals(symbol.name())) {
+    if (isConstructorSymbol(symbol)) {
       return (symbol.owner() instanceof Symbol.TypeSymbol ownerType && directlyIn(dottedType(ownerType), owner))
         || writtenTypeMatches(identifier, type -> directlyIn(type, owner));
     }
     return symbol.isTypeSymbol() && directlyIn(dottedType(symbol), owner);
+  }
+
+  private static boolean isConstructorSymbol(Symbol symbol) {
+    return symbol.isMethodSymbol() && ("<init>".equals(symbol.name()) || "<factory>".equals(symbol.name()));
   }
 
   private static boolean writtenTypeMatches(IdentifierTree identifier, java.util.function.Predicate<String> predicate) {
@@ -229,7 +264,7 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     if (symbol.isTypeSymbol()) {
       return dottedType(symbol).equals(dottedName);
     }
-    if (!(symbol.isMethodSymbol() && "<init>".equals(symbol.name()))) {
+    if (!isConstructorSymbol(symbol)) {
       return false;
     }
     if (symbol.owner() instanceof Symbol.TypeSymbol owner && dottedType(owner).equals(dottedName)) {
