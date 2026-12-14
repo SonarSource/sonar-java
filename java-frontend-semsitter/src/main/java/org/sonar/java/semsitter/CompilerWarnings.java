@@ -412,6 +412,10 @@ final class CompilerWarnings extends BaseTreeVisitor {
     Set<String> declared = declaredTypeNames(unit);
     String currentPackage = unit.packageDeclaration() == null ? "" : dotted(unit.packageDeclaration().packageName());
     loadImportedTypes(unit);
+    if (unit.imports().stream().anyMatch(clause -> clause instanceof ImportTree tree && !isResolvable(tree, dotted(tree.qualifiedIdentifier()), currentPackage))) {
+      // The compiler reports no unused import in a unit with an error, and an import it cannot resolve is one.
+      return;
+    }
     List<IdentifierTree> outOfScope = identifiers.stream().filter(identifier -> !isInFileScope(identifier)).toList();
     for (ImportClauseTree clause : unit.imports()) {
       if (clause instanceof ImportTree importTree) {
@@ -426,7 +430,7 @@ final class CompilerWarnings extends BaseTreeVisitor {
 
   private boolean isUnused(ImportTree importTree, String name, boolean duplicate, Set<String> declared, String currentPackage, List<IdentifierTree> outOfScope) {
     boolean ownType = !importTree.isStatic() && importTree.qualifiedIdentifier() instanceof MemberSelectExpressionTree select && declared.contains(select.identifier().name());
-    return !ownType && isResolvable(importTree, name, currentPackage) && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope));
+    return !ownType && (duplicate || isOwnPackage(importTree, name, currentPackage) || !isUsed(importTree, name, outOfScope));
   }
 
   /** The compiler honours a suppression of unused code on the first type declaration of the unit for its imports too. */

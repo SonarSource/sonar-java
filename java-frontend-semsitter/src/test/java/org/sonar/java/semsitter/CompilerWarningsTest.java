@@ -141,6 +141,14 @@ class CompilerWarningsTest {
   }
 
   @Test
+  void a_unit_with_an_import_the_compiler_cannot_resolve_reports_no_unused_import() {
+    Document unresolvable = mutate(recorded("ImportOfDeclaredType"), where(text("util"), node -> node.toBuilder().setText("utyl").build()));
+
+    assertThat(TreeDescription.warnings(TranslationStateFixtures.translate("ImportOfDeclaredType"))).anyMatch(warning -> warning.contains("UNUSED_IMPORT"));
+    assertThat(TreeDescription.warnings(TranslationStateFixtures.translate(unresolvable, 21))).noneMatch(warning -> warning.contains("UNUSED_IMPORT"));
+  }
+
+  @Test
   void only_the_symbol_of_a_type_a_method_or_a_variable_is_marked_deprecated() {
     CompilationUnitTree unit = TranslationStateFixtures.translate("Declarations");
     MethodTree method = all(unit, MethodTree.class).stream().filter(declared -> "run".equals(declared.simpleName().name())).findFirst().orElseThrow();
