@@ -17,7 +17,6 @@
 package org.sonar.java.checks;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -26,41 +25,53 @@ import java.util.Map;
 import org.sonar.check.Rule;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaFileScannerContext.Location;
-import org.sonar.plugins.java.api.diagnostics.ProblemKind;
-import org.sonar.plugins.java.api.diagnostics.Warning;
 import org.sonar.plugins.java.api.location.Position;
+import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.CatchTree;
-import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
+import org.sonar.plugins.java.api.tree.MethodInvocationTree;
+import org.sonar.plugins.java.api.tree.MethodReferenceTree;
+import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
+import org.sonar.plugins.java.api.tree.ThrowStatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TryStatementTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.UnionTypeTree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 
 @Rule(key = "S4970")
 public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
-  private final List<Warning> warnings = new ArrayList<>();
   private static final Comparator<Location> LOCATION_COMPARATOR = Comparator.comparing(loc -> Position.startOf(loc.syntaxNode));
 
   @Override
   public List<Tree.Kind> nodesToVisit() {
-    return Arrays.asList(Tree.Kind.COMPILATION_UNIT, Tree.Kind.TRY_STATEMENT);
+    return List.of(Tree.Kind.TRY_STATEMENT);
   }
 
   @Override
   public void visitNode(Tree tree) {
-    if (tree.is(Tree.Kind.COMPILATION_UNIT)) {
-      warnings.clear();
-      warnings.addAll(((CompilationUnitTree) tree).warnings(ProblemKind.MASKED_CATCH));
-      return;
-    }
-    checkWarnings((TryStatementTree) tree);
+    checkTryStatement((TryStatementTree) tree);
   }
 
-  private void checkWarnings(TryStatementTree tryStatementTree) {
-    List<TypeTree> typesWithWarnings = new ArrayList<>(warnings.size());
+  private void checkTryStatement(TryStatementTree tryStatementTree) {
+    if (context.getSemanticModel() == null || tryStatementTree.catches().size() < 2) {
+      return;
+    }
+    ThrownTypes body = new ThrownTypes();
+    body.scanTry(tryStatementTree.resourceList(), tryStatementTree.block());
+    if (body.unknown) {
+      return;
+    }
+
+    List<Type> remaining = new ArrayList<>(body.thrown);
+    List<Type> previousHandled = new ArrayList<>();
+    List<TypeTree> unreachableTypes = new ArrayList<>();
     List<UnionTypeTree> unionTypes = new ArrayList<>();
     Map<TypeTree, Type> typeByExceptions = new HashMap<>();
     Map<TypeTree, Tree> reportTrees = new HashMap<>();
@@ -71,22 +82,45 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
       boolean withinUnionType = caughtException.is(Tree.Kind.UNION_TYPE);
       if (withinUnionType) {
-        // in case we need to report on the entire union type
         reportTrees.put(caughtException, catchKeyword);
         unionTypes.add((UnionTypeTree) caughtException);
       }
 
+      List<Type> handledInCatch = new ArrayList<>();
       for (TypeTree typeTree : caughtExceptionTypes(caughtException)) {
-        typeByExceptions.put(typeTree, typeTree.symbolType());
-        // types from union types should be reported individually
+        Type type = typeTree.symbolType();
+        if (type.isUnknown()) {
+          return;
+        }
+        typeByExceptions.put(typeTree, type);
         reportTrees.put(typeTree, withinUnionType ? typeTree : catchKeyword);
+        handledInCatch.add(type);
 
-        warnings.stream()
-          .filter(warning -> typeTree.equals(warning.syntaxTree()))
-          .forEach(warning -> typesWithWarnings.add(typeTree));
+        if (isMaskedCatch(type, body.thrown, remaining, previousHandled)) {
+          unreachableTypes.add(typeTree);
+        }
       }
+      remaining.removeIf(thrown -> handledInCatch.stream().anyMatch(thrown::isSubtypeOf));
+      previousHandled.addAll(handledInCatch);
     }
-    reportUnreacheableCatch(typesWithWarnings, typeByExceptions, reportTrees, unionTypes);
+
+    reportUnreachableCatch(unreachableTypes, typeByExceptions, reportTrees, unionTypes);
+  }
+
+  private static boolean isMaskedCatch(Type type, List<Type> allThrown, List<Type> remaining, List<Type> previousHandled) {
+    return isCheckedException(type)
+      && allThrown.stream().anyMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
+      && remaining.stream().noneMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
+      && previousHandled.stream().anyMatch(prev -> prev.isSubtypeOf(type));
+  }
+
+  private static boolean isCheckedException(Type type) {
+    return type.isClass()
+      && type.isSubtypeOf("java.lang.Throwable")
+      && !type.isSubtypeOf("java.lang.RuntimeException")
+      && !type.isSubtypeOf("java.lang.Error")
+      && !type.is("java.lang.Exception")
+      && !type.is("java.lang.Throwable");
   }
 
   private static List<TypeTree> caughtExceptionTypes(TypeTree caughtException) {
@@ -96,17 +130,17 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     return Collections.singletonList(caughtException);
   }
 
-  private void reportUnreacheableCatch(List<TypeTree> typesWithWarnings, Map<TypeTree, Type> typeByExceptions, Map<TypeTree, Tree> reportTrees, List<UnionTypeTree> unionTypes) {
-    for (TypeTree type : typesToReport(typesWithWarnings, unionTypes)) {
+  private void reportUnreachableCatch(List<TypeTree> unreachableTypes, Map<TypeTree, Type> typeByExceptions, Map<TypeTree, Tree> reportTrees, List<UnionTypeTree> unionTypes) {
+    for (TypeTree type : typesToReport(unreachableTypes, unionTypes)) {
       reportIssue(reportTrees.get(type), message(reportTrees.get(type)), secondaries(type, typeByExceptions), null);
     }
   }
 
-  private static List<TypeTree> typesToReport(List<TypeTree> typesWithWarnings, List<UnionTypeTree> unionTypes) {
-    List<TypeTree> typesToReport = new ArrayList<>(typesWithWarnings);
+  private static List<TypeTree> typesToReport(List<TypeTree> unreachableTypes, List<UnionTypeTree> unionTypes) {
+    List<TypeTree> typesToReport = new ArrayList<>(unreachableTypes);
     for (UnionTypeTree unionType : unionTypes) {
       List<TypeTree> typeAlternatives = unionType.typeAlternatives();
-      if (typesWithWarnings.containsAll(typeAlternatives)) {
+      if (unreachableTypes.containsAll(typeAlternatives)) {
         typesToReport.add(unionType);
         typesToReport.removeAll(typeAlternatives);
       }
@@ -118,7 +152,6 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     if (reportTree.is(Tree.Kind.TOKEN)) {
       return "Remove or refactor this catch clause because it is unreachable, hidden by previous catch block(s).";
     }
-    // reporting on the type alternative of an union type
     return "Remove this type because it is unreachable, hidden by previous catch block(s).";
   }
 
@@ -149,9 +182,98 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     secondaries.sort(LOCATION_COMPARATOR);
     return secondaries;
   }
-  @Override
-  protected void clearState() {
-    warnings.clear();
+
+  private static final class ThrownTypes extends BaseTreeVisitor {
+    private final List<Type> thrown = new ArrayList<>();
+    private boolean unknown;
+
+    void scanTry(List<Tree> resources, Tree block) {
+      for (Tree resource : resources) {
+        scan(resource);
+        addClose(resource instanceof VariableTree variable ? variable.type().symbolType() : ((ExpressionTree) resource).symbolType());
+      }
+      scan(block);
+    }
+
+    private void addClose(Type type) {
+      if (type.isUnknown()) {
+        unknown = true;
+        return;
+      }
+      List<Type> candidates = new ArrayList<>(List.of(type));
+      candidates.addAll(type.symbol().superTypes());
+      for (Type candidate : candidates) {
+        for (Symbol member : candidate.symbol().memberSymbols()) {
+          if (member instanceof Symbol.MethodSymbol method && "close".equals(method.name()) && method.parameterTypes().isEmpty()) {
+            addAll(method);
+            return;
+          }
+        }
+      }
+      unknown = true;
+    }
+
+    private void addAll(Symbol.MethodSymbol method) {
+      if (method.isUnknown()) {
+        unknown = true;
+        return;
+      }
+      method.thrownTypes().forEach(this::add);
+    }
+
+    private void add(Type type) {
+      if (type.isUnknown() || !type.isClass()) {
+        unknown = true;
+      } else {
+        thrown.add(type);
+      }
+    }
+
+    @Override
+    public void visitMethodInvocation(MethodInvocationTree tree) {
+      super.visitMethodInvocation(tree);
+      addAll(tree.methodSymbol());
+    }
+
+    @Override
+    public void visitNewClass(NewClassTree tree) {
+      scan(tree.enclosingExpression());
+      scan(tree.arguments());
+      addAll(tree.methodSymbol());
+    }
+
+    @Override
+    public void visitThrowStatement(ThrowStatementTree tree) {
+      super.visitThrowStatement(tree);
+      add(tree.expression().symbolType());
+    }
+
+    @Override
+    public void visitTryStatement(TryStatementTree tree) {
+      ThrownTypes inner = new ThrownTypes();
+      inner.scanTry(tree.resourceList(), tree.block());
+      unknown |= inner.unknown;
+      List<Type> caught = new ArrayList<>();
+      tree.catches().forEach(catchTree -> {
+        caughtExceptionTypes(catchTree.parameter().type()).forEach(alternative -> caught.add(alternative.symbolType()));
+        scan(catchTree.block());
+      });
+      inner.thrown.stream().filter(type -> caught.stream().noneMatch(type::isSubtypeOf)).forEach(thrown::add);
+      scan(tree.finallyBlock());
+    }
+
+    @Override
+    public void visitLambdaExpression(LambdaExpressionTree tree) {
+    }
+
+    @Override
+    public void visitMethodReference(MethodReferenceTree tree) {
+      scan(tree.expression());
+    }
+
+    @Override
+    public void visitClass(ClassTree tree) {
+    }
   }
 
 }
