@@ -32,6 +32,7 @@ import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
+import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
@@ -92,6 +93,27 @@ final class CastChecks {
     }
     com.google.gson.JsonObject declared = method.sema.substitution().declaredReturn(method);
     return declared != null && Substitution.mentionsTypeVariable(method.sema.factTypes().typeFromFact(declared));
+  }
+
+  /**
+   * Whether the cast is the receiver of a call to a method of a type the operand already is, so the call needs no cast.
+   * {@code getClass} is left out: its result is typed after its receiver.
+   */
+  static boolean isNeedlessReceiver(TypeCastTree cast, Type operand) {
+    Tree child = cast;
+    Tree parent = cast.parent();
+    while (parent instanceof ParenthesizedTree) {
+      child = parent;
+      parent = parent.parent();
+    }
+    if (!(parent instanceof MemberSelectExpressionTree select) || select.expression() != child
+      || !(select.parent() instanceof MethodInvocationTree call) || call.methodSelect() != select) {
+      return false;
+    }
+    Symbol.MethodSymbol method = call.methodSymbol();
+    Type target = cast.symbolType();
+    return !method.isUnknown() && !"getClass".equals(method.name()) && !method.owner().isUnknown() && !operand.isUnknown() && !operand.isPrimitive() && !target.isUnknown()
+      && !target.isParameterized() && cast.bounds().isEmpty() && operand.isSubtypeOf(method.owner().type().erasure());
   }
 
   /** Whether the cast is the result of a lambda passed as an argument: it can fix the type the call infers. */

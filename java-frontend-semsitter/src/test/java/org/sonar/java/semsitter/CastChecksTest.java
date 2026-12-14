@@ -151,6 +151,37 @@ class CastChecksTest {
   }
 
   @Test
+  void a_receiver_cast_is_needless_when_the_operand_already_has_the_invoked_method() throws Exception {
+    String source = """
+      import java.util.List;
+
+      class R {
+        void m(String s, Object o, List<String> list) {
+          ((Object) s).toString();
+          ((CharSequence) (s)).length();
+          ((String) o).length();
+          ((Object) s).getClass();
+          ((List<String>) list).size();
+          Object field = ((Object) s);
+          int length = ((CharSequence) s).length() + ((String) o).hashCode();
+        }
+      }
+      """;
+    List<TypeCastTree> written = new ArrayList<>();
+    Replays.parseWithEcj(baseDir, "R", source).get().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitTypeCast(TypeCastTree tree) {
+        written.add(tree);
+        super.visitTypeCast(tree);
+      }
+    });
+
+    // Upcasts before a call are needless; a downcast, getClass, a parameterized target and a cast outside a receiver are not.
+    assertThat(written).extracting(cast -> CastChecks.isNeedlessReceiver(cast, cast.expression().symbolType()))
+      .containsExactly(true, true, false, false, false, false, true, false);
+  }
+
+  @Test
   void only_a_creation_with_an_empty_diamond_infers_its_type_arguments() throws Exception {
     String source = """
       import java.util.ArrayList;
