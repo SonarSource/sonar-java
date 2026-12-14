@@ -1,7 +1,10 @@
 package checks.UselessImportCheck;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.BitSet; // Noncompliant
 import java.util.concurrent.*;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import static java.lang.Math.*;
 import static java.util.Collections.*; // Noncompliant
@@ -34,9 +37,15 @@ class EdgeCases {
         break;
     }
     DayOfWeek t = TUESDAY;
+    Function<String, Integer> fn = String::length;
+    ArrayList<String> anon = new ArrayList<String>() {};
+    BitSet();
     callable.call();
     supplier.get();
     entry.getKey();
-    System.out.println(v + "" + cast + t);
+    System.out.println(v + "" + cast + t + fn.apply("a") + anon.size());
+  }
+
+  void BitSet() {
   }
 }
