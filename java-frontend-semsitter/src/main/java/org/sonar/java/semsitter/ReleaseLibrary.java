@@ -110,9 +110,9 @@ final class ReleaseLibrary {
         }
       }
       Files.createFile(staging.resolve(COMPLETE));
-      if (!Files.exists(target.resolve(COMPLETE))) {
+      if (Files.exists(target) && !Files.exists(target.resolve(COMPLETE))) {
         // Left over from an interrupted unpack or a partly cleaned temporary directory: a moved target has its marker.
-        delete(target);
+        removeStale(target);
       }
       try {
         Files.move(staging, target, StandardCopyOption.ATOMIC_MOVE);
@@ -124,6 +124,22 @@ final class ReleaseLibrary {
     } finally {
       delete(staging);
     }
+  }
+
+  /** Moves the target aside before deleting it, so a directory another unpack completed meanwhile is put back, not deleted. */
+  static void removeStale(Path target) throws IOException {
+    Path stale = target.resolveSibling(target.getFileName() + "-stale-" + System.nanoTime());
+    try {
+      Files.move(target, stale, StandardCopyOption.ATOMIC_MOVE);
+    } catch (IOException raced) {
+      // another unpack moved or removed it first
+      return;
+    }
+    if (Files.exists(stale.resolve(COMPLETE)) && !Files.exists(target)) {
+      Files.move(stale, target, StandardCopyOption.ATOMIC_MOVE);
+      return;
+    }
+    delete(stale);
   }
 
   private static void delete(Path directory) throws IOException {

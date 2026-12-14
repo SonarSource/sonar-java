@@ -116,6 +116,24 @@ class ReleaseLibraryTest {
   }
 
   @Test
+  void only_a_target_still_without_its_marker_is_removed() throws IOException {
+    Path stale = Files.createDirectories(home.resolve("stale").resolve("java"));
+    Path completed = Files.createDirectories(home.resolve("completed"));
+    Files.createFile(completed.resolve(".complete"));
+
+    ReleaseLibrary.removeStale(stale.getParent());
+    ReleaseLibrary.removeStale(completed);
+    // a target another unpack already moved away is left alone
+    ReleaseLibrary.removeStale(home.resolve("missing"));
+
+    assertThat(home.resolve("stale")).doesNotExist();
+    assertThat(completed.resolve(".complete")).isRegularFile();
+    try (Stream<Path> left = Files.list(home)) {
+      assertThat(left.map(path -> path.getFileName().toString())).containsExactly("completed");
+    }
+  }
+
+  @Test
   void unreadable_signature_files_fall_back_to_the_runtime_image() throws IOException {
     Path jdk = Files.createDirectories(home.resolve("broken").resolve("lib"));
     Files.writeString(jdk.resolve("ct.sym"), "not a zip");
