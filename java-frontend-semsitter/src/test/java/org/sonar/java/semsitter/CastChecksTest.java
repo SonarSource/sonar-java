@@ -156,7 +156,17 @@ class CastChecksTest {
       import java.util.List;
 
       class R {
-        void m(String s, Object o, List<String> list) {
+        interface Params {
+          Params copy();
+
+          String name();
+        }
+
+        interface MutableParams extends Params {
+          MutableParams copy();
+        }
+
+        void m(String s, Object o, List<String> list, Params params) {
           ((Object) s).toString();
           ((CharSequence) (s)).length();
           ((String) o).length();
@@ -164,6 +174,10 @@ class CastChecksTest {
           ((List<String>) list).size();
           Object field = ((Object) s);
           int length = ((CharSequence) s).length() + ((String) o).hashCode();
+          ((List) list).add(o);
+          ((List) list).size();
+          ((MutableParams) params).copy();
+          ((MutableParams) params).name();
         }
       }
       """;
@@ -177,8 +191,9 @@ class CastChecksTest {
     });
 
     // Upcasts before a call are needless; a downcast, getClass, a parameterized target and a cast outside a receiver are not.
+    // A raw cast is needless only for a call without arguments, a downcast only when the cast type adds no declaration of the method.
     assertThat(written).extracting(cast -> CastChecks.isNeedlessReceiver(cast, cast.expression().symbolType()))
-      .containsExactly(true, true, false, false, false, false, true, false);
+      .containsExactly(true, true, false, false, false, false, true, false, false, true, false, true);
   }
 
   @Test

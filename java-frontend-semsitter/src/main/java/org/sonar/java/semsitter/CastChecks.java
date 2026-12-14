@@ -17,8 +17,10 @@
 package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
 import org.sonar.java.model.ExpressionUtils;
@@ -97,7 +99,8 @@ final class CastChecks {
 
   /**
    * Whether the cast is the receiver of a call to a method of a type the operand already is, so the call needs no cast.
-   * {@code getClass} is left out: its result is typed after its receiver.
+   * Left out: {@code getClass}, whose result is typed after its receiver; a raw cast whose call takes arguments, which the
+   * raw type may be needed to accept; and a cast to a type that brings its own declaration of the method.
    */
   static boolean isNeedlessReceiver(TypeCastTree cast, Type operand) {
     Tree child = cast;
@@ -113,7 +116,25 @@ final class CastChecks {
     Symbol.MethodSymbol method = call.methodSymbol();
     Type target = cast.symbolType();
     return !method.isUnknown() && !"getClass".equals(method.name()) && !method.owner().isUnknown() && !operand.isUnknown() && !operand.isPrimitive() && !target.isUnknown()
-      && !target.isParameterized() && cast.bounds().isEmpty() && operand.isSubtypeOf(method.owner().type().erasure());
+      && !target.isParameterized() && cast.bounds().isEmpty() && !(target.isRawType() && !method.parameterTypes().isEmpty())
+      && operand.isSubtypeOf(method.owner().type().erasure()) && !declaresBeyond(target, operand, method, new HashSet<>());
+  }
+
+  /** Whether {@code type} or one of its supertypes the operand is not declares a method of the same name and arity. */
+  private static boolean declaresBeyond(Type type, Type operand, Symbol.MethodSymbol method, Set<String> visited) {
+    Symbol.TypeSymbol symbol = type.symbol();
+    if (type.isUnknown() || !visited.add(type.erasure().fullyQualifiedName()) || operand.isSubtypeOf(type.erasure())) {
+      return false;
+    }
+    int arity = method.parameterTypes().size();
+    if (symbol.lookupSymbols(method.name()).stream().anyMatch(member -> member instanceof Symbol.MethodSymbol declared && declared.parameterTypes().size() == arity)) {
+      return true;
+    }
+    List<Type> supertypes = new ArrayList<>(symbol.interfaces());
+    if (symbol.superClass() != null) {
+      supertypes.add(symbol.superClass());
+    }
+    return supertypes.stream().anyMatch(supertype -> declaresBeyond(supertype, operand, method, visited));
   }
 
   /** Whether the cast is the result of a lambda passed as an argument: it can fix the type the call infers. */
