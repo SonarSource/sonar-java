@@ -132,7 +132,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
           && (!cast.isPrimitive() || target.isPrimitive())
           && isAssignable(operand, target))
         .isPresent();
-    return identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArray(tree));
+    return identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArrayRead(tree));
   }
 
   private static boolean isRedundantBinaryPromotionCast(TypeCastTree tree) {
@@ -179,14 +179,18 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     return element;
   }
 
-  private static boolean isIndexedArray(TypeCastTree cast) {
+  private static boolean isIndexedArrayRead(TypeCastTree cast) {
     Tree child = cast;
     Tree parent = cast.parent();
     while (parent instanceof ParenthesizedTree) {
       child = parent;
       parent = parent.parent();
     }
-    return parent instanceof ArrayAccessExpressionTree access && access.expression() == child;
+    if (!(parent instanceof ArrayAccessExpressionTree access) || access.expression() != child) {
+      return false;
+    }
+    Tree accessParent = skipParenthesesUpwards(access.parent());
+    return !(accessParent instanceof AssignmentExpressionTree assignment && assignment.variable() == access);
   }
 
   private static boolean satisfiesBounds(TypeCastTree cast, Type operand) {

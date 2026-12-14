@@ -536,6 +536,7 @@ class OverloadAndCoverageCases {
     List raw = identity((List) list); // Compliant: raw cast in generic call
     var kept = (Object) "hello"; // Compliant: var adopts cast type
     String s = ((String[]) arr)[0]; // Noncompliant
+    Object elem = ((Object[]) arr)[0]; // Noncompliant
     double sum1 = (double) i + d; // Noncompliant
     double sum2 = d + (double) i; // Noncompliant
     double sum3 = (double) i + i; // Compliant
@@ -563,6 +564,7 @@ class OverloadAndCoverageCases {
     double standalone = (double) i; // Noncompliant
     var widenedVar = (double) i; // Compliant
     Object rawObj = new Object();
+    ((Object[]) arr)[0] = "x"; // Compliant
     @SuppressWarnings("unchecked")
     List<String> fromRawObj = (List<String>) rawObj; // Compliant
     boolean boolCast = (boolean) true; // Noncompliant
