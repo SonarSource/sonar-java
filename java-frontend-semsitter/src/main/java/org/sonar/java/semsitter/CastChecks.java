@@ -155,7 +155,7 @@ final class CastChecks {
   }
 
   /**
-   * The type of the parameter {@code argument} is passed to, when no other method of the owner or its supertypes could take
+   * The type of the parameter {@code argument} is passed to, when no other method of the searched type or its supertypes could take
    * the call instead, or when the call without the cast resolves to the same method.
    */
   private static java.util.Optional<Type> soleParameterType(Arguments arguments, Tree argument) {
@@ -167,8 +167,9 @@ final class CastChecks {
     if (method instanceof JMethodSymbol library && library.declaration() == null && declaresParameterizedParameter(library, index)) {
       return java.util.Optional.empty();
     }
+    JTypeSymbol searched = searchedType(arguments, owner);
     Map<List<String>, Symbol.MethodSymbol> sameArity = new java.util.LinkedHashMap<>();
-    java.util.stream.Stream.concat(java.util.stream.Stream.of(owner.type()), owner.superTypes().stream())
+    java.util.stream.Stream.concat(java.util.stream.Stream.of(searched.type()), searched.superTypes().stream())
       .map(Type::symbol)
       .filter(JTypeSymbol.class::isInstance)
       .flatMap(type -> ((JTypeSymbol) type).membersNamed(method.name()).stream())
@@ -179,6 +180,27 @@ final class CastChecks {
       return java.util.Optional.of(method.parameterTypes().get(index));
     }
     return java.util.Optional.empty();
+  }
+
+  /**
+   * The type a call searches for overloads: its receiver, or the enclosing class of an unqualified call, since a subclass can
+   * declare overloads its superclass's method does not see. Falls back to the method's owner.
+   */
+  private static JTypeSymbol searchedType(Arguments arguments, JTypeSymbol owner) {
+    if (!(arguments.parent() instanceof MethodInvocationTree call)) {
+      return owner;
+    }
+    Symbol receiver;
+    if (call.methodSelect() instanceof MemberSelectExpressionTree select) {
+      receiver = select.expression().symbolType().symbol();
+    } else {
+      Tree enclosing = call.parent();
+      while (enclosing != null && !(enclosing instanceof ClassTree)) {
+        enclosing = enclosing.parent();
+      }
+      receiver = enclosing instanceof ClassTree type ? type.symbol() : null;
+    }
+    return receiver instanceof JTypeSymbol type && !type.isUnknown() && type.type().isSubtypeOf(owner.type().erasure()) ? type : owner;
   }
 
   /** A library method's parameter types are erased; the declared one carries the type arguments the erased one cannot compare with. */

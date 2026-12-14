@@ -1,0 +1,281 @@
+COMPILATION_UNIT @1:1
+CLASS @1:1 class .OverloadCasts [t public] : OverloadCasts super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing OverloadCasts flags [public] members [<init>, Element, Kid, Marker, Node] lookupToString 0 outermost OverloadCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring OverloadCasts
+MODIFIERS @1:1
+TOKEN @1:1
+TOKEN @1:8
+IDENTIFIER @1:14 id OverloadCasts .OverloadCasts [t public] : OverloadCasts : OverloadCasts
+TOKEN @1:14
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @1:28
+CLASS @2:3 class OverloadCasts.Kid [t static package] : OverloadCasts$Kid super java.lang.Object interfaces []
+  details declared true usages 5 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing OverloadCasts flags [static, package] members [<init>] lookupToString 0 outermost OverloadCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Kid
+MODIFIERS @2:3
+TOKEN @2:3
+TOKEN @2:10
+IDENTIFIER @2:16 id Kid OverloadCasts.Kid [t static package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @2:16
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @2:20
+TOKEN @2:22
+CLASS @4:3 class OverloadCasts.Marker [t static package] : OverloadCasts$Marker super OverloadCasts$Kid interfaces []
+  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing OverloadCasts flags [static, package] members [<init>] lookupToString 0 outermost OverloadCasts annotation false subtypeOf [java.lang.Object] superTypes [OverloadCasts$Kid, java.lang.Object] numerical false wrapper false raw false declaring Marker
+MODIFIERS @4:3
+TOKEN @4:3
+TOKEN @4:10
+IDENTIFIER @4:16 id Marker OverloadCasts.Marker [t static package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @4:16
+TYPE_PARAMETERS
+TOKEN @4:23
+IDENTIFIER @4:31 id Kid OverloadCasts.Kid [t static package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @4:31
+LIST
+LIST
+TOKEN @4:35
+TOKEN @4:37
+CLASS @6:3 class OverloadCasts.Node [t static package] : OverloadCasts$Node super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing OverloadCasts flags [static, package] members [<init>, insertBefore, insertBefore] lookupToString 0 outermost OverloadCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Node
+MODIFIERS @6:3
+TOKEN @6:3
+TOKEN @6:10
+IDENTIFIER @6:16 id Node OverloadCasts.Node [t static package] : OverloadCasts$Node : OverloadCasts$Node
+TOKEN @6:16
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @6:21
+METHOD @7:5 method Node.insertBefore [m public] : ? (OverloadCasts$Element,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Element;Ljava/lang/Object;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [kid, ref] parameterMetadata []
+MODIFIERS @7:5
+TOKEN @7:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @7:12 : void
+TOKEN @7:12
+IDENTIFIER @7:17 id insertBefore Node.insertBefore [m public] : ? (OverloadCasts$Element,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Element;Ljava/lang/Object;)V : void
+TOKEN @7:17
+TOKEN @7:29
+VARIABLE @7:30 var insertBefore.kid [v package] : OverloadCasts$Element
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [package] local true parameter true effectivelyFinal true constant null owner insertBefore OverloadCasts$Node#insertBefore(LOverloadCasts$Element;Ljava/lang/Object;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Node type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @7:30 id Element OverloadCasts.Element [t static package] : OverloadCasts$Element : OverloadCasts$Element
+TOKEN @7:30
+IDENTIFIER @7:38 id kid insertBefore.kid [v package] : OverloadCasts$Element : OverloadCasts$Element
+TOKEN @7:38
+TOKEN @7:41
+VARIABLE @7:43 var insertBefore.ref [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [package] local true parameter true effectivelyFinal true constant null owner insertBefore OverloadCasts$Node#insertBefore(LOverloadCasts$Element;Ljava/lang/Object;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Node type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @7:43 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @7:43
+IDENTIFIER @7:50 id ref insertBefore.ref [v package] : java.lang.Object : java.lang.Object
+TOKEN @7:50
+TOKEN @7:53
+BLOCK @7:55
+TOKEN @7:55
+TOKEN @7:57
+METHOD @9:5 method Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V overrides false
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [kid, ref] parameterMetadata []
+MODIFIERS @9:5
+TOKEN @9:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @9:15 : void
+TOKEN @9:15
+IDENTIFIER @9:20 id insertBefore Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+TOKEN @9:20
+TOKEN @9:32
+VARIABLE @9:33 var insertBefore.kid [v package] : OverloadCasts$Kid
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [package] local true parameter true effectivelyFinal true constant null owner insertBefore OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V [protected] returns void parameters 2 thrown 0 overridden 0 declared true usages 3 metadata 0 enclosing Node type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @9:33 id Kid OverloadCasts.Kid [t static package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @9:33
+IDENTIFIER @9:37 id kid insertBefore.kid [v package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @9:37
+TOKEN @9:40
+VARIABLE @9:42 var insertBefore.ref [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [package] local true parameter true effectivelyFinal true constant null owner insertBefore OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V [protected] returns void parameters 2 thrown 0 overridden 0 declared true usages 3 metadata 0 enclosing Node type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @9:42 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @9:42
+IDENTIFIER @9:49 id ref insertBefore.ref [v package] : java.lang.Object : java.lang.Object
+TOKEN @9:49
+TOKEN @9:52
+BLOCK @9:54
+TOKEN @9:54
+TOKEN @9:56
+TOKEN @10:3
+CLASS @12:3 class OverloadCasts.Element [t static package] : OverloadCasts$Element super OverloadCasts$Node interfaces []
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing OverloadCasts flags [static, package] members [<init>, append, insertBefore, redundant] lookupToString 0 outermost OverloadCasts annotation false subtypeOf [java.lang.Object] superTypes [OverloadCasts$Node, java.lang.Object] numerical false wrapper false raw false declaring Element
+MODIFIERS @12:3
+TOKEN @12:3
+TOKEN @12:10
+IDENTIFIER @12:16 id Element OverloadCasts.Element [t static package] : OverloadCasts$Element : OverloadCasts$Element
+TOKEN @12:16
+TYPE_PARAMETERS
+TOKEN @12:24
+IDENTIFIER @12:32 id Node OverloadCasts.Node [t static package] : OverloadCasts$Node : OverloadCasts$Node
+TOKEN @12:32
+LIST
+LIST
+TOKEN @12:37
+METHOD @13:5 method Element.insertBefore [m public] : ? (OverloadCasts$Marker,java.lang.Object) returns void throws [] sig OverloadCasts$Element#insertBefore(LOverloadCasts$Marker;Ljava/lang/Object;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [marker, ref] parameterMetadata []
+MODIFIERS @13:5
+TOKEN @13:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @13:12 : void
+TOKEN @13:12
+IDENTIFIER @13:17 id insertBefore Element.insertBefore [m public] : ? (OverloadCasts$Marker,java.lang.Object) returns void throws [] sig OverloadCasts$Element#insertBefore(LOverloadCasts$Marker;Ljava/lang/Object;)V : void
+TOKEN @13:17
+TOKEN @13:29
+VARIABLE @13:30 var insertBefore.marker [v package] : OverloadCasts$Marker
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] local true parameter true effectivelyFinal true constant null owner insertBefore OverloadCasts$Element#insertBefore(LOverloadCasts$Marker;Ljava/lang/Object;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Element type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @13:30 id Marker OverloadCasts.Marker [t static package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @13:30
+IDENTIFIER @13:37 id marker insertBefore.marker [v package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @13:37
+TOKEN @13:43
+VARIABLE @13:45 var insertBefore.ref [v package] : java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] local true parameter true effectivelyFinal true constant null owner insertBefore OverloadCasts$Element#insertBefore(LOverloadCasts$Marker;Ljava/lang/Object;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Element type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @13:45 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @13:45
+IDENTIFIER @13:52 id ref insertBefore.ref [v package] : java.lang.Object : java.lang.Object
+TOKEN @13:52
+TOKEN @13:55
+BLOCK @13:57
+TOKEN @13:57
+EXPRESSION_STATEMENT @14:7
+METHOD_INVOCATION @14:7 call Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [kid, ref] parameterMetadata []
+MEMBER_SELECT @14:7 : ?
+IDENTIFIER @14:7 id this Element.this [v final] : OverloadCasts$Element : OverloadCasts$Element
+TOKEN @14:7
+TOKEN @14:11
+IDENTIFIER @14:12 id insertBefore Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+TOKEN @14:12
+ARGUMENTS @14:24
+TOKEN @14:24
+TYPE_CAST @14:25 : OverloadCasts$Kid
+TOKEN @14:25
+IDENTIFIER @14:26 id Kid OverloadCasts.Kid [t static package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @14:26
+LIST
+TOKEN @14:29
+IDENTIFIER @14:31 id marker insertBefore.marker [v package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @14:31
+TOKEN @14:37
+IDENTIFIER @14:39 id ref insertBefore.ref [v package] : java.lang.Object : java.lang.Object
+TOKEN @14:39
+TOKEN @14:42
+TOKEN @14:43
+TOKEN @15:5
+METHOD @17:5 method Element.append [m public] : ? (OverloadCasts$Marker,java.lang.Object) returns void throws [] sig OverloadCasts$Element#append(LOverloadCasts$Marker;Ljava/lang/Object;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [marker, ref] parameterMetadata []
+MODIFIERS @17:5
+TOKEN @17:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @17:12 : void
+TOKEN @17:12
+IDENTIFIER @17:17 id append Element.append [m public] : ? (OverloadCasts$Marker,java.lang.Object) returns void throws [] sig OverloadCasts$Element#append(LOverloadCasts$Marker;Ljava/lang/Object;)V : void
+TOKEN @17:17
+TOKEN @17:23
+VARIABLE @17:24 var append.marker [v package] : OverloadCasts$Marker
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] local true parameter true effectivelyFinal true constant null owner append OverloadCasts$Element#append(LOverloadCasts$Marker;Ljava/lang/Object;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Element type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @17:24 id Marker OverloadCasts.Marker [t static package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @17:24
+IDENTIFIER @17:31 id marker append.marker [v package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @17:31
+TOKEN @17:37
+VARIABLE @17:39 var append.ref [v package] : java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] local true parameter true effectivelyFinal true constant null owner append OverloadCasts$Element#append(LOverloadCasts$Marker;Ljava/lang/Object;)V [public] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Element type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @17:39 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @17:39
+IDENTIFIER @17:46 id ref append.ref [v package] : java.lang.Object : java.lang.Object
+TOKEN @17:46
+TOKEN @17:49
+BLOCK @17:51
+TOKEN @17:51
+EXPRESSION_STATEMENT @18:7
+METHOD_INVOCATION @18:7 call Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [kid, ref] parameterMetadata []
+IDENTIFIER @18:7 id insertBefore Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+TOKEN @18:7
+ARGUMENTS @18:19
+TOKEN @18:19
+TYPE_CAST @18:20 : OverloadCasts$Kid
+TOKEN @18:20
+IDENTIFIER @18:21 id Kid OverloadCasts.Kid [t static package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @18:21
+LIST
+TOKEN @18:24
+IDENTIFIER @18:26 id marker append.marker [v package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @18:26
+TOKEN @18:32
+IDENTIFIER @18:34 id ref append.ref [v package] : java.lang.Object : java.lang.Object
+TOKEN @18:34
+TOKEN @18:37
+TOKEN @18:38
+TOKEN @19:5
+METHOD @21:5 method Element.redundant [m package] : ? (OverloadCasts$Marker,OverloadCasts$Node) returns void throws [] sig OverloadCasts$Element#redundant(LOverloadCasts$Marker;LOverloadCasts$Node;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [marker, node] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @21:5 : void
+TOKEN @21:5
+IDENTIFIER @21:10 id redundant Element.redundant [m package] : ? (OverloadCasts$Marker,OverloadCasts$Node) returns void throws [] sig OverloadCasts$Element#redundant(LOverloadCasts$Marker;LOverloadCasts$Node;)V : void
+TOKEN @21:10
+TOKEN @21:19
+VARIABLE @21:20 var redundant.marker [v package] : OverloadCasts$Marker
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] local true parameter true effectivelyFinal true constant null owner redundant OverloadCasts$Element#redundant(LOverloadCasts$Marker;LOverloadCasts$Node;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Element type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:20 id Marker OverloadCasts.Marker [t static package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @21:20
+IDENTIFIER @21:27 id marker redundant.marker [v package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @21:27
+TOKEN @21:33
+VARIABLE @21:35 var redundant.node [v package] : OverloadCasts$Node
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Element flags [package] local true parameter true effectivelyFinal true constant null owner redundant OverloadCasts$Element#redundant(LOverloadCasts$Marker;LOverloadCasts$Node;)V [package] returns void parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Element type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:35 id Node OverloadCasts.Node [t static package] : OverloadCasts$Node : OverloadCasts$Node
+TOKEN @21:35
+IDENTIFIER @21:40 id node redundant.node [v package] : OverloadCasts$Node : OverloadCasts$Node
+TOKEN @21:40
+TOKEN @21:44
+BLOCK @21:46
+TOKEN @21:46
+EXPRESSION_STATEMENT @22:7
+METHOD_INVOCATION @22:7 call Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Node flags [protected] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [kid, ref] parameterMetadata []
+MEMBER_SELECT @22:7 : ?
+IDENTIFIER @22:7 id node redundant.node [v package] : OverloadCasts$Node : OverloadCasts$Node
+TOKEN @22:7
+TOKEN @22:11
+IDENTIFIER @22:12 id insertBefore Node.insertBefore [m protected] : ? (OverloadCasts$Kid,java.lang.Object) returns void throws [] sig OverloadCasts$Node#insertBefore(LOverloadCasts$Kid;Ljava/lang/Object;)V : void
+TOKEN @22:12
+ARGUMENTS @22:24
+TOKEN @22:24
+TYPE_CAST @22:25 : OverloadCasts$Kid
+TOKEN @22:25
+IDENTIFIER @22:26 id Kid OverloadCasts.Kid [t static package] : OverloadCasts$Kid : OverloadCasts$Kid
+TOKEN @22:26
+LIST
+TOKEN @22:29
+IDENTIFIER @22:31 id marker redundant.marker [v package] : OverloadCasts$Marker : OverloadCasts$Marker
+TOKEN @22:31
+TOKEN @22:37
+NULL_LITERAL @22:39 : <nulltype>
+TOKEN @22:39
+TOKEN @22:43
+TOKEN @22:44
+TOKEN @23:5
+TOKEN @24:3
+TOKEN @25:1
+TOKEN @26:1
+WARNING REDUNDANT_CAST TYPE_CAST @22:25 Unnecessary cast from OverloadCasts.Marker to OverloadCasts.Kid
