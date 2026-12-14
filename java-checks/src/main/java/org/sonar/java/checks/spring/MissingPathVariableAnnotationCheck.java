@@ -17,15 +17,14 @@
 package org.sonar.java.checks.spring;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.annotations.VisibleForTesting;
@@ -93,51 +92,45 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
       }
     }
 
-    Set<String> modelAttributeMethodParameter = extractModelAttributeMethodParameter(methods);
-    modelAttributeMethodParameter.addAll(addInheritedModelAttributeMethodParameter(modelAttributeMethodParameter, clazzTree));
-
-    checkParametersAndPathTemplate(methods, modelAttributeMethodParameter, requestMappingTemplateVariables);
+    Optional<Set<String>> modelAttributePathVariables = extractModelAttributePathVariables(clazzTree);
+    checkParametersAndPathTemplate(methods, modelAttributePathVariables, requestMappingTemplateVariables);
   }
 
-  private static Set<String> extractModelAttributeMethodParameter(List<MethodTree> methods){
-    Set<String> modelAttributeMethodParameter = new HashSet<>();
-    for (var method : methods) {
-      if (!method.symbol().metadata().isAnnotatedWith(MODEL_ATTRIBUTE_ANNOTATION)) {
+  private static Optional<Set<String>> extractModelAttributePathVariables(ClassTree clazz) {
+    Set<String> pathVariables = new HashSet<>();
+    try {
+      collectModelAttributePathVariables(clazz, pathVariables);
+      return Optional.of(pathVariables);
+    } catch (DoNotReport ignored) {
+      return Optional.empty();
+    }
+  }
+
+  private static void collectModelAttributePathVariables(ClassTree clazz, Set<String> pathVariables) {
+    for (Tree member : clazz.members()) {
+      if (!(member instanceof MethodTree method) || !method.is(Tree.Kind.METHOD) || !method.symbol().metadata().isAnnotatedWith(MODEL_ATTRIBUTE_ANNOTATION)) {
         continue;
       }
       for (var parameter : method.parameters()) {
-        SymbolMetadata metadata = parameter.symbol().metadata();
-        var arguments = metadata.valuesForAnnotation(PATH_VARIABLE_ANNOTATION);
+        var arguments = parameter.symbol().metadata().valuesForAnnotation(PATH_VARIABLE_ANNOTATION);
         if (arguments != null) {
-          modelAttributeMethodParameter.add(extractPathMethodParameters(parameter, arguments).value);
+          pathVariables.add(extractPathMethodParameters(parameter, arguments).value());
         }
       }
     }
-    return modelAttributeMethodParameter;
+    if (clazz.superClass() != null) {
+      ClassTree declaration = clazz.superClass().symbolType().symbol().declaration();
+      if (declaration != null) {
+        collectModelAttributePathVariables(declaration, pathVariables);
+      }
+    }
   }
 
-  private static Set<String> addInheritedModelAttributeMethodParameter(Set<String> modelAttributeMethodParameters, ClassTree clazz){
-    if(clazz.superClass() == null){
-      return modelAttributeMethodParameters;
-    }
-    Type superClass = clazz.superClass().symbolType();
-    ClassTree declaration = superClass.symbol().declaration();
-    if(declaration != null){
-      List<MethodTree> methods = declaration.members().stream()
-        .filter(member -> member.is(Tree.Kind.METHOD))
-        .map(MethodTree.class::cast)
-        .toList();
-      modelAttributeMethodParameters.addAll(extractModelAttributeMethodParameter(methods));
-      modelAttributeMethodParameters.addAll(addInheritedModelAttributeMethodParameter(modelAttributeMethodParameters, declaration));
-    }
-    return modelAttributeMethodParameters;
-  }
-
-  private void checkParametersAndPathTemplate(List<MethodTree> methods, Set<String> modelAttributeMethodParameter, Set<String> requestMappingTemplateVariables) {
+  private void checkParametersAndPathTemplate(List<MethodTree> methods, Optional<Set<String>> modelAttributePathVariables, Set<String> requestMappingTemplateVariables) {
     for (var method : methods) {
       if (!method.symbol().metadata().isAnnotatedWith(MODEL_ATTRIBUTE_ANNOTATION)) {
         try {
-          checkParametersAndPathTemplate(method, modelAttributeMethodParameter, requestMappingTemplateVariables);
+          checkParametersAndPathTemplate(method, modelAttributePathVariables, requestMappingTemplateVariables);
         } catch (DoNotReport ignored) {
           // We don't want to report when semantics is broken or we were unable to parse the path template
         }
@@ -145,7 +138,7 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
     }
   }
 
-  private void checkParametersAndPathTemplate(MethodTree method, Set<String> modelAttributeMethodParameters, Set<String> requestMappingTemplateVars) {
+  private void checkParametersAndPathTemplate(MethodTree method, Optional<Set<String>> modelAttributePathVariables, Set<String> requestMappingTemplateVars) {
     // we find path variable annotations and extract the name
     // example find : @PathVariable() String id and extract id
     List<ParameterInfo> methodParameters = new ArrayList<>();
@@ -198,13 +191,16 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
        */
       return;
     }
+    if (modelAttributePathVariables.isEmpty()) {
+      return;
+    }
 
     // finally, we handle the case where a uri parameter (/{aParam}/) doesn't match to path-, ModelAttribute-, or class / record inherited variables
     Set<String> allPathVariables = methodParameters.stream()
       .map(ParameterInfo::value)
       .collect(Collectors.toSet());
     // Add properties inherited from @ModelAttribute methods
-    allPathVariables.addAll(modelAttributeMethodParameters);
+    allPathVariables.addAll(modelAttributePathVariables.get());
     // Add properties inherited from class and record parameters
     allPathVariables.addAll(extractClassAndRecordProperties(method));
 
@@ -230,10 +226,8 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
   }
 
   private static Set<String> templateVariablesFromMapping(List<SymbolMetadata.AnnotationValue> values) {
-    Map<String, Object> nameToValue = values.stream()
-      .collect(Collectors.toMap(SymbolMetadata.AnnotationValue::name, SymbolMetadata.AnnotationValue::value));
-    List<String> path = arrayOrString(nameToValue.get("path"));
-    List<String> value = arrayOrString(nameToValue.get("value"));
+    List<String> path = annotationArgument(values, "path", MissingPathVariableAnnotationCheck::arrayOrString);
+    List<String> value = annotationArgument(values, "value", MissingPathVariableAnnotationCheck::arrayOrString);
 
     if (path != null || value != null) {
       List<String> paths = path != null ? path : value;
@@ -248,11 +242,8 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
   }
 
   private static ParameterInfo extractPathMethodParameters(VariableTree parameter, List<SymbolMetadata.AnnotationValue> arguments) {
-    Map<String, Object> argNameToValue = arguments.stream().collect(
-      Collectors.toMap(SymbolMetadata.AnnotationValue::name, SymbolMetadata.AnnotationValue::value));
-
-    String value = (String) argNameToValue.get("value");
-    String name = (String) argNameToValue.get("name");
+    String value = annotationArgument(arguments, "value", MissingPathVariableAnnotationCheck::requireString);
+    String name = annotationArgument(arguments, "name", MissingPathVariableAnnotationCheck::requireString);
     if (value != null) {
       return new ParameterInfo(parameter, value);
     } else if (name != null) {
@@ -263,15 +254,29 @@ public class MissingPathVariableAnnotationCheck extends IssuableSubscriptionVisi
   }
 
   @Nullable
-  private static List<String> arrayOrString(@Nullable Object value) {
-    if (value == null) {
-      return null;
+  private static <T> T annotationArgument(List<SymbolMetadata.AnnotationValue> arguments, String name, Function<Object, T> convert) {
+    for (var argument : arguments) {
+      if (name.equals(argument.name())) {
+        return convert.apply(argument.value());
+      }
     }
+    return null;
+  }
 
-    Object[] array = (Object[]) value;
-    return Stream.of(array)
-      .map(el -> (String) el)
-      .toList();
+  private static List<String> arrayOrString(@Nullable Object value) {
+    if (value instanceof Object[] array) {
+      return Arrays.stream(array)
+        .map(MissingPathVariableAnnotationCheck::requireString)
+        .toList();
+    }
+    return List.of(requireString(value));
+  }
+
+  private static String requireString(@Nullable Object value) {
+    if (value instanceof String string) {
+      return string;
+    }
+    throw new DoNotReport();
   }
 
   static class DoNotReport extends RuntimeException {

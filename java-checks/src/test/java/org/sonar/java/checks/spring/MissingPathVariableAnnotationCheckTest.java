@@ -37,11 +37,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.sonar.java.checks.verifier.TestUtils.mainCodeSourcesPath;
 import static org.sonar.java.checks.verifier.TestUtils.mainCodeSourcesPathInModule;
+import static org.sonar.java.checks.verifier.TestUtils.nonCompilingTestSourcesPath;
 import static org.sonar.java.test.classpath.TestClasspathUtils.SPRING_32_MODULE;
 
 class MissingPathVariableAnnotationCheckTest {
   private static final String TEST_SOURCE_FILE = mainCodeSourcesPath("checks/spring/s6856/MissingPathVariableAnnotationCheck_PathVariable.java");
   private static final String TEST_SOURCE_FILE_MODEL_ATTRIBUTE = mainCodeSourcesPath("checks/spring/s6856/MissingPathVariableAnnotationCheck_ModelAttribute.java");
+  private static final String UNRESOLVED_ANNOTATION_VALUES = nonCompilingTestSourcesPath("checks/spring/s6856/MissingPathVariableAnnotationCheck_UnresolvedValues.java");
   private static final String SETTER_PROPERTIES_TEST_FILE = mainCodeSourcesPath("checks/spring/s6856/ExtractSetterPropertiesTestData.java");
   private static final String RECORD_COMPONENTS_TEST_FILE = mainCodeSourcesPathInModule(SPRING_32_MODULE, "checks/ExtractRecordPropertiesTestData.java");
 
@@ -127,6 +129,23 @@ class MissingPathVariableAnnotationCheckTest {
   void test_without_semantic() {
     CheckVerifier.newVerifier()
       .onFile(TEST_SOURCE_FILE)
+      .withCheck(check)
+      .withoutSemantic()
+      .verifyNoIssues();
+  }
+
+  @Test
+  void test_unresolved_annotation_values() {
+    CheckVerifier.newVerifier()
+      .onFile(UNRESOLVED_ANNOTATION_VALUES)
+      .withCheck(check)
+      .verifyIssues();
+  }
+
+  @Test
+  void test_unresolved_annotation_values_without_semantic() {
+    CheckVerifier.newVerifier()
+      .onFile(UNRESOLVED_ANNOTATION_VALUES)
       .withCheck(check)
       .withoutSemantic()
       .verifyNoIssues();
