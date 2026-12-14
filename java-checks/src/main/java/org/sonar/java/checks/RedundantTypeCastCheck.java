@@ -121,7 +121,9 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       && preservesArguments(operand, cast)
       && !changesTypeFor(tree, operand)
       && !isResultOfArgumentLambda(tree);
+    boolean rawErasureCast = elementType(cast).isRawType() && !elementType(operand).isRawType();
     boolean identity = widening
+      && !rawErasureCast
       && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
       && elementType(cast).typeArguments().isEmpty() == elementType(operand).typeArguments().isEmpty();
     boolean acceptedAsIs = !changesTypeFor(tree, operand)
@@ -129,10 +131,43 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       && castKeepsValue(operand, cast)
       && assignedTo(tree)
         .filter(target -> !target.isUnknown()
+          && (!rawErasureCast || !target.isParameterized())
           && (!cast.isPrimitive() || target.isPrimitive())
           && isAssignable(operand, target))
         .isPresent();
-    return identity || acceptedAsIs || (widening && cast.isArray() && isIndexedArrayRead(tree));
+    return identity
+      || acceptedAsIs
+      || isRedundantReceiverCast(tree, operand, cast)
+      || (widening && cast.isArray() && isIndexedArrayRead(tree));
+  }
+
+  private static boolean isRedundantReceiverCast(TypeCastTree tree, Type operand, Type cast) {
+    if (cast.isPrimitive() || operand.isPrimitive() || !satisfiesBounds(tree, operand)) {
+      return false;
+    }
+    Tree child = tree;
+    Tree parent = tree.parent();
+    while (parent instanceof ParenthesizedTree) {
+      child = parent;
+      parent = parent.parent();
+    }
+    if (!(parent instanceof MemberSelectExpressionTree memberSelect)
+      || memberSelect.expression() != child
+      || !(memberSelect.parent() instanceof MethodInvocationTree call)) {
+      return false;
+    }
+    Symbol.MethodSymbol method = call.methodSymbol();
+    if (method.isUnknown() || method.isStatic() || !(method.owner() instanceof Symbol.TypeSymbol owner)) {
+      return false;
+    }
+    Type ownerType = owner.type();
+    if (!operand.isSubtypeOf(ownerType) || !preservesArguments(operand, ownerType)) {
+      return false;
+    }
+    if (cast.isSubtypeOf(operand)) {
+      return true;
+    }
+    return operand.isSubtypeOf(cast) && countSameArityOverloads(operand, method.name(), call.arguments().size()) == 1;
   }
 
   private static boolean isRedundantBinaryPromotionCast(TypeCastTree tree) {
@@ -140,6 +175,13 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return false;
     }
     Tree parent = skipParenthesesUpwards(tree.parent());
+    if (parent instanceof AssignmentExpressionTree assignment && isNumericCompoundAssignment(assignment)) {
+      String lhsType = assignment.variable().symbolType().fullyQualifiedName();
+      String castType = tree.type().symbolType().fullyQualifiedName();
+      String operandType = tree.expression().symbolType().fullyQualifiedName();
+      return NUMERIC_RANK.containsKey(lhsType)
+        && binaryPromoted(lhsType, castType).equals(binaryPromoted(lhsType, operandType));
+    }
     if (!(parent instanceof BinaryExpressionTree binary)) {
       return false;
     }
@@ -150,6 +192,19 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     String leftType = promotionInput(left, leftCast);
     String rightType = promotionInput(right, rightCast);
     return leftType != null && rightType != null && sameOperandTypes(binary.kind(), leftType, rightType, left, right);
+  }
+
+  private static boolean isNumericCompoundAssignment(AssignmentExpressionTree assignment) {
+    return assignment.is(
+      Tree.Kind.PLUS_ASSIGNMENT,
+      Tree.Kind.MINUS_ASSIGNMENT,
+      Tree.Kind.MULTIPLY_ASSIGNMENT,
+      Tree.Kind.DIVIDE_ASSIGNMENT,
+      Tree.Kind.REMAINDER_ASSIGNMENT,
+      Tree.Kind.AND_ASSIGNMENT,
+      Tree.Kind.OR_ASSIGNMENT,
+      Tree.Kind.XOR_ASSIGNMENT
+    );
   }
 
   private static boolean isMethodInvocationReceiverOfGetClass(TypeCastTree typeCastTree) {
@@ -301,14 +356,19 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return Optional.empty();
     }
     Type startType = receiverType(arguments, owner);
-    long sameArity = Stream.concat(Stream.of(startType), startType.symbol().superTypes().stream())
+    return countSameArityOverloads(startType, method.name(), arguments.size()) == 1
+      ? Optional.of(method.parameterTypes().get(index))
+      : Optional.empty();
+  }
+
+  private static long countSameArityOverloads(Type startType, String methodName, int arity) {
+    return Stream.concat(Stream.of(startType), startType.symbol().superTypes().stream())
       .map(Type::symbol)
-      .flatMap(type -> type.lookupSymbols(method.name()).stream())
-      .filter(member -> member.isMethodSymbol() && ((Symbol.MethodSymbol) member).parameterTypes().size() == arguments.size())
+      .flatMap(type -> type.lookupSymbols(methodName).stream())
+      .filter(member -> member.isMethodSymbol() && ((Symbol.MethodSymbol) member).parameterTypes().size() == arity)
       .map(member -> ((Symbol.MethodSymbol) member).parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList())
       .distinct()
       .count();
-    return sameArity == 1 ? Optional.of(method.parameterTypes().get(index)) : Optional.empty();
   }
 
   private static Type receiverType(Arguments arguments, Symbol.TypeSymbol owner) {

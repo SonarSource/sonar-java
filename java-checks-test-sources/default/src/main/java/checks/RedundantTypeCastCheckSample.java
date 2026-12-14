@@ -606,6 +606,19 @@ class OverloadAndCoverageCases {
     Object boxedConcat = "x" + (Object) boxed; // Compliant
     int x = 0;
     x += (double) i; // Compliant
+    long k = 0L;
+    k ^= (long) i; // Noncompliant
+    Throwable err = new Exception();
+    ((java.util.concurrent.ExecutionException) err).getCause(); // Noncompliant
+    String str = "";
+    ((CharSequence) str).length(); // Noncompliant
+  }
+
+  static class RawReturn<T> {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    <U> RawReturn<U> asRaw() {
+      return (RawReturn) this; // Compliant
+    }
   }
 
   void takeObj(Object o) {}
