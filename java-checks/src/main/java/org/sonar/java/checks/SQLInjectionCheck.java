@@ -576,7 +576,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
 
   /**
    * The calls of the private method owning the given parameter, or null when the symbol is not a parameter of a private method
-   * declared in the file, the method is never called, or it is used in a way other than a direct call (method reference).
+   * declared in the file with an explicit parameter list, the method is never called, or it is used in a way other than a direct call (method reference).
    */
   @Nullable
   private static PrivateMethodCalls privateMethodCalls(Symbol parameter) {
@@ -597,7 +597,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       calls.add(call);
     }
     int index = declaration.parameters().stream().map(VariableTree::symbol).toList().indexOf(parameter);
-    return new PrivateMethodCalls(declaration, index, calls);
+    return index < 0 ? null : new PrivateMethodCalls(declaration, index, calls);
   }
 
   @Nullable

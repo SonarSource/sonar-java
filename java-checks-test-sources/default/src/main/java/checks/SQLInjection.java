@@ -1447,3 +1447,17 @@ class SQLInjectionGeneratedPlaceholders {
     }
   }
 }
+
+class SQLInjectionCompactConstructor {
+  private static EntityManager em;
+
+  private record CompactConstructorRecord(String table) {
+    private CompactConstructorRecord {
+      em.createQuery("select " + table); // Noncompliant
+    }
+
+    CompactConstructorRecord() {
+      this("a");
+    }
+  }
+}
