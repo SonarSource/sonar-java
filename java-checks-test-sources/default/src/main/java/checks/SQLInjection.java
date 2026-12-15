@@ -1416,6 +1416,28 @@ class SQLInjectionGeneratedPlaceholders {
     }
   }
 
+  void explicitArrayToVarargs(EntityManager entityManager, String search, String[] fromCaller) {
+    entityManager.createQuery(HQL + buildSearchFiltersPublicArray(search, new String[] {"d.name", "d.title"})); // Compliant
+    entityManager.createQuery(HQL + buildSearchFiltersUnsafeArray(search, new String[] {"d.name", search})); // Noncompliant
+    entityManager.createQuery(HQL + buildSearchFiltersUnsafeArray(search, fromCaller)); // Noncompliant
+  }
+
+  private String buildSearchFiltersPublicArray(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  private String buildSearchFiltersUnsafeArray(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
   void thisCall() {
     this.thisArrayHelper("a", "b");
   }

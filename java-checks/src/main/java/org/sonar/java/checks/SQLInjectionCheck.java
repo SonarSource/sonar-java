@@ -566,9 +566,13 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     }
     int index = calls.index();
     boolean isVarArgs = calls.declaration().parameters().get(index).type() instanceof ArrayTypeTree arrayType && arrayType.ellipsisToken() != null;
-    return calls.calls().stream().allMatch(call -> isVarArgs
+    return calls.calls().stream().allMatch(call -> isVarArgs && !isArrayPassedAt(call, index)
       ? call.arguments().subList(index, call.arguments().size()).stream().allMatch(argument -> isFixed(argument, scope.following()))
       : isFixedLiteralIterable(call.arguments().get(index), scope.following()));
+  }
+
+  private static boolean isArrayPassedAt(MethodInvocationTree call, int index) {
+    return call.arguments().size() == index + 1 && call.arguments().get(index).symbolType().isArray();
   }
 
   private record PrivateMethodCalls(MethodTree declaration, int index, List<MethodInvocationTree> calls) {
