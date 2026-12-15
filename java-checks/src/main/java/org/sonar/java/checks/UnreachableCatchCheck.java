@@ -23,15 +23,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.sonar.check.Rule;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaFileScannerContext.Location;
 import org.sonar.plugins.java.api.location.Position;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.CatchTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
@@ -123,7 +126,8 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       return isCheckedException(type)
         && allThrown.stream().anyMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
         && remaining.stream().noneMatch(thrown -> thrown.isSubtypeOf(type) || type.isSubtypeOf(thrown))
-        && previousHandled.stream().anyMatch(prev -> prev.isSubtypeOf(type));
+        && previousHandled.stream().anyMatch(prev -> prev.isSubtypeOf(type))
+        && previousHandled.stream().noneMatch(type::isSubtypeOf);
     }
 
     private static boolean isCheckedException(Type type) {
@@ -198,6 +202,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
   private static final class ThrownTypes extends BaseTreeVisitor {
     private final List<Type> thrown = new ArrayList<>();
+    private final Map<Symbol, List<Type>> preciseRethrowTypes = new HashMap<>();
     private boolean unknown;
 
     void scanTry(List<Tree> resources, Tree block) {
@@ -282,21 +287,53 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     @Override
     public void visitThrowStatement(ThrowStatementTree tree) {
       super.visitThrowStatement(tree);
+      ExpressionTree expr = ExpressionUtils.skipParentheses(tree.expression());
+      if (expr instanceof IdentifierTree id && preciseRethrowTypes.containsKey(id.symbol())) {
+        preciseRethrowTypes.get(id.symbol()).forEach(this::add);
+        return;
+      }
       add(tree.expression().symbolType());
     }
 
     @Override
     public void visitTryStatement(TryStatementTree tree) {
       ThrownTypes inner = new ThrownTypes();
+      inner.preciseRethrowTypes.putAll(preciseRethrowTypes);
       inner.scanTry(tree.resourceList(), tree.block());
       unknown |= inner.unknown;
-      List<Type> caught = new ArrayList<>();
-      tree.catches().forEach(catchTree -> {
-        caughtExceptionTypes(catchTree.parameter().type()).forEach(alternative -> caught.add(alternative.symbolType()));
+      List<Type> uncaught = new ArrayList<>(inner.thrown);
+      for (CatchTree catchTree : tree.catches()) {
+        List<Type> declared = caughtExceptionTypes(catchTree.parameter().type()).stream()
+          .map(TypeTree::symbolType)
+          .toList();
+        Symbol paramSymbol = catchTree.parameter().symbol();
+        boolean registerPrecise = !inner.unknown
+          && !paramSymbol.isUnknown()
+          && isEffectivelyFinal(paramSymbol);
+        if (registerPrecise) {
+          List<Type> matching = uncaught.stream()
+            .filter(thrownType -> declared.stream().anyMatch(d -> thrownType.isSubtypeOf(d) || d.isSubtypeOf(thrownType)))
+            .toList();
+          preciseRethrowTypes.put(paramSymbol, matching);
+        }
         scan(catchTree.block());
-      });
-      inner.thrown.stream().filter(type -> caught.stream().noneMatch(type::isSubtypeOf)).forEach(thrown::add);
+        if (registerPrecise) {
+          preciseRethrowTypes.remove(paramSymbol);
+        }
+        uncaught.removeIf(thrownType -> declared.stream().anyMatch(thrownType::isSubtypeOf));
+      }
+      uncaught.forEach(thrown::add);
       scan(tree.finallyBlock());
+    }
+
+    private static boolean isEffectivelyFinal(Symbol param) {
+      return param.usages().stream().noneMatch(ThrownTypes::isAssigned);
+    }
+
+    private static boolean isAssigned(IdentifierTree usage) {
+      Tree parent = ExpressionUtils.skipParenthesesUpwards(usage.parent());
+      return parent instanceof AssignmentExpressionTree assignment
+        && ExpressionUtils.skipParentheses(assignment.variable()) == usage;
     }
 
     @Override

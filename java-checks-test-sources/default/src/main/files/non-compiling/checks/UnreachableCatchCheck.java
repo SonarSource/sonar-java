@@ -69,6 +69,12 @@ public class UnreachableCatchCheck {
     } catch (CustomException e) {
     }
 
+    try {
+      throwExtendsCustomException();
+    } catch (ExtendsCustomException a) {
+    } catch (ExtendsCustomException b) {
+    }
+
   }
 
   void throwUnknownException() throws Unknown {

@@ -349,6 +349,31 @@ public class UnreachableCatchCheck {
     }
   }
 
+  void preciseRethrow() {
+    try {
+      try {
+        throw new java.io.FileNotFoundException();
+      } catch (java.io.IOException e) {
+        throw e;
+      }
+    } catch (java.io.FileNotFoundException x) {
+    } catch (java.io.IOException y) { // Noncompliant
+    }
+  }
+
+  void reassignedCatchParameter() {
+    try {
+      try {
+        throw new java.io.FileNotFoundException();
+      } catch (java.io.IOException e) {
+        e = new java.io.IOException();
+        throw e;
+      }
+    } catch (java.io.FileNotFoundException x) {
+    } catch (java.io.IOException y) { // Compliant
+    }
+  }
+
   void takeNoArgs() {
   }
 
