@@ -390,6 +390,42 @@ public class UnreachableCatchCheck {
   void takeNoArgs() {
   }
 
+  void finallyDiscardsTryAndCatch() {
+    try {
+      try {
+        throw new IOException();
+      } finally {
+        throw new FileNotFoundException();
+      }
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+
+    try {
+      try {
+        throw new FileNotFoundException();
+      } catch (FileNotFoundException e) {
+        throw new IOException();
+      } finally {
+        throw new java.io.EOFException();
+      }
+    } catch (java.io.EOFException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+
+    try {
+      try {
+        throw new IOException();
+      } finally {
+        if (hashCode() == 0) {
+          throw new FileNotFoundException();
+        }
+      }
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Compliant, finally can complete normally
+    }
+  }
+
   void anonymousInitializerThrows() {
     try {
       new Closeable() {

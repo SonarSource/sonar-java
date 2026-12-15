@@ -31,14 +31,17 @@ import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.BlockTree;
 import org.sonar.plugins.java.api.tree.CatchTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.IfStatementTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
+import org.sonar.plugins.java.api.tree.StatementTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.ThrowStatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -343,27 +346,63 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       ThrownTypes inner = new ThrownTypes();
       inner.preciseRethrowTypes.putAll(preciseRethrowTypes);
       inner.scanTry(tree.resourceList(), tree.block());
-      unknown |= inner.unknown;
       List<Type> uncaught = new ArrayList<>(inner.thrown);
+      List<Type> fromCatches = new ArrayList<>();
+      boolean catchUnknown = false;
       for (CatchTree catchTree : tree.catches()) {
-        List<Type> declared = caughtExceptionTypes(catchTree.parameter().type()).stream()
-          .map(TypeTree::symbolType)
-          .toList();
-        Symbol paramSymbol = catchTree.parameter().symbol();
-        boolean registerPrecise = !inner.unknown
-          && !paramSymbol.isUnknown()
-          && isEffectivelyFinal(paramSymbol);
-        if (registerPrecise) {
-          preciseRethrowTypes.put(paramSymbol, narrowerMatchingTypes(uncaught, declared));
-        }
-        scan(catchTree.block());
-        if (registerPrecise) {
-          preciseRethrowTypes.remove(paramSymbol);
-        }
-        uncaught.removeIf(thrownType -> declared.stream().anyMatch(thrownType::isSubtypeOf));
+        ThrownTypes catchBody = scanCatch(catchTree, inner, uncaught);
+        fromCatches.addAll(catchBody.thrown);
+        catchUnknown |= catchBody.unknown;
       }
-      uncaught.forEach(thrown::add);
+      if (completesNormally(tree.finallyBlock())) {
+        unknown |= inner.unknown || catchUnknown;
+        uncaught.forEach(thrown::add);
+        thrown.addAll(fromCatches);
+      }
       scan(tree.finallyBlock());
+    }
+
+    private ThrownTypes scanCatch(CatchTree catchTree, ThrownTypes inner, List<Type> uncaught) {
+      List<Type> declared = caughtExceptionTypes(catchTree.parameter().type()).stream()
+        .map(TypeTree::symbolType)
+        .toList();
+      Symbol paramSymbol = catchTree.parameter().symbol();
+      ThrownTypes catchBody = new ThrownTypes();
+      catchBody.preciseRethrowTypes.putAll(preciseRethrowTypes);
+      if (!inner.unknown && !paramSymbol.isUnknown() && isEffectivelyFinal(paramSymbol)) {
+        catchBody.preciseRethrowTypes.put(paramSymbol, narrowerMatchingTypes(uncaught, declared));
+      }
+      catchBody.scan(catchTree.block());
+      uncaught.removeIf(thrownType -> declared.stream().anyMatch(thrownType::isSubtypeOf));
+      return catchBody;
+    }
+
+    private static boolean completesNormally(Tree tree) {
+      if (tree == null) {
+        return true;
+      }
+      if (tree.is(Tree.Kind.THROW_STATEMENT, Tree.Kind.RETURN_STATEMENT)) {
+        return false;
+      }
+      if (tree.is(Tree.Kind.IF_STATEMENT)) {
+        IfStatementTree ifStatement = (IfStatementTree) tree;
+        return ifStatement.elseStatement() == null
+          || completesNormally(ifStatement.thenStatement())
+          || completesNormally(ifStatement.elseStatement());
+      }
+      if (tree.is(Tree.Kind.TRY_STATEMENT)) {
+        BlockTree finallyBlock = ((TryStatementTree) tree).finallyBlock();
+        return finallyBlock == null || completesNormally(finallyBlock);
+      }
+      if (!tree.is(Tree.Kind.BLOCK)) {
+        return true;
+      }
+      for (StatementTree statement : ((BlockTree) tree).body()) {
+        if (!completesNormally(statement)) {
+          return false;
+        }
+      }
+      return true;
     }
 
     private static List<Type> narrowerMatchingTypes(List<Type> uncaught, List<Type> declared) {
