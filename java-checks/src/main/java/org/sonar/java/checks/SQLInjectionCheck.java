@@ -154,9 +154,15 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     .addWithoutParametersMatcher()
     .build();
 
-  private static final MethodMatchers HEX_FORMAT_WITH_UPPER_CASE = MethodMatchers.create()
+  private static final MethodMatchers HEX_FORMAT_OF_EMPTY_DELIMITER = MethodMatchers.create()
     .ofTypes(HEX_FORMAT)
-    .names("withUpperCase")
+    .names("ofDelimiter")
+    .addParametersMatcher(JAVA_LANG_STRING)
+    .build();
+
+  private static final MethodMatchers HEX_FORMAT_WITH_CASE = MethodMatchers.create()
+    .ofTypes(HEX_FORMAT)
+    .names("withUpperCase", "withLowerCase")
     .addWithoutParametersMatcher()
     .build();
 
@@ -467,16 +473,42 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isDefaultHexFormatOutput(MethodInvocationTree mit) {
-    if (!HEX_FORMAT_FORMAT_HEX.matches(mit) || !mit.symbolType().is(JAVA_LANG_STRING)
-      || !(mit.methodSelect() instanceof MemberSelectExpressionTree select)) {
+    return mit.symbolType().is(JAVA_LANG_STRING) && isDefaultHexFormatCall(mit);
+  }
+
+  private static boolean isDefaultHexFormatCall(MethodInvocationTree mit) {
+    return HEX_FORMAT_FORMAT_HEX.matches(mit)
+      && mit.methodSelect() instanceof MemberSelectExpressionTree select
+      && isDefaultHexFormat(select.expression());
+  }
+
+  private static boolean isDefaultHexFormat(ExpressionTree expression) {
+    ExpressionTree unwrapped = ExpressionUtils.skipParentheses(expression);
+    if (unwrapped instanceof IdentifierTree identifier) {
+      Symbol symbol = identifier.symbol();
+      ExpressionTree singleWrite = symbol.isLocalVariable() && !symbol.isParameter() ? ExpressionsHelper.getSingleWriteUsage(symbol) : null;
+      return singleWrite != null && isDefaultHexFormat(singleWrite);
+    }
+    if (!(unwrapped instanceof MethodInvocationTree call)) {
       return false;
     }
-    ExpressionTree receiver = ExpressionUtils.skipParentheses(select.expression());
-    if (receiver instanceof MethodInvocationTree upperCase && HEX_FORMAT_WITH_UPPER_CASE.matches(upperCase)
-      && upperCase.methodSelect() instanceof MemberSelectExpressionTree upperCaseSelect) {
-      receiver = ExpressionUtils.skipParentheses(upperCaseSelect.expression());
+    if (HEX_FORMAT_OF.matches(call)) {
+      return true;
     }
-    return receiver instanceof MethodInvocationTree hexFormat && HEX_FORMAT_OF.matches(hexFormat);
+    if (HEX_FORMAT_OF_EMPTY_DELIMITER.matches(call)) {
+      return call.arguments().get(0).asConstant(String.class).filter(String::isEmpty).isPresent();
+    }
+    return HEX_FORMAT_WITH_CASE.matches(call)
+      && call.methodSelect() instanceof MemberSelectExpressionTree select
+      && isDefaultHexFormat(select.expression());
+  }
+
+  private static boolean isHexAppendedToFixedBuilder(MethodInvocationTree mit, Scope scope) {
+    if (!isDefaultHexFormatCall(mit) || mit.arguments().isEmpty()) {
+      return false;
+    }
+    ExpressionTree builder = ExpressionUtils.skipParentheses(mit.arguments().get(0));
+    return isBuilder(builder.symbolType()) && (isFixedBuilderInitializer(builder, scope) || isFixed(builder, scope));
   }
 
   private static boolean hasFixedContent(MethodInvocationTree mit, Scope scope) {
@@ -484,6 +516,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       || isFixedStringOperation(mit, scope)
       || isJoinOfMappedFixedElement(mit, scope)
       || isFormatOfFixedContent(mit, scope)
+      || isHexAppendedToFixedBuilder(mit, scope)
       || (scope.followsBuilders && isFixedContentBuilderToString(mit, scope))
       || (scope.followsHelpers && isFixedContentHelperCall(mit, scope));
   }
@@ -548,11 +581,18 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     if (!BUILDER_TO_STRING.matches(mit) || !(mit.methodSelect() instanceof MemberSelectExpressionTree select)) {
       return false;
     }
-    ExpressionTree root = ExpressionUtils.skipParentheses(select.expression());
+    ExpressionTree receiver = ExpressionUtils.skipParentheses(select.expression());
+    ExpressionTree root = receiver;
     while (root instanceof MethodInvocationTree call && call.methodSelect() instanceof MemberSelectExpressionTree callSelect && BUILDER_APPEND.matches(call)) {
+      if (!call.arguments().stream().allMatch(argument -> isFixed(argument, scope.inBuilder()))) {
+        return false;
+      }
       root = ExpressionUtils.skipParentheses(callSelect.expression());
     }
-    return root instanceof IdentifierTree identifier && isFixedContentBuilder(identifier.symbol(), scope);
+    if (root instanceof IdentifierTree identifier) {
+      return isFixedContentBuilder(identifier.symbol(), scope);
+    }
+    return root != receiver && isFixedBuilderInitializer(root, scope);
   }
 
   private static boolean isBuilder(Type type) {
@@ -594,7 +634,12 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     return (parent instanceof ReturnStatementTree && enclosingScope(parent) == enclosingScope(declaration))
       || parent instanceof ExpressionStatementTree
       || parent.is(Tree.Kind.PLUS)
-      || (parent instanceof Arguments arguments && arguments.parent() instanceof MethodInvocationTree call && FORMAT_METHODS.matches(call));
+      || (parent instanceof Arguments arguments && arguments.parent() instanceof MethodInvocationTree call
+        && (FORMAT_METHODS.matches(call) || isHexFormatTarget(call, current)));
+  }
+
+  private static boolean isHexFormatTarget(MethodInvocationTree call, Tree builderUsage) {
+    return isDefaultHexFormatCall(call) && call.arguments().get(0) == builderUsage;
   }
 
   @Nullable
@@ -664,7 +709,6 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
 
   private static boolean isDynamicFormatOperand(ExpressionTree operand) {
     Type type = operand.symbolType();
-    return !type.isUnknown() && !isPrimitiveOrWrapper(type)
-      && operand.asConstant().isEmpty() && !isSafeExpression(operand, CLASS_NAME_METHODS, new HashSet<>(), Scope.FULL.withoutQuotedIdentifiers());
+    return !type.isUnknown() && hasDynamicConcatenationOperand(operand, Scope.FULL.withoutQuotedIdentifiers());
   }
 }
