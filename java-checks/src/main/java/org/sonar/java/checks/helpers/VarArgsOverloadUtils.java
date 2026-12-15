@@ -18,14 +18,23 @@ package org.sonar.java.checks.helpers;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
+import org.sonar.plugins.java.api.tree.MethodInvocationTree;
+import org.sonar.plugins.java.api.tree.Tree;
 
 public final class VarArgsOverloadUtils {
 
+  private static final Tree.Kind[] CLASS_KINDS = {Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE, Tree.Kind.RECORD};
   private static final String CONSTRUCTOR_NAME = "<init>";
   private static final Map<String, Set<String>> WIDENING_TARGETS = Map.of(
     "byte", Set.of("short", "int", "long", "float", "double"),
@@ -39,48 +48,66 @@ public final class VarArgsOverloadUtils {
   }
 
   /**
-   * Tells whether calling {@code method} with the given argument types, spread over its variable arity parameter,
-   * would not resolve to a single most specific varargs overload. Only overloads declared in the method's own class
-   * (or in its superclasses, except for constructors) are considered.
+   * Tells whether spreading the arguments of {@code call} over the variable arity parameter of {@code method}
+   * would not resolve to {@code method} anymore, either because another applicable overload is more specific
+   * or because no overload is more specific than all the others.
+   * The overloads are looked up in the method owner and in the type the method is called on, along with all their
+   * supertypes, ignoring private overloads which are not accessible from the call. For constructors, only the owner is considered.
    */
-  public static boolean isAmbiguousWhenSpread(Symbol.MethodSymbol method, List<Type> argumentTypes) {
+  public static boolean changesOverloadResolutionWhenSpread(Symbol.MethodSymbol method, Tree call, List<Type> argumentTypes) {
     List<Symbol.MethodSymbol> applicable = Stream.concat(
       Stream.of(method),
-      candidateOverloads(method).filter(candidate -> isApplicableByVariableArity(candidate, argumentTypes))).toList();
-    return applicable.size() > 1 && !hasUniqueMostSpecific(applicable, argumentTypes.size());
+      candidateOverloads(method, call).filter(candidate -> isApplicableByVariableArity(candidate, argumentTypes))).toList();
+    return !isUniqueMostSpecific(method, applicable, argumentTypes.size());
   }
 
-  private static boolean hasUniqueMostSpecific(List<Symbol.MethodSymbol> methods, int argumentCount) {
-    return methods.stream()
-      .filter(method -> methods.stream().allMatch(other -> other == method || isMoreSpecific(method, other, argumentCount)))
-      .count() == 1;
+  private static boolean isUniqueMostSpecific(Symbol.MethodSymbol method, List<Symbol.MethodSymbol> applicable, int argumentCount) {
+    return applicable.stream()
+      .allMatch(other -> other == method || (isMoreSpecific(method, other, argumentCount) && !isMoreSpecific(other, method, argumentCount)));
   }
 
-  private static Stream<Symbol.MethodSymbol> candidateOverloads(Symbol.MethodSymbol method) {
+  private static Stream<Symbol.MethodSymbol> candidateOverloads(Symbol.MethodSymbol method, Tree call) {
     Symbol.TypeSymbol owner = method.enclosingClass();
-    Stream<Symbol.TypeSymbol> declaringTypes = CONSTRUCTOR_NAME.equals(method.name()) ? Stream.of(owner) : superClassChain(owner);
-    return declaringTypes
+    boolean isConstructor = CONSTRUCTOR_NAME.equals(method.name());
+    Symbol.TypeSymbol scope = isConstructor ? owner : callScope(call, owner);
+    Stream<Symbol.TypeSymbol> declaringTypes = isConstructor ? Stream.of(owner) : Stream.of(owner, scope).flatMap(VarArgsOverloadUtils::withSuperTypes);
+    Map<List<String>, Symbol.MethodSymbol> overloadsBySignature = declaringTypes
       .flatMap(type -> type.memberSymbols().stream())
       .filter(Symbol::isMethodSymbol)
       .map(Symbol.MethodSymbol.class::cast)
-      .filter(candidate -> candidate != method
-        && candidate.isVarArgsMethod()
-        && candidate.name().equals(method.name())
-        && !hasSameParameterTypes(candidate, method));
+      .filter(candidate -> candidate.isVarArgsMethod() && candidate.name().equals(method.name()))
+      .filter(candidate -> !candidate.isPrivate() || isPrivateMemberOfScopeAccessible(candidate, scope, call))
+      .collect(Collectors.toMap(VarArgsOverloadUtils::parameterSignature, Function.identity(), (first, second) -> first));
+    overloadsBySignature.remove(parameterSignature(method));
+    return overloadsBySignature.values().stream();
   }
 
-  private static Stream<Symbol.TypeSymbol> superClassChain(Symbol.TypeSymbol typeSymbol) {
-    return Stream.iterate(typeSymbol, type -> type != null && !type.isUnknown(), type -> {
-      Type superClass = type.superClass();
-      return superClass == null ? null : superClass.symbol();
-    });
+  private static Stream<Symbol.TypeSymbol> withSuperTypes(Symbol.TypeSymbol type) {
+    return Stream.concat(Stream.of(type), type.superTypes().stream().map(Type::symbol));
   }
 
-  private static boolean hasSameParameterTypes(Symbol.MethodSymbol first, Symbol.MethodSymbol second) {
-    List<Type> firstTypes = first.parameterTypes();
-    List<Type> secondTypes = second.parameterTypes();
-    return firstTypes.size() == secondTypes.size()
-      && IntStream.range(0, firstTypes.size()).allMatch(i -> firstTypes.get(i).fullyQualifiedName().equals(secondTypes.get(i).fullyQualifiedName()));
+  private static boolean isPrivateMemberOfScopeAccessible(Symbol.MethodSymbol candidate, Symbol.TypeSymbol scope, Tree call) {
+    Symbol.TypeSymbol declaringClass = candidate.enclosingClass();
+    return declaringClass.equals(scope) && enclosingClassesOf(call).anyMatch(enclosing -> enclosing.outermostClass().equals(declaringClass.outermostClass()));
+  }
+
+  private static Symbol.TypeSymbol callScope(Tree call, Symbol.TypeSymbol owner) {
+    if (call instanceof MethodInvocationTree mit && mit.methodSelect() instanceof MemberSelectExpressionTree memberSelect) {
+      return memberSelect.expression().symbolType().symbol();
+    }
+    return enclosingClassesOf(call)
+      .filter(enclosingClass -> enclosingClass.type().isSubtypeOf(owner.type()))
+      .findFirst()
+      .orElse(owner);
+  }
+
+  private static Stream<Symbol.TypeSymbol> enclosingClassesOf(Tree tree) {
+    return Stream.iterate(ExpressionUtils.getParentOfType(tree, CLASS_KINDS), Objects::nonNull, enclosing -> ExpressionUtils.getParentOfType(enclosing, CLASS_KINDS))
+      .map(enclosing -> ((ClassTree) enclosing).symbol());
+  }
+
+  private static List<String> parameterSignature(Symbol.MethodSymbol method) {
+    return method.parameterTypes().stream().map(Type::fullyQualifiedName).toList();
   }
 
   private static boolean isApplicableByVariableArity(Symbol.MethodSymbol candidate, List<Type> argumentTypes) {

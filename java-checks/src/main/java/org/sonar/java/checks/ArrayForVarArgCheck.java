@@ -90,7 +90,7 @@ public class ArrayForVarArgCheck extends IssuableSubscriptionVisitor {
     } else if (!newArrayTree.initializers().isEmpty()) {
       message += " and simply pass the elements";
     }
-    if (VarArgsOverloadUtils.isAmbiguousWhenSpread(methodSymbol, unpackedArgumentTypes(args, newArrayTree))) {
+    if (VarArgsOverloadUtils.changesOverloadResolutionWhenSpread(methodSymbol, args.parent(), unpackedArgumentTypes(args, newArrayTree))) {
       return;
     }
     reportIssue(newArrayTree, message + ".");
