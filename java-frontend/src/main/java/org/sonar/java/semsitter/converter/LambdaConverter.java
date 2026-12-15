@@ -18,12 +18,14 @@ package org.sonar.java.semsitter.converter;
 
 import org.sonar.java.semsitter.JMethodSymbol;
 import org.sonar.java.semsitter.JSymbol;
+import org.sonar.java.semsitter.JType;
 import org.sonar.java.semsitter.JVariableSymbol;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.declaration.VariableTreeImpl;
@@ -194,18 +196,61 @@ final class LambdaConverter extends ConverterPart {
     TypeTree recordType = typeTrees().type(firstType(node));
     List<Type> componentTypes = new ArrayList<>();
     state.deferred.add(() -> {
-      if (recordType.symbolType().symbol().declaration() instanceof ClassTree recordClass && recordClass.recordComponents().size() == patterns.size()) {
+      List<Type> resolved = recordComponentTypes(recordType.symbolType(), patterns.size());
+      if (resolved.size() == patterns.size()) {
+        componentTypes.addAll(resolved);
         for (int i = 0; i < patterns.size(); i++) {
-          Type componentType = recordClass.recordComponents().get(i).type().symbolType();
-          componentTypes.add(componentType);
           if (patterns.get(i) instanceof TypePatternTreeImpl unnamed && unnamed.patternVariable().symbol().isUnknown()
             && unnamed.patternVariable() instanceof VariableTreeImpl variable) {
-            patterns.set(i, typeUnnamedPattern(variable, componentType));
+            patterns.set(i, typeUnnamedPattern(variable, resolved.get(i)));
           }
         }
       }
     });
     return new RecordPatternTreeImpl(recordType, token(required(body, "(")), patterns, token(required(body, ")")), componentTypes);
+  }
+
+  private List<Type> recordComponentTypes(Type patternType, int arity) {
+    if (patternType.isUnknown()) {
+      return List.of();
+    }
+    if (patternType.symbol().declaration() instanceof ClassTree recordClass && recordClass.recordComponents().size() == arity) {
+      Map<String, Type> substitution = recordTypeSubstitution(recordClass, patternType);
+      return recordClass.recordComponents().stream()
+        .map(c -> substituteComponent(c.type().symbolType(), substitution, patternType))
+        .toList();
+    }
+    return patternType.symbol().lookupSymbols("<init>").stream()
+      .filter(Symbol.MethodSymbol.class::isInstance)
+      .map(Symbol.MethodSymbol.class::cast)
+      .filter(ctor -> ctor.parameterTypes().size() == arity)
+      .findFirst()
+      .map(ctor -> ctor instanceof JMethodSymbol jm
+        ? sema.substitution().invocationParameters(jm, patternType, List.of())
+        : ctor.parameterTypes().stream().map(t -> sema.substitution().asMemberOf(t, patternType)).toList())
+      .orElse(List.of());
+  }
+
+  private static Map<String, Type> recordTypeSubstitution(ClassTree recordClass, Type patternType) {
+    if (!patternType.isParameterized() || recordClass.typeParameters().size() != patternType.typeArguments().size()) {
+      return Map.of();
+    }
+    Map<String, Type> map = new HashMap<>();
+    for (int i = 0; i < recordClass.typeParameters().size(); i++) {
+      Type arg = patternType.typeArguments().get(i);
+      map.put(recordClass.typeParameters().get(i).identifier().name(), arg);
+      if (recordClass.typeParameters().get(i).symbol().type() instanceof JType tv && tv.typeVarId != null) {
+        map.put(tv.typeVarId, arg);
+      }
+    }
+    return map;
+  }
+
+  private Type substituteComponent(Type declared, Map<String, Type> substitution, Type patternType) {
+    if (!substitution.isEmpty() && declared instanceof JType jt) {
+      return jt.substitute(substitution);
+    }
+    return sema.substitution().asMemberOf(declared, patternType);
   }
 
   /** An unnamed pattern variable has the type of the record component it stands for. */
