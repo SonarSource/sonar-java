@@ -27,7 +27,7 @@ class SemSitterFlagTest {
 
   @Test
   void property_name_is_the_contract_with_sonarqube_cloud() {
-    assertThat(SemSitterFlag.ENABLED_PROPERTY).isEqualTo("sonar.java.internal.semsitter.enabled");
+    assertThat(SemSitterFlag.ENABLED_PROPERTY).isEqualTo("sonar.featureflag.semsitter");
   }
 
   @Test

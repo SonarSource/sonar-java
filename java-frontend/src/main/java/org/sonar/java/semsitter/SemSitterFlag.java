@@ -27,7 +27,7 @@ import org.sonar.api.config.Configuration;
  */
 public final class SemSitterFlag {
 
-  public static final String ENABLED_PROPERTY = "sonar.java.internal.semsitter.enabled";
+  public static final String ENABLED_PROPERTY = "sonar.featureflag.semsitter";
   static final boolean DEFAULT = false;
 
   private SemSitterFlag() {
