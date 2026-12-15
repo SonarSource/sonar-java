@@ -51,7 +51,7 @@ class BadPackageNameCheckTest {
     CheckVerifier.newVerifier()
       .onFile(NONCOMPLIANT_FILE)
       .withCheck(new BadPackageNameCheck())
-      .verifyIssueOnProject(expectedMessage("PACKAGE", "PACKAGE"));
+      .verifyIssueOnProject(wholePackageMessage("PACKAGE", DEFAULT_FORMAT));
   }
 
   @Test
@@ -78,7 +78,7 @@ class BadPackageNameCheckTest {
       .onFile(NONCOMPLIANT_FILE)
       .withCheck(new BadPackageNameCheck())
       .withoutSemantic()
-      .verifyIssueOnProject(expectedMessage("PACKAGE", "PACKAGE"));
+      .verifyIssueOnProject(wholePackageMessage("PACKAGE", DEFAULT_FORMAT));
   }
 
   @Test
@@ -116,8 +116,18 @@ class BadPackageNameCheckTest {
   }
 
   @Test
+  void reports_the_whole_package_when_no_prefix_matches() {
+    var check = new BadPackageNameCheck();
+    check.format = "^com\\.acme\\.[a-z]+(\\.[a-z0-9]+)*$";
+    CheckVerifier.newVerifier()
+      .onFile(attributionSample("CompanyPrefix.java"))
+      .withCheck(check)
+      .verifyIssueOnProject(wholePackageMessage("com.acme.Bad.util", check.format));
+  }
+
+  @Test
   void caching() {
-    String expectedMessage = expectedMessage("PACKAGE", "PACKAGE");
+    String expectedMessage = wholePackageMessage("PACKAGE", DEFAULT_FORMAT);
     String inheritedViolationFile = attributionSample("LowercaseSegment.java");
 
     CheckVerifier.newVerifier()
@@ -190,7 +200,7 @@ class BadPackageNameCheckTest {
 
   @Test
   void cached_file_can_be_parsed_when_another_scanner_requires_it() {
-    String expectedMessage = expectedMessage("PACKAGE", "PACKAGE");
+    String expectedMessage = wholePackageMessage("PACKAGE", DEFAULT_FORMAT);
     CheckVerifier.newVerifier()
       .onFile(NONCOMPLIANT_FILE)
       .withCheck(new BadPackageNameCheck())
@@ -217,5 +227,9 @@ class BadPackageNameCheckTest {
 
   private static String expectedMessage(String packageName, String segment) {
     return "Rename package \"" + packageName + "\": segment \"" + segment + "\" does not match the regular expression '" + DEFAULT_FORMAT + "'.";
+  }
+
+  private static String wholePackageMessage(String packageName, String format) {
+    return "Rename package \"" + packageName + "\" to match the regular expression '" + format + "'.";
   }
 }

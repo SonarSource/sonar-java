@@ -47,7 +47,7 @@ public class BadPackageNameCheck implements JavaFileScanner, EndOfAnalysis {
   public String format = DEFAULT_FORMAT;
 
   private Pattern pattern = null;
-  private final Set<String> badPackageNames = new HashSet<>();
+  private final Set<String> issueMessages = new HashSet<>();
 
   @Override
   public boolean scanWithoutParsing(InputFileScannerContext context) {
@@ -86,33 +86,31 @@ public class BadPackageNameCheck implements JavaFileScanner, EndOfAnalysis {
     if (pattern == null) {
       pattern = Pattern.compile(format, Pattern.DOTALL);
     }
-    if (!pattern.matcher(name).matches() && lastSegmentViolatesFormat(name)) {
-      badPackageNames.add(name);
+    if (!pattern.matcher(name).matches()) {
+      collectIssue(name);
     }
   }
 
-  /**
-   * Tests the last segment after the longest matching prefix to preserve position-dependent formats.
-   */
-  private boolean lastSegmentViolatesFormat(String name) {
+  private void collectIssue(String name) {
     int lastDot = name.lastIndexOf('.');
     String lastSegment = name.substring(lastDot + 1);
     for (int dot = lastDot; dot >= 0; dot = name.lastIndexOf('.', dot - 1)) {
       String prefix = name.substring(0, dot);
       if (pattern.matcher(prefix).matches()) {
-        return !pattern.matcher(prefix + '.' + lastSegment).matches();
+        if (!pattern.matcher(prefix + '.' + lastSegment).matches()) {
+          issueMessages.add("Rename package \"" + name + "\": segment \"" + lastSegment + "\" does not match the regular expression '" + format + "'.");
+        }
+        return;
       }
     }
-    return !pattern.matcher(lastSegment).matches();
+    issueMessages.add("Rename package \"" + name + "\" to match the regular expression '" + format + "'.");
   }
 
   @Override
   public void endOfAnalysis(ModuleScannerContext context) {
-    for (String badPackageName : badPackageNames) {
-      String lastSegment = badPackageName.substring(badPackageName.lastIndexOf('.') + 1);
-      context.addIssueOnProject(this, "Rename package \"" + badPackageName + "\": segment \"" + lastSegment
-        + "\" does not match the regular expression '" + format + "'.");
+    for (String message : issueMessages) {
+      context.addIssueOnProject(this, message);
     }
-    badPackageNames.clear();
+    issueMessages.clear();
   }
 }
