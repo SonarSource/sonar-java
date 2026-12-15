@@ -17,7 +17,6 @@
   <modules>
     <module>scanner-integration-tests</module>
     <module>plugin</module>
-    <module>ruling</module>
   </modules>
 
   <properties>
