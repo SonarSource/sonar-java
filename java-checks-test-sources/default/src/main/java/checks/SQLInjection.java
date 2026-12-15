@@ -1656,4 +1656,14 @@ class SQLInjectionStringBuilders {
     connection.prepareStatement(sb.toString()); // Noncompliant
     entityManager.createNativeQuery(sb.toString()); // Noncompliant
   }
+
+  void parenthesizedMutators(String name, Statement statement) throws SQLException {
+    StringBuilder direct = new StringBuilder("SELECT * FROM t WHERE name = ");
+    (direct).append(name);
+    statement.execute(direct.toString()); // Noncompliant
+
+    StringBuilder chained = new StringBuilder("SELECT * FROM t WHERE name = ");
+    (chained.append("a")).append(name);
+    statement.execute(chained.toString()); // Noncompliant
+  }
 }

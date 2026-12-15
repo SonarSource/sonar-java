@@ -457,7 +457,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
 
   private static boolean isDynamicallyMutated(IdentifierTree usage, Set<Symbol> visitedBuilders) {
     Tree current = usage;
-    while (current.parent() instanceof MemberSelectExpressionTree select && select.parent() instanceof MethodInvocationTree call
+    while (ExpressionUtils.skipParenthesesUpwards(current.parent()) instanceof MemberSelectExpressionTree select && select.parent() instanceof MethodInvocationTree call
       && BUILDER_MUTATORS.matches(call)) {
       if (hasDynamicArgument(call.arguments(), visitedBuilders)) {
         return true;
