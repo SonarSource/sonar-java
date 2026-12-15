@@ -125,24 +125,23 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     boolean identity = widening
       && !rawErasureCast
       && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
-      && elementType(cast).typeArguments().isEmpty() == elementType(operand).typeArguments().isEmpty();
+      && elementType(cast).typeArguments().equals(elementType(operand).typeArguments());
     boolean acceptedAsIs = !changesTypeFor(tree, operand)
       && satisfiesBounds(tree, operand)
       && castKeepsValue(operand, cast)
-      && assignedTo(tree)
+      && assignedTo(tree, operand)
         .filter(target -> !target.isUnknown()
-          && (!rawErasureCast || !target.isParameterized())
           && (!cast.isPrimitive() || target.isPrimitive())
           && isAssignable(operand, target))
         .isPresent();
     return identity
       || acceptedAsIs
-      || isRedundantReceiverCast(tree, operand, cast)
+      || isRedundantReceiverCast(tree, operand, cast, rawErasureCast)
       || (widening && cast.isArray() && isIndexedArrayRead(tree));
   }
 
-  private static boolean isRedundantReceiverCast(TypeCastTree tree, Type operand, Type cast) {
-    if (cast.isPrimitive() || operand.isPrimitive() || !satisfiesBounds(tree, operand)) {
+  private static boolean isRedundantReceiverCast(TypeCastTree tree, Type operand, Type cast, boolean rawErasureCast) {
+    if (cast.isPrimitive() || operand.isPrimitive() || rawErasureCast || !satisfiesBounds(tree, operand)) {
       return false;
     }
     Tree child = tree;
@@ -157,15 +156,12 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return false;
     }
     Symbol.MethodSymbol method = call.methodSymbol();
-    if (method.isUnknown() || method.isStatic() || !(method.owner() instanceof Symbol.TypeSymbol owner)) {
+    if (method.isUnknown() || method.isStatic() || method.isPrivate() || !(method.owner() instanceof Symbol.TypeSymbol owner)) {
       return false;
     }
     Type ownerType = owner.type();
     if (!operand.isSubtypeOf(ownerType) || !preservesArguments(operand, ownerType)) {
       return false;
-    }
-    if (cast.isSubtypeOf(operand)) {
-      return true;
     }
     return operand.isSubtypeOf(cast) && countSameArityOverloads(operand, method.name(), call.arguments().size()) == 1;
   }
@@ -322,7 +318,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     return "?".equals(name) || name.startsWith("? ");
   }
 
-  private static Optional<Type> assignedTo(TypeCastTree cast) {
+  private static Optional<Type> assignedTo(TypeCastTree cast, Type operand) {
     Tree child = cast;
     Tree parent = cast.parent();
     while (parent instanceof ParenthesizedTree) {
@@ -337,7 +333,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return Optional.of(assignment.variable().symbolType());
     }
     if (parent instanceof Arguments arguments) {
-      return isGenericCall(arguments) ? Optional.empty() : soleParameterType(arguments, child);
+      return soleParameterType(arguments, child, operand);
     }
     if (parent instanceof ReturnStatementTree) {
       return returnedAs(parent);
@@ -348,7 +344,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     return Optional.empty();
   }
 
-  private static Optional<Type> soleParameterType(Arguments arguments, Tree argument) {
+  private static Optional<Type> soleParameterType(Arguments arguments, Tree argument, @CheckForNull Type operand) {
     Symbol.MethodSymbol method = calledMethod(arguments);
     int index = arguments.indexOf(argument);
     if (method == null || method.isUnknown() || index < 0 || index >= method.parameterTypes().size()
@@ -356,19 +352,52 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return Optional.empty();
     }
     Type startType = receiverType(arguments, owner);
-    return countSameArityOverloads(startType, method.name(), arguments.size()) == 1
+    List<Symbol.MethodSymbol> overloads = sameArityOverloads(startType, method.name(), arguments.size());
+    if (isGenericCall(arguments)) {
+      if (overloads.size() != 1) {
+        return Optional.empty();
+      }
+      Type declaredParam = overloads.get(0).parameterTypes().get(index);
+      return containsTypeVariable(declaredParam) ? Optional.empty() : Optional.of(declaredParam);
+    }
+    long applicable = operand == null
+      ? distinctErasedSignatures(overloads)
+      : distinctErasedSignatures(overloads.stream()
+        .filter(candidate -> isAssignable(operand, candidate.parameterTypes().get(index)))
+        .toList());
+    return applicable == 1
       ? Optional.of(method.parameterTypes().get(index))
       : Optional.empty();
   }
 
-  private static long countSameArityOverloads(Type startType, String methodName, int arity) {
+  private static boolean containsTypeVariable(Type type) {
+    if (type.isTypeVar()) {
+      return true;
+    }
+    if (type.isArray()) {
+      return containsTypeVariable(((Type.ArrayType) type).elementType());
+    }
+    return type.isParameterized() && type.typeArguments().stream().anyMatch(RedundantTypeCastCheck::containsTypeVariable);
+  }
+
+  private static List<Symbol.MethodSymbol> sameArityOverloads(Type startType, String methodName, int arity) {
     return Stream.concat(Stream.of(startType), startType.symbol().superTypes().stream())
       .map(Type::symbol)
       .flatMap(type -> type.lookupSymbols(methodName).stream())
       .filter(member -> member.isMethodSymbol() && ((Symbol.MethodSymbol) member).parameterTypes().size() == arity)
-      .map(member -> ((Symbol.MethodSymbol) member).parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList())
+      .map(Symbol.MethodSymbol.class::cast)
+      .toList();
+  }
+
+  private static long distinctErasedSignatures(List<Symbol.MethodSymbol> methods) {
+    return methods.stream()
+      .map(member -> member.parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList())
       .distinct()
       .count();
+  }
+
+  private static long countSameArityOverloads(Type startType, String methodName, int arity) {
+    return distinctErasedSignatures(sameArityOverloads(startType, methodName, arity));
   }
 
   private static Type receiverType(Arguments arguments, Symbol.TypeSymbol owner) {
@@ -409,7 +438,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return Optional.empty();
     }
     if (lambda.parent() instanceof Arguments arguments
-      && (isGenericCall(arguments) || soleParameterType(arguments, lambda).isEmpty())) {
+      && (isGenericCall(arguments) || soleParameterType(arguments, lambda, null).isEmpty())) {
       return Optional.empty();
     }
     return Optional.of(method.returnType().type());

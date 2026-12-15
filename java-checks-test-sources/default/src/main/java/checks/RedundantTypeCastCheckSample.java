@@ -569,7 +569,7 @@ class OverloadAndCoverageCases {
     List<String> fromRawObj = (List<String>) rawObj; // Compliant
     boolean boolCast = (boolean) true; // Noncompliant
     int unboxObj = (int) rawObj; // Compliant
-    Object outerNonParam = (Object) (List<?>) list; // Noncompliant 2
+    Object outerNonParam = (Object) (List<?>) list; // Noncompliant
     long widenUnbox = (long) boxed; // Noncompliant
     Number boxToSuper = (Number) i; // Noncompliant
     Comparable<String> boxToUnrelated = (Comparable<String>) rawObj; // Compliant
@@ -609,15 +609,42 @@ class OverloadAndCoverageCases {
     long k = 0L;
     k ^= (long) i; // Noncompliant
     Throwable err = new Exception();
-    ((java.util.concurrent.ExecutionException) err).getCause(); // Noncompliant
+    ((java.util.concurrent.ExecutionException) err).getCause(); // Compliant
     String str = "";
     ((CharSequence) str).length(); // Noncompliant
+    java.util.List<String> strings = java.util.List.of("a");
+    var wildcardVar = (java.util.List<?>) strings; // Compliant
+    java.util.List<?> wildcardTarget = (java.util.List<?>) strings; // Noncompliant
+    new java.io.ByteArrayOutputStream().write((int) '\r'); // Noncompliant
+    genericWithWildcard("x", (java.util.List) strings); // Noncompliant
   }
 
+  <T> T genericWithWildcard(T first, java.util.List<?> second) {
+    return first;
+  }
+
+  static class BaseWithPrivate {
+    private void secret() {}
+    void callOnSub(SubWithPrivate sub) {
+      ((BaseWithPrivate) sub).secret(); // Compliant
+    }
+  }
+
+  static class SubWithPrivate extends BaseWithPrivate {}
+
   static class RawReturn<T> {
+    RawReturn<T[]> array() {
+      return null;
+    }
+
     @SuppressWarnings({"rawtypes", "unchecked"})
     <U> RawReturn<U> asRaw() {
       return (RawReturn) this; // Compliant
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    <U> RawReturn<U[]> asRawArray() {
+      return ((RawReturn) this).array(); // Compliant
     }
   }
 
