@@ -1466,13 +1466,13 @@ TOKEN @87:23
 METHOD_INVOCATION @87:25 call Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.String>
   details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 MEMBER_SELECT @87:25 : ?
-METHOD_INVOCATION @87:25 call Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<R erasure java.lang.Object> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<R erasure java.lang.Object>
+METHOD_INVOCATION @87:25 call Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
   details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 MEMBER_SELECT @87:25 : ?
 IDENTIFIER @87:25 id chunks edges.chunks [v package] : java.util.stream.Stream<java.util.List<java.lang.String>> : java.util.stream.Stream<java.util.List<java.lang.String>>
 TOKEN @87:25
 TOKEN @87:31
-IDENTIFIER @87:32 id flatMap Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<R erasure java.lang.Object> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<R erasure java.lang.Object>
+IDENTIFIER @87:32 id flatMap Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
 TOKEN @87:32
 ARGUMENTS @87:39
 TOKEN @87:39
@@ -1488,13 +1488,13 @@ IDENTIFIER @87:54 id collect Stream.collect [m abstract public] : ? (java.util.s
 TOKEN @87:54
 ARGUMENTS @87:61
 TOKEN @87:61
-METHOD_INVOCATION @87:62 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector
+METHOD_INVOCATION @87:62 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
   details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
 MEMBER_SELECT @87:62 : ?
 IDENTIFIER @87:62 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
 TOKEN @87:62
 TOKEN @87:72
-IDENTIFIER @87:73 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector
+IDENTIFIER @87:73 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
 TOKEN @87:73
 ARGUMENTS @87:79
 TOKEN @87:79

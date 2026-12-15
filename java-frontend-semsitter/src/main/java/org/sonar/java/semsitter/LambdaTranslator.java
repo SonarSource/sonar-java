@@ -175,7 +175,7 @@ final class LambdaTranslator extends TranslatorPart {
       return null;
     }
     Type returned = method.returnType().type();
-    if (sema.functionalInference().returnsClassVariable(method)) {
+    if (sema.functionalInference().returnsClassVariable(method) || (returned != null && Substitution.mentionsTypeVariable(returned))) {
       if (namesType(reference.expression())) {
         return sema.functionalInference().unboundReferenceResult(method, function);
       }
