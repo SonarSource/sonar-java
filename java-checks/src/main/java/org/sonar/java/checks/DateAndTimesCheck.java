@@ -156,10 +156,14 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
         Symbol.MethodSymbol method = invocation.methodSymbol();
         Type resultType = invocation.symbolType();
         yield method.isUnknown() || resultType.isUnknown()
-          || (!isLegacyApi(method) && containsLegacyType(resultType) && containsLegacyType(declaredMethod(method).returnType().type()));
+          || (!isLegacyApi(method) && isLegacyReturnType(resultType) && isLegacyReturnType(declaredMethod(method).returnType().type()));
       }
       default -> false;
     };
+  }
+
+  private static boolean isLegacyReturnType(Type type) {
+    return containsLegacyType(type) || LEGACY_TYPES.stream().anyMatch(type::isSubtypeOf);
   }
 
   private static ExpressionTree enclosingValue(ExpressionTree expression) {

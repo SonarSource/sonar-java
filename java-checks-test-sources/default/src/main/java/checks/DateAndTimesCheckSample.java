@@ -108,12 +108,12 @@ class DateAndTimesCheckSample {
     AtomicReference<Date> reference) throws SQLException { // Noncompliant
 //                        ^^^^^^^^^
     Date fromProject = ((api.loadDate()));
-    java.sql.Date fromJdbc = resultSet.getDate(1);
-    Timestamp timestampFromJdbc = resultSet.getTimestamp(2);
+    Date fromJdbc = resultSet.getDate(1);
+    Date timestampFromJdbc = resultSet.getTimestamp(2);
     List<Date> fromCompositeReturn = api.loadDates();
     Date fromStatic = ProjectApi.loadDefaultDate();
-    Date fromConditional = peer == this ? (Date) api.loadDate() : new Date();
-    Date fromConditionalFallback = peer == this ? new Date() : api.loadDate();
+    Date fromConditional = peer == this ? (Date) resultSet.getDate(1) : new Date();
+    Date fromConditionalFallback = peer == this ? new Date() : resultSet.getDate(1);
     this.importedDate = api.loadDate();
     peer.importedDateThroughPeer = api.loadDate();
     Date fromGeneric = api.identity(null); // Noncompliant
