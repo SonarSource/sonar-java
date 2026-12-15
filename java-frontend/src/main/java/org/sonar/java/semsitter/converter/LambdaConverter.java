@@ -192,17 +192,20 @@ final class LambdaConverter extends ConverterPart {
       }
     }
     TypeTree recordType = typeTrees().type(firstType(node));
+    List<Type> componentTypes = new ArrayList<>();
     state.deferred.add(() -> {
       if (recordType.symbolType().symbol().declaration() instanceof ClassTree recordClass && recordClass.recordComponents().size() == patterns.size()) {
         for (int i = 0; i < patterns.size(); i++) {
+          Type componentType = recordClass.recordComponents().get(i).type().symbolType();
+          componentTypes.add(componentType);
           if (patterns.get(i) instanceof TypePatternTreeImpl unnamed && unnamed.patternVariable().symbol().isUnknown()
             && unnamed.patternVariable() instanceof VariableTreeImpl variable) {
-            patterns.set(i, typeUnnamedPattern(variable, recordClass.recordComponents().get(i).type().symbolType()));
+            patterns.set(i, typeUnnamedPattern(variable, componentType));
           }
         }
       }
     });
-    return new RecordPatternTreeImpl(recordType, token(required(body, "(")), patterns, token(required(body, ")")));
+    return new RecordPatternTreeImpl(recordType, token(required(body, "(")), patterns, token(required(body, ")")), componentTypes);
   }
 
   /** An unnamed pattern variable has the type of the record component it stands for. */
