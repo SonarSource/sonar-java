@@ -57,7 +57,7 @@ public class SelfAssignmentCheck extends IssuableSubscriptionVisitor {
         .forRule(this)
         .onTree(reportTree(node))
         .withMessage(ISSUE_MESSAGE);
-      if (!node.parent().is(Tree.Kind.VARIABLE, Tree.Kind.ASSIGNMENT)) {
+      if (node.parent().is(Tree.Kind.EXPRESSION_STATEMENT)) {
         issueBuilder.withQuickFix(() -> getQuickFix(node));
       }
       issueBuilder.report();

@@ -167,6 +167,11 @@ class SelfAssignmentSemanticCases {
     this.field = other.field; // Compliant
   }
 
+  int returnParenthesized() {
+    return (this.field = field); // Noncompliant [[quickfixes=!]]
+//                     ^
+  }
+
   SelfAssignmentSemanticCases other() {
     return this;
   }
