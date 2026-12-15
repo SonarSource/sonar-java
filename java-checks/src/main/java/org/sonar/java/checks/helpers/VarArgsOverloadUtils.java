@@ -19,7 +19,6 @@ package org.sonar.java.checks.helpers;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -36,13 +35,7 @@ public final class VarArgsOverloadUtils {
 
   private static final Tree.Kind[] CLASS_KINDS = {Tree.Kind.CLASS, Tree.Kind.ENUM, Tree.Kind.INTERFACE, Tree.Kind.RECORD};
   private static final String CONSTRUCTOR_NAME = "<init>";
-  private static final Map<String, Set<String>> WIDENING_TARGETS = Map.of(
-    "byte", Set.of("short", "int", "long", "float", "double"),
-    "short", Set.of("int", "long", "float", "double"),
-    "char", Set.of("int", "long", "float", "double"),
-    "int", Set.of("long", "float", "double"),
-    "long", Set.of("float", "double"),
-    "float", Set.of("double"));
+  private static final List<String> NUMERIC_WIDENING_ORDER = List.of("byte", "short", "int", "long", "float", "double");
 
   private VarArgsOverloadUtils() {
   }
@@ -116,10 +109,10 @@ public final class VarArgsOverloadUtils {
         .allMatch(i -> isLooselyConvertible(argumentTypes.get(i), variableArityParameterType(candidate, i)));
   }
 
-  private static boolean isMoreSpecific(Symbol.MethodSymbol method, Symbol.MethodSymbol other, int argumentCount) {
-    int parameterCount = Math.max(method.parameterTypes().size(), other.parameterTypes().size());
+  private static boolean isMoreSpecific(Symbol.MethodSymbol first, Symbol.MethodSymbol second, int argumentCount) {
+    int parameterCount = Math.max(first.parameterTypes().size(), second.parameterTypes().size());
     return IntStream.range(0, Math.max(argumentCount, parameterCount))
-      .allMatch(i -> isSubtypeOrWidening(variableArityParameterType(method, i), variableArityParameterType(other, i)));
+      .allMatch(i -> isSubtypeOrWidening(variableArityParameterType(first, i), variableArityParameterType(second, i)));
   }
 
   private static Type variableArityParameterType(Symbol.MethodSymbol method, int index) {
@@ -140,6 +133,11 @@ public final class VarArgsOverloadUtils {
   }
 
   private static boolean isWideningPrimitive(Type from, Type to) {
-    return WIDENING_TARGETS.getOrDefault(from.fullyQualifiedName(), Set.of()).contains(to.fullyQualifiedName());
+    int fromRank = wideningRank(from.fullyQualifiedName());
+    return fromRank >= 0 && NUMERIC_WIDENING_ORDER.indexOf(to.fullyQualifiedName()) > fromRank;
+  }
+
+  private static int wideningRank(String primitiveName) {
+    return NUMERIC_WIDENING_ORDER.indexOf("char".equals(primitiveName) ? "short" : primitiveName);
   }
 }
