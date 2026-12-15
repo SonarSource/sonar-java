@@ -105,7 +105,9 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isSuppressedByTopLevelTypes(CompilationUnitTree compilationUnit) {
-    List<Tree> types = compilationUnit.types();
+    List<Tree> types = compilationUnit.types().stream()
+      .filter(t -> !t.is(Tree.Kind.EMPTY_STATEMENT))
+      .toList();
     return !types.isEmpty() && types.stream().allMatch(UselessImportCheck::suppressesUnused);
   }
 
@@ -312,12 +314,13 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     if (owner == null || !owner.isTypeSymbol()) {
       return false;
     }
-    Tree current = identifier.parent();
-    while (current != null) {
-      if (current instanceof ClassTree classTree && isOwnerReachableFrom(classTree.symbol(), owner, new HashSet<>())) {
+    Tree previous = identifier;
+    for (Tree current = identifier.parent(); current != null; previous = current, current = current.parent()) {
+      if (current instanceof ClassTree classTree
+        && !isOutsideBody(classTree, previous)
+        && isOwnerReachableFrom(classTree.symbol(), owner, new HashSet<>())) {
         return true;
       }
-      current = current.parent();
     }
     return false;
   }

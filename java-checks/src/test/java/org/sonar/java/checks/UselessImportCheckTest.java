@@ -208,10 +208,30 @@ class UselessImportCheckTest {
       import java.util.HashSet;
       @SuppressWarnings("all")
       class SuppressedAll {
-      }
+      };
       """);
     CheckVerifier.newVerifier()
       .onFile(fileAll.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
+  @Test
+  void own_member_type_in_class_header_needs_import(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("HeaderInner.java");
+    Files.writeString(file, """
+      package p;
+      import p.HeaderInner.Inner;
+      class HeaderInner implements Comparable<Inner> {
+        static class Inner {}
+        @Override
+        public int compareTo(Inner o) {
+          return 0;
+        }
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
       .withCheck(new UselessImportCheck())
       .verifyNoIssues();
   }
