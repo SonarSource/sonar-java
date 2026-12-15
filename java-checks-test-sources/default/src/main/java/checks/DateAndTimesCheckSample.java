@@ -72,16 +72,12 @@ class DateAndTimesCheckSample {
 //                       ^^^^^^^^^
     Date local = (new Date()); // Noncompliant
 //       ^^^^^
-    java.sql.Date jdbcDate = valueOf(LocalDate.now()); // Noncompliant
-//                ^^^^^^^^
-    Time jdbcTime = Time.valueOf(LocalTime.now()); // Noncompliant
-//       ^^^^^^^^
+    java.sql.Date jdbcDate = valueOf(LocalDate.now());
+    Time jdbcTime = Time.valueOf(LocalTime.now());
     GregorianCalendar gregorianCalendar = new GregorianCalendar(); // Noncompliant
 //                    ^^^^^^^^^^^^^^^^^
-    Timestamp timestamp = new Timestamp(0); // Noncompliant
-//            ^^^^^^^^^
-    Timestamp.from(Instant.now()); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Timestamp timestamp = new Timestamp(0);
+    Timestamp.from(Instant.now());
     Object stored = Date.from(Instant.now());
     Calendar.Builder builder = new Calendar.Builder(); // Noncompliant
 //                   ^^^^^^^
@@ -112,12 +108,12 @@ class DateAndTimesCheckSample {
     AtomicReference<Date> reference) throws SQLException { // Noncompliant
 //                        ^^^^^^^^^
     Date fromProject = ((api.loadDate()));
-    Date fromJdbc = resultSet.getDate(1);
+    java.sql.Date fromJdbc = resultSet.getDate(1);
     Timestamp timestampFromJdbc = resultSet.getTimestamp(2);
     List<Date> fromCompositeReturn = api.loadDates();
     Date fromStatic = ProjectApi.loadDefaultDate();
-    Date fromConditional = peer == this ? (Date) resultSet.getDate(1) : new Date();
-    Date fromConditionalFallback = peer == this ? new Date() : resultSet.getDate(1);
+    Date fromConditional = peer == this ? (Date) api.loadDate() : new Date();
+    Date fromConditionalFallback = peer == this ? new Date() : api.loadDate();
     this.importedDate = api.loadDate();
     peer.importedDateThroughPeer = api.loadDate();
     Date fromGeneric = api.identity(null); // Noncompliant
@@ -166,10 +162,8 @@ class DateAndTimesCheckSample {
 //  ^^^^^^^^^^^^^
     DateFormat.getDateInstance().format(0L); // Noncompliant
 //  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    java.sql.Date.valueOf("2026-01-01").toLocalDate(); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Time.valueOf("12:00:00").toLocalTime(); // Noncompliant
-//  ^^^^^^^^^^^^^^^^^^^^^^^^
+    java.sql.Date.valueOf("2026-01-01").toLocalDate();
+    Time.valueOf("12:00:00").toLocalTime();
     Collections.singleton(Date.from(instant)); // Noncompliant
 //                        ^^^^^^^^^^^^^^^^^^
     Collections.singletonMap("date", GregorianCalendar.from(time)); // Noncompliant
@@ -197,8 +191,7 @@ class DateAndTimesCheckSample {
     statement.setTimestamp(3, Timestamp.from(instant));
     Timestamp timestamp = new Timestamp(0);
     statement.setTimestamp(4, timestamp);
-    statement.setObject(5, Timestamp.from(instant)); // Noncompliant
-//                         ^^^^^^^^^^^^^^^^^^^^^^^
+    statement.setObject(5, Timestamp.from(instant));
     api.acceptCalendars(GregorianCalendar.from(time), GregorianCalendar.from(time));
     api.acceptDateAndLabels(Date.from(instant));
     Calendar forwarded = new Calendar.Builder().build();

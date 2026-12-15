@@ -48,8 +48,7 @@ public class DateAndTimesCheck extends IssuableSubscriptionVisitor implements Ja
 
   private static final String MESSAGE = "Use the \"java.time\" API for date and time.";
   private static final Set<String> LEGACY_TYPES = Set.of(
-    "java.sql.Time", "java.sql.Date", "java.sql.Timestamp", "java.util.Date", "java.util.Calendar", "java.util.Calendar$Builder", "java.util.GregorianCalendar",
-    "java.text.DateFormat", "java.text.SimpleDateFormat");
+    "java.util.Date", "java.util.Calendar", "java.util.Calendar$Builder", "java.util.GregorianCalendar", "java.text.DateFormat", "java.text.SimpleDateFormat");
 
   @Override
   public boolean isCompatibleWithJavaVersion(JavaVersion version) {

@@ -1,5 +1,6 @@
 package checks;
 
+import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.Date;
 import java.util.Timer;
@@ -13,6 +14,7 @@ class DateAndTimesCheckUnresolvedSample {
     Date unknownSource = scheduler.loadDate();
     scheduler.schedule(Date.from(instant));
     timer.schedule(task, Date.from(instant), 1L, 2L);
+    Timestamp.from(instant);
   }
 
   static class Callback extends UnavailableCallback {
