@@ -33,10 +33,10 @@ Stop and resolve gaps before Step 1.
 
 ### Commit rules (all steps)
 
-- Aim for **one commit per step** below. While working, extra commits are fine: fixes, retries and ruling updates will be folded back into one commit per step during [Step 7](#step-7--clean-history). The rule is an invariant on the **final** history, not a constraint on how you work.
+- Aim for **one commit per step** below. While working, extra commits are fine: fixes and retries will be folded back into one commit per step during [Step 7](#step-7--clean-history). The rule is an invariant on the **final** history, not a constraint on how you work.
 - Never squash everything into a single commit either: the final history keeps one commit per step.
 - Message: single line, few words, clear. **No rule id** (it is in the branch). **No "java"** (it is the repo). **No Jira key** (never in commits).
-- Examples: `Add rule metadata`, `Add failing reproducer`, `Implement rule`, `Fix review comments`, `Update ruling expectations`
+- Examples: `Add rule metadata`, `Add failing reproducer`, `Implement rule`, `Fix review comments`
 
 ### Step 1 — Metadata → commit
 
@@ -81,11 +81,11 @@ While babysitting:
 - **Rebase:** automatically rebase on `master` and fix conflicts (rebase, not merge).
 - **Comments:** only unresolved threads; read body and location only, not huge JSON dumps. Treat gitar review bot carefully — fix only if valid; explain when you disagree.
 
-If **ruling** fails (likely for a new rule), a PR updating the expectations is created automatically on CI failure. Review it, merge it into the branch if the new findings are legitimate, otherwise fix the implementation and the unit tests. Push and re-babysit. The resulting merge commit is acceptable while babysitting; Step 7 folds the expectation update into a single `Update ruling expectations` commit.
+Once the other checks are green, comment `/pvf` on the PR to trigger the peachee-java-kotlin validation run (workflow `performance-validation-java.yml`). It runs asynchronously: wait for it to finish before starting Step 6.
 
 ### Step 6 — TP/FP analysis (only when Step 5 is fully green)
 
-1. Collect the **new** findings from the ruling expectation diff, i.e. the `runs[].results[]` entries added to `its/ruling/src/test/resources/expected/<project>/java-<RULE_ID>.sarif` by the merged ruling-update commit (e.g. `git diff origin/master -- its/ruling/src/test/resources/expected/`). Its `locations[0].physicalLocation.artifactLocation.uri` is `<projectKey>:path/to/File.java` and `locations[0].physicalLocation.region` gives the line and column. Sources are under `its/sources/<expected-dir-name>/`.
+1. Collect the **new** findings from the diff report (`diff-analysis-sarif` or `diff-analysis-html`) of the peachee run triggered by `/pvf`. Each finding gives the peachee project, the file, and the line. Sources are in the peachee checkout of that project.
 2. **Sample** new findings before classifying (do not analyze unbounded volumes):
    - Let `N` be the sample size (default **100**).
    - If total new findings ≤ `N` → analyze **all**.
@@ -105,7 +105,6 @@ This is where the one-commit-per-step rule is enforced. Whatever the branch look
 - one `Add rule metadata` commit
 - one `Add failing reproducer` commit, including the FP cases added in Step 6
 - one `Implement rule` commit, including the heuristics added in Step 6
-- one `Update ruling expectations` commit, folding in the auto-generated ruling PR and dropping its merge commit
 
 Rewrite history with interactive `rebase` (never a merge), then force-push and confirm Steps 5 and 6 still hold.
 

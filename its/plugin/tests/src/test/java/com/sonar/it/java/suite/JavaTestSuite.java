@@ -50,7 +50,8 @@ import static java.util.Collections.singletonList;
   SuppressWarningTest.class,
   ExternalReportTest.class,
   DuplicationTest.class,
-  MultiModuleTelemetryTest.class
+  MultiModuleTelemetryTest.class,
+  IncrementalAnalysisTest.class
 })
 public class JavaTestSuite {
 
@@ -84,7 +85,8 @@ public class JavaTestSuite {
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-suppress-warnings.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-suppress-warnings-pmd.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-depends-on-jdk-types.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-multi-module.xml"));
+      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-multi-module.xml"))
+      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-incremental-analysis.xml"));
     ORCHESTRATOR = orchestratorBuilder.build();
   }
 

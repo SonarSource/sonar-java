@@ -136,51 +136,6 @@ Note for internal contributors: in order to also execute the tests that depend o
 
     mvn clean install -Pit-plugin
 
-#### Ruling Test
-
-The "Ruling Test" is an integration test suite that launches the analysis of a large code base, saves the issues created by the plugin in SARIF reports, and then compares those results to the expected SARIF reports.
-
-To run the test, first make sure the submodules are checked out:
-
-    git submodule update --init --recursive
-
-Then, ensure that the `JAVA_HOME` environment variable is set for the ruling tests execution and that it points to your local JDK 21 installation.
-Failing to do so will produce inconsistencies with the expected results.
-
-From the `its/ruling` folder, launch the ruling tests:
-
-    mvn clean install -Pit-ruling -DcommunityEditionTestsOnly=true
-    # Alternatively
-    JAVA_HOME=/my/local/java21/jdk/ mvn clean install -Pit-ruling -DcommunityEditionTestsOnly=true
-
-Note for internal contributors: in order to also execute the tests that depend on the SonarQube Server Enterprise Edition, use:
-
-    mvn clean install -Pit-ruling
-
-To run the ruling tests for only a subset of rules, use the `sonarRules` property with a comma-separated list of rule keys:
-
-    mvn clean install -Pit-ruling -DsonarRules=S100,S101
-
-This test gives you the opportunity to examine the issues created by each rule and make sure they're what you expect. Any implemented rule is highly likely to raise issues on the multiple projects we use as ruling code base.
-
-* For a newly implemented rule, the first build will most probably fail because no expected results exist for the new rule. Inspect the new issues in `java-SXXXX.sarif` for each project under:
-
-        /path/to/project/sonar-java/its/ruling/target/actual/...
-
-* For existing rules which are modified, you may expect some differences between "actual" (from new analysis) and expected results. Review carefully the changes that are shown and update the expected resources accordingly.
-
-Each SARIF report contains a `runs[].results[]` entry for each issue, with its rule ID, message, and location. After reviewing the differences, copy the relevant actual report from:
-
-    its/ruling/target/actual/
-
-Into the directory with the expected issues:
-
-    its/ruling/src/test/resources/expected/
-
-For example, from the repository root, to update one rule in one project:
-
-    cp its/ruling/target/actual/<project>/java-SXXXX.sarif its/ruling/src/test/resources/expected/<project>/
-
 #### Debugging Integration Tests
 You can debug ITs by adding `-Dmaven.binary=mvnDebug` as an option when running the tests. This will cause the analyzer JVM to wait for a debugger to be attached before continuing.
 
