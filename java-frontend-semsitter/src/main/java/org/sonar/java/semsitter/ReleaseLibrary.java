@@ -135,11 +135,23 @@ final class ReleaseLibrary {
       // another unpack moved or removed it first
       return;
     }
-    if (Files.exists(stale.resolve(COMPLETE)) && !Files.exists(target)) {
-      Files.move(stale, target, StandardCopyOption.ATOMIC_MOVE);
+    if (Files.exists(stale.resolve(COMPLETE))) {
+      restore(stale, target);
       return;
     }
     delete(stale);
+  }
+
+  /** Puts a completed directory back, or drops it when another unpack completed the target meanwhile. */
+  static void restore(Path stale, Path target) throws IOException {
+    try {
+      Files.move(stale, target, StandardCopyOption.ATOMIC_MOVE);
+    } catch (IOException raced) {
+      if (!Files.exists(target.resolve(COMPLETE))) {
+        throw raced;
+      }
+      delete(stale);
+    }
   }
 
   private static void delete(Path directory) throws IOException {

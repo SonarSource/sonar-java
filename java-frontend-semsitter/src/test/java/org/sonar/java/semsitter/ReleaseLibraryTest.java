@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ReleaseLibraryTest {
 
@@ -131,6 +132,25 @@ class ReleaseLibraryTest {
     try (Stream<Path> left = Files.list(home)) {
       assertThat(left.map(path -> path.getFileName().toString())).containsExactly("completed");
     }
+  }
+
+  @Test
+  void a_completed_directory_moved_aside_goes_back_unless_another_unpack_completed_the_target() throws IOException {
+    Path back = Files.createDirectories(home.resolve("back-stale"));
+    ReleaseLibrary.restore(back, home.resolve("back"));
+    Path raced = Files.createDirectories(home.resolve("raced-stale").resolve("java"));
+    Path completed = Files.createDirectories(home.resolve("raced").resolve("java"));
+    Files.createFile(completed.getParent().resolve(".complete"));
+    ReleaseLibrary.restore(raced.getParent(), completed.getParent());
+    Path blocked = Files.createDirectories(home.resolve("blocked-stale").resolve("java"));
+    Path incomplete = Files.createDirectories(home.resolve("blocked").resolve("java"));
+
+    assertThat(home.resolve("back")).isDirectory();
+    assertThat(home.resolve("back-stale")).doesNotExist();
+    assertThat(home.resolve("raced-stale")).doesNotExist();
+    assertThat(completed.getParent().resolve(".complete")).isRegularFile();
+    // a target left incomplete by someone else is not overwritten
+    assertThatThrownBy(() -> ReleaseLibrary.restore(blocked.getParent(), incomplete.getParent())).isInstanceOf(IOException.class);
   }
 
   @Test
