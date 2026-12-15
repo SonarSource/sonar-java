@@ -11955,30 +11955,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 113,
-            "startColumn" : 37,
-            "endLine" : 113,
-            "endColumn" : 71
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionExample.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 116,
             "startColumn" : 77,
             "endLine" : 116,
@@ -12003,58 +11979,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 120,
-            "startColumn" : 33,
-            "endLine" : 120,
-            "endColumn" : 41
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionExample.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 121,
             "startColumn" : 28,
             "endLine" : 121,
             "endColumn" : 32
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 123,
-            "startColumn" : 30,
-            "endLine" : 123,
-            "endColumn" : 70
           }
         }
       } ],
@@ -12103,54 +12031,6 @@
             "startColumn" : 84,
             "endLine" : 128,
             "endColumn" : 90
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 132,
-            "startColumn" : 37,
-            "endLine" : 132,
-            "endColumn" : 72
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 132,
-            "startColumn" : 74,
-            "endLine" : 132,
-            "endColumn" : 109
           }
         }
       } ],
@@ -13419,30 +13299,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 113,
-            "startColumn" : 37,
-            "endLine" : 113,
-            "endColumn" : 71
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 116,
             "startColumn" : 77,
             "endLine" : 116,
@@ -13467,58 +13323,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 120,
-            "startColumn" : 33,
-            "endLine" : 120,
-            "endColumn" : 41
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 121,
             "startColumn" : 28,
             "endLine" : 121,
             "endColumn" : 32
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 123,
-            "startColumn" : 30,
-            "endLine" : 123,
-            "endColumn" : 70
           }
         }
       } ],
@@ -13567,54 +13375,6 @@
             "startColumn" : 84,
             "endLine" : 128,
             "endColumn" : 90
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 132,
-            "startColumn" : 37,
-            "endLine" : 132,
-            "endColumn" : 72
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/SmsFlashPromotionSessionExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 132,
-            "startColumn" : 74,
-            "endLine" : 132,
-            "endColumn" : 109
           }
         }
       } ],
@@ -16611,30 +16371,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 113,
-            "startColumn" : 37,
-            "endLine" : 113,
-            "endColumn" : 71
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 116,
             "startColumn" : 77,
             "endLine" : 116,
@@ -16659,58 +16395,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 120,
-            "startColumn" : 33,
-            "endLine" : 120,
-            "endColumn" : 41
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 121,
             "startColumn" : 28,
             "endLine" : 121,
             "endColumn" : 32
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 123,
-            "startColumn" : 30,
-            "endLine" : 123,
-            "endColumn" : 70
           }
         }
       } ],
@@ -16759,54 +16447,6 @@
             "startColumn" : 84,
             "endLine" : 128,
             "endColumn" : 90
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 132,
-            "startColumn" : 37,
-            "endLine" : 132,
-            "endColumn" : 72
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S2143",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use the \"java.time\" API for date and time."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "mall:mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 132,
-            "startColumn" : 74,
-            "endLine" : 132,
-            "endColumn" : 109
           }
         }
       } ],
