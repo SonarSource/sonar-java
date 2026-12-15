@@ -349,7 +349,7 @@ public final class Inference {
       return JType.named(sema, raw.fullyQualifiedName(), expected.args);
     }
     Type generic = raw.declaringType();
-    Type declared = generic.isParameterized() ? sema.substitution().asSuperType(generic, targetFqn, new HashSet<>()) : null;
+    Type declared = !generic.typeArguments().isEmpty() ? sema.substitution().asSuperType(generic, targetFqn, new HashSet<>()) : null;
     if (declared == null || declared.typeArguments().size() != expected.args.size()) {
       return created;
     }
