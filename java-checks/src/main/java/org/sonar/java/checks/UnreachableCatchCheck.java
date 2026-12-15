@@ -20,8 +20,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.sonar.check.Rule;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
@@ -75,7 +77,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       return;
     }
 
-    TryCatchState state = new TryCatchState(body.thrown);
+    TryCatchState state = new TryCatchState(List.copyOf(body.thrown));
     for (CatchTree catchTree : tryStatementTree.catches()) {
       if (!state.recordCatch(catchTree)) {
         return;
@@ -204,7 +206,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
   }
 
   private static final class ThrownTypes extends BaseTreeVisitor {
-    private final List<Type> thrown = new ArrayList<>();
+    private final Set<Type> thrown = new LinkedHashSet<>();
     private final Map<Symbol, List<Type>> preciseRethrowTypes = new HashMap<>();
     private boolean unknown;
 
