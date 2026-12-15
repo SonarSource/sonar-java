@@ -101,3 +101,185 @@ class ParametrizedType<U> {
     new ParametrizedType<>(o, new String[] {"hello", "world"}); // Noncompliant {{Remove this array creation and simply pass the elements.}}
   }
 }
+
+class AmbiguousVarargsOverloads {
+  AmbiguousVarargsOverloads(String... values) {}
+  AmbiguousVarargsOverloads(String first, String... rest) {}
+
+  static void m(String... values) {}
+  static void m(String first, String... rest) {}
+
+  static void n(String... values) {}
+  static void n(int first, String... rest) {}
+
+  void test() {
+    new AmbiguousVarargsOverloads(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    n(new String[] {"a", "b"}); // Noncompliant {{Remove this array creation and simply pass the elements.}}
+  }
+}
+
+class AmbiguousInheritedVarargs {
+  static class Parent {
+    static void m(String first, String... rest) {}
+    static void p(long first, long... rest) {}
+    static void q(Integer first, Integer... rest) {}
+  }
+
+  static class Child extends Parent {
+    static void m(String... values) {}
+    static void p(int... values) {}
+    static void q(int... values) {}
+
+    void test() {
+      m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous with the inherited overload
+      p(new int[] {1, 2}); // Noncompliant
+      q(new int[] {1, 2}); // Compliant, int boxes to Integer
+    }
+  }
+
+  static class Unrelated {
+    static void r(String first, String... rest) {}
+    static void s(int... values) {}
+    static void s(String first, String... rest) {}
+  }
+
+  static void r(String... values) {}
+
+  void test() {
+    r(new String[] {"a", "b"}); // Noncompliant
+    Unrelated.s(new int[] {1, 2}); // Noncompliant
+  }
+}
+
+class MostSpecificVarargs {
+  static class Parent {
+    void o(String... values) {}
+  }
+
+  static class Child extends Parent {
+    @Override
+    void o(String... values) {}
+  }
+
+  static void a(String... values) {}
+  static void a(Object... values) {}
+
+  void test() {
+    a(new String[] {"a", "b"}); // Noncompliant
+    new Child().o(new String[] {"a", "b"}); // Noncompliant
+  }
+}
+
+class SpreadArgumentsConversions {
+  static void m(String... values) {}
+  static void m(String first, String... rest) {}
+
+  static void u(int... values) {}
+  static void u(Integer first, Integer... rest) {}
+
+  static void w(Integer... values) {}
+  static void w(int first, int... rest) {}
+
+  static void x(Integer... values) {}
+  static void x(long first, long... rest) {}
+
+  static void y(String... values) {}
+  static void y(Integer first, String... rest) {}
+
+  void test() {
+    m(new String[] {"a"}); // Compliant, unpacking would be ambiguous
+    m(new String[] {}); // Noncompliant
+    m(new String[0]); // Noncompliant
+    u(new int[] {1, 2}); // Compliant, int boxes to Integer
+    w(new Integer[] {1, 2}); // Compliant, Integer unboxes to int
+    x(new Integer[] {1, 2}); // Compliant, Integer unboxes then widens to long
+    y(new String[] {null, "b"}); // Compliant, null matches Integer
+    y(new String[] {"a", null}); // Noncompliant
+  }
+}
+
+class SpreadAmbiguityInHierarchy {
+  static class Parent {
+    void m(String... values) {}
+    void o(String... values) {}
+  }
+
+  static class Child extends Parent {
+    void m(String first, String... rest) {}
+
+    @Override
+    void o(String... values) {}
+
+    void test() {
+      m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+      this.m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+      super.m(new String[] {"a", "b"}); // Noncompliant
+      o(new String[] {"a", "b"}); // Noncompliant
+    }
+  }
+
+  interface WithDefault {
+    default void n(String first, String... rest) {}
+  }
+
+  static abstract class Implementation implements WithDefault {
+    void n(String... values) {}
+  }
+
+  static abstract class SubImplementation extends Implementation {
+    void p(String... values) {}
+    void p(String first, String... rest) {}
+  }
+
+  static class Overriding extends SubImplementation {
+    @Override
+    void p(String first, String... rest) {}
+  }
+
+  void test(Child child, Parent parent, Implementation implementation, Overriding overriding) {
+    child.m(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    parent.m(new String[] {"a", "b"}); // Noncompliant
+    ((Parent) child).m(new String[] {"a", "b"}); // Noncompliant
+    implementation.n(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    overriding.p(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+  }
+}
+
+class SpreadSelectsAnotherOverload {
+  static void b(CharSequence... values) {}
+  static void b(String... values) {}
+
+  void test() {
+    b(new CharSequence[] {"a", "b"}); // Compliant, unpacking would call the String overload
+    b(new String[] {"a", "b"}); // Noncompliant
+  }
+}
+
+class SpreadWithPrivateOverloads {
+  static class Parent {
+    private static void p(String first, String... rest) {}
+    static void p(String... values) {}
+  }
+
+  static class Child extends Parent {
+    void test() {
+      p(new String[] {"a", "b"}); // Noncompliant
+    }
+  }
+
+  void test() {
+    Parent.p(new String[] {"a", "b"}); // Compliant, the private overload is accessible and unpacking would be ambiguous
+  }
+}
+
+class SpreadFromNestedClass {
+  static void o(String... values) {}
+  static void o(String first, String... rest) {}
+
+  static class Nested {
+    void test() {
+      o(new String[] {"a", "b"}); // Compliant, unpacking would be ambiguous
+    }
+  }
+}
