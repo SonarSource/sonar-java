@@ -39,7 +39,7 @@ public class StandardFunctionalInterfaceCheck {
   }
 
   @FunctionalInterface
-  interface FunctionWithTypeParameter { // Compliant, usage example: its/sources/fluent-http/src/main/java/net/codestory/http/internal/Unwrappable.java
+  interface FunctionWithTypeParameter { // Compliant
     <T> T m(Class<T> x);
   }
 
