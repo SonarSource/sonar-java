@@ -1,3 +1,8 @@
+---
+title: 'Analysis of Existing Rule Engine Patterns'
+description: 'Patterns of the existing rule implementations, base classes and helpers, with the source files that show them.'
+---
+
 # Analysis of Existing Rule Engine Patterns
 
 ## Files Inspected
@@ -21,7 +26,7 @@ This analysis is based on direct inspection of the following source files:
 **Helper Utilities:**
 - `java-checks/src/main/java/org/sonar/java/checks/helpers/QuickFixHelper.java`
 - `java-checks/src/main/java/org/sonar/java/checks/helpers/MethodTreeUtils.java`
-- `java-checks/src/main/java/org/sonar/java/checks/helpers/UnitTestUtils.java`
+- `java-frontend/src/main/java/org/sonar/java/utils/UnitTestUtils.java`
 - `java-checks/src/main/java/org/sonar/java/checks/serialization/SerializableContract.java`
 
 **Directory Listings:** Complete file listings from java-checks, java-checks-aws, java-checks-common, and specialized subdirectories (regex, serialization, spring, helpers).
@@ -222,7 +227,7 @@ Rules extensively access tree properties:
 MethodInvocationTree mit = (MethodInvocationTree) tree;
 ExpressionTree firstArgument = mit.arguments().get(0);
 Symbol.MethodSymbol symbol = mit.symbol();
-Type returnType = symbol.returnType();
+Type returnType = symbol.returnType().type();
 ```
 
 #### Tree Traversal Patterns
@@ -546,10 +551,8 @@ private JavaQuickFix buildQuickFix(BinaryExpressionTree tree) {
 #### java-checks/helpers Module (20+ utility classes)
 - `QuickFixHelper`: Quick fix construction and import management
 - `MethodTreeUtils`: Method pattern detection utilities
-- `UnitTestUtils`: Test code detection and test framework matchers
 - `JavaPropertiesHelper`: Java properties file handling
 - `Javadoc`: Javadoc parsing and validation
-- `SpringUtils`: Spring framework pattern detection
 - `TryCatchUtils`: Exception handling pattern utilities
 - `NullabilityDataUtils`: Nullability annotation handling
 - `RandomnessDetector`: Cryptographic randomness validation
@@ -557,6 +560,10 @@ private JavaQuickFix buildQuickFix(BinaryExpressionTree tree) {
 - `ValueBasedUtils`: Value-based class detection
 - `UnresolvedIdentifiersVisitor`: Track unresolved symbols
 - And more...
+
+#### java-frontend utils (`org.sonar.java.utils`)
+- `UnitTestUtils`: Test code detection and test framework matchers
+- `SpringUtils`: Spring framework pattern detection
 
 #### Domain-Specific Helpers
 

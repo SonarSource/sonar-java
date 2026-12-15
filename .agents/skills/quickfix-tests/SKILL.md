@@ -1,3 +1,8 @@
+---
+name: quickfix-tests
+description: Write and check the quick fix annotations in the rule test samples. Use when you add or change a quick fix.
+---
+
 # Quick Fix Test Annotation Pattern
 
 ## Overview
@@ -73,7 +78,7 @@ by source position) is the standard — matches how annotations appear in the sa
 ## Example: Single modifier (one edit)
 
 ```java
-protected static class Foo { // Noncompliant {{Remove this 'protected' modifier.}} [[quickfixes=qf1]]
+  protected static class Foo { // Noncompliant {{Remove this 'protected' modifier.}} [[quickfixes=qf1]]
 //^^^^^^^^^
 // fix@qf1 {{Remove "protected" modifier}}
 // edit@qf1 [[sc=3;ec=13]] {{}}

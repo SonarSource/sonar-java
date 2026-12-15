@@ -1,3 +1,8 @@
+---
+name: migrate-test-samples
+description: Migrate the test samples of a check from java-checks/src/test/files/checks/ to java-checks-test-sources/. Use when the user names a check whose samples are in the old location.
+---
+
 Migrate test sample files for $ARGUMENTS from the old location (`java-checks/src/test/files/checks/`) to the new location.
 
 Before starting, ask the user whether the sample is **compiling** or **non-compiling**:

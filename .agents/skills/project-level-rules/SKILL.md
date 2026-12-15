@@ -1,3 +1,8 @@
+---
+name: project-level-rules
+description: Implement a rule that collects data from all the files of a module and reports issues in endOfAnalysis(). Use for cross-file rules and their cache support.
+---
+
 # Project-Level Rules
 
 Rules that need to aggregate data across **all files in a module** before deciding whether to raise issues.
