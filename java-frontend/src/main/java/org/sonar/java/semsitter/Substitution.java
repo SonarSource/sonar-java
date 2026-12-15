@@ -212,7 +212,7 @@ public final class Substitution {
 
   /** Applies {@code from}'s type arguments to a supertype written with those type variables. */
   public Type instantiateSupertype(Type from, Type supertype) {
-    if (!from.isParameterized() || !(from instanceof JType fromType) || !(supertype instanceof JType superType)) {
+    if (from.typeArguments().isEmpty() || !(from instanceof JType fromType) || !(supertype instanceof JType superType)) {
       return supertype;
     }
     return superType.substitute(typeArgumentsOf(fromType));
