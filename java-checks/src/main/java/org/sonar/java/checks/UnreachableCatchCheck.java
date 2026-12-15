@@ -311,9 +311,16 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
           && !paramSymbol.isUnknown()
           && isEffectivelyFinal(paramSymbol);
         if (registerPrecise) {
-          List<Type> matching = uncaught.stream()
-            .filter(thrownType -> declared.stream().anyMatch(d -> thrownType.isSubtypeOf(d) || d.isSubtypeOf(thrownType)))
-            .toList();
+          List<Type> matching = new ArrayList<>();
+          for (Type thrownType : uncaught) {
+            for (Type d : declared) {
+              if (thrownType.isSubtypeOf(d)) {
+                matching.add(thrownType);
+              } else if (d.isSubtypeOf(thrownType)) {
+                matching.add(d);
+              }
+            }
+          }
           preciseRethrowTypes.put(paramSymbol, matching);
         }
         scan(catchTree.block());
