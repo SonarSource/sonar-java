@@ -236,4 +236,41 @@ class UselessImportCheckTest {
       .verifyNoIssues();
   }
 
+  @Test
+  void suppress_warnings_without_unused_does_not_suppress(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("OtherSuppression.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.HashSet; // Noncompliant
+      @SuppressWarnings({"unchecked", "deprecation"})
+      class OtherSuppression {
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+  }
+
+  @Test
+  void anonymous_class_and_static_type_imports(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("AnonAndStaticType.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.ArrayList;
+      import java.util.HashMap; // Noncompliant
+      import static java.util.Map.Entry;
+      class AnonAndStaticType {
+        Object a = new ArrayList<String>() {};
+        Entry<String, String> entry;
+        int HashMap = 1;
+        int b = HashMap;
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+  }
+
 }
