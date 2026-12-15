@@ -311,17 +311,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
           && !paramSymbol.isUnknown()
           && isEffectivelyFinal(paramSymbol);
         if (registerPrecise) {
-          List<Type> matching = new ArrayList<>();
-          for (Type thrownType : uncaught) {
-            for (Type d : declared) {
-              if (thrownType.isSubtypeOf(d)) {
-                matching.add(thrownType);
-              } else if (d.isSubtypeOf(thrownType)) {
-                matching.add(d);
-              }
-            }
-          }
-          preciseRethrowTypes.put(paramSymbol, matching);
+          preciseRethrowTypes.put(paramSymbol, narrowerMatchingTypes(uncaught, declared));
         }
         scan(catchTree.block());
         if (registerPrecise) {
@@ -331,6 +321,20 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       }
       uncaught.forEach(thrown::add);
       scan(tree.finallyBlock());
+    }
+
+    private static List<Type> narrowerMatchingTypes(List<Type> uncaught, List<Type> declared) {
+      List<Type> matching = new ArrayList<>();
+      for (Type thrownType : uncaught) {
+        for (Type d : declared) {
+          if (thrownType.isSubtypeOf(d)) {
+            matching.add(thrownType);
+          } else if (d.isSubtypeOf(thrownType)) {
+            matching.add(d);
+          }
+        }
+      }
+      return matching;
     }
 
     private static boolean isEffectivelyFinal(Symbol param) {
