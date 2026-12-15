@@ -253,8 +253,32 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       if (mostSpecific.isEmpty()) {
         return false;
       }
-      mostSpecific.forEach(this::addDeclaredClose);
+      addCloseIntersection(mostSpecific);
       return true;
+    }
+
+    private void addCloseIntersection(List<Symbol.TypeSymbol> mostSpecific) {
+      List<Symbol.MethodSymbol> methods = new ArrayList<>();
+      for (Symbol.TypeSymbol owner : mostSpecific) {
+        Symbol.MethodSymbol method = closeMethod(owner);
+        if (method == null || method.isUnknown()) {
+          unknown = true;
+          return;
+        }
+        methods.add(method);
+      }
+      for (Symbol.MethodSymbol method : methods) {
+        for (Type thrownType : method.thrownTypes()) {
+          if (coveredByAll(thrownType, methods)) {
+            add(thrownType);
+          }
+        }
+      }
+    }
+
+    private static boolean coveredByAll(Type thrownType, List<Symbol.MethodSymbol> methods) {
+      return methods.stream()
+        .allMatch(method -> method.thrownTypes().stream().anyMatch(thrownType::isSubtypeOf));
     }
 
     private static List<Symbol.TypeSymbol> mostSpecific(List<Symbol.TypeSymbol> declaring) {

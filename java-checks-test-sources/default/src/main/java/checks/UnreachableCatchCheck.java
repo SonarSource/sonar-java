@@ -459,22 +459,20 @@ public class UnreachableCatchCheck {
     }
   }
 
-  interface CloseFile {
-    void close() throws FileNotFoundException;
+  interface CloseFile extends AutoCloseable {
+    @Override
+    void close() throws IOException;
   }
 
-  interface CloseEof {
+  interface CloseEof extends AutoCloseable {
+    @Override
     void close() throws java.io.EOFException;
   }
 
   <T extends CloseFile & CloseEof> void ambiguousClose(T resource) {
     try (T first = resource) {
-    } catch (FileNotFoundException e) {
-    } catch (IOException e) { // Compliant, the other close() can throw EOFException
-    }
-    try (T second = resource) {
     } catch (java.io.EOFException e) {
-    } catch (IOException e) { // Compliant, the other close() can throw FileNotFoundException
+    } catch (IOException e) { // Noncompliant
     }
   }
 
