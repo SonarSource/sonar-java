@@ -1477,7 +1477,7 @@ tree {
     }
   }
 }
-path: "e/Routes.java"
+path: "TmpRoutes.java"
 semantic: true
 symbols {
   id: "e.Routes#<init>()"
@@ -1722,7 +1722,7 @@ facts {
   value {
     kind: "class"
     tier: "IN_PROJECT"
-    parent: "e/Routes.java::<module>"
+    parent: "TmpRoutes.java::<module>"
     props {
       name: "simple_name"
       values: "Routes"
@@ -1904,6 +1904,10 @@ facts {
       values: ""
     }
     props {
+      name: "simple_name"
+      values: "Kind"
+    }
+    props {
       name: "type_fqn"
       values: "e.Routes$Kind"
     }
@@ -1968,7 +1972,7 @@ facts {
       name: "type_fqn"
       values: "e.Routes$Path"
     }
-    returns: "java.lang.String[]"
+    returns: "java::java.lang.String[]"
   }
 }
 facts {
@@ -2017,5 +2021,9 @@ facts {
   value {
     kind: "class"
     tier: "EXTERNAL_KNOWN"
+    props {
+      name: "simple_name"
+      values: "String"
+    }
   }
 }

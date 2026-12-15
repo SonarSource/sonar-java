@@ -72,8 +72,11 @@ final class JSema implements Sema {
   Function<Set<String>, JsonObject> typeLoader = names -> new JsonObject();
   final JSymbol unknownSymbol = new JVariableSymbol(this, null, "", "local");
 
-  /** Types of the built-in library table, which are not on the analyzed classpath; off to leave them unresolved. */
-  private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "true"));
+  /**
+   * Types of the built-in library and JDK tables, which are not on the analyzed classpath: off by default, so that they stay
+   * unresolved as they do for ECJ.
+   */
+  private static final boolean FRAMEWORK_TYPES = Boolean.parseBoolean(System.getProperty("sonar.java.semsitter.frameworkTypes", "false"));
 
   private static final MemberId NOT_A_MEMBER = new MemberId("", "", null, false, -1, List.of());
 
@@ -93,6 +96,7 @@ final class JSema implements Sema {
 
   private static final class Caches {
     private final Map<String, JType> rawTypes = new HashMap<>();
+    private final Map<JType, JType> parameterizedTypes = new HashMap<>();
     private final BinaryNames binaryNames = new BinaryNames();
     private final Set<String> requestedTypes = new HashSet<>();
     private final Set<JProblem> undefinedTypes = new HashSet<>();
@@ -101,7 +105,10 @@ final class JSema implements Sema {
     private Function<String, PackagePresence> packageLoader = name -> PackagePresence.UNKNOWN;
     private int typeRevision;
     private boolean noLibraries;
+    private int release;
     private boolean typesLoaded;
+    @Nullable
+    private Boolean jdkOnClasspath;
   }
 
   private final Caches caches = new Caches();
@@ -154,6 +161,10 @@ final class JSema implements Sema {
     return factTypes;
   }
 
+  JType interned(JType type) {
+    return caches.parameterizedTypes.computeIfAbsent(type, key -> key);
+  }
+
   int typeRevision() {
     return caches.typeRevision;
   }
@@ -204,7 +215,6 @@ final class JSema implements Sema {
    * creating a second symbol.
    */
   void ingestDocument(Document document) {
-    factTypes.invalidateDeclaredVariables();
     for (FactEntry entry : document.getFactsList()) {
       facts.put(entry.getKey(), entry.getValue());
     }
@@ -212,7 +222,7 @@ final class JSema implements Sema {
       String id = element.getId();
       if (!id.isEmpty()) {
         dumpSymbols.put(id, element);
-        if ("type".equals(element.getKind()) && id.indexOf('<') < 0) {
+        if ("type".equals(element.getKind()) && !SemaFacts.isTypeParameterId(id)) {
           caches.binaryNames.binaryName(erase(id));
         }
       }
@@ -259,17 +269,19 @@ final class JSema implements Sema {
     boolean changed = false;
     for (Map.Entry<String, JsonElement> entry : types.entrySet()) {
       JsonObject info = entry.getValue().getAsJsonObject();
-      if (!FRAMEWORK_TYPES && "framework-db".equals(text(info, "origin"))) {
+      String origin = text(info, "origin");
+      if (!FRAMEWORK_TYPES && ("framework-db".equals(origin) || ("jdk".equals(origin) && jdkOnClasspath(types)))) {
         continue;
       }
       changed = true;
       typeInfos.put(entry.getKey(), info);
       lookup().invalidate(entry.getKey());
       libraryMembers().registerProjectMembers(info);
+      libraryMembers().markDeprecatedMembers(entry.getKey(), info);
       JTypeSymbol symbol = typesByName.get(entry.getKey());
       if (symbol == null) {
         symbol = new JTypeSymbol(this, entry.getKey(), simpleName(entry.getKey()), false);
-        symbol.owner(packageSymbol(packageName(entry.getKey())));
+        symbol.owner(ownerOf(entry.getKey()));
         symbol.type(rawNamed(entry.getKey()));
         typesByName.put(entry.getKey(), symbol);
         symbols.putIfAbsent(entry.getKey(), symbol);
@@ -318,6 +330,16 @@ final class JSema implements Sema {
     }
   }
 
+  /** Sets the configured language level. */
+  void release(int release) {
+    caches.release = release;
+  }
+
+  /** The configured language level: {@code Integer.MAX_VALUE} when the project sets none, 0 before it is set. */
+  int release() {
+    return caches.release;
+  }
+
   /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */
   void noLibraries(boolean noLibraries) {
     caches.noLibraries = noLibraries;
@@ -325,6 +347,29 @@ final class JSema implements Sema {
 
   boolean noLibraries() {
     return caches.noLibraries;
+  }
+
+  /**
+   * Whether the JDK comes from a runtime image on the classpath. A type only the built-in JDK table knows, such as an API
+   * newer than that image, is then missing, as it is for ECJ.
+   */
+  private boolean jdkOnClasspath(JsonObject batch) {
+    if (caches.jdkOnClasspath == null) {
+      JsonObject object = typeInfos.get(SemaFacts.OBJECT_TYPE);
+      if (object == null && batch.get(SemaFacts.OBJECT_TYPE) instanceof JsonObject inBatch) {
+        object = inBatch;
+      }
+      if (object == null && typeLoader.apply(Set.of(SemaFacts.OBJECT_TYPE)).get(SemaFacts.OBJECT_TYPE) instanceof JsonObject loaded) {
+        object = loaded;
+      }
+      caches.jdkOnClasspath = object != null && "classpath".equals(text(object, "origin"));
+    }
+    return caches.jdkOnClasspath;
+  }
+
+  /** Whether a type no jar declares is answered from the built-in library table instead of staying unknown. */
+  static boolean frameworkTypes() {
+    return FRAMEWORK_TYPES;
   }
 
   Set<JProblem> undefinedTypes() {
@@ -366,10 +411,19 @@ final class JSema implements Sema {
     if (id.indexOf('#') >= 0) {
       return memberFactory().createMember(id);
     }
-    if (id.indexOf('<') >= 0) {
+    if (SemaFacts.isTypeParameterId(id)) {
       return memberFactory().typeParameter(id);
     }
     return typeSymbol(erase(id));
+  }
+
+  /** The type a member type ({@code a.Outer$Inner}) belongs to, as ECJ owns it; the package of a top-level or anonymous type. */
+  private Symbol ownerOf(String fqn) {
+    int nested = fqn.lastIndexOf('$');
+    if (nested > fqn.lastIndexOf('.') + 1 && nested < fqn.length() - 1 && !Character.isDigit(fqn.charAt(nested + 1))) {
+      return typeSymbol(fqn.substring(0, nested));
+    }
+    return packageSymbol(packageName(fqn));
   }
 
   Symbol.TypeSymbol resolveTypeSymbol(@Nullable String id) {
@@ -384,7 +438,7 @@ final class JSema implements Sema {
       return found;
     }
     JTypeSymbol created = new JTypeSymbol(this, fqn, simpleName(fqn), false);
-    created.owner(packageSymbol(packageName(fqn)));
+    created.owner(ownerOf(fqn));
     created.type(rawNamed(fqn));
     typesByName.put(fqn, created);
     symbols.putIfAbsent(fqn, created);

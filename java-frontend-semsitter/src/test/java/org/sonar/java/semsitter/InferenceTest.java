@@ -57,6 +57,7 @@ class InferenceTest {
         + "\"paramVars\": [\"m0\", \"m0[]\"], \"paramTypes\": [{\"id\": \"E\", \"kind\": \"typevar\"}, {\"kind\": \"array\", \"elem\": {\"id\": \"E\", \"kind\": \"typevar\"}}],"
         + "\"retType\": {\"id\": \"java.util.List\", \"args\": [{\"id\": \"E\", \"kind\": \"typevar\"}]}"),
       member("listed", "()Ljava/util/List;", "\"retType\": {\"id\": \"java.util.List\", \"args\": [{\"id\": \"java.lang.String\"}]}"),
+      member("wildcarded", "()Ljava/util/List;", "\"retType\": {\"id\": \"java.util.List\", \"args\": [{\"kind\": \"wildcard\"}]}"),
       member("fail", "(Ljava/util/function/Supplier;)V", "\"typeVars\": [\"X\"], \"paramVars\": [\"\"], \"throwsTypes\": [{\"id\": \"java.io.IOException\"}, " + X + "],"
         + "\"paramTypes\": [{\"id\": \"java.util.function.Supplier\", \"args\": [{\"kind\": \"wildcard\", \"extends\": " + X + "}]}]"),
       member("id", "(Ljava/lang/Object;)Ljava/lang/Object;", "\"typeVars\": [\"T\"], \"paramVars\": [\"m0\"], \"paramTypes\": [" + T + "], \"retType\": " + T),
@@ -65,6 +66,14 @@ class InferenceTest {
     library("lib.Box$Nested", "\"modifiers\": [\"public\", \"static\"]"),
     library("lib.Box.Deep", ""));
   private final Inference inference = fixtures.sema.inference();
+
+  @Test
+  void wildcard_return_of_an_instance_method_keeps_its_type_arguments() {
+    Type returned = inference.invocationReturn(boxMethod("wildcarded"), box(fixtures.string()), List.of());
+
+    assertThat(returned.isParameterized()).isTrue();
+    assertThat(returned.typeArguments()).hasSize(1);
+  }
 
   @Test
   void clone_of_an_array_is_the_array_type() {
@@ -115,7 +124,7 @@ class InferenceTest {
 
   @Test
   void type_argument_still_open_is_not_the_return() {
-    JType open = JType.typeVar(fixtures.sema, "E", "lib.Other`1<E>");
+    JType open = JType.typeVar(fixtures.sema, "E", "lib.Other<E>::<E>");
 
     assertThat(inference.invocationReturn(fixtures.method(OPTIONAL, "get"), fixtures.type(OPTIONAL, open), List.of())).isEqualTo(open);
     assertThat(inference.invocationReturn(fixtures.method(OPTIONAL, "get"), fixtures.type(OPTIONAL), List.of())).isEqualTo(fixtures.object());
@@ -126,7 +135,7 @@ class InferenceTest {
   void self_typed_method_without_receiver_returns_its_declaration() {
     assertThat(inference.invocationReturn(boxMethod("self"), null, List.of()).erasure()).isEqualTo(fixtures.type(BOX));
     assertThat(inference.invocationReturn(boxMethod("self"), Type.UNKNOWN, List.of()).erasure()).isEqualTo(fixtures.type(BOX));
-    assertThat(inference.invocationReturn(fixtures.method("java.lang.Object", "getClass"), null, List.of())).isEqualTo(fixtures.type("java.lang.Class"));
+    assertThat(inference.invocationReturn(fixtures.method("java.lang.Object", "getClass"), null, List.of()).erasure()).isEqualTo(fixtures.type("java.lang.Class"));
   }
 
   @Test
@@ -229,7 +238,7 @@ class InferenceTest {
     assertThat(inference.rawReturn(fixtures.method("java.lang.Object", "clone"))).isNull();
     assertThat(inference.rawReturn(boxMethod("held"))).isEqualTo(fixtures.object());
     JMethodSymbol sourceHeld = boxMethod("held");
-    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>").symbol());
+    sourceHeld.returnTypeSymbol(JType.typeVar(fixtures.sema, "T", BOX + "<T>::<T>").symbol());
     assertThat(inference.rawReturn(sourceHeld)).isEqualTo(fixtures.object());
   }
 
@@ -278,6 +287,21 @@ class InferenceTest {
   @Test
   void method_without_type_variable_list_declares_none() {
     assertThat(inference.declaresTypeVariables(boxMethod("untyped", "java.lang.Object"), true)).isFalse();
+  }
+
+  @Test
+  void a_library_call_without_target_type_leaves_its_open_type_variables_to_object() {
+    JMethodSymbol pair = boxMethod("pair", "java.lang.Object", "java.lang.Object[]");
+
+    Type defaulted = inference.defaultedReturn(pair, fixtures.type(LIST));
+
+    assertThat(defaulted.typeArguments()).extracting(Type::fullyQualifiedName).containsExactly("java.lang.Object");
+    // The arguments fixed the variable, or the method declares none or returns the variable itself.
+    assertThat(inference.defaultedReturn(pair, fixtures.type(LIST, fixtures.string()))).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("listed"), fixtures.type(LIST))).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("id", "java.lang.Object"), fixtures.object())).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("silent"), fixtures.object())).isNull();
+    assertThat(inference.defaultedReturn(unknown(), fixtures.object())).isNull();
   }
 
   private JMethodSymbol unknown() {

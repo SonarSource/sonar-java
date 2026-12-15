@@ -1,0 +1,61 @@
+COMPILATION_UNIT @1:1
+PACKAGE @1:1
+TOKEN @1:1
+IDENTIFIER @1:9 id scopes .scopes [p package] : ? : ?
+TOKEN @1:9
+TOKEN @1:15
+IMPORT @3:1
+TOKEN @3:1
+MEMBER_SELECT @3:8 : ?
+MEMBER_SELECT @3:8 : ?
+IDENTIFIER @3:8 id java unknown : ?
+TOKEN @3:8
+TOKEN @3:12
+IDENTIFIER @3:13 id util unknown : ?
+TOKEN @3:13
+TOKEN @3:17
+IDENTIFIER @3:18 id List unknown : ?
+TOKEN @3:18
+TOKEN @3:22
+IMPORT @4:1
+TOKEN @4:1
+MEMBER_SELECT @4:8 : ?
+MEMBER_SELECT @4:8 : ?
+IDENTIFIER @4:8 id java unknown : ?
+TOKEN @4:8
+TOKEN @4:12
+IDENTIFIER @4:13 id util unknown : ?
+TOKEN @4:13
+TOKEN @4:17
+IDENTIFIER @4:18 id Map unknown : ?
+TOKEN @4:18
+TOKEN @4:21
+CLASS @6:1 class scopes.SuppressedUnusedImports [t final package] : scopes.SuppressedUnusedImports @java.lang.SuppressWarnings super java.lang.Object interfaces []
+  details declared true usages 0 metadata [java.lang.SuppressWarnings(value={unchecked,unused})] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [java.lang.SuppressWarnings tree true values 1 annotated true] typeArguments [] enclosing SuppressedUnusedImports flags [final, package] members [<init>] lookupToString 0 outermost SuppressedUnusedImports annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring SuppressedUnusedImports
+MODIFIERS @6:1
+ANNOTATION @6:1 : java.lang.SuppressWarnings
+TOKEN @6:1
+IDENTIFIER @6:2 id SuppressWarnings java.lang.SuppressWarnings [t public interface] : java.lang.SuppressWarnings @java.lang.annotation.Retention : java.lang.SuppressWarnings
+TOKEN @6:2
+ARGUMENTS @6:18
+TOKEN @6:18
+NEW_ARRAY @6:19 : java.lang.String[]
+TOKEN @6:19
+LIST @6:20
+STRING_LITERAL @6:20 : java.lang.String = unchecked
+TOKEN @6:20
+TOKEN @6:31
+STRING_LITERAL @6:33 : java.lang.String = unused
+TOKEN @6:33
+TOKEN @6:41
+TOKEN @6:42
+TOKEN @7:1
+TOKEN @7:7
+IDENTIFIER @7:13 id SuppressedUnusedImports scopes.SuppressedUnusedImports [t final package] : scopes.SuppressedUnusedImports @java.lang.SuppressWarnings : scopes.SuppressedUnusedImports
+TOKEN @7:13
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @7:37
+TOKEN @8:1
+TOKEN @9:1

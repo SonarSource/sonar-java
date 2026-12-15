@@ -121,6 +121,7 @@ public final class SemSitterParserProvider implements JParserProvider {
   public JParser create(JParser.Mode mode, JavaVersion javaVersion, List<File> classpath, boolean shouldIgnoreUnnamedModuleForSplitPackage,
     boolean shouldUseJdkReleaseOption) {
     Path server = executable.get();
-    return new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(server, root), translator, fullSources.get());
+    return new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(server, root), translator, fullSources.get())
+      .withJdkRelease(shouldUseJdkReleaseOption);
   }
 }

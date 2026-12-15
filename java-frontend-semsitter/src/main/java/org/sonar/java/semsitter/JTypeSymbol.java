@@ -82,6 +82,8 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   }
 
   private Collection<Symbol> members;
+  private Collection<Symbol> parameterizedMembers;
+  private int parameterizedMembersRevision;
   private final MemberIndex memberIndex = new MemberIndex();
 
   @Nullable
@@ -176,6 +178,11 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     this.typeParameterCount = typeParameterCount;
   }
 
+  @Nullable
+  String superName() {
+    return superName;
+  }
+
   void superName(@Nullable String superName) {
     this.superName = superName;
     sema.invalidateTypeCaches();
@@ -251,7 +258,7 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   @Override
   public Collection<Symbol> memberSymbols() {
     if (generic != null) {
-      return generic.memberSymbols();
+      return parameterizedMembers();
     }
     if (members == null) {
       List<Symbol> resolved = new ArrayList<>();
@@ -268,6 +275,30 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     return members;
   }
 
+  /** The methods of the generic declaration as they read for this view's type arguments, as ECJ states the members of a parameterized type. */
+  private Collection<Symbol> parameterizedMembers() {
+    Collection<Symbol> declared = generic.memberSymbols();
+    if (!type().isParameterized()) {
+      return declared;
+    }
+    if (parameterizedMembers == null || parameterizedMembersRevision != sema.typeRevision()) {
+      List<Symbol> viewed = new ArrayList<>(declared.size());
+      boolean changed = false;
+      for (Symbol member : declared) {
+        Symbol view = viewOfMember(member);
+        changed |= view != member;
+        viewed.add(view);
+      }
+      parameterizedMembers = changed ? viewed : declared;
+      parameterizedMembersRevision = sema.typeRevision();
+    }
+    return parameterizedMembers;
+  }
+
+  private Symbol viewOfMember(Symbol member) {
+    return member instanceof JMethodSymbol method && !method.isStatic() ? sema.substitution().memberView(method, this) : member;
+  }
+
   @Override
   public Collection<Symbol> lookupSymbols(String name) {
     return new HashSet<>(membersNamed(name));
@@ -279,7 +310,8 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
    */
   List<Symbol> membersNamed(String name) {
     if (generic != null) {
-      return generic.membersNamed(name);
+      List<Symbol> declared = generic.membersNamed(name);
+      return type().isParameterized() ? declared.stream().map(this::viewOfMember).toList() : declared;
     }
     if (members != null || id == null || isDeclaredInDocument()) {
       if (memberIndex.byName == null) {
@@ -348,10 +380,10 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
 
   @Nullable
   private Type computeSuperClass() {
-    if (typeParameter || elementFqn != null) {
-      return sema.getClassType(OBJECT);
+    if (typeParameter) {
+      return classBound();
     }
-    if (isInterface()) {
+    if (elementFqn != null || isInterface()) {
       return sema.getClassType(OBJECT);
     }
     String erased = SemaFacts.erase(id == null ? name() : id);
@@ -367,9 +399,35 @@ final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return sema.getClassType(OBJECT);
     }
     if (namesSameClass(superTypeFact, superName)) {
-      return sema.factTypes().supertypeFromFact(superTypeFact);
+      return superClassFromFact();
     }
     return withDeclaredArguments(sema.getClassType(SemaFacts.erase(superName)), declaredSuperClass == null ? List.of() : List.of(declaredSuperClass));
+  }
+
+  /** The superclass the fact names, or the declared one when it spells type arguments the fact leaves out. */
+  private Type superClassFromFact() {
+    Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
+    boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
+      && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
+    return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
+  }
+
+  /** The class a type parameter is bounded by, which its members and equals/hashCode come from, or Object when the bounds are interfaces. */
+  private Type classBound() {
+    for (Type bound : bounds()) {
+      if (bound.isUnknown() || bound.symbol().isInterface()) {
+        continue;
+      }
+      if (bound.isTypeVar()) {
+        Type inherited = bound.symbol().superClass();
+        if (inherited != null) {
+          return inherited;
+        }
+      } else if (bound.isClass()) {
+        return bound;
+      }
+    }
+    return sema.getClassType(OBJECT);
   }
 
   private static Type withDeclaredArguments(Type erased, List<Type> declared) {

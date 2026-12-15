@@ -1,0 +1,1014 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id util unknown : ?
+TOKEN @1:13
+TOKEN @1:17
+IDENTIFIER @1:18 id ArrayList unknown : ?
+TOKEN @1:18
+TOKEN @1:27
+IMPORT @2:1
+TOKEN @2:1
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+IDENTIFIER @2:8 id java unknown : ?
+TOKEN @2:8
+TOKEN @2:12
+IDENTIFIER @2:13 id util unknown : ?
+TOKEN @2:13
+TOKEN @2:17
+IDENTIFIER @2:18 id stream unknown : ?
+TOKEN @2:18
+TOKEN @2:24
+IDENTIFIER @2:25 id IntStream unknown : ?
+TOKEN @2:25
+TOKEN @2:34
+CLASS @4:1 class .RawCasts [t package] : RawCasts super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] members [<init>, DataType, Field, Row2, SelectField, Tools, between, between, between, boxedArgument, dataType, inline, inline, inline, rawCastOfThis, redundantCasts, row, row, widenedInLambda] lookupToString 0 outermost RawCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring RawCasts
+MODIFIERS
+TOKEN @4:1
+IDENTIFIER @4:7 id RawCasts .RawCasts [t package] : RawCasts : RawCasts
+TOKEN @4:7
+TYPE_PARAMETERS @4:15
+TOKEN @4:15
+TYPE_PARAMETER @4:16
+IDENTIFIER @4:16 id T1 RawCasts.T1 [t package] : T1 erasure java.lang.Object : T1 erasure java.lang.Object
+TOKEN @4:16
+TOKEN @4:18
+TYPE_PARAMETER @4:20
+IDENTIFIER @4:20 id T2 RawCasts.T2 [t package] : T2 erasure java.lang.Object : T2 erasure java.lang.Object
+TOKEN @4:20
+TOKEN @4:22
+LIST
+LIST
+TOKEN @4:24
+INTERFACE @5:3 class RawCasts.DataType [t static package interface] : RawCasts$DataType super java.lang.Object interfaces []
+  details declared true usages 6 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [static, package, interface] members [] lookupToString 0 outermost RawCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring DataType
+MODIFIERS
+TOKEN @5:3
+IDENTIFIER @5:13 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType : RawCasts$DataType
+TOKEN @5:13
+TYPE_PARAMETERS @5:21
+TOKEN @5:21
+TYPE_PARAMETER @5:22
+IDENTIFIER @5:22 id T DataType.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @5:22
+TOKEN @5:23
+LIST
+LIST
+TOKEN @5:25
+TOKEN @6:3
+INTERFACE @8:3 class RawCasts.SelectField [t static package interface] : RawCasts$SelectField super java.lang.Object interfaces []
+  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [static, package, interface] members [] lookupToString 0 outermost RawCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring SelectField
+MODIFIERS
+TOKEN @8:3
+IDENTIFIER @8:13 id SelectField RawCasts.SelectField [t static package interface] : RawCasts$SelectField : RawCasts$SelectField
+TOKEN @8:13
+TYPE_PARAMETERS @8:24
+TOKEN @8:24
+TYPE_PARAMETER @8:25
+IDENTIFIER @8:25 id T SelectField.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @8:25
+TOKEN @8:26
+LIST
+LIST
+TOKEN @8:28
+TOKEN @9:3
+INTERFACE @11:3 class RawCasts.Field [t static package interface] : RawCasts$Field super java.lang.Object interfaces [RawCasts$SelectField<T erasure java.lang.Object>]
+  details declared true usages 12 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [static, package, interface] members [] lookupToString 0 outermost RawCasts annotation false subtypeOf [java.lang.Object] superTypes [RawCasts$SelectField<T erasure java.lang.Object>, java.lang.Object] numerical false wrapper false raw true declaring Field
+MODIFIERS
+TOKEN @11:3
+IDENTIFIER @11:13 id Field RawCasts.Field [t static package interface] : RawCasts$Field : RawCasts$Field
+TOKEN @11:13
+TYPE_PARAMETERS @11:18
+TOKEN @11:18
+TYPE_PARAMETER @11:19
+IDENTIFIER @11:19 id T Field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @11:19
+TOKEN @11:20
+TOKEN @11:22
+LIST @11:30
+PARAMETERIZED_TYPE @11:30 : RawCasts$SelectField<T erasure java.lang.Object>
+IDENTIFIER @11:30 id SelectField RawCasts.SelectField [t static package interface] : RawCasts$SelectField<T erasure java.lang.Object> : RawCasts$SelectField<T erasure java.lang.Object>
+TOKEN @11:30
+TYPE_ARGUMENTS @11:41
+TOKEN @11:41
+IDENTIFIER @11:42 id T Field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @11:42
+TOKEN @11:43
+LIST
+TOKEN @11:45
+TOKEN @12:3
+INTERFACE @14:3 class RawCasts.Row2 [t static package interface] : RawCasts$Row2 super java.lang.Object interfaces []
+  details declared true usages 3 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [static, package, interface] members [] lookupToString 0 outermost RawCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring Row2
+MODIFIERS
+TOKEN @14:3
+IDENTIFIER @14:13 id Row2 RawCasts.Row2 [t static package interface] : RawCasts$Row2 : RawCasts$Row2
+TOKEN @14:13
+TYPE_PARAMETERS @14:17
+TOKEN @14:17
+TYPE_PARAMETER @14:18
+IDENTIFIER @14:18 id A Row2.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @14:18
+TOKEN @14:19
+TYPE_PARAMETER @14:21
+IDENTIFIER @14:21 id B Row2.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @14:21
+TOKEN @14:22
+LIST
+LIST
+TOKEN @14:24
+TOKEN @15:3
+CLASS @17:3 class RawCasts.Tools [t static package] : RawCasts$Tools super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [static, package] members [<init>, field, field, field, field] lookupToString 0 outermost RawCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Tools
+MODIFIERS @17:3
+TOKEN @17:3
+TOKEN @17:10
+IDENTIFIER @17:16 id Tools RawCasts.Tools [t static package] : RawCasts$Tools : RawCasts$Tools
+TOKEN @17:16
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @17:22
+METHOD @18:5 method Tools.field [m static package] : ? (T erasure java.lang.Object) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;)LRawCasts$Field; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @18:5
+TOKEN @18:5
+TYPE_PARAMETERS @18:12
+TOKEN @18:12
+TYPE_PARAMETER @18:13
+IDENTIFIER @18:13 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @18:13
+TOKEN @18:14
+PARAMETERIZED_TYPE @18:16 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @18:16 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @18:16
+TYPE_ARGUMENTS @18:21
+TOKEN @18:21
+IDENTIFIER @18:22 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @18:22
+TOKEN @18:23
+IDENTIFIER @18:25 id field Tools.field [m static package] : ? (T erasure java.lang.Object) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @18:25
+TOKEN @18:30
+VARIABLE @18:31 var field.value [v package] : T erasure java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue1falsefalse
+MODIFIERS
+IDENTIFIER @18:31 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @18:31
+IDENTIFIER @18:33 id value field.value [v package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @18:33
+TOKEN @18:38
+BLOCK @18:40
+TOKEN @18:40
+RETURN_STATEMENT @19:7
+TOKEN @19:7
+NULL_LITERAL @19:14 : <nulltype>
+TOKEN @19:14
+TOKEN @19:18
+TOKEN @20:5
+METHOD @22:5 method Tools.field [m static package] : ? (java.lang.Object,RawCasts$Field<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, field] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @22:5
+TOKEN @22:5
+TYPE_PARAMETERS @22:12
+TOKEN @22:12
+TYPE_PARAMETER @22:13
+IDENTIFIER @22:13 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @22:13
+TOKEN @22:14
+PARAMETERIZED_TYPE @22:16 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @22:16 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @22:16
+TYPE_ARGUMENTS @22:21
+TOKEN @22:21
+IDENTIFIER @22:22 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @22:22
+TOKEN @22:23
+IDENTIFIER @22:25 id field Tools.field [m static package] : ? (java.lang.Object,RawCasts$Field<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @22:25
+TOKEN @22:30
+VARIABLE @22:31 var field.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @22:31 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @22:31
+IDENTIFIER @22:38 id value field.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @22:38
+TOKEN @22:43
+VARIABLE @22:45 var field.field [v package] : RawCasts$Field<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @22:45 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @22:45 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @22:45
+TYPE_ARGUMENTS @22:50
+TOKEN @22:50
+IDENTIFIER @22:51 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @22:51
+TOKEN @22:52
+IDENTIFIER @22:54 id field field.field [v package] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @22:54
+TOKEN @22:59
+BLOCK @22:61
+TOKEN @22:61
+RETURN_STATEMENT @23:7
+TOKEN @23:7
+NULL_LITERAL @23:14 : <nulltype>
+TOKEN @23:14
+TOKEN @23:18
+TOKEN @24:5
+METHOD @26:5 method Tools.field [m static package] : ? (java.lang.Object,java.lang.Class<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @26:5
+TOKEN @26:5
+TYPE_PARAMETERS @26:12
+TOKEN @26:12
+TYPE_PARAMETER @26:13
+IDENTIFIER @26:13 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @26:13
+TOKEN @26:14
+PARAMETERIZED_TYPE @26:16 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @26:16 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @26:16
+TYPE_ARGUMENTS @26:21
+TOKEN @26:21
+IDENTIFIER @26:22 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @26:22
+TOKEN @26:23
+IDENTIFIER @26:25 id field Tools.field [m static package] : ? (java.lang.Object,java.lang.Class<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @26:25
+TOKEN @26:30
+VARIABLE @26:31 var field.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @26:31 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @26:31
+IDENTIFIER @26:38 id value field.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @26:38
+TOKEN @26:43
+VARIABLE @26:45 var field.type [v package] : java.lang.Class<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @26:45 : java.lang.Class<T erasure java.lang.Object>
+IDENTIFIER @26:45 id Class java.lang.Class [t final public] : java.lang.Class<T erasure java.lang.Object> : java.lang.Class<T erasure java.lang.Object>
+TOKEN @26:45
+TYPE_ARGUMENTS @26:50
+TOKEN @26:50
+IDENTIFIER @26:51 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @26:51
+TOKEN @26:52
+IDENTIFIER @26:54 id type field.type [v package] : java.lang.Class<T erasure java.lang.Object> : java.lang.Class<T erasure java.lang.Object>
+TOKEN @26:54
+TOKEN @26:58
+BLOCK @26:60
+TOKEN @26:60
+RETURN_STATEMENT @27:7
+TOKEN @27:7
+NULL_LITERAL @27:14 : <nulltype>
+TOKEN @27:14
+TOKEN @27:18
+TOKEN @28:5
+METHOD @30:5 method Tools.field [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @30:5
+TOKEN @30:5
+TYPE_PARAMETERS @30:12
+TOKEN @30:12
+TYPE_PARAMETER @30:13
+IDENTIFIER @30:13 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @30:13
+TOKEN @30:14
+PARAMETERIZED_TYPE @30:16 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @30:16 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @30:16
+TYPE_ARGUMENTS @30:21
+TOKEN @30:21
+IDENTIFIER @30:22 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @30:22
+TOKEN @30:23
+IDENTIFIER @30:25 id field Tools.field [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @30:25
+TOKEN @30:30
+VARIABLE @30:31 var field.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @30:31 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @30:31
+IDENTIFIER @30:38 id value field.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @30:38
+TOKEN @30:43
+VARIABLE @30:45 var field.type [v package] : RawCasts$DataType<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [package] local true parameter true effectivelyFinal true constant null owner field RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing Tools type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @30:45 : RawCasts$DataType<T erasure java.lang.Object>
+IDENTIFIER @30:45 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType<T erasure java.lang.Object> : RawCasts$DataType<T erasure java.lang.Object>
+TOKEN @30:45
+TYPE_ARGUMENTS @30:53
+TOKEN @30:53
+IDENTIFIER @30:54 id T field.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @30:54
+TOKEN @30:55
+IDENTIFIER @30:57 id type field.type [v package] : RawCasts$DataType<T erasure java.lang.Object> : RawCasts$DataType<T erasure java.lang.Object>
+TOKEN @30:57
+TOKEN @30:61
+BLOCK @30:63
+TOKEN @30:63
+RETURN_STATEMENT @31:7
+TOKEN @31:7
+NULL_LITERAL @31:14 : <nulltype>
+TOKEN @31:14
+TOKEN @31:18
+TOKEN @32:5
+TOKEN @33:3
+METHOD @35:3 method RawCasts.row [m static package] : ? (A erasure java.lang.Object,B erasure java.lang.Object) returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> throws [] sig RawCasts#row(Ljava/lang/Object;Ljava/lang/Object;)LRawCasts$Row2; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [first, second] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [], [] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @35:3
+TOKEN @35:3
+TYPE_PARAMETERS @35:10
+TOKEN @35:10
+TYPE_PARAMETER @35:11
+IDENTIFIER @35:11 id A row.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @35:11
+TOKEN @35:12
+TYPE_PARAMETER @35:14
+IDENTIFIER @35:14 id B row.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @35:14
+TOKEN @35:15
+PARAMETERIZED_TYPE @35:17 : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+IDENTIFIER @35:17 id Row2 RawCasts.Row2 [t static package interface] : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+TOKEN @35:17
+TYPE_ARGUMENTS @35:21
+TOKEN @35:21
+IDENTIFIER @35:22 id A row.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @35:22
+TOKEN @35:23
+IDENTIFIER @35:25 id B row.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @35:25
+TOKEN @35:26
+IDENTIFIER @35:28 id row RawCasts.row [m static package] : ? (A erasure java.lang.Object,B erasure java.lang.Object) returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> throws [] sig RawCasts#row(Ljava/lang/Object;Ljava/lang/Object;)LRawCasts$Row2; : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+TOKEN @35:28
+TOKEN @35:31
+VARIABLE @35:32 var row.first [v package] : A erasure java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner row RawCasts#row(Ljava/lang/Object;Ljava/lang/Object;)LRawCasts$Row2; [static, package] returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @35:32 id A row.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @35:32
+IDENTIFIER @35:34 id first row.first [v package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @35:34
+TOKEN @35:39
+VARIABLE @35:41 var row.second [v package] : B erasure java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner row RawCasts#row(Ljava/lang/Object;Ljava/lang/Object;)LRawCasts$Row2; [static, package] returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @35:41 id B row.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @35:41
+IDENTIFIER @35:43 id second row.second [v package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @35:43
+TOKEN @35:49
+BLOCK @35:51
+TOKEN @35:51
+RETURN_STATEMENT @36:5
+TOKEN @36:5
+NULL_LITERAL @36:12 : <nulltype>
+TOKEN @36:12
+TOKEN @36:16
+TOKEN @37:3
+METHOD @39:3 method RawCasts.row [m static package] : ? (RawCasts$SelectField<A erasure java.lang.Object>,RawCasts$SelectField<B erasure java.lang.Object>) returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> throws [] sig RawCasts#row(LRawCasts$SelectField;LRawCasts$SelectField;)LRawCasts$Row2; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [first, second] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [], [] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @39:3
+TOKEN @39:3
+TYPE_PARAMETERS @39:10
+TOKEN @39:10
+TYPE_PARAMETER @39:11
+IDENTIFIER @39:11 id A row.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @39:11
+TOKEN @39:12
+TYPE_PARAMETER @39:14
+IDENTIFIER @39:14 id B row.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @39:14
+TOKEN @39:15
+PARAMETERIZED_TYPE @39:17 : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+IDENTIFIER @39:17 id Row2 RawCasts.Row2 [t static package interface] : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+TOKEN @39:17
+TYPE_ARGUMENTS @39:21
+TOKEN @39:21
+IDENTIFIER @39:22 id A row.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @39:22
+TOKEN @39:23
+IDENTIFIER @39:25 id B row.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @39:25
+TOKEN @39:26
+IDENTIFIER @39:28 id row RawCasts.row [m static package] : ? (RawCasts$SelectField<A erasure java.lang.Object>,RawCasts$SelectField<B erasure java.lang.Object>) returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> throws [] sig RawCasts#row(LRawCasts$SelectField;LRawCasts$SelectField;)LRawCasts$Row2; : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+TOKEN @39:28
+TOKEN @39:31
+VARIABLE @39:32 var row.first [v package] : RawCasts$SelectField<A erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner row RawCasts#row(LRawCasts$SelectField;LRawCasts$SelectField;)LRawCasts$Row2; [static, package] returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @39:32 : RawCasts$SelectField<A erasure java.lang.Object>
+IDENTIFIER @39:32 id SelectField RawCasts.SelectField [t static package interface] : RawCasts$SelectField<A erasure java.lang.Object> : RawCasts$SelectField<A erasure java.lang.Object>
+TOKEN @39:32
+TYPE_ARGUMENTS @39:43
+TOKEN @39:43
+IDENTIFIER @39:44 id A row.A [t package] : A erasure java.lang.Object : A erasure java.lang.Object
+TOKEN @39:44
+TOKEN @39:45
+IDENTIFIER @39:47 id first row.first [v package] : RawCasts$SelectField<A erasure java.lang.Object> : RawCasts$SelectField<A erasure java.lang.Object>
+TOKEN @39:47
+TOKEN @39:52
+VARIABLE @39:54 var row.second [v package] : RawCasts$SelectField<B erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner row RawCasts#row(LRawCasts$SelectField;LRawCasts$SelectField;)LRawCasts$Row2; [static, package] returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @39:54 : RawCasts$SelectField<B erasure java.lang.Object>
+IDENTIFIER @39:54 id SelectField RawCasts.SelectField [t static package interface] : RawCasts$SelectField<B erasure java.lang.Object> : RawCasts$SelectField<B erasure java.lang.Object>
+TOKEN @39:54
+TYPE_ARGUMENTS @39:65
+TOKEN @39:65
+IDENTIFIER @39:66 id B row.B [t package] : B erasure java.lang.Object : B erasure java.lang.Object
+TOKEN @39:66
+TOKEN @39:67
+IDENTIFIER @39:69 id second row.second [v package] : RawCasts$SelectField<B erasure java.lang.Object> : RawCasts$SelectField<B erasure java.lang.Object>
+TOKEN @39:69
+TOKEN @39:75
+BLOCK @39:77
+TOKEN @39:77
+RETURN_STATEMENT @40:5
+TOKEN @40:5
+NULL_LITERAL @40:12 : <nulltype>
+TOKEN @40:12
+TOKEN @40:16
+TOKEN @41:3
+METHOD @43:3 method RawCasts.dataType [m package] : ? (int) returns RawCasts$DataType<java.lang.Object> throws [] sig RawCasts#dataType(I)LRawCasts$DataType; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [index] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @43:3 : RawCasts$DataType<java.lang.Object>
+IDENTIFIER @43:3 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType<java.lang.Object> : RawCasts$DataType<java.lang.Object>
+TOKEN @43:3
+TYPE_ARGUMENTS @43:11
+TOKEN @43:11
+UNBOUNDED_WILDCARD @43:12
+TOKEN @43:12
+TOKEN @43:13
+IDENTIFIER @43:15 id dataType RawCasts.dataType [m package] : ? (int) returns RawCasts$DataType<java.lang.Object> throws [] sig RawCasts#dataType(I)LRawCasts$DataType; : RawCasts$DataType<java.lang.Object>
+TOKEN @43:15
+TOKEN @43:23
+VARIABLE @43:24 var dataType.index [v package] : int
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner dataType RawCasts#dataType(I)LRawCasts$DataType; [package] returns RawCasts$DataType<java.lang.Object> parameters 1 thrown 0 overridden 0 declared true usages 2 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @43:24 : int
+TOKEN @43:24
+IDENTIFIER @43:28 id index dataType.index [v package] : int : int
+TOKEN @43:28
+TOKEN @43:33
+BLOCK @43:35
+TOKEN @43:35
+RETURN_STATEMENT @44:5
+TOKEN @44:5
+NULL_LITERAL @44:12 : <nulltype>
+TOKEN @44:12
+TOKEN @44:16
+TOKEN @45:3
+METHOD @47:3 method RawCasts.between [m package] : ? (T1 erasure java.lang.Object,T2 erasure java.lang.Object) returns java.lang.Object throws [] sig RawCasts#between(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [first, second] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @47:3 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @47:3
+IDENTIFIER @47:10 id between RawCasts.between [m package] : ? (T1 erasure java.lang.Object,T2 erasure java.lang.Object) returns java.lang.Object throws [] sig RawCasts#between(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; : java.lang.Object
+TOKEN @47:10
+TOKEN @47:17
+VARIABLE @47:18 var between.first [v package] : T1 erasure java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner between RawCasts#between(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; [package] returns java.lang.Object parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @47:18 id T1 RawCasts.T1 [t package] : T1 erasure java.lang.Object : T1 erasure java.lang.Object
+TOKEN @47:18
+IDENTIFIER @47:21 id first between.first [v package] : T1 erasure java.lang.Object : T1 erasure java.lang.Object
+TOKEN @47:21
+TOKEN @47:26
+VARIABLE @47:28 var between.second [v package] : T2 erasure java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner between RawCasts#between(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; [package] returns java.lang.Object parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @47:28 id T2 RawCasts.T2 [t package] : T2 erasure java.lang.Object : T2 erasure java.lang.Object
+TOKEN @47:28
+IDENTIFIER @47:31 id second between.second [v package] : T2 erasure java.lang.Object : T2 erasure java.lang.Object
+TOKEN @47:31
+TOKEN @47:37
+BLOCK @47:39
+TOKEN @47:39
+RETURN_STATEMENT @48:5
+TOKEN @48:5
+METHOD_INVOCATION @48:12 call RawCasts.between [m package] : ? (RawCasts$Row2) returns java.lang.Object throws [] sig RawCasts#between(LRawCasts$Row2;)Ljava/lang/Object; : java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [row] parameterMetadata []
+IDENTIFIER @48:12 id between RawCasts.between [m package] : ? (RawCasts$Row2) returns java.lang.Object throws [] sig RawCasts#between(LRawCasts$Row2;)Ljava/lang/Object; : java.lang.Object
+TOKEN @48:12
+ARGUMENTS @48:19
+TOKEN @48:19
+METHOD_INVOCATION @48:20 call RawCasts.row [m static package] : ? (RawCasts$SelectField<A erasure java.lang.Object>,RawCasts$SelectField<B erasure java.lang.Object>) returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> throws [] sig RawCasts#row(LRawCasts$SelectField;LRawCasts$SelectField;)LRawCasts$Row2; : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [first, second] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [], [] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+IDENTIFIER @48:20 id row RawCasts.row [m static package] : ? (RawCasts$SelectField<A erasure java.lang.Object>,RawCasts$SelectField<B erasure java.lang.Object>) returns RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object> throws [] sig RawCasts#row(LRawCasts$SelectField;LRawCasts$SelectField;)LRawCasts$Row2; : RawCasts$Row2<A erasure java.lang.Object,B erasure java.lang.Object>
+TOKEN @48:20
+ARGUMENTS @48:23
+TOKEN @48:23
+METHOD_INVOCATION @48:24 call Tools.field [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MEMBER_SELECT @48:24 : ?
+IDENTIFIER @48:24 id Tools RawCasts.Tools [t static package] : RawCasts$Tools : RawCasts$Tools
+TOKEN @48:24
+TOKEN @48:29
+IDENTIFIER @48:30 id field Tools.field [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @48:30
+ARGUMENTS @48:35
+TOKEN @48:35
+IDENTIFIER @48:36 id first between.first [v package] : T1 erasure java.lang.Object : T1 erasure java.lang.Object
+TOKEN @48:36
+TOKEN @48:41
+TYPE_CAST @48:43 : RawCasts$DataType
+TOKEN @48:43
+IDENTIFIER @48:44 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType : RawCasts$DataType
+TOKEN @48:44
+LIST
+TOKEN @48:52
+METHOD_INVOCATION @48:54 call RawCasts.dataType [m package] : ? (int) returns RawCasts$DataType<java.lang.Object> throws [] sig RawCasts#dataType(I)LRawCasts$DataType; : RawCasts$DataType<java.lang.Object>
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [index] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+IDENTIFIER @48:54 id dataType RawCasts.dataType [m package] : ? (int) returns RawCasts$DataType<java.lang.Object> throws [] sig RawCasts#dataType(I)LRawCasts$DataType; : RawCasts$DataType<java.lang.Object>
+TOKEN @48:54
+ARGUMENTS @48:62
+TOKEN @48:62
+INT_LITERAL @48:63 : int = 0
+TOKEN @48:63
+TOKEN @48:64
+TOKEN @48:65
+TOKEN @48:66
+METHOD_INVOCATION @48:68 call Tools.field [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing Tools flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MEMBER_SELECT @48:68 : ?
+IDENTIFIER @48:68 id Tools RawCasts.Tools [t static package] : RawCasts$Tools : RawCasts$Tools
+TOKEN @48:68
+TOKEN @48:73
+IDENTIFIER @48:74 id field Tools.field [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts$Tools#field(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @48:74
+ARGUMENTS @48:79
+TOKEN @48:79
+IDENTIFIER @48:80 id second between.second [v package] : T2 erasure java.lang.Object : T2 erasure java.lang.Object
+TOKEN @48:80
+TOKEN @48:86
+TYPE_CAST @48:88 : RawCasts$DataType
+TOKEN @48:88
+IDENTIFIER @48:89 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType : RawCasts$DataType
+TOKEN @48:89
+LIST
+TOKEN @48:97
+METHOD_INVOCATION @48:99 call RawCasts.dataType [m package] : ? (int) returns RawCasts$DataType<java.lang.Object> throws [] sig RawCasts#dataType(I)LRawCasts$DataType; : RawCasts$DataType<java.lang.Object>
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [index] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+IDENTIFIER @48:99 id dataType RawCasts.dataType [m package] : ? (int) returns RawCasts$DataType<java.lang.Object> throws [] sig RawCasts#dataType(I)LRawCasts$DataType; : RawCasts$DataType<java.lang.Object>
+TOKEN @48:99
+ARGUMENTS @48:107
+TOKEN @48:107
+INT_LITERAL @48:108 : int = 1
+TOKEN @48:108
+TOKEN @48:109
+TOKEN @48:110
+TOKEN @48:111
+TOKEN @48:112
+TOKEN @48:113
+TOKEN @49:3
+METHOD @51:3 method RawCasts.between [m package] : ? (RawCasts$Field,RawCasts$Field) returns java.lang.Object throws [] sig RawCasts#between(LRawCasts$Field;LRawCasts$Field;)Ljava/lang/Object; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [first, second] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @51:3 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @51:3
+IDENTIFIER @51:10 id between RawCasts.between [m package] : ? (RawCasts$Field,RawCasts$Field) returns java.lang.Object throws [] sig RawCasts#between(LRawCasts$Field;LRawCasts$Field;)Ljava/lang/Object; : java.lang.Object
+TOKEN @51:10
+TOKEN @51:17
+VARIABLE @51:18 var between.first [v package] : RawCasts$Field
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner between RawCasts#between(LRawCasts$Field;LRawCasts$Field;)Ljava/lang/Object; [package] returns java.lang.Object parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @51:18 id Field RawCasts.Field [t static package interface] : RawCasts$Field : RawCasts$Field
+TOKEN @51:18
+IDENTIFIER @51:24 id first between.first [v package] : RawCasts$Field : RawCasts$Field
+TOKEN @51:24
+TOKEN @51:29
+VARIABLE @51:31 var between.second [v package] : RawCasts$Field
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner between RawCasts#between(LRawCasts$Field;LRawCasts$Field;)Ljava/lang/Object; [package] returns java.lang.Object parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @51:31 id Field RawCasts.Field [t static package interface] : RawCasts$Field : RawCasts$Field
+TOKEN @51:31
+IDENTIFIER @51:37 id second between.second [v package] : RawCasts$Field : RawCasts$Field
+TOKEN @51:37
+TOKEN @51:43
+BLOCK @51:45
+TOKEN @51:45
+RETURN_STATEMENT @52:5
+TOKEN @52:5
+NULL_LITERAL @52:12 : <nulltype>
+TOKEN @52:12
+TOKEN @52:16
+TOKEN @53:3
+METHOD @55:3 method RawCasts.between [m package] : ? (RawCasts$Row2) returns java.lang.Object throws [] sig RawCasts#between(LRawCasts$Row2;)Ljava/lang/Object; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [row] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @55:3 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @55:3
+IDENTIFIER @55:10 id between RawCasts.between [m package] : ? (RawCasts$Row2) returns java.lang.Object throws [] sig RawCasts#between(LRawCasts$Row2;)Ljava/lang/Object; : java.lang.Object
+TOKEN @55:10
+TOKEN @55:17
+VARIABLE @55:18 var between.row [v package] : RawCasts$Row2
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner between RawCasts#between(LRawCasts$Row2;)Ljava/lang/Object; [package] returns java.lang.Object parameters 1 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @55:18 id Row2 RawCasts.Row2 [t static package interface] : RawCasts$Row2 : RawCasts$Row2
+TOKEN @55:18
+IDENTIFIER @55:23 id row between.row [v package] : RawCasts$Row2 : RawCasts$Row2
+TOKEN @55:23
+TOKEN @55:26
+BLOCK @55:28
+TOKEN @55:28
+RETURN_STATEMENT @56:5
+TOKEN @56:5
+NULL_LITERAL @56:12 : <nulltype>
+TOKEN @56:12
+TOKEN @56:16
+TOKEN @57:3
+METHOD @59:3 method RawCasts.redundantCasts [m package] : ? (java.util.ArrayList<java.lang.String>) returns void throws [] sig RawCasts#redundantCasts(Ljava/util/ArrayList;)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [strings] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @59:3 : void
+TOKEN @59:3
+IDENTIFIER @59:8 id redundantCasts RawCasts.redundantCasts [m package] : ? (java.util.ArrayList<java.lang.String>) returns void throws [] sig RawCasts#redundantCasts(Ljava/util/ArrayList;)V : void
+TOKEN @59:8
+TOKEN @59:22
+VARIABLE @59:23 var redundantCasts.strings [v package] : java.util.ArrayList<java.lang.String>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner redundantCasts RawCasts#redundantCasts(Ljava/util/ArrayList;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @59:23 : java.util.ArrayList<java.lang.String>
+IDENTIFIER @59:23 id ArrayList java.util.ArrayList [t public] : java.util.ArrayList<java.lang.String> : java.util.ArrayList<java.lang.String>
+TOKEN @59:23
+TYPE_ARGUMENTS @59:32
+TOKEN @59:32
+IDENTIFIER @59:33 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @59:33
+TOKEN @59:39
+IDENTIFIER @59:41 id strings redundantCasts.strings [v package] : java.util.ArrayList<java.lang.String> : java.util.ArrayList<java.lang.String>
+TOKEN @59:41
+TOKEN @59:48
+BLOCK @59:50
+TOKEN @59:50
+VARIABLE @60:5 var redundantCasts.fromObject [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter false effectivelyFinal true constant null owner redundantCasts RawCasts#redundantCasts(Ljava/util/ArrayList;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @60:5 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @60:5
+IDENTIFIER @60:12 id fromObject redundantCasts.fromObject [v package] : java.lang.Object : java.lang.Object
+TOKEN @60:12
+TOKEN @60:23
+TYPE_CAST @60:25 : java.lang.Object
+TOKEN @60:25
+IDENTIFIER @60:26 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @60:26
+LIST
+TOKEN @60:32
+IDENTIFIER @60:34 id strings redundantCasts.strings [v package] : java.util.ArrayList<java.lang.String> : java.util.ArrayList<java.lang.String>
+TOKEN @60:34
+TOKEN @60:41
+TOKEN @61:3
+METHOD @63:3 method RawCasts.rawCastOfThis [m package] : ? () returns RawCasts<U erasure java.lang.Object,T2 erasure java.lang.Object> throws [] sig RawCasts#rawCastOfThis()LRawCasts; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing RawCasts flags [package] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [], [] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS
+TYPE_PARAMETERS @63:3
+TOKEN @63:3
+TYPE_PARAMETER @63:4
+IDENTIFIER @63:4 id U rawCastOfThis.U [t package] : U erasure java.lang.Object : U erasure java.lang.Object
+TOKEN @63:4
+TOKEN @63:5
+PARAMETERIZED_TYPE @63:7 : RawCasts<U erasure java.lang.Object,T2 erasure java.lang.Object>
+IDENTIFIER @63:7 id RawCasts .RawCasts [t package] : RawCasts<U erasure java.lang.Object,T2 erasure java.lang.Object> : RawCasts<U erasure java.lang.Object,T2 erasure java.lang.Object>
+TOKEN @63:7
+TYPE_ARGUMENTS @63:15
+TOKEN @63:15
+IDENTIFIER @63:16 id U rawCastOfThis.U [t package] : U erasure java.lang.Object : U erasure java.lang.Object
+TOKEN @63:16
+TOKEN @63:17
+IDENTIFIER @63:19 id T2 RawCasts.T2 [t package] : T2 erasure java.lang.Object : T2 erasure java.lang.Object
+TOKEN @63:19
+TOKEN @63:21
+IDENTIFIER @63:23 id rawCastOfThis RawCasts.rawCastOfThis [m package] : ? () returns RawCasts<U erasure java.lang.Object,T2 erasure java.lang.Object> throws [] sig RawCasts#rawCastOfThis()LRawCasts; : RawCasts<U erasure java.lang.Object,T2 erasure java.lang.Object>
+TOKEN @63:23
+TOKEN @63:36
+TOKEN @63:37
+BLOCK @63:39
+TOKEN @63:39
+RETURN_STATEMENT @64:5
+TOKEN @64:5
+TYPE_CAST @64:12 : RawCasts
+TOKEN @64:12
+IDENTIFIER @64:13 id RawCasts .RawCasts [t package] : RawCasts : RawCasts
+TOKEN @64:13
+LIST
+TOKEN @64:21
+IDENTIFIER @64:23 id this RawCasts.this [v final] : RawCasts : RawCasts
+TOKEN @64:23
+TOKEN @64:27
+TOKEN @65:3
+METHOD @67:3 method RawCasts.inline [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts#inline(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @67:3
+TOKEN @67:3
+TYPE_PARAMETERS @67:10
+TOKEN @67:10
+TYPE_PARAMETER @67:11
+IDENTIFIER @67:11 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @67:11
+TOKEN @67:12
+PARAMETERIZED_TYPE @67:14 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @67:14 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @67:14
+TYPE_ARGUMENTS @67:19
+TOKEN @67:19
+IDENTIFIER @67:20 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @67:20
+TOKEN @67:21
+IDENTIFIER @67:23 id inline RawCasts.inline [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts#inline(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @67:23
+TOKEN @67:29
+VARIABLE @67:30 var inline.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner inline RawCasts#inline(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @67:30 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @67:30
+IDENTIFIER @67:37 id value inline.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @67:37
+TOKEN @67:42
+VARIABLE @67:44 var inline.type [v package] : RawCasts$DataType<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner inline RawCasts#inline(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @67:44 : RawCasts$DataType<T erasure java.lang.Object>
+IDENTIFIER @67:44 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType<T erasure java.lang.Object> : RawCasts$DataType<T erasure java.lang.Object>
+TOKEN @67:44
+TYPE_ARGUMENTS @67:52
+TOKEN @67:52
+IDENTIFIER @67:53 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @67:53
+TOKEN @67:54
+IDENTIFIER @67:56 id type inline.type [v package] : RawCasts$DataType<T erasure java.lang.Object> : RawCasts$DataType<T erasure java.lang.Object>
+TOKEN @67:56
+TOKEN @67:60
+BLOCK @67:62
+TOKEN @67:62
+RETURN_STATEMENT @68:5
+TOKEN @68:5
+NULL_LITERAL @68:12 : <nulltype>
+TOKEN @68:12
+TOKEN @68:16
+TOKEN @69:3
+METHOD @71:3 method RawCasts.inline [m static package] : ? (java.lang.Object,java.lang.Class<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts#inline(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @71:3
+TOKEN @71:3
+TYPE_PARAMETERS @71:10
+TOKEN @71:10
+TYPE_PARAMETER @71:11
+IDENTIFIER @71:11 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @71:11
+TOKEN @71:12
+PARAMETERIZED_TYPE @71:14 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @71:14 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @71:14
+TYPE_ARGUMENTS @71:19
+TOKEN @71:19
+IDENTIFIER @71:20 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @71:20
+TOKEN @71:21
+IDENTIFIER @71:23 id inline RawCasts.inline [m static package] : ? (java.lang.Object,java.lang.Class<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts#inline(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @71:23
+TOKEN @71:29
+VARIABLE @71:30 var inline.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner inline RawCasts#inline(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @71:30 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @71:30
+IDENTIFIER @71:37 id value inline.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @71:37
+TOKEN @71:42
+VARIABLE @71:44 var inline.type [v package] : java.lang.Class<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner inline RawCasts#inline(Ljava/lang/Object;Ljava/lang/Class;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @71:44 : java.lang.Class<T erasure java.lang.Object>
+IDENTIFIER @71:44 id Class java.lang.Class [t final public] : java.lang.Class<T erasure java.lang.Object> : java.lang.Class<T erasure java.lang.Object>
+TOKEN @71:44
+TYPE_ARGUMENTS @71:49
+TOKEN @71:49
+IDENTIFIER @71:50 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @71:50
+TOKEN @71:51
+IDENTIFIER @71:53 id type inline.type [v package] : java.lang.Class<T erasure java.lang.Object> : java.lang.Class<T erasure java.lang.Object>
+TOKEN @71:53
+TOKEN @71:57
+BLOCK @71:59
+TOKEN @71:59
+RETURN_STATEMENT @72:5
+TOKEN @72:5
+NULL_LITERAL @72:12 : <nulltype>
+TOKEN @72:12
+TOKEN @72:16
+TOKEN @73:3
+METHOD @75:3 method RawCasts.inline [m static package] : ? (java.lang.Object,RawCasts$Field<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts#inline(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @75:3
+TOKEN @75:3
+TYPE_PARAMETERS @75:10
+TOKEN @75:10
+TYPE_PARAMETER @75:11
+IDENTIFIER @75:11 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @75:11
+TOKEN @75:12
+PARAMETERIZED_TYPE @75:14 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @75:14 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @75:14
+TYPE_ARGUMENTS @75:19
+TOKEN @75:19
+IDENTIFIER @75:20 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @75:20
+TOKEN @75:21
+IDENTIFIER @75:23 id inline RawCasts.inline [m static package] : ? (java.lang.Object,RawCasts$Field<T erasure java.lang.Object>) returns RawCasts$Field<T erasure java.lang.Object> throws [] sig RawCasts#inline(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @75:23
+TOKEN @75:29
+VARIABLE @75:30 var inline.value [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner inline RawCasts#inline(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+IDENTIFIER @75:30 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @75:30
+IDENTIFIER @75:37 id value inline.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @75:37
+TOKEN @75:42
+VARIABLE @75:44 var inline.type [v package] : RawCasts$Field<T erasure java.lang.Object>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner inline RawCasts#inline(Ljava/lang/Object;LRawCasts$Field;)LRawCasts$Field; [static, package] returns RawCasts$Field<T erasure java.lang.Object> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsetrue2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @75:44 : RawCasts$Field<T erasure java.lang.Object>
+IDENTIFIER @75:44 id Field RawCasts.Field [t static package interface] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @75:44
+TYPE_ARGUMENTS @75:49
+TOKEN @75:49
+IDENTIFIER @75:50 id T inline.T [t package] : T erasure java.lang.Object : T erasure java.lang.Object
+TOKEN @75:50
+TOKEN @75:51
+IDENTIFIER @75:53 id type inline.type [v package] : RawCasts$Field<T erasure java.lang.Object> : RawCasts$Field<T erasure java.lang.Object>
+TOKEN @75:53
+TOKEN @75:57
+BLOCK @75:59
+TOKEN @75:59
+RETURN_STATEMENT @76:5
+TOKEN @76:5
+NULL_LITERAL @76:12 : <nulltype>
+TOKEN @76:12
+TOKEN @76:16
+TOKEN @77:3
+METHOD @79:3 method RawCasts.boxedArgument [m static package] : ? (byte,RawCasts$DataType<java.lang.Byte>) returns RawCasts$Field<java.lang.Byte> throws [] sig RawCasts#boxedArgument(BLRawCasts$DataType;)LRawCasts$Field; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [static, package] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+MODIFIERS @79:3
+TOKEN @79:3
+TYPE_PARAMETERS
+PARAMETERIZED_TYPE @79:10 : RawCasts$Field<java.lang.Byte>
+IDENTIFIER @79:10 id Field RawCasts.Field [t static package interface] : RawCasts$Field<java.lang.Byte> : RawCasts$Field<java.lang.Byte>
+TOKEN @79:10
+TYPE_ARGUMENTS @79:15
+TOKEN @79:15
+IDENTIFIER @79:16 id Byte java.lang.Byte [t final public] : java.lang.Byte @jdk.internal.ValueBased : java.lang.Byte
+TOKEN @79:16
+TOKEN @79:20
+IDENTIFIER @79:22 id boxedArgument RawCasts.boxedArgument [m static package] : ? (byte,RawCasts$DataType<java.lang.Byte>) returns RawCasts$Field<java.lang.Byte> throws [] sig RawCasts#boxedArgument(BLRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<java.lang.Byte>
+TOKEN @79:22
+TOKEN @79:35
+VARIABLE @79:36 var boxedArgument.value [v package] : byte
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner boxedArgument RawCasts#boxedArgument(BLRawCasts$DataType;)LRawCasts$Field; [static, package] returns RawCasts$Field<java.lang.Byte> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @79:36 : byte
+TOKEN @79:36
+IDENTIFIER @79:41 id value boxedArgument.value [v package] : byte : byte
+TOKEN @79:41
+TOKEN @79:46
+VARIABLE @79:48 var boxedArgument.type [v package] : RawCasts$DataType<java.lang.Byte>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner boxedArgument RawCasts#boxedArgument(BLRawCasts$DataType;)LRawCasts$Field; [static, package] returns RawCasts$Field<java.lang.Byte> parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PARAMETERIZED_TYPE @79:48 : RawCasts$DataType<java.lang.Byte>
+IDENTIFIER @79:48 id DataType RawCasts.DataType [t static package interface] : RawCasts$DataType<java.lang.Byte> : RawCasts$DataType<java.lang.Byte>
+TOKEN @79:48
+TYPE_ARGUMENTS @79:56
+TOKEN @79:56
+IDENTIFIER @79:57 id Byte java.lang.Byte [t final public] : java.lang.Byte @jdk.internal.ValueBased : java.lang.Byte
+TOKEN @79:57
+TOKEN @79:61
+IDENTIFIER @79:63 id type boxedArgument.type [v package] : RawCasts$DataType<java.lang.Byte> : RawCasts$DataType<java.lang.Byte>
+TOKEN @79:63
+TOKEN @79:67
+BLOCK @79:69
+TOKEN @79:69
+RETURN_STATEMENT @80:5
+TOKEN @80:5
+METHOD_INVOCATION @80:12 call RawCasts.inline [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<java.lang.Byte> throws [] sig RawCasts#inline(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<java.lang.Byte>
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing RawCasts flags [static, package] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [value, type] parameterMetadata [[] nullability NO_ANNOTATION/VARIABLE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups []]
+IDENTIFIER @80:12 id inline RawCasts.inline [m static package] : ? (java.lang.Object,RawCasts$DataType<T erasure java.lang.Object>) returns RawCasts$Field<java.lang.Byte> throws [] sig RawCasts#inline(Ljava/lang/Object;LRawCasts$DataType;)LRawCasts$Field; : RawCasts$Field<java.lang.Byte>
+TOKEN @80:12
+ARGUMENTS @80:18
+TOKEN @80:18
+TYPE_CAST @80:19 : java.lang.Object
+TOKEN @80:19
+IDENTIFIER @80:20 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @80:20
+LIST
+TOKEN @80:26
+IDENTIFIER @80:28 id value boxedArgument.value [v package] : byte : byte
+TOKEN @80:28
+TOKEN @80:33
+IDENTIFIER @80:35 id type boxedArgument.type [v package] : RawCasts$DataType<java.lang.Byte> : RawCasts$DataType<java.lang.Byte>
+TOKEN @80:35
+TOKEN @80:39
+TOKEN @80:40
+TOKEN @81:3
+METHOD @83:3 method RawCasts.widenedInLambda [m package] : ? (int[]) returns long[] throws [] sig RawCasts#widenedInLambda([I)[J overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [values] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+ARRAY_TYPE @83:3 : long[]
+PRIMITIVE_TYPE @83:3 : long
+TOKEN @83:3
+TOKEN @83:7
+TOKEN @83:8
+IDENTIFIER @83:10 id widenedInLambda RawCasts.widenedInLambda [m package] : ? (int[]) returns long[] throws [] sig RawCasts#widenedInLambda([I)[J : long[]
+TOKEN @83:10
+TOKEN @83:25
+VARIABLE @83:26 var widenedInLambda.values [v package] : int[]
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RawCasts flags [package] local true parameter true effectivelyFinal true constant null owner widenedInLambda RawCasts#widenedInLambda([I)[J [package] returns long[] parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing RawCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+ARRAY_TYPE @83:26 : int[]
+PRIMITIVE_TYPE @83:26 : int
+TOKEN @83:26
+TOKEN @83:29
+TOKEN @83:30
+IDENTIFIER @83:32 id values widenedInLambda.values [v package] : int[] : int[]
+TOKEN @83:32
+TOKEN @83:38
+BLOCK @83:40
+TOKEN @83:40
+RETURN_STATEMENT @84:5
+TOKEN @84:5
+METHOD_INVOCATION @84:12 call LongStream.toArray [m abstract public] : ? () returns long[] throws [] sig java.util.stream.LongStream#toArray()[J : long[]
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing LongStream flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @84:12 : ?
+METHOD_INVOCATION @84:12 call IntStream.mapToLong [m abstract public] : ? (java.util.function.IntToLongFunction) returns java.util.stream.LongStream throws [] sig java.util.stream.IntStream#mapToLong(Ljava/util/function/IntToLongFunction;)Ljava/util/stream/LongStream; : java.util.stream.LongStream
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IntStream flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @84:12 : ?
+METHOD_INVOCATION @84:12 call IntStream.of [m static public] : ? (int[]) returns java.util.stream.IntStream throws [] sig java.util.stream.IntStream#of([I)Ljava/util/stream/IntStream; : java.util.stream.IntStream
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IntStream flags [static, public] overridden [] overridable false generic false default false synchronized false varargs true native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @84:12 : ?
+IDENTIFIER @84:12 id IntStream java.util.stream.IntStream [t public interface] : java.util.stream.IntStream : java.util.stream.IntStream
+TOKEN @84:12
+TOKEN @84:21
+IDENTIFIER @84:22 id of IntStream.of [m static public] : ? (int[]) returns java.util.stream.IntStream throws [] sig java.util.stream.IntStream#of([I)Ljava/util/stream/IntStream; : java.util.stream.IntStream
+TOKEN @84:22
+ARGUMENTS @84:24
+TOKEN @84:24
+IDENTIFIER @84:25 id values widenedInLambda.values [v package] : int[] : int[]
+TOKEN @84:25
+TOKEN @84:31
+TOKEN @84:32
+IDENTIFIER @84:33 id mapToLong IntStream.mapToLong [m abstract public] : ? (java.util.function.IntToLongFunction) returns java.util.stream.LongStream throws [] sig java.util.stream.IntStream#mapToLong(Ljava/util/function/IntToLongFunction;)Ljava/util/stream/LongStream; : java.util.stream.LongStream
+TOKEN @84:33
+ARGUMENTS @84:42
+TOKEN @84:42
+LAMBDA_EXPRESSION @84:43 : java.util.function.IntToLongFunction
+VARIABLE @84:43 var applyAsLong.i [v package] : int
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing IntToLongFunction flags [package] local true parameter true effectivelyFinal true constant null owner applyAsLong java.util.function.IntToLongFunction#applyAsLong(I)J [abstract, public] returns long parameters 1 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing IntToLongFunction type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+INFERED_TYPE
+IDENTIFIER @84:43 id i applyAsLong.i [v package] : int : int
+TOKEN @84:43
+TOKEN @84:45
+TYPE_CAST @84:48 : long
+TOKEN @84:48
+PRIMITIVE_TYPE @84:49 : long
+TOKEN @84:49
+LIST
+TOKEN @84:53
+IDENTIFIER @84:55 id i applyAsLong.i [v package] : int : int
+TOKEN @84:55
+TOKEN @84:56
+TOKEN @84:57
+IDENTIFIER @84:58 id toArray LongStream.toArray [m abstract public] : ? () returns long[] throws [] sig java.util.stream.LongStream#toArray()[J : long[]
+TOKEN @84:58
+ARGUMENTS @84:65
+TOKEN @84:65
+TOKEN @84:66
+TOKEN @84:67
+TOKEN @85:3
+TOKEN @86:1
+TOKEN @87:1
+WARNING REDUNDANT_CAST TYPE_CAST @60:25 Unnecessary cast from ArrayList<String> to Object
+WARNING REDUNDANT_CAST TYPE_CAST @80:19 Unnecessary cast from byte to Object

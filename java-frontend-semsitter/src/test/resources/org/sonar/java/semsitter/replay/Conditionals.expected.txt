@@ -662,7 +662,7 @@ IDENTIFIER @35:24 id flag mix.flag [v package] : boolean : boolean
 TOKEN @35:24
 TOKEN @35:29
 NEW_CLASS @35:31 new ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList
-  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [AbstractList.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @35:31
 PARAMETERIZED_TYPE @35:35 : java.util.ArrayList
 IDENTIFIER @35:35 id ArrayList ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList
@@ -675,7 +675,7 @@ TOKEN @35:46
 TOKEN @35:47
 TOKEN @35:49
 NEW_CLASS @35:51 new LinkedList.<init> [m public] : ? () returns void throws [] sig java.util.LinkedList#<init>()V : java.util.LinkedList
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing LinkedList flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing LinkedList flags [public] overridden [AbstractSequentialList.<init>[], AbstractList.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @35:51
 PARAMETERIZED_TYPE @35:55 : java.util.LinkedList
 IDENTIFIER @35:55 id LinkedList LinkedList.<init> [m public] : ? () returns void throws [] sig java.util.LinkedList#<init>()V : java.util.LinkedList
@@ -716,7 +716,7 @@ METHOD_REFERENCE @36:47 : ?
 IDENTIFIER @36:47 id String java.lang.String [t final public] : java.lang.String : java.lang.String
 TOKEN @36:47
 TOKEN @36:53
-IDENTIFIER @36:55 id new unknown : ?
+IDENTIFIER @36:55 id new String.<init> [m public] : ? () returns void throws [] sig java.lang.String#<init>()V : void
 TOKEN @36:55
 TOKEN @36:58
 RETURN_STATEMENT @37:5
@@ -1147,7 +1147,7 @@ TOKEN @59:7
 TOKEN @59:15
 YIELD_STATEMENT @59:18
 NEW_CLASS @59:18 new ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList<java.lang.Double>
-  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [AbstractList.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @59:18
 PARAMETERIZED_TYPE @59:22 : java.util.ArrayList<java.lang.Double>
 IDENTIFIER @59:22 id ArrayList ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList<java.lang.Double>

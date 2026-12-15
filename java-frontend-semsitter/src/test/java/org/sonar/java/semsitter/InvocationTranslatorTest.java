@@ -16,8 +16,14 @@
  */
 package org.sonar.java.semsitter;
 
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.sonar.java.model.expression.LambdaExpressionTreeImpl;
+import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
@@ -25,6 +31,7 @@ import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 import org.sonarsource.semsitter.wire.Node;
 import org.sonarsource.semsitter.wire.Ref;
 
@@ -106,5 +113,49 @@ class InvocationTranslatorTest {
     Node.Builder builder = lambda.toBuilder().clearChildren();
     lambda.getChildrenList().forEach(child -> builder.addChildren("body".equals(child.getField()) ? body : child));
     return builder.build();
+  }
+
+  @Test
+  void a_lambda_yields_its_expression_or_the_one_type_all_its_returns_yield(@TempDir Path baseDir) throws Exception {
+    String source = """
+      import java.util.function.Function;
+      import java.util.function.Supplier;
+
+      class L {
+        void m(boolean b) {
+          Function<String, Integer> expression = s -> s.length();
+          Function<String, String> block = s -> {
+            Supplier<Integer> nested = () -> 1;
+            new Object() {
+              int inner() {
+                return 2;
+              }
+            };
+            return b ? s : s.trim();
+          };
+          Function<String, Object> mixed = s -> {
+            if (b) {
+              return s;
+            }
+            return 1;
+          };
+          Runnable none = () -> {
+          };
+        }
+      }
+      """;
+    List<String> results = new ArrayList<>();
+    Replays.parseWithEcj(baseDir, "L", source).get().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitVariable(VariableTree tree) {
+        if (tree.initializer() instanceof LambdaExpressionTreeImpl lambda) {
+          Type result = InvocationTranslator.lambdaResult(lambda);
+          results.add(tree.simpleName().name() + "=" + (result == null ? null : result.fullyQualifiedName()));
+        }
+        super.visitVariable(tree);
+      }
+    });
+
+    assertThat(results).containsExactly("expression=int", "block=java.lang.String", "nested=int", "mixed=null", "none=null");
   }
 }

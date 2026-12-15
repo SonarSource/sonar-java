@@ -309,7 +309,7 @@ TOKEN @41:15
 THROW_STATEMENT @41:18
 TOKEN @41:18
 NEW_CLASS @41:24 new IllegalArgumentException.<init> [m public] : ? () returns void throws [] sig java.lang.IllegalArgumentException#<init>()V : java.lang.IllegalArgumentException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IllegalArgumentException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IllegalArgumentException flags [public] overridden [RuntimeException.<init>[], Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @41:24
 IDENTIFIER @41:28 id IllegalArgumentException IllegalArgumentException.<init> [m public] : ? () returns void throws [] sig java.lang.IllegalArgumentException#<init>()V : java.lang.IllegalArgumentException
 TOKEN @41:28

@@ -90,6 +90,11 @@ final class MemberLookup {
       created.type(type.type());
     }
     created.addModifiers(List.of("public", "static", "final"));
+    if (sema.annotationFacts().declaredAnnotations(id).stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
+      created.deprecated(true);
+    } else {
+      sema.libraryMembers().applyDeprecation(created, sema.sourceName(ownerName), constName);
+    }
     sema.symbols.put(id, created);
     return created;
   }
@@ -122,9 +127,27 @@ final class MemberLookup {
     return declaredMethod(ownerFqn, name, arguments, Set.of());
   }
 
+  /** Whether {@code ownerFqn} or one of its supertypes declares a method named {@code name}, whatever its parameters. */
+  boolean hasMethodNamed(String ownerFqn, String name) {
+    List<Symbol.MethodSymbol> found = new ArrayList<>();
+    collectMethods(ownerFqn, ownerFqn, name, new HashSet<>(), found);
+    return !found.isEmpty();
+  }
+
   /** [declaredMethod] where the arguments at {@code functions} are lambdas or method references, which only a functional interface takes. */
   @Nullable
   Symbol.MethodSymbol declaredMethod(String ownerFqn, String name, List<Type> arguments, Set<Integer> functions) {
+    return declaredMethod(ownerFqn, name, arguments, functions, true);
+  }
+
+  /** The method Java would pick for {@code arguments} among those declared by {@code ownerFqn}, without guessing one that is not applicable. */
+  @Nullable
+  Symbol.MethodSymbol applicableMethod(String ownerFqn, String name, List<Type> arguments) {
+    return declaredMethod(ownerFqn, name, arguments, Set.of(), false);
+  }
+
+  @Nullable
+  private Symbol.MethodSymbol declaredMethod(String ownerFqn, String name, List<Type> arguments, Set<Integer> functions, boolean guessSameArity) {
     if (!sema.declaresType(ownerFqn)) {
       return null;
     }
@@ -139,6 +162,9 @@ final class MemberLookup {
       if (!applicable.isEmpty()) {
         return applicable.stream().filter(method -> applicable.stream().allMatch(other -> OverloadRanking.moreSpecific(method, other))).findFirst().orElse(applicable.get(0));
       }
+    }
+    if (!guessSameArity) {
+      return null;
     }
     List<Symbol.MethodSymbol> sameArity = candidates.stream()
       .filter(method -> method.isVarArgsMethod() ? (arguments.size() >= (method.parameterTypes().size() - 1)) : (method.parameterTypes().size() == arguments.size()))
@@ -337,12 +363,15 @@ final class MemberLookup {
     }
     if (!SemaFacts.CONSTRUCTOR_NAME.equals(name)) {
       parents(info).forEach(parent -> collectMethods(root, erase(parent), name, seen, found));
+      if (sema.typeSymbol(ownerFqn) instanceof JTypeSymbol declared && declared.superName() != null) {
+        collectMethods(root, erase(declared.superName()), name, seen, found);
+      }
     }
   }
 
   private void addMethod(String ownerFqn, String name, JsonObject member, boolean inheritedInterface, List<Symbol.MethodSymbol> found) {
     MemberId id = member.has("id") ? sema.parseMember(member.get("id").getAsString()) : null;
-    boolean named = id == null ? (name.equals(text(member, "name")) && "m".equals(text(member, "k"))) : (name.equals(id.name()) && id.params() != null);
+    boolean named = id == null ? (name.equals(text(member, "name")) && "m".equals(text(member, "k"))) : (name.equals(plainName(id.name())) && id.params() != null);
     if (named && sema.libraryMembers().memberFromTypeInfo(sema.typeSymbol(ownerFqn), member) instanceof Symbol.MethodSymbol method && !method.isUnknown()
       && !(inheritedInterface && method.isStatic())) {
       found.add(method);

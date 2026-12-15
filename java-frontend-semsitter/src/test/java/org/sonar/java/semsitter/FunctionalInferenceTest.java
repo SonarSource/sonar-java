@@ -51,7 +51,7 @@ class FunctionalInferenceTest {
   @Test
   void function_producing_needs_a_parameterized_functional_interface_and_a_known_value() {
     JType function = fixtures.type(FUNCTION, fixtures.string(), fixtures.object());
-    JType variable = JType.typeVar(fixtures.sema, "E", "lib.Other`1<E>");
+    JType variable = JType.typeVar(fixtures.sema, "E", "lib.Other<E>::<E>");
 
     assertThat(inference.functionProducing(fixtures.type(FUNCTION), fixtures.string())).isNull();
     assertThat(inference.functionProducing(Type.UNKNOWN, fixtures.string())).isNull();
@@ -69,7 +69,7 @@ class FunctionalInferenceTest {
     assertThat(inference.returnsClassVariable(fixtures.method("java.lang.String", "length"))).isFalse();
     assertThat(inference.returnsClassVariable(fixtures.method("java.lang.Object", "clone"))).isFalse();
     JMethodSymbol source = new JMethodSymbol(fixtures.sema, null, "get");
-    source.returnTypeSymbol(fixtures.sema.memberFactory().typeParameter("lib.Box`1<T>").type().symbol());
+    source.returnTypeSymbol(fixtures.sema.memberFactory().typeParameter("lib.Box<T>::<T>").type().symbol());
     assertThat(inference.returnsClassVariable(source)).isTrue();
   }
 
@@ -86,7 +86,7 @@ class FunctionalInferenceTest {
   @Test
   void unbound_reference_result_is_unknown_without_a_known_receiver() {
     JMethodSymbol get = fixtures.method(OPTIONAL, "get");
-    JType variable = JType.typeVar(fixtures.sema, "E", "lib.Other`1<E>");
+    JType variable = JType.typeVar(fixtures.sema, "E", "lib.Other<E>::<E>");
 
     assertThat(inference.unboundReferenceResult(get, fixtures.type(FUNCTION, fixtures.type(OPTIONAL), fixtures.object()))).isNull();
     assertThat(inference.unboundReferenceResult(get, fixtures.type(FUNCTION, fixtures.string(), fixtures.object()))).isNull();
@@ -158,7 +158,7 @@ class FunctionalInferenceTest {
 
   @Test
   void binds_nothing_from_open_or_unknown_types() {
-    JType variable = JType.typeVar(fixtures.sema, "E", "lib.Other`1<E>");
+    JType variable = JType.typeVar(fixtures.sema, "E", "lib.Other<E>::<E>");
 
     assertThat(bind(T, Type.UNKNOWN)).isEmpty();
     assertThat(bind(T, JType.nullType(fixtures.sema))).isEmpty();

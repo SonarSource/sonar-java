@@ -1,0 +1,380 @@
+COMPILATION_UNIT @1:1
+CLASS @1:1 class .InheritedFunctionalMethods [t public] : InheritedFunctionalMethods super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing InheritedFunctionalMethods flags [public] members [25:41, 31:48, <init>, DIRECT, Event, EventResolver, INHERITED, JsonWriter, TemplateResolver] lookupToString 0 outermost InheritedFunctionalMethods annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring InheritedFunctionalMethods
+MODIFIERS @1:1
+TOKEN @1:1
+TOKEN @1:8
+IDENTIFIER @1:14 id InheritedFunctionalMethods .InheritedFunctionalMethods [t public] : InheritedFunctionalMethods : InheritedFunctionalMethods
+TOKEN @1:14
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @1:41
+INTERFACE @2:3 class InheritedFunctionalMethods.JsonWriter [t static package interface] : InheritedFunctionalMethods$JsonWriter super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing InheritedFunctionalMethods flags [static, package, interface] members [getStringBuilder] lookupToString 0 outermost InheritedFunctionalMethods annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring JsonWriter
+MODIFIERS
+TOKEN @2:3
+IDENTIFIER @2:13 id JsonWriter InheritedFunctionalMethods.JsonWriter [t static package interface] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @2:13
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @2:24
+METHOD @3:5 method JsonWriter.getStringBuilder [m abstract public] : ? () returns java.lang.StringBuilder throws [] sig InheritedFunctionalMethods$JsonWriter#getStringBuilder()Ljava/lang/StringBuilder; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing JsonWriter flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @3:5 id StringBuilder java.lang.StringBuilder [t final public] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @3:5
+IDENTIFIER @3:19 id getStringBuilder JsonWriter.getStringBuilder [m abstract public] : ? () returns java.lang.StringBuilder throws [] sig InheritedFunctionalMethods$JsonWriter#getStringBuilder()Ljava/lang/StringBuilder; : java.lang.StringBuilder
+TOKEN @3:19
+TOKEN @3:35
+TOKEN @3:36
+TOKEN @3:37
+TOKEN @4:3
+INTERFACE @6:3 class InheritedFunctionalMethods.Event [t static package interface] : InheritedFunctionalMethods$Event super java.lang.Object interfaces []
+  details declared true usages 2 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing InheritedFunctionalMethods flags [static, package, interface] members [getName] lookupToString 0 outermost InheritedFunctionalMethods annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Event
+MODIFIERS
+TOKEN @6:3
+IDENTIFIER @6:13 id Event InheritedFunctionalMethods.Event [t static package interface] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @6:13
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @6:19
+METHOD @7:5 method Event.getName [m abstract public] : ? () returns java.lang.String throws [] sig InheritedFunctionalMethods$Event#getName()Ljava/lang/String; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Event flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @7:5 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @7:5
+IDENTIFIER @7:12 id getName Event.getName [m abstract public] : ? () returns java.lang.String throws [] sig InheritedFunctionalMethods$Event#getName()Ljava/lang/String; : java.lang.String
+TOKEN @7:12
+TOKEN @7:19
+TOKEN @7:20
+TOKEN @7:21
+TOKEN @8:3
+INTERFACE @10:3 class InheritedFunctionalMethods.TemplateResolver [t static package interface] : InheritedFunctionalMethods$TemplateResolver @java.lang.FunctionalInterface super java.lang.Object interfaces []
+  details declared true usages 2 metadata [java.lang.FunctionalInterface()] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [java.lang.FunctionalInterface tree true values 0 annotated true] typeArguments [] enclosing InheritedFunctionalMethods flags [static, package, interface] members [isResolvable, resolve, resolve] lookupToString 0 outermost InheritedFunctionalMethods annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw true declaring TemplateResolver
+MODIFIERS @10:3
+ANNOTATION @10:3 : java.lang.FunctionalInterface
+TOKEN @10:3
+IDENTIFIER @10:4 id FunctionalInterface java.lang.FunctionalInterface [t public interface] : java.lang.FunctionalInterface @java.lang.annotation.Documented,java.lang.annotation.Retention,java.lang.annotation.Target : java.lang.FunctionalInterface
+TOKEN @10:4
+ARGUMENTS
+TOKEN @11:3
+IDENTIFIER @11:13 id TemplateResolver InheritedFunctionalMethods.TemplateResolver [t static package interface] : InheritedFunctionalMethods$TemplateResolver @java.lang.FunctionalInterface : InheritedFunctionalMethods$TemplateResolver
+TOKEN @11:13
+TYPE_PARAMETERS @11:29
+TOKEN @11:29
+TYPE_PARAMETER @11:30
+IDENTIFIER @11:30 id V TemplateResolver.V [t package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @11:30
+TOKEN @11:31
+LIST
+LIST
+TOKEN @11:33
+METHOD @12:5 method TemplateResolver.isResolvable [m public] : ? (V erasure java.lang.Object) returns boolean throws [] sig InheritedFunctionalMethods$TemplateResolver#isResolvable(Ljava/lang/Object;)Z overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [public] overridden [] overridable true generic false default true synchronized false varargs false native false parameters [value] parameterMetadata []
+MODIFIERS @12:5
+TOKEN @12:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @12:13 : boolean
+TOKEN @12:13
+IDENTIFIER @12:21 id isResolvable TemplateResolver.isResolvable [m public] : ? (V erasure java.lang.Object) returns boolean throws [] sig InheritedFunctionalMethods$TemplateResolver#isResolvable(Ljava/lang/Object;)Z : boolean
+TOKEN @12:21
+TOKEN @12:33
+VARIABLE @12:34 var isResolvable.value [v package] : V erasure java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner isResolvable InheritedFunctionalMethods$TemplateResolver#isResolvable(Ljava/lang/Object;)Z [public] returns boolean parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other truefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @12:34 id V TemplateResolver.V [t package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @12:34
+IDENTIFIER @12:36 id value isResolvable.value [v package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @12:36
+TOKEN @12:41
+BLOCK @12:43
+TOKEN @12:43
+RETURN_STATEMENT @13:7
+TOKEN @13:7
+BOOLEAN_LITERAL @13:14 : boolean = true
+TOKEN @13:14
+TOKEN @13:18
+TOKEN @14:5
+METHOD @16:5 method TemplateResolver.resolve [m abstract public] : ? (V erasure java.lang.Object,InheritedFunctionalMethods$JsonWriter) returns void throws [] sig InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value, jsonWriter] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @16:5 : void
+TOKEN @16:5
+IDENTIFIER @16:10 id resolve TemplateResolver.resolve [m abstract public] : ? (V erasure java.lang.Object,InheritedFunctionalMethods$JsonWriter) returns void throws [] sig InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V : void
+TOKEN @16:10
+TOKEN @16:17
+VARIABLE @16:18 var resolve.value [v package] : V erasure java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @16:18 id V TemplateResolver.V [t package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @16:18
+IDENTIFIER @16:20 id value resolve.value [v package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @16:20
+TOKEN @16:25
+VARIABLE @16:27 var resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @16:27 id JsonWriter InheritedFunctionalMethods.JsonWriter [t static package interface] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @16:27
+IDENTIFIER @16:38 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @16:38
+TOKEN @16:48
+TOKEN @16:49
+METHOD @18:5 method TemplateResolver.resolve [m public] : ? (V erasure java.lang.Object,InheritedFunctionalMethods$JsonWriter,boolean) returns void throws [] sig InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;Z)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [public] overridden [] overridable true generic false default true synchronized false varargs false native false parameters [value, jsonWriter, succeedingEntry] parameterMetadata []
+MODIFIERS @18:5
+TOKEN @18:5
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @18:13 : void
+TOKEN @18:13
+IDENTIFIER @18:18 id resolve TemplateResolver.resolve [m public] : ? (V erasure java.lang.Object,InheritedFunctionalMethods$JsonWriter,boolean) returns void throws [] sig InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;Z)V : void
+TOKEN @18:18
+TOKEN @18:25
+VARIABLE @18:26 var resolve.value [v package] : V erasure java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;Z)V [public] returns void parameters 3 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other truefalsefalsefalsetruefalse3falsefalse
+MODIFIERS
+IDENTIFIER @18:26 id V TemplateResolver.V [t package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @18:26
+IDENTIFIER @18:28 id value resolve.value [v package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @18:28
+TOKEN @18:33
+VARIABLE @18:35 var resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;Z)V [public] returns void parameters 3 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other truefalsefalsefalsetruefalse3falsefalse
+MODIFIERS
+IDENTIFIER @18:35 id JsonWriter InheritedFunctionalMethods.JsonWriter [t static package interface] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @18:35
+IDENTIFIER @18:46 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @18:46
+TOKEN @18:56
+VARIABLE @18:58 var resolve.succeedingEntry [v package] : boolean
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;Z)V [public] returns void parameters 3 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other truefalsefalsefalsetruefalse3falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @18:58 : boolean
+TOKEN @18:58
+IDENTIFIER @18:66 id succeedingEntry resolve.succeedingEntry [v package] : boolean : boolean
+TOKEN @18:66
+TOKEN @18:81
+BLOCK @18:83
+TOKEN @18:83
+EXPRESSION_STATEMENT @19:7
+METHOD_INVOCATION @19:7 call TemplateResolver.resolve [m abstract public] : ? (V erasure java.lang.Object,InheritedFunctionalMethods$JsonWriter) returns void throws [] sig InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V : void
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value, jsonWriter] parameterMetadata []
+IDENTIFIER @19:7 id resolve TemplateResolver.resolve [m abstract public] : ? (V erasure java.lang.Object,InheritedFunctionalMethods$JsonWriter) returns void throws [] sig InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V : void
+TOKEN @19:7
+ARGUMENTS @19:14
+TOKEN @19:14
+IDENTIFIER @19:15 id value resolve.value [v package] : V erasure java.lang.Object : V erasure java.lang.Object
+TOKEN @19:15
+TOKEN @19:20
+IDENTIFIER @19:22 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @19:22
+TOKEN @19:32
+TOKEN @19:33
+TOKEN @20:5
+TOKEN @21:3
+INTERFACE @23:3 class InheritedFunctionalMethods.EventResolver [t static package interface] : InheritedFunctionalMethods$EventResolver super java.lang.Object interfaces [InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>]
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing InheritedFunctionalMethods flags [static, package, interface] members [] lookupToString 0 outermost InheritedFunctionalMethods annotation false subtypeOf [java.lang.Object] superTypes [InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>, java.lang.Object] numerical false wrapper false raw false declaring EventResolver
+MODIFIERS
+TOKEN @23:3
+IDENTIFIER @23:13 id EventResolver InheritedFunctionalMethods.EventResolver [t static package interface] : InheritedFunctionalMethods$EventResolver : InheritedFunctionalMethods$EventResolver
+TOKEN @23:13
+TYPE_PARAMETERS
+TOKEN @23:27
+LIST @23:35
+PARAMETERIZED_TYPE @23:35 : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+IDENTIFIER @23:35 id TemplateResolver InheritedFunctionalMethods.TemplateResolver [t static package interface] : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event> @java.lang.FunctionalInterface : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+TOKEN @23:35
+TYPE_ARGUMENTS @23:51
+TOKEN @23:51
+IDENTIFIER @23:52 id Event InheritedFunctionalMethods.Event [t static package interface] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @23:52
+TOKEN @23:57
+LIST
+TOKEN @23:59
+TOKEN @23:61
+VARIABLE @25:3 var InheritedFunctionalMethods.INHERITED [v static final package] : InheritedFunctionalMethods$EventResolver
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing InheritedFunctionalMethods flags [static, final, package] local false parameter false effectivelyFinal true constant null
+MODIFIERS @25:3
+TOKEN @25:3
+TOKEN @25:10
+IDENTIFIER @25:16 id EventResolver InheritedFunctionalMethods.EventResolver [t static package interface] : InheritedFunctionalMethods$EventResolver : InheritedFunctionalMethods$EventResolver
+TOKEN @25:16
+IDENTIFIER @25:30 id INHERITED InheritedFunctionalMethods.INHERITED [v static final package] : InheritedFunctionalMethods$EventResolver : InheritedFunctionalMethods$EventResolver
+TOKEN @25:30
+TOKEN @25:40
+LAMBDA_EXPRESSION @25:42 : InheritedFunctionalMethods$EventResolver
+TOKEN @25:42
+VARIABLE @25:43 var resolve.event [v package] : InheritedFunctionalMethods$Event
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+INFERED_TYPE
+IDENTIFIER @25:43 id event resolve.event [v package] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @25:43
+TOKEN @25:48
+VARIABLE @25:50 var resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+INFERED_TYPE
+IDENTIFIER @25:50 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @25:50
+TOKEN @25:60
+TOKEN @25:62
+BLOCK @25:65
+TOKEN @25:65
+VARIABLE @26:5 var resolve.buffer [v package] : java.lang.StringBuilder
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter false effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @26:5 id StringBuilder java.lang.StringBuilder [t final public] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @26:5
+IDENTIFIER @26:19 id buffer resolve.buffer [v package] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @26:19
+TOKEN @26:26
+METHOD_INVOCATION @26:28 call JsonWriter.getStringBuilder [m abstract public] : ? () returns java.lang.StringBuilder throws [] sig InheritedFunctionalMethods$JsonWriter#getStringBuilder()Ljava/lang/StringBuilder; : java.lang.StringBuilder
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing JsonWriter flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @26:28 : ?
+IDENTIFIER @26:28 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @26:28
+TOKEN @26:38
+IDENTIFIER @26:39 id getStringBuilder JsonWriter.getStringBuilder [m abstract public] : ? () returns java.lang.StringBuilder throws [] sig InheritedFunctionalMethods$JsonWriter#getStringBuilder()Ljava/lang/StringBuilder; : java.lang.StringBuilder
+TOKEN @26:39
+ARGUMENTS @26:55
+TOKEN @26:55
+TOKEN @26:56
+TOKEN @26:57
+VARIABLE @27:5 var resolve.name [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter false effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @27:5 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @27:5
+IDENTIFIER @27:12 id name resolve.name [v package] : java.lang.String : java.lang.String
+TOKEN @27:12
+TOKEN @27:17
+METHOD_INVOCATION @27:19 call Event.getName [m abstract public] : ? () returns java.lang.String throws [] sig InheritedFunctionalMethods$Event#getName()Ljava/lang/String; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Event flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @27:19 : ?
+IDENTIFIER @27:19 id event resolve.event [v package] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @27:19
+TOKEN @27:24
+IDENTIFIER @27:25 id getName Event.getName [m abstract public] : ? () returns java.lang.String throws [] sig InheritedFunctionalMethods$Event#getName()Ljava/lang/String; : java.lang.String
+TOKEN @27:25
+ARGUMENTS @27:32
+TOKEN @27:32
+TOKEN @27:33
+TOKEN @27:34
+EXPRESSION_STATEMENT @28:5
+METHOD_INVOCATION @28:5 call StringBuilder.append [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.String) returns java.lang.StringBuilder throws [] sig java.lang.StringBuilder#append(Ljava/lang/String;)Ljava/lang/StringBuilder; : java.lang.StringBuilder
+  details declared false usages 2 metadata [jdk.internal.vm.annotation.IntrinsicCandidate()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true] typeArguments [] enclosing StringBuilder flags [public] overridden [AbstractStringBuilder.append[]] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @28:5 : ?
+IDENTIFIER @28:5 id buffer resolve.buffer [v package] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @28:5
+TOKEN @28:11
+IDENTIFIER @28:12 id append StringBuilder.append [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.String) returns java.lang.StringBuilder throws [] sig java.lang.StringBuilder#append(Ljava/lang/String;)Ljava/lang/StringBuilder; : java.lang.StringBuilder
+TOKEN @28:12
+ARGUMENTS @28:18
+TOKEN @28:18
+IDENTIFIER @28:19 id name resolve.name [v package] : java.lang.String : java.lang.String
+TOKEN @28:19
+TOKEN @28:23
+TOKEN @28:24
+TOKEN @29:3
+TOKEN @29:4
+VARIABLE @31:3 var InheritedFunctionalMethods.DIRECT [v static final package] : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[]] enclosing InheritedFunctionalMethods flags [static, final, package] local false parameter false effectivelyFinal true constant null
+MODIFIERS @31:3
+TOKEN @31:3
+TOKEN @31:10
+PARAMETERIZED_TYPE @31:16 : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+IDENTIFIER @31:16 id TemplateResolver InheritedFunctionalMethods.TemplateResolver [t static package interface] : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event> @java.lang.FunctionalInterface : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+TOKEN @31:16
+TYPE_ARGUMENTS @31:32
+TOKEN @31:32
+IDENTIFIER @31:33 id Event InheritedFunctionalMethods.Event [t static package interface] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @31:33
+TOKEN @31:38
+IDENTIFIER @31:40 id DIRECT InheritedFunctionalMethods.DIRECT [v static final package] : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event> : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+TOKEN @31:40
+TOKEN @31:47
+LAMBDA_EXPRESSION @31:49 : InheritedFunctionalMethods$TemplateResolver<InheritedFunctionalMethods$Event>
+TOKEN @31:49
+VARIABLE @31:50 var resolve.event [v package] : InheritedFunctionalMethods$Event
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+INFERED_TYPE
+IDENTIFIER @31:50 id event resolve.event [v package] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @31:50
+TOKEN @31:55
+VARIABLE @31:57 var resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter
+  details declared true usages 1 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter true effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+INFERED_TYPE
+IDENTIFIER @31:57 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @31:57
+TOKEN @31:67
+TOKEN @31:69
+BLOCK @31:72
+TOKEN @31:72
+VARIABLE @32:5 var resolve.buffer [v package] : java.lang.StringBuilder
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter false effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @32:5 id StringBuilder java.lang.StringBuilder [t final public] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @32:5
+IDENTIFIER @32:19 id buffer resolve.buffer [v package] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @32:19
+TOKEN @32:26
+METHOD_INVOCATION @32:28 call JsonWriter.getStringBuilder [m abstract public] : ? () returns java.lang.StringBuilder throws [] sig InheritedFunctionalMethods$JsonWriter#getStringBuilder()Ljava/lang/StringBuilder; : java.lang.StringBuilder
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing JsonWriter flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @32:28 : ?
+IDENTIFIER @32:28 id jsonWriter resolve.jsonWriter [v package] : InheritedFunctionalMethods$JsonWriter : InheritedFunctionalMethods$JsonWriter
+TOKEN @32:28
+TOKEN @32:38
+IDENTIFIER @32:39 id getStringBuilder JsonWriter.getStringBuilder [m abstract public] : ? () returns java.lang.StringBuilder throws [] sig InheritedFunctionalMethods$JsonWriter#getStringBuilder()Ljava/lang/StringBuilder; : java.lang.StringBuilder
+TOKEN @32:39
+ARGUMENTS @32:55
+TOKEN @32:55
+TOKEN @32:56
+TOKEN @32:57
+VARIABLE @33:5 var resolve.name [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing TemplateResolver flags [package] local true parameter false effectivelyFinal true constant null owner resolve InheritedFunctionalMethods$TemplateResolver#resolve(Ljava/lang/Object;LInheritedFunctionalMethods$JsonWriter;)V [abstract, public] returns void parameters 2 thrown 0 overridden 0 declared false usages 0 metadata 0 enclosing TemplateResolver type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @33:5 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @33:5
+IDENTIFIER @33:12 id name resolve.name [v package] : java.lang.String : java.lang.String
+TOKEN @33:12
+TOKEN @33:17
+METHOD_INVOCATION @33:19 call Event.getName [m abstract public] : ? () returns java.lang.String throws [] sig InheritedFunctionalMethods$Event#getName()Ljava/lang/String; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Event flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @33:19 : ?
+IDENTIFIER @33:19 id event resolve.event [v package] : InheritedFunctionalMethods$Event : InheritedFunctionalMethods$Event
+TOKEN @33:19
+TOKEN @33:24
+IDENTIFIER @33:25 id getName Event.getName [m abstract public] : ? () returns java.lang.String throws [] sig InheritedFunctionalMethods$Event#getName()Ljava/lang/String; : java.lang.String
+TOKEN @33:25
+ARGUMENTS @33:32
+TOKEN @33:32
+TOKEN @33:33
+TOKEN @33:34
+EXPRESSION_STATEMENT @34:5
+METHOD_INVOCATION @34:5 call StringBuilder.append [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.String) returns java.lang.StringBuilder throws [] sig java.lang.StringBuilder#append(Ljava/lang/String;)Ljava/lang/StringBuilder; : java.lang.StringBuilder
+  details declared false usages 2 metadata [jdk.internal.vm.annotation.IntrinsicCandidate()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true] typeArguments [] enclosing StringBuilder flags [public] overridden [AbstractStringBuilder.append[]] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @34:5 : ?
+IDENTIFIER @34:5 id buffer resolve.buffer [v package] : java.lang.StringBuilder : java.lang.StringBuilder
+TOKEN @34:5
+TOKEN @34:11
+IDENTIFIER @34:12 id append StringBuilder.append [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (java.lang.String) returns java.lang.StringBuilder throws [] sig java.lang.StringBuilder#append(Ljava/lang/String;)Ljava/lang/StringBuilder; : java.lang.StringBuilder
+TOKEN @34:12
+ARGUMENTS @34:18
+TOKEN @34:18
+IDENTIFIER @34:19 id name resolve.name [v package] : java.lang.String : java.lang.String
+TOKEN @34:19
+TOKEN @34:23
+TOKEN @34:24
+TOKEN @35:3
+TOKEN @35:4
+TOKEN @36:1
+TOKEN @37:1

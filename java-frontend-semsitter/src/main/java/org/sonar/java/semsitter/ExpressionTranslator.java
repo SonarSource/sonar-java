@@ -21,6 +21,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 import org.sonar.java.ast.parser.ArgumentListTreeImpl;
 import org.sonar.java.ast.parser.QualifiedIdentifierListTreeImpl;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.LiteralUtils;
@@ -164,6 +165,19 @@ final class ExpressionTranslator extends TranslatorPart {
         if (parameters != null && parameters.size() == generic.parameterTypes().size()) {
           ascribeArguments(generic, parameters, call.arguments());
         }
+      }
+    }
+  }
+
+  /** A generic call that nothing types, such as a cast operand, infers {@code Object} for the type variables its arguments leave open. */
+  private void defaultOpenTypeVariables(ExpressionTree expression) {
+    if (ExpressionUtils.skipParentheses(expression) instanceof MethodInvocationTreeImpl call
+      && call.methodSymbol() instanceof JMethodSymbol generic
+      && !generic.isUnknown()
+      && !capturesAnArgument(call.symbolType())) {
+      Type inferred = sema.inference().defaultedReturn(generic, call.symbolType());
+      if (inferred != null) {
+        retargetInvocation(call, generic, inferred);
       }
     }
   }
@@ -452,6 +466,7 @@ final class ExpressionTranslator extends TranslatorPart {
       }
     }
     ExpressionTree value = expression(requiredField(node, "value", lastNamed(node)));
+    defaultOpenTypeVariables(value);
     InternalSyntaxToken andToken = bounds.isEmpty() ? null : token(ands.get(0));
     TypeCastExpressionTreeImpl tree = new TypeCastExpressionTreeImpl(token(required(node, "(")), type, andToken, bounds, token(required(node, ")")), value);
     if (bounds.isEmpty()) {

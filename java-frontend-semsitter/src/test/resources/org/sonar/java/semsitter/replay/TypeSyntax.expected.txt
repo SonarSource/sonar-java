@@ -313,7 +313,7 @@ MEMBER_SELECT @23:3 : java.util.Map$Entry<K erasure java.lang.Object,V erasure j
 IDENTIFIER @23:3 id Map java.util.Map [t public interface] : java.util.Map : java.util.Map
 TOKEN @23:3
 TOKEN @23:6
-IDENTIFIER @23:7 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
+IDENTIFIER @23:7 id Entry Map.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
 TOKEN @23:7
 TYPE_ARGUMENTS @23:12
 TOKEN @23:12
@@ -442,7 +442,7 @@ TOKEN @34:9
 THROW_STATEMENT @35:7
 TOKEN @35:7
 NEW_CLASS @35:13 new IOException.<init> [m public] : ? () returns void throws [] sig java.io.IOException#<init>()V : java.io.IOException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IOException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IOException flags [public] overridden [Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @35:13
 IDENTIFIER @35:17 id IOException IOException.<init> [m public] : ? () returns void throws [] sig java.io.IOException#<init>()V : java.io.IOException
 TOKEN @35:17

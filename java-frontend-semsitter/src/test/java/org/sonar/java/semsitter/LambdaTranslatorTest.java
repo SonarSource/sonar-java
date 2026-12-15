@@ -97,7 +97,7 @@ class LambdaTranslatorTest {
 
   private static Node optionalGet(Node node) {
     return switch (node.getText()) {
-      case "String" -> retarget(node.toBuilder().setText("Optional").build(), "ref", "java.util.Optional`1");
+      case "String" -> retarget(node.toBuilder().setText("Optional").build(), "ref", "java.util.Optional<T>");
       case "toUpperCase" -> retarget(node.toBuilder().setText("get").build(), "r", "java.util.Optional#get()");
       default -> node;
     };

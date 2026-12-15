@@ -456,7 +456,7 @@ IDENTIFIER @47:19 id builder calls.builder [v package] : java.lang.StringBuilder
 TOKEN @47:19
 TOKEN @47:27
 NEW_CLASS @47:29 new StringBuilder.<init> [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate () returns void throws [] sig java.lang.StringBuilder#<init>()V : java.lang.StringBuilder
-  details declared false usages 1 metadata [jdk.internal.vm.annotation.IntrinsicCandidate()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true] typeArguments [] enclosing StringBuilder flags [public] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [jdk.internal.vm.annotation.IntrinsicCandidate()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true] typeArguments [] enclosing StringBuilder flags [public] overridden [AbstractStringBuilder.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable false generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @47:29
 IDENTIFIER @47:33 id StringBuilder StringBuilder.<init> [m public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate () returns void throws [] sig java.lang.StringBuilder#<init>()V : java.lang.StringBuilder
 TOKEN @47:33

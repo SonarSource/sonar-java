@@ -270,13 +270,16 @@
             "param_types": [
               ""
             ],
+            "simple_name": [
+              "Kind"
+            ],
             "type_fqn": [
               "e.Routes$Kind"
             ]
           },
           "tier": "IN_PROJECT"
         },
-        "id": "e.Routes$Kind#\u003cinit\u003e()",
+        "id": "e.Routes$Kind#<init>()",
         "throws": [],
         "varargs": false
       },
@@ -410,7 +413,7 @@
             ]
           },
           "returns": [
-            "java.lang.String[]"
+            "java::java.lang.String[]"
           ],
           "tier": "IN_PROJECT"
         },
@@ -728,13 +731,13 @@
         "desc": "(Ljava/lang/String;I)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -792,7 +795,7 @@
           "java.lang.CloneNotSupportedException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -962,7 +965,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -979,7 +982,7 @@
           "java.lang.ClassNotFoundException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -995,7 +998,7 @@
           "java.io.ObjectStreamException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "annotations": [],
@@ -1077,7 +1080,7 @@
         "desc": "()V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1168,7 +1171,7 @@
           "java.lang.CloneNotSupportedException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       },
       {
         "abstract": false,
@@ -1268,7 +1271,7 @@
           "java.lang.InterruptedException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1316,7 +1319,7 @@
           "java.lang.Throwable"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "protected"
       }
     ],
     "modifiers": [
@@ -1370,7 +1373,7 @@
         "desc": "()V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1389,7 +1392,7 @@
         "desc": "(Ljava/lang/String;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1403,7 +1406,7 @@
         "desc": "([C)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1417,7 +1420,7 @@
         "desc": "([CII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1437,7 +1440,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1445,7 +1448,7 @@
         "desc": "([III)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1470,7 +1473,7 @@
         "desc": "([BIII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1495,7 +1498,7 @@
         "desc": "([BI)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1509,7 +1512,7 @@
         "desc": "([BIILjava/lang/String;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1525,7 +1528,7 @@
         "desc": "([BIILjava/nio/charset/Charset;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -1539,13 +1542,13 @@
         "desc": "(Ljava/nio/charset/Charset;[BII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1559,7 +1562,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1575,7 +1578,7 @@
           "java.nio.charset.CharacterCodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1589,7 +1592,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1603,7 +1606,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1617,7 +1620,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1633,7 +1636,7 @@
           "java.io.UnsupportedEncodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1647,7 +1650,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1661,7 +1664,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1675,7 +1678,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1689,7 +1692,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1705,7 +1708,7 @@
           "java.nio.charset.CharacterCodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1719,7 +1722,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1733,7 +1736,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1747,7 +1750,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1761,7 +1764,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1775,7 +1778,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1789,7 +1792,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -1803,7 +1806,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1817,7 +1820,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1831,7 +1834,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1845,7 +1848,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1859,7 +1862,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1873,7 +1876,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1887,7 +1890,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1901,7 +1904,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1915,7 +1918,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1929,7 +1932,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1945,7 +1948,7 @@
           "java.nio.charset.CharacterCodingException"
         ],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1959,7 +1962,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1973,7 +1976,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -1987,7 +1990,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2001,7 +2004,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2015,7 +2018,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2029,7 +2032,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2043,7 +2046,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2057,7 +2060,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2065,7 +2068,7 @@
         "desc": "([BLjava/lang/String;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2081,7 +2084,7 @@
         "desc": "([BLjava/nio/charset/Charset;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2095,7 +2098,7 @@
         "desc": "([BII)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2109,7 +2112,7 @@
         "desc": "([B)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2123,7 +2126,7 @@
         "desc": "(Ljava/lang/StringBuffer;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2137,7 +2140,7 @@
         "desc": "(Ljava/lang/StringBuilder;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
@@ -2366,7 +2369,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2632,7 +2635,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -2674,7 +2677,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -2856,7 +2859,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2870,7 +2873,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -2917,7 +2920,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3140,7 +3143,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -3154,7 +3157,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -3201,7 +3204,7 @@
         "typeVarBounds": [],
         "typeVars": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "private"
       },
       {
         "abstract": false,
@@ -3562,7 +3565,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3576,7 +3579,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3590,7 +3593,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3598,13 +3601,13 @@
         "desc": "([CIILjava/lang/Void;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3612,13 +3615,13 @@
         "desc": "(Ljava/lang/AbstractStringBuilder;Ljava/lang/Void;)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3626,13 +3629,13 @@
         "desc": "([BB)V",
         "final": false,
         "k": "m",
-        "name": "\u003cinit\u003e",
+        "name": "<init>",
         "retSelf": false,
         "static": false,
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3646,7 +3649,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3660,7 +3663,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3674,7 +3677,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3688,7 +3691,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3702,7 +3705,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3716,7 +3719,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3730,7 +3733,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,
@@ -3744,7 +3747,7 @@
         "synchronized": false,
         "throws": [],
         "varargs": false,
-        "vis": "public"
+        "vis": "package"
       },
       {
         "abstract": false,

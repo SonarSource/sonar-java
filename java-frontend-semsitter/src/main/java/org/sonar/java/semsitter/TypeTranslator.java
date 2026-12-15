@@ -223,6 +223,7 @@ final class TypeTranslator extends TranslatorPart {
   private TypeParameterTree typeParameter(CstNode node) {
     CstNode nameNode = firstOf(node, "type_identifier", "identifier");
     IdentifierTreeImpl name = names().identifier(nameNode);
+    name.complete(node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(members()::annotation).toList());
     bindUse(name, nameNode);
     CstNode bound = childKind(node, "type_bound");
     TypeParameterTreeImpl tree;

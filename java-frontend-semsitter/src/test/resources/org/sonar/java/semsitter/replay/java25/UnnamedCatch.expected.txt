@@ -54,7 +54,7 @@ TOKEN @6:9
 THROW_STATEMENT @7:7
 TOKEN @7:7
 NEW_CLASS @7:13 new FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing FileNotFoundException flags [public] overridden [IOException.<init>[], Exception.<init>[], Throwable.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @7:13
 IDENTIFIER @7:17 id FileNotFoundException FileNotFoundException.<init> [m public] : ? () returns void throws [] sig java.io.FileNotFoundException#<init>()V : java.io.FileNotFoundException
 TOKEN @7:17

@@ -1,0 +1,128 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+MEMBER_SELECT @1:8 : ?
+MEMBER_SELECT @1:8 : ?
+IDENTIFIER @1:8 id java unknown : ?
+TOKEN @1:8
+TOKEN @1:12
+IDENTIFIER @1:13 id net unknown : ?
+TOKEN @1:13
+TOKEN @1:16
+IDENTIFIER @1:17 id URL unknown : ?
+TOKEN @1:17
+TOKEN @1:20
+IMPORT @2:1
+TOKEN @2:1
+MEMBER_SELECT @2:8 : ?
+MEMBER_SELECT @2:8 : ?
+IDENTIFIER @2:8 id java unknown : ?
+TOKEN @2:8
+TOKEN @2:12
+IDENTIFIER @2:13 id util unknown : ?
+TOKEN @2:13
+TOKEN @2:17
+IDENTIFIER @2:18 id Locale unknown : ?
+TOKEN @2:18
+TOKEN @2:24
+CLASS @4:1 class .DeprecatedAtLevelEight [t package] : DeprecatedAtLevelEight super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedAtLevelEight flags [package] members [<init>, boxed, locale, url] lookupToString 0 outermost DeprecatedAtLevelEight annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring DeprecatedAtLevelEight
+MODIFIERS
+TOKEN @4:1
+IDENTIFIER @4:7 id DeprecatedAtLevelEight .DeprecatedAtLevelEight [t package] : DeprecatedAtLevelEight : DeprecatedAtLevelEight
+TOKEN @4:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @4:30
+METHOD @5:3 method DeprecatedAtLevelEight.url [m package] : ? () returns java.net.URL throws [java.lang.Exception] sig DeprecatedAtLevelEight#url()Ljava/net/URL; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedAtLevelEight flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @5:3 id URL java.net.URL [t final public] : java.net.URL : java.net.URL
+TOKEN @5:3
+IDENTIFIER @5:7 id url DeprecatedAtLevelEight.url [m package] : ? () returns java.net.URL throws [java.lang.Exception] sig DeprecatedAtLevelEight#url()Ljava/net/URL; : java.net.URL
+TOKEN @5:7
+TOKEN @5:10
+TOKEN @5:11
+TOKEN @5:13
+LIST @5:20
+IDENTIFIER @5:20 id Exception java.lang.Exception [t public] : java.lang.Exception : java.lang.Exception
+TOKEN @5:20
+BLOCK @5:30
+TOKEN @5:30
+RETURN_STATEMENT @6:5
+TOKEN @6:5
+NEW_CLASS @6:12 new URL.<init> [m public deprecated] : ? @java.lang.Deprecated (java.lang.String) returns void throws [java.net.MalformedURLException] sig java.net.URL#<init>(Ljava/lang/String;)V : java.net.URL
+  details declared false usages 1 metadata [java.lang.Deprecated(since=20)] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Deprecated tree false values 1 annotated true] typeArguments [] enclosing URL flags [public, deprecated] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+TOKEN @6:12
+IDENTIFIER @6:16 id URL URL.<init> [m public deprecated] : ? @java.lang.Deprecated (java.lang.String) returns void throws [java.net.MalformedURLException] sig java.net.URL#<init>(Ljava/lang/String;)V : java.net.URL
+TOKEN @6:16
+ARGUMENTS @6:19
+TOKEN @6:19
+STRING_LITERAL @6:20 : java.lang.String = http://localhost
+TOKEN @6:20
+TOKEN @6:38
+TOKEN @6:39
+TOKEN @7:3
+METHOD @9:3 method DeprecatedAtLevelEight.locale [m package] : ? (java.lang.String) returns java.util.Locale throws [] sig DeprecatedAtLevelEight#locale(Ljava/lang/String;)Ljava/util/Locale; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedAtLevelEight flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [language] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @9:3 id Locale java.util.Locale [t final public] : java.util.Locale : java.util.Locale
+TOKEN @9:3
+IDENTIFIER @9:10 id locale DeprecatedAtLevelEight.locale [m package] : ? (java.lang.String) returns java.util.Locale throws [] sig DeprecatedAtLevelEight#locale(Ljava/lang/String;)Ljava/util/Locale; : java.util.Locale
+TOKEN @9:10
+TOKEN @9:16
+VARIABLE @9:17 var locale.language [v package] : java.lang.String
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedAtLevelEight flags [package] local true parameter true effectivelyFinal true constant null owner locale DeprecatedAtLevelEight#locale(Ljava/lang/String;)Ljava/util/Locale; [package] returns java.util.Locale parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing DeprecatedAtLevelEight type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @9:17 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @9:17
+IDENTIFIER @9:24 id language locale.language [v package] : java.lang.String : java.lang.String
+TOKEN @9:24
+TOKEN @9:32
+BLOCK @9:34
+TOKEN @9:34
+RETURN_STATEMENT @10:5
+TOKEN @10:5
+NEW_CLASS @10:12 new Locale.<init> [m public deprecated] : ? @java.lang.Deprecated (java.lang.String) returns void throws [] sig java.util.Locale#<init>(Ljava/lang/String;)V : java.util.Locale
+  details declared false usages 1 metadata [java.lang.Deprecated(since=19)] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Deprecated tree false values 1 annotated true] typeArguments [] enclosing Locale flags [public, deprecated] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+TOKEN @10:12
+IDENTIFIER @10:16 id Locale Locale.<init> [m public deprecated] : ? @java.lang.Deprecated (java.lang.String) returns void throws [] sig java.util.Locale#<init>(Ljava/lang/String;)V : java.util.Locale
+TOKEN @10:16
+ARGUMENTS @10:22
+TOKEN @10:22
+IDENTIFIER @10:23 id language locale.language [v package] : java.lang.String : java.lang.String
+TOKEN @10:23
+TOKEN @10:31
+TOKEN @10:32
+TOKEN @11:3
+METHOD @13:3 method DeprecatedAtLevelEight.boxed [m package] : ? () returns java.lang.Integer throws [] sig DeprecatedAtLevelEight#boxed()Ljava/lang/Integer; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing DeprecatedAtLevelEight flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @13:3 id Integer java.lang.Integer [t final public] : java.lang.Integer @jdk.internal.ValueBased : java.lang.Integer
+TOKEN @13:3
+IDENTIFIER @13:11 id boxed DeprecatedAtLevelEight.boxed [m package] : ? () returns java.lang.Integer throws [] sig DeprecatedAtLevelEight#boxed()Ljava/lang/Integer; : java.lang.Integer
+TOKEN @13:11
+TOKEN @13:16
+TOKEN @13:17
+BLOCK @13:19
+TOKEN @13:19
+RETURN_STATEMENT @14:5
+TOKEN @14:5
+NEW_CLASS @14:12 new Integer.<init> [m public deprecated] : ? @java.lang.Deprecated (int) returns void throws [] sig java.lang.Integer#<init>(I)V : java.lang.Integer
+  details declared false usages 1 metadata [java.lang.Deprecated(since=9,forRemoval=true)] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [java.lang.Deprecated tree false values 2 annotated true] typeArguments [] enclosing Integer flags [public, deprecated] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+TOKEN @14:12
+IDENTIFIER @14:16 id Integer Integer.<init> [m public deprecated] : ? @java.lang.Deprecated (int) returns void throws [] sig java.lang.Integer#<init>(I)V : java.lang.Integer
+TOKEN @14:16
+ARGUMENTS @14:23
+TOKEN @14:23
+INT_LITERAL @14:24 : int = 1
+TOKEN @14:24
+TOKEN @14:25
+TOKEN @14:26
+TOKEN @15:3
+TOKEN @16:1
+TOKEN @17:1

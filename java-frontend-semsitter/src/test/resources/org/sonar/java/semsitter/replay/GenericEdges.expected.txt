@@ -530,7 +530,7 @@ IDENTIFIER @51:13 id result mapAll.result [v package] : java.util.List<R erasure
 TOKEN @51:13
 TOKEN @51:20
 NEW_CLASS @51:22 new ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList<R erasure java.lang.Object>
-  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [AbstractList.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @51:22
 PARAMETERIZED_TYPE @51:26 : java.util.ArrayList<R erasure java.lang.Object>
 IDENTIFIER @51:26 id ArrayList ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList<R erasure java.lang.Object>
@@ -609,7 +609,7 @@ IDENTIFIER @58:16 id nodes GenericEdges.nodes [v package] : java.util.Map<K eras
 TOKEN @58:16
 TOKEN @58:22
 NEW_CLASS @58:24 new HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<K erasure java.lang.Object,GenericEdges$Node>
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashMap flags [public] overridden [AbstractMap.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @58:24
 PARAMETERIZED_TYPE @58:28 : java.util.HashMap<K erasure java.lang.Object,GenericEdges$Node>
 IDENTIFIER @58:28 id HashMap HashMap.<init> [m public] : ? () returns void throws [] sig java.util.HashMap#<init>()V : java.util.HashMap<K erasure java.lang.Object,GenericEdges$Node>
@@ -923,7 +923,7 @@ TOKEN @70:16
 THROW_STATEMENT @71:7
 TOKEN @71:7
 NEW_CLASS @71:13 new IOException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.io.IOException#<init>(Ljava/lang/String;)V : java.io.IOException
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IOException flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing IOException flags [public] overridden [Exception.<init>[], Throwable.<init>[]] overridable true generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 TOKEN @71:13
 IDENTIFIER @71:17 id IOException IOException.<init> [m public] : ? (java.lang.String) returns void throws [] sig java.io.IOException#<init>(Ljava/lang/String;)V : java.io.IOException
 TOKEN @71:17
@@ -1328,13 +1328,13 @@ IDENTIFIER @84:52 id collect Stream.collect [m abstract public] : ? (java.util.s
 TOKEN @84:52
 ARGUMENTS @84:59
 TOKEN @84:59
-METHOD_INVOCATION @84:60 call Collectors.toMap [m static public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.BinaryOperator) returns java.util.stream.Collector<!capture! erasure java.lang.Object,!capture! erasure java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>> throws [] sig java.util.stream.Collectors#toMap(Ljava/util/function/Function;Ljava/util/function/Function;Ljava/util/function/BinaryOperator;)Ljava/util/stream/Collector; : java.util.stream.Collector<!capture! erasure java.lang.Object,!capture! erasure java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>>
+METHOD_INVOCATION @84:60 call Collectors.toMap [m static public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.BinaryOperator) returns java.util.stream.Collector<java.lang.Object,java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>> throws [] sig java.util.stream.Collectors#toMap(Ljava/util/function/Function;Ljava/util/function/Function;Ljava/util/function/BinaryOperator;)Ljava/util/stream/Collector; : java.util.stream.Collector<!capture! erasure java.lang.Object,!capture! erasure java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>>
   details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [arg0, arg1, arg2] parameterMetadata []
 MEMBER_SELECT @84:60 : ?
 IDENTIFIER @84:60 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
 TOKEN @84:60
 TOKEN @84:70
-IDENTIFIER @84:71 id toMap Collectors.toMap [m static public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.BinaryOperator) returns java.util.stream.Collector<!capture! erasure java.lang.Object,!capture! erasure java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>> throws [] sig java.util.stream.Collectors#toMap(Ljava/util/function/Function;Ljava/util/function/Function;Ljava/util/function/BinaryOperator;)Ljava/util/stream/Collector; : java.util.stream.Collector<!capture! erasure java.lang.Object,!capture! erasure java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>>
+IDENTIFIER @84:71 id toMap Collectors.toMap [m static public] : ? (java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.Function<java.lang.Object,java.lang.Object>,java.util.function.BinaryOperator) returns java.util.stream.Collector<java.lang.Object,java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>> throws [] sig java.util.stream.Collectors#toMap(Ljava/util/function/Function;Ljava/util/function/Function;Ljava/util/function/BinaryOperator;)Ljava/util/stream/Collector; : java.util.stream.Collector<!capture! erasure java.lang.Object,!capture! erasure java.lang.Object,java.util.Map<!capture! erasure java.lang.Object,java.lang.Integer>>
 TOKEN @84:71
 ARGUMENTS @84:76
 TOKEN @84:76
@@ -1466,13 +1466,13 @@ TOKEN @87:23
 METHOD_INVOCATION @87:25 call Stream.collect [m abstract public] : ? (java.util.stream.Collector<java.lang.Object,A erasure java.lang.Object,R erasure java.lang.Object>) returns java.util.List<java.lang.String> throws [] sig java.util.stream.Stream#collect(Ljava/util/stream/Collector;)Ljava/lang/Object; : java.util.List<java.lang.String>
   details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 MEMBER_SELECT @87:25 : ?
-METHOD_INVOCATION @87:25 call Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<R erasure java.lang.Object> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<R erasure java.lang.Object>
+METHOD_INVOCATION @87:25 call Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
   details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Stream flags [abstract, public] overridden [] overridable true generic true default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
 MEMBER_SELECT @87:25 : ?
 IDENTIFIER @87:25 id chunks edges.chunks [v package] : java.util.stream.Stream<java.util.List<java.lang.String>> : java.util.stream.Stream<java.util.List<java.lang.String>>
 TOKEN @87:25
 TOKEN @87:31
-IDENTIFIER @87:32 id flatMap Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<R erasure java.lang.Object> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<R erasure java.lang.Object>
+IDENTIFIER @87:32 id flatMap Stream.flatMap [m abstract public] : ? (java.util.function.Function<java.lang.Object,java.util.stream.Stream>) returns java.util.stream.Stream<java.lang.String> throws [] sig java.util.stream.Stream#flatMap(Ljava/util/function/Function;)Ljava/util/stream/Stream; : java.util.stream.Stream<java.lang.String>
 TOKEN @87:32
 ARGUMENTS @87:39
 TOKEN @87:39
@@ -1488,13 +1488,13 @@ IDENTIFIER @87:54 id collect Stream.collect [m abstract public] : ? (java.util.s
 TOKEN @87:54
 ARGUMENTS @87:61
 TOKEN @87:61
-METHOD_INVOCATION @87:62 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector
+METHOD_INVOCATION @87:62 call Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
   details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Collectors flags [static, public] overridden [] overridable false generic true default false synchronized false varargs false native false parameters [] parameterMetadata []
 MEMBER_SELECT @87:62 : ?
 IDENTIFIER @87:62 id Collectors java.util.stream.Collectors [t final public] : java.util.stream.Collectors : java.util.stream.Collectors
 TOKEN @87:62
 TOKEN @87:72
-IDENTIFIER @87:73 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector
+IDENTIFIER @87:73 id toList Collectors.toList [m static public] : ? () returns java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>> throws [] sig java.util.stream.Collectors#toList()Ljava/util/stream/Collector; : java.util.stream.Collector<java.lang.String,java.lang.Object,java.util.List<java.lang.String>>
 TOKEN @87:73
 ARGUMENTS @87:79
 TOKEN @87:79
@@ -1705,7 +1705,7 @@ IDENTIFIER @98:18 id raw edges.raw [v package] : java.util.List<java.lang.String
 TOKEN @98:18
 TOKEN @98:22
 NEW_CLASS @98:24 new ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList
-  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArrayList flags [public] overridden [AbstractList.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @98:24
 IDENTIFIER @98:28 id ArrayList ArrayList.<init> [m public] : ? () returns void throws [] sig java.util.ArrayList#<init>()V : java.util.ArrayList
 TOKEN @98:28

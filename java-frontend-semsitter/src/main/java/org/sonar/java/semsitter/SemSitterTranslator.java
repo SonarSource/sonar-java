@@ -95,6 +95,7 @@ final class SemSitterTranslator extends TranslatorPart {
     int javaVersion) {
     JSema sema = new JSema();
     sema.noLibraries(noLibraries);
+    sema.release(javaVersion);
     sema.ingestDocument(document);
     sema.loadTypes(types);
     sema.loadPackages(packages);
@@ -310,6 +311,18 @@ final class SemSitterTranslator extends TranslatorPart {
     return new JavaTree.PackageDeclarationTreeImpl(members().annotations(node), token(required(node, PACKAGE)), name, token(required(node, ";")));
   }
 
+  private void registerSingleImport(MemberSelectExpressionTree select, boolean isStatic) {
+    if (!isStatic) {
+      state.imports.singleImports.putIfAbsent(select.identifier().name(), dottedName(select));
+      return;
+    }
+    List<String> owners = state.imports.staticImports.computeIfAbsent(select.identifier().name(), key -> new ArrayList<>());
+    String owner = dottedName(select.expression());
+    if (!owners.contains(owner)) {
+      owners.add(owner);
+    }
+  }
+
   private JavaTree.ImportTreeImpl importDeclaration(CstNode node) {
     InternalSyntaxToken staticToken = optionalToken(node, "static");
     state.naming = true;
@@ -320,11 +333,7 @@ final class SemSitterTranslator extends TranslatorPart {
       (staticToken == null ? state.imports.onDemandImports : state.imports.staticOnDemandImports).add(dottedName(name));
       name = new MemberSelectExpressionTreeImpl(name, token(lastKeyword(node, ".")), new IdentifierTreeImpl(token(star)));
     } else if (name instanceof MemberSelectExpressionTree select) {
-      if (staticToken == null) {
-        state.imports.singleImports.putIfAbsent(select.identifier().name(), dottedName(name));
-      } else {
-        state.imports.staticImports.putIfAbsent(select.identifier().name(), dottedName(select.expression()));
-      }
+      registerSingleImport(select, staticToken != null);
     }
     JavaTree.ImportTreeImpl imported = new JavaTree.ImportTreeImpl(token(required(node, "import")), staticToken, optionalToken(node, MODULE), name, token(required(node, ";")));
     if (staticToken == null && name instanceof MemberSelectExpressionTree select && !"*".equals(select.identifier().name())) {

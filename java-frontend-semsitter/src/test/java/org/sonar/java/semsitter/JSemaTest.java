@@ -86,6 +86,26 @@ class JSemaTest {
   }
 
   @Test
+  void a_member_type_of_another_file_belongs_to_its_enclosing_type() {
+    JSema sema = sema(Document.getDefaultInstance());
+    JsonObject answer = JsonParser.parseString("""
+      {"q.Outer": {"origin":"project","kind":"class","modifiers":["public"],"members":[]},
+       "q.Outer$Inner": {"origin":"project","kind":"class","modifiers":["protected","abstract"],"members":[]},
+       "q.Outer$1": {"origin":"project","kind":"class","modifiers":[],"members":[]}}
+      """).getAsJsonObject();
+    sema.loadTypes(names -> answer);
+
+    // An inner class is owned by its enclosing class, so a check sees it is neither top-level nor static.
+    Symbol inner = sema.typeSymbol("q.Outer$Inner");
+    assertThat(inner.owner().isTypeSymbol()).isTrue();
+    assertThat(inner.owner().name()).isEqualTo("Outer");
+    assertThat(inner.isStatic()).isFalse();
+    // A top-level type and an anonymous class stay owned by the package.
+    assertThat(sema.typeSymbol("q.Outer").owner().isPackageSymbol()).isTrue();
+    assertThat(sema.typeSymbol("q.Outer$1").owner().isPackageSymbol()).isTrue();
+  }
+
+  @Test
   void member_facts_of_a_types_answer_read_like_document_facts() {
     JSema sema = sema(Document.getDefaultInstance());
     JsonObject answer = JsonParser.parseString("""
@@ -115,18 +135,18 @@ class JSemaTest {
     JSema sema = sema(Document.getDefaultInstance());
     JsonObject answer = JsonParser.parseString("""
       {"q.G": {"origin":"project","kind":"class","members":[
-        {"id":"q.G`1#max<``0:java.lang.Comparable<``0>>(``0,``0)","name":"max","desc":"(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable;",
+        {"id":"q.G<E>#max<M:java.lang.Comparable<M>>(M,M)","name":"max","desc":"(Ljava/lang/Comparable;Ljava/lang/Comparable;)Ljava/lang/Comparable;",
          "paramVars":["m0","m0"],"facts":{"kind":"method","returns":["java.lang.Comparable"],"params":["java.lang.Comparable","java.lang.Comparable"],
          "props":{"member_name":["max"],"simple_name":["max"],"modifiers":["static"]}}},
-        {"id":"q.G`1#other(q.G)","name":"other","facts":{"kind":"method","returns":["void"],"params":["q.G"],"props":{"member_name":["other"],"simple_name":["other"]}}}
+        {"id":"q.G<E>#other(q.G)","name":"other","facts":{"kind":"method","returns":["void"],"params":["q.G"],"props":{"member_name":["other"],"simple_name":["other"]}}}
       ]},
       "q.H": {"origin":"project","kind":"class","super":"q.G","members":[]}}
       """).getAsJsonObject();
     sema.loadTypes(names -> answer);
 
     assertThat(sema.lookup().membersNamed("q.G", "max")).hasSize(1);
-    assertThat(sema.resolve("q.H#max<``0:java.lang.Comparable<``0>>(``0,``0)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
-    assertThat(sema.resolve("q.H#max(``0,``0)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
+    assertThat(sema.resolve("q.H#max<M:java.lang.Comparable<M>>(M,M)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
+    assertThat(sema.resolve("q.H#max(M,M)").owner().type().fullyQualifiedName()).isEqualTo("q.G");
     JTypeSymbol type = sema.typeSymbol("q.G");
     assertThat(type.membersNamed("other")).extracting(Symbol::name).containsExactly("other");
     assertThat(type.membersNamed("other")).extracting(Symbol::name).containsExactly("other");
@@ -147,6 +167,32 @@ class JSemaTest {
     param.boundTrees(List.of(boundTree));
 
     assertThat(arrayOfT.isSubtypeOf(arrayOfNumber)).isTrue();
+  }
+
+  @Test
+  void types_of_the_built_in_tables_are_left_out_unless_the_jdk_comes_from_them() {
+    String newer = "{\"origin\": \"jdk\", \"kind\": \"interface\", \"interfaces\": []}";
+    String library = "{\"origin\": \"framework-db\", \"kind\": \"class\", \"super\": \"java.lang.Object\", \"interfaces\": []}";
+    String object = "{\"java.lang.Object\": {\"origin\": \"%s\", \"kind\": \"class\", \"interfaces\": []}}";
+    JSema fromImage = withTypes(String.format(object, "classpath"));
+    JSema fromTable = withTypes(String.format(object, "jdk"));
+    JSema unloaded = new JSema();
+
+    for (JSema sema : List.of(fromImage, fromTable, unloaded)) {
+      sema.ingestTypes(JsonParser.parseString("{\"java.util.stream.Gatherer\": " + newer + ", \"lib.Table\": " + library + "}").getAsJsonObject());
+    }
+
+    // A JDK type the runtime image lacks is missing, as it is for ECJ; without the image the JDK table stands for it.
+    assertThat(fromImage.declaresType("java.util.stream.Gatherer")).isFalse();
+    assertThat(fromTable.declaresType("java.util.stream.Gatherer")).isTrue();
+    assertThat(unloaded.declaresType("java.util.stream.Gatherer")).isTrue();
+    assertThat(List.of(fromImage, fromTable, unloaded)).noneMatch(sema -> sema.declaresType("lib.Table"));
+  }
+
+  private static JSema withTypes(String answer) {
+    JSema sema = new JSema();
+    sema.loadTypes(names -> JsonParser.parseString(answer).getAsJsonObject());
+    return sema;
   }
 
   private static JSema sema(Document document) {

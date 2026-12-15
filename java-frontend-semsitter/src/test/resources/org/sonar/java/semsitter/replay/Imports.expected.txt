@@ -257,7 +257,7 @@ VARIABLE @19:3 var Imports.pair [v package] : java.util.Map$Entry<java.lang.Stri
   details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing Imports flags [package] local false parameter false effectivelyFinal false constant null
 MODIFIERS
 PARAMETERIZED_TYPE @19:3 : java.util.Map$Entry<java.lang.String,java.lang.Integer>
-IDENTIFIER @19:3 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.lang.Integer> : java.util.Map$Entry<java.lang.String,java.lang.Integer>
+IDENTIFIER @19:3 id Entry Map.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.lang.Integer> : java.util.Map$Entry<java.lang.String,java.lang.Integer>
 TOKEN @19:3
 TYPE_ARGUMENTS @19:8
 TOKEN @19:8
@@ -291,7 +291,7 @@ MEMBER_SELECT @20:3 : java.util.Map$Entry<java.lang.String,java.lang.Integer>
 IDENTIFIER @20:3 id Map java.util.Map [t public interface] : java.util.Map : java.util.Map
 TOKEN @20:3
 TOKEN @20:6
-IDENTIFIER @20:7 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
+IDENTIFIER @20:7 id Entry Map.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
 TOKEN @20:7
 TYPE_ARGUMENTS @20:12
 TOKEN @20:12
@@ -337,7 +337,7 @@ TOKEN @21:12
 IDENTIFIER @21:13 id Map java.util.Map [t public interface] : java.util.Map : java.util.Map
 TOKEN @21:13
 TOKEN @21:16
-IDENTIFIER @21:17 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
+IDENTIFIER @21:17 id Entry Map.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
 TOKEN @21:17
 TYPE_ARGUMENTS @21:22
 TOKEN @21:22
@@ -390,7 +390,7 @@ IDENTIFIER @23:15 id fromStar Imports.fromStar [v package] : java.util.Set<java.
 TOKEN @23:15
 TOKEN @23:24
 NEW_CLASS @23:26 new HashSet.<init> [m public] : ? () returns void throws [] sig java.util.HashSet#<init>()V : java.util.HashSet<java.lang.String>
-  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashSet flags [public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing HashSet flags [public] overridden [AbstractSet.<init>[], AbstractCollection.<init>[], Object.<init>[jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true]] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
 TOKEN @23:26
 PARAMETERIZED_TYPE @23:30 : java.util.HashSet<java.lang.String>
 IDENTIFIER @23:30 id HashSet HashSet.<init> [m public] : ? () returns void throws [] sig java.util.HashSet#<init>()V : java.util.HashSet<java.lang.String>
@@ -518,7 +518,7 @@ VARIABLE @31:10 var entries.entry [v package] : java.util.Map$Entry<java.lang.St
   details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [[], []] enclosing Imports flags [package] local true parameter false effectivelyFinal true constant null owner entries Imports#entries(Ljava/util/Map;)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing Imports type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
 MODIFIERS
 PARAMETERIZED_TYPE @31:10 : java.util.Map$Entry<java.lang.String,java.util.List<java.lang.Integer>>
-IDENTIFIER @31:10 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.util.List<java.lang.Integer>> : java.util.Map$Entry<java.lang.String,java.util.List<java.lang.Integer>>
+IDENTIFIER @31:10 id Entry Map.Entry [t static public interface] : java.util.Map$Entry<java.lang.String,java.util.List<java.lang.Integer>> : java.util.Map$Entry<java.lang.String,java.util.List<java.lang.Integer>>
 TOKEN @31:10
 TYPE_ARGUMENTS @31:15
 TOKEN @31:15
@@ -607,7 +607,7 @@ MEMBER_SELECT @35:10 : java.util.Map$Entry<java.lang.String,java.util.List<java.
 IDENTIFIER @35:10 id Map java.util.Map [t public interface] : java.util.Map : java.util.Map
 TOKEN @35:10
 TOKEN @35:13
-IDENTIFIER @35:14 id Entry java.util.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
+IDENTIFIER @35:14 id Entry Map.Entry [t static public interface] : java.util.Map$Entry : java.util.Map$Entry
 TOKEN @35:14
 TYPE_ARGUMENTS @35:19
 TOKEN @35:19

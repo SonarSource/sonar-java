@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SessionTypesTest {
 
   private static final Map<String, String> DECLARATIONS = Map.of(
-    "p.Child", "{\"kind\":\"class\",\"super\":\"p.Parent`1\",\"interfaces\":[\"p.Marker\"]}",
+    "p.Child", "{\"kind\":\"class\",\"super\":\"p.Parent<T>\",\"interfaces\":[\"p.Marker\"]}",
     "p.Parent", "{\"kind\":\"class\",\"super\":\"java.lang.Object\",\"interfaces\":null}",
     "p.Marker", "{\"kind\":\"interface\"}",
     "java.lang.Object", "{\"kind\":\"class\"}");
@@ -71,8 +71,8 @@ class SessionTypesTest {
 
   @Test
   void the_generic_arity_suffix_is_not_part_of_the_name() {
-    assertThat(SessionTypes.erase("p.Map`2.Entry`2")).isEqualTo("p.Map.Entry");
-    assertThat(types.get(Set.of("p.Parent`1")).keySet()).containsExactlyInAnyOrder("p.Parent", "java.lang.Object");
+    assertThat(SessionTypes.erase("p.Map<K,V>.Entry<K,V>")).isEqualTo("p.Map.Entry");
+    assertThat(types.get(Set.of("p.Parent<T>")).keySet()).containsExactlyInAnyOrder("p.Parent", "java.lang.Object");
   }
 
   private static List<String> supertypesOf(String name) {

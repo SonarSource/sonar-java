@@ -62,7 +62,7 @@ class MemberFactoryTest {
 
   @Test
   void type_parameters_are_named_after_their_id() {
-    assertThat(sema.resolve("p.A<T>").name()).isEqualTo("T");
+    assertThat(sema.resolve("p.A<T>::<T>").name()).isEqualTo("T");
     assertThat(factory.typeParameter("p.A<T").name()).isEqualTo("p.A<T");
   }
 
@@ -152,7 +152,7 @@ class MemberFactoryTest {
       .addFacts(fact("p.O$M", Fact.newBuilder().setKind("method").setParent("p.O")))
       .addFacts(fact("p.O$M$R", Fact.newBuilder().setKind("record").setParent("p.O$M")))
       .addFacts(fact("p.O$N", Fact.newBuilder().setKind("enum").setParent("p.Nowhere")))
-      .addFacts(fact("p.X", Fact.newBuilder().setKind("class").addExtends("java.lang.Enum`1")))
+      .addFacts(fact("p.X", Fact.newBuilder().setKind("class").addExtends("java.lang.Enum<E>")))
       .addSymbols(type("p.O")).addSymbols(type("p.O$I")).addSymbols(type("p.O$M$R")).addSymbols(type("p.O$N")).addSymbols(type("p.X"))
       .build());
 

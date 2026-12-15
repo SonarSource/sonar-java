@@ -124,6 +124,31 @@ final class Substitution {
     return same ? method : view;
   }
 
+  /** The type a method symbol returns: the wildcards of a returned type, not the captures a call expression has. */
+  Type uncaptured(Type returned) {
+    if (!(returned instanceof JType type) || type.kind != JType.Kind.NAMED || type.args.stream().noneMatch(JType::isCapture)) {
+      return returned;
+    }
+    List<JType> arguments = type.args.stream().map(argument -> argument.isCapture() ? JType.wildcard(sema, (JType) argument.elementType()) : argument).toList();
+    return JType.named(sema, type.fullyQualifiedName(), arguments);
+  }
+
+  /**
+   * {@code method}, a member of the generic type {@code owner} views, with its parameters read for the type arguments of that view.
+   * The return type stays declared: callers compare return types by identity, which a fresh instantiation never satisfies.
+   */
+  JMethodSymbol memberView(JMethodSymbol method, JTypeSymbol owner) {
+    Type declaring = owner.type();
+    List<Type> parameters = invocationParameters(method, declaring, List.of());
+    Type returned = method.returnType().type();
+    if (!method.substitutes(parameters, returned)) {
+      return method;
+    }
+    JMethodSymbol view = method.withSignature(parameters, returned);
+    view.owner(owner);
+    return view;
+  }
+
   /**
    * The parameter types of {@code method} at one invocation: type variables of the owner are replaced by
    * the receiver's type arguments, and type variables of the method by the boxed type of the first argument
@@ -198,7 +223,9 @@ final class Substitution {
     if (from.erasure().fullyQualifiedName().equals(targetFqn)) {
       return from;
     }
-    Symbol.TypeSymbol symbol = from.symbol();
+    // The declared supertypes, which name the type variables instantiateSupertype replaces: those of a parameterized symbol
+    // are already instantiated, and replacing again would rewrite a same-named variable of the arguments.
+    Symbol.TypeSymbol symbol = from instanceof JType type ? type.declaredSymbol() : from.symbol();
     if (symbol.isUnknown() || !visited.add(from.erasure().fullyQualifiedName())) {
       return null;
     }
@@ -346,13 +373,28 @@ final class Substitution {
     return substitution;
   }
 
+  /** The argument the receiver, read as the method's declaring type, gives its {@code index}-th type variable. */
   @Nullable
-  private static Type classArgument(JMethodSymbol method, @Nullable Type receiver, int index) {
-    if (receiver == null || !receiver.isParameterized() || receiver.typeArguments().size() <= index
-      || !receiver.erasure().equals(method.owner().type().erasure())) {
+  private Type classArgument(JMethodSymbol method, @Nullable Type receiver, int index) {
+    Type owner = method.owner().type().erasure();
+    Type declaring = receiver;
+    if (receiver != null && !receiver.isUnknown() && !receiver.erasure().equals(owner) && !isRaw(receiver)) {
+      // `EventResolver extends TemplateResolver<Event>` gives `resolve(V)` the parameter `Event`.
+      declaring = asSuperType(receiver, owner.fullyQualifiedName(), new HashSet<>());
+    }
+    if (declaring == null || !declaring.isParameterized() || declaring.typeArguments().size() <= index
+      || !declaring.erasure().equals(owner)) {
       return null;
     }
-    return receiver.typeArguments().get(index);
+    Type argument = declaring.typeArguments().get(index);
+    // An unparameterized library receiver may still be raw, and its supertypes then name its own type variables.
+    return declaring != receiver && !receiver.isParameterized() && argument.isTypeVar() ? null : argument;
+  }
+
+  /** A generic type written without type arguments, whose supertypes then are erased too. */
+  private boolean isRaw(Type type) {
+    JsonObject info = sema.typeInfos.get(sema.sourceName(type.erasure().fullyQualifiedName()));
+    return !type.isParameterized() && info != null && !strings(info, TYPE_VARS).isEmpty();
   }
 
   @Nullable
@@ -439,11 +481,36 @@ final class Substitution {
     }
     for (int i = 0; i < to.typeArguments().size(); i++) {
       Type written = to.typeArguments().get(i);
-      if (!(written instanceof JType type && type.isWildcard()) && !written.equals(aligned.typeArguments().get(i))) {
+      Type argument = aligned.typeArguments().get(i);
+      boolean contained = written instanceof JType type && type.isWildcard() ? wildcardContains(type, argument) : written.equals(argument);
+      if (!contained) {
         return false;
       }
     }
     return true;
+  }
+
+  /** Whether {@code argument} lies within the bounds the wildcard {@code written} states. */
+  private static boolean wildcardContains(JType written, Type argument) {
+    if (argument.isUnknown() || written.element == null || written.element.isUnknown()) {
+      return true;
+    }
+    JType lowerBound = written.lower;
+    if (lowerBound != null) {
+      Type ground = argument instanceof JType other && (other.isWildcard() || other.isCapture()) ? other.lower : argument;
+      return ground != null && (lowerBound.isUnknown() || lowerBound.isSubtypeOf(ground));
+    }
+    if (written.element.is("java.lang.Object")) {
+      return true;
+    }
+    Type ground = argument instanceof JType other && (other.isWildcard() || other.isCapture()) ? upperGround(other) : argument;
+    return ground != null && ground.isSubtypeOf(written.element);
+  }
+
+  /** The upper bound a wildcard or capture argument stands for, or null when it is bounded from below. */
+  @Nullable
+  private static Type upperGround(JType argument) {
+    return argument.lower != null ? null : argument.element;
   }
 
   private boolean preservesVariableArguments(JType from, Type to, Set<String> visitedVars) {

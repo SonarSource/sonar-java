@@ -1,0 +1,497 @@
+COMPILATION_UNIT @1:1
+CLASS @1:1 class .ArgumentCasts [t public] : ArgumentCasts super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [public] members [<init>, Definition, RoutineDefinition, compare, compare0, compare0, others, pick, pick, single] lookupToString 0 outermost ArgumentCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring ArgumentCasts
+MODIFIERS @1:1
+TOKEN @1:1
+TOKEN @1:8
+IDENTIFIER @1:14 id ArgumentCasts .ArgumentCasts [t public] : ArgumentCasts : ArgumentCasts
+TOKEN @1:14
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @1:28
+INTERFACE @2:3 class ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition super java.lang.Object interfaces []
+  details declared true usages 9 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [static, package, interface] members [name] lookupToString 0 outermost ArgumentCasts annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring Definition
+MODIFIERS
+TOKEN @2:3
+IDENTIFIER @2:13 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @2:13
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @2:24
+METHOD @3:5 method Definition.name [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$Definition#name()Ljava/lang/String; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Definition flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @3:5 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @3:5
+IDENTIFIER @3:12 id name Definition.name [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$Definition#name()Ljava/lang/String; : java.lang.String
+TOKEN @3:12
+TOKEN @3:16
+TOKEN @3:17
+TOKEN @3:18
+TOKEN @4:3
+INTERFACE @6:3 class ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition super java.lang.Object interfaces [ArgumentCasts$Definition]
+  details declared true usages 5 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [static, package, interface] members [overload] lookupToString 0 outermost ArgumentCasts annotation false subtypeOf [java.lang.Object] superTypes [ArgumentCasts$Definition, java.lang.Object] numerical false wrapper false raw false declaring RoutineDefinition
+MODIFIERS
+TOKEN @6:3
+IDENTIFIER @6:13 id RoutineDefinition ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @6:13
+TYPE_PARAMETERS
+TOKEN @6:31
+LIST @6:39
+IDENTIFIER @6:39 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @6:39
+LIST
+TOKEN @6:50
+METHOD @7:5 method RoutineDefinition.overload [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$RoutineDefinition#overload()Ljava/lang/String; overrides false
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RoutineDefinition flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @7:5 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @7:5
+IDENTIFIER @7:12 id overload RoutineDefinition.overload [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$RoutineDefinition#overload()Ljava/lang/String; : java.lang.String
+TOKEN @7:12
+TOKEN @7:20
+TOKEN @7:21
+TOKEN @7:22
+TOKEN @8:3
+METHOD @10:3 method ArgumentCasts.compare [m package] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare(LArgumentCasts$Definition;LArgumentCasts$Definition;)I overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [o1, o2] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @10:3 : int
+TOKEN @10:3
+IDENTIFIER @10:7 id compare ArgumentCasts.compare [m package] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+TOKEN @10:7
+TOKEN @10:14
+VARIABLE @10:15 var compare.o1 [v package] : ArgumentCasts$Definition
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner compare ArgumentCasts#compare(LArgumentCasts$Definition;LArgumentCasts$Definition;)I [package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @10:15 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @10:15
+IDENTIFIER @10:26 id o1 compare.o1 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @10:26
+TOKEN @10:28
+VARIABLE @10:30 var compare.o2 [v package] : ArgumentCasts$Definition
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner compare ArgumentCasts#compare(LArgumentCasts$Definition;LArgumentCasts$Definition;)I [package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @10:30 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @10:30
+IDENTIFIER @10:41 id o2 compare.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @10:41
+TOKEN @10:43
+BLOCK @10:45
+TOKEN @10:45
+IF_STATEMENT @11:5
+TOKEN @11:5
+TOKEN @11:8
+CONDITIONAL_AND @11:9 : boolean
+PATTERN_INSTANCE_OF @11:9 : boolean
+IDENTIFIER @11:9 id o1 compare.o1 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @11:9
+TOKEN @11:12
+TYPE_PATTERN @11:23 : ArgumentCasts$RoutineDefinition
+VARIABLE @11:23 var compare.r1 [v package] : ArgumentCasts$RoutineDefinition
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter false effectivelyFinal true constant null owner compare ArgumentCasts#compare(LArgumentCasts$Definition;LArgumentCasts$Definition;)I [package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @11:23 id RoutineDefinition ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @11:23
+IDENTIFIER @11:41 id r1 compare.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @11:41
+TOKEN @11:44
+PATTERN_INSTANCE_OF @11:47 : boolean
+IDENTIFIER @11:47 id o2 compare.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @11:47
+TOKEN @11:50
+TYPE_PATTERN @11:61 : ArgumentCasts$RoutineDefinition
+VARIABLE @11:61 var compare.r2 [v package] : ArgumentCasts$RoutineDefinition
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter false effectivelyFinal true constant null owner compare ArgumentCasts#compare(LArgumentCasts$Definition;LArgumentCasts$Definition;)I [package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @11:61 id RoutineDefinition ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @11:61
+IDENTIFIER @11:79 id r2 compare.r2 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @11:79
+TOKEN @11:81
+BLOCK @11:83
+TOKEN @11:83
+RETURN_STATEMENT @12:7
+TOKEN @12:7
+METHOD_INVOCATION @12:14 call ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$RoutineDefinition,ArgumentCasts$RoutineDefinition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I : int
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [r1, r2] parameterMetadata []
+IDENTIFIER @12:14 id compare0 ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$RoutineDefinition,ArgumentCasts$RoutineDefinition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I : int
+TOKEN @12:14
+ARGUMENTS @12:22
+TOKEN @12:22
+IDENTIFIER @12:23 id r1 compare.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @12:23
+TOKEN @12:25
+IDENTIFIER @12:27 id r2 compare.r2 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @12:27
+TOKEN @12:29
+TOKEN @12:30
+TOKEN @13:5
+RETURN_STATEMENT @14:5
+TOKEN @14:5
+METHOD_INVOCATION @14:12 call ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o1, o2] parameterMetadata []
+IDENTIFIER @14:12 id compare0 ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+TOKEN @14:12
+ARGUMENTS @14:20
+TOKEN @14:20
+IDENTIFIER @14:21 id o1 compare.o1 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @14:21
+TOKEN @14:23
+IDENTIFIER @14:25 id o2 compare.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @14:25
+TOKEN @14:27
+TOKEN @14:28
+TOKEN @15:3
+METHOD @17:3 method ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I overrides false
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o1, o2] parameterMetadata []
+MODIFIERS @17:3
+TOKEN @17:3
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @17:11 : int
+TOKEN @17:11
+IDENTIFIER @17:15 id compare0 ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+TOKEN @17:15
+TOKEN @17:23
+VARIABLE @17:24 var compare0.o1 [v package] : ArgumentCasts$Definition
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner compare0 ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I [private] returns int parameters 2 thrown 0 overridden 0 declared true usages 3 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @17:24 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @17:24
+IDENTIFIER @17:35 id o1 compare0.o1 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @17:35
+TOKEN @17:37
+VARIABLE @17:39 var compare0.o2 [v package] : ArgumentCasts$Definition
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner compare0 ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I [private] returns int parameters 2 thrown 0 overridden 0 declared true usages 3 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @17:39 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @17:39
+IDENTIFIER @17:50 id o2 compare0.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @17:50
+TOKEN @17:52
+BLOCK @17:54
+TOKEN @17:54
+RETURN_STATEMENT @18:5
+TOKEN @18:5
+METHOD_INVOCATION @18:12 call String.compareTo [m public] : ? (java.lang.String) returns int throws [] sig java.lang.String#compareTo(Ljava/lang/String;)I : int
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing String flags [public] overridden [Comparable.compareTo[]] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @18:12 : ?
+METHOD_INVOCATION @18:12 call Definition.name [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$Definition#name()Ljava/lang/String; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Definition flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @18:12 : ?
+IDENTIFIER @18:12 id o1 compare0.o1 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @18:12
+TOKEN @18:14
+IDENTIFIER @18:15 id name Definition.name [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$Definition#name()Ljava/lang/String; : java.lang.String
+TOKEN @18:15
+ARGUMENTS @18:19
+TOKEN @18:19
+TOKEN @18:20
+TOKEN @18:21
+IDENTIFIER @18:22 id compareTo String.compareTo [m public] : ? (java.lang.String) returns int throws [] sig java.lang.String#compareTo(Ljava/lang/String;)I : int
+TOKEN @18:22
+ARGUMENTS @18:31
+TOKEN @18:31
+METHOD_INVOCATION @18:32 call Definition.name [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$Definition#name()Ljava/lang/String; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Definition flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @18:32 : ?
+IDENTIFIER @18:32 id o2 compare0.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @18:32
+TOKEN @18:34
+IDENTIFIER @18:35 id name Definition.name [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$Definition#name()Ljava/lang/String; : java.lang.String
+TOKEN @18:35
+ARGUMENTS @18:39
+TOKEN @18:39
+TOKEN @18:40
+TOKEN @18:41
+TOKEN @18:42
+TOKEN @19:3
+METHOD @21:3 method ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$RoutineDefinition,ArgumentCasts$RoutineDefinition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [r1, r2] parameterMetadata []
+MODIFIERS @21:3
+TOKEN @21:3
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @21:11 : int
+TOKEN @21:11
+IDENTIFIER @21:15 id compare0 ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$RoutineDefinition,ArgumentCasts$RoutineDefinition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I : int
+TOKEN @21:15
+TOKEN @21:23
+VARIABLE @21:24 var compare0.r1 [v package] : ArgumentCasts$RoutineDefinition
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner compare0 ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I [private] returns int parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:24 id RoutineDefinition ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @21:24
+IDENTIFIER @21:42 id r1 compare0.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @21:42
+TOKEN @21:44
+VARIABLE @21:46 var compare0.r2 [v package] : ArgumentCasts$RoutineDefinition
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner compare0 ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I [private] returns int parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @21:46 id RoutineDefinition ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @21:46
+IDENTIFIER @21:64 id r2 compare0.r2 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @21:64
+TOKEN @21:66
+BLOCK @21:68
+TOKEN @21:68
+VARIABLE @22:5 var compare0.result [v package] : int
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter false effectivelyFinal true constant null owner compare0 ArgumentCasts#compare0(LArgumentCasts$RoutineDefinition;LArgumentCasts$RoutineDefinition;)I [private] returns int parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @22:5 : int
+TOKEN @22:5
+IDENTIFIER @22:9 id result compare0.result [v package] : int : int
+TOKEN @22:9
+TOKEN @22:16
+METHOD_INVOCATION @22:18 call ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o1, o2] parameterMetadata []
+IDENTIFIER @22:18 id compare0 ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+TOKEN @22:18
+ARGUMENTS @22:26
+TOKEN @22:26
+TYPE_CAST @22:27 : ArgumentCasts$Definition
+TOKEN @22:27
+IDENTIFIER @22:28 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @22:28
+LIST
+TOKEN @22:38
+IDENTIFIER @22:40 id r1 compare0.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @22:40
+TOKEN @22:42
+TYPE_CAST @22:44 : ArgumentCasts$Definition
+TOKEN @22:44
+IDENTIFIER @22:45 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @22:45
+LIST
+TOKEN @22:55
+IDENTIFIER @22:57 id r2 compare0.r2 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @22:57
+TOKEN @22:59
+TOKEN @22:60
+RETURN_STATEMENT @23:5
+TOKEN @23:5
+CONDITIONAL_EXPRESSION @23:12 : int
+NOT_EQUAL_TO @23:12 : boolean
+IDENTIFIER @23:12 id result compare0.result [v package] : int : int
+TOKEN @23:12
+TOKEN @23:19
+INT_LITERAL @23:22 : int = 0
+TOKEN @23:22
+TOKEN @23:24
+IDENTIFIER @23:26 id result compare0.result [v package] : int : int
+TOKEN @23:26
+TOKEN @23:33
+METHOD_INVOCATION @23:35 call String.compareTo [m public] : ? (java.lang.String) returns int throws [] sig java.lang.String#compareTo(Ljava/lang/String;)I : int
+  details declared false usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing String flags [public] overridden [Comparable.compareTo[]] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+MEMBER_SELECT @23:35 : ?
+METHOD_INVOCATION @23:35 call RoutineDefinition.overload [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$RoutineDefinition#overload()Ljava/lang/String; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RoutineDefinition flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @23:35 : ?
+IDENTIFIER @23:35 id r1 compare0.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @23:35
+TOKEN @23:37
+IDENTIFIER @23:38 id overload RoutineDefinition.overload [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$RoutineDefinition#overload()Ljava/lang/String; : java.lang.String
+TOKEN @23:38
+ARGUMENTS @23:46
+TOKEN @23:46
+TOKEN @23:47
+TOKEN @23:48
+IDENTIFIER @23:49 id compareTo String.compareTo [m public] : ? (java.lang.String) returns int throws [] sig java.lang.String#compareTo(Ljava/lang/String;)I : int
+TOKEN @23:49
+ARGUMENTS @23:58
+TOKEN @23:58
+METHOD_INVOCATION @23:59 call RoutineDefinition.overload [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$RoutineDefinition#overload()Ljava/lang/String; : java.lang.String
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing RoutineDefinition flags [abstract, public] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [] parameterMetadata []
+MEMBER_SELECT @23:59 : ?
+IDENTIFIER @23:59 id r2 compare0.r2 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @23:59
+TOKEN @23:61
+IDENTIFIER @23:62 id overload RoutineDefinition.overload [m abstract public] : ? () returns java.lang.String throws [] sig ArgumentCasts$RoutineDefinition#overload()Ljava/lang/String; : java.lang.String
+TOKEN @23:62
+ARGUMENTS @23:70
+TOKEN @23:70
+TOKEN @23:71
+TOKEN @23:72
+TOKEN @23:73
+TOKEN @24:3
+METHOD @26:3 method ArgumentCasts.single [m package] : ? (ArgumentCasts$RoutineDefinition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#single(LArgumentCasts$RoutineDefinition;LArgumentCasts$Definition;)I overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [r1, o2] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @26:3 : int
+TOKEN @26:3
+IDENTIFIER @26:7 id single ArgumentCasts.single [m package] : ? (ArgumentCasts$RoutineDefinition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#single(LArgumentCasts$RoutineDefinition;LArgumentCasts$Definition;)I : int
+TOKEN @26:7
+TOKEN @26:13
+VARIABLE @26:14 var single.r1 [v package] : ArgumentCasts$RoutineDefinition
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner single ArgumentCasts#single(LArgumentCasts$RoutineDefinition;LArgumentCasts$Definition;)I [package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @26:14 id RoutineDefinition ArgumentCasts.RoutineDefinition [t static package interface] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @26:14
+IDENTIFIER @26:32 id r1 single.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @26:32
+TOKEN @26:34
+VARIABLE @26:36 var single.o2 [v package] : ArgumentCasts$Definition
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner single ArgumentCasts#single(LArgumentCasts$RoutineDefinition;LArgumentCasts$Definition;)I [package] returns int parameters 2 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse2falsefalse
+MODIFIERS
+IDENTIFIER @26:36 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @26:36
+IDENTIFIER @26:47 id o2 single.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @26:47
+TOKEN @26:49
+BLOCK @26:51
+TOKEN @26:51
+RETURN_STATEMENT @27:5
+TOKEN @27:5
+METHOD_INVOCATION @27:12 call ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+  details declared true usages 3 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [o1, o2] parameterMetadata []
+IDENTIFIER @27:12 id compare0 ArgumentCasts.compare0 [m private] : ? (ArgumentCasts$Definition,ArgumentCasts$Definition) returns int throws [] sig ArgumentCasts#compare0(LArgumentCasts$Definition;LArgumentCasts$Definition;)I : int
+TOKEN @27:12
+ARGUMENTS @27:20
+TOKEN @27:20
+TYPE_CAST @27:21 : ArgumentCasts$Definition
+TOKEN @27:21
+IDENTIFIER @27:22 id Definition ArgumentCasts.Definition [t static package interface] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @27:22
+LIST
+TOKEN @27:32
+IDENTIFIER @27:34 id r1 single.r1 [v package] : ArgumentCasts$RoutineDefinition : ArgumentCasts$RoutineDefinition
+TOKEN @27:34
+TOKEN @27:36
+IDENTIFIER @27:38 id o2 single.o2 [v package] : ArgumentCasts$Definition : ArgumentCasts$Definition
+TOKEN @27:38
+TOKEN @27:40
+TOKEN @27:41
+TOKEN @28:3
+METHOD @30:3 method ArgumentCasts.others [m package] : ? (int) returns void throws [] sig ArgumentCasts#others(I)V overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [count] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @30:3 : void
+TOKEN @30:3
+IDENTIFIER @30:8 id others ArgumentCasts.others [m package] : ? (int) returns void throws [] sig ArgumentCasts#others(I)V : void
+TOKEN @30:8
+TOKEN @30:14
+VARIABLE @30:15 var others.count [v package] : int
+  details declared true usages 2 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner others ArgumentCasts#others(I)V [package] returns void parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @30:15 : int
+TOKEN @30:15
+IDENTIFIER @30:19 id count others.count [v package] : int : int
+TOKEN @30:19
+TOKEN @30:24
+BLOCK @30:26
+TOKEN @30:26
+EXPRESSION_STATEMENT @31:5
+METHOD_INVOCATION @31:5 call ArgumentCasts.pick [m private] : ? (long,java.lang.String) returns void throws [] sig ArgumentCasts#pick(JLjava/lang/String;)V : void
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [size, label] parameterMetadata []
+IDENTIFIER @31:5 id pick ArgumentCasts.pick [m private] : ? (long,java.lang.String) returns void throws [] sig ArgumentCasts#pick(JLjava/lang/String;)V : void
+TOKEN @31:5
+ARGUMENTS @31:9
+TOKEN @31:9
+TYPE_CAST @31:10 : long
+TOKEN @31:10
+PRIMITIVE_TYPE @31:11 : long
+TOKEN @31:11
+LIST
+TOKEN @31:15
+IDENTIFIER @31:17 id count others.count [v package] : int : int
+TOKEN @31:17
+TOKEN @31:22
+TYPE_CAST @31:24 : java.lang.String
+TOKEN @31:24
+IDENTIFIER @31:25 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @31:25
+LIST
+TOKEN @31:31
+NULL_LITERAL @31:33 : <nulltype>
+TOKEN @31:33
+TOKEN @31:37
+TOKEN @31:38
+EXPRESSION_STATEMENT @32:5
+METHOD_INVOCATION @32:5 call ArgumentCasts.pick [m private] : ? (int,java.lang.Object) returns void throws [] sig ArgumentCasts#pick(ILjava/lang/Object;)V : void
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [size, label] parameterMetadata []
+IDENTIFIER @32:5 id pick ArgumentCasts.pick [m private] : ? (int,java.lang.Object) returns void throws [] sig ArgumentCasts#pick(ILjava/lang/Object;)V : void
+TOKEN @32:5
+ARGUMENTS @32:9
+TOKEN @32:9
+INT_LITERAL @32:10 : int = 1
+TOKEN @32:10
+TOKEN @32:11
+TYPE_CAST @32:13 : java.lang.Object
+TOKEN @32:13
+IDENTIFIER @32:14 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @32:14
+LIST
+TOKEN @32:20
+IDENTIFIER @32:22 id count others.count [v package] : int : int
+TOKEN @32:22
+TOKEN @32:27
+TOKEN @32:28
+TOKEN @33:3
+METHOD @35:3 method ArgumentCasts.pick [m private] : ? (long,java.lang.String) returns void throws [] sig ArgumentCasts#pick(JLjava/lang/String;)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [size, label] parameterMetadata []
+MODIFIERS @35:3
+TOKEN @35:3
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @35:11 : void
+TOKEN @35:11
+IDENTIFIER @35:16 id pick ArgumentCasts.pick [m private] : ? (long,java.lang.String) returns void throws [] sig ArgumentCasts#pick(JLjava/lang/String;)V : void
+TOKEN @35:16
+TOKEN @35:20
+VARIABLE @35:21 var pick.size [v package] : long
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner pick ArgumentCasts#pick(JLjava/lang/String;)V [private] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @35:21 : long
+TOKEN @35:21
+IDENTIFIER @35:26 id size pick.size [v package] : long : long
+TOKEN @35:26
+TOKEN @35:30
+VARIABLE @35:32 var pick.label [v package] : java.lang.String
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner pick ArgumentCasts#pick(JLjava/lang/String;)V [private] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @35:32 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @35:32
+IDENTIFIER @35:39 id label pick.label [v package] : java.lang.String : java.lang.String
+TOKEN @35:39
+TOKEN @35:44
+BLOCK @35:46
+TOKEN @35:46
+TOKEN @36:3
+METHOD @38:3 method ArgumentCasts.pick [m private] : ? (int,java.lang.Object) returns void throws [] sig ArgumentCasts#pick(ILjava/lang/Object;)V overrides false
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [private] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [size, label] parameterMetadata []
+MODIFIERS @38:3
+TOKEN @38:3
+TYPE_PARAMETERS
+PRIMITIVE_TYPE @38:11 : void
+TOKEN @38:11
+IDENTIFIER @38:16 id pick ArgumentCasts.pick [m private] : ? (int,java.lang.Object) returns void throws [] sig ArgumentCasts#pick(ILjava/lang/Object;)V : void
+TOKEN @38:16
+TOKEN @38:20
+VARIABLE @38:21 var pick.size [v package] : int
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner pick ArgumentCasts#pick(ILjava/lang/Object;)V [private] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @38:21 : int
+TOKEN @38:21
+IDENTIFIER @38:25 id size pick.size [v package] : int : int
+TOKEN @38:25
+TOKEN @38:29
+VARIABLE @38:31 var pick.label [v package] : java.lang.Object
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing ArgumentCasts flags [package] local true parameter true effectivelyFinal true constant null owner pick ArgumentCasts#pick(ILjava/lang/Object;)V [private] returns void parameters 2 thrown 0 overridden 0 declared true usages 1 metadata 0 enclosing ArgumentCasts type true kinds truefalsefalse other falsefalsefalsefalsefalsefalse2falsefalse
+MODIFIERS
+IDENTIFIER @38:31 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @38:31
+IDENTIFIER @38:38 id label pick.label [v package] : java.lang.Object : java.lang.Object
+TOKEN @38:38
+TOKEN @38:43
+BLOCK @38:45
+TOKEN @38:45
+TOKEN @39:3
+TOKEN @40:1
+TOKEN @41:1
+WARNING REDUNDANT_CAST TYPE_CAST @27:21 Unnecessary cast from ArgumentCasts.RoutineDefinition to ArgumentCasts.Definition
+WARNING REDUNDANT_CAST TYPE_CAST @32:13 Unnecessary cast from int to Object

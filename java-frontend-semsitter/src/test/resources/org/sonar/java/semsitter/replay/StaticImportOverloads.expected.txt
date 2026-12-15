@@ -1,0 +1,113 @@
+COMPILATION_UNIT @1:1
+IMPORT @1:1
+TOKEN @1:1
+TOKEN @1:8
+MEMBER_SELECT @1:15 : ?
+MEMBER_SELECT @1:15 : ?
+MEMBER_SELECT @1:15 : ?
+IDENTIFIER @1:15 id java unknown : ?
+TOKEN @1:15
+TOKEN @1:19
+IDENTIFIER @1:20 id util unknown : ?
+TOKEN @1:20
+TOKEN @1:24
+IDENTIFIER @1:25 id Objects unknown : ?
+TOKEN @1:25
+TOKEN @1:32
+IDENTIFIER @1:33 id toString unknown : ?
+TOKEN @1:33
+TOKEN @1:41
+IMPORT @2:1
+TOKEN @2:1
+TOKEN @2:8
+MEMBER_SELECT @2:15 : ?
+MEMBER_SELECT @2:15 : ?
+MEMBER_SELECT @2:15 : ?
+IDENTIFIER @2:15 id java unknown : ?
+TOKEN @2:15
+TOKEN @2:19
+IDENTIFIER @2:20 id lang unknown : ?
+TOKEN @2:20
+TOKEN @2:24
+IDENTIFIER @2:25 id Integer unknown : ?
+TOKEN @2:25
+TOKEN @2:32
+IDENTIFIER @2:33 id toString unknown : ?
+TOKEN @2:33
+TOKEN @2:41
+CLASS @4:1 class .StaticImportOverloads [t package] : StaticImportOverloads super java.lang.Object interfaces []
+  details declared true usages 0 metadata [] nullability UNKNOWN/UNKNOWN nonNull false nullable false strongNullable false strict truetruetrue meta false source null tree false lookups [] typeArguments [] enclosing StaticImportOverloads flags [package] members [<init>, exact, onlyObject] lookupToString 0 outermost StaticImportOverloads annotation false subtypeOf [java.lang.Object] superTypes [java.lang.Object] numerical false wrapper false raw false declaring StaticImportOverloads
+MODIFIERS
+TOKEN @4:1
+IDENTIFIER @4:7 id StaticImportOverloads .StaticImportOverloads [t package] : StaticImportOverloads : StaticImportOverloads
+TOKEN @4:7
+TYPE_PARAMETERS
+LIST
+LIST
+TOKEN @4:29
+METHOD @5:3 method StaticImportOverloads.exact [m package] : ? (int) returns java.lang.String throws [] sig StaticImportOverloads#exact(I)Ljava/lang/String; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing StaticImportOverloads flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [number] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @5:3 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @5:3
+IDENTIFIER @5:10 id exact StaticImportOverloads.exact [m package] : ? (int) returns java.lang.String throws [] sig StaticImportOverloads#exact(I)Ljava/lang/String; : java.lang.String
+TOKEN @5:10
+TOKEN @5:15
+VARIABLE @5:16 var exact.number [v package] : int
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing StaticImportOverloads flags [package] local true parameter true effectivelyFinal true constant null owner exact StaticImportOverloads#exact(I)Ljava/lang/String; [package] returns java.lang.String parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing StaticImportOverloads type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+PRIMITIVE_TYPE @5:16 : int
+TOKEN @5:16
+IDENTIFIER @5:20 id number exact.number [v package] : int : int
+TOKEN @5:20
+TOKEN @5:26
+BLOCK @5:28
+TOKEN @5:28
+RETURN_STATEMENT @7:5
+TOKEN @7:5
+METHOD_INVOCATION @7:12 call Integer.toString [m static public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (int) returns java.lang.String throws [] sig java.lang.Integer#toString(I)Ljava/lang/String; : java.lang.String
+  details declared false usages 1 metadata [jdk.internal.vm.annotation.IntrinsicCandidate()] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [jdk.internal.vm.annotation.IntrinsicCandidate tree false values 0 annotated true] typeArguments [] enclosing Integer flags [static, public] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+IDENTIFIER @7:12 id toString Integer.toString [m static public] : ? @jdk.internal.vm.annotation.IntrinsicCandidate (int) returns java.lang.String throws [] sig java.lang.Integer#toString(I)Ljava/lang/String; : java.lang.String
+TOKEN @7:12
+ARGUMENTS @7:20
+TOKEN @7:20
+IDENTIFIER @7:21 id number exact.number [v package] : int : int
+TOKEN @7:21
+TOKEN @7:27
+TOKEN @7:28
+TOKEN @8:3
+METHOD @10:3 method StaticImportOverloads.onlyObject [m package] : ? (java.lang.Object) returns java.lang.String throws [] sig StaticImportOverloads#onlyObject(Ljava/lang/Object;)Ljava/lang/String; overrides false
+  details declared true usages 0 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing StaticImportOverloads flags [package] overridden [] overridable true generic false default false synchronized false varargs false native false parameters [value] parameterMetadata []
+MODIFIERS
+TYPE_PARAMETERS
+IDENTIFIER @10:3 id String java.lang.String [t final public] : java.lang.String : java.lang.String
+TOKEN @10:3
+IDENTIFIER @10:10 id onlyObject StaticImportOverloads.onlyObject [m package] : ? (java.lang.Object) returns java.lang.String throws [] sig StaticImportOverloads#onlyObject(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
+TOKEN @10:10
+TOKEN @10:20
+VARIABLE @10:21 var onlyObject.value [v package] : java.lang.Object
+  details declared true usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing StaticImportOverloads flags [package] local true parameter true effectivelyFinal true constant null owner onlyObject StaticImportOverloads#onlyObject(Ljava/lang/Object;)Ljava/lang/String; [package] returns java.lang.String parameters 1 thrown 0 overridden 0 declared true usages 0 metadata 0 enclosing StaticImportOverloads type true kinds truefalsefalse other falsefalsefalsefalsetruefalse1falsefalse
+MODIFIERS
+IDENTIFIER @10:21 id Object java.lang.Object [t public] : java.lang.Object : java.lang.Object
+TOKEN @10:21
+IDENTIFIER @10:28 id value onlyObject.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @10:28
+TOKEN @10:33
+BLOCK @10:35
+TOKEN @10:35
+RETURN_STATEMENT @12:5
+TOKEN @12:5
+METHOD_INVOCATION @12:12 call Objects.toString [m static public] : ? (java.lang.Object) returns java.lang.String throws [] sig java.util.Objects#toString(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
+  details declared false usages 1 metadata [] nullability NO_ANNOTATION/PACKAGE nonNull false nullable false strongNullable false strict falsefalsefalse meta false source null tree false lookups [] typeArguments [] enclosing Objects flags [static, public] overridden [] overridable false generic false default false synchronized false varargs false native false parameters [arg0] parameterMetadata []
+IDENTIFIER @12:12 id toString Objects.toString [m static public] : ? (java.lang.Object) returns java.lang.String throws [] sig java.util.Objects#toString(Ljava/lang/Object;)Ljava/lang/String; : java.lang.String
+TOKEN @12:12
+ARGUMENTS @12:20
+TOKEN @12:20
+IDENTIFIER @12:21 id value onlyObject.value [v package] : java.lang.Object : java.lang.Object
+TOKEN @12:21
+TOKEN @12:26
+TOKEN @12:27
+TOKEN @13:3
+TOKEN @14:1
+TOKEN @15:1

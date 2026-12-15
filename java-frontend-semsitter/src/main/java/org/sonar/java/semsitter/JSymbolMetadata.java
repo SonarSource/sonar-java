@@ -33,6 +33,7 @@ import org.sonar.plugins.java.api.semantic.SymbolMetadata;
 import org.sonar.plugins.java.api.tree.AnnotationTree;
 import org.sonar.plugins.java.api.tree.ArrayTypeTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.EnumConstantTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
@@ -84,7 +85,7 @@ final class JSymbolMetadata implements SymbolMetadata {
       List<AnnotationInstance> fromTree = new ArrayList<>();
       TypeTree written = declaredType(declaration);
       boolean array = written instanceof ArrayTypeTree;
-      for (AnnotationTree annotation : ModifiersUtils.getAnnotations(declaration)) {
+      for (AnnotationTree annotation : writtenAnnotations(declaration)) {
         // an annotation only a type can carry, written before an array type, is on its elements
         if (!(array && isTypeUseOnly(annotation)) && !namesDeclaredNonAnnotation(annotation)) {
           fromTree.add(new TreeAnnotation(symbol.sema, annotation));
@@ -105,6 +106,11 @@ final class JSymbolMetadata implements SymbolMetadata {
       fromFacts.add(new FactAnnotation(symbol.sema, SemaFacts.erase(annotation.name()), annotation.values(), annotation.valuesKnown()));
     }
     return fromFacts;
+  }
+
+  /** The annotations written on the declaration, which {@code ModifiersUtils} does not read for an enum constant. */
+  private static List<AnnotationTree> writtenAnnotations(Tree declaration) {
+    return declaration instanceof EnumConstantTree constant ? constant.modifiers().annotations() : ModifiersUtils.getAnnotations(declaration);
   }
 
   /** A class or interface declared in the sources is not an annotation, whatever the code writes after the {@code @}. */

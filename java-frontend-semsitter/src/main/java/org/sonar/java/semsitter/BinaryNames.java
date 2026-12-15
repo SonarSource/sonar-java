@@ -52,12 +52,13 @@ final class BinaryNames {
     String localId = id.substring(0, close + 1 + lambdaEnd) + "$" + name;
     String local = binaryById.get(localId);
     if (local == null) {
-      String enclosing = binaryName(id.substring(0, hash));
+      String enclosing = binaryName(SemaFacts.erase(id.substring(0, hash)));
       int index = 1;
-      while (idByBinary.containsKey(enclosing + "$" + index + name)) {
+      String simple = SemaFacts.erase(name);
+      while (idByBinary.containsKey(enclosing + "$" + index + simple)) {
         index++;
       }
-      local = enclosing + "$" + index + name;
+      local = enclosing + "$" + index + simple;
       binaryById.put(localId, local);
       idByBinary.put(local, localId);
     }

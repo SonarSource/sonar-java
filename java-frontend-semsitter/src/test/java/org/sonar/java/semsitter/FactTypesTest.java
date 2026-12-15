@@ -134,29 +134,26 @@ class FactTypesTest {
   @Test
   void type_parameter_items_name_the_variables_of_classes_and_callables_by_position() {
     sema.ingestDocument(Document.newBuilder()
-      .addSymbols(symbol("p.A", "type", "A"))
-      .addSymbols(symbol("p.A<T>", "type", "T"))
-      .addSymbols(symbol("p.A$B", "type", "B"))
-      .addSymbols(symbol("p.A$B<U>", "type", "U"))
-      .addSymbols(symbol("p.A$B<V<W>>", "type", "V"))
-      .addSymbols(symbol("p.A$B<>", "type", ""))
-      .addSymbols(symbol("p.A$B<X>#f", "field", "f"))
-      .addSymbols(symbol("p.A$B<Y>", "field", "Y"))
-      .addSymbols(symbol("p.G<E>", "type", "E"))
-      .addSymbols(symbol("p.A#m()", "method", "m"))
-      .addSymbols(symbol("p.A#m()<M>", "type", "M"))
+      .addSymbols(symbol("p.A<T>", "type", "A"))
+      .addSymbols(symbol("p.A<T>::<T>", "type", "T"))
+      .addSymbols(symbol("p.A<T>$B<U>", "type", "B"))
+      .addSymbols(symbol("p.A<T>$B<U>::<U>", "type", "U"))
+      .addSymbols(symbol("p.A<T>$B<U>#f", "field", "f"))
+      .addSymbols(symbol("p.G<E>", "type", "G"))
+      .addSymbols(symbol("p.G<E>::<E>", "type", "E"))
+      .addSymbols(symbol("p.A<T>#m<M>()", "method", "m"))
+      .addSymbols(symbol("p.A<T>#m<M>()::<M>", "type", "M"))
       .build());
 
-    assertThat(types.typeFromName("p.A::`0").name()).isEqualTo("T");
-    assertThat(types.typeFromName("p.A$B::`1").name()).isEqualTo("U");
-    assertThat(types.typeFromName("p.G`1::`0").name()).isEqualTo("E");
-    assertThat(types.typeFromName("p.A#m()::``0").name()).isEqualTo("M");
-    assertThat(types.typeFromName("p.A$B::`2").isTypeVar()).isFalse();
-    assertThat(types.typeFromName("::`0").isTypeVar()).isFalse();
-    assertThat(types.typeFromName("p.A::`").isTypeVar()).isFalse();
-    assertThat(types.typeFromName("p.A::`x").isTypeVar()).isFalse();
+    assertThat(types.typeFromName("p.A<T>::<T>").name()).isEqualTo("T");
+    assertThat(types.typeFromName("p.A<T>$B<U>::<U>").name()).isEqualTo("U");
+    assertThat(types.typeFromName("p.G<E>::<E>").name()).isEqualTo("E");
+    assertThat(types.typeFromName("p.A<T>#m<M>()::<M>").name()).isEqualTo("M");
+    assertThat(types.typeFromName("p.A<T>$B<U>::<Z>").isTypeVar()).isFalse();
+    assertThat(types.typeFromName("::<T>").isTypeVar()).isFalse();
+    assertThat(types.typeFromName("p.A<T>::<").isTypeVar()).isFalse();
     assertThat(types.typeFromName("int[]").fullyQualifiedName()).isEqualTo("int[]");
-    assertThat(types.typeFromName("java::p.G`1::`0[]")).satisfies(array -> {
+    assertThat(types.typeFromName("java::p.G<E>::<E>[]")).satisfies(array -> {
       assertThat(array.isArray()).isTrue();
       assertThat(((Type.ArrayType) array).elementType().name()).isEqualTo("E");
     });
@@ -167,7 +164,7 @@ class FactTypesTest {
     assertThat(types.typeFromName("java::byte[]").fullyQualifiedName()).isEqualTo("byte[]");
     assertThat(types.typeFromName("java::int[][]").fullyQualifiedName()).isEqualTo("int[][]");
     assertThat(types.typeFromName("java::java.lang.String[]").fullyQualifiedName()).isEqualTo("java.lang.String[]");
-    assertThat(types.typeFromName("java::java.util.List`1[]").fullyQualifiedName()).isEqualTo("java.util.List[]");
+    assertThat(types.typeFromName("java::java.util.List<E>[]").fullyQualifiedName()).isEqualTo("java.util.List[]");
     assertThat(types.typeFromName("java::byte[]")).isEqualTo(types.typeFromName("byte[]"));
     assertThat(types.typeFromName("java::{a1b2}").isUnknown()).isTrue();
   }

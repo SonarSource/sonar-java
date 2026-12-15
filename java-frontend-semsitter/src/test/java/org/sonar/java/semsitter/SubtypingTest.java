@@ -47,10 +47,10 @@ class SubtypingTest {
 
   @Test
   void type_variable_is_a_subtype_of_itself_and_of_its_bound() {
-    JType variable = JType.typeVar(sema, "E", "java.util.List`1<E>");
+    JType variable = JType.typeVar(sema, "E", "java.util.List<E>::<E>");
 
-    assertThat(variable.isSubtypeOf(JType.typeVar(sema, "E", "java.util.List`1<E>"))).isTrue();
-    assertThat(variable.isSubtypeOf(JType.typeVar(sema, "T", "java.util.Set`1<T>"))).isFalse();
+    assertThat(variable.isSubtypeOf(JType.typeVar(sema, "E", "java.util.List<E>::<E>"))).isTrue();
+    assertThat(variable.isSubtypeOf(JType.typeVar(sema, "T", "java.util.Set<T>::<T>"))).isFalse();
     assertThat(variable.isSubtypeOf(fixtures.object())).isTrue();
     assertThat(fixtures.string().isSubtypeOf(variable)).isFalse();
   }

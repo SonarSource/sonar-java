@@ -214,12 +214,27 @@ final class MemberTranslator extends TranslatorPart {
     if (tree.type() instanceof VarTypeTreeImpl && tree.initializer() != null && tree.initializer().symbolType().isIntersectionType() && tree.symbol() instanceof JSymbol symbol) {
       symbol.type(tree.initializer().symbolType());
       ascribe(tree.type(), tree.initializer().symbolType());
+    } else if (tree.type() instanceof VarTypeTreeImpl && tree.initializer() != null && tree.symbol() instanceof JSymbol symbol
+      && (tree.symbol().type() == null || tree.symbol().type().isUnknown()) && capturedArguments(tree.initializer().symbolType())) {
+      Type projected = upwardProjection((JType) tree.initializer().symbolType());
+      symbol.type(projected);
+      ascribe(tree.type(), projected);
     } else if (keepsArguments(declared) && tree.symbol() instanceof JSymbol symbol) {
       symbol.type(declared);
     } else if (tree.symbol().type() != null && !tree.symbol().type().isUnknown()) {
       ascribe(tree.type(), tree.symbol().type());
     }
     return tree;
+  }
+
+  private static boolean capturedArguments(Type type) {
+    return type instanceof JType named && !named.isUnknown() && named.args.stream().anyMatch(JType::isCapture);
+  }
+
+  /** The type of a {@code var} initialized with captured type arguments: each capture becomes the wildcard of its bound. */
+  private Type upwardProjection(JType type) {
+    List<JType> arguments = type.args.stream().map(argument -> argument.isCapture() ? JType.wildcard(sema, argument.element) : argument).toList();
+    return JType.named(sema, type.fqn, arguments);
   }
 
   private TypeTree applyDimensions(TypeTree type, CstNode node) {

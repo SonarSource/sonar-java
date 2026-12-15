@@ -18,6 +18,8 @@ package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
@@ -37,10 +39,14 @@ import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ArrayDimensionTree;
+import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
+import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.ParameterizedTypeTree;
+import org.sonar.plugins.java.api.tree.ReturnStatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
@@ -107,18 +113,26 @@ final class InvocationTranslator extends TranslatorPart {
     return tree;
   }
 
-  /** An unqualified call to a statically imported name binds the imported method unless an enclosing type declares it. */
+  /** An unqualified call to a statically imported name binds the imported method unless an enclosing type has a method of that name, which shadows the import. */
   private void bindStaticImport(IdentifierTreeImpl identifier, @Nullable ExpressionTree qualifier, List<Type> arguments, @Nullable String initialTarget) {
     if (qualifier == null && state.imports.staticImports.containsKey(identifier.name())) {
       boolean declaredHere = state.types.stream().filter(type -> !type.isUnknown())
-        .anyMatch(type -> sema.lookup().declaredMethod(type.type().fullyQualifiedName(), identifier.name(), arguments) != null);
+        .anyMatch(type -> sema.lookup().hasMethodNamed(type.type().fullyQualifiedName(), identifier.name()));
       if (!declaredHere) {
-        Symbol.MethodSymbol imported = sema.lookup().declaredMethod(state.imports.staticImports.get(identifier.name()), identifier.name(), arguments);
+        List<String> owners = state.imports.staticImports.get(identifier.name());
+        Symbol.MethodSymbol imported = mostSpecificImported(owners, identifier.name(), arguments)
+          .orElseGet(() -> owners.stream().map(owner -> sema.lookup().declaredMethod(owner, identifier.name(), arguments)).filter(Objects::nonNull).findFirst().orElse(null));
         if (imported != null) {
           rebindMethod(identifier, imported, initialTarget);
         }
       }
     }
+  }
+
+  /** The methods of every owner form one overload set: the call's arguments pick among them, not the import order. */
+  private Optional<Symbol.MethodSymbol> mostSpecificImported(List<String> owners, String name, List<Type> arguments) {
+    return owners.stream().map(owner -> sema.lookup().applicableMethod(owner, name, arguments)).filter(Objects::nonNull)
+      .reduce((current, candidate) -> sema.overloads().preferOverload(current, candidate, arguments, Set.of()));
   }
 
   /** An unresolved or arity-only call is looked up, a bound one prefers its best overload. */
@@ -172,7 +186,8 @@ final class InvocationTranslator extends TranslatorPart {
     expressions().ascribeArguments(method, parameters, tree.arguments());
     List<Type> typed = typedArguments(tree, arguments, parameters);
     Type returned = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationReturn(method, receiver, typed));
-    Type erased = qualifier != null && receiver.isRawType() && isWrittenRaw(qualifier) ? sema.inference().rawReturn(method) : null;
+    boolean rawReceiver = qualifier != null && receiver.isRawType() && isWrittenRaw(qualifier);
+    Type erased = rawReceiver ? sema.inference().rawReturn(method) : null;
     if (erased != null) {
       // a member of a raw type has the erasure of its declared type
       returned = erased;
@@ -185,7 +200,11 @@ final class InvocationTranslator extends TranslatorPart {
     }
     List<Type> thrownArguments = withCreatedTypes(tree.arguments(), typed);
     List<Type> thrown = sema.substitution().withExplicitTypeArguments(explicit, () -> sema.inference().invocationThrown(method, receiver, thrownArguments));
-    JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, returned, thrown);
+    JMethodSymbol view = sema.substitution().invocationView(method, receiver, parameters, sema.substitution().uncaptured(returned), thrown);
+    if (rawReceiver && !method.isStatic() && method.owner() instanceof JTypeSymbol owner && owner.typeParameterCount() > 0 && view.isParametrizedMethod()) {
+      // the erased member of a raw type is not generic either
+      view = view.asRawMember();
+    }
     bindMethod(tree, view);
     bind(identifier, view);
     ascribe(identifier, returned);
@@ -204,14 +223,40 @@ final class InvocationTranslator extends TranslatorPart {
         if (function != null) {
           typed.set(i, function);
         }
-      } else if (tree.arguments().get(i) instanceof LambdaExpressionTreeImpl lambda && lambda.body() instanceof ExpressionTree value && i < parameters.size()) {
-        Type function = sema.functionalInference().functionProducing(parameters.get(i), value.symbolType());
+      } else if (tree.arguments().get(i) instanceof LambdaExpressionTreeImpl lambda && i < parameters.size() && lambdaResult(lambda) instanceof Type value) {
+        Type function = sema.functionalInference().functionProducing(parameters.get(i), value);
         if (function != null) {
           typed.set(i, function);
         }
       }
     }
     return typed;
+  }
+
+  /** The type an expression lambda yields, or the one type every return of a block lambda yields; null when they differ. */
+  @Nullable
+  static Type lambdaResult(LambdaExpressionTreeImpl lambda) {
+    if (lambda.body() instanceof ExpressionTree value) {
+      return value.symbolType();
+    }
+    List<Type> returned = new ArrayList<>();
+    lambda.body().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitReturnStatement(ReturnStatementTree tree) {
+        returned.add(tree.expression() == null ? Type.UNKNOWN : tree.expression().symbolType());
+      }
+
+      @Override
+      public void visitLambdaExpression(LambdaExpressionTree tree) {
+        // a nested lambda returns for itself
+      }
+
+      @Override
+      public void visitClass(ClassTree tree) {
+        // so do the methods of a local or anonymous class
+      }
+    });
+    return !returned.isEmpty() && returned.stream().allMatch(type -> !type.isUnknown() && type.equals(returned.get(0))) ? returned.get(0) : null;
   }
 
   /**

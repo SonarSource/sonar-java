@@ -55,7 +55,7 @@ class SemaAnnotationsTest {
 
   @Test
   void class_values_are_type_symbols() {
-    assertThat(element("{\"kind\": \"class\", \"value\": \"java.util.List`1\"}"))
+    assertThat(element("{\"kind\": \"class\", \"value\": \"java.util.List<E>\"}"))
       .isInstanceOfSatisfying(Symbol.TypeSymbol.class, type -> assertThat(type.type().fullyQualifiedName()).isEqualTo("java.util.List"));
   }
 
@@ -84,7 +84,7 @@ class SemaAnnotationsTest {
 
   @Test
   void declared_annotations_of_a_graph_fact_keep_no_values() {
-    sema.facts.put("p.A", Fact.newBuilder().addAnnotations("lib.Marker`1").build());
+    sema.facts.put("p.A", Fact.newBuilder().addAnnotations("lib.Marker<T>").build());
 
     List<DeclaredAnnotation> declared = annotations.declaredAnnotations("p.A");
 
@@ -115,6 +115,51 @@ class SemaAnnotationsTest {
     assertThat(read.get(0).values()).isEmpty();
     assertThat(read.get(1).values()).extracting(AnnotationValue::name, AnnotationValue::value).containsExactly(tuple("value", 2));
     assertThat(annotations.readAnnotations(json("{\"annotations\": \"lib.A\"}"))).isEmpty();
+  }
+
+  @Test
+  void outermost_parameter_type_annotations_add_to_the_parameter_annotations_once() {
+    annotations.registerParameterAnnotations("p.A#m(int,int,int)", json("""
+      {"parameterAnnotations": [[{"name": "lib.A", "values": []}]],
+       "typeAnnotations": [
+         1,
+         {"on": "param", "path": [], "index": 0, "name": "lib.A", "values": []},
+         {"on": "param", "path": [], "index": 0, "name": "lib.B", "values": []},
+         {"on": "param", "path": [{"kind": "array"}], "index": 1, "name": "lib.Deep", "values": []},
+         {"on": "param", "path": [], "index": "first", "name": "lib.Named", "values": []},
+         {"on": "param", "index": 1, "name": "lib.NoPath", "values": []},
+         {"on": "param", "path": [], "index": 2, "values": []}
+       ]}
+      """));
+
+    assertThat(names(sema.declaredMembers.libraryAnnotations.get(SemaFacts.parameterKey("p.A#m(int,int,int)", 0)))).containsExactly("lib.A", "lib.B");
+    assertThat(sema.declaredMembers.libraryAnnotations).hasSize(1);
+  }
+
+  @Test
+  void a_jdk_deprecation_since_a_release_newer_than_the_language_level_is_not_seen() {
+    sema.release(11);
+
+    assertThat(deprecatedSince("java.lang.Thread#a()", "1.2")).isTrue();
+    assertThat(deprecatedSince("java.lang.Thread#b()", "17")).isFalse();
+    assertThat(deprecatedSince("javax.swing.JApplet#c()", "17.0.1")).isFalse();
+    assertThat(deprecatedSince("jdk.net.Sockets#d()", "next")).isTrue();
+    assertThat(deprecatedSince("p.Own#e()", "17")).isTrue();
+    assertThat(deprecated("java.lang.Thread#f()", "{\"name\": \"java.lang.Deprecated\", \"values\": [{\"kind\": \"boolean\", \"name\": \"since\", \"value\": true}]}")).isTrue();
+    assertThat(deprecated("java.lang.Thread#g()", "{\"name\": \"lib.Other\", \"values\": []}")).isFalse();
+    // Up to level 8 the API of the running JDK is seen, deprecations included.
+    sema.release(8);
+    assertThat(deprecatedSince("java.lang.Thread#h()", "17")).isTrue();
+  }
+
+  private boolean deprecatedSince(String id, String since) {
+    return deprecated(id, "{\"name\": \"java.lang.Deprecated\", \"values\": [{\"kind\": \"string\", \"name\": \"since\", \"value\": \"" + since + "\"}]}");
+  }
+
+  private boolean deprecated(String id, String annotation) {
+    JMethodSymbol method = new JMethodSymbol(sema, id, "m");
+    annotations.libraryAnnotations(method, id, json("{\"annotations\": [" + annotation + "]}"));
+    return method.isDeprecated();
   }
 
   private Object element(String value) {

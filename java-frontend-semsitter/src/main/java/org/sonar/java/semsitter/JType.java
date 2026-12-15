@@ -114,8 +114,23 @@ final class JType implements Type.ArrayType {
     return lower != null ? lower : element;
   }
 
+  /**
+   * A parameterization by plain types is one instance, as in ECJ: checks compare the return types of two methods by identity.
+   * Type variables are left out: their equality is looser than identity.
+   */
   static JType named(JSema sema, String fqn, List<JType> args) {
-    return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
+    JType type = new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
+    return type.args.isEmpty() || !type.args.stream().allMatch(JType::isCanonicalArgument) ? type : sema.interned(type);
+  }
+
+  private boolean isCanonicalArgument() {
+    return switch (kind) {
+      case NAMED -> args.stream().allMatch(JType::isCanonicalArgument);
+      case WILDCARD -> element != null && element.isCanonicalArgument() && (lower == null || lower.isCanonicalArgument());
+      case ARRAY -> element != null && element.isCanonicalArgument();
+      case PRIMITIVE -> true;
+      case VOID, NULL, UNKNOWN, INTERSECTION, CAPTURE, TYPEVAR -> false;
+    };
   }
 
   /** A parameterization the compiler builds itself, like the type of a class literal: its arguments are not checked. */
@@ -471,8 +486,13 @@ final class JType implements Type.ArrayType {
 
   /** The type written with its own type parameters is the generic declaration itself, not a parameterization. */
   private boolean isGenericSelf() {
-    String owner = fqn + "`" + args.size() + "<";
-    return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && argument.typeVarId.startsWith(owner));
+    String source = sema.sourceName(fqn);
+    return args.stream().allMatch(argument -> argument.kind == Kind.TYPEVAR && argument.typeVarId != null && declaredBy(argument.typeVarId, source));
+  }
+
+  private static boolean declaredBy(String variableId, String ownerName) {
+    int marker = variableId.lastIndexOf("::<");
+    return marker > 0 && ownerName.equals(SemaFacts.erase(variableId.substring(0, marker)));
   }
 
   /** A type variable a signature names by its simple name is the one of that name the declaration spells with its full id. */

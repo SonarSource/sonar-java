@@ -17,10 +17,13 @@
 package org.sonar.java.semsitter;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.Arguments;
@@ -29,8 +32,11 @@ import org.sonar.plugins.java.api.tree.AssignmentExpressionTree;
 import org.sonar.plugins.java.api.tree.BlockTree;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
+import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
+import org.sonar.plugins.java.api.tree.MethodReferenceTree;
 import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.ParenthesizedTree;
@@ -50,6 +56,87 @@ final class CastChecks {
   private CastChecks() {
   }
 
+  /**
+   * Whether the cast is an argument of a generic method, names another type than the operand has, and the parameter it is passed to
+   * mentions a type variable: it can fix what the call infers.
+   */
+  static boolean fixesInference(TypeCastTree cast, Type operand) {
+    Tree child = cast;
+    Tree parent = cast.parent();
+    while (parent instanceof ParenthesizedTree) {
+      child = parent;
+      parent = parent.parent();
+    }
+    return parent instanceof Arguments arguments && calledMethod(arguments) instanceof Symbol.MethodSymbol method
+      && method.isParametrizedMethod() && !displayName(cast.symbolType()).equals(displayName(operand))
+      && parameterMayDependOnTypeVariable(method, arguments.indexOf(child));
+  }
+
+  private static boolean parameterMayDependOnTypeVariable(Symbol.MethodSymbol method, int index) {
+    List<Type> parameters = method.parameterTypes();
+    return method.isVarArgsMethod() || index < 0 || index >= parameters.size() || parameters.get(index).isUnknown()
+      || Substitution.mentionsTypeVariable(parameters.get(index));
+  }
+
+  /**
+   * Whether the operand calls a generic method that returns one of its type variables, and the cast names both the type the call
+   * infers and the type its context expects: ECJ reads such a cast as part of the inference and does not report it.
+   */
+  static boolean namesInferredResult(TypeCastTree cast, Type operand) {
+    ExpressionTree expression = ExpressionUtils.skipParentheses(cast.expression());
+    String named = displayName(cast.symbolType());
+    return expression instanceof MethodInvocationTree call && call.methodSymbol() instanceof JMethodSymbol method && method.isParametrizedMethod()
+      && named.equals(displayName(operand)) && returnsTypeVariable(method) && assignedTo(cast).filter(target -> named.equals(displayName(target))).isPresent();
+  }
+
+  private static boolean returnsTypeVariable(JMethodSymbol method) {
+    if (method.declaration() instanceof MethodTree declaration) {
+      return declaration.returnType() != null && Substitution.mentionsTypeVariable(declaration.returnType().symbolType());
+    }
+    com.google.gson.JsonObject declared = method.sema.substitution().declaredReturn(method);
+    return declared != null && Substitution.mentionsTypeVariable(method.sema.factTypes().typeFromFact(declared));
+  }
+
+  /**
+   * Whether the cast is the receiver of a call to a method of a type the operand already is, so the call needs no cast.
+   * Left out: {@code getClass}, whose result is typed after its receiver; a raw cast whose call takes arguments, which the
+   * raw type may be needed to accept; and a cast to a type that brings its own declaration of the method.
+   */
+  static boolean isNeedlessReceiver(TypeCastTree cast, Type operand) {
+    Tree child = cast;
+    Tree parent = cast.parent();
+    while (parent instanceof ParenthesizedTree) {
+      child = parent;
+      parent = parent.parent();
+    }
+    if (!(parent instanceof MemberSelectExpressionTree select) || select.expression() != child
+      || !(select.parent() instanceof MethodInvocationTree call) || call.methodSelect() != select) {
+      return false;
+    }
+    Symbol.MethodSymbol method = call.methodSymbol();
+    Type target = cast.symbolType();
+    return !method.isUnknown() && !"getClass".equals(method.name()) && !method.owner().isUnknown() && !operand.isUnknown() && !operand.isPrimitive() && !target.isUnknown()
+      && !target.isParameterized() && cast.bounds().isEmpty() && !(target.isRawType() && !method.parameterTypes().isEmpty())
+      && operand.isSubtypeOf(method.owner().type().erasure()) && !declaresBeyond(target, operand, method, new HashSet<>());
+  }
+
+  /** Whether {@code type} or one of its supertypes the operand is not declares a method of the same name and arity. */
+  private static boolean declaresBeyond(Type type, Type operand, Symbol.MethodSymbol method, Set<String> visited) {
+    Symbol.TypeSymbol symbol = type.symbol();
+    if (type.isUnknown() || !visited.add(type.erasure().fullyQualifiedName()) || operand.isSubtypeOf(type.erasure())) {
+      return false;
+    }
+    int arity = method.parameterTypes().size();
+    if (symbol.lookupSymbols(method.name()).stream().anyMatch(member -> member instanceof Symbol.MethodSymbol declared && declared.parameterTypes().size() == arity)) {
+      return true;
+    }
+    List<Type> supertypes = new ArrayList<>(symbol.interfaces());
+    if (symbol.superClass() != null) {
+      supertypes.add(symbol.superClass());
+    }
+    return supertypes.stream().anyMatch(supertype -> declaresBeyond(supertype, operand, method, visited));
+  }
+
   /** Whether the cast is the result of a lambda passed as an argument: it can fix the type the call infers. */
   static boolean isResultOfArgumentLambda(TypeCastTree cast) {
     Tree parent = cast.parent();
@@ -60,6 +147,12 @@ final class CastChecks {
       parent = parent.parent();
     }
     return parent instanceof LambdaExpressionTree lambda && lambda.parent() instanceof Arguments;
+  }
+
+  /** Whether the cast names a generic class without type arguments for {@code this}: the cast is an unchecked conversion. */
+  static boolean isRawCastOfThis(TypeCastTree cast) {
+    return cast.symbolType().isRawType() && ExpressionUtils.skipParentheses(cast.expression()) instanceof IdentifierTree identifier
+      && "this".equals(identifier.name());
   }
 
   /** The innermost element type of an array type; the type itself otherwise. */
@@ -82,22 +175,117 @@ final class CastChecks {
     return parent instanceof ArrayAccessExpressionTree access && access.expression() == child;
   }
 
-  /** The type of the parameter {@code argument} is passed to, when no other method of the owner or its supertypes could take the call instead. */
+  /**
+   * The type of the parameter {@code argument} is passed to, when no other method of the searched type or its supertypes could take
+   * the call instead, or when the call without the cast resolves to the same method.
+   */
   private static java.util.Optional<Type> soleParameterType(Arguments arguments, Tree argument) {
     Symbol.MethodSymbol method = calledMethod(arguments);
     int index = arguments.indexOf(argument);
     if (method == null || method.isUnknown() || index >= method.parameterTypes().size() || method.isVarArgsMethod() || !(method.owner() instanceof JTypeSymbol owner)) {
       return java.util.Optional.empty();
     }
-    long sameArity = java.util.stream.Stream.concat(java.util.stream.Stream.of(owner.type()), owner.superTypes().stream())
+    if (method instanceof JMethodSymbol library && library.declaration() == null && declaresParameterizedParameter(library, index)) {
+      return java.util.Optional.empty();
+    }
+    JTypeSymbol searched = searchedType(arguments, owner);
+    Map<List<String>, Symbol.MethodSymbol> sameArity = new java.util.LinkedHashMap<>();
+    java.util.stream.Stream.concat(java.util.stream.Stream.of(searched.type()), searched.superTypes().stream())
       .map(Type::symbol)
       .filter(JTypeSymbol.class::isInstance)
       .flatMap(type -> ((JTypeSymbol) type).membersNamed(method.name()).stream())
       .filter(member -> member.isMethodSymbol() && ((Symbol.MethodSymbol) member).parameterTypes().size() == arguments.size())
-      .map(member -> ((Symbol.MethodSymbol) member).parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList())
-      .distinct()
-      .count();
-    return sameArity == 1 ? java.util.Optional.of(method.parameterTypes().get(index)) : java.util.Optional.empty();
+      .map(Symbol.MethodSymbol.class::cast)
+      .forEach(member -> sameArity.putIfAbsent(member.parameterTypes().stream().map(parameter -> parameter.erasure().fullyQualifiedName()).toList(), member));
+    if (sameArity.size() == 1 || resolvesWithoutCast(method, List.copyOf(sameArity.values()), arguments, argument)) {
+      return java.util.Optional.of(method.parameterTypes().get(index));
+    }
+    return java.util.Optional.empty();
+  }
+
+  /**
+   * The type a call searches for overloads: its receiver, or the enclosing class of an unqualified call, since a subclass can
+   * declare overloads its superclass's method does not see. Falls back to the method's owner.
+   */
+  private static JTypeSymbol searchedType(Arguments arguments, JTypeSymbol owner) {
+    if (!(arguments.parent() instanceof MethodInvocationTree call)) {
+      return owner;
+    }
+    Symbol receiver;
+    if (call.methodSelect() instanceof MemberSelectExpressionTree select) {
+      receiver = select.expression().symbolType().symbol();
+    } else {
+      Tree enclosing = call.parent();
+      while (enclosing != null && !(enclosing instanceof ClassTree)) {
+        enclosing = enclosing.parent();
+      }
+      receiver = enclosing instanceof ClassTree type ? type.symbol() : null;
+    }
+    return receiver instanceof JTypeSymbol type && !type.isUnknown() && type.type().isSubtypeOf(owner.type().erasure()) ? type : owner;
+  }
+
+  /** A library method's parameter types are erased; the declared one carries the type arguments the erased one cannot compare with. */
+  private static boolean declaresParameterizedParameter(JMethodSymbol method, int index) {
+    List<com.google.gson.JsonObject> declared = method.sema.substitution().declaredParameters(method);
+    return index < declared.size() && declared.get(index).get("args") instanceof com.google.gson.JsonArray args && !args.isEmpty();
+  }
+
+  /**
+   * Whether the call, with the cast argument typed as its operand, is still resolved to {@code method} by the strict and loose
+   * phases. Like ECJ, the other reference casts among the arguments are dropped with it.
+   */
+  private static boolean resolvesWithoutCast(Symbol.MethodSymbol method, List<Symbol.MethodSymbol> candidates, Arguments arguments, Tree cast) {
+    List<Type> types = typesWithoutCasts(arguments, cast);
+    if (types == null) {
+      return false;
+    }
+    for (int phase = 0; phase < 2; phase++) {
+      int current = phase;
+      List<Symbol.MethodSymbol> applicable = candidates.stream().filter(candidate -> OverloadRanking.applicable(candidate, types, current)).toList();
+      if (!applicable.isEmpty()) {
+        return applicable.stream().anyMatch(candidate -> sameParameters(candidate, method))
+          && applicable.stream().allMatch(other -> sameParameters(other, method) || (OverloadRanking.moreSpecific(method, other) && !OverloadRanking.moreSpecific(other, method)));
+      }
+    }
+    return false;
+  }
+
+  /** The argument types with the casts dropped, or null when one is not known or the checked cast is of a null argument. */
+  @CheckForNull
+  private static List<Type> typesWithoutCasts(Arguments arguments, Tree cast) {
+    List<Type> types = new ArrayList<>();
+    for (Tree written : arguments) {
+      ExpressionTree expression = ExpressionUtils.skipParentheses((ExpressionTree) written);
+      if (expression instanceof TypeCastTree typeCast && (written == cast || isReferenceCast(typeCast))) {
+        if (written == cast && typeCast.expression().symbolType().isNullType()) {
+          // the compiler tolerates a cast of a null argument
+          return null;
+        }
+        expression = typeCast.expression();
+      }
+      Type type = expression.symbolType();
+      if (type.isUnknown() || expression instanceof LambdaExpressionTree || expression instanceof MethodReferenceTree) {
+        return null;
+      }
+      types.add(type);
+    }
+    return types;
+  }
+
+  private static boolean isReferenceCast(TypeCastTree cast) {
+    Type operand = cast.expression().symbolType();
+    return !cast.symbolType().isPrimitive() && !operand.isPrimitive() && !operand.isNullType();
+  }
+
+  private static boolean sameParameters(Symbol.MethodSymbol first, Symbol.MethodSymbol second) {
+    List<Type> left = first.parameterTypes();
+    List<Type> right = second.parameterTypes();
+    for (int i = 0; i < left.size(); i++) {
+      if (!left.get(i).erasure().fullyQualifiedName().equals(right.get(i).erasure().fullyQualifiedName())) {
+        return false;
+      }
+    }
+    return left.size() == right.size();
   }
 
   /** The declared return type of the method a return statement belongs to; none inside a lambda. */
@@ -267,6 +455,16 @@ final class CastChecks {
 
   static String castMessage(ExpressionTree cast) {
     return "Unnecessary cast from " + displayName(((TypeCastTree) cast).expression().symbolType()) + " to " + displayName(cast.symbolType());
+  }
+
+  /** Whether the operand is {@code new Type<>(..)}: its type arguments are inferred, so converting it to a parameterized type is unchecked. */
+  static boolean isDiamondCreation(ExpressionTree tree) {
+    ExpressionTree expression = tree;
+    while (expression instanceof ParenthesizedTree parenthesized) {
+      expression = parenthesized.expression();
+    }
+    return expression instanceof NewClassTree creation && creation.identifier() instanceof org.sonar.plugins.java.api.tree.ParameterizedTypeTree parameterized
+      && parameterized.typeArguments().isEmpty();
   }
 
   static boolean isWideningPrimitiveCast(ExpressionTree tree) {
