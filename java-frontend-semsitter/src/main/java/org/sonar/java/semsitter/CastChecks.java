@@ -235,21 +235,9 @@ final class CastChecks {
    * phases. Like ECJ, the other reference casts among the arguments are dropped with it.
    */
   private static boolean resolvesWithoutCast(Symbol.MethodSymbol method, List<Symbol.MethodSymbol> candidates, Arguments arguments, Tree cast) {
-    List<Type> types = new ArrayList<>();
-    for (Tree written : arguments) {
-      ExpressionTree expression = ExpressionUtils.skipParentheses((ExpressionTree) written);
-      if (written == cast && expression instanceof TypeCastTree typeCast && typeCast.expression().symbolType().isNullType()) {
-        // the compiler tolerates a cast of a null argument
-        return false;
-      }
-      if (expression instanceof TypeCastTree typeCast && (written == cast || isReferenceCast(typeCast))) {
-        expression = typeCast.expression();
-      }
-      Type type = expression.symbolType();
-      if (type.isUnknown() || expression instanceof LambdaExpressionTree || expression instanceof MethodReferenceTree) {
-        return false;
-      }
-      types.add(type);
+    List<Type> types = typesWithoutCasts(arguments, cast);
+    if (types == null) {
+      return false;
     }
     for (int phase = 0; phase < 2; phase++) {
       int current = phase;
@@ -260,6 +248,28 @@ final class CastChecks {
       }
     }
     return false;
+  }
+
+  /** The argument types with the casts dropped, or null when one is not known or the checked cast is of a null argument. */
+  @CheckForNull
+  private static List<Type> typesWithoutCasts(Arguments arguments, Tree cast) {
+    List<Type> types = new ArrayList<>();
+    for (Tree written : arguments) {
+      ExpressionTree expression = ExpressionUtils.skipParentheses((ExpressionTree) written);
+      if (expression instanceof TypeCastTree typeCast && (written == cast || isReferenceCast(typeCast))) {
+        if (written == cast && typeCast.expression().symbolType().isNullType()) {
+          // the compiler tolerates a cast of a null argument
+          return null;
+        }
+        expression = typeCast.expression();
+      }
+      Type type = expression.symbolType();
+      if (type.isUnknown() || expression instanceof LambdaExpressionTree || expression instanceof MethodReferenceTree) {
+        return null;
+      }
+      types.add(type);
+    }
+    return types;
   }
 
   private static boolean isReferenceCast(TypeCastTree cast) {
