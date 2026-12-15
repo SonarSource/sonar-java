@@ -281,7 +281,23 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     public void visitNewClass(NewClassTree tree) {
       scan(tree.enclosingExpression());
       scan(tree.arguments());
+      scanAnonymousInitializers(tree.classBody());
       addAll(tree.methodSymbol());
+    }
+
+    private void scanAnonymousInitializers(ClassTree body) {
+      if (body == null) {
+        return;
+      }
+      for (Tree member : body.members()) {
+        if (member.is(Tree.Kind.INITIALIZER) || isInstanceField(member)) {
+          scan(member);
+        }
+      }
+    }
+
+    private static boolean isInstanceField(Tree member) {
+      return member instanceof VariableTree variable && !variable.symbol().isStatic();
     }
 
     @Override

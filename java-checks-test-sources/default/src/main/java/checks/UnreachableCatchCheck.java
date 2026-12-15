@@ -390,4 +390,42 @@ public class UnreachableCatchCheck {
   void takeNoArgs() {
   }
 
+  void anonymousInitializerThrows() {
+    try {
+      new Closeable() {
+        int value = throwingIo();
+
+        {
+          if (value == 0) {
+            throw new IOException();
+          }
+        }
+
+        @Override
+        public void close() {
+        }
+
+        int throwingIo() throws IOException {
+          throw new IOException();
+        }
+      };
+      throw new FileNotFoundException();
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Compliant, the instance initializer throws IOException
+    }
+  }
+
+  void anonymousMethodDoesNotEscape() {
+    try {
+      new Object() {
+        void hidden() throws IOException {
+          throw new IOException();
+        }
+      };
+      throw new FileNotFoundException();
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+  }
+
 }
