@@ -237,22 +237,49 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     }
 
     private boolean addCloseFromInterfaces(Symbol.TypeSymbol start) {
+      List<Symbol.TypeSymbol> declaring = new ArrayList<>();
       for (Type supertype : start.superTypes()) {
-        if (supertype.symbol().isInterface() && addDeclaredClose(supertype.symbol())) {
-          return true;
+        Symbol.TypeSymbol symbol = supertype.symbol();
+        if (symbol.isInterface() && closeMethod(symbol) != null) {
+          declaring.add(symbol);
         }
       }
-      return false;
+      List<Symbol.TypeSymbol> mostSpecific = mostSpecific(declaring);
+      if (mostSpecific.isEmpty()) {
+        return false;
+      }
+      mostSpecific.forEach(this::addDeclaredClose);
+      return true;
+    }
+
+    private static List<Symbol.TypeSymbol> mostSpecific(List<Symbol.TypeSymbol> declaring) {
+      List<Symbol.TypeSymbol> result = new ArrayList<>();
+      for (Symbol.TypeSymbol candidate : declaring) {
+        boolean dominated = declaring.stream()
+          .anyMatch(other -> other != candidate && other.type().isSubtypeOf(candidate.type()));
+        if (!dominated) {
+          result.add(candidate);
+        }
+      }
+      return result;
     }
 
     private boolean addDeclaredClose(Symbol.TypeSymbol owner) {
+      Symbol.MethodSymbol method = closeMethod(owner);
+      if (method == null) {
+        return false;
+      }
+      addAll(method);
+      return true;
+    }
+
+    private static Symbol.MethodSymbol closeMethod(Symbol.TypeSymbol owner) {
       for (Symbol member : owner.memberSymbols()) {
         if (member instanceof Symbol.MethodSymbol method && "close".equals(method.name()) && method.parameterTypes().isEmpty()) {
-          addAll(method);
-          return true;
+          return method;
         }
       }
-      return false;
+      return null;
     }
 
     private void addAll(Symbol.MethodSymbol method) {
