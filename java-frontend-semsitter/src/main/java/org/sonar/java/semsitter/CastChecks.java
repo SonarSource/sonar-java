@@ -230,12 +230,19 @@ final class CastChecks {
     return index < declared.size() && declared.get(index).get("args") instanceof com.google.gson.JsonArray args && !args.isEmpty();
   }
 
-  /** Whether the call, with the cast argument typed as its operand, is still resolved to {@code method} by the strict and loose phases. */
+  /**
+   * Whether the call, with the cast argument typed as its operand, is still resolved to {@code method} by the strict and loose
+   * phases. Like ECJ, the other reference casts among the arguments are dropped with it.
+   */
   private static boolean resolvesWithoutCast(Symbol.MethodSymbol method, List<Symbol.MethodSymbol> candidates, Arguments arguments, Tree cast) {
     List<Type> types = new ArrayList<>();
     for (Tree written : arguments) {
       ExpressionTree expression = ExpressionUtils.skipParentheses((ExpressionTree) written);
-      if (written == cast && expression instanceof TypeCastTree typeCast) {
+      if (written == cast && expression instanceof TypeCastTree typeCast && typeCast.expression().symbolType().isNullType()) {
+        // the compiler tolerates a cast of a null argument
+        return false;
+      }
+      if (expression instanceof TypeCastTree typeCast && (written == cast || isReferenceCast(typeCast))) {
         expression = typeCast.expression();
       }
       Type type = expression.symbolType();
@@ -253,6 +260,11 @@ final class CastChecks {
       }
     }
     return false;
+  }
+
+  private static boolean isReferenceCast(TypeCastTree cast) {
+    Type operand = cast.expression().symbolType();
+    return !cast.symbolType().isPrimitive() && !operand.isPrimitive() && !operand.isNullType();
   }
 
   private static boolean sameParameters(Symbol.MethodSymbol first, Symbol.MethodSymbol second) {
