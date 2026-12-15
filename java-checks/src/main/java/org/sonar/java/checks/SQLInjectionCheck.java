@@ -545,7 +545,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
    * passes a fixed-content argument for it. Any other use of the method, such as a method reference, makes it unknown.
    */
   private static boolean isFixedPrivateMethodParameter(Symbol symbol, Scope scope) {
-    if (!scope.canFollow() || symbol.type().isArray() || isReassigned(symbol)) {
+    if (!scope.canFollow() || !symbol.isParameter() || symbol.type().isArray() || isReassigned(symbol)) {
       return false;
     }
     PrivateMethodCalls calls = privateMethodCalls(symbol);
