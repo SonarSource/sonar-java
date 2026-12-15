@@ -24,6 +24,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
@@ -55,6 +56,7 @@ import org.sonar.plugins.java.api.tree.VariableTree;
 @Rule(key = "S4970")
 public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
+  private static final String JAVA_LANG_THROWABLE = "java.lang.Throwable";
   private static final Comparator<Location> LOCATION_COMPARATOR = Comparator.comparing(loc -> Position.startOf(loc.syntaxNode));
 
   @Override
@@ -137,11 +139,11 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
     private static boolean isCheckedException(Type type) {
       return type.isClass()
-        && type.isSubtypeOf("java.lang.Throwable")
+        && type.isSubtypeOf(JAVA_LANG_THROWABLE)
         && !type.isSubtypeOf("java.lang.RuntimeException")
         && !type.isSubtypeOf("java.lang.Error")
         && !type.is("java.lang.Exception")
-        && !type.is("java.lang.Throwable");
+        && !type.is(JAVA_LANG_THROWABLE);
     }
   }
 
@@ -337,7 +339,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
 
     private void addTypeVariable(Type type) {
       List<Type> bounds = type.bounds().stream()
-        .filter(bound -> bound.isTypeVar() || bound.isSubtypeOf("java.lang.Throwable"))
+        .filter(bound -> bound.isTypeVar() || bound.isSubtypeOf(JAVA_LANG_THROWABLE))
         .toList();
       if (bounds.isEmpty()) {
         unknown = true;
@@ -360,7 +362,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       addAll(tree.methodSymbol());
     }
 
-    private void scanAnonymousInitializers(ClassTree body) {
+    private void scanAnonymousInitializers(@Nullable ClassTree body) {
       if (body == null) {
         return;
       }
@@ -422,7 +424,7 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
       return catchBody;
     }
 
-    private static boolean completesNormally(Tree tree) {
+    private static boolean completesNormally(@Nullable Tree tree) {
       if (tree == null) {
         return true;
       }
