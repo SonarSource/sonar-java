@@ -390,6 +390,14 @@ public class UnreachableCatchCheck {
   void takeNoArgs() {
   }
 
+  <E extends FileNotFoundException> void typeVariableBound(E exception) {
+    try {
+      throw exception;
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+  }
+
   void finallyDiscardsTryAndCatch() {
     try {
       try {

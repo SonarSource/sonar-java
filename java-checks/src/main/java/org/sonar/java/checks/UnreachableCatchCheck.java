@@ -294,11 +294,30 @@ public class UnreachableCatchCheck extends IssuableSubscriptionVisitor {
     }
 
     private void add(Type type) {
-      if (type.isUnknown() || !type.isClass()) {
+      if (type.isUnknown()) {
         unknown = true;
-      } else {
-        thrown.add(type);
+        return;
       }
+      if (type.isTypeVar()) {
+        addTypeVariable(type);
+        return;
+      }
+      if (!type.isClass()) {
+        unknown = true;
+        return;
+      }
+      thrown.add(type);
+    }
+
+    private void addTypeVariable(Type type) {
+      List<Type> bounds = type.bounds().stream()
+        .filter(bound -> bound.isTypeVar() || bound.isSubtypeOf("java.lang.Throwable"))
+        .toList();
+      if (bounds.isEmpty()) {
+        unknown = true;
+        return;
+      }
+      bounds.forEach(this::add);
     }
 
     @Override
