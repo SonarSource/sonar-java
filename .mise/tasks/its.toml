@@ -1,0 +1,11 @@
+["doctor:test:its"]
+extends = "doctor-check"
+vars = { check = '{{ vars.its_ready }}', cache = '{{ vars.maven_ready }}' }
+
+["test:its:plugin"]
+description = "Run the plugin integration tests on the plugin of sonar-java-plugin/target (set SONAR_RUNTIME_VERSION to change the SonarQube version)"
+dir = "its/plugin"
+depends = ["deps:repox-warn", "deps:maven-warn", "deps:github-warn"]
+tools = { java = "21" }
+shell = "bash -c"
+run = '{{ vars.github_token }} && mvn {{ vars.its_orchestrator }} package {{ vars.its_args }} -Pit-plugin -Dparallel=classes -DuseUnlimitedThreads=true'
