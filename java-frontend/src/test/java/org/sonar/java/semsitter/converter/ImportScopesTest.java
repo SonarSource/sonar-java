@@ -16,14 +16,12 @@
  */
 package org.sonar.java.semsitter.converter;
 
-import org.sonar.java.semsitter.JTypeFixtures;
-
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.UnaryOperator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import org.sonar.java.semsitter.JTypeFixtures;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.ClassTree;
@@ -34,6 +32,8 @@ import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.sonar.java.semsitter.converter.ConversionStateFixtures.convert;
+import static org.sonar.java.semsitter.converter.ConversionStateFixtures.parse;
 
 class ImportScopesTest {
 
@@ -85,14 +85,12 @@ class ImportScopesTest {
     }
     """;
 
-  @TempDir
-  Path baseDir;
-
   private CompilationUnitTree unit;
 
   @BeforeEach
-  void parse() throws Exception {
-    unit = (CompilationUnitTree) JTypeFixtures.parseWithEcj(baseDir, "p/A", SOURCE).get();
+  void parseSource() {
+    JTypeFixtures.ServerDocument parsed = parse("p/A.java", SOURCE, 21);
+    unit = convert(parsed, UnaryOperator.identity(), 21);
   }
 
   @Test
