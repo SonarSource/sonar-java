@@ -70,11 +70,16 @@ class OverloadRankingTest {
   }
 
   @Test
-  void more_specific_with_other_arity_is_more_specific() {
+  void more_specific_compares_varargs_overloads_independently_of_order() {
     JMethodSymbol format = fixtures.method(STRING, "format", STRING, "java.lang.Object[]");
     JMethodSymbol localized = fixtures.method(STRING, "format", "java.util.Locale", STRING, "java.lang.Object[]");
+    JMethodSymbol onlyVarargs = varargs("java.lang.Object[]");
+    JMethodSymbol stringThenVarargs = varargs(STRING, "java.lang.Object[]");
 
-    assertThat(OverloadRanking.moreSpecific(format, localized)).isTrue();
+    assertThat(OverloadRanking.moreSpecific(format, localized)).isFalse();
+    assertThat(OverloadRanking.moreSpecific(localized, format)).isFalse();
+    assertThat(OverloadRanking.moreSpecific(stringThenVarargs, onlyVarargs)).isTrue();
+    assertThat(OverloadRanking.moreSpecific(onlyVarargs, stringThenVarargs)).isFalse();
     assertThat(OverloadRanking.moreSpecific(valueOf(OBJECT), valueOf("int"))).isFalse();
   }
 
