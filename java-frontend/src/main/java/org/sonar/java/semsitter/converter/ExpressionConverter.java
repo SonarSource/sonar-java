@@ -181,7 +181,7 @@ final class ExpressionConverter extends ConverterPart {
     ExpressionTree left = expression(requiredField(node, "left", firstNamed(node)));
     ExpressionTree right = expression(requiredField(node, RIGHT, lastNamed(node)));
     BinaryExpressionTreeImpl tree = new BinaryExpressionTreeImpl(binaryKind(text), left, token(operator), right);
-    ascribe(tree, binaryType(text, left.symbolType(), right.symbolType()));
+    ascribe(tree, binaryType(sema, text, left.symbolType(), right.symbolType()));
     return tree;
   }
 
