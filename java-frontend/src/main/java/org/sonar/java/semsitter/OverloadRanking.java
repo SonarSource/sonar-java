@@ -45,15 +45,33 @@ public final class OverloadRanking {
   public static boolean moreSpecific(Symbol.MethodSymbol method, Symbol.MethodSymbol other) {
     List<Type> mine = method.parameterTypes();
     List<Type> theirs = other.parameterTypes();
-    if (mine.size() != theirs.size()) {
+    if (mine.size() == theirs.size()) {
+      for (int i = 0; i < mine.size(); i++) {
+        if (!mine.get(i).erasure().isSubtypeOf(theirs.get(i).erasure())) {
+          return false;
+        }
+      }
       return true;
     }
+    if (!other.isVarArgsMethod() || mine.size() < theirs.size()) {
+      return false;
+    }
     for (int i = 0; i < mine.size(); i++) {
-      if (!mine.get(i).erasure().isSubtypeOf(theirs.get(i).erasure())) {
+      Type myParam = varargsParameter(method, mine, i);
+      Type theirParam = varargsParameter(other, theirs, i);
+      if (!myParam.erasure().isSubtypeOf(theirParam.erasure())) {
         return false;
       }
     }
     return true;
+  }
+
+  private static Type varargsParameter(Symbol.MethodSymbol method, List<Type> parameters, int index) {
+    if (method.isVarArgsMethod() && index >= parameters.size() - 1) {
+      Type last = parameters.get(parameters.size() - 1);
+      return last instanceof Type.ArrayType array ? array.elementType() : last;
+    }
+    return parameters.get(index);
   }
 
   private static boolean convertible(Type argument, Type parameter, boolean boxing) {
