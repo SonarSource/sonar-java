@@ -22,7 +22,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 import org.sonarsource.semsitter.wire.Ref;
 
-import static org.sonar.java.semsitter.converter.CstNodes.isComment;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isComment;
 
 final class CstNode {
 
@@ -34,11 +34,11 @@ final class CstNode {
     this.proto = proto;
   }
 
-  String k() {
+  String kind() {
     return proto.getKind();
   }
 
-  String f() {
+  String field() {
     return proto.getField();
   }
 
@@ -83,7 +83,7 @@ final class CstNode {
 
   boolean unresolved() {
     if (proto.getRefsCount() == 0) {
-      return "type_identifier".equals(k());
+      return "type_identifier".equals(kind());
     }
     for (Ref ref : proto.getRefsList()) {
       if (BOUND.equals(ref.getOutcome())) {

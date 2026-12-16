@@ -60,19 +60,19 @@ import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonarsource.semsitter.wire.Document;
 
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.collectLeaves;
-import static org.sonar.java.semsitter.converter.CstNodes.dottedName;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.firstOf;
-import static org.sonar.java.semsitter.converter.CstNodes.firstProblem;
-import static org.sonar.java.semsitter.converter.CstNodes.isComment;
-import static org.sonar.java.semsitter.converter.CstNodes.keyword;
-import static org.sonar.java.semsitter.converter.CstNodes.lastKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
-import static org.sonar.java.semsitter.converter.CstNodes.setParents;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.collectLeaves;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.dottedName;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstProblem;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isComment;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.keyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.setParents;
 
 /**
  * Builds the SonarJava AST from one SemSitter CST document.
@@ -170,7 +170,7 @@ public final class SemSitterAstConverter extends ConverterPart {
 
   /** One top-level construct. */
   private TopLevel addTopLevel(CstNode child, List<ImportClauseTree> imports, List<Tree> types, List<Tree> compactMembers, boolean compact) {
-    return switch (child.k()) {
+    return switch (child.kind()) {
       case "package_declaration" -> new TopLevel(packageDeclaration(child), null, compact);
       case "module_declaration" -> new TopLevel(null, moduleDeclaration(child), compact);
       case "import_declaration" -> {
@@ -212,12 +212,12 @@ public final class SemSitterAstConverter extends ConverterPart {
     CstNode body = requiredField(node, "body", childKind(node, "module_body"));
     List<ModuleDirectiveTree> directives = new ArrayList<>();
     for (CstNode child : body.children()) {
-      if (child.k().endsWith("_module_directive")) {
+      if (child.kind().endsWith("_module_directive")) {
         directives.add(moduleDirective(child));
       }
     }
     return new ModuleDeclarationTreeImpl(
-      node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(members()::annotation).toList(),
+      node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(members()::annotation).toList(),
       optionalToken(node, "open"),
       token(required(node, MODULE)),
       moduleName(requiredField(node, "name", firstNamed(node))),
@@ -229,7 +229,7 @@ public final class SemSitterAstConverter extends ConverterPart {
   private ModuleDirectiveTree moduleDirective(CstNode node) {
     InternalSyntaxToken keyword = token(node.children().get(0));
     InternalSyntaxToken semicolon = token(required(node, ";"));
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case "requires_module_directive" ->
         new RequiresDirectiveTreeImpl(keyword, requiresModifiers(node), moduleName(requiredField(node, MODULE, lastNamed(node))), semicolon);
       case "exports_module_directive" -> new ExportsDirectiveTreeImpl(keyword, directivePackage(node), optionalToken(node, "to"), moduleNames(node), semicolon);
@@ -247,7 +247,7 @@ public final class SemSitterAstConverter extends ConverterPart {
   private ModifiersTreeImpl requiresModifiers(CstNode node) {
     List<ModifierTree> modifiers = new ArrayList<>();
     for (CstNode child : node.children()) {
-      if ("requires_modifier".equals(child.k())) {
+      if ("requires_modifier".equals(child.kind())) {
         CstNode keyword = child.children().get(0);
         modifiers.add(new ModifierKeywordTreeImpl("static".equals(keyword.text()) ? Modifier.STATIC : Modifier.TRANSITIVE, token(keyword)));
       }
@@ -258,7 +258,7 @@ public final class SemSitterAstConverter extends ConverterPart {
   private ModuleNameListTreeImpl moduleNames(CstNode node) {
     ModuleNameListTreeImpl names = ModuleNameListTreeImpl.emptyList();
     for (CstNode child : node.children()) {
-      if ("modules".equals(child.f())) {
+      if ("modules".equals(child.field())) {
         names.add(moduleName(child));
       } else if (",".equals(child.text())) {
         names.separators().add(token(child));
@@ -289,7 +289,7 @@ public final class SemSitterAstConverter extends ConverterPart {
   }
 
   private void addModuleName(ModuleNameTreeImpl name, CstNode node) {
-    if ("scoped_identifier".equals(node.k())) {
+    if ("scoped_identifier".equals(node.kind())) {
       addModuleName(name, requiredField(node, "scope", firstNamed(node)));
       name.add(new IdentifierTreeImpl(token(requiredField(node, "name", lastNamed(node)))));
     } else {

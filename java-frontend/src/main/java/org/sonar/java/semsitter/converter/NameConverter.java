@@ -41,19 +41,19 @@ import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.Bindings.literal;
-import static org.sonar.java.semsitter.converter.CstNodes.compoundName;
-import static org.sonar.java.semsitter.converter.CstNodes.dottedName;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.keyword;
-import static org.sonar.java.semsitter.converter.CstNodes.lastKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.receiverKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.same;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.literal;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.compoundName;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.dottedName;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.keyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.receiverKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.same;
 /** Translates and resolves identifiers, qualified names, member selects and literals. */
 final class NameConverter extends ConverterPart {
 
@@ -65,16 +65,16 @@ final class NameConverter extends ConverterPart {
   }
 
   ExpressionTree primary(CstNode node) {
-    if ("this".equals(node.k())) {
+    if ("this".equals(node.kind())) {
       return thisKeyword(node);
     }
-    if (SUPER.equals(node.k())) {
+    if (SUPER.equals(node.kind())) {
       return superKeyword(node);
     }
-    if ("true".equals(node.k()) || "false".equals(node.k())) {
+    if ("true".equals(node.kind()) || "false".equals(node.kind())) {
       return literal(Tree.Kind.BOOLEAN_LITERAL, token(node), sema.getClassType("boolean"));
     }
-    if ("null_literal".equals(node.k())) {
+    if ("null_literal".equals(node.kind())) {
       return literal(Tree.Kind.NULL_LITERAL, token(node), JType.nullType(sema));
     }
     IdentifierTreeImpl identifier = identifier(node);
@@ -85,10 +85,10 @@ final class NameConverter extends ConverterPart {
         bindType(identifier, type);
       }
     }
-    if (!state.naming && identifier.symbol().isUnknown() && node.unresolved() && !"type_identifier".equals(node.k())) {
+    if (!state.naming && identifier.symbol().isUnknown() && node.unresolved() && !"type_identifier".equals(node.kind())) {
       unresolvedField(identifier);
     }
-    if (!state.naming && "type_identifier".equals(node.k())) {
+    if (!state.naming && "type_identifier".equals(node.kind())) {
       preferSingleImport(identifier);
       recoverType(identifier);
     }
@@ -290,7 +290,7 @@ final class NameConverter extends ConverterPart {
   }
 
   IdentifierTreeImpl identifier(CstNode node) {
-    String text = node.text().isEmpty() ? node.k() : node.text();
+    String text = node.text().isEmpty() ? node.kind() : node.text();
     InternalSyntaxToken token = state.tokens.getOrDefault(node.proto, new InternalSyntaxToken(node.line(), node.col(), text, List.of(), false));
     return new IdentifierTreeImpl(token, state.unnamedVariables && "_".equals(text));
   }
@@ -324,7 +324,7 @@ final class NameConverter extends ConverterPart {
     if (!state.naming) {
       resolveMemberSelect(qualifier, identifier);
     }
-    List<AnnotationTree> annotations = node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(members()::annotation).toList();
+    List<AnnotationTree> annotations = node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(members()::annotation).toList();
     if (!annotations.isEmpty()) {
       identifier.complete(annotations);
     }

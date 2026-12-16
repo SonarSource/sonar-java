@@ -43,20 +43,20 @@ import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.ParameterizedTypeTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.argumentTypes;
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.Bindings.bindMethod;
-import static org.sonar.java.semsitter.converter.Bindings.functionArguments;
-import static org.sonar.java.semsitter.converter.Bindings.usageId;
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.lastKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.argumentTypes;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.bindMethod;
+import static org.sonar.java.semsitter.converter.BindingUtils.functionArguments;
+import static org.sonar.java.semsitter.converter.BindingUtils.usageId;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates method invocations, instance and array creations, and array accesses. */
 final class InvocationConverter extends ConverterPart {
@@ -260,7 +260,7 @@ final class InvocationConverter extends ConverterPart {
     List<ArrayDimensionTree> dims = new ArrayList<>();
     for (CstNode child : node.children()) {
       // sized dimensions, then unsized ones: new byte[n][]
-      if ("dimensions_expr".equals(child.k()) || "dimensions".equals(child.k())) {
+      if ("dimensions_expr".equals(child.kind()) || "dimensions".equals(child.kind())) {
         dims.addAll(typeTrees().dimensions(child));
       }
     }

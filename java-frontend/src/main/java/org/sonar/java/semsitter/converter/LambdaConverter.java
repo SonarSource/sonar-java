@@ -49,15 +49,15 @@ import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.Bindings.variableType;
-import static org.sonar.java.semsitter.converter.CstNodes.firstOf;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.lastOf;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.variableType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates lambdas, method references and patterns. */
 final class LambdaConverter extends ConverterPart {
@@ -166,14 +166,14 @@ final class LambdaConverter extends ConverterPart {
   }
 
   PatternTree pattern(CstNode node) {
-    if (RECORD_PATTERN.equals(node.k())) {
+    if (RECORD_PATTERN.equals(node.kind())) {
       return recordPattern(node);
     }
     CstNode nested = firstOf(node, RECORD_PATTERN, "type_pattern", "pattern", "underscore_pattern");
     if (nested != null) {
       return pattern(nested);
     }
-    if ("underscore_pattern".equals(node.k())) {
+    if ("underscore_pattern".equals(node.kind())) {
       return new TypePatternTreeImpl(new VariableTreeImpl(new IdentifierTreeImpl(token(node), true)), Type.UNKNOWN);
     }
     CstNode name = lastOf(node, "identifier");
@@ -189,7 +189,7 @@ final class LambdaConverter extends ConverterPart {
     CstNode body = required(node, "record_pattern_body");
     List<PatternTree> patterns = new ArrayList<>();
     for (CstNode child : body.children()) {
-      if ("record_pattern_component".equals(child.k()) || RECORD_PATTERN.equals(child.k())) {
+      if ("record_pattern_component".equals(child.kind()) || RECORD_PATTERN.equals(child.kind())) {
         patterns.add(pattern(child));
       }
     }
@@ -280,10 +280,10 @@ final class LambdaConverter extends ConverterPart {
     CstNode formals = requiredField(node, "parameters", null);
     InternalSyntaxToken open = null;
     InternalSyntaxToken close = null;
-    if ("formal_parameters".equals(formals.k()) || "inferred_parameters".equals(formals.k())) {
+    if ("formal_parameters".equals(formals.kind()) || "inferred_parameters".equals(formals.kind())) {
       open = optionalToken(formals, "(");
       close = optionalToken(formals, ")");
-      if ("formal_parameters".equals(formals.k())) {
+      if ("formal_parameters".equals(formals.kind())) {
         parameters.addAll(members().parameters(formals));
       } else {
         parameters.addAll(inferredParameters(formals));
@@ -292,7 +292,7 @@ final class LambdaConverter extends ConverterPart {
       parameters.add(untypedParameter(formals));
     }
     CstNode body = requiredField(node, "body", lastNamed(node));
-    Tree lambdaBody = "block".equals(body.k()) ? statements().block(body) : expressions().expression(body);
+    Tree lambdaBody = "block".equals(body.kind()) ? statements().block(body) : expressions().expression(body);
     LambdaExpressionTreeImpl tree = new LambdaExpressionTreeImpl(open, parameters, close, token(required(node, "->")), lambdaBody);
     state.deferred.add(() -> parameters.forEach(parameter -> {
       if (parameter.type() instanceof InferedTypeTree inferred && inferred.symbolType().isUnknown() && !parameter.symbol().type().isUnknown()) {
@@ -312,7 +312,7 @@ final class LambdaConverter extends ConverterPart {
   private List<VariableTreeImpl> inferredParameters(CstNode formals) {
     List<VariableTreeImpl> inferred = new ArrayList<>();
     for (CstNode child : formals.children()) {
-      if ("identifier".equals(child.k())) {
+      if ("identifier".equals(child.kind())) {
         inferred.add(untypedParameter(child));
       } else if (",".equals(child.text())) {
         inferred.get(inferred.size() - 1).setEndToken(token(child));

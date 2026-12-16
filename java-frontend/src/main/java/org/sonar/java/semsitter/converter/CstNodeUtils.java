@@ -32,17 +32,17 @@ import org.sonar.plugins.java.api.tree.Modifier;
 import org.sonar.plugins.java.api.tree.Tree;
 
 /** Navigation helpers over SemSitter CST nodes. */
-final class CstNodes {
+final class CstNodeUtils {
 
   private static final String IDENTIFIER = "identifier";
   private static final String TYPE_IDENTIFIER = "type_identifier";
 
-  private CstNodes() {
+  private CstNodeUtils() {
   }
 
   @Nullable
   static CstNode firstProblem(CstNode node) {
-    if ("ERROR".equals(node.k()) || node.missing()) {
+    if ("ERROR".equals(node.kind()) || node.missing()) {
       return node;
     }
     for (org.sonarsource.semsitter.wire.Node child : node.proto.getChildrenList()) {
@@ -55,7 +55,7 @@ final class CstNodes {
   }
 
   static void collectLeaves(CstNode node, List<CstNode> leaves) {
-    if (isComment(node) || node.allChildren().isEmpty() || isLiteral(node.k())) {
+    if (isComment(node) || node.allChildren().isEmpty() || isLiteral(node.kind())) {
       if (!node.text().isEmpty()) {
         leaves.add(node);
       }
@@ -73,14 +73,14 @@ final class CstNodes {
     if (",".equals(next.text())) {
       return next;
     }
-    if ("enum_body_declarations".equals(next.k())) {
+    if ("enum_body_declarations".equals(next.kind())) {
       return next.children().get(0);
     }
     return null;
   }
 
   static boolean nextIsGroup(List<CstNode> siblings, int index) {
-    return "switch_block_statement_group".equals(siblings.get(index + 1).k());
+    return "switch_block_statement_group".equals(siblings.get(index + 1).kind());
   }
 
   static String dottedName(ExpressionTree tree) {
@@ -101,7 +101,7 @@ final class CstNodes {
   }
 
   static boolean compoundName(CstNode node) {
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case "scoped_type_identifier", "scoped_identifier", "generic_type", "field_access" -> true;
       default -> false;
     };
@@ -144,7 +144,7 @@ final class CstNodes {
   }
 
   static boolean isComment(CstNode node) {
-    return "line_comment".equals(node.k()) || "block_comment".equals(node.k());
+    return "line_comment".equals(node.kind()) || "block_comment".equals(node.kind());
   }
 
   static InternalSyntaxToken closingAngle(CstNode node) {
@@ -155,7 +155,7 @@ final class CstNodes {
   @Nullable
   static CstNode keyword(CstNode node, String text) {
     for (CstNode child : node.children()) {
-      if (text.equals(child.text()) || text.equals(child.k())) {
+      if (text.equals(child.text()) || text.equals(child.kind())) {
         return child;
       }
     }
@@ -184,7 +184,7 @@ final class CstNodes {
   @Nullable
   static CstNode field(CstNode node, String name) {
     for (CstNode child : node.children()) {
-      if (name.equals(child.f())) {
+      if (name.equals(child.field())) {
         return child;
       }
     }
@@ -202,7 +202,7 @@ final class CstNodes {
   @Nullable
   static CstNode childKind(CstNode node, String kind) {
     for (CstNode child : node.children()) {
-      if (kind.equals(child.k())) {
+      if (kind.equals(child.kind())) {
         return child;
       }
     }
@@ -213,7 +213,7 @@ final class CstNodes {
   static CstNode firstOf(CstNode node, String... kinds) {
     for (CstNode child : node.children()) {
       for (String kind : kinds) {
-        if (kind.equals(child.k())) {
+        if (kind.equals(child.kind())) {
           return child;
         }
       }
@@ -225,7 +225,7 @@ final class CstNodes {
   static CstNode lastOf(CstNode node, String kind) {
     CstNode found = null;
     for (CstNode child : node.children()) {
-      if (kind.equals(child.k())) {
+      if (kind.equals(child.kind())) {
         found = child;
       }
     }
@@ -241,8 +241,8 @@ final class CstNodes {
   @Nullable
   static CstNode firstNamed(CstNode node) {
     for (CstNode child : node.children()) {
-      if ((!child.text().equals(child.k()) || child.k().contains("_"))
-        && (!child.children().isEmpty() || child.k().contains("_") || IDENTIFIER.equals(child.k()) || TYPE_IDENTIFIER.equals(child.k()))) {
+      if ((!child.text().equals(child.kind()) || child.kind().contains("_"))
+        && (!child.children().isEmpty() || child.kind().contains("_") || IDENTIFIER.equals(child.kind()) || TYPE_IDENTIFIER.equals(child.kind()))) {
         return child;
       }
     }
@@ -250,14 +250,14 @@ final class CstNodes {
   }
 
   static boolean isAnnotation(CstNode node) {
-    return "annotation".equals(node.k()) || "marker_annotation".equals(node.k());
+    return "annotation".equals(node.kind()) || "marker_annotation".equals(node.kind());
   }
 
   static CstNode lastNamed(CstNode node) {
     List<CstNode> children = node.children();
     for (int i = children.size() - 1; i >= 0; i--) {
       CstNode child = children.get(i);
-      if (child.k().contains("_") || IDENTIFIER.equals(child.k())) {
+      if (child.kind().contains("_") || IDENTIFIER.equals(child.kind())) {
         return child;
       }
     }
@@ -267,7 +267,7 @@ final class CstNodes {
   @Nullable
   static CstNode firstType(CstNode node) {
     for (CstNode child : node.children()) {
-      if (isTypeKind(child.k())) {
+      if (isTypeKind(child.kind())) {
         return child;
       }
     }

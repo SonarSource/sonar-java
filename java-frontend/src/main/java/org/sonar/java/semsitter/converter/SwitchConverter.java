@@ -42,15 +42,15 @@ import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.PatternTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.switchResultType;
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.keyword;
-import static org.sonar.java.semsitter.converter.CstNodes.nextIsGroup;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.switchResultType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.keyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.nextIsGroup;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates try statements, switch statements and switch expressions. */
 final class SwitchConverter extends ConverterPart {
@@ -80,9 +80,9 @@ final class SwitchConverter extends ConverterPart {
 
   private void addResources(ResourceListTreeImpl resources, CstNode resourceNode) {
     for (CstNode child : resourceNode.children()) {
-      if ("resource".equals(child.k()) && field(child, "name") == null) {
+      if ("resource".equals(child.kind()) && field(child, "name") == null) {
         resources.add(expressions().expression(firstNamed(child)));
-      } else if ("resource".equals(child.k())) {
+      } else if ("resource".equals(child.kind())) {
         VariableTreeImpl resource = members().variable(child);
         // A resource variable is implicitly final.
         if (resource.symbol() instanceof JSymbol symbol) {
@@ -98,7 +98,7 @@ final class SwitchConverter extends ConverterPart {
   private List<org.sonar.plugins.java.api.tree.CatchTree> catches(CstNode node) {
     List<org.sonar.plugins.java.api.tree.CatchTree> catches = new ArrayList<>();
     for (CstNode child : node.children()) {
-      if ("catch_clause".equals(child.k())) {
+      if ("catch_clause".equals(child.kind())) {
         state.scopes.addFirst(new HashMap<>());
         try {
           VariableTreeImpl variable = members().variable(required(child, "catch_formal_parameter"));
@@ -153,9 +153,9 @@ final class SwitchConverter extends ConverterPart {
     List<CstNode> children = body.children();
     for (int i = 0; i < children.size(); i++) {
       CstNode child = children.get(i);
-      if ("switch_rule".equals(child.k()) || "switch_block_statement_group".equals(child.k())) {
+      if ("switch_rule".equals(child.kind()) || "switch_block_statement_group".equals(child.kind())) {
         CaseGroupTreeImpl group = switchArm(child, carried);
-        if (group.body().isEmpty() && "switch_block_statement_group".equals(child.k()) && nextIsGroup(children, i)) {
+        if (group.body().isEmpty() && "switch_block_statement_group".equals(child.kind()) && nextIsGroup(children, i)) {
           carried = group.labels().stream().map(CaseLabelTreeImpl.class::cast).collect(Collectors.toCollection(ArrayList::new));
         } else {
           groups.add(group);
@@ -173,10 +173,10 @@ final class SwitchConverter extends ConverterPart {
     int i = 0;
     while (i < children.size()) {
       CstNode child = children.get(i);
-      if ("switch_label".equals(child.k())) {
+      if ("switch_label".equals(child.kind())) {
         i++;
         labels.add(caseLabel(child, token(children.get(i))));
-      } else if ("expression_statement".equals(child.k()) && "switch_rule".equals(node.k())) {
+      } else if ("expression_statement".equals(child.kind()) && "switch_rule".equals(node.kind())) {
         ExpressionStatementTreeImpl statement = statements().expressionStatement(child);
         body.add(new YieldStatementTreeImpl(null, statement.expression(), (InternalSyntaxToken) statement.semicolonToken()));
       } else {
@@ -204,12 +204,12 @@ final class SwitchConverter extends ConverterPart {
       if (caseLabel) {
         expressions.add(new DefaultPatternTreeImpl(token(child), Type.UNKNOWN));
       }
-    } else if ("pattern".equals(child.k()) || "record_pattern".equals(child.k()) || "type_pattern".equals(child.k())) {
+    } else if ("pattern".equals(child.kind()) || "record_pattern".equals(child.kind()) || "type_pattern".equals(child.kind())) {
       expressions.add(lambdas().pattern(child));
-    } else if ("guard".equals(child.k()) && !expressions.isEmpty() && expressions.get(expressions.size() - 1) instanceof PatternTree guarded) {
+    } else if ("guard".equals(child.kind()) && !expressions.isEmpty() && expressions.get(expressions.size() - 1) instanceof PatternTree guarded) {
       GuardedPatternTreeImpl pattern = new GuardedPatternTreeImpl(guarded, token(required(child, "when")), expressions().expression(firstNamed(child)), guarded.symbolType());
       expressions.set(expressions.size() - 1, pattern);
-    } else if ("null_literal".equals(child.k())) {
+    } else if ("null_literal".equals(child.kind())) {
       expressions.add(new NullPatternTreeImpl((LiteralTreeImpl) expressions().expression(child)));
     } else {
       expressions.add(expressions().expression(child));
