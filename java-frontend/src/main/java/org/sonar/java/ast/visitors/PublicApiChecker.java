@@ -137,6 +137,10 @@ public class PublicApiChecker {
       .reduce((first, second) -> second);
   }
 
+  /**
+   * Only compares the closest Javadoc with the one immediately before it. A blank line
+   * between them means the earlier comments may belong to a separate section.
+   */
   public static boolean hasDanglingJavadoc(Tree tree) {
     if (!tree.is(API_KINDS)) {
       return false;
