@@ -20,6 +20,7 @@ package org.sonar.java.semsitter.converter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
+import org.sonarsource.semsitter.wire.Node;
 import org.sonarsource.semsitter.wire.Ref;
 
 import static org.sonar.java.semsitter.converter.CstNodeUtils.isComment;
@@ -28,9 +29,9 @@ final class CstNode {
 
   private static final String BOUND = "bound";
 
-  final org.sonarsource.semsitter.wire.Node proto;
+  final Node proto;
 
-  CstNode(org.sonarsource.semsitter.wire.Node proto) {
+  CstNode(Node proto) {
     this.proto = proto;
   }
 

@@ -28,12 +28,13 @@ import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.JLabelSymbol;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonarsource.semsitter.wire.Node;
 
 /** State shared by the parts that translate one document. */
 final class ConversionState {
 
   final JSema sema;
-  final Map<org.sonarsource.semsitter.wire.Node, InternalSyntaxToken> tokens = new IdentityHashMap<>();
+  final Map<Node, InternalSyntaxToken> tokens = new IdentityHashMap<>();
   final Deque<JLabelSymbol> labels = new ArrayDeque<>();
   final Deque<Symbol.TypeSymbol> types = new ArrayDeque<>();
   InternalSyntaxToken eof = new InternalSyntaxToken(1, 0, "", List.of(), true);

@@ -30,6 +30,7 @@ import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.Modifier;
 import org.sonar.plugins.java.api.tree.Tree;
+import org.sonarsource.semsitter.wire.Node;
 
 /** Navigation helpers over SemSitter CST nodes. */
 final class CstNodeUtils {
@@ -45,7 +46,7 @@ final class CstNodeUtils {
     if ("ERROR".equals(node.kind()) || node.missing()) {
       return node;
     }
-    for (org.sonarsource.semsitter.wire.Node child : node.proto.getChildrenList()) {
+    for (Node child : node.proto.getChildrenList()) {
       CstNode problem = firstProblem(new CstNode(child));
       if (problem != null) {
         return problem;
