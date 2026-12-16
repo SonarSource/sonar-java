@@ -43,6 +43,8 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
 
   private static final String ORG_SLF4J_LOGGER = "org.slf4j.Logger";
   private static final String JAVA_UTIL_LOGGING_LOGGER = "java.util.logging.Logger";
+  private static final String LOGSTASH_STRUCTURED_ARGUMENT = "net.logstash.logback.argument.StructuredArgument";
+  private static final String LOGSTASH_MARKER = "net.logstash.logback.marker.LogstashMarker";
 
   private static final MethodMatchers TO_STRING = MethodMatchers.create()
     .ofAnyType().names("toString").addWithoutParametersMatcher().build();
@@ -212,7 +214,8 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
     if (transposedArgs == null) {
       return;
     }
-    if (indexes.isEmpty() && !transposedArgs.isEmpty()) {
+    List<ExpressionTree> structuredArgs = structuredArguments(mit, transposedArgs);
+    if (indexes.isEmpty() && transposedArgs.size() > structuredArgs.size()) {
       reportIssue(mit, "String contains no format specifiers.");
       return;
     }
@@ -221,7 +224,27 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       return;
     }
     checkToStringInvocation(transposedArgs);
-    verifyParameters(mit, transposedArgs, indexes);
+    verifyParameters(mit, transposedArgs, indexes, structuredArgs);
+  }
+
+  /**
+   * Returns the logstash structured arguments of an SLF4J logging call. The logstash encoder adds them to the logging event
+   * whether or not the message has a placeholder for them, so they are never unused. The factories of
+   * {@code net.logstash.logback.marker.Markers} return the type {@code LogstashMarker}, and all its implementations are
+   * structured arguments.
+   */
+  private static List<ExpressionTree> structuredArguments(MethodInvocationTree mit, List<ExpressionTree> args) {
+    if (!SLF4J_METHOD_MATCHERS.matches(mit)) {
+      return List.of();
+    }
+    return args.stream()
+      .filter(PrintfMisuseCheck::isStructuredArgument)
+      .toList();
+  }
+
+  private static boolean isStructuredArgument(ExpressionTree arg) {
+    Type type = arg.symbolType();
+    return type.isSubtypeOf(LOGSTASH_STRUCTURED_ARGUMENT) || type.isSubtypeOf(LOGSTASH_MARKER);
   }
 
   private boolean checkUnbalancedQuotes(MethodInvocationTree mit, String formatString) {
@@ -350,7 +373,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       .isPresent();
   }
 
-  private void verifyParameters(MethodInvocationTree mit, List<ExpressionTree> args, Set<Integer> indexes) {
+  private void verifyParameters(MethodInvocationTree mit, List<ExpressionTree> args, Set<Integer> indexes, List<ExpressionTree> structuredArgs) {
     List<ExpressionTree> unusedArgs = new ArrayList<>(args);
     for (int index : indexes) {
       if (index >= args.size()) {
@@ -359,6 +382,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       }
       unusedArgs.remove(args.get(index));
     }
+    unusedArgs.removeAll(structuredArgs);
     reportUnusedArgs(mit, args, unusedArgs);
   }
 

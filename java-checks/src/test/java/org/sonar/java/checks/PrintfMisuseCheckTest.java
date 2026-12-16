@@ -58,6 +58,23 @@ class PrintfMisuseCheckTest {
   }
 
   @Test
+  void test_logstash_structured_arguments() {
+    CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath("checks/PrintfMisuseCheckStructuredArgumentsSample.java"))
+      .withCheck(new PrintfMisuseCheck())
+      .verifyIssues();
+  }
+
+  @Test
+  void test_logstash_structured_arguments_without_semantic() {
+    CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath("checks/PrintfMisuseCheckStructuredArgumentsSample.java"))
+      .withCheck(new PrintfMisuseCheck())
+      .withoutSemantic()
+      .verifyNoIssues();
+  }
+
+  @Test
   void test_without_semantic() {
     CheckVerifier.newVerifier()
       .onFile(mainCodeSourcesPath("checks/PrintfMisuseCheckSampleWithoutSemantic.java"))
