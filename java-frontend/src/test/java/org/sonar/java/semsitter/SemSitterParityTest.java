@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.sonar.api.batch.fs.InputFile;
@@ -168,36 +169,711 @@ class SemSitterParityTest {
     assertThatThrownBy(result::get).isInstanceOf(com.sonar.sslr.api.RecognitionException.class);
   }
 
+  @Test
+  void imports_static_and_wildcard() throws Exception {
+    assertSameTree("""
+      package p;
+
+      import java.util.*;
+      import static java.lang.Math.max;
+      import static java.lang.Math.*;
+
+      class A {
+        double compute(List<Integer> values) {
+          int m = max(values.size(), 1);
+          return abs(-m) + PI;
+        }
+      }
+      """);
+  }
+
+  @Test
+  void annotations_declaration_and_usage() throws Exception {
+    assertSameTree("""
+      import java.lang.annotation.ElementType;
+      import java.lang.annotation.Target;
+      import java.util.List;
+
+      @interface Meta {
+        String value();
+        int[] nums() default {1, 2};
+      }
+
+      @Target(ElementType.TYPE_USE)
+      @interface TypeTag {}
+
+      @Meta(value = "a", nums = {3, 4})
+      class A {
+        @Deprecated
+        List<@TypeTag String> items;
+
+        @SuppressWarnings("unchecked")
+        void mark() {}
+      }
+      """);
+  }
+
+  @Test
+  void generics_wildcards_bounds_and_diamond() throws Exception {
+    assertSameTree("""
+      import java.util.ArrayList;
+      import java.util.List;
+
+      class Box<T extends Number & Comparable<T>> {
+        private final T value;
+
+        Box(T value) {
+          this.value = value;
+        }
+
+        T get() {
+          return value;
+        }
+
+        <U> U identity(U input) {
+          return input;
+        }
+
+        void use(List<?> any, List<? extends Number> nums, List<? super Integer> sink) {
+          List<String> list = new ArrayList<>();
+          String s = this.<String>identity("ok");
+          list.add(s);
+          sink.add(1);
+          int n = any.size() + nums.size();
+        }
+      }
+      """);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Inner class method returning outer type parameter resolves to T instead of java.lang.String")
+  void inner_class_returning_outer_type_parameter() throws Exception {
+    assertSameTree("""
+      class Outer<T> {
+        private final T value;
+
+        Outer(T value) {
+          this.value = value;
+        }
+
+        class Inner {
+          T get() {
+            return value;
+          }
+        }
+
+        static String demo(Outer<String> outer) {
+          Outer<String>.Inner inner = outer.new Inner();
+          return inner.get();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void inheritance_constructors_and_initializers() throws Exception {
+    assertSameTree("""
+      abstract class Base {
+        protected final int id;
+
+        static {
+          int x = 1;
+        }
+
+        {
+          int y = 2;
+        }
+
+        Base(int id) {
+          this.id = id;
+        }
+
+        abstract int score();
+
+        int tag() {
+          return id;
+        }
+      }
+
+      class Sub extends Base implements Runnable {
+        Sub() {
+          this(0);
+        }
+
+        Sub(int id) {
+          super(id);
+        }
+
+        @Override
+        int score() {
+          return super.tag() + 1;
+        }
+
+        @Override
+        public void run() {
+          class Local {
+            int value() {
+              return Sub.this.score();
+            }
+          }
+          Runnable r = new Runnable() {
+            @Override
+            public void run() {
+              new Local().value();
+            }
+          };
+          r.run();
+        }
+
+        static class Nested {
+          int k() {
+            return 42;
+          }
+        }
+      }
+      """);
+  }
+
+  @Test
+  void interfaces_default_static_and_private_methods() throws Exception {
+    assertSameTree("""
+      interface Named {
+        String DEFAULT_NAME = "anon";
+
+        String name();
+
+        default String greeting() {
+          return format(name());
+        }
+
+        static String fallback() {
+          return DEFAULT_NAME;
+        }
+
+        private String format(String s) {
+          return "hi " + s;
+        }
+      }
+      """);
+  }
+
+  @Test
+  void enum_with_constructor_and_constant_bodies() throws Exception {
+    assertSameTree("""
+      enum Op {
+        PLUS("+") {
+          @Override
+          int apply(int a, int b) {
+            return a + b;
+          }
+        },
+        MINUS("-") {
+          @Override
+          int apply(int a, int b) {
+            return a - b;
+          }
+        };
+
+        private final String symbol;
+
+        Op(String symbol) {
+          this.symbol = symbol;
+        }
+
+        String symbol() {
+          return symbol;
+        }
+
+        abstract int apply(int a, int b);
+      }
+      """);
+  }
+
+  @Test
+  void records_compact_constructor_and_generics() throws Exception {
+    assertSameTree("""
+      record Pair<K, V>(K key, V value) {
+        Pair {
+          if (key == null) {
+            throw new IllegalArgumentException();
+          }
+        }
+
+        static <K, V> Pair<K, V> of(K k, V v) {
+          return new Pair<>(k, v);
+        }
+      }
+      """);
+  }
+
+  @Test
+  void sealed_hierarchy() throws Exception {
+    assertSameTree("""
+      sealed interface Expr permits Lit, Add {
+        int eval();
+      }
+
+      final class Lit implements Expr {
+        private final int value;
+
+        Lit(int value) {
+          this.value = value;
+        }
+
+        @Override
+        public int eval() {
+          return value;
+        }
+      }
+
+      non-sealed class Add implements Expr {
+        private final Expr left;
+        private final Expr right;
+
+        Add(Expr left, Expr right) {
+          this.left = left;
+          this.right = right;
+        }
+
+        @Override
+        public int eval() {
+          return left.eval() + right.eval();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void arrays_and_varargs() throws Exception {
+    assertSameTree("""
+      class A {
+        int sum(int... xs) {
+          int total = 0;
+          for (int x : xs) {
+            total += x;
+          }
+          return total;
+        }
+
+        int use() {
+          int[] a = new int[] {1, 2, 3};
+          int[] b = new int[3];
+          b[0] = a[1];
+          int[][] grid = new int[2][3];
+          grid[1][2] = sum(1, 2) + sum() + sum(a);
+          return grid[1][2];
+        }
+      }
+      """);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Trailing empty array dimension in new int[2][] emits an extra ARRAY_DIMENSION node")
+  void array_creation_with_empty_trailing_dimension() throws Exception {
+    assertSameTree("""
+      class A {
+        int[][] make() {
+          return new int[2][];
+        }
+      }
+      """);
+  }
+
+  @Test
+  void loops_try_with_resources_assert_and_synchronized() throws Exception {
+    assertSameTree("""
+      import java.io.StringReader;
+      import java.util.List;
+
+      class A {
+        int run(List<String> items, Object lock) throws Exception {
+          int count = 0;
+          int i = 0;
+          while (i < items.size()) {
+            i++;
+          }
+          do {
+            count++;
+          } while (count < 2);
+          outer:
+          for (String s : items) {
+            if (s.isEmpty()) {
+              continue outer;
+            }
+            if (s.equals("stop")) {
+              break outer;
+            }
+          }
+          assert count > 0 : "positive";
+          synchronized (lock) {
+            count++;
+          }
+          StringReader existing = new StringReader("a");
+          try (StringReader r = new StringReader("b"); existing) {
+            return r.read() + existing.read() + count;
+          }
+        }
+      }
+      """);
+  }
+
+  @Test
+  void switch_expression_and_yield() throws Exception {
+    assertSameTree("""
+      class A {
+        int map(int n) {
+          return switch (n) {
+            case 1, 2 -> 10;
+            case 3 -> {
+              int v = n * 2;
+              yield v + 1;
+            }
+            default -> 0;
+          };
+        }
+      }
+      """);
+  }
+
+  @Test
+  void pattern_matching_instanceof_and_switch() throws Exception {
+    assertSameTree("""
+      record Point(int x, int y) {}
+
+      class A {
+        int describe(Object o) {
+          if (o instanceof String s && !s.isEmpty()) {
+            return s.length();
+          }
+          return switch (o) {
+            case null -> 0;
+            case Point(int x, int y) when x > 0 -> x + y;
+            case Point(int x, int y) -> y;
+            case Integer i -> i;
+            default -> -1;
+          };
+        }
+      }
+      """);
+  }
+
+  @Test
+  void method_references_and_lambdas() throws Exception {
+    assertSameTree("""
+      import java.util.function.BiFunction;
+      import java.util.function.Function;
+
+      class A {
+        void refs(String prefix) {
+          Function<String, Integer> parse = Integer::parseInt;
+          Function<String, String> bound = prefix::concat;
+          Function<String, Integer> unbound = String::length;
+          BiFunction<String, Integer, String> typed = (String s, Integer n) -> {
+            return s.substring(n);
+          };
+          BiFunction<String, Integer, String> withVar = (var s, var n) -> s.substring(n);
+          parse.apply(bound.apply("1"));
+          unbound.apply(typed.apply("ab", 1));
+          withVar.apply("cd", 1);
+        }
+      }
+      """);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Constructor method reference 'new' identifier resolves to void instead of !Unknown!")
+  void constructor_method_references() throws Exception {
+    assertSameTree("""
+      import java.util.ArrayList;
+      import java.util.List;
+      import java.util.function.IntFunction;
+      import java.util.function.Supplier;
+
+      class A {
+        void refs() {
+          Supplier<List<String>> ctor = ArrayList::new;
+          IntFunction<String[]> arrayCtor = String[]::new;
+          ctor.get();
+          arrayCtor.apply(2);
+        }
+      }
+      """);
+  }
+
+  @Test
+  void operators_casts_and_var() throws Exception {
+    assertSameTree("""
+      class A {
+        int calc(int a, int b, Object o) {
+          var sum = a + b;
+          sum += (~a ^ b) & (a << 1) | (b >>> 1);
+          boolean flag = !(a == b) && (a < b || a >= 0);
+          int pre = ++sum;
+          int post = sum--;
+          double d = (double) (flag ? pre : post);
+          String s = (String) o;
+          return (int) d + s.length();
+        }
+      }
+      """);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Intersection type cast drops secondary bounds in SemSitter")
+  void intersection_type_cast() throws Exception {
+    assertSameTree("""
+      import java.io.Serializable;
+
+      class A {
+        int compare(Object o) {
+          var cmp = (Serializable & Comparable<String>) o;
+          return cmp.compareTo("");
+        }
+      }
+      """);
+  }
+
+  @Test
+  void literals_text_blocks_and_class_literals() throws Exception {
+    assertSameTree("""
+      class A {
+        void literals() {
+          int hex = 0x1A_2B;
+          int bin = 0b1010_0101;
+          int oct = 0755;
+          long lng = 1_000_000L;
+          float flt = 1.5f;
+          double dbl = 2.5e3d;
+          char ch = '\\n';
+          boolean ok = true;
+          Object nil = null;
+          String block = \"\"\"
+            line1
+            line2
+            \"\"\";
+          Class<?> c1 = String.class;
+          Class<?> c2 = int.class;
+          Class<?> c3 = int[].class;
+        }
+      }
+      """);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Unicode escape identifier fails to parse in SemSitter")
+  void unicode_escape_identifier() throws Exception {
+    assertSameTree("""
+      class A {
+        int \\u0078 = 1;
+
+        int get() {
+          return x;
+        }
+      }
+      """);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Module directive package identifiers resolve to unknown symbol in SemSitter")
+  void module_declaration() throws Exception {
+    assertSameTree("module-info.java", """
+      module demo.app {
+        requires java.base;
+        requires transitive java.logging;
+        exports demo.api;
+        opens demo.internal;
+        uses java.lang.Runnable;
+        provides java.lang.Runnable with demo.api.Runner;
+      }
+      """, 21);
+  }
+
+  @Test
+  void unnamed_variables() throws Exception {
+    assertSameTree("""
+      import java.util.function.BiFunction;
+
+      class A {
+        int run() {
+          int _ = 1;
+          BiFunction<String, Integer, Integer> second = (_, b) -> b;
+          try {
+            return second.apply("a", 2);
+          } catch (RuntimeException _) {
+            return -1;
+          }
+        }
+      }
+      """, 22);
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Unnamed record pattern component '_' resolves to !Unknown! instead of the component type")
+  void unnamed_record_pattern() throws Exception {
+    assertSameTree("""
+      record Point(int x, int y) {}
+
+      class A {
+        int xOf(Object o) {
+          return switch (o) {
+            case Point(int x, _) -> x;
+            default -> 0;
+          };
+        }
+      }
+      """, 22);
+  }
+
+  @Test
+  void compact_source_file() throws Exception {
+    assertSameTree("""
+      void main() {
+        int x = 1 + 2;
+      }
+      """, 25);
+  }
+
+  @Test
+  void package_info_with_annotation() throws Exception {
+    assertSameTree("package-info.java", """
+      @Deprecated
+      package demo.pkg;
+      """, 21);
+  }
+
+  @Test
+  void multi_variable_and_c_style_array_declarators() throws Exception {
+    assertSameTree("""
+      class A {
+        private volatile int x = 1, y = 2;
+        private transient int items[] = {1, 2};
+
+        synchronized int total() {
+          ;
+          int a = x, b = y;
+          return a + b + items[0];
+        }
+      }
+      """);
+  }
+
+  @Test
+  void flexible_constructor_body() throws Exception {
+    assertSameTree("""
+      class Base {
+        final int n;
+
+        Base(int n) {
+          this.n = n;
+        }
+      }
+
+      class Sub extends Base {
+        Sub(int raw) {
+          int validated = raw > 0 ? raw : 0;
+          super(validated);
+        }
+      }
+      """, 25);
+  }
+
+  @Test
+  void module_import_declaration() throws Exception {
+    assertSameTree("""
+      import module java.base;
+
+      class A {
+        List<String> list() {
+          return new ArrayList<>();
+        }
+      }
+      """, 25);
+  }
+
+  @Test
+  void multiple_source_files_cross_reference() throws Exception {
+    InputFile helper = file("p/Helper.java", """
+      package p;
+
+      public class Helper {
+        public static int twice(int n) {
+          return n * 2;
+        }
+      }
+      """);
+    InputFile caller = file("q/Caller.java", """
+      package q;
+
+      import p.Helper;
+
+      class Caller {
+        int run(int x) {
+          return Helper.twice(x);
+        }
+      }
+      """);
+
+    assertSameTrees(21, List.of(helper, caller));
+  }
+
   private void assertSameTree(String source) throws Exception {
-    InputFile input = file("A.java", source);
+    assertSameTree(source, 21);
+  }
 
-    List<String> expected = describe(parseAll(JDTParser.create(JParser.Mode.BATCH, new JavaVersionImpl(21), List.of(), false, true), input).get(0));
-    List<String> actual = describe(parseAll(semSitter(), input).get(0));
+  private void assertSameTree(String source, int javaVersion) throws Exception {
+    assertSameTree("A.java", source, javaVersion);
+  }
 
-    int common = Math.min(expected.size(), actual.size());
-    int mismatch = 0;
-    while (mismatch < common && expected.get(mismatch).equals(actual.get(mismatch))) {
-      mismatch++;
+  private void assertSameTree(String fileName, String source, int javaVersion) throws Exception {
+    assertSameTrees(javaVersion, List.of(file(fileName, source)));
+  }
+
+  private void assertSameTrees(int javaVersion, List<InputFile> inputs) throws Exception {
+    JavaVersionImpl version = new JavaVersionImpl(javaVersion);
+
+    List<JParseResult> expectedResults = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), inputs);
+    List<JParseResult> actualResults = parseAll(semSitter(version), inputs);
+
+    assertThat(actualResults).hasSameSizeAs(expectedResults);
+    for (int i = 0; i < expectedResults.size(); i++) {
+      List<String> expected = describe(expectedResults.get(i));
+      List<String> actual = describe(actualResults.get(i));
+
+      int common = Math.min(expected.size(), actual.size());
+      int mismatch = 0;
+      while (mismatch < common && expected.get(mismatch).equals(actual.get(mismatch))) {
+        mismatch++;
+      }
+      assertThat(actual.subList(Math.max(0, mismatch - 2), Math.min(actual.size(), mismatch + 4)))
+        .as("file %s: first difference at node %d of %d", inputs.get(i).filename(), mismatch, expected.size())
+        .containsExactlyElementsOf(expected.subList(Math.max(0, mismatch - 2), Math.min(expected.size(), mismatch + 4)));
+      assertThat(actual).hasSameSizeAs(expected);
     }
-    assertThat(actual.subList(Math.max(0, mismatch - 2), Math.min(actual.size(), mismatch + 4)))
-      .as("first difference at node %d of %d", mismatch, expected.size())
-      .containsExactlyElementsOf(expected.subList(Math.max(0, mismatch - 2), Math.min(expected.size(), mismatch + 4)));
-    assertThat(actual).hasSameSizeAs(expected);
   }
 
   private JParser semSitter() {
-    return new SemSitterParser(JParser.Mode.BATCH, new JavaVersionImpl(21), List.of(), root -> SemSitterClient.start(executable, root),
+    return semSitter(new JavaVersionImpl(21));
+  }
+
+  private JParser semSitter(JavaVersionImpl version) {
+    return new SemSitterParser(JParser.Mode.BATCH, version, List.of(), root -> SemSitterClient.start(executable, root),
       SemSitterAstConverter::convert);
   }
 
   private static List<JParseResult> parseAll(JParser parser, InputFile input) {
+    return parseAll(parser, List.of(input));
+  }
+
+  private static List<JParseResult> parseAll(JParser parser, List<InputFile> inputs) {
     List<JParseResult> results = new ArrayList<>();
-    parser.parse(List.of(input), () -> false, new AnalysisProgress(1), (file, result) -> results.add(result));
+    parser.parse(inputs, () -> false, new AnalysisProgress(inputs.size()), (file, result) -> results.add(result));
     return results;
   }
 
   private InputFile file(String name, String source) throws IOException {
-    Files.writeString(project.resolve(name), source, StandardCharsets.UTF_8);
+    Path target = project.resolve(name);
+    Files.createDirectories(target.getParent());
+    Files.writeString(target, source, StandardCharsets.UTF_8);
     return new TestInputFileBuilder("module", name)
       .setModuleBaseDir(project)
       .setCharset(StandardCharsets.UTF_8)
