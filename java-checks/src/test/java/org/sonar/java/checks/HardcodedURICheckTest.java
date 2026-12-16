@@ -36,6 +36,7 @@ class HardcodedURICheckTest {
     CheckVerifier.newVerifier()
       .onFile(nonCompilingTestSourcesPath("checks/HardcodedURICheckSample.java"))
       .withCheck(new HardcodedURICheck())
+      .withoutSemantic()
       .verifyIssues();
   }
 

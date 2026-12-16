@@ -3,6 +3,7 @@ package checks;
 import java.io.File;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Properties;
 
 class HardcodedURICheckSample {
 
@@ -19,6 +20,7 @@ class HardcodedURICheckSample {
 
   String fileName = "//my-network-drive/folder/file.txt"; // Noncompliant
   String[] stuffs = new String[1];
+  static final String DEST = System.getProperty("test.classes") + "/classes";
 
   @MyAnnotation(stuff = "yolo", path = "/{var}/bulu/stuff") // Compliant - annotations are ignored
   void bar(String var) { }
@@ -64,6 +66,25 @@ class HardcodedURICheckSample {
     int fIleNaMe = 14 - 2;
 
     String v1 = s + "//" + s; // Compliant - not a file name
+  }
+
+  void configurableBasePaths(String relative, Properties properties) {
+    String filename = System.getProperty("test.src", "./") + "/" + relative + "/" + "file.txt";
+    filename = System.getProperty("test.src") + ("/" + relative);
+    new File(HardcodedURICheckSample.DEST + "/" + relative + "/Host.class");
+
+    String directory = properties.getProperty("output.dir", ".");
+    String output = (directory);
+    String outputPath = output + "/" + relative;
+
+    String prefixedPath = "base" + "/" + System.getProperty("test.src"); // Noncompliant {{Remove this hard-coded path-delimiter.}}
+
+    String base = System.getProperty("test.src");
+    base = "fixed";
+    String fixedPath = base + "/" + relative; // Noncompliant {{Remove this hard-coded path-delimiter.}}
+
+    String nestedPath = System.getProperty("test.src") + "/"
+      + String.valueOf("a" + "/" + "b"); // Noncompliant {{Remove this hard-coded path-delimiter.}}
   }
 
   @interface MyAnnotation2 {

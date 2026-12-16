@@ -27,6 +27,7 @@ import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
 import org.sonar.check.Rule;
+import org.sonar.java.checks.helpers.ExpressionsHelper;
 import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.LiteralUtils;
 import org.sonar.java.model.ModifiersUtils;
@@ -42,6 +43,7 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.LiteralTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
+import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.Modifier;
 import org.sonar.plugins.java.api.tree.NewClassTree;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -64,6 +66,13 @@ public class HardcodedURICheck extends IssuableSubscriptionVisitor {
       .addParametersMatcher(JAVA_LANG_STRING)
       .addParametersMatcher(ANY, JAVA_LANG_STRING)
       .build());
+
+  private static final MethodMatchers PROPERTY_GETTERS = MethodMatchers.create()
+    .ofTypes("java.lang.System", "java.util.Properties")
+    .names("getProperty")
+    .addParametersMatcher(JAVA_LANG_STRING)
+    .addParametersMatcher(JAVA_LANG_STRING, JAVA_LANG_STRING)
+    .build();
 
   private static final String SCHEME = "[a-zA-Z][a-zA-Z\\+\\.\\-]+";
   private static final String FOLDER_NAME = "[^/?%*:\\\\|\"<>]+";
@@ -254,20 +263,54 @@ public class HardcodedURICheck extends IssuableSubscriptionVisitor {
     expr.accept(new StringConcatenationVisitor());
   }
 
+  private static boolean hasPropertyBase(ExpressionTree expression) {
+    Set<Symbol> visited = new HashSet<>();
+    ExpressionTree base = expression;
+    while (base != null) {
+      base = ExpressionUtils.skipParentheses(base);
+      switch (base) {
+        case BinaryExpressionTree binary when binary.is(Tree.Kind.PLUS) -> base = binary.leftOperand();
+        case IdentifierTree identifier -> base = stableVariableValue(identifier.symbol(), visited);
+        case MemberSelectExpressionTree memberSelect -> base = stableVariableValue(memberSelect.identifier().symbol(), visited);
+        case MethodInvocationTree invocation -> {
+          return PROPERTY_GETTERS.matches(invocation);
+        }
+        default -> {
+          return false;
+        }
+      }
+    }
+    return false;
+  }
+
+  @CheckForNull
+  private static ExpressionTree stableVariableValue(Symbol symbol, Set<Symbol> visited) {
+    if (symbol.isVariableSymbol() && ExpressionsHelper.isNotReassigned(symbol) && visited.add(symbol)) {
+      return ExpressionsHelper.getSingleWriteUsage(symbol);
+    }
+    return null;
+  }
+
   private class StringConcatenationVisitor extends BaseTreeVisitor {
     @Override
     public void visitBinaryExpression(BinaryExpressionTree tree) {
       if (tree.is(Tree.Kind.PLUS)) {
-        checkPathDelimiter(tree.leftOperand());
-        checkPathDelimiter(tree.rightOperand());
+        checkConcatenation(tree, hasPropertyBase(tree));
+      } else {
+        super.visitBinaryExpression(tree);
       }
-      super.visitBinaryExpression(tree);
     }
 
-    private void checkPathDelimiter(ExpressionTree expr) {
-      ExpressionTree newExpr = ExpressionUtils.skipParentheses(expr);
-      if (newExpr.is(Tree.Kind.STRING_LITERAL) && PATH_DELIMETERS_PATTERN.matcher(((LiteralTree) newExpr).value()).find()) {
-        reportIssue(newExpr, "Remove this hard-coded path-delimiter.");
+    private void checkConcatenation(ExpressionTree expression, boolean configurableBase) {
+      ExpressionTree operand = ExpressionUtils.skipParentheses(expression);
+      if (operand instanceof BinaryExpressionTree binary && binary.is(Tree.Kind.PLUS)) {
+        checkConcatenation(binary.leftOperand(), configurableBase);
+        checkConcatenation(binary.rightOperand(), configurableBase);
+      } else {
+        if (!configurableBase && operand instanceof LiteralTree literal && literal.is(Tree.Kind.STRING_LITERAL) && PATH_DELIMETERS_PATTERN.matcher(literal.value()).find()) {
+          reportIssue(literal, "Remove this hard-coded path-delimiter.");
+        }
+        operand.accept(this);
       }
     }
   }
