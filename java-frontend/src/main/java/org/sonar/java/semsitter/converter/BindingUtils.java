@@ -19,7 +19,6 @@ package org.sonar.java.semsitter.converter;
 import org.sonar.java.semsitter.JMethodSymbol;
 import org.sonar.java.semsitter.JSema;
 import org.sonar.java.semsitter.JSymbol;
-import org.sonar.java.semsitter.JType;
 
 import java.util.ArrayList;
 import java.util.HashSet;
