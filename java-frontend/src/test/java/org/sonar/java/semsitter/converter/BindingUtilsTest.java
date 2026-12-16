@@ -141,6 +141,12 @@ class BindingUtilsTest {
         long p(int i) {
           return switch (i) { case 0 -> 1; default -> 2L; };
         }
+        short s(int i, byte b, short sh) {
+          return switch (i) { case 0 -> b; default -> sh; };
+        }
+        int c(int i, byte b, char ch) {
+          return switch (i) { case 0 -> b; default -> ch; };
+        }
       }
       """);
 
@@ -149,6 +155,8 @@ class BindingUtilsTest {
     assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(4)).isUnknown()).isTrue();
     assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(5)).isUnknown()).isTrue();
     assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(6)).is("long")).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(7)).is("short")).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(8)).is("int")).isTrue();
   }
 
   @Test

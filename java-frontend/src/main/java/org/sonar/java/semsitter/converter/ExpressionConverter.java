@@ -117,7 +117,9 @@ final class ExpressionConverter extends ConverterPart {
       lambdas().bindLambdaParameterOwner(lambda, lambda.symbolType());
     }
     if (unwrapped != expression && !unwrapped.symbolType().isUnknown()) {
-      ascribe(expression, unwrapped.symbolType());
+      for (ExpressionTree current = expression; current instanceof org.sonar.plugins.java.api.tree.ParenthesizedTree parenthesized; current = parenthesized.expression()) {
+        ascribe(current, unwrapped.symbolType());
+      }
     }
   }
 

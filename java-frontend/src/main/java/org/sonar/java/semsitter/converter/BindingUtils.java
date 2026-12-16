@@ -89,6 +89,9 @@ final class BindingUtils {
       return results.get(0);
     }
     if (results.stream().allMatch(t -> t.isPrimitive() && !t.is(BOOLEAN))) {
+      if (results.stream().allMatch(t -> t.is("byte") || t.is("short"))) {
+        return sema.getClassType("short");
+      }
       for (String name : List.of("double", "float", "long")) {
         if (results.stream().anyMatch(t -> t.is(name))) {
           return sema.getClassType(name);
