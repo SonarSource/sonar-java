@@ -30,6 +30,7 @@ import com.sonarsource.scanner.integrationtester.dsl.ScannerResultSuccess;
 import com.sonarsource.scanner.integrationtester.dsl.SonarProjectContext;
 import com.sonarsource.scanner.integrationtester.dsl.SonarServerContext;
 import com.sonarsource.scanner.integrationtester.dsl.issue.FileIssue;
+import com.sonarsource.scanner.integrationtester.dsl.issue.ProjectIssue;
 import com.sonarsource.scanner.integrationtester.runner.ScannerRunner;
 import com.sonarsource.scanner.integrationtester.runner.ScannerRunnerConfig;
 
@@ -77,11 +78,22 @@ public abstract class ScannerIntegrationAbstractTest {
       .toList();
   }
 
+  protected List<ProjectIssue> analyzeProjectIssues(Path projectDir, String ruleKey, Map<String, String> parameters) {
+    return analyzeProject(projectDir, List.of(buildActiveRule(ruleKey, parameters))).getProject().getProjectLevelIssues();
+  }
+
   /**
    * Runs the same analysis as {@link #analyze(Path, String...)} but returns the whole scanner output, giving access to
    * project-level data such as telemetry in addition to the issues.
    */
   protected ScannerOutputReader analyzeProject(Path projectDir, String... ruleKeys) {
+    var activeRules = Arrays.stream(ruleKeys)
+      .map(ruleKey -> buildActiveRule(ruleKey, Map.of()))
+      .toList();
+    return analyzeProject(projectDir, activeRules);
+  }
+
+  private ScannerOutputReader analyzeProject(Path projectDir, List<ActiveRule> activeRules) {
     Path resourceDir = resolveResourceDir(projectDir);
 
     copyProjectTree(resourceDir);
@@ -90,10 +102,6 @@ public abstract class ScannerIntegrationAbstractTest {
     mavenHelper.build();
 
     Map<String, List<Path>> moduleFiles = discoverModules(projectBaseDir);
-
-    var activeRules = Arrays.stream(ruleKeys)
-      .map(ScannerIntegrationAbstractTest::buildActiveRule)
-      .toList();
 
     var scannerProperties = buildScannerProperties(moduleFiles, mavenHelper);
 
@@ -240,7 +248,7 @@ public abstract class ScannerIntegrationAbstractTest {
     return sb.toString();
   }
 
-  private static ActiveRule buildActiveRule(String ruleKey) {
+  private static ActiveRule buildActiveRule(String ruleKey, Map<String, String> parameters) {
     Path jsonFile = METADATA_ROOT.resolve(ruleKey + ".json");
     if (!Files.exists(jsonFile)) {
       throw new IllegalArgumentException("Rule metadata not found for key '" + ruleKey + "': " + jsonFile);
@@ -252,12 +260,13 @@ public abstract class ScannerIntegrationAbstractTest {
       String severityStr = json.get("defaultSeverity").getAsString();
       ActiveRule.Severity severity = ActiveRule.Severity.valueOf(severityStr.toUpperCase(Locale.ROOT));
 
-      return ActiveRule.builder()
+      var builder = ActiveRule.builder()
         .withKey(RuleKey.of("java", ruleKey))
         .withName(title)
         .withLanguageKey("java")
-        .withSeverity(severity)
-        .build();
+        .withSeverity(severity);
+      parameters.forEach(builder::withParameter);
+      return builder.build();
     } catch (IOException e) {
       throw new IllegalStateException("Failed to read rule metadata: " + jsonFile, e);
     }
