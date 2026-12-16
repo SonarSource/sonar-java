@@ -53,10 +53,11 @@ public final class OverloadRanking {
       }
       return true;
     }
-    if (!other.isVarArgsMethod() || mine.size() < theirs.size()) {
+    if (!other.isVarArgsMethod() || (!method.isVarArgsMethod() && mine.size() < theirs.size())) {
       return false;
     }
-    for (int i = 0; i < mine.size(); i++) {
+    int count = Math.max(mine.size(), theirs.size());
+    for (int i = 0; i < count; i++) {
       Type myParam = varargsParameter(method, mine, i);
       Type theirParam = varargsParameter(other, theirs, i);
       if (!myParam.erasure().isSubtypeOf(theirParam.erasure())) {

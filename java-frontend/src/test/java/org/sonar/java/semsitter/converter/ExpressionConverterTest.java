@@ -157,15 +157,17 @@ class ExpressionConverterTest {
   void a_parenthesized_lambda_receives_its_target_type() {
     JTypeFixtures.ServerDocument parsed = parse("ParenLambda.java", """
       class ParenLambda {
-        Runnable r = (() -> {});
+        Runnable r = ((() -> {}));
       }
       """, 21);
     CompilationUnitTree unit = convert(parsed, node -> node, 21);
     VariableTree field = (VariableTree) ((ClassTree) unit.types().get(0)).members().get(0);
     ExpressionTree initializer = field.initializer();
+    ExpressionTree inner = ((org.sonar.plugins.java.api.tree.ParenthesizedTree) initializer).expression();
     ExpressionTree lambda = org.sonar.java.model.ExpressionUtils.skipParentheses(initializer);
 
     assertThat(initializer.symbolType().is("java.lang.Runnable")).isTrue();
+    assertThat(inner.symbolType().is("java.lang.Runnable")).isTrue();
     assertThat(lambda.symbolType().is("java.lang.Runnable")).isTrue();
   }
 }

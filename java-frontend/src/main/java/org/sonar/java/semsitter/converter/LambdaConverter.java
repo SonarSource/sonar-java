@@ -237,10 +237,10 @@ final class LambdaConverter extends ConverterPart {
     if (substituted.size() == 1) {
       return substituted.get(0);
     }
-    return substituted.stream()
+    List<List<Type>> matching = substituted.stream()
       .filter(params -> matchesPatternTypes(params, patterns))
-      .findFirst()
-      .orElse(substituted.get(0));
+      .toList();
+    return matching.size() == 1 ? matching.get(0) : List.of();
   }
 
   private static boolean matchesPatternTypes(List<Type> componentTypes, List<PatternTree> patterns) {
