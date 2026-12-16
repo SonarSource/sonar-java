@@ -143,7 +143,7 @@ final class SwitchConverter extends ConverterPart {
       switchGroups(body),
       token(required(body, "}")));
     state.switchExpression = previous;
-    ascribe(tree, switchResultType(tree));
+    ascribe(tree, switchResultType(sema, tree));
     return tree;
   }
 

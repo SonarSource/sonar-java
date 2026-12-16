@@ -57,7 +57,7 @@ final class BindingUtils {
   private BindingUtils() {
   }
 
-  static Type switchResultType(SwitchExpressionTreeImpl tree) {
+  static Type switchResultType(JSema sema, SwitchExpressionTreeImpl tree) {
     List<Type> results = new ArrayList<>();
     for (CaseGroupTree group : tree.cases()) {
       group.body().forEach(statement -> statement.accept(new BaseTreeVisitor() {
@@ -82,10 +82,21 @@ final class BindingUtils {
         }
       }));
     }
-    if (results.isEmpty() || results.stream().anyMatch(Type::isUnknown) || results.stream().distinct().count() != 1) {
+    if (results.isEmpty() || results.stream().anyMatch(Type::isUnknown)) {
       return Type.UNKNOWN;
     }
-    return results.get(0);
+    if (results.stream().distinct().count() == 1) {
+      return results.get(0);
+    }
+    if (results.stream().allMatch(t -> t.isPrimitive() && !t.is(BOOLEAN))) {
+      for (String name : List.of("double", "float", "long")) {
+        if (results.stream().anyMatch(t -> t.is(name))) {
+          return sema.getClassType(name);
+        }
+      }
+      return sema.getClassType("int");
+    }
+    return Type.UNKNOWN;
   }
 
   static Set<Integer> functionArguments(List<ExpressionTree> arguments) {
