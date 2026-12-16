@@ -25,6 +25,7 @@ import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MethodReferenceTree;
+import org.sonar.plugins.java.api.tree.RecordPatternTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonarsource.semsitter.wire.Node;
@@ -105,6 +106,28 @@ class LambdaConverterTest {
     assertThat(sum.parameters()).hasSize(1);
     Symbol owner = sum.parameters().get(0).symbol().owner();
     assertThat(owner instanceof JMethodSymbol method && method.id != null && method.id.startsWith("java.util.function.BiFunction#apply")).isFalse();
+  }
+
+  @Test
+  void generic_record_pattern_substitutes_component_types_and_unnamed_variables() {
+    JTypeFixtures.ServerDocument parsed = parse("RecordPatterns.java", """
+      record Pair<T>(String label, T value) {}
+      class RecordPatterns {
+        int f(Object o) {
+          return switch (o) {
+            case Pair<Number>(var l, _) -> l.length();
+            default -> 0;
+          };
+        }
+      }
+      """, 22);
+    CompilationUnitTree unit = convert(parsed, node -> node, 22);
+
+    RecordPatternTree pattern = all(unit, RecordPatternTree.class).get(0);
+
+    assertThat(pattern.componentTypes()).hasSize(2);
+    assertThat(pattern.componentTypes().get(0).is("java.lang.String")).isTrue();
+    assertThat(pattern.componentTypes().get(1).is("java.lang.Number")).isTrue();
   }
 
   private static Node firstParameterOnly(Node parameters) {
