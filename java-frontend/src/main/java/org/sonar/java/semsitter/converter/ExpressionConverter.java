@@ -23,6 +23,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 import org.sonar.java.ast.parser.ArgumentListTreeImpl;
 import org.sonar.java.ast.parser.QualifiedIdentifierListTreeImpl;
+import org.sonar.java.model.ExpressionUtils;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.LiteralUtils;
 import org.sonar.java.model.declaration.VariableTreeImpl;
@@ -108,11 +109,15 @@ final class ExpressionConverter extends ConverterPart {
 
   /** Types a lambda, a method reference or an array initializer from the type its context expects. */
   void ascribeTarget(ExpressionTree expression, Type target) {
-    ascribeTargetTyped(expression, target);
-    ascribeArrayElements(expression, target);
-    ascribePolyExpression(expression, target);
-    if (expression instanceof LambdaExpressionTreeImpl lambda) {
+    ExpressionTree unwrapped = ExpressionUtils.skipParentheses(expression);
+    ascribeTargetTyped(unwrapped, target);
+    ascribeArrayElements(unwrapped, target);
+    ascribePolyExpression(unwrapped, target);
+    if (unwrapped instanceof LambdaExpressionTreeImpl lambda) {
       lambdas().bindLambdaParameterOwner(lambda, lambda.symbolType());
+    }
+    if (unwrapped != expression && !unwrapped.symbolType().isUnknown()) {
+      ascribe(expression, unwrapped.symbolType());
     }
   }
 

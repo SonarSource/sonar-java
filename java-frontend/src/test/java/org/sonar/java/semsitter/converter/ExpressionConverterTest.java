@@ -152,4 +152,20 @@ class ExpressionConverterTest {
     assertThat(values.subList(6, 8)).extracting(value -> ExpressionConverter.fitsIn(value, charType)).containsExactly(true, false);
     assertThat(ExpressionConverter.fitsIn(values.get(8), byteType)).isFalse();
   }
+
+  @Test
+  void a_parenthesized_lambda_receives_its_target_type() {
+    JTypeFixtures.ServerDocument parsed = parse("ParenLambda.java", """
+      class ParenLambda {
+        Runnable r = (() -> {});
+      }
+      """, 21);
+    CompilationUnitTree unit = convert(parsed, node -> node, 21);
+    VariableTree field = (VariableTree) ((ClassTree) unit.types().get(0)).members().get(0);
+    ExpressionTree initializer = field.initializer();
+    ExpressionTree lambda = org.sonar.java.model.ExpressionUtils.skipParentheses(initializer);
+
+    assertThat(initializer.symbolType().is("java.lang.Runnable")).isTrue();
+    assertThat(lambda.symbolType().is("java.lang.Runnable")).isTrue();
+  }
 }
