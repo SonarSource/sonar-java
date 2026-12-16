@@ -52,18 +52,18 @@ import org.sonar.plugins.java.api.tree.StatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bindMethod;
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.firstOf;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.lastKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.nameNode;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bindMethod;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.nameNode;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates blocks and statements. */
 final class StatementConverter extends ConverterPart {
@@ -87,7 +87,7 @@ final class StatementConverter extends ConverterPart {
   }
 
   private BlockTreeImpl blockInScope(CstNode node) {
-    if (!BLOCK.equals(node.k())) {
+    if (!BLOCK.equals(node.kind())) {
       CstNode nested = childKind(node, BLOCK);
       if (nested != null) {
         node = nested;
@@ -106,7 +106,7 @@ final class StatementConverter extends ConverterPart {
   }
 
   void addStatement(List<StatementTree> statements, CstNode node) {
-    if (LOCAL_VARIABLE_DECLARATION.equals(node.k())) {
+    if (LOCAL_VARIABLE_DECLARATION.equals(node.kind())) {
       statements.addAll(members().variables(node));
       return;
     }
@@ -115,7 +115,7 @@ final class StatementConverter extends ConverterPart {
       return;
     }
     CstNode switchNode = childKind(node, "switch_expression");
-    if ("expression_statement".equals(node.k()) && switchNode != null) {
+    if ("expression_statement".equals(node.kind()) && switchNode != null) {
       statements.add(switches().switchStatement(switchNode));
       statements.add(new EmptyStatementTreeImpl(token(required(node, ";"))));
       return;
@@ -124,7 +124,7 @@ final class StatementConverter extends ConverterPart {
   }
 
   private StatementTree statement(CstNode node) {
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case BLOCK -> block(node);
       case "expression_statement" -> expressionStatement(node);
       case "explicit_constructor_invocation" -> constructorInvocation(node);
@@ -262,7 +262,7 @@ final class StatementConverter extends ConverterPart {
         addSemicolon(child);
       } else if (",".equals(text)) {
         (semicolons == 0 ? init : update).separators().add(token(child));
-      } else if (LOCAL_VARIABLE_DECLARATION.equals(child.k())) {
+      } else if (LOCAL_VARIABLE_DECLARATION.equals(child.kind())) {
         addDeclaration(child);
       } else {
         addExpression(child);

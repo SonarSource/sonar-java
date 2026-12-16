@@ -59,20 +59,20 @@ import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.Bindings.keepsArguments;
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.firstOf;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.isAnnotation;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.modifierKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.nameNode;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.keepsArguments;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isAnnotation;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.modifierKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.nameNode;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates methods, fields, variables, initializers, modifiers and annotations. */
 final class MemberConverter extends ConverterPart {
@@ -130,7 +130,7 @@ final class MemberConverter extends ConverterPart {
       parameters == null ? null : token(required(parameters, ")")));
     if (parameters != null) {
       for (CstNode child : parameters.children()) {
-        if ("formal_parameter".equals(child.k()) || SPREAD_PARAMETER.equals(child.k()) || "receiver_parameter".equals(child.k())) {
+        if ("formal_parameter".equals(child.kind()) || SPREAD_PARAMETER.equals(child.kind()) || "receiver_parameter".equals(child.kind())) {
           formals.add(variable(child));
         } else if (",".equals(child.text())) {
           formals.get(formals.size() - 1).setEndToken(token(child));
@@ -142,7 +142,7 @@ final class MemberConverter extends ConverterPart {
 
   private TypeTree returnType(CstNode node, CstNode typeNode) {
     TypeTree written = names().recoverQualifiedType(typeTrees().type(typeNode));
-    List<AnnotationTree> afterTypeParameters = node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(this::annotation).toList();
+    List<AnnotationTree> afterTypeParameters = node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(this::annotation).toList();
     TypeTree element = written;
     while (element instanceof ArrayTypeTree array) {
       element = array.type();
@@ -154,7 +154,7 @@ final class MemberConverter extends ConverterPart {
   List<VariableTree> parameters(CstNode parameters) {
     List<VariableTreeImpl> trees = new ArrayList<>();
     for (CstNode child : parameters.children()) {
-      if ("formal_parameter".equals(child.k()) || SPREAD_PARAMETER.equals(child.k())) {
+      if ("formal_parameter".equals(child.kind()) || SPREAD_PARAMETER.equals(child.kind())) {
         trees.add(variable(child));
       } else if (",".equals(child.text())) {
         trees.get(trees.size() - 1).setEndToken(token(child));
@@ -169,20 +169,20 @@ final class MemberConverter extends ConverterPart {
     TypeTree type;
     if (typeNode != null) {
       type = typeTrees().type(typeNode);
-      if ("field_declaration".equals(declaration.k()) || "constant_declaration".equals(declaration.k())) {
+      if ("field_declaration".equals(declaration.kind()) || "constant_declaration".equals(declaration.kind())) {
         type = names().recoverQualifiedType(type);
       } else if (type instanceof MemberSelectExpressionTreeImpl select && select.symbolType().isUnknown()) {
         // an unresolved qualified name of a local or a parameter is not typed by what is written
         ascribe(select, JType.unknown(sema));
       }
-    } else if (SPREAD_PARAMETER.equals(declaration.k())) {
+    } else if (SPREAD_PARAMETER.equals(declaration.kind())) {
       type = spreadType(declaration);
     } else {
       type = typeTrees().catchType(required(declaration, "catch_type"));
     }
     List<VariableTreeImpl> trees = new ArrayList<>();
     for (CstNode child : declaration.children()) {
-      if ("variable_declarator".equals(child.k())) {
+      if ("variable_declarator".equals(child.kind())) {
         trees.add(declarator(child, modifiers, type));
       } else if (",".equals(child.text()) || ";".equals(child.text())) {
         trees.get(trees.size() - 1).setEndToken(token(child));
@@ -196,7 +196,7 @@ final class MemberConverter extends ConverterPart {
 
   private TypeTree spreadType(CstNode node) {
     TypeTree element = typeTrees().type(firstType(node));
-    List<AnnotationTreeImpl> annotations = node.children().stream().filter(CstNodes::isAnnotation).map(this::annotation).toList();
+    List<AnnotationTreeImpl> annotations = node.children().stream().filter(CstNodeUtils::isAnnotation).map(this::annotation).toList();
     JavaTree.ArrayTypeTreeImpl array = new JavaTree.ArrayTypeTreeImpl(element, annotations, token(required(node, "...")));
     ascribe(array, JType.array(sema, element.symbolType() instanceof JType elementType ? elementType : JType.unknown(sema)));
     return array;
@@ -354,6 +354,6 @@ final class MemberConverter extends ConverterPart {
   }
 
   List<AnnotationTree> annotations(CstNode node) {
-    return node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(this::annotation).collect(Collectors.toCollection(ArrayList::new));
+    return node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(this::annotation).collect(Collectors.toCollection(ArrayList::new));
   }
 }

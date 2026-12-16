@@ -38,7 +38,7 @@ import org.sonar.plugins.java.api.tree.Tree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class BindingsTest {
+class BindingUtilsTest {
 
   private final JSema sema = new JSema();
 
@@ -47,51 +47,51 @@ class BindingsTest {
 
   @Test
   void comparisons_and_logical_operators_are_boolean() {
-    Type result = Bindings.binaryType("<=", type("int"), type("long"));
+    Type result = BindingUtils.binaryType("<=", type("int"), type("long"));
 
     assertThat(result.is("boolean")).isTrue();
-    assertThat(Bindings.binaryType("instanceof", Type.UNKNOWN, type("int")).isUnknown()).isTrue();
+    assertThat(BindingUtils.binaryType("instanceof", Type.UNKNOWN, type("int")).isUnknown()).isTrue();
   }
 
   @Test
   void a_string_operand_makes_a_concatenation() {
-    assertThat(Bindings.binaryType("+", type("int"), sema.getClassType("java.lang.String")).is("java.lang.String")).isTrue();
-    assertThat(Bindings.binaryType("+", Type.UNKNOWN, sema.getClassType("java.lang.String")).isUnknown()).isTrue();
+    assertThat(BindingUtils.binaryType("+", type("int"), sema.getClassType("java.lang.String")).is("java.lang.String")).isTrue();
+    assertThat(BindingUtils.binaryType("+", Type.UNKNOWN, sema.getClassType("java.lang.String")).isUnknown()).isTrue();
   }
 
   @Test
   void arithmetic_operands_are_promoted() {
-    assertThat(Bindings.binaryType("*", type("byte"), type("short")).is("int")).isTrue();
-    assertThat(Bindings.binaryType("-", type("int"), type("double")).is("double")).isTrue();
-    assertThat(Bindings.binaryType("+", type("float"), type("long")).is("float")).isTrue();
-    assertThat(Bindings.binaryType("%", type("long"), type("int")).is("long")).isTrue();
-    assertThat(Bindings.binaryType("<<", type("long"), type("int")).is("long")).isTrue();
-    assertThat(Bindings.binaryType(">>>", type("byte"), type("long")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType("*", type("byte"), type("short")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType("-", type("int"), type("double")).is("double")).isTrue();
+    assertThat(BindingUtils.binaryType("+", type("float"), type("long")).is("float")).isTrue();
+    assertThat(BindingUtils.binaryType("%", type("long"), type("int")).is("long")).isTrue();
+    assertThat(BindingUtils.binaryType("<<", type("long"), type("int")).is("long")).isTrue();
+    assertThat(BindingUtils.binaryType(">>>", type("byte"), type("long")).is("int")).isTrue();
   }
 
   @Test
   void bitwise_operators_on_booleans_stay_boolean() {
-    assertThat(Bindings.binaryType("&", type("boolean"), type("boolean")).is("boolean")).isTrue();
-    assertThat(Bindings.binaryType("+", type("boolean"), type("int")).is("boolean")).isTrue();
-    assertThat(Bindings.binaryType("^", type("int"), type("boolean")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType("&", type("boolean"), type("boolean")).is("boolean")).isTrue();
+    assertThat(BindingUtils.binaryType("+", type("boolean"), type("int")).is("boolean")).isTrue();
+    assertThat(BindingUtils.binaryType("^", type("int"), type("boolean")).is("int")).isTrue();
   }
 
   @Test
   void a_non_primitive_operand_keeps_the_known_side() {
     Type list = sema.getClassType("java.util.List");
 
-    assertThat(Bindings.binaryType("-", Type.UNKNOWN, type("int")).is("int")).isTrue();
-    assertThat(Bindings.binaryType("-", list, type("int"))).isSameAs(list);
-    assertThat(Bindings.binaryType("-", type("int"), list)).isSameAs(type("int"));
+    assertThat(BindingUtils.binaryType("-", Type.UNKNOWN, type("int")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType("-", list, type("int"))).isSameAs(list);
+    assertThat(BindingUtils.binaryType("-", type("int"), list)).isSameAs(type("int"));
   }
 
   @Test
   void unknown_operators_get_the_default_kinds() {
-    assertThat(Bindings.binaryKind("??")).isEqualTo(Tree.Kind.PLUS);
-    assertThat(Bindings.binaryKind("^")).isEqualTo(Tree.Kind.XOR);
-    assertThat(Bindings.assignmentKind("=")).isEqualTo(Tree.Kind.ASSIGNMENT);
-    assertThat(Bindings.unaryKind("!", true)).isEqualTo(Tree.Kind.LOGICAL_COMPLEMENT);
-    assertThat(Bindings.unaryKind("--", false)).isEqualTo(Tree.Kind.POSTFIX_DECREMENT);
+    assertThat(BindingUtils.binaryKind("??")).isEqualTo(Tree.Kind.PLUS);
+    assertThat(BindingUtils.binaryKind("^")).isEqualTo(Tree.Kind.XOR);
+    assertThat(BindingUtils.assignmentKind("=")).isEqualTo(Tree.Kind.ASSIGNMENT);
+    assertThat(BindingUtils.unaryKind("!", true)).isEqualTo(Tree.Kind.LOGICAL_COMPLEMENT);
+    assertThat(BindingUtils.unaryKind("--", false)).isEqualTo(Tree.Kind.POSTFIX_DECREMENT);
   }
 
   @Test
@@ -99,16 +99,16 @@ class BindingsTest {
     JMethodSymbol unknown = new JMethodSymbol(sema, null, "m");
     unknown.unknown(true);
 
-    assertThat(Bindings.identifierType(unknown)).isSameAs(unknown.type());
-    assertThat(Bindings.identifierType(Symbol.UNKNOWN_SYMBOL).isUnknown()).isTrue();
+    assertThat(BindingUtils.identifierType(unknown)).isSameAs(unknown.type());
+    assertThat(BindingUtils.identifierType(Symbol.UNKNOWN_SYMBOL).isUnknown()).isTrue();
   }
 
   @Test
   void arrays_keep_the_arguments_of_their_elements() {
-    assertThat(Bindings.keepsArguments(type("int[]"))).isFalse();
-    assertThat(Bindings.keepsArguments(Type.UNKNOWN)).isFalse();
-    assertThat(Bindings.isKnownOrRecovered(Type.UNKNOWN)).isFalse();
-    assertThat(Bindings.isKnownOrRecovered(type("int"))).isTrue();
+    assertThat(BindingUtils.keepsArguments(type("int[]"))).isFalse();
+    assertThat(BindingUtils.keepsArguments(Type.UNKNOWN)).isFalse();
+    assertThat(BindingUtils.isKnownOrRecovered(Type.UNKNOWN)).isFalse();
+    assertThat(BindingUtils.isKnownOrRecovered(type("int"))).isTrue();
   }
 
   @Test
@@ -141,10 +141,10 @@ class BindingsTest {
       }
       """);
 
-    assertThat(Bindings.switchResultType((SwitchExpressionTreeImpl) switches.get(0)).is("java.lang.String")).isTrue();
-    assertThat(Bindings.switchResultType((SwitchExpressionTreeImpl) switches.get(3)).isUnknown()).isTrue();
-    assertThat(Bindings.switchResultType((SwitchExpressionTreeImpl) switches.get(4)).isUnknown()).isTrue();
-    assertThat(Bindings.switchResultType((SwitchExpressionTreeImpl) switches.get(5)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(0)).is("java.lang.String")).isTrue();
+    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(3)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(4)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(5)).isUnknown()).isTrue();
   }
 
   @Test
@@ -180,7 +180,7 @@ class BindingsTest {
       }
     });
 
-    assertThat(receivers).extracting(Bindings::namesType).containsExactly(true, false, true, false, true);
+    assertThat(receivers).extracting(BindingUtils::namesType).containsExactly(true, false, true, false, true);
   }
 
   private Type type(String name) {
@@ -200,6 +200,6 @@ class BindingsTest {
   }
 
   private CompilationUnitTree parse(String source) throws Exception {
-    return JTypeFixtures.parseWithEcj(baseDir, "BindingsSample", source).get();
+    return JTypeFixtures.parseWithEcj(baseDir, "BindingUtilsSample", source).get();
   }
 }

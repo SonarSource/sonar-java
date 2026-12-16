@@ -46,18 +46,18 @@ import org.sonar.plugins.java.api.tree.TypeParameterTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.WildcardTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.closingAngle;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstOf;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.isAnnotation;
-import static org.sonar.java.semsitter.converter.CstNodes.isTypeKind;
-import static org.sonar.java.semsitter.converter.CstNodes.keyword;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.closingAngle;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isAnnotation;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isTypeKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.keyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates type syntax: primitive, array, generic, wildcard and union types, and type parameters. */
 final class TypeConverter extends ConverterPart {
@@ -69,7 +69,7 @@ final class TypeConverter extends ConverterPart {
   }
 
   TypeTree type(CstNode node) {
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case "integral_type", "floating_point_type", "boolean_type", "void_type" -> primitive(node);
       case "generic_type" -> generic(node);
       case "array_type" -> arrayType(type(requiredField(node, "element", firstType(node))), field(node, "dimensions"));
@@ -77,7 +77,7 @@ final class TypeConverter extends ConverterPart {
       case "wildcard" -> wildcard(node);
       case "annotated_type" -> annotatedType(node);
       case "type_identifier" -> "var".equals(node.text()) ? new VarTypeTreeImpl(token(node)) : (TypeTree) names().primary(node);
-      default -> (TypeTree) ("identifier".equals(node.k()) ? names().primary(node) : expressions().expression(node));
+      default -> (TypeTree) ("identifier".equals(node.kind()) ? names().primary(node) : expressions().expression(node));
     };
   }
 
@@ -86,7 +86,7 @@ final class TypeConverter extends ConverterPart {
   }
 
   TypeTree annotate(TypeTree type, CstNode node) {
-    annotateLeftmost(type, node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(members()::annotation).toList());
+    annotateLeftmost(type, node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(members()::annotation).toList());
     return type;
   }
 
@@ -178,7 +178,7 @@ final class TypeConverter extends ConverterPart {
 
   private JavaTree.WildcardTreeImpl wildcard(CstNode node) {
     CstNode bound = firstType(node);
-    List<AnnotationTree> annotations = node.children().stream().filter(CstNodes::isAnnotation).<AnnotationTree>map(members()::annotation).toList();
+    List<AnnotationTree> annotations = node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(members()::annotation).toList();
     if (bound == null) {
       JavaTree.WildcardTreeImpl tree = new JavaTree.WildcardTreeImpl(token(required(node, "?")));
       tree.complete(annotations);
@@ -249,7 +249,7 @@ final class TypeConverter extends ConverterPart {
   TypeTree catchType(CstNode node) {
     int alternatives = 0;
     for (CstNode child : node.children()) {
-      if (isTypeKind(child.k())) {
+      if (isTypeKind(child.kind())) {
         alternatives++;
       }
     }
@@ -258,7 +258,7 @@ final class TypeConverter extends ConverterPart {
     }
     QualifiedIdentifierListTreeImpl list = QualifiedIdentifierListTreeImpl.emptyList();
     for (CstNode child : node.children()) {
-      if (isTypeKind(child.k())) {
+      if (isTypeKind(child.kind())) {
         list.add(type(child));
       } else {
         list.separators().add(token(child));
@@ -293,9 +293,9 @@ final class TypeConverter extends ConverterPart {
 
   private void addSeparatedTypes(QualifiedIdentifierListTreeImpl list, CstNode node) {
     for (CstNode child : node.children()) {
-      if ("type_list".equals(child.k())) {
+      if ("type_list".equals(child.kind())) {
         addSeparatedTypes(list, child);
-      } else if (isTypeKind(child.k())) {
+      } else if (isTypeKind(child.kind())) {
         list.add(type(child));
       } else if (",".equals(child.text()) || "&".equals(child.text())) {
         list.separators().add(token(child));

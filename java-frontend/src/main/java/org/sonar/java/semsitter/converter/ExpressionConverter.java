@@ -45,21 +45,21 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.assignmentKind;
-import static org.sonar.java.semsitter.converter.Bindings.binaryKind;
-import static org.sonar.java.semsitter.converter.Bindings.binaryType;
-import static org.sonar.java.semsitter.converter.Bindings.keepsArguments;
-import static org.sonar.java.semsitter.converter.Bindings.literal;
-import static org.sonar.java.semsitter.converter.Bindings.sameErasure;
-import static org.sonar.java.semsitter.converter.Bindings.unaryKind;
-import static org.sonar.java.semsitter.converter.Bindings.unboxed;
-import static org.sonar.java.semsitter.converter.Bindings.variableType;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.lastNamed;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.assignmentKind;
+import static org.sonar.java.semsitter.converter.BindingUtils.binaryKind;
+import static org.sonar.java.semsitter.converter.BindingUtils.binaryType;
+import static org.sonar.java.semsitter.converter.BindingUtils.keepsArguments;
+import static org.sonar.java.semsitter.converter.BindingUtils.literal;
+import static org.sonar.java.semsitter.converter.BindingUtils.sameErasure;
+import static org.sonar.java.semsitter.converter.BindingUtils.unaryKind;
+import static org.sonar.java.semsitter.converter.BindingUtils.unboxed;
+import static org.sonar.java.semsitter.converter.BindingUtils.variableType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.lastNamed;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates expressions and operators, and ascribes target types. */
 final class ExpressionConverter extends ConverterPart {
@@ -75,7 +75,7 @@ final class ExpressionConverter extends ConverterPart {
   }
 
   ExpressionTree expression(CstNode node) {
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case "decimal_integer_literal", "hex_integer_literal", "octal_integer_literal", "binary_integer_literal" -> names().integerLiteral(node);
       case "decimal_floating_point_literal", "hex_floating_point_literal" -> names().floatingLiteral(node);
       case "string_literal", "string_fragment" ->
@@ -345,9 +345,9 @@ final class ExpressionConverter extends ConverterPart {
   }
 
   private TypeCastExpressionTreeImpl cast(CstNode node) {
-    List<CstNode> typeNodes = node.children().stream().filter(child -> "type".equals(child.f())).toList();
+    List<CstNode> typeNodes = node.children().stream().filter(child -> "type".equals(child.field())).toList();
     TypeTree type = typeTrees().type(typeNodes.get(0));
-    List<CstNode> ands = node.children().stream().filter(child -> "&".equals(child.k())).toList();
+    List<CstNode> ands = node.children().stream().filter(child -> "&".equals(child.kind())).toList();
     QualifiedIdentifierListTreeImpl bounds = QualifiedIdentifierListTreeImpl.emptyList();
     for (int i = 1; i < typeNodes.size(); i++) {
       bounds.add(typeTrees().type(typeNodes.get(i)));

@@ -38,22 +38,22 @@ import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.Modifier;
 import org.sonar.plugins.java.api.tree.Tree;
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.Bindings.declaredParameterTypes;
-import static org.sonar.java.semsitter.converter.Bindings.identifierType;
-import static org.sonar.java.semsitter.converter.Bindings.isField;
-import static org.sonar.java.semsitter.converter.Bindings.isKnownOrRecovered;
-import static org.sonar.java.semsitter.converter.Bindings.keepsArguments;
-import static org.sonar.java.semsitter.converter.Bindings.sameErasure;
-import static org.sonar.java.semsitter.converter.Bindings.usageId;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.isComment;
-import static org.sonar.java.semsitter.converter.CstNodes.isTypeKind;
-import static org.sonar.java.semsitter.converter.CstNodes.keyword;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.BindingUtils.declaredParameterTypes;
+import static org.sonar.java.semsitter.converter.BindingUtils.identifierType;
+import static org.sonar.java.semsitter.converter.BindingUtils.isField;
+import static org.sonar.java.semsitter.converter.BindingUtils.isKnownOrRecovered;
+import static org.sonar.java.semsitter.converter.BindingUtils.keepsArguments;
+import static org.sonar.java.semsitter.converter.BindingUtils.sameErasure;
+import static org.sonar.java.semsitter.converter.BindingUtils.usageId;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isComment;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.isTypeKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.keyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Base of the translator parts: shared state, token lookup, and declaration and use bindings. */
 class ConverterPart {
@@ -200,7 +200,7 @@ class ConverterPart {
    * syntax before any body is translated: invocations may precede the declaration they call.
    */
   void declareGenericReturns(CstNode node) {
-    if ("method_declaration".equals(node.k()) && field(node, "dimensions") == null
+    if ("method_declaration".equals(node.kind()) && field(node, "dimensions") == null
       && sema.resolve(requiredField(node, "name", null).decl()) instanceof JMethodSymbol method) {
       Type declared = syntacticType(requiredField(node, "type", null));
       if (declared.isParameterized() && sameErasure(declared, method.returnType().type())) {
@@ -214,7 +214,7 @@ class ConverterPart {
 
   /** The type a type node denotes, from the references the scan bound, without translating it. */
   Type syntacticType(CstNode node) {
-    switch (node.k()) {
+    switch (node.kind()) {
       case "type_identifier", "scoped_type_identifier" -> {
         String target = node.typeTarget();
         return target != null && sema.resolve(target) instanceof Symbol.TypeSymbol type && !type.isUnknown() ? type.type() : Type.UNKNOWN;
@@ -238,7 +238,7 @@ class ConverterPart {
     }
     List<JType> types = new ArrayList<>();
     for (CstNode argument : required(node, "type_arguments").children()) {
-      if (isTypeKind(argument.k())) {
+      if (isTypeKind(argument.kind())) {
         types.add(syntacticType(argument) instanceof JType type ? type : JType.unknown(sema));
       }
     }
@@ -330,7 +330,7 @@ class ConverterPart {
         }
       }
     }
-    String text = node.text().isEmpty() ? node.k() : node.text();
+    String text = node.text().isEmpty() ? node.kind() : node.text();
     if (text.indexOf('_') >= 0) {
       text = "";
     }

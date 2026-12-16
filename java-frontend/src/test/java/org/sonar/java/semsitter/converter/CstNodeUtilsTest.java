@@ -35,15 +35,15 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.sonar.java.semsitter.converter.ConversionStateFixtures.inner;
 import static org.sonar.java.semsitter.converter.ConversionStateFixtures.leaf;
 
-class CstNodesTest {
+class CstNodeUtilsTest {
 
   @Test
   void first_problem_is_an_error_or_a_missing_node() {
     Node missing = leaf(";", "", 2, 4).toBuilder().setMissing(true).build();
 
-    assertThat(CstNodes.firstProblem(node(inner("program", leaf("x", "x", 1, 0), missing)))).extracting(CstNode::line).isEqualTo(2);
-    assertThat(CstNodes.firstProblem(node(inner("ERROR")))).extracting(CstNode::k).isEqualTo("ERROR");
-    assertThat(CstNodes.firstProblem(node(inner("program", leaf("x", "x", 1, 0))))).isNull();
+    assertThat(CstNodeUtils.firstProblem(node(inner("program", leaf("x", "x", 1, 0), missing)))).extracting(CstNode::line).isEqualTo(2);
+    assertThat(CstNodeUtils.firstProblem(node(inner("ERROR")))).extracting(CstNode::kind).isEqualTo("ERROR");
+    assertThat(CstNodeUtils.firstProblem(node(inner("program", leaf("x", "x", 1, 0))))).isNull();
   }
 
   @Test
@@ -52,9 +52,9 @@ class CstNodesTest {
     Node semicolon = leaf(";", ";", 1, 3);
     List<CstNode> siblings = node(inner("enum_body", leaf("A", "A", 1, 0), comma, leaf("B", "B", 1, 2), inner("enum_body_declarations", semicolon), leaf("}", "}", 1, 4))).children();
 
-    assertThat(CstNodes.enumSeparator(siblings, 0).proto).isSameAs(comma);
-    assertThat(CstNodes.enumSeparator(siblings, 2).proto).isSameAs(semicolon);
-    assertThat(CstNodes.enumSeparator(siblings, 3)).isNull();
+    assertThat(CstNodeUtils.enumSeparator(siblings, 0).proto).isSameAs(comma);
+    assertThat(CstNodeUtils.enumSeparator(siblings, 2).proto).isSameAs(semicolon);
+    assertThat(CstNodeUtils.enumSeparator(siblings, 3)).isNull();
   }
 
   @Test
@@ -63,37 +63,37 @@ class CstNodesTest {
     MemberSelectExpressionTreeImpl javaUtil = new MemberSelectExpressionTreeImpl(java, token("."), identifier("util"));
     MethodInvocationTreeImpl call = new MethodInvocationTreeImpl(identifier("call"), null, ArgumentListTreeImpl.emptyList());
 
-    assertThat(CstNodes.dottedName(javaUtil)).isEqualTo("java.util");
-    assertThat(CstNodes.dottedName(new MemberSelectExpressionTreeImpl(call, token("."), identifier("x")))).isEmpty();
-    assertThat(CstNodes.dottedName(call)).isEmpty();
+    assertThat(CstNodeUtils.dottedName(javaUtil)).isEqualTo("java.util");
+    assertThat(CstNodeUtils.dottedName(new MemberSelectExpressionTreeImpl(call, token("."), identifier("x")))).isEmpty();
+    assertThat(CstNodeUtils.dottedName(call)).isEmpty();
   }
 
   @Test
   void receiver_keywords_are_this_and_super() {
     IdentifierTreeImpl name = identifier("name");
 
-    assertThat(CstNodes.receiverKeyword(identifier("this"))).isInstanceOf(KeywordThis.class);
-    assertThat(CstNodes.receiverKeyword(identifier("super"))).isInstanceOf(KeywordSuper.class);
-    assertThat(CstNodes.receiverKeyword(name)).isSameAs(name);
+    assertThat(CstNodeUtils.receiverKeyword(identifier("this"))).isInstanceOf(KeywordThis.class);
+    assertThat(CstNodeUtils.receiverKeyword(identifier("super"))).isInstanceOf(KeywordSuper.class);
+    assertThat(CstNodeUtils.receiverKeyword(name)).isSameAs(name);
   }
 
   @Test
   void modifier_keywords() {
-    assertThat(CstNodes.modifierKeyword("strictfp")).isEqualTo(Modifier.STRICTFP);
-    assertThat(CstNodes.modifierKeyword("non-sealed")).isEqualTo(Modifier.NON_SEALED);
-    assertThatThrownBy(() -> CstNodes.modifierKeyword("transitive")).isInstanceOf(IllegalArgumentException.class).hasMessage("Not a modifier: transitive");
+    assertThat(CstNodeUtils.modifierKeyword("strictfp")).isEqualTo(Modifier.STRICTFP);
+    assertThat(CstNodeUtils.modifierKeyword("non-sealed")).isEqualTo(Modifier.NON_SEALED);
+    assertThatThrownBy(() -> CstNodeUtils.modifierKeyword("transitive")).isInstanceOf(IllegalArgumentException.class).hasMessage("Not a modifier: transitive");
   }
 
   @Test
   void keyword_lookups_fall_back_to_the_node() {
     CstNode node = node(inner("block", leaf("{", "{", 1, 0), leaf("}", "}", 1, 1)));
 
-    assertThat(CstNodes.lastKeyword(node, ";")).isSameAs(node);
-    assertThat(CstNodes.required(node, ";")).isSameAs(node);
-    assertThat(CstNodes.requiredField(node, "body", null)).isSameAs(node);
-    assertThat(CstNodes.requiredField(node, "body", node.children().get(0)).text()).isEqualTo("{");
-    assertThat(CstNodes.nameNode(node)).isNull();
-    assertThat(CstNodes.closingAngle(node(inner("type_arguments", leaf("<", "<", 3, 1), leaf(">", ">", 3, 5)))))
+    assertThat(CstNodeUtils.lastKeyword(node, ";")).isSameAs(node);
+    assertThat(CstNodeUtils.required(node, ";")).isSameAs(node);
+    assertThat(CstNodeUtils.requiredField(node, "body", null)).isSameAs(node);
+    assertThat(CstNodeUtils.requiredField(node, "body", node.children().get(0)).text()).isEqualTo("{");
+    assertThat(CstNodeUtils.nameNode(node)).isNull();
+    assertThat(CstNodeUtils.closingAngle(node(inner("type_arguments", leaf("<", "<", 3, 1), leaf(">", ">", 3, 5)))))
       .extracting(InternalSyntaxToken::text, InternalSyntaxToken::line, InternalSyntaxToken::column).containsExactly(">", 3, 5);
   }
 
@@ -101,10 +101,10 @@ class CstNodesTest {
   void same_needs_two_nodes_of_one_proto() {
     Node proto = leaf("x", "x", 1, 0);
 
-    assertThat(CstNodes.same(node(proto), node(proto))).isTrue();
-    assertThat(CstNodes.same(node(proto), node(leaf("x", "x", 1, 0)))).isFalse();
-    assertThat(CstNodes.same(null, node(proto))).isFalse();
-    assertThat(CstNodes.same(node(proto), null)).isFalse();
+    assertThat(CstNodeUtils.same(node(proto), node(proto))).isTrue();
+    assertThat(CstNodeUtils.same(node(proto), node(leaf("x", "x", 1, 0)))).isFalse();
+    assertThat(CstNodeUtils.same(null, node(proto))).isFalse();
+    assertThat(CstNodeUtils.same(node(proto), null)).isFalse();
   }
 
   @Test
@@ -112,11 +112,11 @@ class CstNodesTest {
     Node identifier = leaf("identifier", "a", 1, 1);
     Node keyword = leaf("int", "int", 1, 0);
 
-    assertThat(CstNodes.firstNamed(node(inner("x", leaf("(", "(", 1, 0), identifier))).proto).isSameAs(identifier);
-    assertThat(CstNodes.firstNamed(node(inner("x", keyword))).proto).isSameAs(keyword);
-    assertThat(CstNodes.firstNamed(node(inner("x", leaf("+", "-", 1, 0), leaf("type_identifier", "T", 1, 1)))).text()).isEqualTo("T");
+    assertThat(CstNodeUtils.firstNamed(node(inner("x", leaf("(", "(", 1, 0), identifier))).proto).isSameAs(identifier);
+    assertThat(CstNodeUtils.firstNamed(node(inner("x", keyword))).proto).isSameAs(keyword);
+    assertThat(CstNodeUtils.firstNamed(node(inner("x", leaf("+", "-", 1, 0), leaf("type_identifier", "T", 1, 1)))).text()).isEqualTo("T");
     CstNode empty = node(inner("x"));
-    assertThat(CstNodes.firstNamed(empty)).isSameAs(empty);
+    assertThat(CstNodeUtils.firstNamed(empty)).isSameAs(empty);
   }
 
   @Test

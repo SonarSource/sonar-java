@@ -48,13 +48,13 @@ import org.sonar.plugins.java.api.tree.VariableTree;
 import org.sonar.plugins.java.api.tree.YieldStatementTree;
 
 /** Stateless helpers that bind symbols and types to trees. */
-final class Bindings {
+final class BindingUtils {
 
   private static final String BOOLEAN = "boolean";
   private static final String JAVA_LANG_STRING = "java.lang.String";
   private static final Set<String> BOOLEAN_OPERATORS = Set.of("&&", "||", "==", "!=", "<", ">", "<=", ">=", "instanceof");
 
-  private Bindings() {
+  private BindingUtils() {
   }
 
   static Type switchResultType(SwitchExpressionTreeImpl tree) {

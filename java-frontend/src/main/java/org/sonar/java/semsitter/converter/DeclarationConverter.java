@@ -41,18 +41,18 @@ import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-import static org.sonar.java.semsitter.converter.Bindings.argumentTypes;
-import static org.sonar.java.semsitter.converter.Bindings.ascribe;
-import static org.sonar.java.semsitter.converter.Bindings.bind;
-import static org.sonar.java.semsitter.converter.CstNodes.childKind;
-import static org.sonar.java.semsitter.converter.CstNodes.enumSeparator;
-import static org.sonar.java.semsitter.converter.CstNodes.field;
-import static org.sonar.java.semsitter.converter.CstNodes.firstKeyword;
-import static org.sonar.java.semsitter.converter.CstNodes.firstOf;
-import static org.sonar.java.semsitter.converter.CstNodes.firstType;
-import static org.sonar.java.semsitter.converter.CstNodes.nameNode;
-import static org.sonar.java.semsitter.converter.CstNodes.required;
-import static org.sonar.java.semsitter.converter.CstNodes.requiredField;
+import static org.sonar.java.semsitter.converter.BindingUtils.argumentTypes;
+import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
+import static org.sonar.java.semsitter.converter.BindingUtils.bind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.childKind;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.enumSeparator;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.field;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstKeyword;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstOf;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.firstType;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.nameNode;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.required;
+import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Translates class, interface, enum, record and annotation type declarations. */
 final class DeclarationConverter extends ConverterPart {
@@ -67,7 +67,7 @@ final class DeclarationConverter extends ConverterPart {
   }
 
   void addMember(List<Tree> members, CstNode node) {
-    switch (node.k()) {
+    switch (node.kind()) {
       case "field_declaration", "constant_declaration", "local_variable_declaration" -> members.addAll(members().variables(node));
       case "method_declaration", "constructor_declaration", "compact_constructor_declaration" -> members.add(members().method(node));
       case "annotation_type_element_declaration" -> members.add(annotationElement(node));
@@ -126,7 +126,7 @@ final class DeclarationConverter extends ConverterPart {
   }
 
   private Tree.Kind declarationKind(CstNode node) {
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case INTERFACE_DECLARATION -> Tree.Kind.INTERFACE;
       case ENUM_DECLARATION -> Tree.Kind.ENUM;
       case RECORD_DECLARATION -> state.records ? Tree.Kind.RECORD : Tree.Kind.CLASS;
@@ -136,7 +136,7 @@ final class DeclarationConverter extends ConverterPart {
   }
 
   private static String declarationKeyword(CstNode node) {
-    return switch (node.k()) {
+    return switch (node.kind()) {
       case INTERFACE_DECLARATION -> "interface";
       case ANNOTATION_TYPE_DECLARATION -> "@interface";
       case ENUM_DECLARATION -> "enum";
@@ -191,9 +191,9 @@ final class DeclarationConverter extends ConverterPart {
     List<CstNode> children = body.children();
     for (int i = 0; i < children.size(); i++) {
       CstNode child = children.get(i);
-      if ("enum_constant".equals(child.k())) {
+      if ("enum_constant".equals(child.kind())) {
         members.add(enumConstant(child, enumSeparator(children, i)));
-      } else if ("enum_body_declarations".equals(child.k())) {
+      } else if ("enum_body_declarations".equals(child.kind())) {
         List<CstNode> declarations = child.children();
         int j = 0;
         while (childKind(body, "enum_constant") != null && j < declarations.size() && ";".equals(declarations.get(j).text())) {
