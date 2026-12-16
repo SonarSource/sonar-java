@@ -47,42 +47,42 @@ class BindingUtilsTest {
 
   @Test
   void comparisons_and_logical_operators_are_boolean() {
-    Type result = BindingUtils.binaryType("<=", type("int"), type("long"));
+    Type result = BindingUtils.binaryType(sema, "<=", type("int"), type("long"));
 
     assertThat(result.is("boolean")).isTrue();
-    assertThat(BindingUtils.binaryType("instanceof", Type.UNKNOWN, type("int")).isUnknown()).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "instanceof", Type.UNKNOWN, type("int")).is("boolean")).isTrue();
   }
 
   @Test
   void a_string_operand_makes_a_concatenation() {
-    assertThat(BindingUtils.binaryType("+", type("int"), sema.getClassType("java.lang.String")).is("java.lang.String")).isTrue();
-    assertThat(BindingUtils.binaryType("+", Type.UNKNOWN, sema.getClassType("java.lang.String")).isUnknown()).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "+", type("int"), sema.getClassType("java.lang.String")).is("java.lang.String")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "+", Type.UNKNOWN, sema.getClassType("java.lang.String")).is("java.lang.String")).isTrue();
   }
 
   @Test
   void arithmetic_operands_are_promoted() {
-    assertThat(BindingUtils.binaryType("*", type("byte"), type("short")).is("int")).isTrue();
-    assertThat(BindingUtils.binaryType("-", type("int"), type("double")).is("double")).isTrue();
-    assertThat(BindingUtils.binaryType("+", type("float"), type("long")).is("float")).isTrue();
-    assertThat(BindingUtils.binaryType("%", type("long"), type("int")).is("long")).isTrue();
-    assertThat(BindingUtils.binaryType("<<", type("long"), type("int")).is("long")).isTrue();
-    assertThat(BindingUtils.binaryType(">>>", type("byte"), type("long")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "*", type("byte"), type("short")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "-", type("int"), type("double")).is("double")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "+", type("float"), type("long")).is("float")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "%", type("long"), type("int")).is("long")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "<<", type("long"), type("int")).is("long")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, ">>>", type("byte"), type("long")).is("int")).isTrue();
   }
 
   @Test
   void bitwise_operators_on_booleans_stay_boolean() {
-    assertThat(BindingUtils.binaryType("&", type("boolean"), type("boolean")).is("boolean")).isTrue();
-    assertThat(BindingUtils.binaryType("+", type("boolean"), type("int")).is("boolean")).isTrue();
-    assertThat(BindingUtils.binaryType("^", type("int"), type("boolean")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "&", type("boolean"), type("boolean")).is("boolean")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "+", type("boolean"), type("int")).is("boolean")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "^", type("int"), type("boolean")).is("int")).isTrue();
   }
 
   @Test
   void a_non_primitive_operand_keeps_the_known_side() {
     Type list = sema.getClassType("java.util.List");
 
-    assertThat(BindingUtils.binaryType("-", Type.UNKNOWN, type("int")).is("int")).isTrue();
-    assertThat(BindingUtils.binaryType("-", list, type("int"))).isSameAs(list);
-    assertThat(BindingUtils.binaryType("-", type("int"), list)).isSameAs(type("int"));
+    assertThat(BindingUtils.binaryType(sema, "-", Type.UNKNOWN, type("int")).is("int")).isTrue();
+    assertThat(BindingUtils.binaryType(sema, "-", list, type("int"))).isSameAs(list);
+    assertThat(BindingUtils.binaryType(sema, "-", type("int"), list)).isSameAs(type("int"));
   }
 
   @Test

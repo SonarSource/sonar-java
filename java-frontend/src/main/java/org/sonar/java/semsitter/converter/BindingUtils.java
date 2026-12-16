@@ -17,6 +17,7 @@
 package org.sonar.java.semsitter.converter;
 
 import org.sonar.java.semsitter.JMethodSymbol;
+import org.sonar.java.semsitter.JSema;
 import org.sonar.java.semsitter.JSymbol;
 import org.sonar.java.semsitter.JType;
 
@@ -162,14 +163,14 @@ final class BindingUtils {
     return target;
   }
 
-  static Type binaryType(String operator, Type left, Type right) {
+  static Type binaryType(JSema sema, String operator, Type left, Type right) {
     if (BOOLEAN_OPERATORS.contains(operator)) {
-      return left instanceof JType j ? j.sema.getClassType(BOOLEAN) : Type.UNKNOWN;
+      return sema.getClassType(BOOLEAN);
     }
     if ("+".equals(operator) && (left.is(JAVA_LANG_STRING) || right.is(JAVA_LANG_STRING))) {
-      return left instanceof JType j ? j.sema.getClassType(JAVA_LANG_STRING) : Type.UNKNOWN;
+      return sema.getClassType(JAVA_LANG_STRING);
     }
-    Type promoted = promotedBinaryType(operator, unboxed(left), unboxed(right));
+    Type promoted = promotedBinaryType(sema, operator, unboxed(left), unboxed(right));
     if (promoted != null) {
       return promoted;
     }
@@ -185,8 +186,8 @@ final class BindingUtils {
 
   /** The type JLS 5.6 gives an arithmetic, bitwise or shift operation, or null when an operand is not a primitive. */
   @Nullable
-  private static Type promotedBinaryType(String operator, Type left, Type right) {
-    if (!(left instanceof JType j) || !left.isPrimitive() || !right.isPrimitive()) {
+  private static Type promotedBinaryType(JSema sema, String operator, Type left, Type right) {
+    if (!left.isPrimitive() || !right.isPrimitive()) {
       return null;
     }
     boolean bitwise = "&".equals(operator) || "|".equals(operator) || "^".equals(operator);
@@ -194,9 +195,9 @@ final class BindingUtils {
       return bitwise && left.is(BOOLEAN) && right.is(BOOLEAN) ? left : null;
     }
     if ("<<".equals(operator) || ">>".equals(operator) || ">>>".equals(operator)) {
-      return j.sema.getClassType(left.is("long") ? "long" : "int");
+      return sema.getClassType(left.is("long") ? "long" : "int");
     }
-    return j.sema.getClassType(widestNumericName(left, right));
+    return sema.getClassType(widestNumericName(left, right));
   }
 
   private static String widestNumericName(Type left, Type right) {
