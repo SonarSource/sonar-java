@@ -138,13 +138,17 @@ class BindingUtilsTest {
         Object u(int i) {
           return switch (i) { default -> unknown(); };
         }
+        long p(int i) {
+          return switch (i) { case 0 -> 1; default -> 2L; };
+        }
       }
       """);
 
-    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(0)).is("java.lang.String")).isTrue();
-    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(3)).isUnknown()).isTrue();
-    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(4)).isUnknown()).isTrue();
-    assertThat(BindingUtils.switchResultType((SwitchExpressionTreeImpl) switches.get(5)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(0)).is("java.lang.String")).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(3)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(4)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(5)).isUnknown()).isTrue();
+    assertThat(BindingUtils.switchResultType(sema, (SwitchExpressionTreeImpl) switches.get(6)).is("long")).isTrue();
   }
 
   @Test
