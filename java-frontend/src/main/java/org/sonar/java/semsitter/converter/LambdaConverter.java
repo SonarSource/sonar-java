@@ -196,7 +196,7 @@ final class LambdaConverter extends ConverterPart {
     TypeTree recordType = typeTrees().type(firstType(node));
     List<Type> componentTypes = new ArrayList<>();
     state.deferred.add(() -> {
-      List<Type> resolved = recordComponentTypes(recordType.symbolType(), patterns.size());
+      List<Type> resolved = recordComponentTypes(recordType.symbolType(), patterns);
       if (resolved.size() == patterns.size()) {
         componentTypes.addAll(resolved);
         for (int i = 0; i < patterns.size(); i++) {
@@ -210,7 +210,8 @@ final class LambdaConverter extends ConverterPart {
     return new RecordPatternTreeImpl(recordType, token(required(body, "(")), patterns, token(required(body, ")")), componentTypes);
   }
 
-  private List<Type> recordComponentTypes(Type patternType, int arity) {
+  private List<Type> recordComponentTypes(Type patternType, List<PatternTree> patterns) {
+    int arity = patterns.size();
     if (patternType.isUnknown()) {
       return List.of();
     }
@@ -220,15 +221,41 @@ final class LambdaConverter extends ConverterPart {
         .map(c -> substituteComponent(c.type().symbolType(), substitution, patternType))
         .toList();
     }
-    return patternType.symbol().lookupSymbols("<init>").stream()
+    List<Symbol.MethodSymbol> candidates = patternType.symbol().lookupSymbols("<init>").stream()
       .filter(Symbol.MethodSymbol.class::isInstance)
       .map(Symbol.MethodSymbol.class::cast)
       .filter(ctor -> ctor.parameterTypes().size() == arity)
-      .findFirst()
+      .toList();
+    if (candidates.isEmpty()) {
+      return List.of();
+    }
+    List<List<Type>> substituted = candidates.stream()
       .map(ctor -> ctor instanceof JMethodSymbol jm
         ? sema.substitution().invocationParameters(jm, patternType, List.of())
         : ctor.parameterTypes().stream().map(t -> sema.substitution().asMemberOf(t, patternType)).toList())
-      .orElse(List.of());
+      .toList();
+    if (substituted.size() == 1) {
+      return substituted.get(0);
+    }
+    return substituted.stream()
+      .filter(params -> matchesPatternTypes(params, patterns))
+      .findFirst()
+      .orElse(substituted.get(0));
+  }
+
+  private static boolean matchesPatternTypes(List<Type> componentTypes, List<PatternTree> patterns) {
+    if (componentTypes.size() != patterns.size()) {
+      return false;
+    }
+    for (int i = 0; i < patterns.size(); i++) {
+      Type patternType = patterns.get(i).symbolType();
+      Type componentType = componentTypes.get(i);
+      if (!patternType.isUnknown() && !componentType.isUnknown()
+        && !patternType.erasure().isSubtypeOf(componentType.erasure())) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private static Map<String, Type> recordTypeSubstitution(ClassTree recordClass, Type patternType) {
