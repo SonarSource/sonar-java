@@ -125,4 +125,10 @@ class JavadocAdjacency {
   /** Active documentation. */
   void gapBeforeActive() {
   }
+
+  /** Section heading. */
+  // Section details.
+  /** Active documentation. */
+  void lineCommentBetweenJavadocs() { // Compliant
+  }
 }
