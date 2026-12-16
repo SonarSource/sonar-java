@@ -34,14 +34,14 @@ class BadPackageNameCrossModuleTest extends ScannerIntegrationAbstractTest {
   void reports_each_offending_package_once_per_module() {
     var ancestorIssue = issue("a.B", "B", DEFAULT_FORMAT);
     assertThat(analyzeProjectIssues(PROJECT, RULE_KEY, Map.of()))
-      .containsExactlyInAnyOrder(ancestorIssue, ancestorIssue, issue("a.B.C", "C", DEFAULT_FORMAT));
+      .containsExactlyInAnyOrder(ancestorIssue, ancestorIssue, issue("a.B.C", "C", DEFAULT_FORMAT), issue("com.Example", "Example", DEFAULT_FORMAT));
   }
 
   @Test
   void applies_the_configured_format() {
     String format = "^[a-z_]+(\\.[a-zB_][a-z0-9_]*)*$";
     assertThat(analyzeProjectIssues(PROJECT, RULE_KEY, Map.of("format", format)))
-      .containsExactly(issue("a.B.C", "C", format));
+      .containsExactlyInAnyOrder(issue("a.B.C", "C", format), issue("com.Example", "Example", format));
   }
 
   private static ProjectIssue issue(String packageName, String segment, String format) {
