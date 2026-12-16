@@ -17,6 +17,20 @@ public class InlineMethodBodyIndentation {
   }
 }
 
+class InlineInitializerBodyIndentation {
+  static { init(); } // Compliant
+
+  {  init(); } // Compliant
+
+  static { init(); // Compliant
+   init(); // Noncompliant {{Make this line start after 4 spaces instead of 3 in order to indent the code consistently. (Indentation level is at 2.)}}
+  }
+
+   static { init(); } // Noncompliant {{Make this line start after 2 spaces instead of 3 in order to indent the code consistently. (Indentation level is at 2.)}}
+
+  static void init() { }
+}
+
 class TestSwitch {
 
   public record QonId(String value) {
