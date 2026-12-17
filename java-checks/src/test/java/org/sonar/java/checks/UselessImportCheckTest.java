@@ -406,4 +406,27 @@ class UselessImportCheckTest {
       .verifyNoIssues();
   }
 
+  @Test
+  void wildcard_import_referenced_in_javadoc_is_recognized_as_used(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("WildcardJavadoc.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.*;
+      import java.io.*; // Noncompliant
+      import static java.lang.Math.*;
+      import java.util.Map.*;
+      /**
+       * {@link List}
+       * {@link Entry}
+       * {@link #max(int, int)}
+       */
+      class WildcardJavadoc {
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+  }
+
 }
