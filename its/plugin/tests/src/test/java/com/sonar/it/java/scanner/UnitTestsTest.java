@@ -34,7 +34,7 @@ class UnitTestsTest {
 
   @Test
   void tests_without_main_code() {
-    ScannerOutputReader output = JavaAnalysis.of("tests-without-main-code", tempDir).withAnyRule().withProperty("sonar.junit.reportsPath", "surefire-reports").runSuccessfully();
+    ScannerOutputReader output = JavaAnalysis.of("tests-without-main-code", tempDir).withAnyRule().withProperty("sonar.junit.reportPaths", "surefire-reports").runSuccessfully();
 
     assertThat(sum(output, "tests")).isEqualTo(1);
     assertThat(sum(output, "test_errors")).isZero();
@@ -45,7 +45,7 @@ class UnitTestsTest {
 
   @Test
   void tests_with_report_name_suffix() {
-    ScannerOutputReader output = JavaAnalysis.of("tests-surefire-suffix", tempDir).withAnyRule().withProperty("sonar.junit.reportsPath", "surefire-reports").runSuccessfully();
+    ScannerOutputReader output = JavaAnalysis.of("tests-surefire-suffix", tempDir).withAnyRule().withProperty("sonar.junit.reportPaths", "surefire-reports").runSuccessfully();
 
     assertThat(sum(output, "tests")).isEqualTo(2);
     assertThat(sum(output, "test_errors")).isZero();
