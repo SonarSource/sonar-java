@@ -182,15 +182,14 @@ final class JDTTypeSymbol extends JDTSymbol implements Symbol.TypeSymbol {
   }
 
   @Override
-  @Nullable
   public TypeSymbol outermostClass() {
-    Symbol symbol = this;
-    Symbol result = null;
-    while (symbol != null && !symbol.isPackageSymbol()) {
-      result = symbol;
-      symbol = symbol.owner();
+    TypeSymbol result = this;
+    for (Symbol symbol = owner(); symbol != null && !symbol.isPackageSymbol(); symbol = symbol.owner()) {
+      if (symbol instanceof TypeSymbol typeSymbol) {
+        result = typeSymbol;
+      }
     }
-    return (Symbol.TypeSymbol) result;
+    return result;
   }
 
   @Override
