@@ -61,4 +61,15 @@
     </plugins>
   </build>
 
+
+  <profiles>
+    <profile>
+      <!-- This module is only a fixture of the integration tests: resolving the test dependencies of its unit test is slow and useless there. -->
+      <id>it-plugin</id>
+      <properties>
+        <maven.test.skip>true</maven.test.skip>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>

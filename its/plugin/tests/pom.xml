@@ -126,8 +126,10 @@
           <configuration>
             <argLine>-server</argLine>
             <!-- The scanner engine keeps static state, so the analyses of the scanner tests cannot run concurrently in the same JVM. -->
-            <forkCount>3</forkCount>
+            <forkCount>4</forkCount>
             <reuseForks>true</reuseForks>
+            <!-- The classes using SonarQube are the slowest: start them first -->
+            <runOrder>reversealphabetical</runOrder>
             <includes>
               <include>com/sonar/it/java/suite/*TestSuite.java</include>
               <include>com/sonar/it/java/suite/SonarLintIntegrationTest.java</include>
