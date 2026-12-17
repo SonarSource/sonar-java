@@ -19,17 +19,25 @@ package com.sonar.it.java.scanner;
 import com.sonar.it.java.suite.TestUtils;
 import com.sonarsource.scanner.integrationtester.dsl.Log;
 import com.sonarsource.scanner.integrationtester.dsl.ScannerResult;
+import com.sonarsource.scanner.integrationtester.dsl.issue.FileIssue;
 import com.sonarsource.scanner.integrationtester.dsl.issue.Issue;
+import com.sonarsource.scanner.integrationtester.dsl.issue.TextRangeIssue;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.function.UnaryOperator;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 /**
  * SONARJAVA-160
@@ -43,7 +51,7 @@ class JavaClasspathPropertiesTest {
 
   @BeforeAll
   static void buildDitProject() {
-    MavenProjectBuild.run(PROJECT, "clean", "package");
+    MavenProjectBuild.compile(PROJECT);
   }
 
   @Test
@@ -95,6 +103,54 @@ class JavaClasspathPropertiesTest {
     assertThat(analyze("sonar.java.binaries", "target", "sonar.java.libraries", "target/classes")).hasSize(1);
   }
 
+  @Test
+  void analyze_java8_project_using_a_modular_runtime_placing_jar_in_libraries() {
+    testJdk8ProjectWithModularRuntime(analysis -> analysis.withProperty("sonar.java.libraries", jdk8().resolve("lib/rt.jar").toAbsolutePath().toString()));
+  }
+
+  @Test
+  void analyze_java8_project_using_a_modular_runtime_and_dedicated_jdkHome_property() {
+    testJdk8ProjectWithModularRuntime(analysis -> analysis.withProperty("sonar.java.jdkHome", jdk8().toAbsolutePath().toString()));
+  }
+
+  private void testJdk8ProjectWithModularRuntime(UnaryOperator<JavaAnalysis> jdk8Configuration) {
+    JavaAnalysis analysis = JavaAnalysis.of("use-jdk8-only-api", tempDir)
+      .withRules("S1481", "S4551")
+      .withProperty("sonar.java.binaries", "fakeoutput")
+      .withProperty("sonar.java.source", "8");
+
+    var issues = jdk8Configuration.apply(analysis).runSuccessfully().getProject().getAllIssues();
+
+    String componentPath = "src/main/java/foo/Main.java";
+    String issueMessage = "Use \"==\" to perform this enum comparison instead of using \"equals\"";
+    assertThat(issues).extracting(issue -> ((FileIssue) issue).componentPath(), Issue::ruleKey, Issue::message, issue -> ((TextRangeIssue) issue).line())
+      .containsOnly(
+        tuple(componentPath, "java:S4551", issueMessage, 11),
+        tuple(componentPath, "java:S4551", issueMessage, 16),
+        tuple(componentPath, "java:S4551", issueMessage, 21));
+  }
+
+  private static Path jdk8() {
+    Path jre8Home = Paths.get("target/jre/jdk8u265-b01-jre");
+    return System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("mac") ? jre8Home.resolve("Contents/Home") : jre8Home;
+  }
+
+  private static List<Path> mavenClasspath() throws IOException {
+    String classpath = Files.readString(TestUtils.projectDir(PROJECT).toPath().resolve(MavenProjectBuild.CLASSPATH_FILE)).trim();
+    return Arrays.stream(classpath.split(File.pathSeparator)).map(Path::of).toList();
+  }
+
+  @Disabled("new semantic analysis does not use aar files")
+  @Test
+  void should_use_aar_library() {
+    Path aar = new File(new File(TestUtils.projectDir("using-aar-dep"), "lib"), "cache-1.3.0.aar").toPath();
+
+    var issues = JavaAnalysis.of("using-aar-dep", tempDir).withAnyRule().withProperty("sonar.java.libraries", aar.toAbsolutePath().toString())
+      .runSuccessfully().getProject().getAllIssues();
+
+    assertThat(issues).hasSize(1);
+  }
+
   private JavaAnalysis ditAnalysis() {
     return JavaAnalysis.of(PROJECT, tempDir).withRules("S110");
   }
@@ -111,7 +167,7 @@ class JavaClasspathPropertiesTest {
    * A folder with a comma checks that the libraries property is parsed properly.
    */
   private String guavaJarInFolderWithComma() throws IOException {
-    Path guava = new File(TestUtils.homeDir(), "tests/target/test-libraries/guava-10.0.1.jar").toPath();
+    Path guava = mavenClasspath().stream().filter(jar -> jar.getFileName().toString().equals("guava-10.0.1.jar")).findFirst().orElseThrow();
     Path folder = Files.createDirectories(tempDir.resolve("subFolder").resolve("sub,SubFolder"));
     Path copy = Files.copy(guava, folder.resolve(guava.getFileName()));
     return "\"" + copy.toAbsolutePath() + "\"";

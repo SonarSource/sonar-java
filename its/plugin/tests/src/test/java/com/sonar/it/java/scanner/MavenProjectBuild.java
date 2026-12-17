@@ -33,7 +33,16 @@ final class MavenProjectBuild {
   private static final String MAVEN_EXECUTABLE = System.getProperty("os.name").toLowerCase().contains("win") ? "mvn.cmd" : "mvn";
   private static final long TIMEOUT_SECONDS = 180;
 
+  static final String CLASSPATH_FILE = "target/classpath.txt";
+
   private MavenProjectBuild() {
+  }
+
+  /**
+   * Compiles the main and test classes of the project, and writes the classpath of each module in {@link #CLASSPATH_FILE}.
+   */
+  static void compile(String projectName) {
+    run(projectName, "test-compile", "dependency:build-classpath", "-Dmdep.outputFile=" + CLASSPATH_FILE);
   }
 
   static void run(String projectName, String... goals) {

@@ -33,10 +33,10 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Consumer;
 import org.sonar.java.test.classpath.TestClasspathUtils;
 
 /**
@@ -47,15 +47,21 @@ final class JavaAnalysis {
 
   private static final FileLocation JAVA_PLUGIN_LOCATION = FileLocation.of(TestClasspathUtils.findModuleJarPath("../../../sonar-java-plugin").toFile());
   private static final ScannerRunnerConfig RUNNER_CONFIG = ScannerRunnerConfig.builder().withLogsPrintedToStdOut(false).build();
+  private static final String DEFAULT_JAVA_SUFFIXES = ".java,.jav";
 
   private final String projectName;
   private final Path tempDir;
   private final List<ActiveRule> rules = new ArrayList<>();
   private final List<File> customRulesPlugins = new ArrayList<>();
+  private final Map<String, String[]> extraLanguages = new LinkedHashMap<>();
   private final Map<String, String> properties = new LinkedHashMap<>();
+  private String projectKey;
+  private List<String> modules = List.of();
+  private boolean mavenOutputs;
 
   private JavaAnalysis(String projectName, Path tempDir) {
     this.projectName = projectName;
+    this.projectKey = projectName;
     this.tempDir = tempDir;
   }
 
@@ -97,9 +103,35 @@ final class JavaAnalysis {
     return this;
   }
 
+  JavaAnalysis withLanguage(String key, String name, String suffixes) {
+    extraLanguages.put(key, new String[] {name, suffixes});
+    return this;
+  }
+
   JavaAnalysis withProperty(String key, String value) {
     properties.put(key, value);
     return this;
+  }
+
+  JavaAnalysis withProjectKey(String key) {
+    this.projectKey = key;
+    return this;
+  }
+
+  /**
+   * Uses the classes and the classpath built by {@link MavenProjectBuild#compile(String)}, as the Maven scanner does.
+   */
+  JavaAnalysis withMavenOutputs() {
+    this.mavenOutputs = true;
+    return this;
+  }
+
+  /**
+   * Analyzes the given sub-directories of the project as modules, each with its own Maven outputs.
+   */
+  JavaAnalysis withModules(String... moduleNames) {
+    this.modules = List.of(moduleNames);
+    return this.withMavenOutputs();
   }
 
   /**
@@ -107,29 +139,22 @@ final class JavaAnalysis {
    */
   ScannerResult run() {
     Path projectDir = TestUtils.projectDir(projectName).toPath();
-    ScannerInput.Builder input = ScannerInput.create(projectName, projectDir)
+    ScannerInput input = ScannerInput.create(projectKey, projectDir)
       .withWorkDir(createWorkDir())
       .withScmDisabled()
-      .withScannerProperties(properties);
-    defaultDirectory(projectDir, "src/main/java", "sonar.sources", input::withSourceDirs);
-    defaultDirectory(projectDir, "src/test/java", "sonar.tests", input::withTestDirs);
+      .withScannerProperties(effectiveProperties(projectDir))
+      .build();
 
     SonarServerContext.Builder server = SonarServerContext.builder()
       .withProduct(SonarServerContext.Product.SERVER)
+      .withServerEdition(SonarServerContext.ServerEdition.ENTERPRISE)
       .withEngineVersion(EngineVersion.latestRelease())
-      .withLanguage("java", "Java", ".java")
+      .withLanguage("java", "Java", "sonar.java.file.suffixes", DEFAULT_JAVA_SUFFIXES)
       .withPlugin(JAVA_PLUGIN_LOCATION)
       .withProjectContext(SonarProjectContext.builder().withActiveRules(rules).build());
+    extraLanguages.forEach((key, language) -> server.withLanguage(key, language[0], language[1]));
     customRulesPlugins.forEach(jar -> server.withPlugin(jar.getName(), FileLocation.of(jar), "java"));
-    return ScannerRunner.run(server.build(), input.build(), RUNNER_CONFIG);
-  }
-
-  private Path createWorkDir() {
-    try {
-      return Files.createTempDirectory(tempDir, "scanner-work");
-    } catch (IOException e) {
-      throw new UncheckedIOException("Failed to create the scanner work directory", e);
-    }
+    return ScannerRunner.run(server.build(), input, RUNNER_CONFIG);
   }
 
   ScannerOutputReader runSuccessfully() {
@@ -140,9 +165,50 @@ final class JavaAnalysis {
     return result.scannerOutputReader();
   }
 
-  private void defaultDirectory(Path projectDir, String directory, String property, Consumer<String[]> setter) {
-    if (!properties.containsKey(property) && Files.isDirectory(projectDir.resolve(directory))) {
-      setter.accept(new String[] {directory});
+  private Map<String, String> effectiveProperties(Path projectDir) {
+    Map<String, String> effective = new LinkedHashMap<>();
+    if (modules.isEmpty()) {
+      configureModule(effective, "", projectDir);
+    } else {
+      effective.put("sonar.modules", String.join(",", modules));
+      modules.forEach(module -> configureModule(effective, module + ".", projectDir.resolve(module)));
+    }
+    effective.putAll(properties);
+    return effective;
+  }
+
+  private void configureModule(Map<String, String> effective, String prefix, Path moduleDir) {
+    putIfDirectoryExists(effective, prefix + "sonar.sources", moduleDir, "src/main/java");
+    putIfDirectoryExists(effective, prefix + "sonar.tests", moduleDir, "src/test/java");
+    if (mavenOutputs) {
+      putIfDirectoryExists(effective, prefix + "sonar.java.binaries", moduleDir, "target/classes");
+      putIfDirectoryExists(effective, prefix + "sonar.java.test.binaries", moduleDir, "target/test-classes");
+      String libraries = mavenLibraries(moduleDir);
+      effective.put(prefix + "sonar.java.libraries", libraries);
+      effective.put(prefix + "sonar.java.test.libraries", libraries);
+    }
+  }
+
+  private static void putIfDirectoryExists(Map<String, String> effective, String property, Path moduleDir, String directory) {
+    if (Files.isDirectory(moduleDir.resolve(directory))) {
+      effective.put(property, directory);
+    }
+  }
+
+  private static String mavenLibraries(Path moduleDir) {
+    try {
+      String classpath = Files.readString(moduleDir.resolve(MavenProjectBuild.CLASSPATH_FILE)).trim();
+      return String.join(",", Arrays.asList(classpath.split(File.pathSeparator)));
+    } catch (IOException e) {
+      throw new UncheckedIOException("Missing the Maven classpath of " + moduleDir + ": was MavenProjectBuild.compile called?", e);
+    }
+  }
+
+  private Path createWorkDir() {
+    try {
+      return Files.createTempDirectory(tempDir, "scanner-work");
+    } catch (IOException e) {
+      throw new UncheckedIOException("Failed to create the scanner work directory", e);
     }
   }
 }

@@ -125,10 +125,12 @@
           <artifactId>maven-surefire-plugin</artifactId>
           <configuration>
             <argLine>-server</argLine>
+            <!-- The scanner engine keeps static state, so the analyses of the scanner tests cannot run concurrently in the same JVM. -->
+            <forkCount>3</forkCount>
+            <reuseForks>true</reuseForks>
             <includes>
               <include>com/sonar/it/java/suite/*TestSuite.java</include>
               <include>com/sonar/it/java/suite/SonarLintIntegrationTest.java</include>
-              <include>com/sonar/it/java/*Test.java</include>
               <include>com/sonar/it/java/scanner/*Test.java</include>
             </includes>
           </configuration>
@@ -156,30 +158,6 @@
               <unpack>true</unpack>
               <outputDirectory>${project.build.directory}/jre</outputDirectory>
               <sha256>${openjdk8.sha256}</sha256>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>copy-test-libraries</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>copy</goal>
-            </goals>
-            <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>com.google.guava</groupId>
-                  <artifactId>guava</artifactId>
-                  <version>10.0.1</version>
-                  <destFileName>guava-10.0.1.jar</destFileName>
-                  <outputDirectory>${project.build.directory}/test-libraries</outputDirectory>
-                </artifactItem>
-              </artifactItems>
             </configuration>
           </execution>
         </executions>
