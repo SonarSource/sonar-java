@@ -17,12 +17,15 @@
 package org.sonar.java.semsitter;
 
 import com.sonarsource.scanner.engine.sensor.test.fixtures.TestInputFileBuilder;
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import javax.tools.JavaCompiler;
+import javax.tools.ToolProvider;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -39,6 +42,7 @@ import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
+import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -674,9 +678,22 @@ class SemSitterParityTest {
   }
 
   @Test
-  @Disabled("JAVA-7548: Module directive package identifiers resolve to unknown symbol in SemSitter")
-  void module_declaration() throws Exception {
-    assertSameTree("module-info.java", """
+  @Disabled("JAVA-7548: Module exports/opens package identifiers resolve to unknown symbol in SemSitter")
+  void module_declaration_exports_and_opens() throws Exception {
+    InputFile runner = file("demo/api/Runner.java", """
+      package demo.api;
+
+      public class Runner implements Runnable {
+        @Override
+        public void run() {}
+      }
+      """);
+    InputFile internal = file("demo/internal/Helper.java", """
+      package demo.internal;
+
+      public class Helper {}
+      """);
+    InputFile moduleInfo = file("module-info.java", """
       module demo.app {
         requires java.base;
         requires transitive java.logging;
@@ -685,7 +702,9 @@ class SemSitterParityTest {
         uses java.lang.Runnable;
         provides java.lang.Runnable with demo.api.Runner;
       }
-      """, 21);
+      """);
+
+    assertSameTrees(21, List.of(runner, internal, moduleInfo));
   }
 
   @Test
@@ -816,6 +835,296 @@ class SemSitterParityTest {
     assertSameTrees(21, List.of(helper, caller));
   }
 
+  @Test
+  void plain_instanceof_and_switch_null_default() throws Exception {
+    assertSameTree("""
+      class A {
+        int classify(Object o) {
+          if (o instanceof String) {
+            return 1;
+          }
+          return switch (o) {
+            case Integer i -> i;
+            case null, default -> 0;
+          };
+        }
+      }
+      """);
+  }
+
+  @Test
+  void remaining_operators_and_compound_assignments() throws Exception {
+    assertSameTree("""
+      class A {
+        int compute(int x, int y) {
+          int v = +x - y;
+          v = v / 2;
+          v = --v >> 1;
+          boolean cmp = v <= y && v != 0;
+          v -= 1;
+          v *= 2;
+          v /= 2;
+          v %= 3;
+          v <<= 1;
+          v >>= 1;
+          v >>>= 1;
+          v &= 7;
+          v ^= 3;
+          v |= 1;
+          return cmp ? v : 0;
+        }
+      }
+      """);
+  }
+
+  @Test
+  void markdown_doc_comments() throws Exception {
+    InputFile input = file("A.java", """
+      /// Summary line.
+      ///
+      /// Details with `code`.
+      class A {
+        /// Method doc.
+        int value() {
+          return 1;
+        }
+      }
+      """);
+    JavaVersionImpl version = new JavaVersionImpl(23);
+
+    JavaTree.CompilationUnitTreeImpl expected = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get();
+    JavaTree.CompilationUnitTreeImpl actual = parseAll(semSitter(version), input).get(0).get();
+
+    assertSameDescription("A.java", describe(expected), describe(actual));
+    assertThat(describeTrivias(actual))
+      .isNotEmpty()
+      .anyMatch(t -> t.startsWith("MARKDOWN "))
+      .containsExactlyElementsOf(describeTrivias(expected));
+  }
+
+  @Test
+  @Disabled("JAVA-7548: List<? extends Number>.get(0) resolves to java.lang.Number instead of a captured wildcard")
+  void wildcard_capture_return_type() throws Exception {
+    assertSameTree("""
+      import java.util.List;
+
+      class A {
+        Number first(List<? extends Number> nums) {
+          return nums.get(0);
+        }
+      }
+      """);
+  }
+
+  @Test
+  void overload_selection_primitive_boxed_and_varargs() throws Exception {
+    InputFile input = file("A.java", """
+      class A {
+        int pick(int x) { return 1; }
+        int pick(long x) { return 2; }
+        int pick(Integer x) { return 3; }
+        int pick(int... xs) { return 4; }
+        int pick(String... xs) { return 5; }
+        int empty(String... xs) { return 6; }
+
+        int call(int p, long l, Integer b, String s) {
+          return pick(p) + pick(l) + pick(b) + pick(p, p) + pick(s, s) + empty();
+        }
+      }
+      """);
+    JavaVersionImpl version = new JavaVersionImpl(21);
+
+    JavaTree.CompilationUnitTreeImpl expected = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get();
+    JavaTree.CompilationUnitTreeImpl actual = parseAll(semSitter(version), input).get(0).get();
+
+    assertSameDescription("A.java", describe(expected), describe(actual));
+    assertThat(describeOverloadSignatures(actual)).containsExactlyElementsOf(describeOverloadSignatures(expected));
+  }
+
+  @Test
+  @Disabled("JAVA-7548: Varargs overload ranking prefers pick(String, Object...) over pick(String...) for (String, String)")
+  void varargs_overload_selection_with_mixed_fixed_arity() throws Exception {
+    InputFile input = file("A.java", """
+      class A {
+        int pick(String... xs) { return 1; }
+        int pick(String first, Object... rest) { return 2; }
+
+        int call(String s) {
+          return pick(s, s);
+        }
+      }
+      """);
+    JavaVersionImpl version = new JavaVersionImpl(21);
+
+    JavaTree.CompilationUnitTreeImpl expected = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get();
+    JavaTree.CompilationUnitTreeImpl actual = parseAll(semSitter(version), input).get(0).get();
+
+    assertSameDescription("A.java", describe(expected), describe(actual));
+    assertThat(describeOverloadSignatures(actual)).containsExactlyElementsOf(describeOverloadSignatures(expected));
+  }
+
+  @Test
+  void primitive_pattern_with_java26_preview_enabled() throws Exception {
+    assertSameTrees(new JavaVersionImpl(26, true), List.of(), List.of(file("A.java", """
+      class A {
+        int narrow(int value) {
+          if (value instanceof byte b) {
+            return b;
+          }
+          return 0;
+        }
+      }
+      """)));
+  }
+
+  @Test
+  @Disabled("JAVA-7548: SemSitter reports no semantic problem for Java 26 primitive pattern when preview is disabled")
+  void primitive_pattern_with_java26_preview_disabled_reports_error() throws Exception {
+    InputFile input = file("A.java", """
+      class A {
+        int narrow(int value) {
+          if (value instanceof byte b) {
+            return b;
+          }
+          return 0;
+        }
+      }
+      """);
+    JavaVersionImpl version = new JavaVersionImpl(26, false);
+
+    JavaTree.CompilationUnitTreeImpl expected = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get();
+    JavaTree.CompilationUnitTreeImpl actual = parseAll(semSitter(version), input).get(0).get();
+
+    assertThat(expected.semanticProblems()).isNotEmpty();
+    assertThat(actual.semanticProblems()).hasSameSizeAs(expected.semanticProblems());
+  }
+
+  @Test
+  void module_declaration_requires_uses_and_provides() throws Exception {
+    InputFile moduleInfo = file("module-info.java", """
+      module demo.app {
+        requires java.base;
+        requires transitive java.logging;
+        uses java.lang.CharSequence;
+        provides java.lang.CharSequence with java.lang.String;
+      }
+      """);
+
+    assertSameTrees(21, List.of(moduleInfo));
+  }
+
+  @Test
+  void cross_file_generic_inheritance() throws Exception {
+    InputFile base = file("p/Repo.java", """
+      package p;
+
+      public class Repo<T> {
+        private final T item;
+
+        public Repo(T item) {
+          this.item = item;
+        }
+
+        public T find() {
+          return item;
+        }
+      }
+      """);
+    InputFile sub = file("q/StringRepo.java", """
+      package q;
+
+      import p.Repo;
+
+      public class StringRepo extends Repo<String> {
+        public StringRepo(String value) {
+          super(value);
+        }
+
+        public int length() {
+          return find().length();
+        }
+      }
+      """);
+
+    assertSameTrees(21, List.of(base, sub));
+  }
+
+  @Test
+  void resolution_against_compiled_dependency() throws Exception {
+    Path depSrc = project.resolve("dep-src/ext/Greeter.java");
+    Files.createDirectories(depSrc.getParent());
+    Files.writeString(depSrc, """
+      package ext;
+
+      public class Greeter<T> {
+        private final T target;
+
+        public Greeter(T target) {
+          this.target = target;
+        }
+
+        public T target() {
+          return target;
+        }
+      }
+      """, StandardCharsets.UTF_8);
+
+    Path depOut = compileSources("dep-classes", depSrc);
+
+    InputFile consumer = file("src/Consumer.java", """
+      import ext.Greeter;
+
+      class Consumer {
+        int size(Greeter<String> greeter) {
+          return greeter.target().length();
+        }
+      }
+      """);
+
+    assertSameTrees(new JavaVersionImpl(21), List.of(depOut.toFile()), List.of(consumer));
+  }
+
+  @Test
+  void recovery_with_missing_dependency() throws Exception {
+    InputFile input = file("A.java", """
+      import missing.ExternalLib;
+
+      class A {
+        int use(ExternalLib lib) {
+          String local = "ok";
+          return lib.compute(local) + local.length();
+        }
+      }
+      """);
+    JavaVersionImpl version = new JavaVersionImpl(21);
+
+    JavaTree.CompilationUnitTreeImpl expected = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get();
+    JavaTree.CompilationUnitTreeImpl actual = parseAll(semSitter(version), input).get(0).get();
+
+    assertSameDescription("A.java", describe(expected, true), describe(actual, true));
+  }
+
+  @Test
+  void recovery_with_malformed_sibling_file() throws Exception {
+    InputFile good = file("Good.java", """
+      class Good {
+        int add(int a, int b) {
+          return a + b;
+        }
+      }
+      """);
+    InputFile broken = file("Broken.java", "class Broken { int x = ; }");
+    JavaVersionImpl version = new JavaVersionImpl(21);
+
+    List<JParseResult> expected = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), List.of(good, broken));
+    List<JParseResult> actual = parseAll(semSitter(version), List.of(good, broken));
+
+    assertThat(actual).hasSameSizeAs(expected);
+    assertSameDescription("Good.java", describe(expected.get(0)), describe(actual.get(0)));
+    assertThatThrownBy(expected.get(1)::get).isInstanceOf(com.sonar.sslr.api.RecognitionException.class);
+    assertThatThrownBy(actual.get(1)::get).isInstanceOf(com.sonar.sslr.api.RecognitionException.class);
+  }
+
   private void assertSameTree(String source) throws Exception {
     assertSameTree(source, 21);
   }
@@ -829,26 +1138,29 @@ class SemSitterParityTest {
   }
 
   private void assertSameTrees(int javaVersion, List<InputFile> inputs) throws Exception {
-    JavaVersionImpl version = new JavaVersionImpl(javaVersion);
+    assertSameTrees(new JavaVersionImpl(javaVersion), List.of(), inputs);
+  }
 
-    List<JParseResult> expectedResults = parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), inputs);
-    List<JParseResult> actualResults = parseAll(semSitter(version), inputs);
+  private void assertSameTrees(JavaVersionImpl version, List<File> classpath, List<InputFile> inputs) throws Exception {
+    List<JParseResult> expectedResults = parseAll(JDTParser.create(JParser.Mode.BATCH, version, classpath, false, true), inputs);
+    List<JParseResult> actualResults = parseAll(semSitter(version, classpath), inputs);
 
     assertThat(actualResults).hasSameSizeAs(expectedResults);
     for (int i = 0; i < expectedResults.size(); i++) {
-      List<String> expected = describe(expectedResults.get(i));
-      List<String> actual = describe(actualResults.get(i));
-
-      int common = Math.min(expected.size(), actual.size());
-      int mismatch = 0;
-      while (mismatch < common && expected.get(mismatch).equals(actual.get(mismatch))) {
-        mismatch++;
-      }
-      assertThat(actual.subList(Math.max(0, mismatch - 2), Math.min(actual.size(), mismatch + 4)))
-        .as("file %s: first difference at node %d of %d", inputs.get(i).filename(), mismatch, expected.size())
-        .containsExactlyElementsOf(expected.subList(Math.max(0, mismatch - 2), Math.min(expected.size(), mismatch + 4)));
-      assertThat(actual).hasSameSizeAs(expected);
+      assertSameDescription(inputs.get(i).filename(), describe(expectedResults.get(i)), describe(actualResults.get(i)));
     }
+  }
+
+  private static void assertSameDescription(String fileName, List<String> expected, List<String> actual) {
+    int common = Math.min(expected.size(), actual.size());
+    int mismatch = 0;
+    while (mismatch < common && expected.get(mismatch).equals(actual.get(mismatch))) {
+      mismatch++;
+    }
+    assertThat(actual.subList(Math.max(0, mismatch - 2), Math.min(actual.size(), mismatch + 4)))
+      .as("file %s: first difference at node %d of %d", fileName, mismatch, expected.size())
+      .containsExactlyElementsOf(expected.subList(Math.max(0, mismatch - 2), Math.min(expected.size(), mismatch + 4)));
+    assertThat(actual).hasSameSizeAs(expected);
   }
 
   private JParser semSitter() {
@@ -856,7 +1168,11 @@ class SemSitterParityTest {
   }
 
   private JParser semSitter(JavaVersionImpl version) {
-    return new SemSitterParser(JParser.Mode.BATCH, version, List.of(), root -> SemSitterClient.start(executable, root),
+    return semSitter(version, List.of());
+  }
+
+  private JParser semSitter(JavaVersionImpl version, List<File> classpath) {
+    return new SemSitterParser(JParser.Mode.BATCH, version, classpath, root -> SemSitterClient.start(executable, root),
       SemSitterAstConverter::convert);
   }
 
@@ -868,6 +1184,22 @@ class SemSitterParityTest {
     List<JParseResult> results = new ArrayList<>();
     parser.parse(inputs, () -> false, new AnalysisProgress(inputs.size()), (file, result) -> results.add(result));
     return results;
+  }
+
+  private Path compileSources(String outputDirName, Path... sources) throws IOException {
+    Path out = project.resolve(outputDirName);
+    Files.createDirectories(out);
+    JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+    assertThat(compiler).isNotNull();
+    List<String> args = new ArrayList<>();
+    args.add("-d");
+    args.add(out.toString());
+    for (Path source : sources) {
+      args.add(source.toString());
+    }
+    int compiled = compiler.run(null, null, null, args.toArray(new String[0]));
+    assertThat(compiled).isZero();
+    return out;
   }
 
   private InputFile file(String name, String source) throws IOException {
@@ -883,21 +1215,91 @@ class SemSitterParityTest {
   }
 
   private static List<String> describe(JParseResult result) throws Exception {
+    return describe(result.get());
+  }
+
+  private static List<String> describe(Tree root) {
+    return describe(root, false);
+  }
+
+  private static List<String> describe(Tree root, boolean normalizeUnknownTypes) {
     List<String> lines = new ArrayList<>();
-    describe((Tree) result.get(), lines);
+    describe(root, lines, normalizeUnknownTypes);
     return lines;
   }
 
-  private static void describe(Tree tree, List<String> lines) {
+  private static List<String> describeOverloadSignatures(Tree root) {
+    List<String> signatures = new ArrayList<>();
+    collectOverloadSignatures(root, signatures);
+    return signatures;
+  }
+
+  private static void collectOverloadSignatures(Tree tree, List<String> signatures) {
+    if (tree instanceof MethodInvocationTree invocation) {
+      Symbol.MethodSymbol method = invocation.methodSymbol();
+      String params = method.parameterTypes().stream()
+        .map(t -> t.fullyQualifiedName())
+        .reduce((a, b) -> a + "," + b)
+        .orElse("");
+      signatures.add(method.name() + "(" + params + ")");
+    }
+    JavaTree javaTree = (JavaTree) tree;
+    if (javaTree.isLeaf()) {
+      return;
+    }
+    for (Tree child : javaTree.getChildren()) {
+      if (child != null) {
+        collectOverloadSignatures(child, signatures);
+      }
+    }
+  }
+
+  private static List<String> describeTrivias(Tree root) {
+    List<String> trivias = new ArrayList<>();
+    collectTrivias(root, trivias);
+    return trivias;
+  }
+
+  private static void collectTrivias(Tree tree, List<String> trivias) {
+    if (tree instanceof SyntaxToken token) {
+      for (SyntaxTrivia trivia : token.trivias()) {
+        SyntaxTrivia.CommentKind kind = triviaKind(trivia);
+        trivias.add(kind + " @" + trivia.range().start().line() + ':' + trivia.range().start().column() + " " + trivia.comment());
+      }
+      return;
+    }
+    JavaTree javaTree = (JavaTree) tree;
+    if (javaTree.isLeaf()) {
+      return;
+    }
+    for (Tree child : javaTree.getChildren()) {
+      if (child != null) {
+        collectTrivias(child, trivias);
+      }
+    }
+  }
+
+  private static SyntaxTrivia.CommentKind triviaKind(SyntaxTrivia trivia) {
+    for (SyntaxTrivia.CommentKind kind : SyntaxTrivia.CommentKind.values()) {
+      if (trivia.isComment(kind)) {
+        return kind;
+      }
+    }
+    throw new IllegalStateException("Unknown trivia kind: " + trivia.comment());
+  }
+
+  private static void describe(Tree tree, List<String> lines, boolean normalizeUnknownTypes) {
     StringBuilder line = new StringBuilder(tree.kind().name());
     SyntaxToken first = tree.firstToken();
     if (first != null) {
       line.append(" @").append(first.range().start().line()).append(':').append(first.range().start().column());
     }
     if (tree instanceof IdentifierTree identifier) {
-      line.append(" id ").append(identifier.name()).append(" : ").append(identifier.symbolType().fullyQualifiedName()).append(' ').append(symbol(identifier.symbol()));
+      String typeName = normalizeUnknownTypes && identifier.symbolType().isUnknown() ? "!Unknown!" : identifier.symbolType().fullyQualifiedName();
+      line.append(" id ").append(identifier.name()).append(" : ").append(typeName).append(' ').append(symbol(identifier.symbol()));
     } else if (tree instanceof MethodInvocationTree invocation) {
-      line.append(" call ").append(symbol(invocation.methodSymbol())).append(" : ").append(invocation.symbolType().fullyQualifiedName());
+      String typeName = normalizeUnknownTypes && invocation.symbolType().isUnknown() ? "!Unknown!" : invocation.symbolType().fullyQualifiedName();
+      line.append(" call ").append(symbol(invocation.methodSymbol())).append(" : ").append(typeName);
     }
     lines.add(line.toString());
     JavaTree javaTree = (JavaTree) tree;
@@ -906,7 +1308,7 @@ class SemSitterParityTest {
     }
     for (Tree child : javaTree.getChildren()) {
       if (child != null) {
-        describe(child, lines);
+        describe(child, lines, normalizeUnknownTypes);
       }
     }
   }
