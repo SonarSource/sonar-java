@@ -426,7 +426,7 @@ jobs:
         env:
           JAVA_TOOL_OPTIONS: ""
           MAVEN_OPTS: "-Xmx8g"
-        run: mise run test:analyzer -- -Dsemsitter.server.skip=false
+        run: mise run test:analyzer -- '-Dsemsitter.server.skip=false'
 
   promote:
     needs:
