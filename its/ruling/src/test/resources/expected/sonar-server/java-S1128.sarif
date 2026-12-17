@@ -89,30 +89,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Remove this unused import 'org.sonar.api.measures.Metric.Builder'."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "sonar-server:src/test/java/org/sonar/server/computation/task/projectanalysis/metric/ReportMetricValidatorImplTest.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 34,
-            "startColumn" : 15,
-            "endLine" : 34,
-            "endColumn" : 52
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1128",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Remove this unnecessary import: same package classes are always implicitly imported."
       },
       "locations" : [ {
