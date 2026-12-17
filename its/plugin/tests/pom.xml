@@ -128,8 +128,6 @@
             <!-- The scanner engine keeps static state, so the analyses of the scanner tests cannot run concurrently in the same JVM. -->
             <forkCount>4</forkCount>
             <reuseForks>true</reuseForks>
-            <!-- The classes using SonarQube are the slowest: start them first -->
-            <runOrder>reversealphabetical</runOrder>
             <includes>
               <include>com/sonar/it/java/suite/*TestSuite.java</include>
               <include>com/sonar/it/java/suite/SonarLintIntegrationTest.java</include>
@@ -145,6 +143,13 @@
       </plugins>
     </pluginManagement>
     <plugins>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The class using SonarQube is the slowest: start it first. Declared here as the parent pom sets the order in its own plugin configuration. -->
+          <runOrder>reversealphabetical</runOrder>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>com.googlecode.maven-download-plugin</groupId>
         <artifactId>download-maven-plugin</artifactId>
