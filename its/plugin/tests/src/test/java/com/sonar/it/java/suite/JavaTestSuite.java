@@ -48,11 +48,7 @@ public class JavaTestSuite {
       .setSonarVersion(System.getProperty("sonar.runtimeVersion", "LATEST_RELEASE"))
       .setEdition(com.sonar.orchestrator.container.Edition.ENTERPRISE_LW)
       .activateLicense()
-      .addPlugin(JAVA_PLUGIN_LOCATION)
-      // the analysis is tiny and runs next to the scanner tests: small heaps make the startup of the server faster
-      .setServerProperty("sonar.search.javaOpts", "-Xms512m -Xmx512m")
-      .setServerProperty("sonar.web.javaOpts", "-Xms256m -Xmx512m")
-      .setServerProperty("sonar.ce.javaOpts", "-Xms256m -Xmx512m");
+      .addPlugin(JAVA_PLUGIN_LOCATION);
     ORCHESTRATOR = orchestratorBuilder.build();
   }
 
