@@ -24,6 +24,9 @@ import org.junit.jupiter.api.io.TempDir;
 import static com.sonar.it.java.scanner.Measures.sum;
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The surefire reports of the projects are committed: the analysis only reads them, running the tests with Maven would not test the analyzer.
+ */
 class UnitTestsTest {
 
   @TempDir
@@ -31,9 +34,7 @@ class UnitTestsTest {
 
   @Test
   void tests_without_main_code() {
-    MavenProjectBuild.run("tests-without-main-code", "clean", "test-compile", "surefire:test");
-
-    ScannerOutputReader output = JavaAnalysis.of("tests-without-main-code", tempDir).withAnyRule().runSuccessfully();
+    ScannerOutputReader output = JavaAnalysis.of("tests-without-main-code", tempDir).withAnyRule().withProperty("sonar.junit.reportsPath", "surefire-reports").runSuccessfully();
 
     assertThat(sum(output, "tests")).isEqualTo(1);
     assertThat(sum(output, "test_errors")).isZero();
@@ -44,10 +45,7 @@ class UnitTestsTest {
 
   @Test
   void tests_with_report_name_suffix() {
-    MavenProjectBuild.run("tests-surefire-suffix", "clean", "test-compile", "surefire:test", "-Dsurefire.reportNameSuffix=Run1");
-    MavenProjectBuild.run("tests-surefire-suffix", "test-compile", "surefire:test", "-Dsurefire.reportNameSuffix=Run2");
-
-    ScannerOutputReader output = JavaAnalysis.of("tests-surefire-suffix", tempDir).withAnyRule().runSuccessfully();
+    ScannerOutputReader output = JavaAnalysis.of("tests-surefire-suffix", tempDir).withAnyRule().withProperty("sonar.junit.reportsPath", "surefire-reports").runSuccessfully();
 
     assertThat(sum(output, "tests")).isEqualTo(2);
     assertThat(sum(output, "test_errors")).isZero();
