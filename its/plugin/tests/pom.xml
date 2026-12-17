@@ -126,7 +126,7 @@
           <configuration>
             <argLine>-server</argLine>
             <!-- The scanner engine keeps static state, so the analyses of the scanner tests cannot run concurrently in the same JVM. -->
-            <forkCount>4</forkCount>
+            <forkCount>3</forkCount>
             <reuseForks>true</reuseForks>
             <includes>
               <include>com/sonar/it/java/suite/*TestSuite.java</include>

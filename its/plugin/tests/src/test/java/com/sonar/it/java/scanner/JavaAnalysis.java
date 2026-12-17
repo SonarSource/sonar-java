@@ -49,10 +49,6 @@ final class JavaAnalysis {
   private static final ScannerRunnerConfig RUNNER_CONFIG = ScannerRunnerConfig.builder().withLogsPrintedToStdOut(false).build();
   private static final String DEFAULT_JAVA_SUFFIXES = ".java,.jav";
 
-  static {
-    System.out.println("DIAG cpus=" + Runtime.getRuntime().availableProcessors());
-  }
-
   private final String projectName;
   private final Path tempDir;
   private final List<ActiveRule> rules = new ArrayList<>();
