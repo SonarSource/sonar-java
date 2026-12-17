@@ -429,4 +429,64 @@ class UselessImportCheckTest {
       .verifyIssues();
   }
 
+  @Test
+  void redundant_wildcard_import_when_covered_by_single_import(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("RedundantWildcard.java");
+    Files.writeString(file, """
+      package p;
+      import java.util.*; // Noncompliant
+      import java.util.List;
+      class RedundantWildcard {
+        List<String> values;
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+
+    Path staticFile = tempDir.resolve("RedundantStaticWildcard.java");
+    Files.writeString(staticFile, """
+      package p;
+      import static java.lang.Math.*; // Noncompliant
+      import static java.lang.Math.max;
+      class RedundantStaticWildcard {
+        int v = max(1, 2);
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(staticFile.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+
+    Path javadocFile = tempDir.resolve("RedundantJavadocWildcard.java");
+    Files.writeString(javadocFile, """
+      package p;
+      import java.util.*; // Noncompliant
+      import java.util.List;
+      /** {@link List} */
+      class RedundantJavadocWildcard {
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(javadocFile.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+
+    Path stillNeeded = tempDir.resolve("WildcardStillNeeded.java");
+    Files.writeString(stillNeeded, """
+      package p;
+      import java.util.*;
+      import java.util.List;
+      class WildcardStillNeeded {
+        List<String> values;
+        Map<String, String> map;
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(stillNeeded.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
 }
