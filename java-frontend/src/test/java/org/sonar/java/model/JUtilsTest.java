@@ -457,6 +457,15 @@ class JUtilsTest {
     assertThat(c.symbol().outermostClass()).isSameAs(aTypeSymbol);
   }
 
+  @Test
+  void outermostClassWithUnknownOwner() {
+    ClassTreeImpl tree = firstClass(test("class A { Missing field; }"));
+    Symbol.TypeSymbol symbol = firstField(tree).type().symbolType().symbol();
+
+    assertThat(symbol.owner()).isSameAs(Symbol.UNKNOWN_SYMBOL);
+    assertThat(symbol.outermostClass()).isSameAs(symbol);
+  }
+
   @Nested
   class GetPackage {
     @Test
