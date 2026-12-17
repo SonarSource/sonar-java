@@ -18,10 +18,14 @@ package org.sonar.java.checks;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import javax.tools.JavaCompiler;
+import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.sonar.java.checks.verifier.CheckVerifier;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.sonar.java.checks.verifier.TestUtils.mainCodeSourcesPath;
 import static org.sonar.java.checks.verifier.TestUtils.nonCompilingTestSourcesPath;
 
@@ -317,6 +321,87 @@ class UselessImportCheckTest {
       """);
     CheckVerifier.newVerifier()
       .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
+  @Test
+  void inherited_nested_type_imports_are_recognized_as_used(@TempDir Path tempDir) throws Exception {
+    Path srcDir = tempDir.resolve("src/p");
+    Path classesDir = tempDir.resolve("classes");
+    Files.createDirectories(srcDir);
+    Files.createDirectories(classesDir);
+    Path baseFile = srcDir.resolve("Base.java");
+    Path subFile = srcDir.resolve("Sub.java");
+    Files.writeString(baseFile, """
+      package p;
+      public class Base {
+        public static class Nested {}
+      }
+      """);
+    Files.writeString(subFile, """
+      package p;
+      public class Sub extends Base {}
+      """);
+    JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+    int exitCode = compiler.run(null, null, null, "-d", classesDir.toString(), baseFile.toString(), subFile.toString());
+    assertThat(exitCode).isZero();
+
+    Path staticOnDemand = tempDir.resolve("UseStaticOnDemand.java");
+    Files.writeString(staticOnDemand, """
+      package q;
+      import static p.Sub.*;
+      class UseStaticOnDemand {
+        Nested value;
+        Object created = new Nested();
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(staticOnDemand.toString())
+      .withClassPath(List.of(classesDir.toFile()))
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+
+    Path nonStaticOnDemand = tempDir.resolve("UseNonStaticOnDemand.java");
+    Files.writeString(nonStaticOnDemand, """
+      package q;
+      import p.Sub.*;
+      class UseNonStaticOnDemand {
+        Nested value;
+        Object created = new Nested();
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(nonStaticOnDemand.toString())
+      .withClassPath(List.of(classesDir.toFile()))
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+
+    Path singleImport = tempDir.resolve("UseSingle.java");
+    Files.writeString(singleImport, """
+      package q;
+      import p.Sub.Nested;
+      class UseSingle {
+        Object created = new Nested();
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(singleImport.toString())
+      .withClassPath(List.of(classesDir.toFile()))
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+
+    Path singleStaticImport = tempDir.resolve("UseSingleStatic.java");
+    Files.writeString(singleStaticImport, """
+      package q;
+      import static p.Sub.Nested;
+      class UseSingleStatic {
+        Object created = new Nested();
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(singleStaticImport.toString())
+      .withClassPath(List.of(classesDir.toFile()))
       .withCheck(new UselessImportCheck())
       .verifyNoIssues();
   }
