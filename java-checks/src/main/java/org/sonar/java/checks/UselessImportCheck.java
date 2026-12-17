@@ -266,23 +266,24 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
       return true;
     }
     if (!importTree.isStatic()) {
-      return denotesType(symbol, dotted, identifier);
+      return denotesType(symbol, dotted, identifier, false);
     }
-    return isMemberOf(symbol, qualifier) || (symbol.isTypeSymbol() && dottedType(symbol).equals(dotted));
+    return isMemberOf(symbol, qualifier) || denotesType(symbol, dotted, identifier, true);
   }
 
-  private static boolean denotesType(Symbol symbol, String dottedName, IdentifierTree identifier) {
+  private static boolean denotesType(Symbol symbol, String dottedName, IdentifierTree identifier, boolean staticImport) {
     if (symbol.isTypeSymbol()) {
-      return dottedType(symbol).equals(dottedName);
+      return (!staticImport || isStaticTypeMember((Symbol.TypeSymbol) symbol)) && dottedType(symbol).equals(dottedName);
     }
     if (!isConstructorSymbol(symbol)) {
       return false;
     }
-    if (symbol.owner() instanceof Symbol.TypeSymbol owner && dottedType(owner).equals(dottedName)) {
+    if (symbol.owner() instanceof Symbol.TypeSymbol owner
+      && (!staticImport || isStaticTypeMember(owner))
+      && dottedType(owner).equals(dottedName)) {
       return true;
     }
-    Type written = identifier.symbolType();
-    return written != null && !written.isUnknown() && written.erasure().fullyQualifiedName().replace('$', '.').equals(dottedName);
+    return writtenTypeMatches(identifier, staticImport, dottedName::equals);
   }
 
   private boolean isMemberOf(Symbol symbol, String qualifier) {
