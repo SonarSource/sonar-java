@@ -26,6 +26,7 @@ import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.semantic.MethodMatchers;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
@@ -214,8 +215,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
     if (transposedArgs == null) {
       return;
     }
-    List<ExpressionTree> structuredArgs = structuredArguments(mit, transposedArgs);
-    if (indexes.isEmpty() && transposedArgs.size() > structuredArgs.size()) {
+    if (indexes.isEmpty() && !transposedArgs.isEmpty() && !transposedArgs.stream().allMatch(arg -> isStructuredArgument(mit, arg))) {
       reportIssue(mit, "String contains no format specifiers.");
       return;
     }
@@ -224,26 +224,25 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       return;
     }
     checkToStringInvocation(transposedArgs);
-    verifyParameters(mit, transposedArgs, indexes, structuredArgs);
+    verifyParameters(mit, transposedArgs, indexes);
   }
 
   /**
-   * Returns the logstash structured arguments of an SLF4J logging call. The logstash encoder adds them to the logging event
-   * whether or not the message has a placeholder for them, so they are never unused. The factories of
-   * {@code net.logstash.logback.marker.Markers} return the type {@code LogstashMarker}, and all its implementations are
-   * structured arguments.
+   * The logstash encoder adds the structured arguments of an SLF4J logging call to the logging event whether or not the
+   * message has a placeholder for them, so they are never unused. The factories of {@code net.logstash.logback.marker.Markers}
+   * return the type {@code LogstashMarker}, and all its implementations are structured arguments.
+   * A conditional expression is a structured argument when both of its branches are.
    */
-  private static List<ExpressionTree> structuredArguments(MethodInvocationTree mit, List<ExpressionTree> args) {
-    if (!SLF4J_METHOD_MATCHERS.matches(mit)) {
-      return List.of();
-    }
-    return args.stream()
-      .filter(PrintfMisuseCheck::isStructuredArgument)
-      .toList();
+  private static boolean isStructuredArgument(MethodInvocationTree mit, ExpressionTree arg) {
+    return SLF4J_METHOD_MATCHERS.matches(mit) && isStructuredArgument(arg);
   }
 
   private static boolean isStructuredArgument(ExpressionTree arg) {
-    Type type = arg.symbolType();
+    ExpressionTree expression = ExpressionUtils.skipParentheses(arg);
+    if (expression instanceof ConditionalExpressionTree conditional) {
+      return isStructuredArgument(conditional.trueExpression()) && isStructuredArgument(conditional.falseExpression());
+    }
+    Type type = expression.symbolType();
     return type.isSubtypeOf(LOGSTASH_STRUCTURED_ARGUMENT) || type.isSubtypeOf(LOGSTASH_MARKER);
   }
 
@@ -373,7 +372,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       .isPresent();
   }
 
-  private void verifyParameters(MethodInvocationTree mit, List<ExpressionTree> args, Set<Integer> indexes, List<ExpressionTree> structuredArgs) {
+  private void verifyParameters(MethodInvocationTree mit, List<ExpressionTree> args, Set<Integer> indexes) {
     List<ExpressionTree> unusedArgs = new ArrayList<>(args);
     for (int index : indexes) {
       if (index >= args.size()) {
@@ -382,7 +381,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       }
       unusedArgs.remove(args.get(index));
     }
-    unusedArgs.removeAll(structuredArgs);
+    unusedArgs.removeIf(arg -> isStructuredArgument(mit, arg));
     reportUnusedArgs(mit, args, unusedArgs);
   }
 

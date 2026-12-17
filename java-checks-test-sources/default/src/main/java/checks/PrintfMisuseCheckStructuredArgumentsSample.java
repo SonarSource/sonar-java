@@ -51,11 +51,21 @@ class PrintfMisuseCheckStructuredArgumentsSample {
     Object structured = kv("id", id);
     log.info("Retrieved manifest", structured); // Noncompliant {{String contains no format specifiers.}}
     log.info("Retrieved manifest", (Object) kv("id", id)); // Noncompliant {{String contains no format specifiers.}}
-    log.info("Retrieved manifest", condition ? kv("id", id) : kv("name", id)); // Noncompliant {{String contains no format specifiers.}}
+  }
+
+  void conditionalStructuredArguments(String id, boolean condition) {
+    log.info("Retrieved manifest", condition ? kv("id", id) : kv("name", id));
+    log.info("Retrieved manifest", (condition ? kv("id", id) : kv("name", id)));
+    log.info("Retrieved manifest", condition ? kv("id", id) : condition ? kv("name", id) : value("name", id));
+    log.info("Retrieved manifest", condition ? kv("id", id) : id); // Noncompliant {{String contains no format specifiers.}}
+    log.info("Retrieved manifest", condition ? id : kv("id", id)); // Noncompliant {{String contains no format specifiers.}}
+    log.info("Retrieved {}", id, condition ? kv("id", id) : id); // Noncompliant {{2nd argument is not used.}}
   }
 
   void otherFormattingMethodsAreNotAffected(String id) {
     String.format("Retrieved manifest", kv("id", id)); // Noncompliant {{String contains no format specifiers.}}
     java.text.MessageFormat.format("Retrieved manifest", kv("id", id)); // Noncompliant {{String contains no format specifiers.}}
+    java.util.logging.Logger.getLogger("").log(java.util.logging.Level.INFO, "Retrieved manifest", kv("id", id)); // Noncompliant {{String contains no format specifiers.}}
+    org.apache.logging.log4j.LogManager.getLogger().info("Retrieved manifest", kv("id", id)); // Noncompliant {{String contains no format specifiers.}}
   }
 }
