@@ -78,14 +78,9 @@ public class CacheEnabledTest {
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-extension.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-tutorial.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-version-aware-visitor.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-dit.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-ignored-test.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-complexity.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-filtered-issues.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-using-aar-dep.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-package-info.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-suppress-warnings.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-suppress-warnings-pmd.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-depends-on-jdk-types.xml"))
       .build();
   }

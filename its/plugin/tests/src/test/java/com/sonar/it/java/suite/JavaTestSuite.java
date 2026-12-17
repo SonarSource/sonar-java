@@ -41,13 +41,9 @@ import static java.util.Collections.singletonList;
 @Suite.SuiteClasses({
   JavaExtensionsTest.class,
   JavaTutorialTest.class,
-  UnitTestsTest.class,
   JavaTest.class,
-  JavaComplexityTest.class,
-  PackageInfoTest.class,
   Struts139Test.class,
   JavaClasspathTest.class,
-  SuppressWarningTest.class,
   ExternalReportTest.class,
   DuplicationTest.class,
   MultiModuleTelemetryTest.class
@@ -75,14 +71,9 @@ public class JavaTestSuite {
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-extension.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-tutorial.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-version-aware-visitor.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-dit.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-ignored-test.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-java-complexity.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-filtered-issues.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-using-aar-dep.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-package-info.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-suppress-warnings.xml"))
-      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-suppress-warnings-pmd.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-depends-on-jdk-types.xml"))
       .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-multi-module.xml"));
     ORCHESTRATOR = orchestratorBuilder.build();

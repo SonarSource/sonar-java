@@ -16,24 +16,15 @@
  */
 package com.sonar.it.java.suite;
 
-import com.sonar.orchestrator.build.BuildResult;
-import com.sonar.orchestrator.build.MavenBuild;
 import com.sonar.orchestrator.build.SonarScanner;
 import com.sonar.orchestrator.junit4.OrchestratorRule;
-import com.sonar.orchestrator.locator.Locators;
-import com.sonar.orchestrator.locator.MavenLocation;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Locale;
-
-import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
 import org.sonarqube.ws.Issues.Issue;
 
 import static com.sonar.it.java.suite.JavaTestSuite.getMeasureAsInteger;
@@ -42,137 +33,27 @@ import static org.assertj.core.api.Assertions.tuple;
 
 /**
  * SONARJAVA-160
+ * <p>
+ * The other tests on the classpath properties are in {@link com.sonar.it.java.scanner.JavaClasspathPropertiesTest}.
+ * Those below need a scanner running on a different JVM than the one of the project, which the scanner integration tester cannot set up.
  */
 public class JavaClasspathTest {
 
-  private static final String PROJECT_KEY_DIT = "org.example:dit-check";
   private static final String PROJECT_KEY_AAR = "org.example:using-aar-dep";
 
   @ClassRule
   public static final OrchestratorRule ORCHESTRATOR = JavaTestSuite.ORCHESTRATOR;
 
-  @Rule
-  public final TemporaryFolder tmp = new TemporaryFolder();
-  private String guavaJarPathEscaped;
-  private String aarPath;
-  private String fakeGuavaJarPath;
-
-  @BeforeClass
-  public static void beforeAll() {
-    buildDitProject();
-  }
-
-  @Before
-  public void copyGuavaJar() {
-    MavenLocation guava = MavenLocation.of("com.google.guava", "guava", "10.0.1");
-    File subFolder = new File(tmp.getRoot(), "subFolder");
-    // Use a folder with comma to test proper property parsing
-    File subSubFolder = new File(subFolder, "sub,SubFolder");
-    new Locators(ORCHESTRATOR.getConfiguration()).copyToDirectory(guava, subSubFolder);
-
-    aarPath = new File(new File(TestUtils.projectDir("using-aar-dep"), "lib"), "cache-1.3.0.aar").getAbsolutePath();
-    guavaJarPathEscaped = "\"" + new File(subSubFolder.getAbsolutePath(), guava.getFilename()).getAbsolutePath() + "\"";
-    fakeGuavaJarPath = new File(new File(TestUtils.projectDir("dit-check"), "lib"), "fake-guava-1.0.jar").getAbsolutePath();
-  }
-
-  @Test
-  public void should_use_new_java_binaries_property() {
-    String projectKey = "should_use_new_java_binaries_property";
-    SonarScanner scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target/classes");
-    scanner.setProjectKey(projectKey);
-
-    TestUtils.provisionProject(ORCHESTRATOR, projectKey, projectKey, "java", "dit-check");
-    ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(projectKey)).isEqualTo(1);
-  }
-
-  @Test
-  public void invalid_binaries_dir_should_fail_analysis() {
-    SonarScanner scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target/dummy__Dir");
-    BuildResult buildResult = ORCHESTRATOR.executeBuildQuietly(scanner);
-    assertThat(buildResult.getLastStatus()).isZero();
-    assertThat(buildResult.getLogs()).contains("WARN  Invalid value for 'sonar.java.binaries', no files nor directories matching 'target/dummy__Dir'.");
-  }
-
-  @Test
-  public void relative_path_and_wildcard_for_binaries_should_be_supported() {
-    String projectKey = "relative_path_and_wildcard_for_binaries_should_be_supported";
-    SonarScanner scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target/../target/clas**, ");
-    scanner.setProjectKey(projectKey);
-    TestUtils.provisionProject(ORCHESTRATOR, projectKey, projectKey, "java", "dit-check");
-    ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(projectKey)).isEqualTo(1);
-  }
-
   @org.junit.Ignore("new semantic analysis does not use aar files")
   @Test
   public void should_use_aar_library() {
     SonarScanner scanner = aarProjectSonarScanner();
+    String aarPath = new File(new File(TestUtils.projectDir("using-aar-dep"), "lib"), "cache-1.3.0.aar").getAbsolutePath();
     scanner.setProperty("sonar.java.libraries", aarPath);
 
     TestUtils.provisionProject(ORCHESTRATOR, PROJECT_KEY_AAR, "should_use_aar_library", "java", "using-aar-dep");
     ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(PROJECT_KEY_AAR)).isEqualTo(1);
-  }
-
-  @Test
-  public void should_use_new_java_libraries_property() {
-    SonarScanner scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target/classes");
-    scanner.setProperty("sonar.java.libraries", guavaJarPathEscaped);
-    TestUtils.provisionProject(ORCHESTRATOR, PROJECT_KEY_DIT, PROJECT_KEY_DIT, "java", "dit-check");
-    ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(PROJECT_KEY_DIT)).isEqualTo(2);
-  }
-
-  @Test
-  public void should_keep_order_libs() {
-    String projectKey = "should_keep_order_libs";
-
-    SonarScanner scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target/classes");
-    scanner.setProperty("sonar.java.libraries", guavaJarPathEscaped + "," + fakeGuavaJarPath);
-    scanner.setProperty("sonar.verbose", "true");
-    scanner.setProjectKey(projectKey);
-
-    TestUtils.provisionProject(ORCHESTRATOR, projectKey, projectKey, "java", "dit-check");
-    ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(projectKey)).isEqualTo(2);
-
-    projectKey = "should_keep_order_libs_2";
-
-    scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target/classes");
-    scanner.setProperty("sonar.java.libraries", fakeGuavaJarPath + "," + guavaJarPathEscaped);
-    scanner.setProperty("sonar.verbose", "true");
-    scanner.setProjectKey(projectKey);
-    TestUtils.provisionProject(ORCHESTRATOR, projectKey, projectKey, "java", "dit-check");
-    ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(projectKey)).isEqualTo(1);
-  }
-
-  @Test
-  public void should_log_warnings_if_libraries_missing() {
-    SonarScanner scanner = ditProjectSonarScanner();
-    BuildResult buildResult = ORCHESTRATOR.executeBuildQuietly(scanner);
-    String logs = buildResult.getLogs();
-    assertThat(logs).containsPattern("WARN  Missing .*'sonar\\.java\\.libraries' propert(y|ies)\\. You might end up with less precise analysis results\\.");
-    assertThat(buildResult.isSuccess()).isTrue();
-  }
-
-  @Test
-  public void directory_of_classes_in_library_should_be_supported() {
-    String projectKey = "directory_of_classes_in_library_should_be_supported";
-    SonarScanner scanner = ditProjectSonarScanner();
-    scanner.setProperty("sonar.java.binaries", "target");
-    scanner.setProperty("sonar.java.libraries", "target/classes");
-    scanner.setProjectKey(projectKey);
-    TestUtils.provisionProject(ORCHESTRATOR, projectKey, projectKey, "java", "dit-check");
-    ORCHESTRATOR.executeBuild(scanner);
-    assertThat(getNumberOfViolations(projectKey)).isEqualTo(1);
+    assertThat(getMeasureAsInteger(PROJECT_KEY_AAR, "violations")).isEqualTo(1);
   }
 
   @Test
@@ -253,18 +134,6 @@ public class JavaClasspathTest {
     return jre8Home;
   }
 
-  private static void buildDitProject() {
-    mavenOnDitProject("clean package");
-  }
-
-  private static void mavenOnDitProject(String goal) {
-    MavenBuild build = TestUtils.createMavenBuild().setPom(TestUtils.projectPom("dit-check"))
-      .setGoals(goal)
-      .setProperty("sonar.dynamicAnalysis", "false");
-
-    ORCHESTRATOR.executeBuild(build);
-  }
-
   private static SonarScanner aarProjectSonarScanner() {
     return TestUtils.createSonarScanner()
       .setProjectDir(TestUtils.projectDir("using-aar-dep"))
@@ -272,19 +141,6 @@ public class JavaClasspathTest {
       .setProperty("sonar.projectName", "using-aar-dep")
       .setProperty("sonar.projectVersion", "1.0-SNAPSHOT")
       .setProperty("sonar.sources", "src/main/java");
-  }
-
-  private static SonarScanner ditProjectSonarScanner() {
-    return TestUtils.createSonarScanner()
-      .setProjectDir(TestUtils.projectDir("dit-check"))
-      .setProperty("sonar.projectKey", PROJECT_KEY_DIT)
-      .setProperty("sonar.projectName", "dit-check")
-      .setProperty("sonar.projectVersion", "1.0-SNAPSHOT")
-      .setProperty("sonar.sources", "src/main/java");
-  }
-
-  private int getNumberOfViolations(String projectKey) {
-    return getMeasureAsInteger(projectKey, "violations");
   }
 
 }

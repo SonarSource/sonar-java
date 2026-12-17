@@ -103,6 +103,19 @@
       <version>${project.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.sonarsource.scanner.integrationtester</groupId>
+      <artifactId>sonar-scanner-integration-tester</artifactId>
+      <version>${sonar.integration.tester.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- The scanner engine loads the plugin classes from the test classpath: their sonar API types must be resolvable there. -->
+    <dependency>
+      <groupId>org.sonarsource.api.plugin</groupId>
+      <artifactId>sonar-plugin-api</artifactId>
+      <version>${sonar.plugin.api.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -116,6 +129,7 @@
               <include>com/sonar/it/java/suite/*TestSuite.java</include>
               <include>com/sonar/it/java/suite/SonarLintIntegrationTest.java</include>
               <include>com/sonar/it/java/*Test.java</include>
+              <include>com/sonar/it/java/scanner/*Test.java</include>
             </includes>
           </configuration>
         </plugin>
@@ -142,6 +156,30 @@
               <unpack>true</unpack>
               <outputDirectory>${project.build.directory}/jre</outputDirectory>
               <sha256>${openjdk8.sha256}</sha256>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-test-libraries</id>
+            <phase>generate-test-resources</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.google.guava</groupId>
+                  <artifactId>guava</artifactId>
+                  <version>10.0.1</version>
+                  <destFileName>guava-10.0.1.jar</destFileName>
+                  <outputDirectory>${project.build.directory}/test-libraries</outputDirectory>
+                </artifactItem>
+              </artifactItems>
             </configuration>
           </execution>
         </executions>
