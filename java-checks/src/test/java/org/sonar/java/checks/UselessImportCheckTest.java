@@ -305,4 +305,20 @@ class UselessImportCheckTest {
       .verifyNoIssues();
   }
 
+  @Test
+  void own_member_type_in_sealed_permits_clause_needs_import(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("Parent.java");
+    Files.writeString(file, """
+      package p;
+      import p.Parent.Child;
+      sealed class Parent permits Child {
+        static final class Child extends Parent {}
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
 }
