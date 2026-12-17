@@ -289,4 +289,20 @@ class UselessImportCheckTest {
       .verifyNoIssues();
   }
 
+  @Test
+  void single_static_import_used_for_nested_class_constructor(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("SingleStaticNestedCtor.java");
+    Files.writeString(file, """
+      package p;
+      import static java.util.AbstractMap.SimpleEntry;
+      class Example {
+        Object entry = new SimpleEntry<>("a", "b");
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
 }
