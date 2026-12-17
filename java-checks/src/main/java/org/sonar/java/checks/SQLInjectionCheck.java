@@ -639,7 +639,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isHexFormatTarget(MethodInvocationTree call, Tree builderUsage) {
-    return isDefaultHexFormatCall(call) && call.arguments().get(0) == builderUsage;
+    return isDefaultHexFormatCall(call) && call.arguments().get(0) == builderUsage && call.parent() instanceof ExpressionStatementTree;
   }
 
   @Nullable

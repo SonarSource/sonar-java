@@ -1020,6 +1020,15 @@ class SQLInjectionHexEncodedValues {
     jdbcTemplate.execute("CREATE TEMPORARY TABLE " + dynamicChain + " AS SELECT 1"); // Noncompliant
 
     jdbcTemplate.execute(String.format("CREATE TEMPORARY TABLE %s AS SELECT 1", reportId + java.util.HexFormat.of().formatHex(digest))); // Noncompliant
+
+    StringBuilder chainedBuilder = new StringBuilder("Some_fixed_id");
+    java.util.HexFormat.of().formatHex(chainedBuilder, digest).append(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + chainedBuilder.toString() + " AS SELECT 1"); // Noncompliant
+
+    StringBuilder aliasedBuilder = new StringBuilder("Some_fixed_id");
+    StringBuilder alias = java.util.HexFormat.of().formatHex(aliasedBuilder, digest);
+    alias.append(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + aliasedBuilder.toString() + " AS SELECT 1"); // Noncompliant
   }
 
   void stillRaises(JdbcTemplate jdbcTemplate, Statement stmt, byte[] digest, String query, String reportId) throws SQLException {
