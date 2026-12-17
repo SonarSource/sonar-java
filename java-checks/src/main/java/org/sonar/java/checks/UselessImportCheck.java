@@ -371,7 +371,8 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     return child == declared.modifiers()
       || child == declared.typeParameters()
       || child == declared.superClass()
-      || child == declared.superInterfaces();
+      || child == declared.superInterfaces()
+      || child == declared.permittedTypes();
   }
 
   private static String extractLastName(String reference) {
