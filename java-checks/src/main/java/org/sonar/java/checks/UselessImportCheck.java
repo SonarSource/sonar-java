@@ -229,23 +229,32 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     if (symbol.isUnknown()) {
       return false;
     }
+    if (isConstructorSymbol(symbol)) {
+      return (symbol.owner() instanceof Symbol.TypeSymbol ownerType
+        && (!importTree.isStatic() || isStaticTypeMember(ownerType))
+        && directlyIn(dottedType(ownerType), owner))
+        || writtenTypeMatches(identifier, importTree.isStatic(), type -> directlyIn(type, owner));
+    }
     if (importTree.isStatic()) {
       return symbol.isTypeSymbol() ? directlyIn(dottedType(symbol), owner) : isMemberOf(symbol, owner);
     }
-    if (isConstructorSymbol(symbol)) {
-      return (symbol.owner() instanceof Symbol.TypeSymbol ownerType && directlyIn(dottedType(ownerType), owner))
-        || writtenTypeMatches(identifier, type -> directlyIn(type, owner));
-    }
     return symbol.isTypeSymbol() && directlyIn(dottedType(symbol), owner);
+  }
+
+  private static boolean isStaticTypeMember(Symbol.TypeSymbol typeSymbol) {
+    return typeSymbol.isStatic() || typeSymbol.isInterface() || typeSymbol.isEnum();
   }
 
   private static boolean isConstructorSymbol(Symbol symbol) {
     return symbol.isMethodSymbol() && ("<init>".equals(symbol.name()) || "<factory>".equals(symbol.name()));
   }
 
-  private static boolean writtenTypeMatches(IdentifierTree identifier, java.util.function.Predicate<String> predicate) {
+  private static boolean writtenTypeMatches(IdentifierTree identifier, boolean staticImport, java.util.function.Predicate<String> predicate) {
     Type written = identifier.symbolType();
-    return written != null && !written.isUnknown() && predicate.test(written.erasure().fullyQualifiedName().replace('$', '.'));
+    return written != null
+      && !written.isUnknown()
+      && (!staticImport || isStaticTypeMember(written.symbol()))
+      && predicate.test(written.erasure().fullyQualifiedName().replace('$', '.'));
   }
 
   private boolean usesSingle(ImportTree importTree, String simpleName, String qualifier, String dotted, IdentifierTree identifier) {
