@@ -39,6 +39,7 @@ import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.JavaVersionImpl;
 import org.sonar.java.semsitter.converter.SemSitterAstConverter;
 import org.sonar.plugins.java.api.semantic.Symbol;
+import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
@@ -1238,7 +1239,7 @@ class SemSitterParityTest {
     if (tree instanceof MethodInvocationTree invocation) {
       Symbol.MethodSymbol method = invocation.methodSymbol();
       String params = method.parameterTypes().stream()
-        .map(t -> t.fullyQualifiedName())
+        .map(Type::fullyQualifiedName)
         .reduce((a, b) -> a + "," + b)
         .orElse("");
       signatures.add(method.name() + "(" + params + ")");
