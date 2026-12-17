@@ -19,11 +19,14 @@ package org.sonar.java.checks;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import javax.annotation.Nullable;
 import org.sonar.check.Rule;
 import org.sonar.java.checks.helpers.ExpressionsHelper;
 import org.sonar.java.checks.helpers.QuickFixHelper;
@@ -95,12 +98,29 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     List<IdentifierTree> outOfScope = collector.identifiers.stream()
       .filter(identifier -> !isInFileScope(identifier))
       .toList();
+    List<SingleImport> singleImports = imports.stream()
+      .filter(importTree -> !isModuleImport(importTree))
+      .map(UselessImportCheck::toSingleImport)
+      .filter(Objects::nonNull)
+      .toList();
+    List<IdentifierTree> onDemandIdentifiers = outOfScope.stream()
+      .filter(id -> singleImports.stream().noneMatch(single -> usesSingle(single, id)))
+      .toList();
     boolean hasModuleImport = imports.stream().anyMatch(UselessImportCheck::isModuleImport);
-    boolean hasUnknownIdentifier = !hasModuleImport && outOfScope.stream().anyMatch(id -> id.symbol().isUnknown());
+    boolean hasUnknownIdentifier = !hasModuleImport && onDemandIdentifiers.stream().anyMatch(id -> id.symbol().isUnknown());
 
+    ImportContext importContext = new ImportContext(
+      imports,
+      singleImports,
+      currentPackage,
+      outOfScope,
+      onDemandIdentifiers,
+      collector.commentWords,
+      hasUnknownIdentifier
+    );
     Set<String> seen = new HashSet<>();
     for (ImportTree importTree : imports) {
-      checkImport(importTree, imports, currentPackage, seen, outOfScope, collector.commentWords, hasUnknownIdentifier);
+      checkImport(importTree, seen, importContext);
     }
   }
 
@@ -140,37 +160,41 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     return importTree instanceof JavaTree.ImportTreeImpl impl && impl.isModule();
   }
 
-  private void checkImport(
-    ImportTree importTree,
-    List<ImportTree> imports,
-    String currentPackage,
-    Set<String> seen,
-    List<IdentifierTree> outOfScope,
-    Set<String> commentWords,
-    boolean hasUnknownIdentifier
-  ) {
+  @Nullable
+  private static SingleImport toSingleImport(ImportTree importTree) {
+    String importName = ExpressionsHelper.concatenate((ExpressionTree) importTree.qualifiedIdentifier());
+    if (importName.endsWith(".*")) {
+      return null;
+    }
+    String simpleName = extractLastName(importName);
+    String qualifier = importName.substring(0, Math.max(0, importName.lastIndexOf('.'))).replace('$', '.');
+    String dotted = importName.replace('$', '.');
+    return new SingleImport(importTree, simpleName, qualifier, dotted);
+  }
+
+  private void checkImport(ImportTree importTree, Set<String> seen, ImportContext importContext) {
     String importName = ExpressionsHelper.concatenate((ExpressionTree) importTree.qualifiedIdentifier());
     boolean isModule = isModuleImport(importTree);
     String key = (isModule ? "module " : "") + importKey(importTree, importName);
     if (!seen.add(key)) {
-      report(importTree, imports, "Remove this duplicated import.");
+      report(importTree, importContext.imports(), "Remove this duplicated import.");
       return;
     }
     if (isModule) {
       return;
     }
     if (isJavaLangImport(importName)) {
-      report(importTree, imports, "Remove this unnecessary import: java.lang classes are always implicitly imported.");
+      report(importTree, importContext.imports(), "Remove this unnecessary import: java.lang classes are always implicitly imported.");
       return;
     }
     boolean onDemand = importName.endsWith(".*");
     String baseName = onDemand ? importName.substring(0, importName.length() - 2) : importName;
-    if (!importTree.isStatic() && isImportFromSamePackage(baseName, onDemand, currentPackage)) {
-      report(importTree, imports, "Remove this unnecessary import: same package classes are always implicitly imported.");
+    if (!importTree.isStatic() && isImportFromSamePackage(baseName, onDemand, importContext.currentPackage())) {
+      report(importTree, importContext.imports(), "Remove this unnecessary import: same package classes are always implicitly imported.");
       return;
     }
-    if (!isUsed(importTree, importName, baseName, onDemand, outOfScope, commentWords, hasUnknownIdentifier)) {
-      report(importTree, imports, "Remove this unused import '" + baseName + "'.");
+    if (!isUsed(importTree, importName, baseName, onDemand, importContext)) {
+      report(importTree, importContext.imports(), "Remove this unused import '" + baseName + "'.");
     }
   }
 
@@ -207,23 +231,37 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     String importName,
     String baseName,
     boolean onDemand,
-    List<IdentifierTree> outOfScope,
-    Set<String> commentWords,
-    boolean hasUnknownIdentifier
+    ImportContext importContext
   ) {
     if (onDemand) {
       String owner = baseName.replace('$', '.');
-      return hasUnknownIdentifier
-        || isReferencedInComments(importTree, owner, commentWords)
-        || outOfScope.stream().anyMatch(identifier -> usesOnDemand(importTree, owner, identifier));
+      Set<String> uncoveredCommentWords = uncoveredCommentWords(importTree, owner, importContext);
+      return importContext.hasUnknownIdentifier()
+        || isReferencedInComments(importTree, owner, uncoveredCommentWords)
+        || importContext.onDemandIdentifiers().stream().anyMatch(identifier -> usesOnDemand(importTree, owner, identifier));
     }
     String simpleName = extractLastName(importName);
-    if (commentWords.contains(simpleName)) {
+    if (importContext.commentWords().contains(simpleName)) {
       return true;
     }
     String qualifier = baseName.substring(0, Math.max(0, baseName.lastIndexOf('.'))).replace('$', '.');
     String dotted = baseName.replace('$', '.');
-    return outOfScope.stream().anyMatch(identifier -> usesSingle(importTree, simpleName, qualifier, dotted, identifier));
+    SingleImport single = new SingleImport(importTree, simpleName, qualifier, dotted);
+    return importContext.outOfScope().stream().anyMatch(identifier -> usesSingle(single, identifier));
+  }
+
+  private static Set<String> uncoveredCommentWords(ImportTree importTree, String owner, ImportContext importContext) {
+    if (importContext.commentWords().isEmpty() || importContext.singleImports().isEmpty()) {
+      return importContext.commentWords();
+    }
+    return importContext.commentWords().stream()
+      .filter(word -> importContext.singleImports().stream().noneMatch(single -> coversCommentWord(single, importTree, owner, word)))
+      .collect(Collectors.toSet());
+  }
+
+  private static boolean coversCommentWord(SingleImport single, ImportTree onDemandImport, String owner, String word) {
+    return single.simpleName().equals(word)
+      && (single.tree().isStatic() == onDemandImport.isStatic() || single.qualifier().equals(owner));
   }
 
   private boolean usesOnDemand(ImportTree importTree, String owner, IdentifierTree identifier) {
@@ -262,23 +300,24 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     return symbol.isMethodSymbol() && ("<init>".equals(symbol.name()) || "<factory>".equals(symbol.name()));
   }
 
-  private static boolean writtenTypeMatches(IdentifierTree identifier, java.util.function.Predicate<Type> predicate) {
+  private static boolean writtenTypeMatches(IdentifierTree identifier, Predicate<Type> predicate) {
     Type written = identifier.symbolType();
     return written != null && !written.isUnknown() && predicate.test(written.erasure());
   }
 
-  private boolean usesSingle(ImportTree importTree, String simpleName, String qualifier, String dotted, IdentifierTree identifier) {
-    if (!identifier.name().equals(simpleName)) {
+  private boolean usesSingle(SingleImport single, IdentifierTree identifier) {
+    if (!identifier.name().equals(single.simpleName())) {
       return false;
     }
     Symbol symbol = identifier.symbol();
     if (symbol.isUnknown()) {
       return true;
     }
-    if (!importTree.isStatic()) {
-      return denotesType(symbol, simpleName, qualifier, dotted, identifier, false);
+    if (!single.tree().isStatic()) {
+      return denotesType(symbol, single.simpleName(), single.qualifier(), single.dotted(), identifier, false);
     }
-    return isMemberOf(symbol, qualifier) || denotesType(symbol, simpleName, qualifier, dotted, identifier, true);
+    return isMemberOf(symbol, single.qualifier())
+      || denotesType(symbol, single.simpleName(), single.qualifier(), single.dotted(), identifier, true);
   }
 
   private boolean denotesType(
@@ -495,6 +534,20 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
       quickFix.addTextEdit(JavaTextEdit.removeTextSpan(AnalyzerMessage.textSpanBetween(previousImport, false, importTree, true)));
     }
     return quickFix.build();
+  }
+
+  private record SingleImport(ImportTree tree, String simpleName, String qualifier, String dotted) {
+  }
+
+  private record ImportContext(
+    List<ImportTree> imports,
+    List<SingleImport> singleImports,
+    String currentPackage,
+    List<IdentifierTree> outOfScope,
+    List<IdentifierTree> onDemandIdentifiers,
+    Set<String> commentWords,
+    boolean hasUnknownIdentifier
+  ) {
   }
 
   private static final class UsageCollector extends BaseTreeVisitor {
