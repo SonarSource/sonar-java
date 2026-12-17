@@ -26,6 +26,7 @@ import org.sonar.java.model.ExpressionUtils;
 import org.sonar.plugins.java.api.semantic.MethodMatchers;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.ConditionalExpressionTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
@@ -43,6 +44,8 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
 
   private static final String ORG_SLF4J_LOGGER = "org.slf4j.Logger";
   private static final String JAVA_UTIL_LOGGING_LOGGER = "java.util.logging.Logger";
+  private static final String LOGSTASH_STRUCTURED_ARGUMENT = "net.logstash.logback.argument.StructuredArgument";
+  private static final String LOGSTASH_MARKER = "net.logstash.logback.marker.LogstashMarker";
 
   private static final MethodMatchers TO_STRING = MethodMatchers.create()
     .ofAnyType().names("toString").addWithoutParametersMatcher().build();
@@ -212,7 +215,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
     if (transposedArgs == null) {
       return;
     }
-    if (indexes.isEmpty() && !transposedArgs.isEmpty()) {
+    if (indexes.isEmpty() && !transposedArgs.isEmpty() && !transposedArgs.stream().allMatch(arg -> isStructuredArgument(mit, arg))) {
       reportIssue(mit, "String contains no format specifiers.");
       return;
     }
@@ -222,6 +225,25 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
     }
     checkToStringInvocation(transposedArgs);
     verifyParameters(mit, transposedArgs, indexes);
+  }
+
+  /**
+   * The logstash encoder adds the structured arguments of an SLF4J logging call to the logging event whether or not the
+   * message has a placeholder for them, so they are never unused. The factories of {@code net.logstash.logback.marker.Markers}
+   * return the type {@code LogstashMarker}, and all its implementations are structured arguments.
+   * A conditional expression is a structured argument when both of its branches are.
+   */
+  private static boolean isStructuredArgument(MethodInvocationTree mit, ExpressionTree arg) {
+    return SLF4J_METHOD_MATCHERS.matches(mit) && isStructuredArgument(arg);
+  }
+
+  private static boolean isStructuredArgument(ExpressionTree arg) {
+    ExpressionTree expression = ExpressionUtils.skipParentheses(arg);
+    if (expression instanceof ConditionalExpressionTree conditional) {
+      return isStructuredArgument(conditional.trueExpression()) && isStructuredArgument(conditional.falseExpression());
+    }
+    Type type = expression.symbolType();
+    return type.isSubtypeOf(LOGSTASH_STRUCTURED_ARGUMENT) || type.isSubtypeOf(LOGSTASH_MARKER);
   }
 
   private boolean checkUnbalancedQuotes(MethodInvocationTree mit, String formatString) {
@@ -359,6 +381,7 @@ public class PrintfMisuseCheck extends AbstractPrintfChecker {
       }
       unusedArgs.remove(args.get(index));
     }
+    unusedArgs.removeIf(arg -> isStructuredArgument(mit, arg));
     reportUnusedArgs(mit, args, unusedArgs);
   }
 
