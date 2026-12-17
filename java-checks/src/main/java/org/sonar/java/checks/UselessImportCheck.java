@@ -231,14 +231,25 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     }
     if (isConstructorSymbol(symbol)) {
       return (symbol.owner() instanceof Symbol.TypeSymbol ownerType
-        && (!importTree.isStatic() || isStaticTypeMember(ownerType))
-        && directlyIn(dottedType(ownerType), owner))
-        || writtenTypeMatches(identifier, importTree.isStatic(), type -> directlyIn(type, owner));
+        && matchesOnDemandType(ownerType, owner, importTree.isStatic()))
+        || writtenTypeMatches(identifier, type -> matchesOnDemandType(type.symbol(), owner, importTree.isStatic()));
     }
     if (importTree.isStatic()) {
-      return symbol.isTypeSymbol() ? directlyIn(dottedType(symbol), owner) : isMemberOf(symbol, owner);
+      return symbol.isTypeSymbol()
+        ? matchesOnDemandType((Symbol.TypeSymbol) symbol, owner, true)
+        : isMemberOf(symbol, owner);
     }
-    return symbol.isTypeSymbol() && directlyIn(dottedType(symbol), owner);
+    return symbol.isTypeSymbol() && matchesOnDemandType((Symbol.TypeSymbol) symbol, owner, false);
+  }
+
+  private boolean matchesOnDemandType(Symbol.TypeSymbol typeSymbol, String owner, boolean staticImport) {
+    if (staticImport && !isStaticTypeMember(typeSymbol)) {
+      return false;
+    }
+    if (directlyIn(dottedType(typeSymbol), owner)) {
+      return true;
+    }
+    return typeSymbol.owner() instanceof Symbol.TypeSymbol declaringType && isSubtypeOfOwner(owner, declaringType);
   }
 
   private static boolean isStaticTypeMember(Symbol.TypeSymbol typeSymbol) {
@@ -249,12 +260,9 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
     return symbol.isMethodSymbol() && ("<init>".equals(symbol.name()) || "<factory>".equals(symbol.name()));
   }
 
-  private static boolean writtenTypeMatches(IdentifierTree identifier, boolean staticImport, java.util.function.Predicate<String> predicate) {
+  private static boolean writtenTypeMatches(IdentifierTree identifier, java.util.function.Predicate<Type> predicate) {
     Type written = identifier.symbolType();
-    return written != null
-      && !written.isUnknown()
-      && (!staticImport || isStaticTypeMember(written.symbol()))
-      && predicate.test(written.erasure().fullyQualifiedName().replace('$', '.'));
+    return written != null && !written.isUnknown() && predicate.test(written.erasure());
   }
 
   private boolean usesSingle(ImportTree importTree, String simpleName, String qualifier, String dotted, IdentifierTree identifier) {
@@ -266,38 +274,81 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
       return true;
     }
     if (!importTree.isStatic()) {
-      return denotesType(symbol, dotted, identifier, false);
+      return denotesType(symbol, simpleName, qualifier, dotted, identifier, false);
     }
-    return isMemberOf(symbol, qualifier) || denotesType(symbol, dotted, identifier, true);
+    return isMemberOf(symbol, qualifier) || denotesType(symbol, simpleName, qualifier, dotted, identifier, true);
   }
 
-  private static boolean denotesType(Symbol symbol, String dottedName, IdentifierTree identifier, boolean staticImport) {
+  private boolean denotesType(
+    Symbol symbol,
+    String simpleName,
+    String qualifier,
+    String dottedName,
+    IdentifierTree identifier,
+    boolean staticImport
+  ) {
     if (symbol.isTypeSymbol()) {
-      return (!staticImport || isStaticTypeMember((Symbol.TypeSymbol) symbol)) && dottedType(symbol).equals(dottedName);
+      return matchesSingleType((Symbol.TypeSymbol) symbol, simpleName, qualifier, dottedName, staticImport);
     }
     if (!isConstructorSymbol(symbol)) {
       return false;
     }
     if (symbol.owner() instanceof Symbol.TypeSymbol owner
-      && (!staticImport || isStaticTypeMember(owner))
-      && dottedType(owner).equals(dottedName)) {
+      && matchesSingleType(owner, simpleName, qualifier, dottedName, staticImport)) {
       return true;
     }
-    return writtenTypeMatches(identifier, staticImport, dottedName::equals);
+    return writtenTypeMatches(identifier, type -> matchesSingleType(type.symbol(), simpleName, qualifier, dottedName, staticImport));
+  }
+
+  private boolean matchesSingleType(
+    Symbol.TypeSymbol typeSymbol,
+    String simpleName,
+    String qualifier,
+    String dottedName,
+    boolean staticImport
+  ) {
+    if (staticImport && !isStaticTypeMember(typeSymbol)) {
+      return false;
+    }
+    if (dottedType(typeSymbol).equals(dottedName)) {
+      return true;
+    }
+    return simpleName.equals(typeSymbol.name())
+      && typeSymbol.owner() instanceof Symbol.TypeSymbol declaringType
+      && isSubtypeOfOwner(qualifier, declaringType);
   }
 
   private boolean isMemberOf(Symbol symbol, String qualifier) {
     if (!symbol.isStatic() || !(symbol.owner() instanceof Symbol.TypeSymbol owner)) {
       return false;
     }
-    if (dottedType(owner).equals(qualifier)) {
-      return true;
-    }
+    return dottedType(owner).equals(qualifier) || isSubtypeOfOwner(qualifier, owner);
+  }
+
+  private boolean isSubtypeOfOwner(String qualifier, Symbol.TypeSymbol owner) {
     if (context.getSemanticModel() instanceof Sema sema) {
-      Type imported = sema.getClassType(qualifier);
-      return imported != null && !imported.isUnknown() && imported.isSubtypeOf(owner.type().erasure());
+      Type imported = resolveClassType(sema, qualifier);
+      return !imported.isUnknown() && imported.isSubtypeOf(owner.type().erasure());
     }
     return false;
+  }
+
+  private static Type resolveClassType(Sema sema, String dottedName) {
+    Type type = sema.getClassType(dottedName);
+    if (type != null && !type.isUnknown()) {
+      return type;
+    }
+    String candidate = dottedName;
+    int lastDot = candidate.lastIndexOf('.');
+    while (lastDot > 0) {
+      candidate = candidate.substring(0, lastDot) + '$' + candidate.substring(lastDot + 1);
+      type = sema.getClassType(candidate);
+      if (type != null && !type.isUnknown()) {
+        return type;
+      }
+      lastDot = candidate.lastIndexOf('.');
+    }
+    return Type.UNKNOWN;
   }
 
   private static boolean directlyIn(String type, String qualifier) {
