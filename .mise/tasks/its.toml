@@ -8,4 +8,4 @@ dir = "its/plugin"
 depends = ["deps:repox-warn", "deps:maven-warn", "deps:github-warn"]
 tools = { java = "21" }
 shell = "bash -c"
-run = '{{ vars.github_token }} && mvn {{ vars.its_orchestrator }} package {{ vars.its_args }} -Pit-plugin -Dparallel=classes -DuseUnlimitedThreads=true'
+run = '{{ vars.github_token }} && mvn {{ vars.its_orchestrator }} package {{ vars.its_args }} -Pit-plugin -Dgradle.cache.local.enabled=false -Dgradle.cache.remote.enabled=false -Ddevelocity.cache.local.enabled=false -Ddevelocity.cache.remote.enabled=false'
