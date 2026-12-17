@@ -133,6 +133,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
 
   private static final String JAVA_LANG_STRING = "java.lang.String";
   private static final String JAVA_UTIL_LOCALE = "java.util.Locale";
+  private static final String BOOLEAN = "boolean";
 
   private static final MethodMatchers FORMAT_METHODS = MethodMatchers.create()
     .ofTypes(JAVA_LANG_STRING)
@@ -192,9 +193,9 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     .ofTypes("org.apache.commons.codec.binary.Hex")
     .names("encodeHex")
     .addParametersMatcher("byte[]")
-    .addParametersMatcher("byte[]", "boolean")
+    .addParametersMatcher("byte[]", BOOLEAN)
     .addParametersMatcher("java.nio.ByteBuffer")
-    .addParametersMatcher("java.nio.ByteBuffer", "boolean")
+    .addParametersMatcher("java.nio.ByteBuffer", BOOLEAN)
     .build();
 
   private static final MethodMatchers FIXED_STRING_OPERATIONS = MethodMatchers.create()
@@ -256,7 +257,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     MethodMatchers.create()
       .ofSubTypes(JAVA_SQL_STATEMENT)
       .names("enquoteIdentifier")
-      .addParametersMatcher(JAVA_LANG_STRING, "boolean")
+      .addParametersMatcher(JAVA_LANG_STRING, BOOLEAN)
       .build());
 
   /**
@@ -294,7 +295,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     }
   }
 
-  private static final Pattern CHARACTER_CONVERSION = Pattern.compile("%[-#+ 0,(<$\\d.]*[cC]");
+  private static final Pattern CHARACTER_CONVERSION = Pattern.compile("%[-#+ ,(<$\\d.]*[cC]");
 
   private static final String MAIN_MESSAGE = "Make sure using a dynamically formatted SQL query is safe here.";
 
@@ -414,7 +415,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   }
 
   private static boolean isIntegral(Type type) {
-    return isNumericOrBoolean(type) && !type.is("boolean") && !type.is("java.lang.Boolean")
+    return isNumericOrBoolean(type) && !type.is(BOOLEAN) && !type.is("java.lang.Boolean")
       && !type.is("float") && !type.is("java.lang.Float") && !type.is("double") && !type.is("java.lang.Double");
   }
 
@@ -606,8 +607,8 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
     if (root instanceof IdentifierTree identifier) {
       return isFixedContentBuilder(identifier.symbol(), scope);
     }
-    return root instanceof MethodInvocationTree hexWrite && isHexAppendedToFixedBuilder(hexWrite, scope)
-      || root != receiver && isFixedBuilderInitializer(root, scope);
+    return (root instanceof MethodInvocationTree hexWrite && isHexAppendedToFixedBuilder(hexWrite, scope))
+      || (root != receiver && isFixedBuilderInitializer(root, scope));
   }
 
   private static boolean isBuilder(Type type) {
@@ -645,7 +646,7 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
       Tree parent = current.parent();
       MethodInvocationTree hexWrite = hexWriteOn(current);
       if (parent instanceof MemberSelectExpressionTree select && select.parent() instanceof MethodInvocationTree call) {
-        if (BUILDER_TO_STRING.matches(call) || (hexWritten && call.symbolType().isPrimitive())) {
+        if (isBuilderRead(call, hexWritten)) {
           return true;
         }
         if (!BUILDER_APPEND.matches(call) || !call.arguments().stream().allMatch(argument -> isFixed(argument, scope.inBuilder()))) {
@@ -661,6 +662,10 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
         return isFixedBuilderConsumer(current, declaration, scope, hexWritten);
       }
     }
+  }
+
+  private static boolean isBuilderRead(MethodInvocationTree call, boolean hexWritten) {
+    return BUILDER_TO_STRING.matches(call) || (hexWritten && call.symbolType().isPrimitive());
   }
 
   /**
