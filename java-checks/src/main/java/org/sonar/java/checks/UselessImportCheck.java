@@ -213,7 +213,9 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
   ) {
     if (onDemand) {
       String owner = baseName.replace('$', '.');
-      return hasUnknownIdentifier || outOfScope.stream().anyMatch(identifier -> usesOnDemand(importTree, owner, identifier));
+      return hasUnknownIdentifier
+        || isReferencedInComments(importTree, owner, commentWords)
+        || outOfScope.stream().anyMatch(identifier -> usesOnDemand(importTree, owner, identifier));
     }
     String simpleName = extractLastName(importName);
     if (commentWords.contains(simpleName)) {
@@ -349,6 +351,54 @@ public class UselessImportCheck extends IssuableSubscriptionVisitor {
       lastDot = candidate.lastIndexOf('.');
     }
     return Type.UNKNOWN;
+  }
+
+  private boolean isReferencedInComments(ImportTree importTree, String owner, Set<String> commentWords) {
+    if (commentWords.isEmpty() || !(context.getSemanticModel() instanceof Sema sema)) {
+      return false;
+    }
+    Type ownerType = resolveClassType(sema, owner);
+    if (!ownerType.isUnknown()) {
+      return hasMemberMentionedInComments(ownerType.symbol(), importTree.isStatic(), commentWords, new HashSet<>());
+    }
+    if (importTree.isStatic()) {
+      return false;
+    }
+    return commentWords.stream().anyMatch(word -> !sema.getClassType(owner + "." + word).isUnknown());
+  }
+
+  private static boolean hasMemberMentionedInComments(
+    Symbol.TypeSymbol typeSymbol,
+    boolean staticImport,
+    Set<String> commentWords,
+    Set<Symbol> visited
+  ) {
+    if (typeSymbol.isUnknown() || !visited.add(typeSymbol)) {
+      return false;
+    }
+    for (String word : commentWords) {
+      if (hasMatchingMember(typeSymbol, word, staticImport)) {
+        return true;
+      }
+    }
+    return Stream.concat(Stream.ofNullable(typeSymbol.superClass()), typeSymbol.interfaces().stream())
+      .anyMatch(superType -> hasMemberMentionedInComments(superType.symbol(), staticImport, commentWords, visited));
+  }
+
+  private static boolean hasMatchingMember(Symbol.TypeSymbol typeSymbol, String word, boolean staticImport) {
+    for (Symbol member : typeSymbol.lookupSymbols(word)) {
+      if (matchesCommentMember(member, staticImport)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private static boolean matchesCommentMember(Symbol member, boolean staticImport) {
+    if (staticImport) {
+      return member.isStatic() || (member.isTypeSymbol() && isStaticTypeMember((Symbol.TypeSymbol) member));
+    }
+    return member.isTypeSymbol();
   }
 
   private static boolean directlyIn(String type, String qualifier) {
