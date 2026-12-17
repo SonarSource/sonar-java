@@ -19,10 +19,14 @@ package org.sonar.java.checks;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.stream.Stream;
 import javax.tools.JavaCompiler;
 import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.sonar.java.checks.verifier.CheckVerifier;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -171,24 +175,112 @@ class UselessImportCheckTest {
       .verifyIssues();
   }
 
-  @Test
-  void diamond_constructor_factory_symbol_is_recognized_as_used(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("DiamondFactory.java");
-    Files.writeString(file, """
-      package p;
-      import java.util.ArrayList;
-      import java.util.HashMap;
-      class DiamondFactory {
-        void f() {
-          UnknownHelper.add("a", new ArrayList<>());
-          UnknownHelper.add("b", new HashMap<>());
-        }
-      }
-      """);
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("compliantImportEdgeCases")
+  void compliant_import_edge_cases(String fileName, String source, @TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve(fileName);
+    Files.writeString(file, source);
     CheckVerifier.newVerifier()
       .onFile(file.toString())
       .withCheck(new UselessImportCheck())
       .verifyNoIssues();
+  }
+
+  static Stream<Arguments> compliantImportEdgeCases() {
+    return Stream.of(
+      Arguments.of("DiamondFactory.java", """
+        package p;
+        import java.util.ArrayList;
+        import java.util.HashMap;
+        class DiamondFactory {
+          void f() {
+            UnknownHelper.add("a", new ArrayList<>());
+            UnknownHelper.add("b", new HashMap<>());
+          }
+        }
+        """),
+      Arguments.of("HeaderInner.java", """
+        package p;
+        import p.HeaderInner.Inner;
+        class HeaderInner implements Comparable<Inner> {
+          static class Inner {}
+          @Override
+          public int compareTo(Inner o) {
+            return 0;
+          }
+        }
+        """),
+      Arguments.of("StaticOnDemandNestedCtor.java", """
+        package p;
+        import static java.util.AbstractMap.*;
+        class Example {
+          Object entry = new SimpleEntry<>("a", "b");
+        }
+        """),
+      Arguments.of("SingleStaticNestedCtor.java", """
+        package p;
+        import static java.util.AbstractMap.SimpleEntry;
+        class Example {
+          Object entry = new SimpleEntry<>("a", "b");
+        }
+        """),
+      Arguments.of("Parent.java", """
+        package p;
+        import p.Parent.Child;
+        sealed class Parent permits Child {
+          static final class Child extends Parent {}
+        }
+        """)
+    );
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("noncompliantImportEdgeCases")
+  void noncompliant_import_edge_cases(String fileName, String source, @TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve(fileName);
+    Files.writeString(file, source);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyIssues();
+  }
+
+  static Stream<Arguments> noncompliantImportEdgeCases() {
+    return Stream.of(
+      Arguments.of("OtherSuppression.java", """
+        package p;
+        import java.util.HashSet; // Noncompliant
+        @SuppressWarnings({"unchecked", "deprecation"})
+        class OtherSuppression {
+        }
+        """),
+      Arguments.of("AnonAndStaticType.java", """
+        package p;
+        import java.util.ArrayList;
+        import java.util.HashMap; // Noncompliant
+        import static java.util.Map.Entry;
+        class AnonAndStaticType {
+          Object a = new ArrayList<String>() {};
+          Entry<String, String> entry;
+          int HashMap = 1;
+          int b = HashMap;
+        }
+        """),
+      Arguments.of("WildcardJavadoc.java", """
+        package p;
+        import java.util.*;
+        import java.io.*; // Noncompliant
+        import static java.lang.Math.*;
+        import java.util.Map.*;
+        /**
+         * {@link List}
+         * {@link Entry}
+         * {@link #max(int, int)}
+         */
+        class WildcardJavadoc {
+        }
+        """)
+    );
   }
 
   @Test
@@ -216,111 +308,6 @@ class UselessImportCheckTest {
       """);
     CheckVerifier.newVerifier()
       .onFile(fileAll.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyNoIssues();
-  }
-
-  @Test
-  void own_member_type_in_class_header_needs_import(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("HeaderInner.java");
-    Files.writeString(file, """
-      package p;
-      import p.HeaderInner.Inner;
-      class HeaderInner implements Comparable<Inner> {
-        static class Inner {}
-        @Override
-        public int compareTo(Inner o) {
-          return 0;
-        }
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyNoIssues();
-  }
-
-  @Test
-  void suppress_warnings_without_unused_does_not_suppress(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("OtherSuppression.java");
-    Files.writeString(file, """
-      package p;
-      import java.util.HashSet; // Noncompliant
-      @SuppressWarnings({"unchecked", "deprecation"})
-      class OtherSuppression {
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyIssues();
-  }
-
-  @Test
-  void anonymous_class_and_static_type_imports(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("AnonAndStaticType.java");
-    Files.writeString(file, """
-      package p;
-      import java.util.ArrayList;
-      import java.util.HashMap; // Noncompliant
-      import static java.util.Map.Entry;
-      class AnonAndStaticType {
-        Object a = new ArrayList<String>() {};
-        Entry<String, String> entry;
-        int HashMap = 1;
-        int b = HashMap;
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyIssues();
-  }
-
-  @Test
-  void static_on_demand_import_used_for_nested_class_constructor(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("StaticOnDemandNestedCtor.java");
-    Files.writeString(file, """
-      package p;
-      import static java.util.AbstractMap.*;
-      class Example {
-        Object entry = new SimpleEntry<>("a", "b");
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyNoIssues();
-  }
-
-  @Test
-  void single_static_import_used_for_nested_class_constructor(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("SingleStaticNestedCtor.java");
-    Files.writeString(file, """
-      package p;
-      import static java.util.AbstractMap.SimpleEntry;
-      class Example {
-        Object entry = new SimpleEntry<>("a", "b");
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyNoIssues();
-  }
-
-  @Test
-  void own_member_type_in_sealed_permits_clause_needs_import(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("Parent.java");
-    Files.writeString(file, """
-      package p;
-      import p.Parent.Child;
-      sealed class Parent permits Child {
-        static final class Child extends Parent {}
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
       .withCheck(new UselessImportCheck())
       .verifyNoIssues();
   }
@@ -404,29 +391,6 @@ class UselessImportCheckTest {
       .withClassPath(List.of(classesDir.toFile()))
       .withCheck(new UselessImportCheck())
       .verifyNoIssues();
-  }
-
-  @Test
-  void wildcard_import_referenced_in_javadoc_is_recognized_as_used(@TempDir Path tempDir) throws Exception {
-    Path file = tempDir.resolve("WildcardJavadoc.java");
-    Files.writeString(file, """
-      package p;
-      import java.util.*;
-      import java.io.*; // Noncompliant
-      import static java.lang.Math.*;
-      import java.util.Map.*;
-      /**
-       * {@link List}
-       * {@link Entry}
-       * {@link #max(int, int)}
-       */
-      class WildcardJavadoc {
-      }
-      """);
-    CheckVerifier.newVerifier()
-      .onFile(file.toString())
-      .withCheck(new UselessImportCheck())
-      .verifyIssues();
   }
 
   @Test
