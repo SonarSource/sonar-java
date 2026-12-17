@@ -36,11 +36,13 @@ class MultiModuleTelemetryTest {
     ScannerOutputReader output = JavaAnalysis.of("multi-module", tempDir)
       .withModules("module_a", "module_b")
       .withProperty("sonar.java.source", "8")
+      .withProperty("sonar.scanner.app", "ScannerMaven")
       .withAnyRule()
       .runSuccessfully();
 
     assertThat(value(output, "java.language.version")).isEqualTo("8");
     assertThat(value(output, "java.module_count")).isEqualTo("2");
+    assertThat(value(output, "java.scanner_app")).isEqualTo("ScannerMaven");
     assertThat(value(output, "java.is_autoscan")).isEqualTo("false");
     assertThat(value(output, "java.dependency.lombok")).isEqualTo("1.18.30,1.18.38");
   }

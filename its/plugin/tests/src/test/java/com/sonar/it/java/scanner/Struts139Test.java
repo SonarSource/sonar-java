@@ -44,8 +44,8 @@ class Struts139Test {
 
   @Test
   void size_metrics() {
-    long mainFiles = output.getFiles().stream().filter(file -> file.relativePath().contains("/src/main/java/")).count();
-    assertThat(mainFiles).isEqualTo(320);
+    assertThat(mainFiles("")).isEqualTo(320);
+    assertThat(mainFiles("core/")).isEqualTo(134);
     long actionFiles = output.getFiles().stream().filter(file -> file.relativePath().startsWith(CORE_ACTION_DIRECTORY) && file.relativePath().indexOf('/', CORE_ACTION_DIRECTORY.length()) < 0).count();
     assertThat(actionFiles).isEqualTo(21);
     assertThat(sum(output, "ncloc")).isEqualTo(33231);
@@ -70,5 +70,9 @@ class Struts139Test {
     int expectedStatements = 12103;
     expectedStatements += 3; // empty statements in type declaration or member of classes in struts-1.3.9
     assertThat(sum(output, "statements")).isEqualTo(expectedStatements);
+  }
+
+  private static long mainFiles(String pathPrefix) {
+    return output.getFiles().stream().filter(file -> file.relativePath().startsWith(pathPrefix) && file.relativePath().contains("/src/main/java/")).count();
   }
 }

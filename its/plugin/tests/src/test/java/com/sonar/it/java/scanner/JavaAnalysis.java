@@ -148,7 +148,7 @@ final class JavaAnalysis {
     SonarServerContext.Builder server = SonarServerContext.builder()
       .withProduct(SonarServerContext.Product.SERVER)
       .withServerEdition(SonarServerContext.ServerEdition.ENTERPRISE)
-      .withEngineVersion(EngineVersion.latestRelease())
+      .withEngineVersion(engineVersion())
       .withLanguage("java", "Java", "sonar.java.file.suffixes", DEFAULT_JAVA_SUFFIXES)
       .withPlugin(JAVA_PLUGIN_LOCATION)
       .withProjectContext(SonarProjectContext.builder().withActiveRules(rules).build());
@@ -163,6 +163,10 @@ final class JavaAnalysis {
       throw new AssertionError("Analysis of " + projectName + " failed with exit code " + result.exitCode() + ":\n" + result.logOutput());
     }
     return result.scannerOutputReader();
+  }
+
+  private static EngineVersion.Version engineVersion() {
+    return "DEV".equals(System.getProperty("sonar.runtimeVersion")) ? EngineVersion.latestMasterBuild() : EngineVersion.latestRelease();
   }
 
   private Map<String, String> effectiveProperties(Path projectDir) {
