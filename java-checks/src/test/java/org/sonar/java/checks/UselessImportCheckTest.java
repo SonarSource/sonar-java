@@ -273,4 +273,20 @@ class UselessImportCheckTest {
       .verifyIssues();
   }
 
+  @Test
+  void static_on_demand_import_used_for_nested_class_constructor(@TempDir Path tempDir) throws Exception {
+    Path file = tempDir.resolve("StaticOnDemandNestedCtor.java");
+    Files.writeString(file, """
+      package p;
+      import static java.util.AbstractMap.*;
+      class Example {
+        Object entry = new SimpleEntry<>("a", "b");
+      }
+      """);
+    CheckVerifier.newVerifier()
+      .onFile(file.toString())
+      .withCheck(new UselessImportCheck())
+      .verifyNoIssues();
+  }
+
 }
