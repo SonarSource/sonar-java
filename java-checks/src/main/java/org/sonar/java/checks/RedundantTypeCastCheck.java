@@ -407,19 +407,19 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
   }
 
   private static Type receiverType(Arguments arguments, Symbol.TypeSymbol owner) {
-    if (arguments.parent() instanceof MethodInvocationTree call) {
-      if (call.methodSelect() instanceof MemberSelectExpressionTree memberSelect) {
-        Type receiver = memberSelect.expression().symbolType();
-        if (!receiver.isUnknown()) {
-          return receiver;
-        }
-      } else {
-        Tree enclosing = call.parent();
-        while (enclosing != null && !(enclosing instanceof ClassTree)) {
-          enclosing = enclosing.parent();
-        }
-        if (enclosing instanceof ClassTree classTree && !classTree.symbol().type().isUnknown()) {
-          return classTree.symbol().type();
+    if (!(arguments.parent() instanceof MethodInvocationTree call)) {
+      return owner.type();
+    }
+    if (call.methodSelect() instanceof MemberSelectExpressionTree memberSelect) {
+      Type receiver = memberSelect.expression().symbolType();
+      return receiver.isUnknown() ? owner.type() : receiver;
+    }
+    Type ownerErasure = owner.type().erasure();
+    for (Tree enclosing = call.parent(); enclosing != null; enclosing = enclosing.parent()) {
+      if (enclosing instanceof ClassTree classTree) {
+        Type enclosingType = classTree.symbol().type();
+        if (!enclosingType.isUnknown() && enclosingType.isSubtypeOf(ownerErasure)) {
+          return enclosingType;
         }
       }
     }
