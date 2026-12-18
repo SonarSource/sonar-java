@@ -285,7 +285,7 @@ public final class SemaFacts {
     return object.has(key) && object.get(key).isJsonPrimitive() && object.get(key).getAsBoolean();
   }
 
-  public static List<String> strings(JsonObject object, String key) {
+  public static List<String> strings(@Nullable JsonObject object, String key) {
     if (object == null || !object.has(key) || object.get(key).isJsonNull()) {
       return List.of();
     }

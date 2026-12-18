@@ -139,7 +139,7 @@ public final class JType implements Type.ArrayType {
     return new JType(sema, Kind.ARRAY, element.fullyQualifiedName() + SemaFacts.ARRAY_SUFFIX, List.of(), element, null, List.of());
   }
 
-  public static JType typeVar(JSema sema, String name, String id) {
+  public static JType typeVar(JSema sema, String name, @Nullable String id) {
     return new JType(sema, Kind.TYPEVAR, name, List.of(), null, id, List.of());
   }
 

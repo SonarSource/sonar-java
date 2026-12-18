@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import javax.annotation.Nullable;
 
 /**
  * The type declarations a server session answered so far. The server sends a declaration once per session, while each
@@ -81,7 +82,7 @@ final class SessionTypes {
     return found;
   }
 
-  private static List<String> supertypes(JsonElement value) {
+  private static List<String> supertypes(@Nullable JsonElement value) {
     List<String> names = new ArrayList<>();
     if (value == null || value.isJsonNull()) {
       return names;

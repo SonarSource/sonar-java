@@ -19,6 +19,7 @@ package org.sonar.java.semsitter;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 
@@ -31,7 +32,7 @@ final class Subtyping {
   private Subtyping() {
   }
 
-  static boolean isSubtype(JType type, Type superType, Set<String> visited) {
+  static boolean isSubtype(JType type, @Nullable Type superType, Set<String> visited) {
     if (type.kind == JType.Kind.CAPTURE || type.kind == JType.Kind.WILDCARD) {
       return isSubtype(type.element, superType, visited);
     }

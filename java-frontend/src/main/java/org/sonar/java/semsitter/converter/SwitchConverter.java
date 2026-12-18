@@ -62,16 +62,22 @@ final class SwitchConverter extends ConverterPart {
   TryStatementTreeImpl tryStatement(CstNode node) {
     ResourceListTreeImpl resources = ResourceListTreeImpl.emptyList();
     CstNode resourceNode = field(node, "resources");
+    InternalSyntaxToken openParen = null;
+    InternalSyntaxToken closeParen = null;
     if (resourceNode != null) {
       addResources(resources, resourceNode);
+      if (!resources.isEmpty()) {
+        openParen = token(required(resourceNode, "("));
+        closeParen = token(required(resourceNode, ")"));
+      }
     }
     List<org.sonar.plugins.java.api.tree.CatchTree> catches = catches(node);
     CstNode finallyBlock = childKind(node, "finally_clause");
     return new TryStatementTreeImpl(
       token(required(node, "try")),
-      resources.isEmpty() ? null : token(required(resourceNode, "(")),
+      openParen,
       resources,
-      resources.isEmpty() ? null : token(required(resourceNode, ")")),
+      closeParen,
       statements().block(requiredField(node, "body", node)),
       catches,
       finallyBlock == null ? null : token(required(finallyBlock, "finally")),

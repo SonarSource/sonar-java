@@ -74,7 +74,7 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
   }
 
   public void returnTypeSymbol(TypeSymbol returnTypeSymbol) {
-    this.returnTypeSymbol = returnTypeSymbol == null ? TypeSymbol.UNKNOWN_TYPE : returnTypeSymbol;
+    this.returnTypeSymbol = returnTypeSymbol;
   }
 
   public void varArgs(boolean varArgs) {
