@@ -115,6 +115,9 @@ public class CounterModeIVShouldNotBeReusedCheck extends IssuableSubscriptionVis
     switch (argument.kind()) {
       case IDENTIFIER:
         List<ExpressionTree> assignments = ExpressionsHelper.getIdentifierAssignments((IdentifierTree) argument);
+        if (assignments.isEmpty()) {
+          return false;
+        }
         secondaryLocations.add(new JavaFileScannerContext.Location(SECONDARY_LOCATION_ISSUE_MESSAGE, argument));
         return assignments.stream()
           .allMatch(assignment -> checkForJCAHardcodedIVInitialization(assignment, secondaryLocations));
