@@ -1551,13 +1551,19 @@ class SQLInjectionStringBuilders {
     statement.execute(sb.toString()); // Noncompliant
   }
 
-  void constants(Statement statement, int limit, long offset, char separator) throws SQLException {
+  void constants(Statement statement, int limit, long offset) throws SQLException {
     StringBuilder sb = new StringBuilder("SELECT * FROM ");
     sb.append(TABLE);
-    sb.append(" WHERE a").append(separator).append(" = 1 LIMIT ").append(limit).append(" OFFSET ").append(offset);
+    sb.append(" WHERE a").append(',').append(" = 1 LIMIT ").append(limit).append(" OFFSET ").append(offset);
     sb.append(true);
     statement.execute(sb.toString()); // Compliant
     statement.execute(new StringBuilder("SELECT 1").append(" FROM t").toString()); // Compliant
+  }
+
+  void characterParameter(Statement statement, char separator) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE a");
+    sb.append(separator);
+    statement.execute(sb.toString()); // Noncompliant
   }
 
   void classNames(Statement statement) throws SQLException {
