@@ -325,7 +325,7 @@ public final class JSema implements Sema {
 
   @Override
   public Type getClassType(String fullyQualifiedName) {
-    if (fullyQualifiedName == null || fullyQualifiedName.isBlank() || SemaFacts.UNKNOWN_TYPE_NAME.equals(fullyQualifiedName)) {
+    if (fullyQualifiedName.isBlank() || SemaFacts.UNKNOWN_TYPE_NAME.equals(fullyQualifiedName)) {
       return Type.UNKNOWN;
     }
     if (SemaFacts.NULL_TYPE_NAME.equals(fullyQualifiedName)) {
@@ -415,7 +415,7 @@ public final class JSema implements Sema {
   }
 
   public Symbol packageSymbol(String name) {
-    if (name == null || name.isEmpty()) {
+    if (name.isEmpty()) {
       return Symbol.ROOT_PACKAGE;
     }
     String key = "pkg:" + name;

@@ -21,6 +21,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -195,15 +196,16 @@ public final class FactTypes {
   }
 
   private Type instanceFromTerm(String body) {
-    List<String> parts = splitTermArgs(body);
-    if (parts.isEmpty()) {
+    Iterator<String> parts = splitTermArgs(body).iterator();
+    if (!parts.hasNext()) {
       return JType.unknown(sema);
     }
-    List<JType> args = new ArrayList<>(Math.max(0, parts.size() - 1));
-    for (int i = 1; i < parts.size(); i++) {
-      args.add(sema.asJType(typeFromName(parts.get(i))));
+    String raw = parts.next();
+    List<JType> args = new ArrayList<>();
+    while (parts.hasNext()) {
+      args.add(sema.asJType(typeFromName(parts.next())));
     }
-    return namedType(parts.get(0), args, false);
+    return namedType(raw, args, false);
   }
 
   private Type wildcardFromTerm(String body) {

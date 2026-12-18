@@ -73,7 +73,7 @@ public abstract class JSymbol implements Symbol {
   }
 
   public void type(Type type) {
-    this.type = type == null ? Type.UNKNOWN : type;
+    this.type = type;
   }
 
   public void unknown(boolean unknown) {

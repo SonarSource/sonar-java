@@ -109,7 +109,8 @@ final class NameConverter extends ConverterPart {
     KeywordSuper keyword = new KeywordSuper(token(node), Symbol.UNKNOWN_SYMBOL);
     Symbol.TypeSymbol enclosing = state.types.peek();
     if (enclosing != null) {
-      Type superType = enclosing.superClass() == null ? Type.UNKNOWN : enclosing.superClass();
+      Type superClass = enclosing.superClass();
+      Type superType = superClass == null ? Type.UNKNOWN : superClass;
       bind(keyword, sema.lookup().receiverSymbol(enclosing, SUPER, superType));
       ascribe(keyword, superType);
     }
@@ -382,7 +383,8 @@ final class NameConverter extends ConverterPart {
       || !(qualifier.symbolType().symbol() instanceof Symbol.TypeSymbol owner) || owner.isUnknown()) {
       return;
     }
-    Type type = isThis || owner.isInterface() || owner.superClass() == null ? owner.type() : owner.superClass();
+    Type superClass = owner.superClass();
+    Type type = isThis || owner.isInterface() || superClass == null ? owner.type() : superClass;
     bind(identifier, sema.lookup().receiverSymbol(owner, identifier.name(), type));
     ascribe(identifier, type);
   }
