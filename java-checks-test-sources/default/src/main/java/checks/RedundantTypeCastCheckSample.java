@@ -684,4 +684,10 @@ class OverloadAndCoverageCases {
     acceptGenericOverload((Object) text); // Compliant
     acceptGenericOverload((Object) nonSerializable); // Noncompliant
   }
+
+  void appendToGenericList(List<Object> values, String text) {
+    values.add((Object) text); // Noncompliant
+    values.add(text);
+    var singleton = Collections.singletonList((Object) text); // Compliant
+  }
 }
