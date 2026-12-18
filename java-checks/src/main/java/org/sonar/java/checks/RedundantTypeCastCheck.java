@@ -153,7 +153,8 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       return false;
     }
     Symbol.MethodSymbol method = call.methodSymbol();
-    if (method.isUnknown() || method.isStatic() || method.isPrivate() || !(method.owner() instanceof Symbol.TypeSymbol owner)) {
+    if (method.isUnknown() || method.isStatic() || method.isPrivate() || method.isVarArgsMethod()
+      || !(method.owner() instanceof Symbol.TypeSymbol owner)) {
       return false;
     }
     Type ownerType = owner.type();
