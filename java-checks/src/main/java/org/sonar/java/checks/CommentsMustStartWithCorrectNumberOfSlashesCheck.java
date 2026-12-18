@@ -110,7 +110,7 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
     if (declarations.peek() instanceof MethodTree method) {
       BlockTree body = method.block();
       return body != null
-        && !position.isBefore(Position.endOf(body.openBraceToken()))
+        && position.isAfter(Position.endOf(body.openBraceToken()))
         && position.isBefore(Position.startOf(body.closeBraceToken()));
     }
     return false;
