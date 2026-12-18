@@ -57,11 +57,14 @@ public class DuplicationTest {
    */
   @Test
   public void debt_of_the_issues_should_be_computed_by_SQ() {
-    List<Issue> issues = TestUtils.issuesForComponent(orchestrator, DUPLICATION_PROJECT_KEY).stream()
+    List<Issue> allIssues = TestUtils.issuesForComponent(orchestrator, DUPLICATION_PROJECT_KEY);
+    assertThat(allIssues).extracting(Issue::getRule).contains("java:S106");
+
+    List<Issue> issues = allIssues.stream()
       .filter(issue -> issue.getRule().equals("java:S106"))
       .toList();
 
-    assertThat(issues).isNotEmpty().allSatisfy(issue -> {
+    assertThat(issues).allSatisfy(issue -> {
       assertThat(issue.getDebt()).isEqualTo("10min");
       assertThat(issue.getSeverity()).isEqualTo(Severity.MAJOR);
     });
