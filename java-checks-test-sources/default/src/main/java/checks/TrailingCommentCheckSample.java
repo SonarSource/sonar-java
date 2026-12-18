@@ -29,7 +29,16 @@ class TrailingCommentCheckSample {
 
   /// Size of the larger buffer in bytes.
   /// Used for large inputs.
-  private static final int LARGE_BUFFER_SIZE = 1024 * 1024 * 10; // 10 MB
+  private static final int LARGE_BUFFER_SIZE =
+    1024 * 1024 * 10; // 10 MB
+
+  /** Size of the default buffer in bytes. */
+  private static final int DEFAULT_BUFFER_SIZE =
+    1024; // 1 KB
+
+  /** Sizes of the input and output buffers in bytes. */
+  private static final int INPUT_BUFFER_SIZE = 1024,
+    OUTPUT_BUFFER_SIZE = 2048; // 2 KB
 
   /** Size of the buffer in bytes. */
 
@@ -40,6 +49,20 @@ class TrailingCommentCheckSample {
 
   // Size of the buffer in bytes.
   private static final int BUFFER_AFTER_LINE_COMMENT = 1024; // Noncompliant {{Move this trailing comment on the previous empty line.}}
+
+  /** Clears pending work. */ void clear() {
+    foo(); // Noncompliant {{Move this trailing comment on the previous empty line.}}
+  }
+
+  /** Processes pending work. */
+  void process() { foo(); // Noncompliant {{Move this trailing comment on the previous empty line.}}
+  }
+
+  /** Checks pending work. */
+  void check(
+    int count) { // Check requests
+    foo();
+  }
 
   void foo() {
     int[] m = new int[2];
