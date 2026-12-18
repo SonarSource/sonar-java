@@ -28,7 +28,7 @@ import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
+public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
 
   private static final String DEFAULT = "default";
   private static final String NATIVE = "native";
@@ -41,9 +41,14 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   private final String signature;
 
   @Nullable
+  private List<String> parameterVariables;
+  @Nullable
   private List<JsonObject> declaredParameters;
 
   private List<MethodSymbol> overridden;
+
+  @Nullable
+  private JMethodSymbol origin;
 
   @Nullable
   private List<Type> thrownTypes;
@@ -51,40 +56,66 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   @Nullable
   private String descriptorSignature;
 
-  JMethodSymbol(JSema sema, @Nullable String id, String name) {
+  public JMethodSymbol(JSema sema, @Nullable String id, String name) {
     super(sema, Kind.METHOD, id, name);
     owner(Symbol.TypeSymbol.UNKNOWN_TYPE);
     this.signature = id == null ? name : SemaFacts.erase(id);
   }
 
-  void parameterTypes(List<Type> parameterTypes) {
+  public void parameterTypes(List<Type> parameterTypes) {
     this.parameterTypes = List.copyOf(parameterTypes);
   }
 
-  void returnTypeSymbol(TypeSymbol returnTypeSymbol) {
+  public void returnTypeSymbol(TypeSymbol returnTypeSymbol) {
     this.returnTypeSymbol = returnTypeSymbol == null ? TypeSymbol.UNKNOWN_TYPE : returnTypeSymbol;
   }
 
-  void varArgs(boolean varArgs) {
+  public void varArgs(boolean varArgs) {
     this.varArgs = varArgs;
   }
 
   /** The declaring answer says whether the method is variable arity, so a trailing array parameter proves nothing. */
-  void varArgsKnown(boolean known) {
+  public void varArgsKnown(boolean known) {
     this.varArgsKnown = known;
   }
 
-  void parametrized(boolean parametrized) {
+  public void parametrized(boolean parametrized) {
     this.parametrized = parametrized;
   }
 
-  void declaredParameters(List<JsonObject> declaredParameters) {
+  public boolean substitutes(List<Type> parameters, Type returned) {
+    return !returned.equals(returnTypeSymbol.type()) || !parameters.equals(parameterTypes);
+  }
+
+  public void parameterVariables(List<String> parameterVariables) {
+    this.parameterVariables = parameterVariables;
+  }
+
+  @Nullable
+  public List<String> parameterVariables() {
+    return parameterVariables;
+  }
+
+  public void declaredParameters(List<JsonObject> declaredParameters) {
     this.declaredParameters = declaredParameters;
   }
 
   @Nullable
-  List<JsonObject> declaredParameters() {
+  public List<JsonObject> declaredParameters() {
     return declaredParameters;
+  }
+
+  /**
+   * A per-invocation view with substituted parameter and return types. Equality stays on the SemSitter id,
+   * so the view still denotes the same method as the declaration.
+   */
+  public JMethodSymbol withSignature(List<Type> parameterTypes, Type returnType) {
+    return withSignature(id, parameterTypes, returnType);
+  }
+
+  /** The view of the functional method a lambda implements, with an identity of its own: two lambdas are never the same symbol. */
+  public JMethodSymbol lambdaView(String lambdaId) {
+    return withSignature(lambdaId, parameterTypes, returnTypeSymbol.type());
   }
 
   @Override
@@ -109,7 +140,7 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
     return returnTypeSymbol;
   }
 
-  void thrownTypes(List<Type> thrownTypes) {
+  public void thrownTypes(List<Type> thrownTypes) {
     this.thrownTypes = List.copyOf(thrownTypes);
   }
 
@@ -128,6 +159,9 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
 
   @Override
   public List<MethodSymbol> overriddenSymbols() {
+    if (origin != null) {
+      return origin.overriddenSymbols();
+    }
     if (overridden == null) {
       overridden = new OverriddenMethods(this).find();
     }
@@ -211,6 +245,50 @@ final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol {
   @Override
   public boolean isNativeMethod() {
     return !isUnknown() && hasModifier(NATIVE);
+  }
+
+  private JMethodSymbol withSignature(@Nullable String viewId, List<Type> parameterTypes, Type returnType) {
+    JMethodSymbol view = new JMethodSymbol(sema, viewId, name());
+    view.owner(owner());
+    view.addModifiers(modifiers());
+    view.parameterTypes = List.copyOf(parameterTypes);
+    view.parameterVariables = parameterVariables;
+    view.declaredParameters = declaredParameters;
+    view.returnTypeSymbol = returnType.symbol();
+    view.varArgs = varArgs;
+    view.varArgsKnown = varArgsKnown;
+    view.parametrized = parametrized || declaresTypeVariable();
+    view.thrownTypes = thrownTypes;
+    view.unknown(isUnknown());
+    view.deprecated(isDeprecated());
+    view.descriptorSignature = signature();
+    view.origin = origin != null ? origin : this;
+    return view;
+  }
+
+  /** Whether the declared signature is written with a type variable of this method itself, which makes it a generic method. */
+  private boolean declaresTypeVariable() {
+    if (id == null) {
+      return false;
+    }
+    String prefix = id + "<";
+    if (mentionsVariable(returnTypeSymbol.type(), prefix)) {
+      return true;
+    }
+    return parameterTypes.stream().anyMatch(type -> mentionsVariable(type, prefix));
+  }
+
+  private static boolean mentionsVariable(Type type, String prefix) {
+    if (type.isArray()) {
+      return mentionsVariable(((Type.ArrayType) type).elementType(), prefix);
+    }
+    if (type instanceof JType jType && jType.typeVarId != null && jType.typeVarId.startsWith(prefix)) {
+      return true;
+    }
+    if (type instanceof JType jType && jType.element != null && mentionsVariable(jType.element, prefix)) {
+      return true;
+    }
+    return type.typeArguments().stream().anyMatch(argument -> mentionsVariable(argument, prefix));
   }
 
   private String descriptorSignature() {

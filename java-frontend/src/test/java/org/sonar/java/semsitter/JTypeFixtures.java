@@ -26,20 +26,23 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Function;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.java.model.JParser;
 import org.sonar.java.model.JParseResult;
 import org.sonar.java.model.JavaVersionImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonarsource.semsitter.wire.Document;
 
 /**
  * A semantic model holding JDK types queried from the pinned SemSitter server, plus types written as JSON by a test,
  * with shortcuts to build types and find library methods.
  */
-final class JTypeFixtures {
+public final class JTypeFixtures {
 
   private static final Set<String> JDK_TYPES = Set.of(
     "java.lang.Object",
@@ -98,9 +101,12 @@ final class JTypeFixtures {
     }
   }
 
-  static JParseResult parseWithEcj(Path baseDir, String name, String source) {
+  public static JParseResult parseWithEcj(Path baseDir, String name, String source) {
     try {
       Path file = baseDir.resolve(name + ".java");
+      if (file.getParent() != null) {
+        Files.createDirectories(file.getParent());
+      }
       Files.writeString(file, source);
       InputFile inputFile = new TestInputFileBuilder("module", name + ".java")
         .setModuleBaseDir(baseDir)
@@ -191,6 +197,65 @@ final class JTypeFixtures {
       }
     }
     throw new IllegalArgumentException(owner + "#" + name + Arrays.toString(parameters));
+  }
+
+  public record ServerDocument(Document document, Function<Set<String>, JsonObject> types) {
+  }
+
+  public static ServerDocument parseWithServer(String relativePath, String source, int javaVersion) {
+    try {
+      Path tempDir = Files.createTempDirectory("semsitter-converter-test");
+      Path file = tempDir.resolve(relativePath);
+      if (file.getParent() != null) {
+        Files.createDirectories(file.getParent());
+      }
+      Files.writeString(file, source);
+      try (SemSitterClient client = SemSitterClient.start(SemSitterTestServer.executableOrSkip(), tempDir)) {
+        client.setSettings(SemSitterSettings.of(new JavaVersionImpl(javaVersion), List.of(), Path.of(System.getProperty("java.home"))));
+        client.fullGen(List.of(relativePath));
+        Document doc = client.getFile(relativePath, 0);
+        JsonObject allTypes = new JsonObject();
+        SessionTypes session = new SessionTypes(names -> {
+          try {
+            String raw = new String(client.getTypes(names), StandardCharsets.UTF_8);
+            return JsonParser.parseString(raw).getAsJsonObject();
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        });
+        JSema probe = new JSema();
+        probe.ingestDocument(doc);
+        probe.loadTypes(names -> {
+          JsonObject loaded = session.get(names);
+          loaded.entrySet().forEach(entry -> allTypes.add(entry.getKey(), entry.getValue()));
+          return loaded;
+        });
+        // Also merge core JDK types so mutated documents referencing JDK types have them available.
+        loadJdk().entrySet().forEach(entry -> {
+          if (!allTypes.has(entry.getKey())) {
+            allTypes.add(entry.getKey(), entry.getValue());
+          }
+        });
+        SessionTypes offline = new SessionTypes(names -> {
+          JsonObject answer = new JsonObject();
+          names.stream().filter(allTypes::has).forEach(name -> answer.add(name, allTypes.get(name)));
+          return answer;
+        });
+        return new ServerDocument(doc, offline::get);
+      } finally {
+        try (var paths = Files.walk(tempDir)) {
+          paths.sorted(Comparator.reverseOrder()).forEach(path -> {
+            try {
+              Files.deleteIfExists(path);
+            } catch (IOException ignored) {
+              // best-effort temp cleanup
+            }
+          });
+        }
+      }
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
   }
 
   private static JsonObject loadJdk() {

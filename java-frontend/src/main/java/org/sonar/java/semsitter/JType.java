@@ -32,28 +32,31 @@ import org.sonar.plugins.java.api.semantic.Type;
  * A type recovered from a SemSitter symbol fact or a JVM descriptor.
  * Fully-qualified names are erased binary names ({@code java.util.Map$Entry}).
  */
-final class JType implements Type.ArrayType {
+public final class JType implements Type.ArrayType {
 
-  enum Kind {
+  public enum Kind {
     NAMED, PRIMITIVE, VOID, NULL, ARRAY, TYPEVAR, UNKNOWN, INTERSECTION, CAPTURE, WILDCARD
   }
 
+  /** Marks a parameterization the compiler builds itself; compared by identity. */
+  private static final List<JType> INFERRED = Collections.unmodifiableList(new ArrayList<>());
+
   private static final Set<String> NUMERIC = Set.of("byte", "char", "short", "int", "long", "float", "double");
-  final JSema sema;
-  final Kind kind;
-  final String fqn;
-  final List<JType> args;
+  public final JSema sema;
+  public final Kind kind;
+  public final String fqn;
+  public final List<JType> args;
 
   @Nullable
-  final JType element;
+  public final JType element;
 
   @Nullable
-  final String typeVarId;
+  public final String typeVarId;
 
-  final List<JType> intersectionBounds;
+  public final List<JType> intersectionBounds;
 
   @Nullable
-  final JType lower;
+  public final JType lower;
 
   @Nullable
   private String cachedName;
@@ -87,32 +90,37 @@ final class JType implements Type.ArrayType {
     this.lower = parts.lower();
   }
 
-  static JType named(JSema sema, String fqn, List<JType> args) {
+  public static JType named(JSema sema, String fqn, List<JType> args) {
     return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
   }
 
-  static JType primitive(JSema sema, String name) {
+  /** A parameterization the compiler builds itself, like the type of a class literal: its arguments are not checked. */
+  public static JType inferred(JSema sema, String fqn, List<JType> args) {
+    return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, INFERRED);
+  }
+
+  public static JType primitive(JSema sema, String name) {
     return new JType(sema, "void".equals(name) ? Kind.VOID : Kind.PRIMITIVE, name, List.of(), null, null, List.of());
   }
 
-  static JType nullType(JSema sema) {
+  public static JType nullType(JSema sema) {
     return new JType(sema, Kind.NULL, SemaFacts.NULL_TYPE_NAME, List.of(), null, null, List.of());
   }
 
-  static JType unknown(JSema sema) {
+  public static JType unknown(JSema sema) {
     return new JType(sema, Kind.UNKNOWN, SemaFacts.UNKNOWN_TYPE_NAME, List.of(), null, null, List.of());
   }
 
-  static JType array(JSema sema, JType element) {
+  public static JType array(JSema sema, JType element) {
     return new JType(sema, Kind.ARRAY, element.fullyQualifiedName() + SemaFacts.ARRAY_SUFFIX, List.of(), element, null, List.of());
   }
 
-  static JType typeVar(JSema sema, String name, String id) {
+  public static JType typeVar(JSema sema, String name, String id) {
     return new JType(sema, Kind.TYPEVAR, name, List.of(), null, id, List.of());
   }
 
   /** Replaces type variables named in {@code substitution} inside this type. */
-  JType substitute(Map<String, Type> substitution) {
+  public JType substitute(Map<String, Type> substitution) {
     if (kind == Kind.TYPEVAR) {
       JType replacement = typeVarReplacement(substitution);
       if (replacement != null) {
@@ -136,12 +144,12 @@ final class JType implements Type.ArrayType {
     return this;
   }
 
-  static JType capture(JSema sema, JType upper) {
+  public static JType capture(JSema sema, JType upper) {
     return new JType(sema, Kind.CAPTURE, "!capture!", List.of(), upper, null, List.of());
   }
 
   /** A wildcard type argument, named after the erasure of its upper bound as ECJ names it. */
-  static JType wildcard(JSema sema, JType upper) {
+  public static JType wildcard(JSema sema, JType upper) {
     if (upper.isUnknown()) {
       return upper;
     }
@@ -149,16 +157,16 @@ final class JType implements Type.ArrayType {
   }
 
   /** A {@code ? super lower} type argument, which ECJ names after its implicit upper bound {@code Object}. */
-  static JType superWildcard(JSema sema, JType lower) {
+  public static JType superWildcard(JSema sema, JType lower) {
     JType object = (JType) sema.getClassType(SemaFacts.OBJECT_TYPE);
     return new JType(sema, Kind.WILDCARD, object.fullyQualifiedName(), List.of(), new Parts(object, null, List.of(), lower));
   }
 
-  boolean isWildcard() {
+  public boolean isWildcard() {
     return kind == Kind.WILDCARD;
   }
 
-  static JType intersection(JSema sema, List<JType> bounds) {
+  public static JType intersection(JSema sema, List<JType> bounds) {
     String name = bounds.stream().map(JType::fullyQualifiedName).sorted().reduce((a, b) -> a + " & " + b).orElse(SemaFacts.UNKNOWN_TYPE_NAME);
     return new JType(sema, Kind.INTERSECTION, name, List.of(), null, null, List.copyOf(bounds));
   }
@@ -183,7 +191,7 @@ final class JType implements Type.ArrayType {
     return kind == Kind.ARRAY;
   }
 
-  boolean isCapture() {
+  public boolean isCapture() {
     return kind == Kind.CAPTURE;
   }
 
@@ -267,7 +275,7 @@ final class JType implements Type.ArrayType {
       }
       Symbol.TypeSymbol owner = declaredSymbol();
       // the compiler cannot bind a parameterization with an argument nothing declares
-      boolean result = owner.isUnknown() || args.stream().anyMatch(JType::isUnknown);
+      boolean result = owner.isUnknown() || (intersectionBounds != INFERRED && args.stream().anyMatch(JType::isUnknown));
       cachedUnknown = result;
       cachedUnknownRevision = sema.typeRevision();
       return result;
@@ -311,7 +319,7 @@ final class JType implements Type.ArrayType {
     return parameterizedSymbol;
   }
 
-  Symbol.TypeSymbol declaredSymbol() {
+  public Symbol.TypeSymbol declaredSymbol() {
     return switch (kind) {
       case ARRAY -> sema.memberFactory().arraySymbol(element);
       case PRIMITIVE, VOID -> sema.memberFactory().primitiveSymbol(fqn);

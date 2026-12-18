@@ -34,7 +34,7 @@ import static org.sonar.java.semsitter.SemaFacts.parameterKey;
 import static org.sonar.java.semsitter.SemaFacts.text;
 
 /** Builds types from the type references written in facts and descriptors. */
-final class FactTypes {
+public final class FactTypes {
 
   private static final String OBJECT = "java.lang.Object";
   private static final String TERM = "java::";
@@ -48,23 +48,23 @@ final class FactTypes {
   @Nullable
   private Map<String, List<String>> typeVariablesByOwner;
 
-  FactTypes(JSema sema) {
+  public FactTypes(JSema sema) {
     this.sema = sema;
   }
 
-  void invalidateDeclaredVariables() {
+  public void invalidateDeclaredVariables() {
     typeVariablesByOwner = null;
   }
 
-  JType typeFromFact(JsonObject fact) {
+  public JType typeFromFact(JsonObject fact) {
     return typeFromFact(fact, Map.of());
   }
 
-  JType typeFromFact(JsonObject fact, Map<String, Type> substitution) {
+  public JType typeFromFact(JsonObject fact, Map<String, Type> substitution) {
     return typeFromFact(fact, substitution, false);
   }
 
-  JType typeFromFact(JsonObject fact, Map<String, Type> substitution, boolean captureWildcard) {
+  public JType typeFromFact(JsonObject fact, Map<String, Type> substitution, boolean captureWildcard) {
     String kind = text(fact, "kind");
     if (JSema.ARRAY.equals(kind) && fact.getAsJsonObject("elem") != null) {
       return JType.array(sema, typeFromFact(fact.getAsJsonObject("elem"), substitution, captureWildcard));
@@ -94,7 +94,7 @@ final class FactTypes {
   }
 
   /** The type a document declares for a symbol; its wildcards are unbounded. */
-  JType typeFromRef(TypeRef type) {
+  public JType typeFromRef(TypeRef type) {
     String kind = type.getKind();
     if (JSema.ARRAY.equals(kind) && type.hasElement()) {
       return JType.array(sema, typeFromRef(type.getElement()));
@@ -116,7 +116,7 @@ final class FactTypes {
   }
 
   /** A supertype fact: the loaded raw type, parameterized when the fact has type arguments. */
-  Type supertypeFromFact(JsonObject fact) {
+  public Type supertypeFromFact(JsonObject fact) {
     Type raw = sema.getClassType(erase(Objects.requireNonNull(text(fact, "id"))));
     JsonArray args = fact.getAsJsonArray("args");
     if (args == null || args.isEmpty() || !(raw instanceof JType rawType)) {
@@ -131,7 +131,7 @@ final class FactTypes {
     return JType.named(sema, rawType.fullyQualifiedName(), resolved);
   }
 
-  static List<JsonObject> objects(JsonObject object, String key) {
+  public static List<JsonObject> objects(JsonObject object, String key) {
     if (!object.has(key) || !object.get(key).isJsonArray()) {
       return List.of();
     }
@@ -148,7 +148,7 @@ final class FactTypes {
    * The type a fact names: a class, a primitive, a type variable item, an array or a structured SemSitter type term
    * ({@code {array}(...)}, {@code {instance}(...)}, {@code {wildcard}(...)}). Unrecognized {@code {...}} terms stay unknown.
    */
-  Type typeFromName(String id) {
+  public Type typeFromName(String id) {
     String name = id.startsWith(TERM) ? id.substring(TERM.length()) : id;
     if (name.startsWith("{")) {
       return typeFromTerm(name);
@@ -243,7 +243,7 @@ final class FactTypes {
   }
 
   /** The parameter of a method no source declares: one symbol per method and position, whichever call it is seen from. */
-  Symbol parameterPlaceholder(JMethodSymbol method, int index, Type type) {
+  public Symbol parameterPlaceholder(JMethodSymbol method, int index, Type type) {
     String key = method.id + "#" + index + "#" + type.fullyQualifiedName();
     if (method.id != null && sema.declaredMembers.libraryAnnotations.containsKey(parameterKey(method.id, index))) {
       return placeholders.computeIfAbsent(key, k -> {
@@ -257,7 +257,7 @@ final class FactTypes {
       : placeholders.computeIfAbsent(key, k -> new JVariableSymbol.ParameterPlaceholderSymbol(index, method, type));
   }
 
-  List<Type> parameterTypesOf(String descriptor) {
+  public List<Type> parameterTypesOf(String descriptor) {
     List<Type> cached = descriptorParameters.get(descriptor);
     if (cached != null) {
       return cached;
@@ -272,7 +272,7 @@ final class FactTypes {
     return immutable;
   }
 
-  Type readDescriptor(String descriptor, int[] index) {
+  public Type readDescriptor(String descriptor, int[] index) {
     int array = 0;
     while (descriptor.charAt(index[0]) == '[') {
       array++;

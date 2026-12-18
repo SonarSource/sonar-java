@@ -16,13 +16,21 @@
  */
 package org.sonar.java.semsitter;
 
+import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.ClassTree;
+import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonarsource.semsitter.wire.Document;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class JSemaEdgesTest {
+
+  @TempDir
+  Path baseDir;
 
   private final JSema sema = new JSema();
 
@@ -97,6 +105,21 @@ class JSemaEdgesTest {
     assertThat(sema.memberName("p.A#m(int)")).isEqualTo("m");
     assertThat(sema.parseMember("p.A")).isNull();
     assertThat(sema.memberName("p.A")).isNull();
+  }
+
+  @Test
+  void uses_move_between_overloads() throws Exception {
+    CompilationUnitTree unit = (CompilationUnitTree) JTypeFixtures.parseWithEcj(baseDir, "A", "class A {}").get();
+    IdentifierTree use = ((ClassTree) unit.types().get(0)).simpleName();
+    sema.use("p.A#m(int)", use);
+
+    sema.moveUse("p.A#m(int)", "p.A#m(long)", use);
+    assertThat(sema.usages.get("p.A#m(int)")).isEmpty();
+    assertThat(sema.usages.get("p.A#m(long)")).containsExactly(use);
+
+    sema.moveUse(null, null, use);
+    sema.moveUse("p.A#none()", null, use);
+    assertThat(sema.usages).containsOnlyKeys("p.A#m(int)", "p.A#m(long)");
   }
 
   private static org.sonarsource.semsitter.wire.Symbol.Builder type(String id) {
