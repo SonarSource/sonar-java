@@ -361,11 +361,15 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     long applicable = operand == null
       ? distinctErasedSignatures(overloads)
       : distinctErasedSignatures(overloads.stream()
-        .filter(candidate -> isAssignable(operand, candidate.parameterTypes().get(index)))
+        .filter(candidate -> isApplicableParameter(operand, candidate.parameterTypes().get(index)))
         .toList());
     return applicable == 1
       ? Optional.of(method.parameterTypes().get(index))
       : Optional.empty();
+  }
+
+  private static boolean isApplicableParameter(Type operand, Type parameterType) {
+    return isAssignable(operand, containsTypeVariable(parameterType) ? parameterType.erasure() : parameterType);
   }
 
   private static boolean containsTypeVariable(Type type) {
