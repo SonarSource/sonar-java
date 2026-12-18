@@ -352,11 +352,15 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     Type startType = receiverType(arguments, owner);
     List<Symbol.MethodSymbol> overloads = sameArityOverloads(startType, method.name(), arguments.size());
     if (isGenericCall(arguments)) {
-      if (overloads.size() != 1) {
+      if (distinctErasedSignatures(overloads) != 1) {
         return Optional.empty();
       }
-      Type declaredParam = overloads.get(0).parameterTypes().get(index);
-      return containsTypeVariable(declaredParam) ? Optional.empty() : Optional.of(declaredParam);
+      if (method.isParametrizedMethod()
+        && overloads.stream().anyMatch(candidate -> containsTypeVariable(candidate.parameterTypes().get(index)))) {
+        return Optional.empty();
+      }
+      Type resolvedParam = method.parameterTypes().get(index);
+      return containsTypeVariable(resolvedParam) ? Optional.empty() : Optional.of(resolvedParam);
     }
     long applicable = operand == null
       ? distinctErasedSignatures(overloads)
