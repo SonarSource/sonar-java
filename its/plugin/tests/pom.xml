@@ -103,6 +103,19 @@
       <version>${project.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.sonarsource.scanner.integrationtester</groupId>
+      <artifactId>sonar-scanner-integration-tester</artifactId>
+      <version>${sonar.integration.tester.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- The scanner engine loads the plugin classes from the test classpath: their sonar API types must be resolvable there. -->
+    <dependency>
+      <groupId>org.sonarsource.api.plugin</groupId>
+      <artifactId>sonar-plugin-api</artifactId>
+      <version>${sonar.plugin.api.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -112,10 +125,13 @@
           <artifactId>maven-surefire-plugin</artifactId>
           <configuration>
             <argLine>-server</argLine>
+            <!-- The scanner engine keeps static state, so the analyses of the scanner tests cannot run concurrently in the same JVM. -->
+            <forkCount>3</forkCount>
+            <reuseForks>true</reuseForks>
             <includes>
               <include>com/sonar/it/java/suite/*TestSuite.java</include>
               <include>com/sonar/it/java/suite/SonarLintIntegrationTest.java</include>
-              <include>com/sonar/it/java/*Test.java</include>
+              <include>com/sonar/it/java/scanner/*Test.java</include>
             </includes>
           </configuration>
         </plugin>
@@ -127,6 +143,13 @@
       </plugins>
     </pluginManagement>
     <plugins>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The class using SonarQube is the slowest: start it first. Declared here as the parent pom sets the order in its own plugin configuration. -->
+          <runOrder>reversealphabetical</runOrder>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>com.googlecode.maven-download-plugin</groupId>
         <artifactId>download-maven-plugin</artifactId>

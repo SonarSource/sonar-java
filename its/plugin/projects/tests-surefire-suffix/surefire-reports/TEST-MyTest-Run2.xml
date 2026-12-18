@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="MyTest(Run2)" time="1.049" tests="2" errors="0" skipped="1" failures="0">
+  <testcase name="success" classname="MyTest(Run2)" time="1.015"/>
+  <testcase name="ignored" classname="MyTest(Run2)" time="0.0">
+    <skipped/>
+  </testcase>
+</testsuite>
