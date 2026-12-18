@@ -435,6 +435,9 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
     if (enclosing instanceof MethodTree method && method.returnType() != null) {
       return Optional.of(method.returnType().symbolType());
     }
+    if (enclosing instanceof LambdaExpressionTree lambda) {
+      return lambdaResult(lambda);
+    }
     return Optional.empty();
   }
 
