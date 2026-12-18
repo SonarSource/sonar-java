@@ -55,4 +55,41 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheckJava23 {
 //^^^^
   public void markdownJavadoc() {
   }
+
+  CommentsMustStartWithCorrectNumberOfSlashesCheckJava23() { //// Inside the constructor
+  }
+
+  void withLambda() {
+    Runnable task = () -> {
+      ///////////////////////////////////////////////////
+      System.out.println("run");
+    };
+  }
+
+  void emptyBody() {
+    //// A comment with text
+  }
+
+  void withNestedClasses() {
+    Runnable task = new Runnable() {
+      // Noncompliant@+1
+      //// Documentation for an anonymous class method
+      @Override
+      public void run() {
+        //// A comment inside the anonymous class method
+      }
+    };
+
+    abstract class Local {
+      // Noncompliant@+1
+      //// Documentation for a local class field
+      int value;
+
+      // Noncompliant@+1
+      //// Documentation for a local class method without a body
+      abstract void run();
+    }
+
+    //// A comment back in the enclosing method body
+  }
 }

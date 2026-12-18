@@ -16,6 +16,8 @@
  */
 package org.sonar.java.checks;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
 import org.sonar.check.Rule;
@@ -27,6 +29,8 @@ import org.sonar.plugins.java.api.JavaVersion;
 import org.sonar.plugins.java.api.JavaVersionAwareVisitor;
 import org.sonar.plugins.java.api.location.Position;
 import org.sonar.plugins.java.api.location.Range;
+import org.sonar.plugins.java.api.tree.BlockTree;
+import org.sonar.plugins.java.api.tree.MethodTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
@@ -38,6 +42,7 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
   private static final String INCORRECT_SLASHES_BEFORE_JAVA_23 = "///";
   private static final String INCORRECT_SLASHES_JAVA_23 = "////";
   private static final Position FILE_START = Position.at(Position.FIRST_LINE, Position.FIRST_COLUMN);
+  private final Deque<Tree> declarations = new ArrayDeque<>();
   private Position compilationUnitFirstTokenPosition = FILE_START;
 
   @Override
@@ -50,19 +55,31 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
   }
 
   @Override
-  public void leaveFile(JavaFileScannerContext context) {
+  protected void clearState() {
     compilationUnitFirstTokenPosition = FILE_START;
-    super.leaveFile(context);
+    declarations.clear();
   }
 
   @Override
   public List<Tree.Kind> nodesToVisit() {
-    return List.of(Tree.Kind.TRIVIA);
+    return List.of(Tree.Kind.METHOD, Tree.Kind.CONSTRUCTOR, Tree.Kind.CLASS, Tree.Kind.INTERFACE,
+      Tree.Kind.ENUM, Tree.Kind.RECORD, Tree.Kind.ANNOTATION_TYPE, Tree.Kind.IMPLICIT_CLASS, Tree.Kind.TRIVIA);
+  }
+
+  @Override
+  public void visitNode(Tree tree) {
+    declarations.push(tree);
+  }
+
+  @Override
+  public void leaveNode(Tree tree) {
+    declarations.pop();
   }
 
   @Override
   public void visitTrivia(SyntaxTrivia syntaxTrivia) {
-    if (isHeader(syntaxTrivia)) {
+    Position start = Position.startOf(syntaxTrivia);
+    if (start.isBefore(compilationUnitFirstTokenPosition) || isInsideMethodBody(start)) {
       return;
     }
     if (syntaxTrivia.isComment(SyntaxTrivia.CommentKind.LINE) && syntaxTrivia.comment().startsWith(INCORRECT_SLASHES_BEFORE_JAVA_23)) {
@@ -89,8 +106,14 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
     return version.isJava17Compatible();
   }
 
-  private boolean isHeader(SyntaxTrivia syntaxTrivia) {
-    return syntaxTrivia.range().start().isBefore(compilationUnitFirstTokenPosition);
+  private boolean isInsideMethodBody(Position position) {
+    if (declarations.peek() instanceof MethodTree method) {
+      BlockTree body = method.block();
+      return body != null
+        && position.isAfter(Position.endOf(body.openBraceToken()))
+        && position.isBefore(Position.startOf(body.closeBraceToken()));
+    }
+    return false;
   }
 
   private void reportIssue(LineSpan span, String message) {
@@ -106,9 +129,7 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
    * Represents a span of text within a single line, defined by its line number and start/end positions.
    *
    * @param line The line number where the span is located (1-based index).
-   * 
    * @param start The starting column position of the span (0-based index).
-   * 
    * @param end The ending column position of the span (0-based index, exclusive).
    *
    * example for line below:
