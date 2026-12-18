@@ -62,6 +62,8 @@ public final class JTypeFixtures {
     "java.lang.Throwable",
     "java.lang.Exception",
     "java.lang.RuntimeException",
+    "java.lang.IllegalArgumentException",
+    "java.lang.IllegalStateException",
     "java.lang.Error",
     "java.lang.Iterable",
     "java.lang.Cloneable",
@@ -70,7 +72,10 @@ public final class JTypeFixtures {
     "java.lang.annotation.Annotation",
     "java.io.Serializable",
     "java.io.IOException",
+    "java.util.Arrays",
     "java.util.Collection",
+    "java.util.Collections",
+    "java.util.Objects",
     "java.util.List",
     "java.util.ArrayList",
     "java.util.LinkedList",
@@ -82,10 +87,14 @@ public final class JTypeFixtures {
     "java.util.Iterator",
     "java.util.Comparator",
     "java.util.function.Function",
+    "java.util.function.BiFunction",
     "java.util.function.Supplier",
     "java.util.function.Consumer",
+    "java.util.function.BiConsumer",
     "java.util.function.Predicate",
-    "java.util.stream.Stream"
+    "java.util.function.UnaryOperator",
+    "java.util.stream.Stream",
+    "java.util.stream.Collectors"
   );
 
   private static JsonObject jdk;

@@ -58,6 +58,10 @@ public final class JType implements Type.ArrayType {
   @Nullable
   public final JType lower;
 
+  /** The parameterized enclosing type of an inner class of a generic class, which gives the inner class's members the outer type arguments. */
+  @Nullable
+  private JType outer;
+
   @Nullable
   private String cachedName;
 
@@ -88,6 +92,26 @@ public final class JType implements Type.ArrayType {
     this.typeVarId = parts.typeVarId();
     this.intersectionBounds = parts.intersectionBounds();
     this.lower = parts.lower();
+  }
+
+  @Nullable
+  public JType outer() {
+    return outer;
+  }
+
+  /** A copy of this class type that is an inner class of the parameterized {@code enclosing} type. */
+  public JType withOuter(JType enclosing) {
+    JType copy = new JType(sema, kind, fqn, args, new Parts(element, typeVarId, intersectionBounds, lower));
+    copy.outer = enclosing;
+    return copy;
+  }
+
+  /** The type a lambda sees for this type argument: the bound a wildcard is written with, or the type itself. */
+  public JType groundType() {
+    if (kind != Kind.WILDCARD) {
+      return this;
+    }
+    return lower != null ? lower : element;
   }
 
   public static JType named(JSema sema, String fqn, List<JType> args) {
