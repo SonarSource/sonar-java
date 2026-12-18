@@ -675,4 +675,13 @@ class OverloadAndCoverageCases {
   void varargsReceiverCast(VarargsSub sub) {
     ((VarargsBase) sub).visit("x"); // Compliant
   }
+
+  static void acceptGenericOverload(Object value) {}
+
+  static <T extends java.io.Serializable> void acceptGenericOverload(T value) {}
+
+  static void genericOverloadDisambiguation(String text, Holder nonSerializable) {
+    acceptGenericOverload((Object) text); // Compliant
+    acceptGenericOverload((Object) nonSerializable); // Noncompliant
+  }
 }
