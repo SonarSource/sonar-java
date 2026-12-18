@@ -662,4 +662,17 @@ class OverloadAndCoverageCases {
     value = replacement;
     var same = (T) replacement; // Noncompliant
   }
+
+  static class VarargsBase {
+    void visit(Object... values) {}
+  }
+
+  static class VarargsSub extends VarargsBase {
+    @Override
+    void visit(Object[] values) {}
+  }
+
+  void varargsReceiverCast(VarargsSub sub) {
+    ((VarargsBase) sub).visit("x"); // Compliant
+  }
 }
