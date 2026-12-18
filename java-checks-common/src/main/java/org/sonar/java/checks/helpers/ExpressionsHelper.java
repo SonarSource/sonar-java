@@ -279,10 +279,12 @@ public class ExpressionsHelper {
   }
 
   public static List<ExpressionTree> getIdentifierAssignments(IdentifierTree identifier) {
-    List<ExpressionTree> assignments = new ArrayList<>();
     Symbol symbol = identifier.symbol();
-    VariableTree variable = (VariableTree) symbol.declaration();
-    if(variable.initializer() != null) {
+    if (!(symbol.declaration() instanceof VariableTree variable)) {
+      return List.of();
+    }
+    List<ExpressionTree> assignments = new ArrayList<>();
+    if (variable.initializer() != null) {
       assignments.add(variable.initializer());
     }
     getReassignments(variable, symbol.usages()).stream()

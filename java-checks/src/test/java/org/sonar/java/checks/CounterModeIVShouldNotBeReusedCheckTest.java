@@ -39,4 +39,14 @@ class CounterModeIVShouldNotBeReusedCheckTest {
       .withoutSemantic()
       .verifyIssues();
   }
+
+  @Test
+  void should_ignore_parameters_declared_in_another_file() {
+    CheckVerifier.newVerifier()
+      .onFiles(
+        mainCodeSourcesPath("checks/CounterModeIVShouldNotBeReusedCheckExternalParameters.java"),
+        mainCodeSourcesPath("checks/CounterModeIVParameters.java"))
+      .withCheck(new CounterModeIVShouldNotBeReusedCheck())
+      .verifyNoIssues();
+  }
 }
