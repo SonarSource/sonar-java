@@ -71,3 +71,11 @@ class TrailingCommentCheckSample {
     }
   }
 }
+
+/** Provides work to process. */
+interface DocumentedTrailingCommentDeclarations { // Implemented by work providers
+  /** Returns the next item. */
+  Object next(); // May return null
+
+  void reset(); // Noncompliant {{Move this trailing comment on the previous empty line.}}
+}
