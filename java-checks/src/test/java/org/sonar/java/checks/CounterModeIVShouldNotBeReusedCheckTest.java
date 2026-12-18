@@ -41,7 +41,7 @@ class CounterModeIVShouldNotBeReusedCheckTest {
   }
 
   @Test
-  void should_ignore_parameters_declared_in_another_file() {
+  void should_ignore_parameters_with_unknown_initialization() {
     CheckVerifier.newVerifier()
       .onFiles(
         mainCodeSourcesPath("checks/CounterModeIVShouldNotBeReusedCheckExternalParameters.java"),
