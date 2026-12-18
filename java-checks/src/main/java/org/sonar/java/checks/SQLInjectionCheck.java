@@ -618,8 +618,11 @@ public class SQLInjectionCheck extends IssuableSubscriptionVisitor {
   /**
    * A local StringBuilder/StringBuffer is fixed-content when it is created with fixed arguments (or returned by a fixed
    * helper) and every usage is either an append of fixed content (possibly chained), a toString call, or a read-only
-   * use (return, expression statement, operand of a concatenation, argument of format). Any other usage (passed as
-   * argument, aliased, reassigned) makes its content unknown.
+   * use (return, expression statement, operand of a concatenation, argument of format).
+   * <p>
+   * Once hexadecimal digits have been written to the builder with HexFormat.formatHex, the content stays fixed when the
+   * builder is also aliased to a local builder whose usages are all fixed, or passed to a method declared in the same file that
+   * cannot be overridden and only reads it. Any other usage (passed as argument, aliased, reassigned) makes its content unknown.
    */
   private static boolean isFixedContentBuilder(Symbol symbol, Scope scope) {
     return symbol.isLocalVariable() && !symbol.isParameter()
