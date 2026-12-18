@@ -35,6 +35,14 @@ class SQLInjectionCheckTest {
   }
 
   @Test
+  void test_hex_encoded_values() {
+    CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath("checks/SQLInjectionHexEncodedValuesSample.java"))
+      .withCheck(new SQLInjectionCheck())
+      .verifyIssues();
+  }
+
+  @Test
   void test_non_compiling() {
     CheckVerifier.newVerifier()
       .onFile(nonCompilingTestSourcesPath("checks/SQLInjectionSample.java"))

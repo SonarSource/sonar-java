@@ -44,8 +44,13 @@ public interface JParser {
   }
 
   static JavaTree.CompilationUnitTreeImpl parse(InputFile inputFile, List<File> classpath, JavaVersion javaVersion) {
+    return parse(inputFile, classpath, javaVersion, JDTParser::create);
+  }
+
+  static JavaTree.CompilationUnitTreeImpl parse(InputFile inputFile, List<File> classpath, JavaVersion javaVersion, JParserFactory parserFactory) {
     List<JParseResult> results = new ArrayList<>(1);
-    Mode.FILE_BY_FILE.create(javaVersion, classpath).parse(List.of(inputFile), () -> false, new AnalysisProgress(1), (input, result) -> results.add(result));
+    parserFactory.create(Mode.FILE_BY_FILE, javaVersion, classpath)
+      .parse(List.of(inputFile), () -> false, new AnalysisProgress(1), (input, result) -> results.add(result));
     try {
       return results.getFirst().get();
     } catch (RuntimeException e) {

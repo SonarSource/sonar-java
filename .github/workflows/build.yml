@@ -68,8 +68,6 @@ jobs:
         item:
           - { runner: warp-custom-ubuntu-24-04, profile: without-sonarqube-project, sq_version: LATEST_RELEASE }
           - { runner: warp-custom-ubuntu-24-04, profile: only-sonarqube-project, sq_version: LATEST_RELEASE }
-          - { runner: warp-custom-windows-2022-l, profile: without-sonarqube-project, sq_version: LATEST_RELEASE }
-          - { runner: warp-custom-windows-2022-m, profile: only-sonarqube-project, sq_version: LATEST_RELEASE }
     name: Ruling QA
     needs:
       - build
@@ -346,6 +344,7 @@ jobs:
           use-develocity: ${{ env.USE_DEVELOCITY }}
           develocity-url: ${{ env.DEVELOCITY_URL }}
           scanner-java-opts: '-Xmx2g'
+          maven-args: -Dsemsitter.server.skip=false
         env:
           SONAR_HOST_URL: ${{ fromJSON(steps.secrets.outputs.vault).SONAR_HOST_URL }}
           SONAR_TOKEN: ${{ fromJSON(steps.secrets.outputs.vault).SONAR_TOKEN }}
@@ -427,7 +426,7 @@ jobs:
         env:
           JAVA_TOOL_OPTIONS: ""
           MAVEN_OPTS: "-Xmx8g"
-        run: mise run test:analyzer
+        run: mise run test:analyzer -- '-Dsemsitter.server.skip=false'
 
   promote:
     needs:

@@ -910,6 +910,7 @@ class SQLInjectionDerivedConstants {
   private static final String REPLACED_QUERY = FORMATTED_QUERY.replace("*", "id");
   private static final String UPPER_QUERY = FORMATTED_QUERY.toUpperCase().trim();
   private static final String CONCAT_QUERY = SCHEMA.concat(".t");
+  private static final String LOCALE_FORMAT_QUERY = String.format(java.util.Locale.ROOT, "SELECT %s", SCHEMA);
   private static final String LOCALE_QUERY = FORMATTED_QUERY.toUpperCase(java.util.Locale.ROOT).toLowerCase(java.util.Locale.ENGLISH);
   private static final String PRIMITIVE_ARG_QUERY = String.format("SELECT * FROM t LIMIT %d", 10);
   private static final String SELF_REFERENCE_QUERY = SQLInjectionDerivedConstants.SELF_REFERENCE_QUERY_B + "a";
@@ -942,6 +943,16 @@ class SQLInjectionDerivedConstants {
     st.execute(SQLInjectionDerivedConstants.FORMATTED_QUERY); // Compliant
   }
 
+  void instanceOperations(Statement st, String table) throws SQLException {
+    st.execute("SELECT * FROM " + REPLACED_QUERY); // Compliant
+    st.execute("SELECT * FROM " + FORMATTED_QUERY.replace("*", "id").trim()); // Compliant
+    st.execute("SELECT * FROM " + SCHEMA.toUpperCase()); // Compliant
+    st.execute("SELECT * FROM " + LOCALE_FORMAT_QUERY); // Compliant
+    st.execute("SELECT * FROM " + table.trim()); // Noncompliant
+    st.execute("SELECT * FROM " + SCHEMA.replace("a", table)); // Noncompliant
+    st.execute("SELECT * FROM " + table.concat(".t")); // Noncompliant
+  }
+
   void cycle(Statement st) throws SQLException {
     st.execute(SELF_REFERENCE_QUERY); // Noncompliant
   }
@@ -955,5 +966,710 @@ class SQLInjectionDerivedConstants {
     st.execute(TEMPLATE.formatted(table)); // Noncompliant
     st.execute("SELECT " + String.join(",", "a", table)); // Noncompliant
     st.execute("SELECT " + String.join(",", "a", "b")); // Compliant
+  }
+}
+
+class SQLInjectionHexEncodedValues {
+  void hexFormat(JdbcTemplate jdbcTemplate, byte[] digest, byte[] bytes) throws Exception {
+    String tmpTable = "tmp_" + java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + tmpTable + " AS SELECT 1"); // Compliant
+    String upper = "tmp_" + java.util.HexFormat.of().withUpperCase().formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + upper + " AS SELECT 1"); // Compliant
+    String sliced = "tmp_" + (java.util.HexFormat.of().formatHex(digest, 0, 4));
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + sliced + " AS SELECT 1"); // Compliant
+  }
+
+  void digestUtils(JdbcTemplate jdbcTemplate, String reportId) {
+    String tmpTable = "tmp_" + org.apache.commons.codec.digest.DigestUtils.sha256Hex(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + tmpTable + " AS SELECT 1"); // Compliant
+    jdbcTemplate.execute("DROP TABLE " + org.apache.commons.codec.digest.DigestUtils.md5Hex(reportId)); // Compliant
+  }
+
+  void commonsCodecHex(Statement stmt, java.security.MessageDigest m, byte[] bytes) throws SQLException {
+    final String tmpTable = "tmp_" + new String(org.apache.commons.codec.binary.Hex.encodeHex(m.digest()));
+    stmt.executeUpdate(String.format("DROP TEMPORARY TABLE IF EXISTS %s", tmpTable)); // Compliant
+    stmt.executeUpdate("DROP TABLE " + org.apache.commons.codec.binary.Hex.encodeHexString(bytes)); // Compliant
+  }
+
+  void hexFormatVariants(JdbcTemplate jdbcTemplate, byte[] digest) {
+    String appended = "tmp_" + java.util.HexFormat.of().formatHex(new StringBuilder("Some_fixed_id"), digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + appended + " AS SELECT 1"); // Compliant
+
+    String lower = "tmp_" + java.util.HexFormat.of().withLowerCase().formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + lower + " AS SELECT 1"); // Compliant
+
+    java.util.HexFormat formatter = java.util.HexFormat.of();
+    String fromLocal = "tmp_" + formatter.formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + fromLocal + " AS SELECT 1"); // Compliant
+
+    String noDelimiter = "tmp_" + java.util.HexFormat.ofDelimiter("").formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + noDelimiter + " AS SELECT 1"); // Compliant
+
+    StringBuilder builder = new StringBuilder("tmp_");
+    java.util.HexFormat.of().formatHex(builder, digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + builder.toString() + " AS SELECT 1"); // Compliant
+
+    String chained = new StringBuilder("tmp_").append(java.util.HexFormat.of().formatHex(digest)).toString();
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + chained + " AS SELECT 1"); // Compliant
+
+    jdbcTemplate.execute(String.format("CREATE TEMPORARY TABLE %s AS SELECT 1", "tmp_" + java.util.HexFormat.of().formatHex(digest))); // Compliant
+  }
+
+  void hexFormatVariantsStillRaise(JdbcTemplate jdbcTemplate, byte[] digest, String reportId) {
+    java.util.HexFormat prefixedFormatter = java.util.HexFormat.of().withPrefix("'");
+    String fromPrefixedLocal = "tmp_" + prefixedFormatter.formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + fromPrefixedLocal + " AS SELECT 1"); // Noncompliant
+
+    String lowerPrefixed = "tmp_" + java.util.HexFormat.of().withLowerCase().withPrefix("'").formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + lowerPrefixed + " AS SELECT 1"); // Noncompliant
+
+    StringBuilder dynamicBuilder = new StringBuilder(reportId);
+    java.util.HexFormat.of().formatHex(dynamicBuilder, digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + dynamicBuilder.toString() + " AS SELECT 1"); // Noncompliant
+
+    String dynamicChain = new StringBuilder(reportId).append(java.util.HexFormat.of().formatHex(digest)).toString();
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + dynamicChain + " AS SELECT 1"); // Noncompliant
+
+    jdbcTemplate.execute(String.format("CREATE TEMPORARY TABLE %s AS SELECT 1", reportId + java.util.HexFormat.of().formatHex(digest))); // Noncompliant
+
+    StringBuilder chainedBuilder = new StringBuilder("Some_fixed_id");
+    java.util.HexFormat.of().formatHex(chainedBuilder, digest).append(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + chainedBuilder.toString() + " AS SELECT 1"); // Noncompliant
+
+    StringBuilder aliasedBuilder = new StringBuilder("Some_fixed_id");
+    StringBuilder alias = java.util.HexFormat.of().formatHex(aliasedBuilder, digest);
+    alias.append(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + aliasedBuilder.toString() + " AS SELECT 1"); // Noncompliant
+
+    java.util.HexFormat plain = java.util.HexFormat.of();
+    java.util.HexFormat delimited = java.util.HexFormat.ofDelimiter(";");
+    String chosen = "tmp_" + (reportId.isEmpty() ? plain : delimited).formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + chosen + " AS SELECT 1"); // Noncompliant
+
+    StringBuilder readByLibrary = new StringBuilder("Some_fixed_id");
+    String.valueOf(java.util.HexFormat.of().formatHex(readByLibrary, digest));
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + readByLibrary.toString() + " AS SELECT 1"); // Noncompliant
+  }
+
+  void stillRaises(JdbcTemplate jdbcTemplate, Statement stmt, byte[] digest, String query, String reportId) throws SQLException {
+    String base64 = "tmp_" + java.util.Base64.getEncoder().encodeToString(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + base64 + " AS SELECT 1"); // Noncompliant
+    String appended = "tmp_" + java.util.HexFormat.of().formatHex(new StringBuilder(reportId), digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + appended + " AS SELECT 1"); // Noncompliant
+    String delimited = "tmp_" + java.util.HexFormat.ofDelimiter(";").formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + delimited + " AS SELECT 1"); // Noncompliant
+    String prefixed = "tmp_" + java.util.HexFormat.of().withPrefix("'").formatHex(digest);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + prefixed + " AS SELECT 1"); // Noncompliant
+    String userDefined = "tmp_" + toHexString(reportId);
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + userDefined + " AS SELECT 1"); // Noncompliant
+    String tmpTable = "tmp_" + org.apache.commons.codec.digest.DigestUtils.sha256Hex(reportId);
+    stmt.execute(String.format("CREATE TEMPORARY TABLE %s AS %s", tmpTable, query)); // Noncompliant
+    String chars = "tmp_" + org.apache.commons.codec.binary.Hex.encodeHex(digest).toString();
+    jdbcTemplate.execute("CREATE TEMPORARY TABLE " + chars + " AS SELECT 1"); // Noncompliant
+  }
+
+  private static String toHexString(String value) {
+    return value;
+  }
+}
+
+class SQLInjectionLiteralLoops {
+  private static final String[] QUARTZ_TABLES = {"QRTZ_FIRED_TRIGGERS", "QRTZ_SIMPLE_TRIGGERS"};
+  private static final List<String> TABLE_LIST = List.of("A", "B");
+  private static final String[] MUTABLE_SOURCE = {"A", System.getenv("B")};
+  private static String[] nonFinalTables = {"A"};
+  public static final String[] PUBLIC_TABLES = {"A", "B"};
+  private static final String[] MUTATED_TABLES = {"A", "B"};
+  private static final String[] PASSED_TABLES = {"A", "B"};
+  private static final List<String> WRITE_THROUGH_LIST = java.util.Arrays.asList("A", "B");
+
+  void staticFinalArray(Connection c) throws SQLException {
+    for (String t : QUARTZ_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+    for (String t : SQLInjectionLiteralLoops.QUARTZ_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  private static final String[] PARENTHESIZED_TABLES = {"A", "B"};
+
+  void staticFinalArrayIteratedInParentheses(Connection c) throws SQLException {
+    for (String t : (PARENTHESIZED_TABLES)) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void staticFinalList(Connection c) throws SQLException {
+    for (String t : TABLE_LIST) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void arrayInitializer(Connection c) throws SQLException {
+    for (String t : new String[] {"A", "B"}) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void factories(Connection c) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+    for (String t : java.util.Set.of("A", "B")) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+    for (String t : java.util.Arrays.asList("A", "B")) {
+      c.prepareStatement("DELETE FROM " + t); // Compliant
+    }
+  }
+
+  void formatted(Connection c) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      c.prepareStatement(String.format("DELETE FROM %s", t)); // Compliant
+    }
+  }
+
+  void sinkFromLocal(Connection c) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      String query = "DELETE FROM " + t;
+      c.prepareStatement(query); // Compliant
+    }
+  }
+
+  void loopVariableReassignedInParentheses(Connection c, String other) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      (t) = other;
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void iterableIsParameter(Connection c, List<String> tables) throws SQLException {
+    for (String t : tables) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void notAllLiterals(Connection c, String extra) throws SQLException {
+    for (String t : List.of("A", extra)) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+    for (String t : MUTABLE_SOURCE) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+    for (String t : nonFinalTables) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void publicFieldIsNotTrusted(Connection c) throws SQLException {
+    for (String t : PUBLIC_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void mutatedFieldIsNotTrusted(Connection c, String input) throws SQLException {
+    MUTATED_TABLES[0] = input;
+    for (String t : MUTATED_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+    WRITE_THROUGH_LIST.set(0, input);
+    for (String t : WRITE_THROUGH_LIST) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void fieldPassedElsewhereIsNotTrusted(Connection c) throws SQLException {
+    mutate(PASSED_TABLES);
+    for (String t : PASSED_TABLES) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  private void mutate(String[] tables) {
+    tables[0] = System.getenv("T");
+  }
+
+  void localCollection(Connection c) throws SQLException {
+    List<String> tables = List.of("A", "B");
+    for (String t : tables) {
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void reassigned(Connection c, String other) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      t = other;
+      c.prepareStatement("DELETE FROM " + t); // Noncompliant
+    }
+  }
+
+  void appendedLater(Connection c, String other) throws SQLException {
+    for (String t : List.of("A", "B")) {
+      String query = "DELETE FROM " + t;
+      query += other;
+      c.prepareStatement(query); // Noncompliant
+    }
+  }
+}
+
+class SQLInjectionPrivateParameters {
+  private static final String[] TABLES = {"A", "B"};
+
+  void loop(Connection c) throws SQLException {
+    for (String t : TABLES) {
+      purge(c, t);
+    }
+  }
+
+  private void purge(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Compliant
+  }
+
+  void literalCaller(Connection c) throws SQLException {
+    single(c, "A");
+    this.single(c, "B");
+  }
+
+  private void single(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Compliant
+    c.prepareStatement(String.format("DELETE FROM %s", table)); // Compliant
+  }
+
+  void chainStart(Connection c) throws SQLException {
+    for (String t : TABLES) {
+      first(c, t);
+    }
+  }
+
+  private void first(Connection c, String table) throws SQLException {
+    second(c, table);
+  }
+
+  private void second(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Compliant
+  }
+
+  void mixedCallers(Connection c, String user) throws SQLException {
+    for (String t : TABLES) {
+      mixed(c, t);
+    }
+    mixed(c, user);
+  }
+
+  private void mixed(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void nonPrivateCallee(Connection c) throws SQLException {
+    publicHelper(c, "A");
+  }
+
+  void publicHelper(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void methodReference(Connection c) throws SQLException {
+    java.util.function.BiConsumer<Connection, String> consumer = (conn, name) -> {};
+    consumer.accept(c, "A");
+    referenced("A", c);
+  }
+
+  private void referenced(String table, Connection c) {
+    try {
+      c.prepareStatement("DELETE FROM " + table); // Noncompliant
+    } catch (SQLException e) {
+    }
+  }
+
+  private void referencedTarget() throws SQLException {
+    java.util.function.BiConsumer<String, Connection> consumer = this::referenced;
+  }
+
+  void neverCalledCaller() {
+  }
+
+  private void neverCalled(Connection c, String table) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void reassignedParameterCaller(Connection c) throws SQLException {
+    reassignedParameter(c, "A");
+  }
+
+  private void reassignedParameter(Connection c, String table) throws SQLException {
+    table = table + System.getenv("X");
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+  }
+
+  void recursiveCaller(Connection c) throws SQLException {
+    recursive(c, "A", 3);
+  }
+
+  private void recursive(Connection c, String table, int n) throws SQLException {
+    c.prepareStatement("DELETE FROM " + table); // Noncompliant
+    if (n > 0) {
+      recursive(c, table + System.getenv("X"), n - 1);
+    }
+  }
+
+  void varargsCaller(Connection c, String user) throws SQLException {
+    varargs(c, "A", user);
+  }
+
+  private void varargs(Connection c, String... tables) throws SQLException {
+    c.prepareStatement("DELETE FROM " + String.join(", ", tables)); // Noncompliant
+  }
+}
+
+class SQLInjectionGeneratedPlaceholders {
+  private static final String HQL = "select d from Document d where 1 = 1";
+
+  private String buildSearchFilters(String search, String... columns) {
+    String[] searchParams = search.trim().split("\\s+");
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < searchParams.length; i++) {
+      String searchParam = ":search" + i;
+      for (String column : columns) {
+        sb.append(String.format(column + " LIKE %s", searchParam));
+      }
+    }
+    return sb.toString();
+  }
+
+  void placeholderNames(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + " " + buildSearchFilters(search, "d.name") + " "); // Compliant
+    entityManager.createQuery(HQL + " " + buildSearchFilters(search, "d.name", "d.title")); // Compliant
+  }
+
+  private String buildArrayFilters(String search, String[] columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column).append(" LIKE :search");
+    }
+    return sb.toString();
+  }
+
+  void arrayParameter(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + buildArrayFilters(search, new String[] {"d.name"})); // Compliant
+  }
+
+  private String buildUnsafeFilters(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(String.format(column + " LIKE %s", ":search"));
+    }
+    return sb.toString();
+  }
+
+  private String buildWritingFilters(String search, String... columns) {
+    columns[0] = search;
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  void helperWritesToParameter(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + buildWritingFilters(search, "d.name")); // Noncompliant
+  }
+
+  void userContentInQuery(EntityManager entityManager, String search, String column) {
+    entityManager.createQuery(HQL + buildUnsafeFilters(search, column)); // Noncompliant
+    entityManager.createQuery(HQL + buildUnsafeFilters(search, "d.name", column)); // Noncompliant
+  }
+
+  private String buildSearchFiltersWithContent(String search, String... columns) {
+    String[] searchParams = search.trim().split("\\s+");
+    StringBuilder sb = new StringBuilder();
+    for (String searchParam : searchParams) {
+      for (String column : columns) {
+        sb.append(String.format(column + " LIKE '%s'", searchParam));
+      }
+    }
+    return sb.toString();
+  }
+
+  void userContentAppended(EntityManager entityManager, String search) {
+    entityManager.createQuery(HQL + buildSearchFiltersWithContent(search, "d.name")); // Noncompliant
+  }
+
+  private String buildSearchFiltersPublic(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  void mixedCallers(EntityManager entityManager, String search, String[] fromCaller) {
+    entityManager.createQuery(HQL + buildSearchFiltersPublic(search, "d.name")); // Noncompliant
+    entityManager.createQuery(HQL + buildSearchFiltersPublic(search, fromCaller)); // Noncompliant
+  }
+
+  private EntityManager em;
+
+  void publicArrayParameter(String... columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Noncompliant
+    }
+  }
+
+  void explicitArrayToVarargs(EntityManager entityManager, String search, String[] fromCaller) {
+    entityManager.createQuery(HQL + buildSearchFiltersPublicArray(search, new String[] {"d.name", "d.title"})); // Compliant
+    entityManager.createQuery(HQL + buildSearchFiltersUnsafeArray(search, new String[] {"d.name", search})); // Noncompliant
+    entityManager.createQuery(HQL + buildSearchFiltersUnsafeArray(search, fromCaller)); // Noncompliant
+  }
+
+  private String buildSearchFiltersPublicArray(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  private String buildSearchFiltersUnsafeArray(String search, String... columns) {
+    StringBuilder sb = new StringBuilder();
+    for (String column : columns) {
+      sb.append(column);
+    }
+    return sb.toString();
+  }
+
+  void thisCall() {
+    this.thisArrayHelper("a", "b");
+  }
+
+  private void thisArrayHelper(String... columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Compliant
+    }
+  }
+
+  void referenceCall() {
+    java.util.function.Consumer<String[]> consumer = this::referencedArrayHelper;
+    referencedArrayHelper("a");
+  }
+
+  private void referencedArrayHelper(String... columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Noncompliant
+    }
+  }
+
+  void arrayCall() {
+    arrayHelper(new String[] {"a", "b"});
+  }
+
+  private void arrayHelper(String[] columns) {
+    for (String column : columns) {
+      em.createQuery("select " + column); // Compliant
+    }
+  }
+}
+
+class SQLInjectionCompactConstructor {
+  private static EntityManager em;
+
+  private record CompactConstructorRecord(String table) {
+    private CompactConstructorRecord {
+      em.createQuery("select " + table); // Noncompliant
+    }
+
+    CompactConstructorRecord() {
+      this("a");
+    }
+  }
+}
+
+class SQLInjectionStringBuilders {
+  private static final String TABLE = "db_user";
+  private StringBuilder fieldBuilder = new StringBuilder("SELECT * FROM ");
+
+  public void customerReproducer(String username, String password, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder();
+    sb.append("SELECT * FROM db_user WHERE username = '");
+    sb.append(username);
+    sb.append("' AND PASSWORD = '");
+    sb.append(password);
+    sb.append("'");
+    String sql = sb.toString();
+    statement.executeQuery(sql); // Noncompliant
+  }
+
+  void directToString(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    sb.append(name);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void stringBuffer(String name, Statement statement) throws SQLException {
+    StringBuffer sb = new StringBuffer("SELECT * FROM t WHERE name = ");
+    sb.append(name);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void chained(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    statement.execute(sb.append(name).toString()); // Noncompliant
+    statement.execute(new StringBuilder("SELECT * FROM t WHERE name = ").append(name).toString()); // Noncompliant
+    statement.execute(new StringBuilder(name).toString()); // Noncompliant
+  }
+
+  void chainedAppends(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder();
+    sb.append("SELECT * FROM t WHERE name = ").append(name).append(" LIMIT 1");
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void insert(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder(" FROM t");
+    sb.insert(0, name);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void concatenatedArgument(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    sb.append("'" + name + "'");
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void formattedArgument(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder();
+    sb.append(String.format("SELECT * FROM t WHERE name = '%s'", name));
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void inLoop(List<String> names, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name IN (");
+    for (String name : names) {
+      sb.append("'").append(name).append("',");
+    }
+    sb.append("'')");
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void constants(Statement statement, int limit, long offset) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM ");
+    sb.append(TABLE);
+    sb.append(" WHERE a").append(',').append(" = 1 LIMIT ").append(limit).append(" OFFSET ").append(offset);
+    sb.append(true);
+    statement.execute(sb.toString()); // Compliant
+    statement.execute(new StringBuilder("SELECT 1").append(" FROM t").toString()); // Compliant
+  }
+
+  void characterParameter(Statement statement, char separator) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE a");
+    sb.append(separator);
+    statement.execute(sb.toString()); // Noncompliant
+  }
+
+  void classNames(Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT ");
+    sb.append(SQLInjectionStringBuilders.class.getSimpleName());
+    statement.execute(sb.toString()); // Compliant
+  }
+
+  void builderParameter(StringBuilder sb, String name, Statement statement) throws SQLException {
+    sb.append(name);
+    statement.execute(sb.toString()); // Compliant
+  }
+
+  void builderField(String name, Statement statement) throws SQLException {
+    fieldBuilder.append(name);
+    statement.execute(fieldBuilder.toString()); // Compliant
+  }
+
+  void builderFromHelper(String name, Statement statement) throws SQLException {
+    StringBuilder sb = helper();
+    sb.append(name);
+    statement.execute(sb.toString()); // Noncompliant
+    StringBuilder untouched = helper();
+    statement.execute(untouched.toString()); // Compliant
+  }
+
+  private StringBuilder helper() {
+    return new StringBuilder("SELECT * FROM t WHERE name = ");
+  }
+
+  void toStringBeforeAppend(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT 1");
+    String sql = sb.toString();
+    statement.execute(sql); // Noncompliant
+    sb.append(name);
+  }
+
+  void appendedBuilders(String name, Statement statement) throws SQLException {
+    StringBuilder where = new StringBuilder(" WHERE 1=1");
+    where.append(" AND a = ?");
+    StringBuilder sql = new StringBuilder("SELECT * FROM t");
+    sql.append(where);
+    statement.execute(sql.toString()); // Compliant
+
+    StringBuilder dynamicWhere = new StringBuilder(" WHERE name = ");
+    dynamicWhere.append(name);
+    StringBuilder dynamicSql = new StringBuilder("SELECT * FROM t");
+    dynamicSql.append(dynamicWhere);
+    statement.execute(dynamicSql.toString()); // Noncompliant
+
+    StringBuilder self = new StringBuilder("SELECT * FROM t");
+    self.append(self);
+    statement.execute(self.toString()); // Compliant
+  }
+
+  void chainedInitializer(String name, Statement statement) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ").append(name);
+    statement.execute(sb.toString()); // Noncompliant
+    StringBuilder fixed = new StringBuilder("SELECT * FROM t").append(" WHERE 1 = 1");
+    statement.execute(fixed.toString()); // Compliant
+    StringBuilder chainedReassignment;
+    chainedReassignment = new StringBuilder("SELECT ").append(name);
+    statement.execute(chainedReassignment.toString()); // Noncompliant
+  }
+
+  void toStringArguments(String name, Statement statement) throws SQLException {
+    StringBuilder where = new StringBuilder(" WHERE 1=1");
+    if (where.length() > 0) {
+      where.insert(0, " ");
+    }
+    StringBuilder sql = new StringBuilder("SELECT * FROM t");
+    sql.append(where.toString());
+    statement.execute(sql.toString()); // Compliant
+    StringBuilder dynamicSql = new StringBuilder("SELECT * FROM t");
+    dynamicSql.append(new StringBuilder(" AND name = ").append(name).toString());
+    statement.execute(dynamicSql.toString()); // Noncompliant
+  }
+
+  void reassignedBuilder(String name, Statement statement) throws SQLException {
+    StringBuilder late;
+    late = new StringBuilder(name);
+    statement.execute(late.toString()); // Noncompliant
+
+    StringBuilder replaced = new StringBuilder("SELECT 1");
+    replaced = new StringBuilder("SELECT " + name);
+    statement.execute(replaced.toString()); // Noncompliant
+
+    StringBuilder fixedReplacement = new StringBuilder("SELECT 1");
+    fixedReplacement = new StringBuilder("SELECT 2");
+    statement.execute(fixedReplacement.toString()); // Compliant
+  }
+
+  void otherSinks(String name, Connection connection, EntityManager entityManager) throws SQLException {
+    StringBuilder sb = new StringBuilder("SELECT * FROM t WHERE name = ");
+    sb.append(name);
+    connection.prepareStatement(sb.toString()); // Noncompliant
+    entityManager.createNativeQuery(sb.toString()); // Noncompliant
+  }
+
+  void parenthesizedMutators(String name, Statement statement) throws SQLException {
+    StringBuilder direct = new StringBuilder("SELECT * FROM t WHERE name = ");
+    (direct).append(name);
+    statement.execute(direct.toString()); // Noncompliant
+
+    StringBuilder chained = new StringBuilder("SELECT * FROM t WHERE name = ");
+    (chained.append("a")).append(name);
+    statement.execute(chained.toString()); // Noncompliant
   }
 }
