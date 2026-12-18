@@ -656,4 +656,10 @@ class OverloadAndCoverageCases {
   static class Holder {
     Holder(Object o) {}
   }
+
+  static <T, U extends T> void typeVariableInference(T replacement, U input) {
+    var value = (T) input; // Compliant
+    value = replacement;
+    var same = (T) replacement; // Noncompliant
+  }
 }
