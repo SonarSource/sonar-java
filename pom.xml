@@ -119,7 +119,7 @@
 
     <!-- SemSitter versions: bump both together when updating the SemSitter frontend. -->
     <semsitter.analyzer-wire.version>2.0.0.91071</semsitter.analyzer-wire.version>
-    <semsitter.server.version>1.0.0.91044</semsitter.server.version>
+    <semsitter.server.version>1.0.0.91072</semsitter.server.version>
 
   </properties>
 
