@@ -29,6 +29,7 @@ import org.sonar.plugins.java.api.IssuableSubscriptionVisitor;
 import org.sonar.plugins.java.api.JavaFileScannerContext;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
+import org.sonar.plugins.java.api.tree.SyntaxTrivia.CommentKind;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonarsource.analyzer.commons.annotations.DeprecatedRuleKey;
 
@@ -45,6 +46,7 @@ public class TrailingCommentCheck extends IssuableSubscriptionVisitor {
     defaultValue = DEFAULT_LEGAL_COMMENT_PATTERN)
   public String legalCommentPattern = DEFAULT_LEGAL_COMMENT_PATTERN;
 
+  private final Set<Integer> javadocEndLines = new HashSet<>();
   private Pattern pattern;
   private boolean ignoreMultipleOccurences;
   private Set<SyntaxToken> visitedTokens;
@@ -60,6 +62,7 @@ public class TrailingCommentCheck extends IssuableSubscriptionVisitor {
   @Override
   public void setContext(JavaFileScannerContext context) {
     previousTokenLine = -1;
+    javadocEndLines.clear();
     if (pattern == null) {
       pattern = Pattern.compile(legalCommentPattern);
     }
@@ -87,8 +90,12 @@ public class TrailingCommentCheck extends IssuableSubscriptionVisitor {
     if (ignoreMultipleOccurences && !visitedTokens.add(syntaxToken)) {
       return;
     }
+    syntaxToken.trivias().stream()
+      .filter(trivia -> trivia.isComment(CommentKind.JAVADOC, CommentKind.MARKDOWN))
+      .map(LineUtils::endLine)
+      .forEach(javadocEndLines::add);
     int tokenLine = LineUtils.startLine(syntaxToken);
-    if (tokenLine != previousTokenLine) {
+    if (tokenLine != previousTokenLine && !javadocEndLines.contains(previousTokenLine - 1)) {
       syntaxToken.trivias().stream()
         .filter(trivia -> LineUtils.startLine(trivia) == previousTokenLine)
         .map(SyntaxTrivia::commentContent)

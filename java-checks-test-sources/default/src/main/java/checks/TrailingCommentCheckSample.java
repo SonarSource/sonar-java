@@ -19,6 +19,28 @@ class TrailingCommentCheckSample {
   int m = 0; // checkstyle:off explanation
   String s = "Hello" + "World"; //$NON-NLS-1$ //$NON-NLS-2$
 
+  /**
+   * Size of the buffer in bytes.
+   */
+  private static final int BUFFER_SIZE = 1024 * 1024 * 5; // 5 MB
+
+  /** Size of the smaller buffer in bytes. */
+  private static final int SMALL_BUFFER_SIZE = 1024 * 1024; /* 1 MB */
+
+  /// Size of the larger buffer in bytes.
+  /// Used for large inputs.
+  private static final int LARGE_BUFFER_SIZE = 1024 * 1024 * 10; // 10 MB
+
+  /** Size of the buffer in bytes. */
+
+  private static final int BUFFER_AFTER_BLANK_LINE = 1024; // Noncompliant {{Move this trailing comment on the previous empty line.}}
+
+  /* Size of the buffer in bytes. */
+  private static final int BUFFER_AFTER_BLOCK_COMMENT = 1024; // Noncompliant {{Move this trailing comment on the previous empty line.}}
+
+  // Size of the buffer in bytes.
+  private static final int BUFFER_AFTER_LINE_COMMENT = 1024; // Noncompliant {{Move this trailing comment on the previous empty line.}}
+
   void foo() {
     int[] m = new int[2];
     if (i == 0) {
