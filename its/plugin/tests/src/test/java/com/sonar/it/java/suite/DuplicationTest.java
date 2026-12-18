@@ -41,6 +41,7 @@ public class DuplicationTest {
     MavenBuild build = TestUtils.createMavenBuild()
       .setPom(TestUtils.projectPom("test-duplications")).setCleanPackageSonarGoals();
 
+    TestUtils.provisionProject(orchestrator, DUPLICATION_PROJECT_KEY, "test-duplications", "java", "duplications");
     orchestrator.executeBuild(build);
   }
 

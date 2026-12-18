@@ -48,7 +48,8 @@ public class JavaTestSuite {
       .setSonarVersion(System.getProperty("sonar.runtimeVersion", "LATEST_RELEASE"))
       .setEdition(com.sonar.orchestrator.container.Edition.ENTERPRISE_LW)
       .activateLicense()
-      .addPlugin(JAVA_PLUGIN_LOCATION);
+      .addPlugin(JAVA_PLUGIN_LOCATION)
+      .restoreProfileAtStartup(FileLocation.ofClasspath("/profile-duplications.xml"));
     ORCHESTRATOR = orchestratorBuilder.build();
   }
 
