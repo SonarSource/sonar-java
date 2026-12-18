@@ -95,126 +95,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Ascii.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 231,
-            "startColumn" : 1,
-            "endLine" : 231,
-            "endColumn" : 48
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Ascii.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 242,
-            "startColumn" : 1,
-            "endLine" : 242,
-            "endColumn" : 48
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Ascii.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 264,
-            "startColumn" : 1,
-            "endLine" : 264,
-            "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Ascii.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 271,
-            "startColumn" : 1,
-            "endLine" : 271,
-            "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/CharMatcher.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 57,
-            "startColumn" : 1,
-            "endLine" : 57,
-            "endColumn" : 81
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "guava:src/com/google/common/base/CharMatcher.java",
             "index" : -1
           },
@@ -223,30 +103,6 @@
             "startColumn" : 1,
             "endLine" : 1815,
             "endColumn" : 90
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Converter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 454,
-            "startColumn" : 1,
-            "endLine" : 454,
-            "endColumn" : 70
           }
         }
       } ],
@@ -671,30 +527,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Throwables.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 195,
-            "startColumn" : 1,
-            "endLine" : 195,
-            "endColumn" : 49
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "guava:src/com/google/common/base/Utf8.java",
             "index" : -1
           },
@@ -747,106 +579,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 134,
-            "startColumn" : 1,
-            "endLine" : 134,
-            "endColumn" : 68
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/cache/LocalCache.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 731,
-            "startColumn" : 1,
-            "endLine" : 731,
-            "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/cache/LocalCache.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 1013,
             "startColumn" : 1,
             "endLine" : 1013,
             "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/cache/LocalCache.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 1048,
-            "startColumn" : 1,
-            "endLine" : 1048,
-            "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/cache/LocalCache.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 1974,
-            "startColumn" : 1,
-            "endLine" : 1974,
-            "endColumn" : 65
           }
         }
       } ],
@@ -1847,30 +1583,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/DescendingImmutableSortedMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 24,
-            "startColumn" : 1,
-            "endLine" : 24,
-            "endColumn" : 76
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "guava:src/com/google/common/collect/EmptyContiguousSet.java",
             "index" : -1
           },
@@ -2615,30 +2327,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMapEntry.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 43,
-            "startColumn" : 1,
-            "endLine" : 43,
-            "endColumn" : 78
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "guava:src/com/google/common/collect/ImmutableMultimap.java",
             "index" : -1
           },
@@ -2739,174 +2427,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 57,
-            "startColumn" : 1,
-            "endLine" : 57,
-            "endColumn" : 72
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 68,
-            "startColumn" : 1,
-            "endLine" : 68,
-            "endColumn" : 76
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 79,
-            "startColumn" : 1,
-            "endLine" : 79,
-            "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 91,
-            "startColumn" : 1,
-            "endLine" : 91,
-            "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 103,
-            "startColumn" : 1,
-            "endLine" : 103,
-            "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 115,
-            "startColumn" : 1,
-            "endLine" : 115,
-            "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 127,
-            "startColumn" : 1,
-            "endLine" : 127,
-            "endColumn" : 36
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableMultiset.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 159,
             "startColumn" : 1,
             "endLine" : 159,
@@ -2983,30 +2503,6 @@
             "startColumn" : 1,
             "endLine" : 43,
             "endColumn" : 70
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/ImmutableSet.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 49,
-            "startColumn" : 1,
-            "endLine" : 49,
-            "endColumn" : 100
           }
         }
       } ],
@@ -3439,30 +2935,6 @@
             "startColumn" : 1,
             "endLine" : 650,
             "endColumn" : 63
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/Iterators.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 689,
-            "startColumn" : 1,
-            "endLine" : 689,
-            "endColumn" : 79
           }
         }
       } ],
@@ -4323,30 +3795,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 112,
-            "startColumn" : 1,
-            "endLine" : 112,
-            "endColumn" : 68
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/MapMakerInternalMap.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 474,
             "startColumn" : 1,
             "endLine" : 474,
@@ -4371,82 +3819,10 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 614,
-            "startColumn" : 1,
-            "endLine" : 614,
-            "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/MapMakerInternalMap.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 865,
             "startColumn" : 1,
             "endLine" : 865,
             "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/MapMakerInternalMap.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 900,
-            "startColumn" : 1,
-            "endLine" : 900,
-            "endColumn" : 94
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/MapMakerInternalMap.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 1985,
-            "startColumn" : 1,
-            "endLine" : 1985,
-            "endColumn" : 65
           }
         }
       } ],
@@ -5815,30 +5191,6 @@
             "startColumn" : 1,
             "endLine" : 71,
             "endColumn" : 57
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/collect/RegularImmutableSortedMultiset.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 32,
-            "startColumn" : 1,
-            "endLine" : 32,
-            "endColumn" : 76
           }
         }
       } ],
@@ -10799,78 +10151,6 @@
         "id" : -1,
         "physicalLocation" : {
           "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/util/concurrent/Service.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 183,
-            "startColumn" : 1,
-            "endLine" : 183,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/util/concurrent/Service.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 254,
-            "startColumn" : 1,
-            "endLine" : 254,
-            "endColumn" : 53
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/util/concurrent/ServiceManager.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 145,
-            "startColumn" : 1,
-            "endLine" : 145,
-            "endColumn" : 61
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
             "uri" : "guava:src/com/google/common/util/concurrent/SmoothRateLimiter.java",
             "index" : -1
           },
@@ -10903,30 +10183,6 @@
             "startColumn" : 1,
             "endLine" : 288,
             "endColumn" : 35
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/util/concurrent/SmoothRateLimiter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 325,
-            "startColumn" : 1,
-            "endLine" : 325,
-            "endColumn" : 83
           }
         }
       } ],

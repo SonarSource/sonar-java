@@ -1347,30 +1347,6 @@
             "index" : -1
           },
           "region" : {
-            "startLine" : 50,
-            "startColumn" : 1,
-            "endLine" : 50,
-            "endColumn" : 90
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S139",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Move this trailing comment on the previous empty line."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "commons-beanutils:src/main/java/org/apache/commons/beanutils2/locale/converters/StringLocaleConverter.java",
-            "index" : -1
-          },
-          "region" : {
             "startLine" : 250,
             "startColumn" : 1,
             "endLine" : 250,
