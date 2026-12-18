@@ -546,7 +546,7 @@ class OverloadAndCoverageCases {
     int unboxed = (int) boxed; // Noncompliant
     java.util.function.Supplier<Object> sup = () -> (Object) "a"; // Noncompliant
     java.util.function.Supplier<Object> supBlock = () -> {
-      return (Object) "a"; // Compliant: block lambda return
+      return (Object) "a"; // Noncompliant
     };
     takeSupplier(() -> (Object) "a"); // Noncompliant
     takeGenericSupplier(() -> (Object) "a"); // Compliant: generic call lambda
@@ -577,7 +577,8 @@ class OverloadAndCoverageCases {
     List<String> copy = new java.util.ArrayList<>((java.util.Collection<String>) col); // Noncompliant
     String nullCtor = new String((String) null); // Compliant
     List<String>[] arrCast = (List<String>[]) new List[0]; // Compliant
-    takeSupplier(() -> { return (Object) "b"; }); // Compliant: block lambda return
+    takeSupplier(() -> { return (Object) "b"; }); // Noncompliant
+    takeGenericSupplier(() -> { return (Object) "b"; }); // Compliant
     Object nonAssign = (Object) "c"; // Noncompliant
     Object paren = (((Object) "d")); // Noncompliant
     int a = 1;
