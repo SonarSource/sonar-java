@@ -55,4 +55,18 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheckJava23 {
 //^^^^
   public void markdownJavadoc() {
   }
+
+  CommentsMustStartWithCorrectNumberOfSlashesCheckJava23() { //// Inside the constructor
+  }
+
+  void withLambda() {
+    Runnable task = () -> {
+      ///////////////////////////////////////////////////
+      System.out.println("run");
+    };
+  }
+
+  void emptyBody() {
+    //// A comment with text
+  }
 }

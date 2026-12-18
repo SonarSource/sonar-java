@@ -25,8 +25,9 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheckSample {
 //^^^
   public void fourSlashes() {}
 
-  public void insideMethod() {
-    // Noncompliant@+1
+  // Noncompliant@+1
+  public void insideMethod() /// Before the opening brace
+  {
     ///This is a comment
   }
 
