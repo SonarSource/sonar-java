@@ -166,7 +166,6 @@
         </os>
       </activation>
       <properties>
-        <semsitter.server.skip>false</semsitter.server.skip>
         <semsitter.server.classifier>linux-x86_64-musl</semsitter.server.classifier>
       </properties>
     </profile>
@@ -179,7 +178,6 @@
         </os>
       </activation>
       <properties>
-        <semsitter.server.skip>false</semsitter.server.skip>
         <semsitter.server.classifier>linux-aarch64-musl</semsitter.server.classifier>
       </properties>
     </profile>
@@ -192,7 +190,6 @@
         </os>
       </activation>
       <properties>
-        <semsitter.server.skip>false</semsitter.server.skip>
         <semsitter.server.classifier>macos-aarch64</semsitter.server.classifier>
       </properties>
     </profile>
@@ -204,7 +201,6 @@
         </os>
       </activation>
       <properties>
-        <semsitter.server.skip>false</semsitter.server.skip>
         <semsitter.server.classifier>windows-x86_64</semsitter.server.classifier>
       </properties>
     </profile>

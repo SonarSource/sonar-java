@@ -42,7 +42,8 @@ final class SemSitterTestServer {
 
   static Path executableOrSkip() throws IOException {
     Optional<Path> server = executable();
-    Assumptions.assumeTrue(server.isPresent(), "No pinned SemSitter server is available for this host and -D" + EXECUTABLE_PROPERTY + " is not set.");
+    Assumptions.assumeTrue(server.isPresent(),
+      "SemSitter server download is skipped by default; pass -D" + SKIP_PROPERTY + "=false or -D" + EXECUTABLE_PROPERTY + "=<path> to run real-server tests.");
     return server.get();
   }
 
