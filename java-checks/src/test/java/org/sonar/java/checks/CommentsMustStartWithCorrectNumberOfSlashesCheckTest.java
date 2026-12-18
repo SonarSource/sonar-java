@@ -55,6 +55,16 @@ class CommentsMustStartWithCorrectNumberOfSlashesCheckTest {
   @Test
   void test_without_semantic() {
     CheckVerifier.newVerifier()
+      .onFile(mainCodeSourcesPath("checks/CommentsMustStartWithCorrectNumberOfSlashesCheckSample.java"))
+      .withCheck(new CommentsMustStartWithCorrectNumberOfSlashesCheck())
+      .withJavaVersion(16)
+      .withoutSemantic()
+      .verifyNoIssues();
+  }
+
+  @Test
+  void test_without_semantic_java23() {
+    CheckVerifier.newVerifier()
       .onFile(mainCodeSourcesPath("checks/CommentsMustStartWithCorrectNumberOfSlashesCheckJava23.java"))
       .withCheck(new CommentsMustStartWithCorrectNumberOfSlashesCheck())
       .withJavaVersion(23)

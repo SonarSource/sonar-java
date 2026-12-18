@@ -42,7 +42,7 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
   private static final String INCORRECT_SLASHES_BEFORE_JAVA_23 = "///";
   private static final String INCORRECT_SLASHES_JAVA_23 = "////";
   private static final Position FILE_START = Position.at(Position.FIRST_LINE, Position.FIRST_COLUMN);
-  private final Deque<Range> methodBodies = new ArrayDeque<>();
+  private final Deque<Tree> declarations = new ArrayDeque<>();
   private Position compilationUnitFirstTokenPosition = FILE_START;
 
   @Override
@@ -55,30 +55,25 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
   }
 
   @Override
-  public void leaveFile(JavaFileScannerContext context) {
+  protected void clearState() {
     compilationUnitFirstTokenPosition = FILE_START;
-    methodBodies.clear();
-    super.leaveFile(context);
+    declarations.clear();
   }
 
   @Override
   public List<Tree.Kind> nodesToVisit() {
-    return List.of(Tree.Kind.METHOD, Tree.Kind.CONSTRUCTOR, Tree.Kind.TRIVIA);
+    return List.of(Tree.Kind.METHOD, Tree.Kind.CONSTRUCTOR, Tree.Kind.CLASS, Tree.Kind.INTERFACE,
+      Tree.Kind.ENUM, Tree.Kind.RECORD, Tree.Kind.ANNOTATION_TYPE, Tree.Kind.IMPLICIT_CLASS, Tree.Kind.TRIVIA);
   }
 
   @Override
   public void visitNode(Tree tree) {
-    BlockTree body = ((MethodTree) tree).block();
-    if (body != null) {
-      methodBodies.push(Range.at(Position.endOf(body.openBraceToken()), Position.startOf(body.closeBraceToken())));
-    }
+    declarations.push(tree);
   }
 
   @Override
   public void leaveNode(Tree tree) {
-    if (((MethodTree) tree).block() != null) {
-      methodBodies.pop();
-    }
+    declarations.pop();
   }
 
   @Override
@@ -112,7 +107,13 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheck extends IssuableSu
   }
 
   private boolean isInsideMethodBody(Position position) {
-    return methodBodies.stream().anyMatch(body -> !position.isBefore(body.start()) && position.isBefore(body.end()));
+    if (declarations.peek() instanceof MethodTree method) {
+      BlockTree body = method.block();
+      return body != null
+        && !position.isBefore(Position.endOf(body.openBraceToken()))
+        && position.isBefore(Position.startOf(body.closeBraceToken()));
+    }
+    return false;
   }
 
   private void reportIssue(LineSpan span, String message) {

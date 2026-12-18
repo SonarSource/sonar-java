@@ -69,4 +69,27 @@ public class CommentsMustStartWithCorrectNumberOfSlashesCheckJava23 {
   void emptyBody() {
     //// A comment with text
   }
+
+  void withNestedClasses() {
+    Runnable task = new Runnable() {
+      // Noncompliant@+1
+      //// Documentation for an anonymous class method
+      @Override
+      public void run() {
+        //// A comment inside the anonymous class method
+      }
+    };
+
+    abstract class Local {
+      // Noncompliant@+1
+      //// Documentation for a local class field
+      int value;
+
+      // Noncompliant@+1
+      //// Documentation for a local class method without a body
+      abstract void run();
+    }
+
+    //// A comment back in the enclosing method body
+  }
 }
