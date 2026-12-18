@@ -122,10 +122,7 @@ public class RedundantTypeCastCheck extends IssuableSubscriptionVisitor {
       && !changesTypeFor(tree, operand)
       && !isResultOfArgumentLambda(tree);
     boolean rawErasureCast = elementType(cast).isRawType() && !elementType(operand).isRawType();
-    boolean identity = widening
-      && !rawErasureCast
-      && cast.erasure().fullyQualifiedName().equals(operand.erasure().fullyQualifiedName())
-      && elementType(cast).typeArguments().equals(elementType(operand).typeArguments());
+    boolean identity = widening && !rawErasureCast && cast.equals(operand);
     boolean acceptedAsIs = !changesTypeFor(tree, operand)
       && satisfiesBounds(tree, operand)
       && castKeepsValue(operand, cast)
