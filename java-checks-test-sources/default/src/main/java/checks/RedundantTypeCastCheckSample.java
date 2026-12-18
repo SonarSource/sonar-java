@@ -691,4 +691,25 @@ class OverloadAndCoverageCases {
     values.add(text);
     var singleton = Collections.singletonList((Object) text); // Compliant
   }
+
+  static class Outer {
+    void accept(Object value) {}
+
+    class Inner {
+      void run(String text) {
+        accept((Object) text); // Noncompliant
+      }
+    }
+  }
+
+  static class OuterOverloaded {
+    void accept(Object value) {}
+    void accept(String value) {}
+
+    class Inner {
+      void run(String text) {
+        accept((Object) text); // Compliant
+      }
+    }
+  }
 }
