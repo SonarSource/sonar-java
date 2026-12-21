@@ -17,7 +17,7 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Merge this if statement with the enclosing one."
+        "text" : "Merge this nested if statement with the enclosing one."
       },
       "locations" : [ {
         "id" : -1,
@@ -41,7 +41,7 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Merge this if statement with the enclosing one."
+        "text" : "Merge this nested if statement with the enclosing one."
       },
       "locations" : [ {
         "id" : -1,
@@ -65,7 +65,7 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Merge this if statement with the enclosing one."
+        "text" : "Merge this nested if statement with the enclosing one."
       },
       "locations" : [ {
         "id" : -1,
@@ -89,7 +89,7 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Merge this if statement with the enclosing one."
+        "text" : "Merge this nested if statement with the enclosing one."
       },
       "locations" : [ {
         "id" : -1,
@@ -113,7 +113,7 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Merge this if statement with the enclosing one."
+        "text" : "Merge this nested if statement with the enclosing one."
       },
       "locations" : [ {
         "id" : -1,

@@ -52,7 +52,7 @@ public class CollapsibleIfCandidateCheck extends BaseTreeVisitor implements Java
       QuickFixHelper.newIssue(context)
         .forRule(this)
         .onTree(tree.ifKeyword())
-        .withMessage("Merge this if statement with the enclosing one.")
+        .withMessage("Merge this nested if statement with the enclosing one.")
         .withSecondaries(Collections.singletonList(new JavaFileScannerContext.Location("", outerIfStatement.ifKeyword())))
         .withQuickFix(() -> computeQuickFix(tree, outerIfStatement))
         .report();
@@ -92,7 +92,7 @@ public class CollapsibleIfCandidateCheck extends BaseTreeVisitor implements Java
   }
 
   private static JavaQuickFix computeQuickFix(IfStatementTree innerIf, IfStatementTree outerIf) {
-    var quickFixBuilder = JavaQuickFix.newQuickFix("Merge this if statement with the enclosing one");
+    var quickFixBuilder = JavaQuickFix.newQuickFix("Merge this nested if statement with the enclosing one");
     quickFixBuilder.addTextEdit(
       JavaTextEdit.replaceBetweenTree(outerIf.condition(), false, innerIf.condition(), false, " && "));
     QuickFixHelper.addParenthesisIfRequired(quickFixBuilder, outerIf.condition());
