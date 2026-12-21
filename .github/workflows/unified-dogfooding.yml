@@ -28,6 +28,7 @@ jobs:
           JAVA_TOOL_OPTIONS: ""
         with:
           run-shadow-scans: true
+          maven-args: -Dsemsitter.server.skip=false
           artifactory-reader-role: private-reader
           artifactory-deployer-role: qa-deployer
           scanner-java-opts: '-Xmx2g'
