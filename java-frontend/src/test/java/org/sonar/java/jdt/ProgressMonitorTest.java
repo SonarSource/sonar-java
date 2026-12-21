@@ -242,17 +242,21 @@ class ProgressMonitorTest {
 
     report.beginTask("taskName", 100);
 
-    waitForMessage(logger);
-    report.worked(50);
-    waitForMessage(logger);
-    report.isCanceled();
+    try {
+      waitForMessage(logger);
+      report.worked(50);
+      waitForMessage(logger);
+      report.isCanceled();
 
-    assertThat(logTester.logs()).hasSizeGreaterThanOrEqualTo(4).contains(
-      "Starting batch processing.",
-      "0% analyzed",
-      "50% analyzed",
-      "Batch processing: Cancelled!"
-    );
+      assertThat(logTester.logs()).hasSizeGreaterThanOrEqualTo(4).contains(
+        "Starting batch processing.",
+        "0% analyzed",
+        "50% analyzed",
+        "Batch processing: Cancelled!"
+      );
+    } finally {
+      report.done();
+    }
   }
 
   @Timeout(3)
