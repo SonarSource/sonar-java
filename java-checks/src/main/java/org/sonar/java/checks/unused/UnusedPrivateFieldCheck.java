@@ -241,7 +241,7 @@ public class UnusedPrivateFieldCheck extends IssuableSubscriptionVisitor {
   private JavaQuickFix computeQuickFix(VariableTree tree, List<AssignmentExpressionTree> assignments) {
     AnalyzerMessage.TextSpan textSpan = computeTextSpan(tree);
     List<JavaTextEdit> edits = new ArrayList<>(assignments.size() + 1);
-    edits.addAll(computeExpressionCaptures(assignments));
+    edits.addAll(computeExpressionCaptures(tree, assignments));
     edits.add(JavaTextEdit.removeTextSpan(textSpan));
     return JavaQuickFix.newQuickFix("Remove this unused private field")
       .addTextEdits(edits)
@@ -276,18 +276,18 @@ public class UnusedPrivateFieldCheck extends IssuableSubscriptionVisitor {
     return AnalyzerMessage.textSpanFor(tree);
   }
 
-  private List<JavaTextEdit> computeExpressionCaptures(List<AssignmentExpressionTree> assignments) {
+  private List<JavaTextEdit> computeExpressionCaptures(VariableTree declaration, List<AssignmentExpressionTree> assignments) {
     return IntStream.range(0, assignments.size())
       .mapToObj(index -> {
         AssignmentExpressionTree assignment = assignments.get(index);
         ExpressionTree variable = assignment.variable();
-        String replacement = computeReplacement(variable, index + 1);
+        String replacement = computeReplacement(declaration, variable, index + 1);
         return JavaTextEdit.replaceBetweenTree(variable, true, assignment.expression(), false, replacement);
       })
       .toList();
   }
 
-  private String computeReplacement(ExpressionTree variable, int index) {
+  private String computeReplacement(VariableTree declaration, ExpressionTree variable, int index) {
     String name = "";
     IdentifierTree identifier;
     if (variable.is(Tree.Kind.IDENTIFIER)) {
@@ -298,7 +298,7 @@ public class UnusedPrivateFieldCheck extends IssuableSubscriptionVisitor {
       name = identifier.name() + index;
     }
     name = Character.toUpperCase(name.charAt(0)) + name.substring(1);
-    TypeTree typeInDeclaration = ((VariableTree) identifier.symbol().declaration()).type();
+    TypeTree typeInDeclaration = declaration.type();
     String type = QuickFixHelper.contentForTree(typeInDeclaration, context);
     return type + " valueFormerlyAssignedTo" + name + " = ";
   }

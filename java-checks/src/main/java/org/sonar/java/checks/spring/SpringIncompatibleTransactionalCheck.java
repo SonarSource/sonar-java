@@ -140,10 +140,17 @@ public class SpringIncompatibleTransactionalCheck extends IssuableSubscriptionVi
     Set<String> incompatiblePropagation = INCOMPATIBLE_PROPAGATION_MAP.getOrDefault(callerPropagation, Collections.emptySet());
     if (incompatiblePropagation.contains(calleePropagation)) {
       String message = "\"" + calleeMethodSymbol.name() + "'s\" @Transactional requirement is incompatible with the one for this method.";
-      List<JavaFileScannerContext.Location> secondaryLocations = Collections.singletonList(
-        new JavaFileScannerContext.Location("Incompatible method definition.", ((MethodTree) calleeMethodSymbol.declaration()).simpleName()));
+      List<JavaFileScannerContext.Location> secondaryLocations = calleeDeclarationLocation(calleeMethodSymbol);
       reportIssue(ExpressionUtils.methodName(methodInvocation), message, secondaryLocations, null);
     }
+  }
+
+  private static List<JavaFileScannerContext.Location> calleeDeclarationLocation(Symbol calleeMethodSymbol) {
+    Tree declaration = calleeMethodSymbol.declaration();
+    if (declaration == null) {
+      return Collections.emptyList();
+    }
+    return Collections.singletonList(new JavaFileScannerContext.Location("Incompatible method definition.", ((MethodTree) declaration).simpleName()));
   }
 
   private static Map<Symbol, String> collectMethodsPropagation(ClassTree classTree) {

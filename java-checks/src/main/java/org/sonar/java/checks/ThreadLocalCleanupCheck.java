@@ -77,7 +77,10 @@ public class ThreadLocalCleanupCheck extends IssuableSubscriptionVisitor {
 
   private void checkThreadLocalField(Symbol field) {
     if (field.usages().stream().noneMatch(ThreadLocalCleanupCheck::usageIsRemove)) {
-      reportIssue(((VariableTree) field.declaration()).simpleName(), "Call \"remove()\" on \"" + field.name() + "\".");
+      VariableTree declaration = (VariableTree) field.declaration();
+      if (declaration != null) {
+        reportIssue(declaration.simpleName(), "Call \"remove()\" on \"" + field.name() + "\".");
+      }
     }
   }
 
