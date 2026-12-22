@@ -22,6 +22,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
@@ -62,6 +63,17 @@ class JMethodSymbolTest {
     unit = (CompilationUnitTree) JTypeFixtures.parseWithEcj(baseDir, "Ann", SOURCE).get();
     owner = sema.typeSymbol("p.A");
     owner.owner(sema.packageSymbol("p"));
+  }
+
+  @Test
+  void erased_parameters_of_any_method_symbol() {
+    JMethodSymbol plain = new JMethodSymbol(sema, "p.A#m(java.lang.String)", "m");
+    plain.parameterTypes(List.of(sema.getClassType("java.lang.String")));
+    Symbol.MethodSymbol other = org.mockito.Mockito.mock(Symbol.MethodSymbol.class);
+    org.mockito.Mockito.when(other.parameterTypes()).thenReturn(List.of(sema.getClassType("java.lang.Object")));
+
+    assertThat(JMethodSymbol.erasedParameters(plain)).containsExactly(sema.getClassType("java.lang.String"));
+    assertThat(JMethodSymbol.erasedParameters(other)).containsExactly(sema.getClassType("java.lang.Object"));
   }
 
   @Test

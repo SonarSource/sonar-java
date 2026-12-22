@@ -167,7 +167,10 @@ public final class MemberLookup {
       return null;
     }
     List<Symbol.MethodSymbol> sameArity = candidates.stream()
-      .filter(method -> method.isVarArgsMethod() ? (arguments.size() >= (JMethodSymbol.erasedParameters(method).size() - 1)) : (JMethodSymbol.erasedParameters(method).size() == arguments.size()))
+      .filter(method -> {
+        int parameters = JMethodSymbol.erasedParameters(method).size();
+        return method.isVarArgsMethod() ? arguments.size() >= parameters - 1 : parameters == arguments.size();
+      })
       .toList();
     if (sameArity.size() == 1) {
       return sameArity.get(0);
