@@ -225,6 +225,9 @@ final class LibraryMembers {
       method.returnTypeSymbol(sema.factTypes().readDescriptor(descriptor, new int[] {descriptor.indexOf(')') + 1}).symbol());
     }
     applyMemberFlags(method, member);
+    if (!strings(member, "typeVars").isEmpty()) {
+      method.parametrized(true);
+    }
     if (owner.isInterface() && !truth(member, JSema.ABSTRACT) && !truth(member, JSema.STATIC) && !"private".equals(text(member, "vis"))) {
       method.addModifiers(List.of("default"));
     }
