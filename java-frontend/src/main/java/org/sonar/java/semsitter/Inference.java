@@ -278,7 +278,7 @@ public final class Inference {
 
   @Nullable
   private Type defaultedDeclaredReturn(MethodTree declaration, Type current) {
-    if (current.isTypeVar() || declaration.typeParameters().stream().anyMatch(parameter -> !parameter.bounds().isEmpty())) {
+    if (declaration.typeParameters().stream().anyMatch(parameter -> !parameter.bounds().isEmpty())) {
       return null;
     }
     Set<String> own = declaration.typeParameters().stream().map(parameter -> parameter.identifier().name()).collect(Collectors.toSet());

@@ -1653,6 +1653,18 @@ class SemSitterParityTest {
           return null;
         }
 
+        static <T> Map<String, T> keyed() {
+          return null;
+        }
+
+        static <T> T identity() {
+          return null;
+        }
+
+        static <T> List<String> fixed() {
+          return null;
+        }
+
         @SuppressWarnings({"rawtypes", "unchecked"})
         void casts() {
           Object a = (List) numbers();
@@ -1661,6 +1673,12 @@ class SemSitterParityTest {
           Object d = (List) Collections.unmodifiableList(Collections.emptyList());
           Object e = (Comparable) Collections.max(Collections.<String>emptyList());
           Object f = (Iterable) Collections.singletonList("one");
+          Object g = (Map) keyed();
+          Object h = (Object) identity();
+          Object i = (List) fixed();
+          Object j = (Object) java.util.Arrays.asList("a");
+          Object k = (Object) java.util.Optional.empty();
+          Object l = (Object) String.valueOf(1);
         }
       }
       """);
@@ -1725,6 +1743,57 @@ class SemSitterParityTest {
         }
       }
       """, 21);
+  }
+
+  @Test
+  void constants_of_other_files_have_the_tree_of_the_ecj_frontend() throws Exception {
+    InputFile declarations = file("p/Declarations.java", """
+      package p;
+
+      public class Declarations {
+        public enum Color {
+          RED, GREEN;
+
+          public static final Color DEFAULT = RED;
+        }
+
+        public interface Limits {
+          int MAX = 3;
+        }
+
+        @Deprecated
+        public enum Legacy {
+          @Deprecated
+          OLD, NEW
+        }
+
+        public @interface Marks {
+          Color[] value();
+        }
+      }
+      """);
+    InputFile uses = file("p/Uses.java", """
+      package p;
+
+      import p.Declarations.Color;
+      import p.Declarations.Legacy;
+      import p.Declarations.Limits;
+      import p.Declarations.Marks;
+
+      class Uses {
+        @Marks({Color.RED, Color.GREEN})
+        int use(Color color, Legacy legacy) {
+          switch (color) {
+            case RED:
+              return Limits.MAX;
+            default:
+              return legacy == Legacy.OLD ? Color.DEFAULT.ordinal() : 0;
+          }
+        }
+      }
+      """);
+
+    assertSameTrees(21, List.of(declarations, uses));
   }
 
   /** The calls of a file: the method each one binds to and the type it yields, which is what the checks read. */
