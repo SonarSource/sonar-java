@@ -169,7 +169,8 @@ final class LambdaConverter extends ConverterPart {
 
   /**
    * The type a method reference yields, or null when it is a constructor reference or the method is generic or unknown.
-   * An unbound {@code Type::method} returning a class type variable takes it from the function's first parameter.
+   * A {@code Type::method} returning a class type variable takes it from the function's first parameter, an
+   * {@code expression::method} from the expression's type.
    */
   @Nullable
   Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
@@ -177,8 +178,11 @@ final class LambdaConverter extends ConverterPart {
       return null;
     }
     Type returned = method.returnType().type();
-    if (sema.functionalInference().returnsClassVariable(method) && namesType(reference.expression())) {
-      return sema.functionalInference().unboundReferenceResult(method, function);
+    if (sema.functionalInference().returnsClassVariable(method)) {
+      if (namesType(reference.expression())) {
+        return sema.functionalInference().unboundReferenceResult(method, function);
+      }
+      return reference.expression() instanceof ExpressionTree receiver ? sema.functionalInference().boundReferenceResult(method, receiver.symbolType()) : null;
     }
     return returned == null || returned.isUnknown() || returned.isTypeVar() || returned.isVoid() ? null : returned;
   }
