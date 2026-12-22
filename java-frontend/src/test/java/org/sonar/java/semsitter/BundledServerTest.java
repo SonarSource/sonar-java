@@ -145,6 +145,21 @@ class BundledServerTest {
   }
 
   @Test
+  void the_server_is_extracted_once_to_the_home_of_the_user() throws Exception {
+    String home = System.getProperty("user.home");
+    System.setProperty("user.home", project.toString());
+    try {
+      Optional<Path> first = BundledServer.extract(runtime(SonarEdition.SONARCLOUD), "Linux", "amd64");
+
+      assertThat(first).isPresent();
+      assertThat(Files.isExecutable(first.get())).isTrue();
+      assertThat(BundledServer.extract(runtime(SonarEdition.SONARCLOUD), "Linux", "aarch64")).isEqualTo(first);
+    } finally {
+      System.setProperty("user.home", home);
+    }
+  }
+
+  @Test
   void bundled_linux_server_speaks_the_protocol() throws Exception {
     String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
     String architecture = System.getProperty("os.arch", "");

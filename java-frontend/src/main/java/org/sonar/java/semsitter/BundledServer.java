@@ -54,10 +54,14 @@ public final class BundledServer {
 
   /** The extracted server, or nothing where no bundled server is expected. */
   public static Optional<Path> extract(SonarRuntime runtime) {
+    return extract(runtime, System.getProperty("os.name", ""), System.getProperty("os.arch", ""));
+  }
+
+  static Optional<Path> extract(SonarRuntime runtime, String osName, String architecture) {
     if (!isExpected(runtime)) {
       return Optional.empty();
     }
-    return Optional.of(copyOnce(resourceFor(System.getProperty("os.name", ""), System.getProperty("os.arch", ""))));
+    return Optional.of(copyOnce(resourceFor(osName, architecture)));
   }
 
   /** The server that runs on the given host, or a failure for a host none of them runs on. */
