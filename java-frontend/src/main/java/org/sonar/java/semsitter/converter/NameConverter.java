@@ -101,7 +101,7 @@ final class NameConverter extends ConverterPart {
     KeywordThis keyword = new KeywordThis(token(node), Symbol.UNKNOWN_SYMBOL);
     Symbol.TypeSymbol enclosing = state.types.peek();
     if (enclosing != null) {
-      Type self = enclosing.type() instanceof JType declared ? declared.asGenericDeclaration() : enclosing.type();
+      Type self = sema.asJType(enclosing.type()).asGenericDeclaration();
       bind(keyword, sema.lookup().receiverSymbol(enclosing, "this", self));
       ascribe(keyword, self);
     }
