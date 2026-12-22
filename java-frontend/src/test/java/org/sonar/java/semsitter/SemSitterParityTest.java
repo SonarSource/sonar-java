@@ -40,11 +40,16 @@ import org.sonar.java.model.JavaVersionImpl;
 import org.sonar.java.semsitter.converter.SemSitterAstConverter;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
+import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
+import org.sonar.plugins.java.api.tree.ReturnStatementTree;
 import org.sonar.plugins.java.api.tree.SyntaxToken;
 import org.sonar.plugins.java.api.tree.SyntaxTrivia;
+import org.sonar.plugins.java.api.tree.ThrowStatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
+import org.sonar.plugins.java.api.tree.VariableTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -1842,6 +1847,59 @@ class SemSitterParityTest {
       "METHOD_INVOCATION @23:26 call Supplier.get truefalsefalse : java.lang.Object",
       "METHOD_INVOCATION @27:12 call Stream.map truefalsefalse : java.util.stream.Stream",
       "METHOD_INVOCATION @27:12 call Stream.collect truefalsefalse : java.util.List");
+  }
+
+  @Test
+  void this_and_type_variable_bounds_read_like_ecj() throws Exception {
+    String source = """
+      import java.io.*;
+      class A<T> {
+        interface CloseFile extends AutoCloseable { void close() throws FileNotFoundException; }
+        interface CloseEof extends AutoCloseable { void close() throws EOFException; }
+        Object self() {
+          return this;
+        }
+        <E extends FileNotFoundException> void single(E e) throws E {
+          throw e;
+        }
+        <R extends CloseFile & CloseEof> void both(R r) throws Exception {
+          try (R first = r) { }
+        }
+      }
+      """;
+    InputFile input = file("A.java", source);
+    JavaVersionImpl version = new JavaVersionImpl(21);
+    List<String> expected = readings(parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get());
+    List<String> actual = readings(parseAll(semSitter(version), input).get(0).get());
+    assertThat(expected).isNotEmpty();
+    assertThat(actual).containsExactlyElementsOf(expected);
+  }
+
+  private static List<String> readings(Tree root) {
+    List<String> lines = new ArrayList<>();
+    new BaseTreeVisitor() {
+      @Override
+      public void visitReturnStatement(ReturnStatementTree tree) {
+        Type type = tree.expression().symbolType();
+        lines.add("this " + type.fullyQualifiedName() + " raw=" + type.isRawType() + " parameterized=" + type.isParameterized());
+      }
+
+      @Override
+      public void visitThrowStatement(ThrowStatementTree tree) {
+        Type type = tree.expression().symbolType();
+        lines.add("throw " + type.isTypeVar() + " " + type.bounds());
+      }
+
+      @Override
+      public void visitVariable(VariableTree tree) {
+        Type type = tree.type().symbolType();
+        if (type.isTypeVar()) {
+          lines.add("variable " + type.bounds() + " " + type.symbol().interfaces() + " " + type.symbol().superTypes().stream().map(Type::fullyQualifiedName).sorted().toList());
+        }
+        super.visitVariable(tree);
+      }
+    }.visitCompilationUnit((CompilationUnitTree) root);
+    return lines;
   }
 
   private List<String> semSitterCalls(String fileName, String source) throws Exception {

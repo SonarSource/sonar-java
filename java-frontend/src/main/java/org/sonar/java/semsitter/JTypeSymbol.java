@@ -493,6 +493,9 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   }
 
   private List<Type> resolvedInterfaces() {
+    if (typeParameter) {
+      return bounds().stream().filter(bound -> !bound.isUnknown() && bound.symbol().isInterface()).toList();
+    }
     if (elementFqn != null) {
       return List.of(sema.getClassType("java.lang.Cloneable"), sema.getClassType("java.io.Serializable"));
     }

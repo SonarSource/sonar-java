@@ -62,6 +62,9 @@ public final class JType implements Type.ArrayType {
   @Nullable
   private JType outer;
 
+  /** The type of {@code this} in a generic class: the generic declaration itself, which is not the raw type. */
+  private boolean genericDeclaration;
+
   @Nullable
   private String cachedName;
 
@@ -103,6 +106,16 @@ public final class JType implements Type.ArrayType {
   public JType withOuter(JType enclosing) {
     JType copy = new JType(sema, kind, fqn, args, new Parts(element, typeVarId, intersectionBounds, lower));
     copy.outer = enclosing;
+    return copy;
+  }
+
+  /** A copy of this raw class type that stands for the generic declaration, as the type of {@code this} does. */
+  public JType asGenericDeclaration() {
+    if (!isRawType()) {
+      return this;
+    }
+    JType copy = new JType(sema, kind, fqn, args, new Parts(element, typeVarId, intersectionBounds, lower));
+    copy.genericDeclaration = true;
     return copy;
   }
 
@@ -284,8 +297,19 @@ public final class JType implements Type.ArrayType {
   }
 
   @Override
+  public List<Type> bounds() {
+    if (kind == Kind.INTERSECTION) {
+      return List.copyOf(intersectionBounds);
+    }
+    if (kind == Kind.TYPEVAR && declaredSymbol() instanceof JTypeSymbol parameter && parameter.isTypeParameter()) {
+      return parameter.bounds();
+    }
+    return List.of();
+  }
+
+  @Override
   public boolean isRawType() {
-    return kind == Kind.NAMED && !isUnknown() && args.isEmpty() && sema.typeSymbol(fqn).typeParameterCount() > 0;
+    return kind == Kind.NAMED && !genericDeclaration && !isUnknown() && args.isEmpty() && sema.typeSymbol(fqn).typeParameterCount() > 0;
   }
 
   @Override
