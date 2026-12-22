@@ -183,10 +183,7 @@ final class NameConverter extends ConverterPart {
   private void unresolvedField(IdentifierTreeImpl identifier) {
     String name = identifier.name();
     List<String> imported = new ArrayList<>();
-    String single = state.imports.staticImports.get(name);
-    if (single != null) {
-      imported.add(single);
-    }
+    imported.addAll(state.imports.staticImports.getOrDefault(name, List.of()));
     imported.addAll(state.imports.staticOnDemandImports);
     Stream<Symbol.VariableSymbol> members = state.types.stream().filter(type -> !type.isUnknown())
       .map(type -> sema.lookup().declaredField(type.type().fullyQualifiedName(), name));
@@ -252,7 +249,7 @@ final class NameConverter extends ConverterPart {
     } else {
       state.types.stream().filter(type -> !type.isUnknown()).forEach(type -> owners.add(type.type().fullyQualifiedName()));
       if (state.imports.staticImports.containsKey(name)) {
-        owners.add(state.imports.staticImports.get(name));
+        owners.addAll(state.imports.staticImports.get(name));
       }
       owners.addAll(state.imports.staticOnDemandImports);
     }
