@@ -392,6 +392,10 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     return !isUnknown() && isAnnotationSymbol();
   }
 
+  private boolean isEnumWithoutDeclaredSuper(boolean noSuper) {
+    return isEnum() && superTypeFact == null && (noSuper || ENUM.equals(SemaFacts.erase(superName)));
+  }
+
   @Nullable
   private Type computeSuperClass() {
     if (typeParameter) {
@@ -405,7 +409,7 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return null;
     }
     boolean noSuper = superName == null || superName.isEmpty();
-    if (isEnum() && superTypeFact == null && (noSuper || ENUM.equals(SemaFacts.erase(superName))) && type() instanceof JType self) {
+    if (isEnumWithoutDeclaredSuper(noSuper) && type() instanceof JType self) {
       sema.getClassType(ENUM);
       return JType.named(sema, ENUM, List.of(self));
     }
@@ -413,12 +417,16 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return sema.getClassType(OBJECT);
     }
     if (namesSameClass(superTypeFact, superName)) {
-      Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
-      boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
-        && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
-      return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
+      return superClassFromFact();
     }
     return withDeclaredArguments(sema.getClassType(SemaFacts.erase(superName)), declaredSuperClass == null ? List.of() : List.of(declaredSuperClass));
+  }
+
+  private Type superClassFromFact() {
+    Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
+    boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
+      && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
+    return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
   }
 
   /** The class a type parameter is bounded by, which its members and equals/hashCode come from, or Object when the bounds are interfaces. */

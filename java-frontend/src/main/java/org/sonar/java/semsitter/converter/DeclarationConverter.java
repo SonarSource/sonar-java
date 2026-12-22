@@ -197,7 +197,8 @@ final class DeclarationConverter extends ConverterPart {
       } else if (kind == Tree.Kind.ENUM) {
         declared.superName("java.lang.Enum");
       }
-      declared.declaredSupertypes(superType == null ? null : superType.symbolType(), (interfaces == null ? List.<TypeTree>of() : interfaces).stream().map(TypeTree::symbolType).toList());
+      List<TypeTree> declaredInterfaces = interfaces == null ? List.of() : interfaces;
+      declared.declaredSupertypes(superType == null ? null : superType.symbolType(), declaredInterfaces.stream().map(TypeTree::symbolType).toList());
     }
   }
 

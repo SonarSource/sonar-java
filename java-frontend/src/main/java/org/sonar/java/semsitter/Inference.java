@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import org.sonar.plugins.java.api.semantic.Type;
@@ -34,6 +35,8 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 
 /** Return and thrown types of invocations and diamonds, inferred from the arguments and the target type. */
 public final class Inference {
+
+  private static final Pattern BOUNDED_VARIABLE = Pattern.compile("#[^(]*+<[^>(]*+:");
 
   private static final String TYPE_VARS = "typeVars";
 
@@ -256,24 +259,14 @@ public final class Inference {
   @Nullable
   public Type defaultedReturn(JMethodSymbol method, Type current) {
     if (method.declaration() instanceof MethodTree declaration && !declaration.typeParameters().isEmpty()) {
-      if (current.isTypeVar() || declaration.typeParameters().stream().anyMatch(parameter -> !parameter.bounds().isEmpty())) {
-        return null;
-      }
-      Set<String> own = declaration.typeParameters().stream().map(parameter -> parameter.identifier().name()).collect(Collectors.toSet());
-      Type replaced = withObjectFor(own, current);
-      return replaced == current ? null : replaced;
+      return defaultedDeclaredReturn(declaration, current);
     }
     JsonObject member = sema.substitution().lookupGenericMember(method);
     JsonObject declared = sema.substitution().declaredReturn(method);
     if (member == null || declared == null || !(member.get(TYPE_VARS) instanceof JsonArray names) || names.isEmpty()) {
       return null;
     }
-    if (isTypeVariable(declared) || (method.id != null && method.id.matches(".*#[^(]*<[^>(]*:.*"))) {
-      return null;
-    }
-    String descriptor = text(member, "desc");
-    boolean open = descriptor == null ? Substitution.mentionsTypeVariable(current) : current.equals(sema.factTypes().returnTypeOf(descriptor));
-    if (!open) {
+    if (isTypeVariable(declared) || declaresBoundedVariable(method) || !leavesVariablesOpen(member, current)) {
       return null;
     }
     Type object = sema.getClassType(SemaFacts.OBJECT_TYPE);
@@ -281,6 +274,26 @@ public final class Inference {
     names.forEach(name -> bound.put(name.getAsString(), object));
     JType result = sema.factTypes().typeFromFact(declared, bound);
     return result.isUnknown() || Substitution.mentionsTypeVariable(result) ? null : result;
+  }
+
+  @Nullable
+  private Type defaultedDeclaredReturn(MethodTree declaration, Type current) {
+    if (current.isTypeVar() || declaration.typeParameters().stream().anyMatch(parameter -> !parameter.bounds().isEmpty())) {
+      return null;
+    }
+    Set<String> own = declaration.typeParameters().stream().map(parameter -> parameter.identifier().name()).collect(Collectors.toSet());
+    Type replaced = withObjectFor(own, current);
+    return replaced == current ? null : replaced;
+  }
+
+  /** A type variable with a bound is written {@code #m<T:Bound>} in the id of the method. */
+  private static boolean declaresBoundedVariable(JMethodSymbol method) {
+    return method.id != null && BOUNDED_VARIABLE.matcher(method.id).find();
+  }
+
+  private boolean leavesVariablesOpen(JsonObject member, Type current) {
+    String descriptor = text(member, "desc");
+    return descriptor == null ? Substitution.mentionsTypeVariable(current) : current.equals(sema.factTypes().returnTypeOf(descriptor));
   }
 
   private Type withObjectFor(Set<String> variables, Type type) {

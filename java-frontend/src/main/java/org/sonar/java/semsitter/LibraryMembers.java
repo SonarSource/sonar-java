@@ -113,7 +113,7 @@ final class LibraryMembers {
 
   private static String memberId(String typeName, JsonObject member) {
     String id = text(member, "id");
-    return id != null ? id : typeName + "#" + text(member, "name");
+    return id != null ? id : (typeName + "#" + text(member, "name"));
   }
 
   JSymbol memberFromTypeInfo(JTypeSymbol owner, JsonObject member) {

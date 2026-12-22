@@ -100,7 +100,9 @@ class BundledServerTest {
 
   @Test
   void a_server_that_is_not_compressed_fails_and_leaves_no_file_behind() throws Exception {
-    assertThatThrownBy(() -> BundledServer.install(new ByteArrayInputStream(new byte[] {1, 2, 3}), "server.xz", project))
+    InputStream notCompressed = new ByteArrayInputStream(new byte[] {1, 2, 3});
+
+    assertThatThrownBy(() -> BundledServer.install(notCompressed, "server.xz", project))
       .isInstanceOf(IllegalStateException.class).hasMessageContaining("could not be copied");
     try (var files = Files.list(project)) {
       assertThat(files).isEmpty();

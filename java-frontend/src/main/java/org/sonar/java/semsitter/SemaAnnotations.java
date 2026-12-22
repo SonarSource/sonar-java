@@ -40,6 +40,8 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 /** Annotations declared on project and library symbols, and their values. */
 final class SemaAnnotations {
 
+  private static final String ON = "on";
+
   private static final String SUPER = "super";
 
   private final JSema sema;
@@ -119,7 +121,7 @@ final class SemaAnnotations {
 
   private void registerParameterTypeAnnotations(String methodId, JsonArray typed) {
     for (JsonElement element : typed) {
-      if (element instanceof JsonObject entry && "param".equals(text(entry, "on")) && entry.get("path") instanceof JsonArray path && path.isEmpty()
+      if (element instanceof JsonObject entry && "param".equals(text(entry, ON)) && entry.get("path") instanceof JsonArray path && path.isEmpty()
         && entry.get("index") instanceof JsonPrimitive index && index.isNumber()) {
         JsonArray one = new JsonArray();
         one.add(entry);
@@ -213,7 +215,7 @@ final class SemaAnnotations {
 
   private void addOutermostTypeAnnotations(List<DeclaredAnnotation> annotations, JsonArray typed) {
     for (JsonElement element : typed) {
-      if (element instanceof JsonObject entry && "type".equals(text(entry, "on")) && entry.get("path") instanceof JsonArray path && path.isEmpty()) {
+      if (element instanceof JsonObject entry && "type".equals(text(entry, ON)) && entry.get("path") instanceof JsonArray path && path.isEmpty()) {
         JsonArray one = new JsonArray();
         one.add(entry);
         for (DeclaredAnnotation annotation : readAnnotationList(one)) {
@@ -311,7 +313,7 @@ final class SemaAnnotations {
   @Nullable
   private static String annotatedParent(JsonObject info, JsonObject entry, List<String> interfaces) {
     JsonElement position = entry.get("index");
-    String on = text(entry, "on");
+    String on = text(entry, ON);
     if (SUPER.equals(on)) {
       return text(info, SUPER);
     }
