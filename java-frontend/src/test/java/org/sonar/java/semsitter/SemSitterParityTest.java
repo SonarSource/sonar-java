@@ -41,6 +41,7 @@ import org.sonar.java.semsitter.converter.SemSitterAstConverter;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.MethodInvocationTree;
@@ -2016,6 +2017,44 @@ class SemSitterParityTest {
           super.visitMethodInvocation(tree);
         }
       }.visitCompilationUnit((CompilationUnitTree) result.get());
+    }
+    return lines;
+  }
+
+  @Test
+  void the_javadoc_deprecated_tag_deprecates_a_declaration() throws Exception {
+    String source = """
+      class A {
+        /** @deprecated use other */
+        void old() {}
+
+        /**
+         * Text.
+         * @deprecated
+         */
+        int field;
+
+        /** Mentions deprecated only in prose. */
+        void fine() {}
+      }
+      """;
+    InputFile input = file("A.java", source);
+    JavaVersionImpl version = new JavaVersionImpl(21);
+    List<String> expected = deprecations(parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0).get());
+    List<String> actual = deprecations(parseAll(semSitter(version), input).get(0).get());
+    assertThat(expected).containsExactly("old true", "field true", "fine false");
+    assertThat(actual).containsExactlyElementsOf(expected);
+  }
+
+  private static List<String> deprecations(Tree root) {
+    List<String> lines = new ArrayList<>();
+    ClassTree type = (ClassTree) ((CompilationUnitTree) root).types().get(0);
+    for (Tree member : type.members()) {
+      if (member instanceof org.sonar.plugins.java.api.tree.MethodTree method) {
+        lines.add(method.simpleName().name() + " " + method.symbol().isDeprecated());
+      } else if (member instanceof VariableTree variable) {
+        lines.add(variable.simpleName().name() + " " + variable.symbol().isDeprecated());
+      }
     }
     return lines;
   }
