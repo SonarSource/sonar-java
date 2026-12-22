@@ -1902,6 +1902,70 @@ class SemSitterParityTest {
     return lines;
   }
 
+  @Test
+  void enum_constants_of_another_file_are_static_like_in_ecj() throws Exception {
+    List<InputFile> inputs = List.of(
+      file("q/Kw.java", """
+        package q;
+        public enum Kw implements Tok {
+          AS("as"), IF("if");
+          private final String v;
+          Kw(String v) { this.v = v; }
+          public String v() { return v; }
+        }
+        """),
+      file("q/Tok.java", """
+        package q;
+        public interface Tok {
+          String v();
+        }
+        """),
+      file("p/A.java", """
+        package p;
+        import static q.Kw.AS;
+        class A {
+          Object f(q.Kw other) {
+            return java.util.List.of(AS, other, q.Kw.IF);
+          }
+        }
+        """));
+    JavaVersionImpl version = new JavaVersionImpl(21);
+    List<String> expected = constantFlags(parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), inputs).get(2).get());
+    List<String> actual = constantFlags(parseAll(semSitter(version), inputs).get(2).get());
+    assertThat(expected).contains("AS static=true final=true enum=true", "IF static=true final=true enum=true");
+    assertThat(actual).containsExactlyElementsOf(expected);
+  }
+
+  private static List<String> constantFlags(Tree root) {
+    List<String> lines = new ArrayList<>();
+    new BaseTreeVisitor() {
+      @Override
+      public void visitIdentifier(IdentifierTree tree) {
+        Symbol symbol = tree.symbol();
+        if (!symbol.isUnknown() && symbol.isVariableSymbol() && symbol.isEnum()) {
+          lines.add(tree.name() + " static=" + symbol.isStatic() + " final=" + symbol.isFinal() + " enum=" + symbol.isEnum());
+        }
+      }
+    }.visitCompilationUnit((CompilationUnitTree) root);
+    return lines;
+  }
+
+  @Test
+  void type_parameters_carry_their_annotations() throws Exception {
+    assertSameTree("""
+      import java.lang.annotation.ElementType;
+      import java.lang.annotation.Target;
+
+      @Target(ElementType.TYPE_PARAMETER)
+      @interface Marked {
+      }
+
+      interface Function2<@Marked T1, @Marked R extends Number> {
+        R apply(T1 first);
+      }
+      """);
+  }
+
   private List<String> semSitterCalls(String fileName, String source) throws Exception {
     return calls(parseAll(semSitter(new JavaVersionImpl(21)), file(fileName, source)).get(0));
   }

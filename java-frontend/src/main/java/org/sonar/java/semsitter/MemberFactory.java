@@ -149,7 +149,7 @@ public final class MemberFactory {
         symbol.deprecated(true);
       }
     }
-    if (symbol.isVariableSymbol() && ("enum".equals(kind) || "enum_member".equals(kind))) {
+    if (symbol.isVariableSymbol() && ("enum".equals(kind) || "enum_member".equals(kind) || prop(fact, "sub_kind").contains("enum_case"))) {
       symbol.enumSymbol(true);
       symbol.addModifiers(List.of(PUBLIC, JSema.STATIC, FINAL));
     }
