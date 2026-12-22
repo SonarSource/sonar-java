@@ -164,6 +164,32 @@ class JSemaTest {
     assertThat(arrayOfT.isSubtypeOf(arrayOfNumber)).isTrue();
   }
 
+  @Test
+  void types_of_the_built_in_tables_are_left_out_unless_the_jdk_comes_from_them() {
+    String newer = "{\"origin\": \"jdk\", \"kind\": \"interface\", \"interfaces\": []}";
+    String library = "{\"origin\": \"framework-db\", \"kind\": \"class\", \"super\": \"java.lang.Object\", \"interfaces\": []}";
+    String object = "{\"java.lang.Object\": {\"origin\": \"%s\", \"kind\": \"class\", \"interfaces\": []}}";
+    JSema fromImage = withTypes(String.format(object, "classpath"));
+    JSema fromTable = withTypes(String.format(object, "jdk"));
+    JSema unloaded = new JSema();
+
+    for (JSema sema : List.of(fromImage, fromTable, unloaded)) {
+      sema.ingestTypes(JsonParser.parseString("{\"java.util.stream.Gatherer\": " + newer + ", \"lib.Table\": " + library + "}").getAsJsonObject());
+    }
+
+    // A JDK type the runtime image lacks is missing, as it is for ECJ; without the image the JDK table stands for it.
+    assertThat(fromImage.declaresType("java.util.stream.Gatherer")).isFalse();
+    assertThat(fromTable.declaresType("java.util.stream.Gatherer")).isTrue();
+    assertThat(unloaded.declaresType("java.util.stream.Gatherer")).isTrue();
+    assertThat(List.of(fromImage, fromTable, unloaded)).noneMatch(sema -> sema.declaresType("lib.Table"));
+  }
+
+  private static JSema withTypes(String answer) {
+    JSema sema = new JSema();
+    sema.loadTypes(names -> JsonParser.parseString(answer).getAsJsonObject());
+    return sema;
+  }
+
   private static JSema sema(Document document) {
     JSema sema = new JSema();
     sema.ingestDocument(document);
