@@ -381,7 +381,7 @@ class SemSitterParserTest {
 
     assertThat(SemSitterParser.factory(empty, key -> null, this::convert, rt -> Optional.of(bundled), runtime)
       .create(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), false, false)).isInstanceOf(SemSitterParser.class);
-    assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains("/bundled/server"));
+    assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains(bundled.toString()));
 
     assertThat(SemSitterParser.factory(empty, key -> "/env/server", this::convert, rt -> Optional.of(bundled), runtime)
       .create(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), false, false)).isInstanceOf(SemSitterParser.class);

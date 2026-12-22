@@ -87,15 +87,15 @@ public final class SemSitterParser implements JParser {
 
   static JParserFactory factory(Configuration configuration, UnaryOperator<String> environment, DocumentConverter converter,
     Function<SonarRuntime, Optional<Path>> bundledServer, @Nullable SonarRuntime runtime) {
-    Path executable = configuration.get(EXECUTABLE_PROPERTY)
+    String path = configuration.get(EXECUTABLE_PROPERTY)
       .filter(value -> !value.isBlank())
       .or(() -> Optional.ofNullable(environment.apply(EXECUTABLE_ENVIRONMENT)).filter(value -> !value.isBlank()))
-      .map(Path::of)
-      .or(() -> runtime == null ? Optional.empty() : bundledServer.apply(runtime))
+      .or(() -> runtime == null ? Optional.empty() : bundledServer.apply(runtime).map(Path::toString))
       .orElseThrow(() -> new IllegalStateException(
         "The SemSitter frontend is turned on by " + SemSitterFlag.ENABLED_PROPERTY + " but no SemSitter executable is known: set "
           + EXECUTABLE_PROPERTY + " or the environment variable " + EXECUTABLE_ENVIRONMENT));
-    LOG.info("The Java analyzer will use the SemSitter frontend with the server {}.", executable);
+    Path executable = Path.of(path);
+    LOG.info("The Java analyzer will use the SemSitter frontend with the server {}.", path);
     return (mode, javaVersion, classpath, ignoreUnnamedModule, useJdkRelease) ->
       new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(executable, root), converter);
   }
