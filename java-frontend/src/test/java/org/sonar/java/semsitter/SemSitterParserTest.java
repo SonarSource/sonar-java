@@ -391,6 +391,17 @@ class SemSitterParserTest {
       .isInstanceOf(IllegalStateException.class);
   }
 
+  @Test
+  void the_frontend_is_used_when_the_flag_is_on_or_a_bundled_server_is_expected() {
+    SonarRuntime community = TestSonarRuntime.forSonarQube(Version.create(10, 0), SonarQubeSide.SCANNER, SonarEdition.COMMUNITY);
+    SonarRuntime cloud = TestSonarRuntime.forSonarQube(Version.create(10, 0), SonarQubeSide.SCANNER, SonarEdition.SONARCLOUD);
+    MapSettings configured = new MapSettings().setProperty(SemSitterParser.EXECUTABLE_PROPERTY, "/prop/server");
+
+    assertThat(SemSitterParser.factoryFor(configured.asConfig(), community)).isEmpty();
+    assertThat(SemSitterParser.factoryFor(configured.asConfig(), cloud)).isPresent();
+    assertThat(SemSitterParser.factoryFor(configured.setProperty(SemSitterFlag.ENABLED_PROPERTY, "true").asConfig(), community)).isPresent();
+  }
+
   private SemSitterParser parser(JParser.Mode mode, JavaVersionImpl version, List<File> classpath, SemSitterParser.Launcher launcher) {
     return new SemSitterParser(mode, version, classpath, launcher, this::convert, project.resolve("no-jdk"));
   }

@@ -1633,6 +1633,100 @@ class SemSitterParityTest {
       """);
   }
 
+  @Test
+  void bounded_generic_casts_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("BoundedGenericCasts.java", """
+      import java.util.Collections;
+      import java.util.List;
+      import java.util.Map;
+
+      class BoundedGenericCasts {
+        static <T extends Number> List<T> numbers() {
+          return null;
+        }
+
+        static <T> List<List<T>> nested() {
+          return null;
+        }
+
+        static <T, U extends T> Map<T, U> pairs() {
+          return null;
+        }
+
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        void casts() {
+          Object a = (List) numbers();
+          Object b = (List) nested();
+          Object c = (Map) pairs();
+          Object d = (List) Collections.unmodifiableList(Collections.emptyList());
+          Object e = (Comparable) Collections.max(Collections.<String>emptyList());
+          Object f = (Iterable) Collections.singletonList("one");
+        }
+      }
+      """);
+  }
+
+  @Test
+  void enum_bodies_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("EnumBodies.java", """
+      class EnumBodies {
+        enum Operation {
+          PLUS {
+            @Override
+            int apply(int a, int b) {
+              return a + b;
+            }
+          },
+          MINUS {
+            @Override
+            int apply(int a, int b) {
+              return a - b;
+            }
+          };
+
+          abstract int apply(int a, int b);
+        }
+
+        int use(Operation operation) {
+          return operation.apply(1, 2) + Operation.valueOf("PLUS").apply(3, 4) + Operation.PLUS.compareTo(operation);
+        }
+      }
+      """);
+  }
+
+  @Test
+  void inherited_member_types_have_the_tree_of_the_ecj_frontend() throws Exception {
+    assertSameTree("InheritedMemberTypes.java", """
+      class InheritedMemberTypes {
+        static class Base {
+          static class Nested {
+            int value;
+          }
+
+          interface Callback {
+            void done();
+          }
+        }
+
+        static class Sub extends Base {
+        }
+
+        static class Deeper extends Sub implements Base.Callback {
+          public void done() {
+          }
+        }
+
+        Sub.Nested nested = new Sub.Nested();
+        Deeper.Nested deeper = new Deeper.Nested();
+
+        int use(Sub.Nested value, Deeper.Callback callback) {
+          callback.done();
+          return value.value + nested.value + deeper.value;
+        }
+      }
+      """, 21);
+  }
+
   /** The calls of a file: the method each one binds to and the type it yields, which is what the checks read. */
   private void assertSameCalls(String fileName, String source) throws Exception {
     InputFile input = file(fileName, source);

@@ -76,6 +76,14 @@ public final class SemSitterParser implements JParser {
     return factory(configuration, System::getenv, SemSitterAstConverter::convert);
   }
 
+  /** The factory of the SemSitter frontend when the analysis uses it: the flag is on, or a {@link BundledServer} is expected. */
+  public static Optional<JParserFactory> factoryFor(Configuration configuration, SonarRuntime runtime) {
+    if (SemSitterFlag.isEnabled(configuration) || BundledServer.isExpected(runtime)) {
+      return Optional.of(factory(configuration, runtime));
+    }
+    return Optional.empty();
+  }
+
   /** Like {@link #factory(Configuration)}, and falls back to the {@link BundledServer} where one is expected. */
   public static JParserFactory factory(Configuration configuration, SonarRuntime runtime) {
     return factory(configuration, System::getenv, SemSitterAstConverter::convert, BundledServer::extract, runtime);
