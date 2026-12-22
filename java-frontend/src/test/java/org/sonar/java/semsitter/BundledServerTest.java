@@ -145,7 +145,7 @@ class BundledServerTest {
   }
 
   @Test
-  void the_server_is_extracted_once_to_the_home_of_the_user() throws Exception {
+  void the_server_is_extracted_once_to_the_home_of_the_user() {
     String home = System.getProperty("user.home");
     System.setProperty("user.home", project.toString());
     try {

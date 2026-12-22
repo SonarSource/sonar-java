@@ -303,6 +303,8 @@ class InferenceTest {
     assertThat(inference.defaultedReturn(boxMethod("silent"), fixtures.object())).isNull();
     assertThat(inference.defaultedReturn(boxMethod("lost"), fixtures.object())).isNull();
     assertThat(inference.defaultedReturn(boxMethod("held"), fixtures.object())).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("get"), fixtures.object())).isNull();
+    assertThat(inference.defaultedReturn(boxMethod("fail", "java.util.function.Supplier"), fixtures.object())).isNull();
     assertThat(inference.defaultedReturn(unknown(), fixtures.object())).isNull();
   }
 
