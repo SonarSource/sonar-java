@@ -34,10 +34,12 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import javax.annotation.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.AnalysisProgress;
@@ -74,10 +76,21 @@ public final class SemSitterParser implements JParser {
     return factory(configuration, System::getenv, SemSitterAstConverter::convert);
   }
 
+  /** Like {@link #factory(Configuration)}, and falls back to the {@link BundledServer} where one is expected. */
+  public static JParserFactory factory(Configuration configuration, SonarRuntime runtime) {
+    return factory(configuration, System::getenv, SemSitterAstConverter::convert, BundledServer::extract, runtime);
+  }
+
   static JParserFactory factory(Configuration configuration, UnaryOperator<String> environment, DocumentConverter converter) {
+    return factory(configuration, environment, converter, bundledRuntime -> Optional.empty(), null);
+  }
+
+  static JParserFactory factory(Configuration configuration, UnaryOperator<String> environment, DocumentConverter converter,
+    Function<SonarRuntime, Optional<Path>> bundledServer, @Nullable SonarRuntime runtime) {
     String path = configuration.get(EXECUTABLE_PROPERTY)
       .filter(value -> !value.isBlank())
       .or(() -> Optional.ofNullable(environment.apply(EXECUTABLE_ENVIRONMENT)).filter(value -> !value.isBlank()))
+      .or(() -> runtime == null ? Optional.empty() : bundledServer.apply(runtime).map(Path::toString))
       .orElseThrow(() -> new IllegalStateException(
         "The SemSitter frontend is turned on by " + SemSitterFlag.ENABLED_PROPERTY + " but no SemSitter executable is known: set "
           + EXECUTABLE_PROPERTY + " or the environment variable " + EXECUTABLE_ENVIRONMENT));
