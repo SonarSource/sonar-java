@@ -321,9 +321,10 @@ final class LibraryMembers {
     method.declaredReturn(retType);
     if (!method.isStatic() && retType.has("args")) {
       JType plain = sema.factTypes().typeFromFact(retType, Map.of(), true);
-      if (!plain.isUnknown() && plain.isParameterized()
-        && plain.args.stream().noneMatch(argument -> argument.isCapture() || argument.isWildcard())) {
-        method.returnTypeSymbol(plain.symbol());
+      boolean open = plain.args.stream().anyMatch(argument -> argument.isCapture() || argument.isWildcard());
+      JType declared = open ? sema.factTypes().typeFromFact(retType, Map.of(), false) : plain;
+      if (!declared.isUnknown() && declared.isParameterized()) {
+        method.returnTypeSymbol(declared.symbol());
       }
     }
   }

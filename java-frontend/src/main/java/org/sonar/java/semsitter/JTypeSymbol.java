@@ -84,6 +84,8 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   }
 
   private Collection<Symbol> members;
+  private Collection<Symbol> parameterizedMembers;
+  private int parameterizedMembersRevision;
   private final MemberIndex memberIndex = new MemberIndex();
 
   @Nullable
@@ -259,7 +261,7 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   @Override
   public Collection<Symbol> memberSymbols() {
     if (generic != null) {
-      return generic.memberSymbols();
+      return parameterizedMembers();
     }
     if (members == null) {
       List<Symbol> resolved = new ArrayList<>();
@@ -276,6 +278,30 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     return members;
   }
 
+  /** The methods of the generic declaration as they read for this view's type arguments, as ECJ states the members of a parameterized type. */
+  private Collection<Symbol> parameterizedMembers() {
+    Collection<Symbol> declared = generic.memberSymbols();
+    if (!type().isParameterized()) {
+      return declared;
+    }
+    if (parameterizedMembers == null || parameterizedMembersRevision != sema.typeRevision()) {
+      List<Symbol> viewed = new ArrayList<>(declared.size());
+      boolean changed = false;
+      for (Symbol member : declared) {
+        Symbol view = viewOfMember(member);
+        changed |= view != member;
+        viewed.add(view);
+      }
+      parameterizedMembers = changed ? viewed : declared;
+      parameterizedMembersRevision = sema.typeRevision();
+    }
+    return parameterizedMembers;
+  }
+
+  private Symbol viewOfMember(Symbol member) {
+    return member instanceof JMethodSymbol method && !method.isStatic() ? sema.substitution().memberView(method, this) : member;
+  }
+
   @Override
   public Collection<Symbol> lookupSymbols(String name) {
     return new HashSet<>(membersNamed(name));
@@ -287,7 +313,8 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
    */
   public List<Symbol> membersNamed(String name) {
     if (generic != null) {
-      return generic.membersNamed(name);
+      List<Symbol> declared = generic.membersNamed(name);
+      return type().isParameterized() ? declared.stream().map(this::viewOfMember).toList() : declared;
     }
     if (members != null || id == null || isDeclaredInDocument()) {
       if (memberIndex.byName == null) {

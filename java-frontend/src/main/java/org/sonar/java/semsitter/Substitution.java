@@ -124,6 +124,31 @@ public final class Substitution {
     return same ? method : view;
   }
 
+  /** The type a method symbol returns: the wildcards of a returned type, not the captures a call expression has. */
+  public Type uncaptured(Type returned) {
+    if (!(returned instanceof JType type) || type.kind != JType.Kind.NAMED || type.args.stream().noneMatch(JType::isCapture)) {
+      return returned;
+    }
+    List<JType> arguments = type.args.stream().map(argument -> argument.isCapture() ? JType.wildcard(sema, (JType) argument.elementType()) : argument).toList();
+    return JType.named(sema, type.fullyQualifiedName(), arguments);
+  }
+
+  /**
+   * {@code method}, a member of the generic type {@code owner} views, with its parameters read for the type arguments of that view.
+   * The return type stays declared: callers compare return types by identity, which a fresh instantiation never satisfies.
+   */
+  JMethodSymbol memberView(JMethodSymbol method, JTypeSymbol owner) {
+    Type declaring = owner.type();
+    List<Type> parameters = invocationParameters(method, declaring, List.of());
+    Type returned = method.returnType().type();
+    if (!method.substitutes(parameters, returned)) {
+      return method;
+    }
+    JMethodSymbol view = method.withSignature(parameters, returned);
+    view.owner(owner);
+    return view;
+  }
+
   /**
    * The parameter types of {@code method} at one invocation: type variables of the owner are replaced by
    * the receiver's type arguments, and type variables of the method by the boxed type of the first argument
