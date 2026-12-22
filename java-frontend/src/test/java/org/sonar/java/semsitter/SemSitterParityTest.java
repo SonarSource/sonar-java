@@ -1796,6 +1796,74 @@ class SemSitterParityTest {
     assertSameTrees(21, List.of(declarations, uses));
   }
 
+  @Test
+  void a_name_imported_statically_from_two_classes_is_bound_to_the_most_specific_method() throws Exception {
+    List<String> calls = semSitterCalls("StaticImportOverloads.java", """
+      import static java.util.Objects.toString;
+      import static java.lang.Integer.toString;
+
+      class StaticImportOverloads {
+        String exact(int number) {
+          // The later import takes the primitive exactly, the earlier one only by boxing.
+          return toString(number);
+        }
+
+        String onlyObject(Object value) {
+          // Only the earlier import takes an arbitrary object.
+          return toString(value);
+        }
+      }
+      """);
+
+    assertThat(calls).hasSize(2);
+    assertThat(calls.get(0)).contains("call Integer.toString");
+    assertThat(calls.get(1)).contains("call Objects.toString");
+  }
+
+  @Test
+  void a_var_of_captured_arguments_and_a_constructor_reference_are_typed() throws Exception {
+    List<String> calls = semSitterCalls("CapturedGenericCall.java", """
+      import java.util.List;
+      import java.util.function.Supplier;
+      import java.util.stream.Collectors;
+      import java.util.stream.Stream;
+
+      class CapturedGenericCall {
+        static class Token<T> {
+          static Token<?> get(Class<?> type) {
+            return new Token<>();
+          }
+        }
+
+        static class Factory {
+          <T> Supplier<T> get(Token<T> token) {
+            return () -> null;
+          }
+        }
+
+        CapturedGenericCall(String value) {}
+
+        void wildcardArgument(Factory factory, Class<?> type) {
+          var supplier = factory.get(Token.get(type));
+          Runnable run = () -> supplier.get();
+        }
+
+        List<CapturedGenericCall> constructorReference() {
+          return Stream.of("a", "b").map(CapturedGenericCall::new).collect(Collectors.toList());
+        }
+      }
+      """);
+
+    assertThat(calls).contains(
+      "METHOD_INVOCATION @23:26 call Supplier.get truefalsefalse : java.lang.Object",
+      "METHOD_INVOCATION @27:12 call Stream.map truefalsefalse : java.util.stream.Stream",
+      "METHOD_INVOCATION @27:12 call Stream.collect truefalsefalse : java.util.List");
+  }
+
+  private List<String> semSitterCalls(String fileName, String source) throws Exception {
+    return calls(parseAll(semSitter(new JavaVersionImpl(21)), file(fileName, source)).get(0));
+  }
+
   /** The calls of a file: the method each one binds to and the type it yields, which is what the checks read. */
   private void assertSameCalls(String fileName, String source) throws Exception {
     InputFile input = file(fileName, source);
