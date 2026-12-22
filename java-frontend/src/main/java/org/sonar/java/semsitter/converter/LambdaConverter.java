@@ -20,6 +20,7 @@ import org.sonar.java.semsitter.JMethodSymbol;
 import org.sonar.java.semsitter.JSymbol;
 import org.sonar.java.semsitter.JType;
 import org.sonar.java.semsitter.JVariableSymbol;
+import org.sonar.java.semsitter.Substitution;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -178,7 +179,7 @@ final class LambdaConverter extends ConverterPart {
       return null;
     }
     Type returned = method.returnType().type();
-    if (sema.functionalInference().returnsClassVariable(method)) {
+    if (sema.functionalInference().returnsClassVariable(method) || (returned != null && Substitution.mentionsTypeVariable(returned))) {
       if (namesType(reference.expression())) {
         return sema.functionalInference().unboundReferenceResult(method, function);
       }

@@ -45,10 +45,14 @@ import org.sonar.java.model.expression.NewClassTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ArrayDimensionTree;
+import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
+import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
+import org.sonar.plugins.java.api.tree.LambdaExpressionTree;
 import org.sonar.plugins.java.api.tree.MemberSelectExpressionTree;
 import org.sonar.plugins.java.api.tree.ParameterizedTypeTree;
+import org.sonar.plugins.java.api.tree.ReturnStatementTree;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.TypeTree;
 import org.sonar.plugins.java.api.tree.VariableTree;
@@ -221,14 +225,40 @@ final class InvocationConverter extends ConverterPart {
         if (function != null) {
           typed.set(i, function);
         }
-      } else if (tree.arguments().get(i) instanceof LambdaExpressionTreeImpl lambda && lambda.body() instanceof ExpressionTree value && i < parameters.size()) {
-        Type function = sema.functionalInference().functionProducing(parameters.get(i), value.symbolType());
+      } else if (tree.arguments().get(i) instanceof LambdaExpressionTreeImpl lambda && i < parameters.size() && lambdaResult(lambda) instanceof Type value) {
+        Type function = sema.functionalInference().functionProducing(parameters.get(i), value);
         if (function != null) {
           typed.set(i, function);
         }
       }
     }
     return typed;
+  }
+
+  /** The type an expression lambda yields, or the one type every return of a block lambda yields; null when they differ. */
+  @Nullable
+  static Type lambdaResult(LambdaExpressionTreeImpl lambda) {
+    if (lambda.body() instanceof ExpressionTree value) {
+      return value.symbolType();
+    }
+    List<Type> returned = new ArrayList<>();
+    lambda.body().accept(new BaseTreeVisitor() {
+      @Override
+      public void visitReturnStatement(ReturnStatementTree tree) {
+        returned.add(tree.expression() == null ? Type.UNKNOWN : tree.expression().symbolType());
+      }
+
+      @Override
+      public void visitLambdaExpression(LambdaExpressionTree tree) {
+        // a nested lambda returns for itself
+      }
+
+      @Override
+      public void visitClass(ClassTree tree) {
+        // so do the methods of a local or anonymous class
+      }
+    });
+    return !returned.isEmpty() && returned.stream().allMatch(type -> !type.isUnknown() && type.equals(returned.get(0))) ? returned.get(0) : null;
   }
 
   /**
