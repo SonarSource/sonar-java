@@ -115,11 +115,11 @@ final class InvocationConverter extends ConverterPart {
     return tree;
   }
 
-  /** An unqualified call to a statically imported name binds the imported method unless an enclosing type declares it. */
+  /** An unqualified call to a statically imported name binds the imported method unless an enclosing type has a method of that name, which shadows the import. */
   private void bindStaticImport(IdentifierTreeImpl identifier, @Nullable ExpressionTree qualifier, List<Type> arguments, @Nullable String initialTarget) {
     if (qualifier == null && state.imports.staticImports.containsKey(identifier.name())) {
       boolean declaredHere = state.types.stream().filter(type -> !type.isUnknown())
-        .anyMatch(type -> sema.lookup().declaredMethod(type.type().fullyQualifiedName(), identifier.name(), arguments) != null);
+        .anyMatch(type -> sema.lookup().hasMethodNamed(type.type().fullyQualifiedName(), identifier.name()));
       if (!declaredHere) {
         List<String> owners = state.imports.staticImports.get(identifier.name());
         Symbol.MethodSymbol imported = owners.stream().map(owner -> sema.lookup().applicableMethod(owner, identifier.name(), arguments))
