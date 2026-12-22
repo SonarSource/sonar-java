@@ -33,6 +33,7 @@ class ParameterizedMembersTest {
     library(BOX, "\"typeParameters\": 1, \"typeVars\": [\"T\"], \"typeVarBounds\": [[{\"id\": \"java.lang.Object\", \"args\": []}]]",
       member("put", "(Ljava/lang/Object;)Z", "\"paramVars\": [\"c0\"], \"paramTypes\": [" + T + "], \"retType\": {\"id\": \"boolean\"}"),
       member("size", "()I", "\"retType\": {\"id\": \"int\"}"),
+      member("of", "(Ljava/lang/Object;)Llib/Box;", "\"static\": true, \"typeVars\": [\"E\"], \"paramVars\": [\"m0\"], \"paramTypes\": [{\"id\": \"E\", \"kind\": \"typevar\"}]"),
       member("type", "()Ljava/lang/Class;", "\"retType\": {\"id\": \"java.lang.Class\", \"args\": [{\"kind\": \"wildcard\"}]}")));
 
   @Test
@@ -52,6 +53,18 @@ class ParameterizedMembersTest {
     // A raw use keeps the declared parameters
     assertThat(generic.memberSymbols()).isSameAs(fixtures.type(BOX).symbol().memberSymbols());
     assertThat(named(generic, "put").parameterTypes()).containsExactly(fixtures.object());
+  }
+
+  @Test
+  void a_static_method_of_a_parameterized_view_is_the_declared_one_and_views_follow_type_changes() {
+    JTypeSymbol view = (JTypeSymbol) fixtures.type(BOX, fixtures.integer()).symbol();
+    JTypeSymbol generic = (JTypeSymbol) fixtures.type(BOX).symbol();
+
+    assertThat(named(view, "of")).isSameAs(named(generic, "of"));
+    assertThat(view.membersNamed("of")).containsExactly(named(generic, "of"));
+    assertThat(named(view, "put").parameterTypes()).containsExactly(fixtures.integer());
+    fixtures.sema.invalidateTypeCaches();
+    assertThat(named(view, "put").parameterTypes()).containsExactly(fixtures.integer());
   }
 
   @Test
