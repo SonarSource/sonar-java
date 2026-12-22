@@ -72,7 +72,7 @@ final class LambdaConverter extends ConverterPart {
 
   void bindLambdaParameterOwner(LambdaExpressionTreeImpl lambda, Type target) {
     JMethodSymbol functional = sema.lookup().functionalMethod(target);
-    if (functional == null || functional.parameterTypes().size() != lambda.parameters().size()) {
+    if (functional == null || functional.erasedParameterTypes().size() != lambda.parameters().size()) {
       return;
     }
     List<Type> substituted = sema.substitution().invocationParameters(functional, target, List.of());
@@ -104,7 +104,7 @@ final class LambdaConverter extends ConverterPart {
       if (parameter.type() instanceof InferedTypeTree inferred && inferred.symbolType().isUnknown() && type != null && !type.isUnknown()) {
         ascribe(inferred, type);
       }
-      types.add(type == null || type.isUnknown() ? functional.parameterTypes().get(i) : type);
+      types.add(type == null || type.isUnknown() ? functional.erasedParameterTypes().get(i) : type);
     }
     return types;
   }
@@ -256,7 +256,7 @@ final class LambdaConverter extends ConverterPart {
     List<Symbol.MethodSymbol> candidates = patternType.symbol().lookupSymbols("<init>").stream()
       .filter(Symbol.MethodSymbol.class::isInstance)
       .map(Symbol.MethodSymbol.class::cast)
-      .filter(ctor -> ctor.parameterTypes().size() == arity)
+      .filter(ctor -> JMethodSymbol.erasedParameters(ctor).size() == arity)
       .toList();
     if (candidates.isEmpty()) {
       return List.of();
@@ -264,7 +264,7 @@ final class LambdaConverter extends ConverterPart {
     List<List<Type>> substituted = candidates.stream()
       .map(ctor -> ctor instanceof JMethodSymbol jm
         ? sema.substitution().invocationParameters(jm, patternType, List.of())
-        : ctor.parameterTypes().stream().map(t -> sema.substitution().asMemberOf(t, patternType)).toList())
+        : JMethodSymbol.erasedParameters(ctor).stream().map(t -> sema.substitution().asMemberOf(t, patternType)).toList())
       .toList();
     if (substituted.size() == 1) {
       return substituted.get(0);

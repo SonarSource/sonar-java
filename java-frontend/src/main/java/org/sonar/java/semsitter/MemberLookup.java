@@ -167,7 +167,7 @@ public final class MemberLookup {
       return null;
     }
     List<Symbol.MethodSymbol> sameArity = candidates.stream()
-      .filter(method -> method.isVarArgsMethod() ? (arguments.size() >= (method.parameterTypes().size() - 1)) : (method.parameterTypes().size() == arguments.size()))
+      .filter(method -> method.isVarArgsMethod() ? (arguments.size() >= (JMethodSymbol.erasedParameters(method).size() - 1)) : (JMethodSymbol.erasedParameters(method).size() == arguments.size()))
       .toList();
     if (sameArity.size() == 1) {
       return sameArity.get(0);
@@ -176,7 +176,7 @@ public final class MemberLookup {
   }
 
   public boolean takesNoFunction(Symbol.MethodSymbol method, Set<Integer> functions) {
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = JMethodSymbol.erasedParameters(method);
     for (int index : functions) {
       if (index >= parameters.size()) {
         continue;
@@ -192,7 +192,7 @@ public final class MemberLookup {
 
   /** ECJ leaves a call unresolved when no declaration takes this many arguments, rather than guessing one. */
   public static boolean arityMatches(Symbol.MethodSymbol method, int argumentCount) {
-    int parameters = method.parameterTypes().size();
+    int parameters = JMethodSymbol.erasedParameters(method).size();
     return method.isVarArgsMethod() ? (argumentCount >= (parameters - 1)) : (argumentCount == parameters);
   }
 
@@ -214,9 +214,9 @@ public final class MemberLookup {
       .collect(Collectors.toSet());
     Map<String, JMethodSymbol> found = new LinkedHashMap<>();
     for (JMethodSymbol method : all) {
-      if (method.isAbstract() && !OBJECT_METHODS.contains(method.name() + "/" + method.parameterTypes().size())
+      if (method.isAbstract() && !OBJECT_METHODS.contains(method.name() + "/" + method.erasedParameterTypes().size())
         && !overridden.contains(method.signature())) {
-        found.putIfAbsent(method.name() + method.parameterTypes().stream().map(param -> param.erasure().fullyQualifiedName()).toList(), method);
+        found.putIfAbsent(method.name() + method.erasedParameterTypes().stream().map(param -> param.erasure().fullyQualifiedName()).toList(), method);
       }
     }
     JMethodSymbol single = found.size() == 1 ? found.values().iterator().next() : null;

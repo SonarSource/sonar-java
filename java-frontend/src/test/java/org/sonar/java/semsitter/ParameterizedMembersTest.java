@@ -54,9 +54,10 @@ class ParameterizedMembersTest {
     // A method without type variables stays the declared symbol
     assertThat(named(view, "size")).isSameAs(named(generic, "size"));
 
-    // A raw use keeps the declared parameters
+    // The generic declaration keeps the declared parameters, with their type variable; the descriptor reads them erased
     assertThat(generic.memberSymbols()).isSameAs(fixtures.type(BOX).symbol().memberSymbols());
-    assertThat(named(generic, "put").parameterTypes()).containsExactly(fixtures.object());
+    assertThat(named(generic, "put").parameterTypes()).hasSize(1).allMatch(org.sonar.plugins.java.api.semantic.Type::isTypeVar);
+    assertThat(((JMethodSymbol) named(generic, "put")).erasedParameterTypes()).containsExactly(fixtures.object());
   }
 
   @Test

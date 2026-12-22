@@ -168,12 +168,12 @@ final class OverriddenMethods {
   }
 
   private boolean sameSignature(JMethodSymbol other, @Nullable Type declaring) {
-    List<Type> theirs = other.parameterTypes();
-    if (symbol.parameterTypes().size() != theirs.size()) {
+    List<Type> theirs = other.erasedParameterTypes();
+    if (symbol.erasedParameterTypes().size() != theirs.size()) {
       return false;
     }
-    for (int i = 0; i < symbol.parameterTypes().size(); i++) {
-      String mine = symbol.parameterTypes().get(i).erasure().fullyQualifiedName();
+    for (int i = 0; i < symbol.erasedParameterTypes().size(); i++) {
+      String mine = symbol.erasedParameterTypes().get(i).erasure().fullyQualifiedName();
       boolean same = mine.equals(theirs.get(i).erasure().fullyQualifiedName())
         || (declaring != null && (mine.equals(sema.substitution().asMemberOf(theirs.get(i), declaring).erasure().fullyQualifiedName())
           || viaClassVariable(other, i, declaring, mine)));

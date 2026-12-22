@@ -172,7 +172,7 @@ final class ExpressionConverter extends ConverterPart {
       if (inferred != null) {
         retargetInvocation(call, generic, inferred);
         List<Type> parameters = sema.functionalInference().targetedParameters(generic, target);
-        if (parameters != null && parameters.size() == generic.parameterTypes().size()) {
+        if (parameters != null && parameters.size() == generic.erasedParameterTypes().size()) {
           ascribeArguments(generic, parameters, call.arguments());
         }
       }
@@ -211,7 +211,7 @@ final class ExpressionConverter extends ConverterPart {
   }
 
   private void retargetInvocation(MethodInvocationTreeImpl call, JMethodSymbol generic, Type returned) {
-    JMethodSymbol view = sema.substitution().invocationView(generic, generic.owner().type(), generic.parameterTypes(), returned);
+    JMethodSymbol view = sema.substitution().invocationView(generic, generic.owner().type(), generic.erasedParameterTypes(), returned);
     bindMethod(call, view);
     ascribe(call, returned);
     IdentifierTreeImpl identifier = invocationIdentifier(call);
@@ -264,7 +264,7 @@ final class ExpressionConverter extends ConverterPart {
   }
 
   void ascribeArguments(Symbol.MethodSymbol method, List<ExpressionTree> arguments) {
-    ascribeArguments(method, method.parameterTypes(), arguments);
+    ascribeArguments(method, JMethodSymbol.erasedParameters(method), arguments);
   }
 
   /** Types the arguments from the declared parameters, substituted for the receiver's type arguments when the call is generic. */

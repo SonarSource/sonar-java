@@ -371,7 +371,7 @@ final class InvocationConverter extends ConverterPart {
     }
     inferDiamondFromArguments(tree, constructor);
     List<Type> parameters = sema.substitution().invocationParameters(constructor, tree.identifier().symbolType(), argumentTypes(tree.arguments()));
-    if (!parameters.equals(constructor.parameterTypes())) {
+    if (!parameters.equals(constructor.erasedParameterTypes())) {
       JMethodSymbol view = sema.substitution().invocationView(constructor, tree.identifier().symbolType(), parameters, constructor.returnType().type());
       if (view != constructor && !constructor.isParametrizedMethod()) {
         // the class arguments written at the call do not make the constructor generic

@@ -1966,6 +1966,60 @@ class SemSitterParityTest {
       """);
   }
 
+  @Test
+  void library_methods_declare_their_generic_parameters() throws Exception {
+    List<InputFile> inputs = List.of(
+      file("q/Holder.java", """
+        package q;
+        import java.util.List;
+        public class Holder<R extends Number> {
+          public Holder(Holder<?> other) {}
+        }
+        """),
+      file("p/A.java", """
+        package p;
+        import java.util.Collections;
+        import java.util.List;
+        import java.util.Objects;
+        import q.Holder;
+        class A extends Holder<Integer> {
+          A(Holder<?> other) {
+            super(other);
+          }
+          Object f(Holder<Integer> holder, List<String> names) {
+            Objects.requireNonNull(names);
+            return Collections.singletonList(holder);
+          }
+        }
+        """));
+    JavaVersionImpl version = new JavaVersionImpl(21);
+    List<String> expected = parameterReadings(parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), inputs));
+    List<String> actual = parameterReadings(parseAll(semSitter(version), inputs));
+    assertThat(expected).contains("requireNonNull [T] [true]", "singletonList [T] [true]");
+    assertThat(actual).containsExactlyInAnyOrderElementsOf(expected);
+  }
+
+  private static List<String> parameterReadings(List<JParseResult> results) throws Exception {
+    List<String> lines = new ArrayList<>();
+    for (JParseResult result : results) {
+      new BaseTreeVisitor() {
+        @Override
+        public void visitMethodInvocation(MethodInvocationTree tree) {
+          Symbol.MethodSymbol called = tree.methodSymbol();
+          if (!called.isUnknown()) {
+            for (Symbol member : called.owner().type().symbol().lookupSymbols(called.name())) {
+              if (member instanceof Symbol.MethodSymbol method && method.parameterTypes().size() == tree.arguments().size()) {
+                lines.add(method.name() + " " + method.parameterTypes() + " " + method.parameterTypes().stream().map(Type::isTypeVar).toList());
+              }
+            }
+          }
+          super.visitMethodInvocation(tree);
+        }
+      }.visitCompilationUnit((CompilationUnitTree) result.get());
+    }
+    return lines;
+  }
+
   private List<String> semSitterCalls(String fileName, String source) throws Exception {
     return calls(parseAll(semSitter(new JavaVersionImpl(21)), file(fileName, source)).get(0));
   }

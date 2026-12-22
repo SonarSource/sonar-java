@@ -155,7 +155,7 @@ public final class Substitution {
    * they are inferred from.
    */
   public List<Type> invocationParameters(JMethodSymbol method, @Nullable Type receiver, List<Type> arguments) {
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = method.erasedParameterTypes();
     List<String> variables = parameterVariables(method);
     if (variables.size() != parameters.size()) {
       return parameters;
@@ -330,7 +330,7 @@ public final class Substitution {
     if (!sema.declaresType(ownerFqn)) {
       return null;
     }
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = method.erasedParameterTypes();
     for (JsonObject member : sema.lookup().membersNamed(ownerFqn, method.name())) {
       String descriptor = text(member, "desc");
       if (descriptor != null && member.has(PARAM_VARS) && member.get(PARAM_VARS).isJsonArray()
