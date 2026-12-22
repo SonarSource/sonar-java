@@ -1126,6 +1126,741 @@ class SemSitterParityTest {
     assertThatThrownBy(actual.get(1)::get).isInstanceOf(com.sonar.sslr.api.RecognitionException.class);
   }
 
+  @Test
+  void calls_in_a_class_body_keep_the_type_arguments_of_the_supertype_written_in_its_header() throws Exception {
+    assertSameCalls("InheritedGenericCalls.java", """
+      import java.util.Collections;
+      import java.util.List;
+
+      abstract class Codec {
+        abstract static class AbstractBuilder<T, B extends AbstractBuilder<T, B>> {
+          private int block;
+
+          B setBlockSize(int size) {
+            this.block = size;
+            return asThis();
+          }
+
+          B asThis() {
+            return (B) this;
+          }
+        }
+      }
+
+      class Base16 extends Codec {
+        static class Builder extends AbstractBuilder<Base16, Builder> {
+          Builder() {
+            setBlockSize(2);
+          }
+
+          Builder lowerCase() {
+            return setBlockSize(1);
+          }
+        }
+
+        List<String> none() {
+          return Collections.emptyList();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void a_type_variable_has_the_class_it_is_bounded_by_as_its_super_class() throws Exception {
+    assertSameCalls("TypeVariableBounds.java", """
+      import java.util.HashSet;
+      import java.util.List;
+      import java.util.stream.Stream;
+
+      public class TypeVariableBounds {
+        abstract static class Node {
+          @Override
+          public boolean equals(Object o) {
+            return this == o;
+          }
+
+          @Override
+          public int hashCode() {
+            return System.identityHashCode(this);
+          }
+        }
+
+        static class Element extends Node {}
+
+        static void collect(List<Element> roots, List<Element> elements) {
+          HashSet<Element> seen = new HashSet<>();
+          for (Element root : roots) {
+            Stream.of(root)
+              .filter(seen::add)
+              .forEach(elements::add);
+          }
+        }
+
+        static <E extends Element> int indexInList(Element search, List<E> elements) {
+          for (int i = 0; i < elements.size(); i++) {
+            if (elements.get(i) == search) {
+              return i;
+            }
+          }
+          return -1;
+        }
+
+        static <T extends Node> Stream<T> stream(Element root, Stream<T> candidates, boolean web) {
+          if (web) {
+            candidates = candidates.filter(node -> node != root);
+          }
+          return candidates;
+        }
+      }
+      """);
+  }
+
+  @Test
+  void a_method_of_the_enclosing_type_shadows_a_static_import_of_the_same_name() throws Exception {
+    assertSameCalls("ShadowedStaticImport.java", """
+      import static java.util.Objects.requireNonNull;
+
+      class ShadowedStaticImport {
+        <T> T requireNonNull(Class<?> type) {
+          return null;
+        }
+
+        void use(Object value) {
+        }
+
+        void m() {
+          String direct = requireNonNull(String.class);
+          use(requireNonNull(Integer.class));
+        }
+      }
+      """);
+  }
+
+  @Test
+  void a_case_label_has_the_tree_of_the_ecj_frontend() throws Exception {
+    assertSameTree("SwitchOnEnum.java", """
+      import java.util.concurrent.TimeUnit;
+
+      class SwitchOnEnum {
+        int rank(TimeUnit unit) {
+          switch (unit) {
+            case SECONDS:
+              return 1;
+            case MINUTES:
+              return 2;
+            default:
+              return 0;
+          }
+        }
+      }
+      """, 21);
+  }
+
+  @Test
+  void a_bound_method_reference_returning_a_class_type_variable_is_typed_by_its_receiver() throws Exception {
+    assertSameCalls("MethodReferenceResults.java", """
+      import java.util.Collection;
+      import java.util.List;
+      import java.util.stream.Collectors;
+
+      class MethodReferenceResults {
+        List<String> boundToParameterizedVariable(List<String> names, Collection<Integer> indexes) {
+          return indexes.stream().map(names::get).collect(Collectors.toList());
+        }
+
+        List<String> boundToClassLiteral(Collection<Object> values) {
+          return values.stream().filter(String.class::isInstance).map(String.class::cast).collect(Collectors.toList());
+        }
+
+        List<Object> boundToWildcardReceiver(List<?> items, Collection<Integer> indexes) {
+          return indexes.stream().map(items::get).collect(Collectors.toList());
+        }
+      }
+      """);
+  }
+
+  @Test
+  void a_constructor_overrides_the_superclass_constructor_of_the_same_parameters() throws Exception {
+    assertSameTree("ConstructorOverrides.java", """
+      class ConstructorOverrides {
+        static class Failure extends RuntimeException {
+          public Failure(String message) {
+            super(message);
+          }
+
+          protected Failure(String message, Throwable cause) {
+            super(message, cause);
+          }
+
+          Failure(int code) {
+            super("code " + code);
+          }
+        }
+
+        static class Same extends Failure {
+          public Same(String message) {
+            super(message);
+          }
+
+          public Same(String message, Throwable cause) {
+            super(message, cause);
+          }
+
+          Same(int code) {
+            super(code);
+          }
+        }
+
+        static class Narrower extends RuntimeException {
+          protected Narrower(String message) {
+            super(message);
+          }
+
+          public Narrower(Throwable cause, String message) {
+            super(message, cause);
+          }
+        }
+      }
+      """, 21);
+  }
+
+  @Test
+  void the_parameters_of_a_functional_method_inherited_through_a_parameterized_interface_are_substituted() throws Exception {
+    assertSameCalls("InheritedFunctionalMethods.java", """
+      public class InheritedFunctionalMethods {
+        interface JsonWriter {
+          StringBuilder getStringBuilder();
+        }
+
+        interface Event {
+          String getName();
+        }
+
+        @FunctionalInterface
+        interface TemplateResolver<V> {
+          default boolean isResolvable(V value) {
+            return true;
+          }
+
+          void resolve(V value, JsonWriter jsonWriter);
+
+          default void resolve(V value, JsonWriter jsonWriter, boolean succeedingEntry) {
+            resolve(value, jsonWriter);
+          }
+        }
+
+        interface EventResolver extends TemplateResolver<Event> { }
+
+        static final EventResolver INHERITED = (event, jsonWriter) -> {
+          StringBuilder buffer = jsonWriter.getStringBuilder();
+          String name = event.getName();
+          buffer.append(name);
+        };
+
+        static final TemplateResolver<Event> DIRECT = (event, jsonWriter) -> {
+          StringBuilder buffer = jsonWriter.getStringBuilder();
+          String name = event.getName();
+          buffer.append(name);
+        };
+      }
+      """);
+  }
+
+  @Test
+  void a_generic_call_without_a_target_type_infers_object_for_its_open_type_variables() throws Exception {
+    assertSameCalls("GenericCallWithoutTarget.java", """
+      import java.util.Collections;
+      import java.util.List;
+
+      class GenericCallWithoutTarget {
+
+        interface Holder<T> {
+        }
+
+        static <T> Holder<T> holder(int index) {
+          return null;
+        }
+
+        static <T> List<T> empty() {
+          return null;
+        }
+
+        void casts() {
+          Object a = (Holder) holder(0);
+          Object b = (List) empty();
+          Object c = (List) Collections.emptyList();
+          Object d = (List) Collections.<String>emptyList();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void an_enum_constant_keeps_its_annotations() throws Exception {
+    assertSameTree("DeprecatedEnumConstants.java", """
+      enum DeprecatedEnumConstants {
+        @Deprecated
+        OLD,
+        CURRENT;
+
+        static final DeprecatedEnumConstants DEFAULT = OLD;
+
+        boolean isOld(DeprecatedEnumConstants other) {
+          return other == DeprecatedEnumConstants.OLD;
+        }
+      }
+      """, 21);
+  }
+
+  @Test
+  void raw_receivers_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("RawReceivers.java", """
+      import java.util.ArrayList;
+      import java.util.Arrays;
+      import java.util.List;
+      import java.util.Map;
+      import java.util.HashMap;
+
+      class RawReceivers {
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        void raw(List list, Map map, ArrayList<String> typed) {
+          Object[] array = list.toArray(new String[0]);
+          Object first = list.get(0);
+          list.add("a");
+          Object entries = map.entrySet();
+          map.put("k", "v");
+          Object stream = list.stream();
+          List<String> copy = Arrays.asList(typed.toArray(new String[0]));
+          HashMap raw = new HashMap();
+          raw.put(1, 2);
+          Object keys = raw.keySet();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void block_lambdas_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("BlockLambdas.java", """
+      import java.util.List;
+      import java.util.Optional;
+      import java.util.concurrent.Callable;
+      import java.util.function.Function;
+      import java.util.function.Supplier;
+      import java.util.stream.Collectors;
+
+      class BlockLambdas {
+        <T> T call(Callable<T> callable) throws Exception {
+          return callable.call();
+        }
+
+        <T> T supply(Supplier<T> supplier) {
+          return supplier.get();
+        }
+
+        List<String> lambdas(List<String> names, boolean flag) throws Exception {
+          String a = call(() -> {
+            return "x";
+          });
+          Integer c = supply(() -> {
+            Supplier<Integer> nested = () -> 1;
+            return nested.get();
+          });
+          Optional<String> d = Optional.of("v").map(v -> {
+            return v + "!";
+          });
+          return names.stream().map(name -> {
+            String trimmed = name.trim();
+            return trimmed.isEmpty() ? "?" : trimmed;
+          }).collect(Collectors.toList());
+        }
+      }
+      """);
+  }
+
+  @Test
+  void constructor_chains_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("ConstructorChains.java", """
+      class ConstructorChains {
+        static class Base {
+          Base(String message) {}
+          protected Base(int code, Throwable cause) {}
+        }
+
+        static class Derived extends Base {
+          Derived(String message) {
+            super(message);
+          }
+
+          Derived(int code, Throwable cause) {
+            super(code, cause);
+          }
+        }
+
+        enum Level {
+          LOW("l"), HIGH("h", 2);
+
+          Level(String code) {}
+
+          Level(String code, int weight) {}
+        }
+
+        static class Outer {
+          class Inner extends Base {
+            Inner() {
+              super("inner");
+            }
+          }
+
+          Object anonymous() {
+            return new Base("anonymous") {
+            };
+          }
+        }
+      }
+      """);
+  }
+
+  @Test
+  void inherited_generics_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("InheritedGenerics.java", """
+      import java.util.ArrayList;
+      import java.util.Collection;
+      import java.util.List;
+      import java.util.function.BiFunction;
+      import java.util.function.Function;
+
+      class InheritedGenerics {
+        interface Mapper<A, B> extends Function<A, B> {
+        }
+
+        interface Combiner<A> extends BiFunction<A, A, A> {
+        }
+
+        interface Source<T> extends Collection<T> {
+        }
+
+        static class Names extends ArrayList<String> {
+        }
+
+        int use(Source<String> source, Names names, Mapper<String, Integer> mapper, Combiner<Integer> combiner) {
+          int total = mapper.apply("abc") + combiner.apply(1, 2);
+          String joined = "a" + "b";
+          for (String each : source) {
+            total += each.length();
+          }
+          names.add(joined);
+          return total + names.get(0).length() + source.size();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void generic_calls_without_target_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("GenericCallsWithoutTarget.java", """
+      import java.util.Collections;
+      import java.util.List;
+      import java.util.Map;
+
+      class GenericCallsWithoutTarget {
+        static <T extends Comparable<T>> List<T> sorted() {
+          return null;
+        }
+
+        static <K, V> Map<K, V> mapOf() {
+          return null;
+        }
+
+        static <T> T first(List<? extends T> list) {
+          return null;
+        }
+
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        void casts() {
+          Object a = (Map) mapOf();
+          Object b = (List) sorted();
+          Object c = (Map) Collections.emptyMap();
+          Object e = (List<String>) Collections.emptyList();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void enum_annotations_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("EnumAnnotations.java", """
+      import java.lang.annotation.Retention;
+      import java.lang.annotation.RetentionPolicy;
+
+      class EnumAnnotations {
+        @Retention(RetentionPolicy.RUNTIME)
+        @interface Uses {
+          Mode[] value();
+        }
+
+        enum Mode {
+          @Deprecated
+          OLD,
+          CURRENT
+        }
+
+        interface Constants {
+          int LIMIT = 3;
+        }
+
+        @Uses({Mode.OLD, Mode.CURRENT})
+        int use() {
+          return Constants.LIMIT + Mode.CURRENT.ordinal();
+        }
+      }
+      """);
+  }
+
+  @Test
+  void bounded_generic_casts_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("BoundedGenericCasts.java", """
+      import java.util.Collections;
+      import java.util.List;
+      import java.util.Map;
+
+      class BoundedGenericCasts {
+        static <T extends Number> List<T> numbers() {
+          return null;
+        }
+
+        static <T> List<List<T>> nested() {
+          return null;
+        }
+
+        static <T, U extends T> Map<T, U> pairs() {
+          return null;
+        }
+
+        static <T> Map<String, T> keyed() {
+          return null;
+        }
+
+        static <T> T identity() {
+          return null;
+        }
+
+        static <T> List<String> fixed() {
+          return null;
+        }
+
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        void casts() {
+          Object a = (List) numbers();
+          Object b = (List) nested();
+          Object c = (Map) pairs();
+          Object d = (List) Collections.unmodifiableList(Collections.emptyList());
+          Object e = (Comparable) Collections.max(Collections.<String>emptyList());
+          Object f = (Iterable) Collections.singletonList("one");
+          Object g = (Map) keyed();
+          Object h = (Object) identity();
+          Object i = (List) fixed();
+          Object j = (Object) java.util.Arrays.asList("a");
+          Object k = (Object) java.util.Optional.empty();
+          Object l = (Object) String.valueOf(1);
+        }
+      }
+      """);
+  }
+
+  @Test
+  void enum_bodies_have_the_calls_of_the_ecj_frontend() throws Exception {
+    assertSameCalls("EnumBodies.java", """
+      class EnumBodies {
+        enum Operation {
+          PLUS {
+            @Override
+            int apply(int a, int b) {
+              return a + b;
+            }
+          },
+          MINUS {
+            @Override
+            int apply(int a, int b) {
+              return a - b;
+            }
+          };
+
+          abstract int apply(int a, int b);
+        }
+
+        int use(Operation operation) {
+          return operation.apply(1, 2) + Operation.valueOf("PLUS").apply(3, 4) + Operation.PLUS.compareTo(operation);
+        }
+      }
+      """);
+  }
+
+  @Test
+  void inherited_member_types_have_the_tree_of_the_ecj_frontend() throws Exception {
+    assertSameTree("InheritedMemberTypes.java", """
+      class InheritedMemberTypes {
+        static class Base {
+          static class Nested {
+            int value;
+          }
+
+          interface Callback {
+            void done();
+          }
+        }
+
+        static class Sub extends Base {
+        }
+
+        static class Deeper extends Sub implements Base.Callback {
+          public void done() {
+          }
+        }
+
+        Sub.Nested nested = new Sub.Nested();
+        Deeper.Nested deeper = new Deeper.Nested();
+
+        int use(Sub.Nested value, Deeper.Callback callback) {
+          callback.done();
+          return value.value + nested.value + deeper.value;
+        }
+      }
+      """, 21);
+  }
+
+  @Test
+  void constants_of_other_files_have_the_tree_of_the_ecj_frontend() throws Exception {
+    InputFile declarations = file("p/Declarations.java", """
+      package p;
+
+      public class Declarations {
+        public enum Color {
+          RED, GREEN;
+
+          public static final Color DEFAULT = RED;
+        }
+
+        public interface Limits {
+          int MAX = 3;
+        }
+
+        @Deprecated
+        public enum Legacy {
+          @Deprecated
+          OLD, NEW
+        }
+
+        public @interface Marks {
+          Color[] value();
+        }
+      }
+      """);
+    InputFile uses = file("p/Uses.java", """
+      package p;
+
+      import p.Declarations.Color;
+      import p.Declarations.Legacy;
+      import p.Declarations.Limits;
+      import p.Declarations.Marks;
+
+      class Uses {
+        @Marks({Color.RED, Color.GREEN})
+        int use(Color color, Legacy legacy) {
+          switch (color) {
+            case RED:
+              return Limits.MAX;
+            default:
+              return legacy == Legacy.OLD ? Color.DEFAULT.ordinal() : 0;
+          }
+        }
+      }
+      """);
+
+    assertSameTrees(21, List.of(declarations, uses));
+  }
+
+  @Test
+  void a_name_imported_statically_from_two_classes_is_bound_to_the_most_specific_method() throws Exception {
+    List<String> calls = semSitterCalls("StaticImportOverloads.java", """
+      import static java.util.Objects.toString;
+      import static java.lang.Integer.toString;
+
+      class StaticImportOverloads {
+        String exact(int number) {
+          // The later import takes the primitive exactly, the earlier one only by boxing.
+          return toString(number);
+        }
+
+        String onlyObject(Object value) {
+          // Only the earlier import takes an arbitrary object.
+          return toString(value);
+        }
+      }
+      """);
+
+    assertThat(calls).hasSize(2);
+    assertThat(calls.get(0)).contains("call Integer.toString");
+    assertThat(calls.get(1)).contains("call Objects.toString");
+  }
+
+  @Test
+  void a_var_of_captured_arguments_and_a_constructor_reference_are_typed() throws Exception {
+    List<String> calls = semSitterCalls("CapturedGenericCall.java", """
+      import java.util.List;
+      import java.util.function.Supplier;
+      import java.util.stream.Collectors;
+      import java.util.stream.Stream;
+
+      class CapturedGenericCall {
+        static class Token<T> {
+          static Token<?> get(Class<?> type) {
+            return new Token<>();
+          }
+        }
+
+        static class Factory {
+          <T> Supplier<T> get(Token<T> token) {
+            return () -> null;
+          }
+        }
+
+        CapturedGenericCall(String value) {}
+
+        void wildcardArgument(Factory factory, Class<?> type) {
+          var supplier = factory.get(Token.get(type));
+          Runnable run = () -> supplier.get();
+        }
+
+        List<CapturedGenericCall> constructorReference() {
+          return Stream.of("a", "b").map(CapturedGenericCall::new).collect(Collectors.toList());
+        }
+      }
+      """);
+
+    assertThat(calls).contains(
+      "METHOD_INVOCATION @23:26 call Supplier.get truefalsefalse : java.lang.Object",
+      "METHOD_INVOCATION @27:12 call Stream.map truefalsefalse : java.util.stream.Stream",
+      "METHOD_INVOCATION @27:12 call Stream.collect truefalsefalse : java.util.List");
+  }
+
+  private List<String> semSitterCalls(String fileName, String source) throws Exception {
+    return calls(parseAll(semSitter(new JavaVersionImpl(21)), file(fileName, source)).get(0));
+  }
+
+  /** The calls of a file: the method each one binds to and the type it yields, which is what the checks read. */
+  private void assertSameCalls(String fileName, String source) throws Exception {
+    InputFile input = file(fileName, source);
+    JavaVersionImpl version = new JavaVersionImpl(21);
+    List<String> expected = calls(parseAll(JDTParser.create(JParser.Mode.BATCH, version, List.of(), false, true), input).get(0));
+    List<String> actual = calls(parseAll(semSitter(version), input).get(0));
+    assertThat(actual).containsExactlyElementsOf(expected);
+  }
+
+  private static List<String> calls(JParseResult result) throws Exception {
+    return describe(result).stream().filter(line -> line.startsWith("METHOD_INVOCATION")).toList();
+  }
+
   private void assertSameTree(String source) throws Exception {
     assertSameTree(source, 21);
   }

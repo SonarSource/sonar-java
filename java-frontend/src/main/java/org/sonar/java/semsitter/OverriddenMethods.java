@@ -44,8 +44,7 @@ final class OverriddenMethods {
 
   List<MethodSymbol> find() {
     if (!(symbol.owner() instanceof JTypeSymbol typeSymbol)
-      || symbol.isUnknown() || symbol.isStatic() || symbol.isPrivate()
-      || SemaFacts.CONSTRUCTOR_NAME.equals(symbol.name())) {
+      || symbol.isUnknown() || symbol.isStatic() || symbol.isPrivate()) {
       return List.of();
     }
     List<MethodSymbol> found = new ArrayList<>();
@@ -76,7 +75,7 @@ final class OverriddenMethods {
 
   private void match(List<MethodSymbol> found, JTypeSymbol parent, @Nullable Type declaring) {
     for (Symbol member : parent.membersNamed(symbol.name())) {
-      if (member instanceof JMethodSymbol method && !method.isStatic() && !method.isPrivate() && sameSignature(method, declaring)) {
+      if (member instanceof JMethodSymbol method && !method.isStatic() && !method.isPrivate() && visibleOverride(method, parent) && sameSignature(method, declaring)) {
         found.add(withWrittenTypeArgument(method, declaring));
         return;
       }
@@ -144,6 +143,28 @@ final class OverriddenMethods {
   private boolean viaClassVariable(JMethodSymbol library, int index, Type declaring, String mine) {
     Type argument = sema.substitution().classVariableArgument(library, index, declaring);
     return argument != null && mine.equals(argument.erasure().fullyQualifiedName());
+  }
+
+  /**
+   * ECJ's override test also pairs constructors of the same parameters, with its access rules: a package-private one of
+   * another package is not overridden, nor is one more visible than this one, as a public one is by a protected one.
+   */
+  private boolean visibleOverride(JMethodSymbol other, JTypeSymbol parent) {
+    if (!SemaFacts.CONSTRUCTOR_NAME.equals(symbol.name())) {
+      return true;
+    }
+    if (other.isPackageVisibility() && !packageOf(parent).equals(packageOf(symbol.owner()))) {
+      return false;
+    }
+    return symbol.isPublic() || !(other.isPublic() || (other.isProtected() && !symbol.isProtected()));
+  }
+
+  private static String packageOf(Symbol type) {
+    Symbol current = type;
+    while (current != null && !current.isPackageSymbol()) {
+      current = current.owner();
+    }
+    return current == null ? "" : current.name();
   }
 
   private boolean sameSignature(JMethodSymbol other, @Nullable Type declaring) {

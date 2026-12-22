@@ -19,13 +19,17 @@ package org.sonar.java.semsitter;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.sonar.java.model.InternalSyntaxToken;
+import org.sonar.java.model.expression.IdentifierTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
+import org.sonar.plugins.java.api.tree.TypeTree;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -70,6 +74,18 @@ class JTypeSymbolTest {
     sema = new JSema();
     sema.loadTypes(names -> new JsonObject());
     sema.ingestTypes(JsonParser.parseString(TYPES).getAsJsonObject());
+  }
+
+  @Test
+  void a_type_parameter_extends_the_first_class_its_bounds_name() {
+    Type base = sema.getClassType("p.Base");
+    JTypeSymbol byClass = typeParameter("p.Box::<A>", JType.unknown(sema), sema.getClassType("p.Iface"), base);
+    JTypeSymbol byVariable = typeParameter("p.Box::<B>", byClass.type());
+    JTypeSymbol byUnresolvedVariable = typeParameter("p.Box::<C>", JType.typeVar(sema, "X", "p.Nowhere::<X>"), JType.array(sema, (JType) base));
+
+    assertThat(byClass.superClass().fullyQualifiedName()).isEqualTo("p.Base");
+    assertThat(byVariable.superClass().fullyQualifiedName()).isEqualTo("p.Base");
+    assertThat(byUnresolvedVariable.superClass().fullyQualifiedName()).isEqualTo("java.lang.Object");
   }
 
   @Test
@@ -230,5 +246,17 @@ class JTypeSymbolTest {
     JType rawSub = sema.rawNamed("p.GenSub");
     JType declaring = sub.declaringType(rawSub);
     assertThat(declaring.isParameterized()).isFalse();
+  }
+
+  private JTypeSymbol typeParameter(String id, Type... bounds) {
+    JTypeSymbol parameter = (JTypeSymbol) sema.memberFactory().typeParameter(id);
+    List<TypeTree> trees = new ArrayList<>();
+    for (Type bound : bounds) {
+      IdentifierTreeImpl tree = new IdentifierTreeImpl(new InternalSyntaxToken(1, 0, "Bound", List.of(), false));
+      tree.setSymbolType(bound);
+      trees.add(tree);
+    }
+    parameter.boundTrees(trees);
+    return parameter;
   }
 }

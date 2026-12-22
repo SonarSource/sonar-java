@@ -82,6 +82,28 @@ class LibraryMembersTest {
   }
 
   @Test
+  void served_constants_of_a_project_enum_and_fields_of_a_project_interface_are_static() {
+    served("""
+      {"q.E": {"origin": "project", "kind": "enum", "members": [
+        {"id": "q.E#A", "facts": {"kind": "field", "type": ["q.E"]}},
+        {"id": "q.E#family", "facts": {"kind": "field", "type": ["q.E"], "props": {"modifiers": ["private", "final"]}}},
+        {"id": "q.E#count", "facts": {"kind": "field", "type": ["int"]}},
+        {"id": "q.E#values()", "facts": {"kind": "method", "type": ["q.E"]}}
+      ]},
+      "q.I": {"origin": "project", "kind": "interface", "members": [{"id": "q.I#LIMIT", "facts": {"kind": "field", "type": ["int"]}}]},
+      "q.C": {"origin": "project", "kind": "class", "members": [{"id": "q.C#f", "facts": {"kind": "field", "type": ["q.C"]}}]}}
+      """);
+
+    // An enum constant has no written modifier and is of the enum's own type.
+    assertThat(sema.lookup().declaredField("q.E", "A").isStatic()).isTrue();
+    // Decoys: a written modifier, another type, a method and an ordinary class field.
+    assertThat(sema.lookup().declaredField("q.E", "family").isStatic()).isFalse();
+    assertThat(sema.lookup().declaredField("q.E", "count").isStatic()).isFalse();
+    assertThat(sema.lookup().declaredField("q.C", "f").isStatic()).isFalse();
+    assertThat(sema.lookup().declaredField("q.I", "LIMIT").isStatic()).isTrue();
+  }
+
+  @Test
   void classpath_members_read_descriptors_flags_and_return_types() {
     sema.loadTypes(names -> new JsonObject());
     sema.ingestTypes(json("{\"lib.I\": {\"kind\": \"interface\"}}"));
