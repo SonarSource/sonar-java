@@ -28,7 +28,7 @@ import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
 import org.sonar.plugins.java.api.tree.VariableTree;
 
-/** A declaration whose Javadoc carries the {@code @deprecated} tag is deprecated, annotation or not. */
+/** A declaration whose Javadoc carries the deprecated tag is deprecated, annotation or not. */
 final class JavadocDeprecations extends BaseTreeVisitor {
 
   private static final Pattern TAG = Pattern.compile("(?m)^[\\s*/]*@deprecated\\b");
