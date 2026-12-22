@@ -201,6 +201,14 @@ final class InvocationConverter extends ConverterPart {
       returned = erased;
       state.rawResults.add(tree);
     }
+    if (erased == null && needsUncheckedConversion(method, arguments)) {
+      // the call is applicable only through an unchecked conversion: its result is the erasure
+      Type uncheckedReturn = sema.inference().rawReturn(method);
+      if (uncheckedReturn != null) {
+        returned = uncheckedReturn;
+        state.rawResults.add(tree);
+      }
+    }
     if ("getClass".equals(method.name()) && arguments.isEmpty() && method.owner().type().is(JAVA_LANG_OBJECT)
       && !receiver.isUnknown() && receiver.erasure() instanceof JType erasedReceiver) {
       // the static type of the call is Class<? extends |T|> where T is the static type of the receiver
@@ -217,6 +225,22 @@ final class InvocationConverter extends ConverterPart {
     bind(identifier, view);
     ascribe(identifier, returned);
     ascribe(tree, returned);
+  }
+
+  /** Whether a raw argument is passed for a parameter declared with type arguments other than unbounded wildcards. */
+  private static boolean needsUncheckedConversion(JMethodSymbol method, List<Type> arguments) {
+    if (method.isVarArgsMethod()) {
+      return false;
+    }
+    List<Type> declared = method.parameterTypes();
+    for (int i = 0; i < Math.min(declared.size(), arguments.size()); i++) {
+      Type parameter = declared.get(i);
+      if (arguments.get(i).isRawType() && parameter.isParameterized()
+        && !parameter.typeArguments().stream().allMatch(argument -> "?".equals(argument.name()))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** The argument types, with nested calls, method references and expression lambdas typed by their result. */

@@ -2059,6 +2059,25 @@ class SemSitterParityTest {
     return lines;
   }
 
+  @Test
+  void a_call_applicable_only_through_an_unchecked_conversion_returns_the_erasure() throws Exception {
+    assertSameCalls("A.java", """
+      import java.util.*;
+      interface Field<T> {
+        Field<T> eq(Field<T> other);
+        List<T> values(List<T> source);
+        List<T> loose(List<?> source);
+      }
+      class A {
+        void f(Field<?> field, Field raw, List rawList) {
+          field.eq(raw);
+          field.values(rawList);
+          field.loose(rawList);
+        }
+      }
+      """);
+  }
+
   private List<String> semSitterCalls(String fileName, String source) throws Exception {
     return calls(parseAll(semSitter(new JavaVersionImpl(21)), file(fileName, source)).get(0));
   }
