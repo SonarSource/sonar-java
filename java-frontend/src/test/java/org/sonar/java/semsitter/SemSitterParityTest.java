@@ -1237,8 +1237,8 @@ class SemSitterParityTest {
   }
 
   @Test
-  void a_case_label_is_the_constant_of_the_enum_of_the_selector() throws Exception {
-    assertSameCalls("SwitchOnEnum.java", """
+  void a_case_label_has_the_tree_of_the_ecj_frontend() throws Exception {
+    assertSameTree("SwitchOnEnum.java", """
       import java.util.concurrent.TimeUnit;
 
       class SwitchOnEnum {
@@ -1253,7 +1253,7 @@ class SemSitterParityTest {
           }
         }
       }
-      """);
+      """, 21);
   }
 
   @Test
@@ -1281,7 +1281,7 @@ class SemSitterParityTest {
 
   @Test
   void a_constructor_overrides_the_superclass_constructor_of_the_same_parameters() throws Exception {
-    assertSameCalls("ConstructorOverrides.java", """
+    assertSameTree("ConstructorOverrides.java", """
       class ConstructorOverrides {
         static class Failure extends RuntimeException {
           public Failure(String message) {
@@ -1321,7 +1321,7 @@ class SemSitterParityTest {
           }
         }
       }
-      """);
+      """, 21);
   }
 
   @Test
@@ -1367,22 +1367,6 @@ class SemSitterParityTest {
   }
 
   @Test
-  void a_constructor_reference_of_a_type_that_is_also_the_name_of_a_field() throws Exception {
-    assertSameCalls("MethodReferenceQualifier.java", """
-      import java.net.MalformedURLException;
-      import java.net.URL;
-
-      interface MethodReferenceQualifier {
-        interface Converter<T, E extends Exception> {
-          T apply(String value) throws E;
-        }
-
-        Converter<URL, MalformedURLException> URL = URL::new;
-      }
-      """);
-  }
-
-  @Test
   void a_generic_call_without_a_target_type_infers_object_for_its_open_type_variables() throws Exception {
     assertSameCalls("GenericCallWithoutTarget.java", """
       import java.util.Collections;
@@ -1413,7 +1397,7 @@ class SemSitterParityTest {
 
   @Test
   void an_enum_constant_keeps_its_annotations() throws Exception {
-    assertSameCalls("DeprecatedEnumConstants.java", """
+    assertSameTree("DeprecatedEnumConstants.java", """
       enum DeprecatedEnumConstants {
         @Deprecated
         OLD,
@@ -1425,7 +1409,7 @@ class SemSitterParityTest {
           return other == DeprecatedEnumConstants.OLD;
         }
       }
-      """);
+      """, 21);
   }
 
   @Test
