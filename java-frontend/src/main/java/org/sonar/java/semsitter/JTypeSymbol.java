@@ -176,6 +176,11 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     this.typeParameterCount = typeParameterCount;
   }
 
+  @Nullable
+  public String superName() {
+    return superName;
+  }
+
   public void superName(@Nullable String superName) {
     this.superName = superName;
     sema.invalidateTypeCaches();
@@ -370,7 +375,10 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
       return sema.getClassType(OBJECT);
     }
     if (namesSameClass(superTypeFact, superName)) {
-      return sema.factTypes().supertypeFromFact(superTypeFact);
+      Type fromFact = sema.factTypes().supertypeFromFact(superTypeFact);
+      boolean declaredFits = declaredSuperClass != null && declaredSuperClass.isParameterized()
+        && (fromFact.isUnknown() || declaredSuperClass.erasure().fullyQualifiedName().equals(fromFact.erasure().fullyQualifiedName()));
+      return declaredFits && !fromFact.isParameterized() ? declaredSuperClass : fromFact;
     }
     return withDeclaredArguments(sema.getClassType(SemaFacts.erase(superName)), declaredSuperClass == null ? List.of() : List.of(declaredSuperClass));
   }
