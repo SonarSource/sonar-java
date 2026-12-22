@@ -182,6 +182,8 @@ class MemberFactoryTest {
 
   @Test
   void method_is_parametrized_only_when_angle_brackets_precede_parameters() {
+    sema.loadTypes(names -> new JsonObject());
+    sema.ingestTypes(json("{\"p.Box\": {\"kind\": \"class\"}}"));
     Symbol.MethodSymbol nonGeneric = (Symbol.MethodSymbol) sema.resolve("p.Box<T>#entries(java.util.Map<K,V>)");
     Symbol.MethodSymbol generic = (Symbol.MethodSymbol) sema.resolve("p.Box<T>#map<R>(java.util.function.Function<T,R>)");
 

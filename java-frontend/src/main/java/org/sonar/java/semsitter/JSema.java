@@ -338,6 +338,11 @@ public final class JSema implements Sema {
     return caches.noLibraries;
   }
 
+  /** Whether a type no jar declares is answered from the built-in library table instead of staying unknown. */
+  public static boolean frameworkTypes() {
+    return FRAMEWORK_TYPES;
+  }
+
   public Set<JProblem> undefinedTypes() {
     return caches.undefinedTypes;
   }
