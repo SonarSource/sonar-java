@@ -74,6 +74,48 @@ final class LibraryMembers {
     }
   }
 
+  /**
+   * Gives the deprecation a {@code types} answer states to symbols created earlier: an annotation argument that names an
+   * enum constant creates it before the answer for its own type arrives.
+   */
+  void markDeprecatedMembers(String typeName, JsonObject info) {
+    if (!(info.get(JSema.MEMBERS) instanceof JsonArray members)) {
+      return;
+    }
+    for (JsonElement element : members) {
+      if (element instanceof JsonObject member && sema.symbols.get(memberId(typeName, member)) instanceof JSymbol known) {
+        applyDeprecation(known, typeName, member);
+      }
+    }
+  }
+
+  /** Gives {@code symbol}, the member {@code name} of the type {@code typeName}, the deprecation a {@code types} answer states. */
+  void applyDeprecation(JSymbol symbol, String typeName, String name) {
+    if (sema.typeInfos.get(typeName) instanceof JsonObject info && info.get(JSema.MEMBERS) instanceof JsonArray members) {
+      for (JsonElement element : members) {
+        if (element instanceof JsonObject member && memberId(typeName, member).equals(typeName + "#" + name)) {
+          applyDeprecation(symbol, typeName, member);
+          return;
+        }
+      }
+    }
+  }
+
+  private void applyDeprecation(JSymbol symbol, String typeName, JsonObject member) {
+    if (!symbol.isDeprecated() && isDeprecated(member)) {
+      sema.annotationFacts().libraryAnnotations(symbol, memberId(typeName, member), member);
+    }
+  }
+
+  private boolean isDeprecated(JsonObject member) {
+    return sema.annotationFacts().readAnnotations(member).stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()));
+  }
+
+  private static String memberId(String typeName, JsonObject member) {
+    String id = text(member, "id");
+    return id != null ? id : typeName + "#" + text(member, "name");
+  }
+
   JSymbol memberFromTypeInfo(JTypeSymbol owner, JsonObject member) {
     if (member.has("id") && !member.get("id").isJsonNull()) {
       return projectMember(member);
