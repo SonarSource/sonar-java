@@ -201,7 +201,7 @@ final class InvocationConverter extends ConverterPart {
       returned = erased;
       state.rawResults.add(tree);
     }
-    if (erased == null && needsUncheckedConversion(method, arguments)) {
+    if (erased == null && needsUncheckedConversion(method, tree.arguments(), arguments)) {
       // the call is applicable only through an unchecked conversion: its result is the erasure
       Type uncheckedReturn = sema.inference().rawReturn(method);
       if (uncheckedReturn != null) {
@@ -227,15 +227,16 @@ final class InvocationConverter extends ConverterPart {
     ascribe(tree, returned);
   }
 
-  /** Whether a raw argument is passed for a parameter declared with type arguments other than unbounded wildcards. */
-  private static boolean needsUncheckedConversion(JMethodSymbol method, List<Type> arguments) {
+  /** Whether a raw argument, written as a name, a cast or a creation, is passed for a parameter declared with type arguments other than unbounded wildcards. */
+  private static boolean needsUncheckedConversion(JMethodSymbol method, List<ExpressionTree> written, List<Type> arguments) {
     if (method.isVarArgsMethod()) {
       return false;
     }
     List<Type> declared = method.parameterTypes();
     for (int i = 0; i < Math.min(declared.size(), arguments.size()); i++) {
       Type parameter = declared.get(i);
-      if (arguments.get(i).isRawType() && parameter.isParameterized()
+      boolean typedFromContext = written.get(i).is(Tree.Kind.METHOD_INVOCATION, Tree.Kind.LAMBDA_EXPRESSION, Tree.Kind.METHOD_REFERENCE, Tree.Kind.CONDITIONAL_EXPRESSION);
+      if (!typedFromContext && arguments.get(i).isRawType() && parameter.isParameterized()
         && !parameter.typeArguments().stream().allMatch(argument -> "?".equals(argument.name()))) {
         return true;
       }
