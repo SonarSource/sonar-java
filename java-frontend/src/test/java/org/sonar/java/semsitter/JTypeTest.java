@@ -110,6 +110,19 @@ class JTypeTest {
     assertThat(intersection.getIntersectionTypes()).containsExactly(fixtures.type("java.lang.Number"), fixtures.type("java.lang.Comparable"));
     assertThat(fixtures.string().isIntersectionType()).isFalse();
     assertThat(fixtures.string().getIntersectionTypes()).containsExactly(fixtures.string());
+    assertThat(intersection.bounds()).containsExactly(fixtures.type("java.lang.Number"), fixtures.type("java.lang.Comparable"));
+    assertThat(fixtures.string().bounds()).isEmpty();
+    assertThat(variable.bounds()).isEmpty();
+  }
+
+  @Test
+  void a_generic_declaration_is_not_raw() {
+    JType raw = fixtures.type(LIST);
+
+    assertThat(raw.isRawType()).isTrue();
+    assertThat(raw.asGenericDeclaration().isRawType()).isFalse();
+    assertThat(raw.asGenericDeclaration()).isEqualTo(raw);
+    assertThat(fixtures.string().asGenericDeclaration()).isSameAs(fixtures.string());
   }
 
   @Test

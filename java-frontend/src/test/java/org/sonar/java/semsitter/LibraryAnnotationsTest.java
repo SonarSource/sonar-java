@@ -67,7 +67,9 @@ class LibraryAnnotationsTest {
               {"on": "type", "path": [], "name": "lib.Nullable", "values": []},
               {"on": "type", "path": [], "name": "lib.Limits", "values": []},
               {"on": "type", "path": [{"kind": "array"}], "name": "lib.Deep", "values": []},
-              {"on": "param", "path": [], "name": "lib.Other", "values": []}
+              {"on": "param", "path": [], "name": "lib.Other", "values": []},
+              {"on": "param", "index": 1, "path": [], "name": "lib.Nullable", "values": []},
+              {"on": "param", "index": 1, "path": [{"kind": "array"}], "name": "lib.Deep", "values": []}
             ]
           }
         ]
@@ -127,7 +129,8 @@ class LibraryAnnotationsTest {
 
     assertThat(parameters).hasSize(2);
     assertThat(parameters.get(0).metadata().isAnnotatedWith("lib.NonNull")).isTrue();
-    assertThat(parameters.get(1).metadata().annotations()).isEmpty();
+    assertThat(parameters.get(1).metadata().annotations()).hasSize(1);
+    assertThat(parameters.get(1).metadata().isAnnotatedWith("lib.Nullable")).isTrue();
   }
 
   @Test

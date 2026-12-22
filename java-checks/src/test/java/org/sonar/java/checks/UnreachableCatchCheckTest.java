@@ -48,4 +48,13 @@ class UnreachableCatchCheckTest {
       .withoutSemantic()
       .verifyNoIssues();
   }
+
+  @Test
+  void test_non_compiling_without_semantic() {
+    CheckVerifier.newVerifier()
+      .onFile(nonCompilingTestSourcesPath("checks/UnreachableCatchCheck.java"))
+      .withCheck(new UnreachableCatchCheck())
+      .withoutSemantic()
+      .verifyNoIssues();
+  }
 }

@@ -124,13 +124,38 @@ public final class Substitution {
     return same ? method : view;
   }
 
+  /** The type a method symbol returns: the wildcards of a returned type, not the captures a call expression has. */
+  public Type uncaptured(Type returned) {
+    if (!(returned instanceof JType type) || type.kind != JType.Kind.NAMED || type.args.stream().noneMatch(JType::isCapture)) {
+      return returned;
+    }
+    List<JType> arguments = type.args.stream().map(argument -> argument.isCapture() ? JType.wildcard(sema, (JType) argument.elementType()) : argument).toList();
+    return JType.named(sema, type.fullyQualifiedName(), arguments);
+  }
+
+  /**
+   * {@code method}, a member of the generic type {@code owner} views, with its parameters read for the type arguments of that view.
+   * The return type stays declared: callers compare return types by identity, which a fresh instantiation never satisfies.
+   */
+  JMethodSymbol memberView(JMethodSymbol method, JTypeSymbol owner) {
+    Type declaring = owner.type();
+    List<Type> parameters = invocationParameters(method, declaring, List.of());
+    Type returned = method.returnType().type();
+    if (!method.substitutes(parameters, returned)) {
+      return method;
+    }
+    JMethodSymbol view = method.withSignature(parameters, returned);
+    view.owner(owner);
+    return view;
+  }
+
   /**
    * The parameter types of {@code method} at one invocation: type variables of the owner are replaced by
    * the receiver's type arguments, and type variables of the method by the boxed type of the first argument
    * they are inferred from.
    */
   public List<Type> invocationParameters(JMethodSymbol method, @Nullable Type receiver, List<Type> arguments) {
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = method.erasedParameterTypes();
     List<String> variables = parameterVariables(method);
     if (variables.size() != parameters.size()) {
       return parameters;
@@ -193,7 +218,9 @@ public final class Substitution {
     if (from.erasure().fullyQualifiedName().equals(targetFqn)) {
       return from;
     }
-    Symbol.TypeSymbol symbol = from.symbol();
+    // The declared supertypes, which name the type variables instantiateSupertype replaces: those of a parameterized symbol
+    // are already instantiated, and replacing again would rewrite a same-named variable of the arguments.
+    Symbol.TypeSymbol symbol = from instanceof JType type ? type.declaredSymbol() : from.symbol();
     if (symbol.isUnknown() || !visited.add(from.erasure().fullyQualifiedName())) {
       return null;
     }
@@ -303,7 +330,7 @@ public final class Substitution {
     if (!sema.declaresType(ownerFqn)) {
       return null;
     }
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = method.erasedParameterTypes();
     for (JsonObject member : sema.lookup().membersNamed(ownerFqn, method.name())) {
       String descriptor = text(member, "desc");
       if (descriptor != null && member.has(PARAM_VARS) && member.get(PARAM_VARS).isJsonArray()
@@ -341,13 +368,28 @@ public final class Substitution {
     return substitution;
   }
 
+  /** The argument the receiver, read as the method's declaring type, gives its {@code index}-th type variable. */
   @Nullable
-  private static Type classArgument(JMethodSymbol method, @Nullable Type receiver, int index) {
-    if (receiver == null || !receiver.isParameterized() || receiver.typeArguments().size() <= index
-      || !receiver.erasure().equals(method.owner().type().erasure())) {
+  private Type classArgument(JMethodSymbol method, @Nullable Type receiver, int index) {
+    Type owner = method.owner().type().erasure();
+    Type declaring = receiver;
+    if (receiver != null && !receiver.isUnknown() && !receiver.erasure().equals(owner) && !isRaw(receiver)) {
+      // `EventResolver extends TemplateResolver<Event>` gives `resolve(V)` the parameter `Event`.
+      declaring = asSuperType(receiver, owner.fullyQualifiedName(), new HashSet<>());
+    }
+    if (declaring == null || !declaring.isParameterized() || declaring.typeArguments().size() <= index
+      || !declaring.erasure().equals(owner)) {
       return null;
     }
-    return receiver.typeArguments().get(index);
+    Type argument = declaring.typeArguments().get(index);
+    // An unparameterized library receiver may still be raw, and its supertypes then name its own type variables.
+    return declaring != receiver && !receiver.isParameterized() && argument.isTypeVar() ? null : argument;
+  }
+
+  /** A generic type written without type arguments, whose supertypes then are erased too. */
+  private boolean isRaw(Type type) {
+    JsonObject info = sema.typeInfos.get(sema.sourceName(type.erasure().fullyQualifiedName()));
+    return !type.isParameterized() && info != null && !strings(info, TYPE_VARS).isEmpty();
   }
 
   @Nullable

@@ -34,10 +34,12 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import javax.annotation.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.api.config.Configuration;
 import org.sonar.java.AnalysisProgress;
@@ -74,17 +76,37 @@ public final class SemSitterParser implements JParser {
     return factory(configuration, System::getenv, SemSitterAstConverter::convert);
   }
 
+  /** The factory of the SemSitter frontend when the analysis uses it: the flag is on, or a {@link BundledServer} is expected. */
+  public static Optional<JParserFactory> factoryFor(Configuration configuration, SonarRuntime runtime) {
+    if (SemSitterFlag.isEnabled(configuration) || BundledServer.isExpected(runtime)) {
+      return Optional.of(factory(configuration, runtime));
+    }
+    return Optional.empty();
+  }
+
+  /** Like {@link #factory(Configuration)}, and falls back to the {@link BundledServer} where one is expected. */
+  public static JParserFactory factory(Configuration configuration, SonarRuntime runtime) {
+    return factory(configuration, System::getenv, SemSitterAstConverter::convert, BundledServer::extract, runtime);
+  }
+
   static JParserFactory factory(Configuration configuration, UnaryOperator<String> environment, DocumentConverter converter) {
+    return factory(configuration, environment, converter, bundledRuntime -> Optional.empty(), null);
+  }
+
+  static JParserFactory factory(Configuration configuration, UnaryOperator<String> environment, DocumentConverter converter,
+    Function<SonarRuntime, Optional<Path>> bundledServer, @Nullable SonarRuntime runtime) {
     String path = configuration.get(EXECUTABLE_PROPERTY)
       .filter(value -> !value.isBlank())
       .or(() -> Optional.ofNullable(environment.apply(EXECUTABLE_ENVIRONMENT)).filter(value -> !value.isBlank()))
+      .or(() -> runtime == null ? Optional.empty() : bundledServer.apply(runtime).map(Path::toString))
       .orElseThrow(() -> new IllegalStateException(
         "The SemSitter frontend is turned on by " + SemSitterFlag.ENABLED_PROPERTY + " but no SemSitter executable is known: set "
           + EXECUTABLE_PROPERTY + " or the environment variable " + EXECUTABLE_ENVIRONMENT));
     Path executable = Path.of(path);
     LOG.info("The Java analyzer will use the SemSitter frontend with the server {}.", path);
     return (mode, javaVersion, classpath, ignoreUnnamedModule, useJdkRelease) ->
-      new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(executable, root), converter);
+      new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(executable, root), converter)
+        .withJdkRelease(useJdkRelease);
   }
 
   private final Mode mode;
@@ -93,6 +115,7 @@ public final class SemSitterParser implements JParser {
   private final Launcher launcher;
   private final DocumentConverter converter;
   private final Path javaHome;
+  private boolean useRelease = true;
 
   public SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentConverter converter) {
     this(mode, javaVersion, classpath, launcher, converter, Path.of(System.getProperty("java.home")));
@@ -105,6 +128,12 @@ public final class SemSitterParser implements JParser {
     this.launcher = launcher;
     this.converter = converter;
     this.javaHome = javaHome;
+  }
+
+  /** Whether a language level older than the JDK sees the API of that release only. */
+  public SemSitterParser withJdkRelease(boolean enabled) {
+    this.useRelease = enabled;
+    return this;
   }
 
   @Override
@@ -160,7 +189,7 @@ public final class SemSitterParser implements JParser {
     SemSitterApi api = null;
     try {
       api = launcher.start(root);
-      api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome));
+      api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome, useRelease));
       api.fullGen(files.stream().map(file -> ProjectRoot.relative(root, file.path())).toList());
       return new Session(api, root, javaVersion.isNotSet() ? Integer.MAX_VALUE : javaVersion.asInt(), classpath.isEmpty(), converter);
     } catch (IOException | RuntimeException e) {

@@ -164,6 +164,8 @@ class FP_S1905 {
 
   void main222() {
     foo((FFunction<String>) NotOverloaded::xxx); // Compliant
+    unknownCall(() -> (Object) "a"); // Compliant
+    UnknownFunctional uf = () -> (Object) "a"; // Compliant
   }
 
   void foo222(FFunction<String, String> function) {

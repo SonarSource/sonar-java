@@ -305,4 +305,188 @@ public class UnreachableCatchCheck {
     }
   }
 
+  static class MyStringReader extends java.io.StringReader {
+    MyStringReader(String s) {
+      super(s);
+    }
+  }
+
+  void resourceInheritedClose() {
+    try (MyStringReader r = new MyStringReader("")) {
+      throw new java.io.FileNotFoundException();
+    } catch (java.io.FileNotFoundException e) {
+    } catch (java.io.IOException e) { // Noncompliant
+    }
+  }
+
+  void interfaceResourceAndNestedConstructs(java.io.Closeable closeable) {
+    try (java.io.Closeable c = closeable) {
+      Runnable r = () -> { };
+      Runnable m = this::takeNoArgs;
+      class Local { }
+      try {
+        throw new ExtendsCustomException();
+      } catch (ExtendsCustomException ignored) {
+      } finally {
+        takeNoArgs();
+      }
+    } catch (java.io.IOException e) {
+    } catch (Exception e) {
+    }
+  }
+
+  interface SubCloseable extends java.io.Closeable {
+  }
+
+  void subInterfaceAndExpressionResource(SubCloseable sub) {
+    try (SubCloseable c = sub) {
+    } catch (java.io.IOException e) {
+    } catch (Exception e) {
+    }
+    try (sub) {
+    } catch (java.io.IOException e) {
+    } catch (Exception e) {
+    }
+  }
+
+  void preciseRethrow() {
+    try {
+      try {
+        throw new java.io.FileNotFoundException();
+      } catch (java.io.IOException e) {
+        throw e;
+      }
+    } catch (java.io.FileNotFoundException x) {
+    } catch (java.io.IOException y) { // Noncompliant
+    }
+  }
+
+  void preciseRethrowNarrowerCatchType() {
+    try {
+      try {
+        throw new java.io.IOException();
+      } catch (java.io.FileNotFoundException e) {
+        throw e;
+      } catch (java.io.IOException ignored) {
+      }
+    } catch (java.io.FileNotFoundException x) {
+    } catch (java.io.IOException y) { // Noncompliant
+    }
+  }
+
+  void reassignedCatchParameter() {
+    try {
+      try {
+        throw new java.io.FileNotFoundException();
+      } catch (java.io.IOException e) {
+        e = new java.io.IOException();
+        throw e;
+      }
+    } catch (java.io.FileNotFoundException x) {
+    } catch (java.io.IOException y) { // Compliant
+    }
+  }
+
+  void takeNoArgs() {
+  }
+
+  <E extends FileNotFoundException> void typeVariableBound(E exception) {
+    try {
+      throw exception;
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+  }
+
+  void finallyDiscardsTryAndCatch() {
+    try {
+      try {
+        throw new IOException();
+      } finally {
+        throw new FileNotFoundException();
+      }
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+
+    try {
+      try {
+        throw new FileNotFoundException();
+      } catch (FileNotFoundException e) {
+        throw new IOException();
+      } finally {
+        throw new java.io.EOFException();
+      }
+    } catch (java.io.EOFException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+
+    try {
+      try {
+        throw new IOException();
+      } finally {
+        if (hashCode() == 0) {
+          throw new FileNotFoundException();
+        }
+      }
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Compliant, finally can complete normally
+    }
+  }
+
+  void anonymousInitializerThrows() {
+    try {
+      new Closeable() {
+        int value = throwingIo();
+
+        {
+          if (value == 0) {
+            throw new IOException();
+          }
+        }
+
+        @Override
+        public void close() {
+        }
+
+        int throwingIo() throws IOException {
+          throw new IOException();
+        }
+      };
+      throw new FileNotFoundException();
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Compliant, the instance initializer throws IOException
+    }
+  }
+
+  interface CloseFile extends AutoCloseable {
+    @Override
+    void close() throws IOException;
+  }
+
+  interface CloseEof extends AutoCloseable {
+    @Override
+    void close() throws java.io.EOFException;
+  }
+
+  <T extends CloseFile & CloseEof> void ambiguousClose(T resource) {
+    try (T first = resource) {
+    } catch (java.io.EOFException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+  }
+
+  void anonymousMethodDoesNotEscape() {
+    try {
+      new Object() {
+        void hidden() throws IOException {
+          throw new IOException();
+        }
+      };
+      throw new FileNotFoundException();
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) { // Noncompliant
+    }
+  }
+
 }

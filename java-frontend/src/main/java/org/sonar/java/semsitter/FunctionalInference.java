@@ -85,7 +85,25 @@ public final class FunctionalInference {
     if (parameters.isEmpty() || method.owner().type() == null) {
       return null;
     }
-    Type receiver = sema.inference().groundType(parameters.get(0));
+    return resultOn(method, sema.inference().groundType(parameters.get(0)));
+  }
+
+  /**
+   * What {@code expression::method} yields when the method returns a class type variable, read from the type of the
+   * expression ({@code names::get}, {@code String.class::cast}); null when that type leaves the variable open.
+   */
+  @Nullable
+  public Type boundReferenceResult(JMethodSymbol method, Type receiver) {
+    if (method.isStatic() || method.owner().type() == null || sema.inference().declaresTypeVariables(method, false)
+      || receiver.typeArguments().stream().anyMatch(argument -> argument instanceof JType type && type.isWildcard())) {
+      return null;
+    }
+    return resultOn(method, receiver);
+  }
+
+  /** The result of {@code method} invoked on {@code receiver}, seen as the type declaring the method. */
+  @Nullable
+  private Type resultOn(JMethodSymbol method, Type receiver) {
     Type declaring = receiver.isUnknown() ? null : sema.substitution().asSuperType(receiver, method.owner().type().erasure().fullyQualifiedName(), new HashSet<>());
     if (declaring == null || !declaring.isParameterized()) {
       return null;
