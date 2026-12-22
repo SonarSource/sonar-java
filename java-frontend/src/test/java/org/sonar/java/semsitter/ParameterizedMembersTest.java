@@ -47,6 +47,10 @@ class ParameterizedMembersTest {
     assertThat(((JMethodSymbol) view.membersNamed("put").get(0)).parameterTypes()).containsExactly(fixtures.string());
     assertThat(named(view, "put").owner()).isSameAs(view);
 
+    // The lookup by name and the list of all members hand out the same view
+    assertThat(view.membersNamed("put").get(0)).isSameAs(named(view, "put"));
+    assertThat(view.membersNamed("put").get(0)).isSameAs(view.membersNamed("put").get(0));
+
     // A method without type variables stays the declared symbol
     assertThat(named(view, "size")).isSameAs(named(generic, "size"));
 

@@ -23,6 +23,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -86,6 +87,8 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
   private Collection<Symbol> members;
   private Collection<Symbol> parameterizedMembers;
   private int parameterizedMembersRevision;
+  private final Map<Symbol, Symbol> memberViews = new IdentityHashMap<>();
+  private int memberViewsRevision;
   private final MemberIndex memberIndex = new MemberIndex();
 
   @Nullable
@@ -298,8 +301,16 @@ public final class JTypeSymbol extends JSymbol implements Symbol.TypeSymbol {
     return parameterizedMembers;
   }
 
+  /** One view per member, so that a lookup by name and the list of all members hand out the same symbols. */
   private Symbol viewOfMember(Symbol member) {
-    return member instanceof JMethodSymbol method && !method.isStatic() ? sema.substitution().memberView(method, this) : member;
+    if (!(member instanceof JMethodSymbol method) || method.isStatic()) {
+      return member;
+    }
+    if (memberViewsRevision != sema.typeRevision()) {
+      memberViews.clear();
+      memberViewsRevision = sema.typeRevision();
+    }
+    return memberViews.computeIfAbsent(member, key -> sema.substitution().memberView(method, this));
   }
 
   @Override
