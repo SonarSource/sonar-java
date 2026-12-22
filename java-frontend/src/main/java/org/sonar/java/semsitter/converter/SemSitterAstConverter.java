@@ -93,6 +93,7 @@ public final class SemSitterAstConverter extends ConverterPart {
   public static JParseResult convert(Document document, Function<Set<String>, JsonObject> types, boolean noLibraries, int javaVersion) {
     JSema sema = new JSema();
     sema.noLibraries(noLibraries);
+    sema.release(javaVersion);
     sema.ingestDocument(document);
     sema.loadTypes(types);
     return JParseResult.success(convert(sema, document, javaVersion));

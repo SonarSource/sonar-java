@@ -89,6 +89,7 @@ public final class JSema implements Sema {
     private final Map<String, MemberId> parsedMemberIds = new HashMap<>();
     private int typeRevision;
     private boolean noLibraries;
+    private int release;
     private boolean typesLoaded;
   }
 
@@ -308,6 +309,15 @@ public final class JSema implements Sema {
     if (to != null) {
       use(to, use);
     }
+  }
+
+  public void release(int release) {
+    caches.release = release;
+  }
+
+  /** The configured language level, or the highest one when the project sets none. */
+  public int release() {
+    return caches.release;
   }
 
   /** Without any library, a method of a type nothing declares is unknown instead of named after its written owner. */

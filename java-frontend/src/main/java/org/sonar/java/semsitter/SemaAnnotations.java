@@ -117,7 +117,9 @@ final class SemaAnnotations {
   /** Annotations and deprecation a {@code types} answer gives a library type or member. */
   void libraryAnnotations(JSymbol symbol, String id, JsonObject info) {
     registerParameterAnnotations(id, info);
-    List<DeclaredAnnotation> annotations = readAnnotations(info);
+    List<DeclaredAnnotation> annotations = readAnnotations(info).stream()
+      .filter(annotation -> !deprecatedAfterRelease(id, annotation))
+      .toList();
     if (annotations.isEmpty()) {
       return;
     }
@@ -125,6 +127,33 @@ final class SemaAnnotations {
     if (annotations.stream().anyMatch(annotation -> SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()))) {
       symbol.deprecated(true);
     }
+  }
+
+  /**
+   * Whether a JDK member is annotated {@code @Deprecated(since = ...)} with a release newer than the configured language
+   * level: the API of that release does not know the deprecation yet. Like ECJ, levels up to 8 see the running JDK's API.
+   */
+  private boolean deprecatedAfterRelease(String id, DeclaredAnnotation annotation) {
+    int release = sema.release();
+    if (release <= 8 || !SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()) || !isJdkMember(id)) {
+      return false;
+    }
+    for (SymbolMetadata.AnnotationValue value : annotation.values()) {
+      if ("since".equals(value.name()) && value.value() instanceof String since) {
+        String number = since.startsWith("1.") ? since.substring(2) : since;
+        int dot = number.indexOf('.');
+        try {
+          return Integer.parseInt(dot < 0 ? number : number.substring(0, dot)) > release;
+        } catch (NumberFormatException notAVersion) {
+          return false;
+        }
+      }
+    }
+    return false;
+  }
+
+  private static boolean isJdkMember(String id) {
+    return id.startsWith("java.") || id.startsWith("javax.") || id.startsWith("jdk.");
   }
 
   /** Annotations written on the outermost type of a field or return type are annotations of the member. */
