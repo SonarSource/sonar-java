@@ -97,7 +97,8 @@ public final class SemSitterParser implements JParser {
           + EXECUTABLE_PROPERTY + " or the environment variable " + EXECUTABLE_ENVIRONMENT));
     LOG.info("The Java analyzer will use the SemSitter frontend with the server {}.", executable);
     return (mode, javaVersion, classpath, ignoreUnnamedModule, useJdkRelease) ->
-      new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(executable, root), converter);
+      new SemSitterParser(mode, javaVersion, classpath, root -> SemSitterClient.start(executable, root), converter)
+        .withJdkRelease(useJdkRelease);
   }
 
   private final Mode mode;
@@ -106,6 +107,7 @@ public final class SemSitterParser implements JParser {
   private final Launcher launcher;
   private final DocumentConverter converter;
   private final Path javaHome;
+  private boolean useRelease = true;
 
   public SemSitterParser(Mode mode, JavaVersion javaVersion, List<File> classpath, Launcher launcher, DocumentConverter converter) {
     this(mode, javaVersion, classpath, launcher, converter, Path.of(System.getProperty("java.home")));
@@ -118,6 +120,12 @@ public final class SemSitterParser implements JParser {
     this.launcher = launcher;
     this.converter = converter;
     this.javaHome = javaHome;
+  }
+
+  /** Whether a language level older than the JDK sees the API of that release only. */
+  public SemSitterParser withJdkRelease(boolean enabled) {
+    this.useRelease = enabled;
+    return this;
   }
 
   @Override
@@ -173,7 +181,7 @@ public final class SemSitterParser implements JParser {
     SemSitterApi api = null;
     try {
       api = launcher.start(root);
-      api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome));
+      api.setSettings(SemSitterSettings.of(javaVersion, classpath, javaHome, useRelease));
       api.fullGen(files.stream().map(file -> ProjectRoot.relative(root, file.path())).toList());
       return new Session(api, root, javaVersion.isNotSet() ? Integer.MAX_VALUE : javaVersion.asInt(), classpath.isEmpty(), converter);
     } catch (IOException | RuntimeException e) {
