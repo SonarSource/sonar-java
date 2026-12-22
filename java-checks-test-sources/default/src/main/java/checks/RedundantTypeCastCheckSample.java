@@ -242,8 +242,7 @@ class RedundantTypeCastCheckSample_G<T> {
       return s;
     }
     String foo() {
-      // FN introduced due to ECJ 3.44
-      return (String) getValue(""); // Compliant
+      return (String) getValue(""); // Noncompliant
     }
   }
 
@@ -509,4 +508,208 @@ class PrecisionLossCasts {
 
   void takeFloat(float value) {}
   void takeDouble(double value) {}
+}
+
+class OverloadAndCoverageCases {
+  static class Base {
+    void take(Base b) {}
+  }
+
+  static class Sub extends Base {
+    void take(Sub s) {}
+
+    void callImplicit(Sub s) {
+      take((Base) s); // Compliant: selects Base.take(Base) over Sub.take(Sub)
+    }
+  }
+
+  static <T> T identity(T value) {
+    return value;
+  }
+
+  void takeSupplier(java.util.function.Supplier<Object> supplier) {}
+  <T> void takeGenericSupplier(java.util.function.Supplier<T> supplier) {}
+
+  @SuppressWarnings("rawtypes")
+  void cases(Sub sub, List<String> list, String[] arr, int i, byte b, double d, Integer boxed, CharSequence cs) {
+    sub.take((Base) sub); // Compliant: selects Base.take(Base) over Sub.take(Sub)
+    List raw = identity((List) list); // Compliant: raw cast in generic call
+    var kept = (Object) "hello"; // Compliant: var adopts cast type
+    String s = ((String[]) arr)[0]; // Noncompliant
+    Object elem = ((Object[]) arr)[0]; // Noncompliant
+    double sum1 = (double) i + d; // Noncompliant
+    double sum2 = d + (double) i; // Noncompliant
+    double sum3 = (double) i + i; // Compliant
+    int shift1 = (int) b << 2; // Noncompliant
+    long shift2 = (long) i << 2; // Compliant
+    Object o = (Integer) i; // Noncompliant
+    int unboxed = (int) boxed; // Noncompliant
+    java.util.function.Supplier<Object> sup = () -> (Object) "a"; // Noncompliant
+    java.util.function.Supplier<Object> supBlock = () -> {
+      return (Object) "a"; // Noncompliant
+    };
+    takeSupplier(() -> (Object) "a"); // Noncompliant
+    takeGenericSupplier(() -> (Object) "a"); // Compliant: generic call lambda
+    java.util.Collection<String> col = (java.util.Collection<String>) new java.util.ArrayList<String>(); // Noncompliant
+    List<?> wild = (List<?>) list; // Noncompliant
+    Class<?> cls = ((Object) sub).getClass(); // Compliant
+    Object inter = (java.io.Serializable & Comparable<String>) "abc"; // Noncompliant
+    Object interFail = (java.io.Serializable & Runnable) cs; // Compliant
+    @SuppressWarnings("unchecked")
+    List<String> fromRaw = (List<String>) raw; // Compliant
+    @SuppressWarnings("unchecked")
+    List<Integer> retyped = (List<Integer>) (List<?>) list; // Compliant
+    @SuppressWarnings("unchecked")
+    List<String> fromObj = (List<String>) (Object) list; // Compliant
+    double standalone = (double) i; // Noncompliant
+    var widenedVar = (double) i; // Compliant
+    Object rawObj = new Object();
+    ((Object[]) arr)[0] = "x"; // Compliant
+    @SuppressWarnings("unchecked")
+    List<String> fromRawObj = (List<String>) rawObj; // Compliant
+    boolean boolCast = (boolean) true; // Noncompliant
+    int unboxObj = (int) rawObj; // Compliant
+    Object outerNonParam = (Object) (List<?>) list; // Noncompliant
+    long widenUnbox = (long) boxed; // Noncompliant
+    Number boxToSuper = (Number) i; // Noncompliant
+    Comparable<String> boxToUnrelated = (Comparable<String>) rawObj; // Compliant
+    java.util.function.Function<String, Object> fnLambda = x -> (Object) x; // Noncompliant
+    List<String> copy = new java.util.ArrayList<>((java.util.Collection<String>) col); // Noncompliant
+    String nullCtor = new String((String) null); // Compliant
+    List<String>[] arrCast = (List<String>[]) new List[0]; // Compliant
+    takeSupplier(() -> { return (Object) "b"; }); // Noncompliant
+    takeGenericSupplier(() -> { return (Object) "b"; }); // Compliant
+    Object nonAssign = (Object) "c"; // Noncompliant
+    Object paren = (((Object) "d")); // Noncompliant
+    int a = 1;
+    a += (int) 2; // Noncompliant
+    int neg = (int) -1; // Noncompliant
+    double dbl = (double) 1.0f; // Noncompliant
+    float flt = (float) 1; // Noncompliant
+    long lng = (long) 1; // Noncompliant
+    short sh = (short) b; // Noncompliant
+    int charToInt = (int) 'a'; // Noncompliant
+    double d2 = (double) (1 + 2); // Noncompliant
+    String[] strArr = (String[]) new String[0]; // Noncompliant
+    Object[] objArr = (Object[]) new String[0]; // Noncompliant
+    int rshift1 = (int) b >> 2; // Noncompliant
+    int rshift2 = (int) b >>> 2; // Noncompliant
+    int rshift3 = 1 >> (int) b; // Noncompliant
+    int rshift4 = 1 >> (long) i; // Compliant
+    char ch = 'a';
+    short chToShort = (short) ch; // Compliant
+    int chToInt2 = (int) ch + 1; // Noncompliant
+    String concat1 = "x" + (double) i; // Compliant
+    String concat2 = (double) i + "x"; // Compliant
+    int[] ints = new int[5];
+    ints[(int) b] = 1; // Compliant
+    int boxedSum = (int) boxed + 1; // Compliant
+    Object boxedConcat = "x" + (Object) boxed; // Compliant
+    int x = 0;
+    x += (double) i; // Compliant
+    long k = 0L;
+    k ^= (long) i; // Noncompliant
+    Throwable err = new Exception();
+    ((java.util.concurrent.ExecutionException) err).getCause(); // Compliant
+    String str = "";
+    ((CharSequence) str).length(); // Noncompliant
+    java.util.List<String> strings = java.util.List.of("a");
+    var wildcardVar = (java.util.List<?>) strings; // Compliant
+    java.util.List<?> wildcardTarget = (java.util.List<?>) strings; // Noncompliant
+    new java.io.ByteArrayOutputStream().write((int) '\r'); // Noncompliant
+    genericWithWildcard("x", (java.util.List) strings); // Noncompliant
+  }
+
+  <T> T genericWithWildcard(T first, java.util.List<?> second) {
+    return first;
+  }
+
+  static class BaseWithPrivate {
+    private void secret() {}
+    void callOnSub(SubWithPrivate sub) {
+      ((BaseWithPrivate) sub).secret(); // Compliant
+    }
+  }
+
+  static class SubWithPrivate extends BaseWithPrivate {}
+
+  static class RawReturn<T> {
+    RawReturn<T[]> array() {
+      return null;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    <U> RawReturn<U> asRaw() {
+      return (RawReturn) this; // Compliant
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    <U> RawReturn<U[]> asRawArray() {
+      return ((RawReturn) this).array(); // Compliant
+    }
+  }
+
+  void takeObj(Object o) {}
+  void callUnqualified(String s) {
+    takeObj((Object) s); // Noncompliant
+    new Holder((Object) s); // Noncompliant
+  }
+  static class Holder {
+    Holder(Object o) {}
+  }
+
+  static <T, U extends T> void typeVariableInference(T replacement, U input) {
+    var value = (T) input; // Compliant
+    value = replacement;
+    var same = (T) replacement; // Noncompliant
+  }
+
+  static class VarargsBase {
+    void visit(Object... values) {}
+  }
+
+  static class VarargsSub extends VarargsBase {
+    @Override
+    void visit(Object[] values) {}
+  }
+
+  void varargsReceiverCast(VarargsSub sub) {
+    ((VarargsBase) sub).visit("x"); // Compliant
+  }
+
+  static void acceptGenericOverload(Object value) {}
+
+  static <T extends java.io.Serializable> void acceptGenericOverload(T value) {}
+
+  static void genericOverloadDisambiguation(String text, Holder nonSerializable) {
+    acceptGenericOverload((Object) text); // Compliant
+    acceptGenericOverload((Object) nonSerializable); // Noncompliant
+  }
+
+  void appendToGenericList(List<Object> values, String text) {
+    values.add((Object) text); // Noncompliant
+    values.add(text);
+    var singleton = Collections.singletonList((Object) text); // Compliant
+  }
+
+  static class Outer {
+    void accept(Object value) {}
+
+    class Inner {
+      void run(String text) {
+        accept((Object) text); // Noncompliant
+      }
+    }
+  }
+
+  static class OuterOverloaded {
+    void accept(Object value) {}
+    void accept(String value) {}
+
+    class Inner {
+      void run(String text) {
+        accept((Object) text); // Compliant
+      }
+    }
+  }
 }
