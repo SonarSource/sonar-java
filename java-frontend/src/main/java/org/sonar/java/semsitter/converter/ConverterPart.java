@@ -25,7 +25,6 @@ import org.sonar.java.semsitter.JVariableSymbol;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 import org.sonar.java.model.InternalSyntaxToken;
 import org.sonar.java.model.ModifiersUtils;
@@ -38,8 +37,6 @@ import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ExpressionTree;
 import org.sonar.plugins.java.api.tree.IdentifierTree;
 import org.sonar.plugins.java.api.tree.Modifier;
-import org.sonar.plugins.java.api.tree.SyntaxToken;
-import org.sonar.plugins.java.api.tree.SyntaxTrivia;
 import org.sonar.plugins.java.api.tree.Tree;
 import static org.sonar.java.semsitter.converter.BindingUtils.ascribe;
 import static org.sonar.java.semsitter.converter.BindingUtils.bind;
@@ -60,8 +57,6 @@ import static org.sonar.java.semsitter.converter.CstNodeUtils.requiredField;
 
 /** Base of the translator parts: shared state, token lookup, and declaration and use bindings. */
 class ConverterPart {
-
-  private static final Pattern JAVADOC_DEPRECATED = Pattern.compile("(?m)^[\\s*/]*@deprecated\\b");
 
   final JSema sema;
   final ConversionState state;
@@ -116,23 +111,6 @@ class ConverterPart {
     sema.use(fqn, identifier);
   }
 
-  /** A declaration whose Javadoc carries the {@code @deprecated} tag is deprecated, annotation or not. */
-  private static void markJavadocDeprecated(Tree tree, Symbol symbol) {
-    if (!(symbol instanceof JSymbol jSymbol) || jSymbol.isDeprecated() || !(tree instanceof ClassTreeImpl || tree instanceof MethodTreeImpl || tree instanceof VariableTreeImpl)) {
-      return;
-    }
-    SyntaxToken first = tree.firstToken();
-    if (first == null) {
-      return;
-    }
-    for (SyntaxTrivia trivia : first.trivias()) {
-      if (trivia.comment().startsWith("/**") && JAVADOC_DEPRECATED.matcher(trivia.comment()).find()) {
-        jSymbol.deprecated(true);
-        return;
-      }
-    }
-  }
-
   void bindDeclaration(Tree tree, @Nullable CstNode name, IdentifierTreeImpl identifier) {
     if (name == null) {
       return;
@@ -156,7 +134,6 @@ class ConverterPart {
     }
     completeVariableSymbol(tree, symbol);
     completeMethodReturnType(tree, symbol);
-    markJavadocDeprecated(tree, symbol);
     bind(identifier, symbol);
     ascribe(identifier, identifierType(symbol));
     if (!state.scopes.isEmpty() && symbol.isVariableSymbol() && symbol.owner() != null && symbol.owner().isMethodSymbol()) {

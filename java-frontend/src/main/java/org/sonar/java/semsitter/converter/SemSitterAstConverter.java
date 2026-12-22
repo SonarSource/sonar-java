@@ -123,6 +123,7 @@ public final class SemSitterAstConverter extends ConverterPart {
     unit.setSemanticModel(sema, sema.undefinedTypes(), () -> {});
     setParents(unit);
     EffectivelyFinalVariables.mark(unit);
+    JavadocDeprecations.mark(unit);
     return unit;
   }
 
