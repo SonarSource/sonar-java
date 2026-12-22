@@ -41,6 +41,7 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 final class SemaAnnotations {
 
   private static final String ON = "on";
+  private static final String TYPE_ANNOTATIONS = "typeAnnotations";
 
   private static final String SUPER = "super";
 
@@ -114,7 +115,7 @@ final class SemaAnnotations {
         }
       }
     }
-    if (info.get("typeAnnotations") instanceof JsonArray typed) {
+    if (info.get(TYPE_ANNOTATIONS) instanceof JsonArray typed) {
       registerParameterTypeAnnotations(methodId, typed);
     }
   }
@@ -184,7 +185,7 @@ final class SemaAnnotations {
   /** Annotations written on the outermost type of a field or return type are annotations of the member. */
   List<DeclaredAnnotation> readAnnotations(JsonObject info) {
     List<DeclaredAnnotation> annotations = new ArrayList<>(readAnnotationList(info.get(JSema.ANNOTATIONS)));
-    if (info.get("typeAnnotations") instanceof JsonArray typed) {
+    if (info.get(TYPE_ANNOTATIONS) instanceof JsonArray typed) {
       addOutermostTypeAnnotations(annotations, typed);
     }
     return annotations;
@@ -295,7 +296,7 @@ final class SemaAnnotations {
     if (interfaces.isEmpty() && "interface".equals(text(info, "kind"))) {
       interfaces = strings(info, SUPER);
     }
-    if (!(info.get("typeAnnotations") instanceof JsonArray typed)) {
+    if (!(info.get(TYPE_ANNOTATIONS) instanceof JsonArray typed)) {
       return null;
     }
     JsonArray matching = new JsonArray();

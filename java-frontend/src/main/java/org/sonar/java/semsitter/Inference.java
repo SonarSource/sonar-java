@@ -36,7 +36,7 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 /** Return and thrown types of invocations and diamonds, inferred from the arguments and the target type. */
 public final class Inference {
 
-  private static final Pattern BOUNDED_VARIABLE = Pattern.compile("#[^(]*+<[^>(]*+:");
+  private static final Pattern BOUNDED_VARIABLE = Pattern.compile("#[^(<]*<[^>(:]*:");
 
   private static final String TYPE_VARS = "typeVars";
 
