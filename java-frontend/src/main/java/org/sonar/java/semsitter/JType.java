@@ -62,6 +62,9 @@ public final class JType implements Type.ArrayType {
   @Nullable
   private JType outer;
 
+  /** The type of {@code this} in a generic class: the generic declaration itself, which is not the raw type. */
+  private boolean genericDeclaration;
+
   @Nullable
   private String cachedName;
 
@@ -106,6 +109,16 @@ public final class JType implements Type.ArrayType {
     return copy;
   }
 
+  /** A copy of this raw class type that stands for the generic declaration, as the type of {@code this} does. */
+  public JType asGenericDeclaration() {
+    if (!isRawType()) {
+      return this;
+    }
+    JType copy = new JType(sema, kind, fqn, args, new Parts(element, typeVarId, intersectionBounds, lower));
+    copy.genericDeclaration = true;
+    return copy;
+  }
+
   /** The type a lambda sees for this type argument: the bound a wildcard is written with, or the type itself. */
   public JType groundType() {
     if (kind != Kind.WILDCARD) {
@@ -114,8 +127,23 @@ public final class JType implements Type.ArrayType {
     return lower != null ? lower : element;
   }
 
+  /**
+   * A parameterization by plain types is one instance, as in ECJ: checks compare the return types of two methods by identity.
+   * Type variables are left out: their equality is looser than identity.
+   */
   public static JType named(JSema sema, String fqn, List<JType> args) {
-    return new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
+    JType type = new JType(sema, Kind.NAMED, fqn, List.copyOf(args), null, null, List.of());
+    return type.args.isEmpty() || !type.args.stream().allMatch(JType::isCanonicalArgument) ? type : sema.interned(type);
+  }
+
+  private boolean isCanonicalArgument() {
+    return switch (kind) {
+      case NAMED -> args.stream().allMatch(JType::isCanonicalArgument);
+      case WILDCARD -> element != null && element.isCanonicalArgument() && (lower == null || lower.isCanonicalArgument());
+      case ARRAY -> element != null && element.isCanonicalArgument();
+      case PRIMITIVE -> true;
+      case VOID, NULL, UNKNOWN, INTERSECTION, CAPTURE, TYPEVAR -> false;
+    };
   }
 
   /** A parameterization the compiler builds itself, like the type of a class literal: its arguments are not checked. */
@@ -269,8 +297,19 @@ public final class JType implements Type.ArrayType {
   }
 
   @Override
+  public List<Type> bounds() {
+    if (kind == Kind.INTERSECTION) {
+      return List.copyOf(intersectionBounds);
+    }
+    if (kind == Kind.TYPEVAR && declaredSymbol() instanceof JTypeSymbol parameter && parameter.isTypeParameter()) {
+      return parameter.bounds();
+    }
+    return List.of();
+  }
+
+  @Override
   public boolean isRawType() {
-    return kind == Kind.NAMED && !isUnknown() && args.isEmpty() && sema.typeSymbol(fqn).typeParameterCount() > 0;
+    return kind == Kind.NAMED && !genericDeclaration && !isUnknown() && args.isEmpty() && sema.typeSymbol(fqn).typeParameterCount() > 0;
   }
 
   @Override

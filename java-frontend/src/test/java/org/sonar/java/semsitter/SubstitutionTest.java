@@ -75,7 +75,7 @@ class SubstitutionTest {
   @Test
   void invocation_view_keeps_the_thrown_types_and_the_receiver_parameterization() {
     JMethodSymbol put = method(BOX, "put", OBJECT);
-    List<Type> parameters = put.parameterTypes();
+    List<Type> parameters = put.erasedParameterTypes();
     Type returned = put.returnType().type();
 
     JMethodSymbol thrown = substitution.invocationView(put, null, parameters, returned, List.of(fixtures.type("java.io.IOException")));

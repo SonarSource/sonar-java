@@ -86,7 +86,7 @@ public final class OverloadRanking {
   }
 
   private static boolean moreSpecificVarArgs(Symbol.MethodSymbol method, Symbol.MethodSymbol other, int count) {
-    for (int i = 0; i < Math.max(count, Math.max(method.parameterTypes().size(), other.parameterTypes().size())); i++) {
+    for (int i = 0; i < Math.max(count, Math.max(JMethodSymbol.erasedParameters(method).size(), JMethodSymbol.erasedParameters(other).size())); i++) {
       if (!expanded(method, i).erasure().isSubtypeOf(expanded(other, i).erasure())) {
         return false;
       }
@@ -95,12 +95,12 @@ public final class OverloadRanking {
   }
 
   private static Type expanded(Symbol.MethodSymbol method, int index) {
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = JMethodSymbol.erasedParameters(method);
     return index < parameters.size() - 1 ? parameters.get(index) : ((Type.ArrayType) parameters.get(parameters.size() - 1)).elementType();
   }
 
   public static boolean applicable(Symbol.MethodSymbol method, List<Type> arguments, int phase) {
-    List<Type> parameters = method.parameterTypes();
+    List<Type> parameters = JMethodSymbol.erasedParameters(method);
     int count = parameters.size();
     boolean varargs = phase == 2 && method.isVarArgsMethod();
     if (varargs ? (arguments.size() < count - 1) : (arguments.size() != count)) {
@@ -128,8 +128,8 @@ public final class OverloadRanking {
   }
 
   public static boolean moreSpecific(Symbol.MethodSymbol method, Symbol.MethodSymbol other) {
-    List<Type> mine = method.parameterTypes();
-    List<Type> theirs = other.parameterTypes();
+    List<Type> mine = JMethodSymbol.erasedParameters(method);
+    List<Type> theirs = JMethodSymbol.erasedParameters(other);
     if (mine.size() == theirs.size()) {
       for (int i = 0; i < mine.size(); i++) {
         if (!mine.get(i).erasure().isSubtypeOf(theirs.get(i).erasure())) {

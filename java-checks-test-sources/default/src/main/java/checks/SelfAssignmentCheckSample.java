@@ -8,6 +8,7 @@ class SelfAssignmentCheckSample {
   }
   
   int a, c = 0;
+  volatile int volatileField = 0;
   int[] b = {0};
 
   int m = a = a; // Noncompliant [[quickfixes=!]]
@@ -28,6 +29,7 @@ class SelfAssignmentCheckSample {
     this.a = this.a; // Noncompliant
     this.a = a; // Noncompliant {{Remove or correct this useless self-assignment.}}
 //         ^
+    this.volatileField = volatileField; // Compliant
     b[0] = b[0]; // Noncompliant
     a = c = c; // Noncompliant
     b[fun()] = b[fun()]; // Noncompliant
@@ -140,5 +142,37 @@ enum SelfAssignmentCheckSampleEnum {
   A, B;
   void method(int a) {
     a = a; // Noncompliant
+  }
+}
+
+class SelfAssignmentSemanticCases {
+  static int staticField;
+  volatile int volatileField;
+  int field;
+
+  class SubInner extends SelfAssignmentSemanticCases {
+    void copyToOuter() {
+      SelfAssignmentSemanticCases.this.field = field; // Compliant
+    }
+  }
+
+  void cases(SelfAssignmentSemanticCases other, int[] arr) {
+    SelfAssignmentSemanticCases.staticField = staticField; // Noncompliant
+    checks.SelfAssignmentSemanticCases.staticField = staticField; // Noncompliant
+    this.volatileField = volatileField; // Compliant
+    other.field = field; // Compliant
+    other().field = field; // Compliant
+    arr[0] = field; // Compliant
+    int chained = this.field = field; // Compliant
+    this.field = other.field; // Compliant
+  }
+
+  int returnParenthesized() {
+    return (this.field = field); // Noncompliant [[quickfixes=!]]
+//                     ^
+  }
+
+  SelfAssignmentSemanticCases other() {
+    return this;
   }
 }

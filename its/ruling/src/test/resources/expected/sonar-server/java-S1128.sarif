@@ -443,6 +443,30 @@
         }
       } ],
       "rank" : -1.0
+    }, {
+      "ruleId" : "java:S1128",
+      "ruleIndex" : -1,
+      "kind" : "fail",
+      "level" : "warning",
+      "message" : {
+        "text" : "Remove this unused import 'java.lang.reflect.Method'."
+      },
+      "locations" : [ {
+        "id" : -1,
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "sonar-server:src/test/java/org/sonar/server/ws/WsTester.java",
+            "index" : -1
+          },
+          "region" : {
+            "startLine" : 28,
+            "startColumn" : 8,
+            "endLine" : 28,
+            "endColumn" : 32
+          }
+        }
+      } ],
+      "rank" : -1.0
     } ],
     "newlineSequences" : [ "\r\n", "\n" ],
     "columnKind" : "utf16CodeUnits"

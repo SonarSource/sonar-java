@@ -40,6 +40,9 @@ import static org.sonar.java.semsitter.SemaFacts.text;
 /** Annotations declared on project and library symbols, and their values. */
 final class SemaAnnotations {
 
+  private static final String ON = "on";
+  private static final String TYPE_ANNOTATIONS = "typeAnnotations";
+
   private static final String SUPER = "super";
 
   private final JSema sema;
@@ -102,7 +105,7 @@ final class SemaAnnotations {
     return List.of();
   }
 
-  /** Annotations written on the parameters of a library or project method. */
+  /** Annotations written on the parameters of a library or project method, including type annotations on a parameter's outermost type. */
   void registerParameterAnnotations(String methodId, JsonObject info) {
     if (info.get("parameterAnnotations") instanceof JsonArray parameters) {
       for (int i = 0; i < parameters.size(); i++) {
@@ -112,12 +115,37 @@ final class SemaAnnotations {
         }
       }
     }
+    if (info.get(TYPE_ANNOTATIONS) instanceof JsonArray typed) {
+      registerParameterTypeAnnotations(methodId, typed);
+    }
+  }
+
+  private void registerParameterTypeAnnotations(String methodId, JsonArray typed) {
+    for (JsonElement element : typed) {
+      if (element instanceof JsonObject entry && "param".equals(text(entry, ON)) && entry.get("path") instanceof JsonArray path && path.isEmpty()
+        && entry.get("index") instanceof JsonPrimitive index && index.isNumber()) {
+        JsonArray one = new JsonArray();
+        one.add(entry);
+        String key = parameterKey(methodId, index.getAsInt());
+        List<DeclaredAnnotation> merged = new ArrayList<>(sema.declaredMembers.libraryAnnotations.getOrDefault(key, List.of()));
+        for (DeclaredAnnotation annotation : readAnnotationList(one)) {
+          if (merged.stream().noneMatch(known -> known.name().equals(annotation.name()))) {
+            merged.add(annotation);
+          }
+        }
+        if (!merged.isEmpty()) {
+          sema.declaredMembers.libraryAnnotations.put(key, merged);
+        }
+      }
+    }
   }
 
   /** Annotations and deprecation a {@code types} answer gives a library type or member. */
   void libraryAnnotations(JSymbol symbol, String id, JsonObject info) {
     registerParameterAnnotations(id, info);
-    List<DeclaredAnnotation> annotations = readAnnotations(info);
+    List<DeclaredAnnotation> annotations = readAnnotations(info).stream()
+      .filter(annotation -> !deprecatedAfterRelease(id, annotation))
+      .toList();
     if (annotations.isEmpty()) {
       return;
     }
@@ -127,10 +155,37 @@ final class SemaAnnotations {
     }
   }
 
+  /**
+   * Whether a JDK member is annotated {@code @Deprecated(since = ...)} with a release newer than the configured language
+   * level: the API of that release does not know the deprecation yet. Like ECJ, levels up to 8 see the running JDK's API.
+   */
+  private boolean deprecatedAfterRelease(String id, DeclaredAnnotation annotation) {
+    int release = sema.release();
+    if (release <= 8 || !SemaFacts.DEPRECATED_ANNOTATION.equals(annotation.name()) || !isJdkMember(id)) {
+      return false;
+    }
+    for (SymbolMetadata.AnnotationValue value : annotation.values()) {
+      if ("since".equals(value.name()) && value.value() instanceof String since) {
+        String number = since.startsWith("1.") ? since.substring(2) : since;
+        int dot = number.indexOf('.');
+        try {
+          return Integer.parseInt(dot < 0 ? number : number.substring(0, dot)) > release;
+        } catch (NumberFormatException notAVersion) {
+          return false;
+        }
+      }
+    }
+    return false;
+  }
+
+  private static boolean isJdkMember(String id) {
+    return id.startsWith("java.") || id.startsWith("javax.") || id.startsWith("jdk.");
+  }
+
   /** Annotations written on the outermost type of a field or return type are annotations of the member. */
   List<DeclaredAnnotation> readAnnotations(JsonObject info) {
     List<DeclaredAnnotation> annotations = new ArrayList<>(readAnnotationList(info.get(JSema.ANNOTATIONS)));
-    if (info.get("typeAnnotations") instanceof JsonArray typed) {
+    if (info.get(TYPE_ANNOTATIONS) instanceof JsonArray typed) {
       addOutermostTypeAnnotations(annotations, typed);
     }
     return annotations;
@@ -161,7 +216,7 @@ final class SemaAnnotations {
 
   private void addOutermostTypeAnnotations(List<DeclaredAnnotation> annotations, JsonArray typed) {
     for (JsonElement element : typed) {
-      if (element instanceof JsonObject entry && "type".equals(text(entry, "on")) && entry.get("path") instanceof JsonArray path && path.isEmpty()) {
+      if (element instanceof JsonObject entry && "type".equals(text(entry, ON)) && entry.get("path") instanceof JsonArray path && path.isEmpty()) {
         JsonArray one = new JsonArray();
         one.add(entry);
         for (DeclaredAnnotation annotation : readAnnotationList(one)) {
@@ -241,7 +296,7 @@ final class SemaAnnotations {
     if (interfaces.isEmpty() && "interface".equals(text(info, "kind"))) {
       interfaces = strings(info, SUPER);
     }
-    if (!(info.get("typeAnnotations") instanceof JsonArray typed)) {
+    if (!(info.get(TYPE_ANNOTATIONS) instanceof JsonArray typed)) {
       return null;
     }
     JsonArray matching = new JsonArray();
@@ -259,7 +314,7 @@ final class SemaAnnotations {
   @Nullable
   private static String annotatedParent(JsonObject info, JsonObject entry, List<String> interfaces) {
     JsonElement position = entry.get("index");
-    String on = text(entry, "on");
+    String on = text(entry, ON);
     if (SUPER.equals(on)) {
       return text(info, SUPER);
     }

@@ -227,6 +227,10 @@ final class TypeConverter extends ConverterPart {
     CstNode nameNode = firstOf(node, "type_identifier", "identifier");
     IdentifierTreeImpl name = names().identifier(nameNode);
     bindUse(name, nameNode);
+    List<AnnotationTree> annotations = node.children().stream().filter(CstNodeUtils::isAnnotation).<AnnotationTree>map(members()::annotation).toList();
+    if (!annotations.isEmpty()) {
+      name.complete(annotations);
+    }
     CstNode bound = childKind(node, "type_bound");
     TypeParameterTreeImpl tree;
     if (bound == null) {

@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.sonar.plugins.java.api.JavaVersion;
 
 /**
@@ -43,12 +44,23 @@ final class SemSitterSettings {
    * the preview flag are only given when the project sets them.
    */
   static Map<String, List<String>> of(JavaVersion javaVersion, List<File> classpath, Path javaHome) {
+    return of(javaVersion, classpath, javaHome, true);
+  }
+
+  /**
+   * With {@code useRelease}, a language level older than the JDK sees the API of that release only, like the compiler
+   * option {@code --release} that ECJ is given by default.
+   */
+  static Map<String, List<String>> of(JavaVersion javaVersion, List<File> classpath, Path javaHome, boolean useRelease) {
     Map<String, List<String>> settings = new HashMap<>();
     List<String> libraries = new ArrayList<>();
     Path configuredJdkHome = jdkHomeFromClasspath(classpath);
     Path effectiveJdkHome = configuredJdkHome != null ? configuredJdkHome : javaHome;
     Path image = effectiveJdkHome.resolve("lib").resolve("modules");
-    if (Files.isRegularFile(image)) {
+    Optional<Path> release = useRelease && javaVersion.isSet() ? ReleaseLibrary.directory(effectiveJdkHome, javaVersion.asInt()) : Optional.empty();
+    if (release.isPresent()) {
+      libraries.add(release.get().toString());
+    } else if (Files.isRegularFile(image)) {
       libraries.add(image.toString());
     }
     classpath.stream()

@@ -22,6 +22,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.BaseTreeVisitor;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
@@ -65,6 +66,17 @@ class JMethodSymbolTest {
   }
 
   @Test
+  void erased_parameters_of_any_method_symbol() {
+    JMethodSymbol plain = new JMethodSymbol(sema, "p.A#m(java.lang.String)", "m");
+    plain.parameterTypes(List.of(sema.getClassType("java.lang.String")));
+    Symbol.MethodSymbol other = org.mockito.Mockito.mock(Symbol.MethodSymbol.class);
+    org.mockito.Mockito.when(other.parameterTypes()).thenReturn(List.of(sema.getClassType("java.lang.Object")));
+
+    assertThat(JMethodSymbol.erasedParameters(plain)).containsExactly(sema.getClassType("java.lang.String"));
+    assertThat(JMethodSymbol.erasedParameters(other)).containsExactly(sema.getClassType("java.lang.Object"));
+  }
+
+  @Test
   void views_keep_modifiers_and_detect_their_own_type_variables() {
     JType variable = (JType) sema.memberFactory().typeParameter("p.A#m(T)<T>").type();
     JType none = sema.primitiveType("void");
@@ -85,6 +97,11 @@ class JMethodSymbolTest {
     assertThat(foreign.isParametrizedMethod()).isFalse();
     assertThat(anonymous.isParametrizedMethod()).isFalse();
     assertThat(view.lambdaView("p.A#m(T)$lambda$1:2()")).isNotEqualTo(view);
+    // a call on a raw receiver sees the erased member, which stays erased in its own views
+    JMethodSymbol raw = view.asRawMember();
+    assertThat(raw.isParametrizedMethod()).isFalse();
+    assertThat(raw.withMetadata(raw.metadata()).isParametrizedMethod()).isFalse();
+    assertThat(raw).isEqualTo(view);
   }
 
   @Test

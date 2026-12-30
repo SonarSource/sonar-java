@@ -148,7 +148,7 @@ final class BindingUtils {
 
   /** The scan records erased parameter types, while the declared parameters keep their type arguments. */
   static void declaredParameterTypes(JMethodSymbol method, List<VariableTree> parameters) {
-    List<Type> erased = method.parameterTypes();
+    List<Type> erased = method.erasedParameterTypes();
     if (erased.size() != parameters.size()) {
       return;
     }

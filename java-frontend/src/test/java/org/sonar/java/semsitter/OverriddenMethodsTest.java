@@ -26,6 +26,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.sonar.java.model.declaration.MethodTreeImpl;
 import org.sonar.plugins.java.api.semantic.Symbol;
 import org.sonar.plugins.java.api.semantic.SymbolMetadata;
+import org.sonar.plugins.java.api.semantic.Type;
 import org.sonar.plugins.java.api.tree.ClassTree;
 import org.sonar.plugins.java.api.tree.CompilationUnitTree;
 
@@ -57,6 +58,7 @@ class OverriddenMethodsTest {
         ],
         "members": [
           {"k": "m", "name": "<init>", "desc": "()V", "vis": "public", "static": false, "throws": []},
+          {"k": "m", "name": "<init>", "desc": "(I)V", "vis": "package", "static": false, "throws": []},
           {"k": "m", "name": "convert", "desc": "(Ljava/lang/String;)Ljava/lang/Boolean;", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "reset", "desc": "()V", "vis": "public", "static": false, "throws": []},
           {"k": "m", "name": "helper", "desc": "()V", "vis": "private", "static": false, "throws": []},
@@ -84,6 +86,21 @@ class OverriddenMethodsTest {
       "java.lang.Boolean": {"origin": "classpath", "kind": "class", "modifiers": ["public", "final"], "super": "java.lang.Object", "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
       "java.lang.Integer": {"origin": "classpath", "kind": "class", "modifiers": ["public", "final"], "super": "java.lang.Object", "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
       "javax.annotation.Nullable": {"origin": "classpath", "kind": "annotation", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [], "members": []},
+      "lib.Narrow": {
+        "origin": "classpath", "kind": "class", "modifiers": ["public"], "super": "lib.Impl", "interfaces": [],
+        "typeParameters": 0, "typeVars": [],
+        "members": [
+          {"k": "m", "name": "<init>", "desc": "()V", "vis": "protected", "static": false, "throws": []},
+          {"k": "m", "name": "<init>", "desc": "(I)V", "vis": "package", "static": false, "throws": []}
+        ]
+      },
+      "other.Far": {
+        "origin": "classpath", "kind": "class", "modifiers": ["public"], "super": "lib.Impl", "interfaces": [],
+        "typeParameters": 0, "typeVars": [],
+        "members": [
+          {"k": "m", "name": "<init>", "desc": "(I)V", "vis": "package", "static": false, "throws": []}
+        ]
+      },
       "lib.Marker": {
         "origin": "classpath", "kind": "interface", "modifiers": ["public"], "interfaces": [], "typeParameters": 0, "typeVars": [],
         "members": [
@@ -170,7 +187,27 @@ class OverriddenMethodsTest {
   void private_and_static_methods_override_nothing() {
     assertThat(method("lib.Sub", "helper").overriddenSymbols()).isEmpty();
     assertThat(method("lib.Sub", "create").overriddenSymbols()).isEmpty();
-    assertThat(method("lib.Sub", "<init>").overriddenSymbols()).isEmpty();
+  }
+
+  @Test
+  void a_constructor_overrides_a_superclass_constructor_it_could_override_as_a_method() {
+    // ECJ's override test does not set constructors apart, so the checks see Sub() override Impl().
+    assertThat(constructor("lib.Sub").overriddenSymbols()).extracting(method -> method.owner().name()).containsExactly("Impl");
+    // A same-package constructor overrides a package-private one.
+    assertThat(constructor("lib.Narrow", "int").overriddenSymbols()).extracting(method -> method.owner().name()).containsExactly("Impl");
+    // A protected constructor overrides no public one.
+    assertThat(constructor("lib.Narrow").overriddenSymbols()).isEmpty();
+    // A package-private constructor of another package is not overridden.
+    assertThat(constructor("other.Far", "int").overriddenSymbols()).isEmpty();
+  }
+
+  private Symbol.MethodSymbol constructor(String type, String... parameters) {
+    return sema.getClassType(type).symbol().lookupSymbols("<init>").stream()
+      .filter(Symbol.MethodSymbol.class::isInstance)
+      .map(Symbol.MethodSymbol.class::cast)
+      .filter(method -> method.parameterTypes().stream().map(Type::fullyQualifiedName).toList().equals(List.of(parameters)))
+      .findFirst()
+      .orElseThrow();
   }
 
   @Test

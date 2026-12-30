@@ -17,30 +17,6 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Remove this unnecessary cast to \"IdentityConverter\"."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "guava:src/com/google/common/base/Converter.java",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 456,
-            "startColumn" : 12,
-            "endLine" : 456,
-            "endColumn" : 34
-          }
-        }
-      } ],
-      "rank" : -1.0
-    }, {
-      "ruleId" : "java:S1905",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
         "text" : "Remove this unnecessary cast to \"RegularImmutableSortedSet\"."
       },
       "locations" : [ {
@@ -55,6 +31,30 @@
             "startColumn" : 11,
             "endLine" : 114,
             "endColumn" : 41
+          }
+        }
+      } ],
+      "rank" : -1.0
+    }, {
+      "ruleId" : "java:S1905",
+      "ruleIndex" : -1,
+      "kind" : "fail",
+      "level" : "warning",
+      "message" : {
+        "text" : "Remove this unnecessary cast to \"Function\"."
+      },
+      "locations" : [ {
+        "id" : -1,
+        "physicalLocation" : {
+          "artifactLocation" : {
+            "uri" : "guava:src/com/google/common/collect/Tables.java",
+            "index" : -1
+          },
+          "region" : {
+            "startLine" : 251,
+            "startColumn" : 65,
+            "endLine" : 251,
+            "endColumn" : 75
           }
         }
       } ],

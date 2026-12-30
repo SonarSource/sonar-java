@@ -172,9 +172,22 @@ final class ExpressionConverter extends ConverterPart {
       if (inferred != null) {
         retargetInvocation(call, generic, inferred);
         List<Type> parameters = sema.functionalInference().targetedParameters(generic, target);
-        if (parameters != null && parameters.size() == generic.parameterTypes().size()) {
+        if (parameters != null && parameters.size() == generic.erasedParameterTypes().size()) {
           ascribeArguments(generic, parameters, call.arguments());
         }
+      }
+    }
+  }
+
+  /** A generic call that nothing types, such as a cast operand, infers {@code Object} for the type variables its arguments leave open. */
+  private void defaultOpenTypeVariables(ExpressionTree expression) {
+    if (ExpressionUtils.skipParentheses(expression) instanceof MethodInvocationTreeImpl call
+      && call.methodSymbol() instanceof JMethodSymbol generic
+      && !generic.isUnknown()
+      && !capturesAnArgument(call.symbolType())) {
+      Type inferred = sema.inference().defaultedReturn(generic, call.symbolType());
+      if (inferred != null) {
+        retargetInvocation(call, generic, inferred);
       }
     }
   }
@@ -198,7 +211,7 @@ final class ExpressionConverter extends ConverterPart {
   }
 
   private void retargetInvocation(MethodInvocationTreeImpl call, JMethodSymbol generic, Type returned) {
-    JMethodSymbol view = sema.substitution().invocationView(generic, generic.owner().type(), generic.parameterTypes(), returned);
+    JMethodSymbol view = sema.substitution().invocationView(generic, generic.owner().type(), generic.erasedParameterTypes(), returned);
     bindMethod(call, view);
     ascribe(call, returned);
     IdentifierTreeImpl identifier = invocationIdentifier(call);
@@ -251,7 +264,7 @@ final class ExpressionConverter extends ConverterPart {
   }
 
   void ascribeArguments(Symbol.MethodSymbol method, List<ExpressionTree> arguments) {
-    ascribeArguments(method, method.parameterTypes(), arguments);
+    ascribeArguments(method, JMethodSymbol.erasedParameters(method), arguments);
   }
 
   /** Types the arguments from the declared parameters, substituted for the receiver's type arguments when the call is generic. */
@@ -465,6 +478,7 @@ final class ExpressionConverter extends ConverterPart {
       }
     }
     ExpressionTree value = expression(requiredField(node, "value", lastNamed(node)));
+    defaultOpenTypeVariables(value);
     InternalSyntaxToken andToken = bounds.isEmpty() ? null : token(ands.get(0));
     TypeCastExpressionTreeImpl tree = new TypeCastExpressionTreeImpl(token(required(node, "(")), type, andToken, bounds, token(required(node, ")")), value);
     if (bounds.isEmpty()) {
