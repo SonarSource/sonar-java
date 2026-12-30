@@ -421,7 +421,7 @@ jobs:
           MAVEN_OPTS: "-Xmx8g"
         run: |
           $selection = @()
-          if ($env:GITHUB_EVENT_NAME -in 'pull_request', 'push') {
+          if ($env:GITHUB_EVENT_NAME -eq 'pull_request') {
             $tests = @(
               'TestClasspathUtilsTest#collect_jars_from_classpath_file'
               'ClasspathForMainTest'
@@ -430,7 +430,7 @@ jobs:
               'ProjectRootTest'
               'SemSitterClientE2ETest'
             ) -join ','
-            $selection = @('-pl', 'java-frontend', '-am', "-Dtest=$tests")
+            $selection = @('-pl', 'java-frontend', '-am', "-Dtest=$tests", '-Dsurefire.failIfNoSpecifiedTests=false')
           }
           mise run test:analyzer -- '-Dsemsitter.server.skip=false' @selection
 
