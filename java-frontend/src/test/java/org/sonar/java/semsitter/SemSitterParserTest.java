@@ -18,6 +18,7 @@ package org.sonar.java.semsitter;
 
 import com.sonar.sslr.api.RecognitionException;
 import com.sonarsource.scanner.engine.sensor.test.fixtures.TestInputFileBuilder;
+import com.sonarsource.scanner.engine.sensor.test.fixtures.TestSonarRuntime;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -30,6 +31,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.function.BooleanSupplier;
@@ -37,6 +39,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.event.Level;
+import org.sonar.api.SonarEdition;
+import org.sonar.api.SonarQubeSide;
+import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.api.testfixtures.log.LogTesterJUnit5;
 import org.sonar.java.AnalysisProgress;
@@ -45,6 +50,7 @@ import org.sonar.java.model.JParser;
 import org.sonar.java.model.JParserFactory;
 import org.sonar.java.model.JavaTree;
 import org.sonar.java.model.JavaVersionImpl;
+import org.sonar.api.utils.Version;
 import org.sonar.scanner.plugin.api.impl.config.MapSettings;
 import org.sonarsource.semsitter.wire.Document;
 import org.sonarsource.semsitter.wire.Node;
@@ -365,6 +371,24 @@ class SemSitterParserTest {
     assertThat(fromProp.create(JParser.Mode.FILE_BY_FILE, new JavaVersionImpl(17), List.of(), false, false))
       .isInstanceOf(SemSitterParser.class);
     assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains("/prop/server"));
+  }
+
+  @Test
+  void factory_falls_back_to_the_bundled_server_after_the_property_and_the_environment() {
+    SonarRuntime runtime = TestSonarRuntime.forSonarQube(Version.create(10, 0), SonarQubeSide.SCANNER, SonarEdition.SONARCLOUD);
+    Path bundled = Path.of("/bundled/server");
+    var empty = new MapSettings().asConfig();
+
+    assertThat(SemSitterParser.factory(empty, key -> null, this::convert, rt -> Optional.of(bundled), runtime)
+      .create(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), false, false)).isInstanceOf(SemSitterParser.class);
+    assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains(bundled.toString()));
+
+    assertThat(SemSitterParser.factory(empty, key -> "/env/server", this::convert, rt -> Optional.of(bundled), runtime)
+      .create(JParser.Mode.BATCH, new JavaVersionImpl(17), List.of(), false, false)).isInstanceOf(SemSitterParser.class);
+    assertThat(logTester.logs(Level.INFO)).anyMatch(line -> line.contains("/env/server"));
+
+    assertThatThrownBy(() -> SemSitterParser.factory(empty, key -> null, this::convert, rt -> Optional.empty(), runtime))
+      .isInstanceOf(IllegalStateException.class);
   }
 
   private SemSitterParser parser(JParser.Mode mode, JavaVersionImpl version, List<File> classpath, SemSitterParser.Launcher launcher) {
