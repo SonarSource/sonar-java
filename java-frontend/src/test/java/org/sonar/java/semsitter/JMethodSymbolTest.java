@@ -85,6 +85,11 @@ class JMethodSymbolTest {
     assertThat(foreign.isParametrizedMethod()).isFalse();
     assertThat(anonymous.isParametrizedMethod()).isFalse();
     assertThat(view.lambdaView("p.A#m(T)$lambda$1:2()")).isNotEqualTo(view);
+    // a call on a raw receiver sees the erased member, which stays erased in its own views
+    JMethodSymbol raw = view.asRawMember();
+    assertThat(raw.isParametrizedMethod()).isFalse();
+    assertThat(raw.withMetadata(raw.metadata()).isParametrizedMethod()).isFalse();
+    assertThat(raw).isEqualTo(view);
   }
 
   @Test

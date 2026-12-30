@@ -20,6 +20,7 @@ import org.sonar.java.semsitter.JMethodSymbol;
 import org.sonar.java.semsitter.JSymbol;
 import org.sonar.java.semsitter.JType;
 import org.sonar.java.semsitter.JVariableSymbol;
+import org.sonar.java.semsitter.Substitution;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -168,19 +169,32 @@ final class LambdaConverter extends ConverterPart {
   }
 
   /**
-   * The type a method reference yields, or null when it is a constructor reference or the method is generic or unknown.
-   * An unbound {@code Type::method} returning a class type variable takes it from the function's first parameter.
+   * The type a method reference yields, or null when it is a constructor reference of a generic class or the method is
+   * generic or unknown. A constructor reference yields the type it names, a {@code Type::method} returning a class type
+   * variable takes it from the function's first parameter, an {@code expression::method} from the expression's type.
    */
   @Nullable
   Type referenceResult(MethodReferenceTreeImpl reference, Type function) {
+    if ("new".equals(reference.method().name())) {
+      return constructorReferenceResult(reference);
+    }
     if (!(reference.method().symbol() instanceof JMethodSymbol method) || method.isUnknown() || "new".equals(method.name()) || "<init>".equals(method.name())) {
       return null;
     }
     Type returned = method.returnType().type();
-    if (sema.functionalInference().returnsClassVariable(method) && namesType(reference.expression())) {
-      return sema.functionalInference().unboundReferenceResult(method, function);
+    if (sema.functionalInference().returnsClassVariable(method) || (returned != null && Substitution.mentionsTypeVariable(returned))) {
+      if (namesType(reference.expression())) {
+        return sema.functionalInference().unboundReferenceResult(method, function);
+      }
+      return reference.expression() instanceof ExpressionTree receiver ? sema.functionalInference().boundReferenceResult(method, receiver.symbolType()) : null;
     }
     return returned == null || returned.isUnknown() || returned.isTypeVar() || returned.isVoid() ? null : returned;
+  }
+
+  @Nullable
+  private static Type constructorReferenceResult(MethodReferenceTreeImpl reference) {
+    Type created = reference.expression() instanceof TypeTree typeTree ? typeTree.symbolType() : null;
+    return created == null || created.isUnknown() || created.isRawType() || !(created.isClass() || created.isArray()) ? null : created;
   }
 
   PatternTree pattern(CstNode node) {

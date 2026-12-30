@@ -93,6 +93,7 @@ public final class SemSitterAstConverter extends ConverterPart {
   public static JParseResult convert(Document document, Function<Set<String>, JsonObject> types, boolean noLibraries, int javaVersion) {
     JSema sema = new JSema();
     sema.noLibraries(noLibraries);
+    sema.release(javaVersion);
     sema.ingestDocument(document);
     sema.loadTypes(types);
     return JParseResult.success(convert(sema, document, javaVersion));
@@ -306,6 +307,19 @@ public final class SemSitterAstConverter extends ConverterPart {
     return new JavaTree.PackageDeclarationTreeImpl(members().annotations(node), token(required(node, PACKAGE)), name, token(required(node, ";")));
   }
 
+  private void recordSingleImport(MemberSelectExpressionTree select, boolean isStatic) {
+    String simpleName = select.identifier().name();
+    if (!isStatic) {
+      state.imports.singleImports.putIfAbsent(simpleName, dottedName(select));
+      return;
+    }
+    List<String> owners = state.imports.staticImports.computeIfAbsent(simpleName, key -> new ArrayList<>());
+    String owner = dottedName(select.expression());
+    if (!owners.contains(owner)) {
+      owners.add(owner);
+    }
+  }
+
   private JavaTree.ImportTreeImpl importDeclaration(CstNode node) {
     InternalSyntaxToken staticToken = optionalToken(node, "static");
     state.naming = true;
@@ -316,11 +330,7 @@ public final class SemSitterAstConverter extends ConverterPart {
       (staticToken == null ? state.imports.onDemandImports : state.imports.staticOnDemandImports).add(dottedName(name));
       name = new MemberSelectExpressionTreeImpl(name, token(lastKeyword(node, ".")), new IdentifierTreeImpl(token(star)));
     } else if (name instanceof MemberSelectExpressionTree select) {
-      if (staticToken == null) {
-        state.imports.singleImports.putIfAbsent(select.identifier().name(), dottedName(name));
-      } else {
-        state.imports.staticImports.putIfAbsent(select.identifier().name(), dottedName(select.expression()));
-      }
+      recordSingleImport(select, staticToken != null);
     }
     JavaTree.ImportTreeImpl imported = new JavaTree.ImportTreeImpl(token(required(node, "import")), staticToken, optionalToken(node, MODULE), name, token(required(node, ";")));
     if (staticToken == null && name instanceof MemberSelectExpressionTree select && !"*".equals(select.identifier().name())) {

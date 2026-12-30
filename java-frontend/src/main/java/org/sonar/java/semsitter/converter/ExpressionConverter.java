@@ -179,6 +179,19 @@ final class ExpressionConverter extends ConverterPart {
     }
   }
 
+  /** A generic call that nothing types, such as a cast operand, infers {@code Object} for the type variables its arguments leave open. */
+  private void defaultOpenTypeVariables(ExpressionTree expression) {
+    if (ExpressionUtils.skipParentheses(expression) instanceof MethodInvocationTreeImpl call
+      && call.methodSymbol() instanceof JMethodSymbol generic
+      && !generic.isUnknown()
+      && !capturesAnArgument(call.symbolType())) {
+      Type inferred = sema.inference().defaultedReturn(generic, call.symbolType());
+      if (inferred != null) {
+        retargetInvocation(call, generic, inferred);
+      }
+    }
+  }
+
   private static boolean capturesAnArgument(Type type) {
     return type.typeArguments().stream().anyMatch(argument -> argument instanceof JType captured && captured.isCapture());
   }
@@ -465,6 +478,7 @@ final class ExpressionConverter extends ConverterPart {
       }
     }
     ExpressionTree value = expression(requiredField(node, "value", lastNamed(node)));
+    defaultOpenTypeVariables(value);
     InternalSyntaxToken andToken = bounds.isEmpty() ? null : token(ands.get(0));
     TypeCastExpressionTreeImpl tree = new TypeCastExpressionTreeImpl(token(required(node, "(")), type, andToken, bounds, token(required(node, ")")), value);
     if (bounds.isEmpty()) {

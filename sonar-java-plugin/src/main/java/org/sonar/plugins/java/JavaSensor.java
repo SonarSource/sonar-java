@@ -44,7 +44,6 @@ import org.sonar.java.filters.PostAnalysisIssueFilter;
 import org.sonar.java.jsp.Jasper;
 import org.sonar.java.model.GeneratedFile;
 import org.sonar.java.model.JavaVersionImpl;
-import org.sonar.java.semsitter.SemSitterFlag;
 import org.sonar.java.semsitter.SemSitterParser;
 import org.sonar.java.model.springcontext.SpringContextGatheringModel;
 import org.sonar.java.model.springcontext.SpringContextModelGatherers;
@@ -137,8 +136,8 @@ public class JavaSensor implements Sensor {
       javaResourceLocator,
       postAnalysisIssueFilter,
       mainChecks.toArray(new JavaCheck[0]));
-    if (!sonarComponents.isSonarLintContext() && SemSitterFlag.isEnabled(context.config())) {
-      frontend.withParserFactory(SemSitterParser.factory(context.config()));
+    if (!sonarComponents.isSonarLintContext()) {
+      SemSitterParser.factoryFor(context.config(), context.runtime()).ifPresent(frontend::withParserFactory);
     }
     frontend.scan(getSourceFiles(context.fileSystem()), getTestFiles(context.fileSystem()), runJasper(context));
 

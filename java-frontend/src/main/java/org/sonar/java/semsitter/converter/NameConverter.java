@@ -21,6 +21,7 @@ import org.sonar.java.semsitter.JTypeSymbol;
 import org.sonar.java.semsitter.JVariableSymbol;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -80,7 +81,8 @@ final class NameConverter extends ConverterPart {
     IdentifierTreeImpl identifier = identifier(node);
     bindUse(identifier, node);
     if (!state.naming && identifier.symbol().isUnknown() && node.unresolved()) {
-      String type = importedType(identifier.name());
+      String type = inheritedMemberType(identifier.name());
+      type = type != null ? type : importedType(identifier.name());
       if (type != null) {
         bindType(identifier, type);
       }
@@ -163,6 +165,36 @@ final class NameConverter extends ConverterPart {
     }
   }
 
+  /** A member type an enclosing type inherits, found through the type information of a compiled supertype. */
+  @Nullable
+  private String inheritedMemberType(String name) {
+    for (Symbol.TypeSymbol enclosing : state.types) {
+      String found = enclosing.isUnknown() ? null : memberTypeOf(enclosing.type(), name, new HashSet<>());
+      if (found != null) {
+        return found;
+      }
+    }
+    return null;
+  }
+
+  @Nullable
+  private String memberTypeOf(Type type, String name, Set<String> visited) {
+    String owner = type.erasure().fullyQualifiedName();
+    if (type.isUnknown() || !visited.add(owner)) {
+      return null;
+    }
+    String candidate = owner + "$" + name;
+    if (sema.declaresType(candidate)) {
+      return candidate;
+    }
+    List<Type> supertypes = new ArrayList<>(type.symbol().interfaces());
+    Type superClass = type.symbol().superClass();
+    if (superClass != null) {
+      supertypes.add(superClass);
+    }
+    return supertypes.stream().map(supertype -> memberTypeOf(supertype, name, visited)).filter(Objects::nonNull).findFirst().orElse(null);
+  }
+
   /** The type a simple name stands for when SemSitter left it unresolved: imported, in the package, or in java.lang. */
   @Nullable
   private String importedType(String name) {
@@ -183,10 +215,7 @@ final class NameConverter extends ConverterPart {
   private void unresolvedField(IdentifierTreeImpl identifier) {
     String name = identifier.name();
     List<String> imported = new ArrayList<>();
-    String single = state.imports.staticImports.get(name);
-    if (single != null) {
-      imported.add(single);
-    }
+    imported.addAll(state.imports.staticImports.getOrDefault(name, List.of()));
     imported.addAll(state.imports.staticOnDemandImports);
     Stream<Symbol.VariableSymbol> members = state.types.stream().filter(type -> !type.isUnknown())
       .map(type -> sema.lookup().declaredField(type.type().fullyQualifiedName(), name));
@@ -202,7 +231,8 @@ final class NameConverter extends ConverterPart {
     Symbol owner = qualifierSymbol(qualifier);
     String candidate;
     if (owner.isTypeSymbol() && !owner.isUnknown()) {
-      candidate = owner.type().fullyQualifiedName() + "$" + identifier.name();
+      // a member type of the qualifier may be one it inherits
+      candidate = memberTypeOf(owner.type(), identifier.name(), new HashSet<>());
     } else if (owner.isUnknown() || owner.isPackageSymbol()) {
       String prefix = dottedName(qualifier);
       candidate = prefix.isEmpty() ? null : (prefix + "." + identifier.name());
@@ -252,7 +282,7 @@ final class NameConverter extends ConverterPart {
     } else {
       state.types.stream().filter(type -> !type.isUnknown()).forEach(type -> owners.add(type.type().fullyQualifiedName()));
       if (state.imports.staticImports.containsKey(name)) {
-        owners.add(state.imports.staticImports.get(name));
+        owners.addAll(state.imports.staticImports.get(name));
       }
       owners.addAll(state.imports.staticOnDemandImports);
     }

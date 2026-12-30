@@ -39,6 +39,7 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
   private boolean varArgs;
   private boolean varArgsKnown;
   private boolean parametrized;
+  private boolean rawMember;
   private final String signature;
   @Nullable
   private Integer returnTypeParameter;
@@ -156,6 +157,13 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
     return withSignature(lambdaId, parameterTypes, returnTypeSymbol.type());
   }
 
+  /** The view a call on a raw receiver sees: like any member of a raw type, its signature is erased, so it is not generic. */
+  public JMethodSymbol asRawMember() {
+    JMethodSymbol view = withSignature(parameterTypes, returnTypeSymbol.type());
+    view.rawMember = true;
+    return view;
+  }
+
   JMethodSymbol withMetadata(SymbolMetadata extra) {
     JMethodSymbol view = withSignature(parameterTypes, returnTypeSymbol.type());
     view.metadata(JSymbolMetadata.overlay(metadata(), extra));
@@ -231,7 +239,7 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
 
   @Override
   public boolean isParametrizedMethod() {
-    return !isUnknown() && (parametrized || (declaration() instanceof MethodTree method && !method.typeParameters().isEmpty()));
+    return !isUnknown() && !rawMember && (parametrized || (declaration() instanceof MethodTree method && !method.typeParameters().isEmpty()));
   }
 
   @Override
@@ -304,6 +312,7 @@ public final class JMethodSymbol extends JSymbol implements Symbol.MethodSymbol 
     view.varArgs = varArgs;
     view.varArgsKnown = varArgsKnown;
     view.parametrized = parametrized || declaresTypeVariable();
+    view.rawMember = rawMember;
     view.returnTypeParameter = returnTypeParameter;
     view.returnsSelf = returnsSelf;
     view.thrownTypes = thrownTypes;
