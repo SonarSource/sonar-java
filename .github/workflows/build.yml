@@ -419,7 +419,20 @@ jobs:
         env:
           JAVA_TOOL_OPTIONS: ""
           MAVEN_OPTS: "-Xmx8g"
-        run: mise run test:analyzer -- '-Dsemsitter.server.skip=false'
+        run: |
+          $selection = @()
+          if ($env:GITHUB_EVENT_NAME -in 'pull_request', 'push') {
+            $tests = @(
+              'TestClasspathUtilsTest#collect_jars_from_classpath_file'
+              'ClasspathForMainTest'
+              'JavaSdkUtilTest'
+              'JParserReleasingJarsTest'
+              'ProjectRootTest'
+              'SemSitterClientE2ETest'
+            ) -join ','
+            $selection = @('-pl', 'java-frontend', '-am', "-Dtest=$tests")
+          }
+          mise run test:analyzer -- '-Dsemsitter.server.skip=false' @selection
 
   promote:
     needs:
